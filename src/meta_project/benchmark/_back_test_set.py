@@ -1,4 +1,4 @@
-"""A back-test set: the Seed's own verdict on the studies of one past window (ADR-0006)."""
+"""A back-test set: the Seed's own verdict on the studies of one past window (ADR-0008)."""
 
 import json
 from dataclasses import dataclass

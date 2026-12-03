@@ -1,6 +1,6 @@
 # Benchmark
 
-Hand-run validation for the paper, never a CI gate (spec #1; ADR-0003, ADR-0006). Code lives in `src/meta_project/benchmark/`.
+Hand-run validation for the paper, never a CI gate (spec #1; ADR-0003, ADR-0008). Code lives in `src/meta_project/benchmark/`.
 
 ## Back-tests (#22)
 

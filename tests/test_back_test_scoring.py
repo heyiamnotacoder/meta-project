@@ -1,7 +1,7 @@
 """Back-test scoring (#22): the automation's screening against the Seed's own verdicts.
 
 Sensitivity is counted per Seed-included study (a study has several reports), specificity
-per other record, and every disagreement is listed with the automation's reason (ADR-0006).
+per other record, and every disagreement is listed with the automation's reason (ADR-0008).
 """
 
 from datetime import date

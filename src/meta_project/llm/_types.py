@@ -7,8 +7,26 @@ from typing import Any, Literal, Protocol
 Effort = Literal["low", "medium", "high", "xhigh", "max"]
 
 
+@dataclass(frozen=True)
+class Usage:
+    """Tokens the API billed for one call, as it reported them."""
+
+    input_tokens: int = 0
+    output_tokens: int = 0
+    """Includes thinking tokens."""
+    cache_creation_input_tokens: int = 0
+    cache_read_input_tokens: int = 0
+
+
 class LlmError(RuntimeError):
-    """The model gave no usable answer (cut off, or not the JSON that was asked for)."""
+    """The model gave no usable answer (cut off, or not the JSON that was asked for).
+
+    `usage` is what the call was billed even so, so the spending cap still counts it.
+    """
+
+    def __init__(self, message: str, usage: Usage | None = None) -> None:
+        super().__init__(message)
+        self.usage = usage or Usage()
 
 
 class LlmRefusalError(LlmError):
@@ -33,6 +51,8 @@ class LlmReply:
     data: Mapping[str, Any]
     model: str
     """The model that actually answered, as the API reported it."""
+    usage: Usage = Usage()
+    """What the call cost in tokens. Fakes may leave it empty: a free call."""
 
 
 class LlmClient(Protocol):

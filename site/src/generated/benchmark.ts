@@ -1,7 +1,7 @@
 /* Generated from schema/benchmark.schema.json by scripts/generate-types.mjs. Do not edit. */
 
 /**
- * Benchmark results for each Pipeline Version, produced by `benchmark` (ADR-0006). The site's Benchmark section reads nothing else.
+ * Benchmark results for each Pipeline Version, produced by `benchmark` (ADR-0008). The site's Benchmark section reads nothing else.
  */
 export interface BenchmarkResults {
   schemaVersion: 1;

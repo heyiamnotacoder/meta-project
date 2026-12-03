@@ -5,13 +5,19 @@ import argparse
 import os
 from collections.abc import Sequence
 from datetime import UTC, datetime
+from decimal import Decimal
 from pathlib import Path
 
 from meta_project.benchmark._back_test import run_back_test
 from meta_project.benchmark._back_test_set import load_back_test_set
 from meta_project.benchmark._report import build_benchmark_site_data, write_back_test_report
 from meta_project.evidence import EvidenceStore
-from meta_project.llm import AnthropicClient
+from meta_project.llm import (
+    DEFAULT_MONTHLY_CAP_USD,
+    AnthropicClient,
+    SpendCappedClient,
+    SpendLog,
+)
 from meta_project.search import PubMedSource
 
 
@@ -19,6 +25,12 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="meta-project-benchmark")
     parser.add_argument("--evidence", type=Path, default=Path("evidence"))
     parser.add_argument("--results", type=Path, default=Path("benchmark/results"))
+    parser.add_argument(
+        "--spend-log",
+        type=Path,
+        default=Path("llm-spend"),
+        help="Folder of monthly LLM spend logs; a back-test counts against the same cap.",
+    )
     commands = parser.add_subparsers(dest="command", required=True)
     back_test = commands.add_parser(
         "back-test",
@@ -39,7 +51,12 @@ def main(argv: Sequence[str] | None = None) -> None:
         EvidenceStore(args.evidence),
         load_back_test_set(args.back_test_set),
         sources={"pubmed": PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None)},
-        llm=AnthropicClient(),
+        llm=SpendCappedClient(
+            AnthropicClient(),
+            SpendLog(args.spend_log),
+            Decimal(os.environ.get("LLM_MONTHLY_CAP_USD") or DEFAULT_MONTHLY_CAP_USD),
+            lambda: datetime.now(UTC),
+        ),
         ran_on=datetime.now(UTC).date(),
     )
     print(write_back_test_report(result, args.results))

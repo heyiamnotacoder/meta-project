@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/heyiamnotacoder/meta-project/schema/benchmark.schema.json",
   "title": "BenchmarkResults",
-  "description": "Benchmark results for each Pipeline Version, produced by `benchmark` (ADR-0006). The site's Benchmark section reads nothing else.",
+  "description": "Benchmark results for each Pipeline Version, produced by `benchmark` (ADR-0008). The site's Benchmark section reads nothing else.",
   "type": "object",
   "additionalProperties": false,
   "required": [

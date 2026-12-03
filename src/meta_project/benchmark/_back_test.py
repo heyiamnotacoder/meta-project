@@ -1,4 +1,4 @@
-"""Run the real daily search blind on a past window, then score it (ADR-0006)."""
+"""Run the real daily search blind on a past window, then score it (ADR-0008)."""
 
 import sys
 from collections.abc import Mapping, Sequence

@@ -2,7 +2,7 @@
 paper and never as a CI gate (ADR-0003).
 
 So far: back-tests of screening against a Seed's own included and excluded studies (#22,
-ADR-0006). Extraction and RoB agreement, Dummy Studies (#21) and the statistics fixtures
+ADR-0008). Extraction and RoB agreement, Dummy Studies (#21) and the statistics fixtures
 join it later.
 """
 

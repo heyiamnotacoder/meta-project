@@ -2,10 +2,18 @@
 
 Pipeline modules describe a call as an `LlmRequest` and get JSON back that matches
 the schema they asked for. Only this module talks to the Anthropic API, so the
-monthly spending cap (#20) has one place to live, and tests swap in a fake client.
+monthly spending cap (ADR-0006) has one place to live, and tests swap in a fake client.
 """
 
 from meta_project.llm._anthropic import AnthropicClient
+from meta_project.llm._budget import (
+    DEFAULT_MONTHLY_CAP_USD,
+    SpendCappedClient,
+    SpendEntry,
+    SpendingCapReached,
+    SpendLog,
+)
+from meta_project.llm._pricing import UnpricedModelError
 from meta_project.llm._types import (
     Effort,
     LlmClient,
@@ -13,9 +21,11 @@ from meta_project.llm._types import (
     LlmRefusalError,
     LlmReply,
     LlmRequest,
+    Usage,
 )
 
 __all__ = [
+    "DEFAULT_MONTHLY_CAP_USD",
     "AnthropicClient",
     "Effort",
     "LlmClient",
@@ -23,4 +33,10 @@ __all__ = [
     "LlmRefusalError",
     "LlmReply",
     "LlmRequest",
+    "SpendCappedClient",
+    "SpendEntry",
+    "SpendLog",
+    "SpendingCapReached",
+    "UnpricedModelError",
+    "Usage",
 ]

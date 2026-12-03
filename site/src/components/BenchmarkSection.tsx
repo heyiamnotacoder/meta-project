@@ -18,7 +18,7 @@ function formatRate({ agreed, total }: Rate): string {
   return `${agreed} of ${total} (${Math.round((100 * agreed) / total)}%)`;
 }
 
-/** Benchmark results, one block per back-test and Pipeline Version (ADR-0006). */
+/** Benchmark results, one block per back-test and Pipeline Version (ADR-0008). */
 export function BenchmarkSection({ results }: { results: BenchmarkResults }) {
   return (
     <section aria-labelledby="benchmark" className="benchmark">

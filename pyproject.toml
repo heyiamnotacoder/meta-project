@@ -63,7 +63,7 @@ layers = [
     "meta_project.benchmark",
     "meta_project.pipeline",
     "meta_project.reporting | meta_project.screening",
-    "meta_project.stats | meta_project.evidence | meta_project.search | meta_project.llm",
+    "meta_project.stats | meta_project.evidence | meta_project.search | meta_project.llm | meta_project.issues",
 ]
 
 [[tool.importlinter.contracts]]
@@ -77,6 +77,7 @@ source_modules = [
     "meta_project.search",
     "meta_project.screening",
     "meta_project.llm",
+    "meta_project.issues",
 ]
 forbidden_modules = ["yaml"]
 # Going through `meta_project.evidence` is the allowed route.
@@ -93,6 +94,7 @@ source_modules = [
     "meta_project.evidence",
     "meta_project.search",
     "meta_project.screening",
+    "meta_project.issues",
 ]
 forbidden_modules = ["anthropic"]
 allow_indirect_imports = true

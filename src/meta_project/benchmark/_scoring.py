@@ -1,4 +1,4 @@
-"""Score a back-test's Screening Ledger against the Seed's verdicts (ADR-0006).
+"""Score a back-test's Screening Ledger against the Seed's verdicts (ADR-0008).
 
 Sensitivity is counted per Seed-included study, because one study often has several
 reports and needs only one of them kept. Specificity is counted per record that belongs
