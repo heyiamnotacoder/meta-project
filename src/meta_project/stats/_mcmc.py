@@ -1,0 +1,99 @@
+"""Sampling the `gemtc` model with NumPyro's NUTS, with fixed seeds and convergence checks.
+
+Random effects are sampled non-centred: delta = mean + sd * L z, where L L' is gemtc's
+multi-arm correlation (1 on the diagonal, 1/2 off it). L is lower triangular, so a study
+with fewer arms than the widest one uses exactly the leading block it needs; the padding
+draws of z have no likelihood and are not reported.
+"""
+
+from dataclasses import dataclass
+
+import jax
+import jax.numpy as jnp
+import numpy as np
+import numpyro
+import numpyro.distributions as dist
+from numpy.typing import NDArray
+from numpyro.diagnostics import effective_sample_size, split_gelman_rubin
+from numpyro.infer import MCMC, NUTS
+
+from meta_project.stats._gemtc import Design, re_prior_sd
+from meta_project.stats._types import Effects, ParameterConvergence, SamplerSettings
+
+# Double precision, so results do not hinge on float32 rounding.
+numpyro.enable_x64()
+
+
+@dataclass(frozen=True)
+class Posterior:
+    """Draws of the contrast parameters, and of the heterogeneity SD under random effects."""
+
+    theta: NDArray[np.float64]  # (chains, draws, parameters)
+    sd: NDArray[np.float64] | None  # (chains, draws)
+
+
+def sample(
+    design: Design, effects: Effects, scale: float, seed: int, sampler: SamplerSettings
+) -> Posterior:
+    kernel = NUTS(_model)
+    mcmc = MCMC(
+        kernel,
+        num_warmup=sampler.warmup,
+        num_samples=sampler.draws,
+        num_chains=sampler.chains,
+        chain_method="vectorized",
+        progress_bar=False,
+    )
+    mcmc.run(
+        jax.random.PRNGKey(seed),
+        events=jnp.asarray(design.events),
+        totals=jnp.asarray(design.totals),
+        observed=jnp.asarray(design.observed),
+        contrast=jnp.asarray(design.contrast),
+        prior_sd=re_prior_sd(scale),
+        om_scale=scale,
+        random=effects == "random",
+    )
+    draws = mcmc.get_samples(group_by_chain=True)
+    return Posterior(
+        theta=np.asarray(draws["theta"], dtype=np.float64),
+        sd=np.asarray(draws["sd"], dtype=np.float64) if effects == "random" else None,
+    )
+
+
+def convergence(name: str, draws: NDArray[np.float64]) -> ParameterConvergence:
+    """Split R-hat and effective sample size of one parameter's (chains, draws) array."""
+    return ParameterConvergence(
+        name=name,
+        rhat=float(split_gelman_rubin(draws)),
+        ess=float(effective_sample_size(draws)),
+    )
+
+
+def _model(
+    events: jax.Array,
+    totals: jax.Array,
+    observed: jax.Array,
+    contrast: jax.Array,
+    prior_sd: float,
+    om_scale: float,
+    random: bool,
+) -> None:
+    studies, max_arms, parameters = contrast.shape
+    theta = numpyro.sample("theta", dist.Normal(0.0, prior_sd).expand([parameters]).to_event(1))
+    mu = numpyro.sample("mu", dist.Normal(0.0, prior_sd).expand([studies]).to_event(1))
+    mean = contrast @ theta  # (studies, max_arms); arm 0 is 0
+    if random:
+        sd = numpyro.sample("sd", dist.Uniform(0.0, om_scale))
+        z = numpyro.sample("z", dist.Normal(0.0, 1.0).expand([studies, max_arms - 1]).to_event(2))
+        delta = mean[:, 1:] + sd * z @ _multi_arm_cholesky(max_arms - 1).T
+        mean = jnp.concatenate([jnp.zeros((studies, 1)), delta], axis=1)
+    logits = mu[:, None] + mean
+    with numpyro.handlers.mask(mask=observed):
+        numpyro.sample("r", dist.Binomial(total_count=totals, logits=logits), obs=events)
+
+
+def _multi_arm_cholesky(size: int) -> jax.Array:
+    correlation = 0.5 * (jnp.eye(size) + jnp.ones((size, size)))
+    factor: jax.Array = jnp.linalg.cholesky(correlation)
+    return factor

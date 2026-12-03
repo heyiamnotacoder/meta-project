@@ -149,6 +149,7 @@ def test_consistency_diagnostics_match_netmeta(
         assert split.p_value == pytest.approx(want["p_value"], abs=TOLERANCE)
     assert len(ours) == len(expected)
 
+    assert isinstance(network_fit.diagnostics, FrequentistDiagnostics)
     test = network_fit.diagnostics.design_by_treatment
     want_test = reference[effects]["design_by_treatment"]
     assert test is not None
@@ -191,6 +192,7 @@ def test_a_lone_multi_arm_trial_gives_its_own_effects_without_double_counting() 
         log_or, se = _log_or((events, 100 - events), (10, 90))
         assert effect.log_estimate == pytest.approx(log_or, abs=1e-9)
         assert effect.standard_error == pytest.approx(se, abs=1e-9)
+    assert isinstance(network_fit.diagnostics, FrequentistDiagnostics)
     assert network_fit.diagnostics.df == 0
     assert network_fit.diagnostics.i2 is None
 

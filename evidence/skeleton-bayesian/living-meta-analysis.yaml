@@ -1,0 +1,24 @@
+# A tiny, made-up Living Meta-analysis that exercises the Bayesian engine end to end.
+# None of these drugs or trials exist. It has a three-arm trial and a zero-event arm,
+# which the gemtc-style binomial model fits without any continuity correction.
+id: skeleton-bayesian
+title: Bayesian skeleton (made-up data)
+condition: Demonstration condition (fictional)
+framework: bayesian
+model:
+  effects: random
+  seed: 20261203
+reference_treatment: placebo
+treatments:
+  - id: placebo
+    name: Placebo
+  - id: gammadrug
+    name: Gammadrug 5 mg
+  - id: deltadrug
+    name: Deltadrug 40 mg
+outcomes:
+  - id: responder
+    name: Treatment response
+    kind: binary
+    effect_measure: OR
+    better: higher

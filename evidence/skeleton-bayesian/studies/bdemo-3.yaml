@@ -1,0 +1,6 @@
+id: BDEMO-3
+label: Bayesian demo trial 3 (fictional)
+outcomes:
+  responder:
+    - {treatment: placebo, events: 12, total: 110}
+    - {treatment: deltadrug, events: 30, total: 108}

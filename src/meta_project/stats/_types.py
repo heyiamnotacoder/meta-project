@@ -1,7 +1,8 @@
 """Inputs and outputs of the `stats` interface (ADR-0002, ADR-0003).
 
 The outputs are engine-neutral: the frequentist and Bayesian engines both fill a
-`NetworkFit`. Only `diagnostics` differs by engine.
+`NetworkFit`. Only `diagnostics` differs by engine. For the Bayesian engine, estimates are
+posterior medians and intervals are 95% credible intervals.
 """
 
 from dataclasses import dataclass
@@ -56,8 +57,33 @@ class FrequentistModel:
     effects: Effects
 
 
-# Every model specification `fit` accepts. The Bayesian engine (#8) adds its own here.
-ModelSpec = FrequentistModel
+@dataclass(frozen=True)
+class SamplerSettings:
+    """MCMC run length: `chains` chains, each `warmup` tuning draws then `draws` kept draws.
+
+    A run that has not converged is repeated with twice the draws, up to `max_draws`.
+    """
+
+    chains: int = 4
+    warmup: int = 1000
+    draws: int = 2500
+    max_draws: int = 20000
+
+
+@dataclass(frozen=True)
+class BayesianModel:
+    """Bayesian NMA matching R `gemtc`: binomial likelihood, logit link, gemtc's priors.
+
+    `seed` fixes the random numbers, so a re-run gives identical output (ADR-0002).
+    """
+
+    effects: Effects
+    seed: int
+    sampler: SamplerSettings = SamplerSettings()
+
+
+ModelSpec = FrequentistModel | BayesianModel
+"""Every model specification `fit` accepts; its type picks the engine."""
 
 
 @dataclass(frozen=True)
@@ -137,7 +163,74 @@ class FrequentistDiagnostics:
     """For the fitted model's effects; None when no two designs can disagree (df 0)."""
 
 
-Diagnostics = FrequentistDiagnostics
+MAX_RHAT = 1.01
+MIN_ESS = 1000
+"""Convergence thresholds every reported Bayesian parameter must meet (spec #1)."""
+
+
+@dataclass(frozen=True)
+class ParameterConvergence:
+    """One sampled parameter's split R-hat and effective sample size."""
+
+    name: str
+    rhat: float
+    ess: float
+
+    @property
+    def converged(self) -> bool:
+        return self.rhat < MAX_RHAT and self.ess > MIN_ESS
+
+
+@dataclass(frozen=True)
+class MonteCarloError:
+    """Monte Carlo standard errors of one Treatment's median and 95% CrI bounds vs reference."""
+
+    treatment: str
+    estimate: float
+    lower: float
+    upper: float
+
+
+@dataclass(frozen=True)
+class BayesianDiagnostics:
+    seed: int
+    sampler: SamplerSettings
+    om_scale: float
+    """gemtc's outcome-measure scale, which sets the vague priors."""
+    convergence: tuple[ParameterConvergence, ...]
+    """Every reported parameter of the consistency model and of each node-split model."""
+    monte_carlo_error: tuple[MonteCarloError, ...]
+
+    @property
+    def max_rhat(self) -> float:
+        return max(p.rhat for p in self.convergence)
+
+    @property
+    def min_ess(self) -> float:
+        return min(p.ess for p in self.convergence)
+
+
+class NotConvergedError(RuntimeError):
+    """A Bayesian run did not converge, so no estimates are produced (spec #1)."""
+
+    def __init__(self, model: str, convergence: tuple[ParameterConvergence, ...]) -> None:
+        failing = ", ".join(
+            f"{p.name} (R-hat {p.rhat:.3f}, effective sample size {p.ess:.0f})"
+            for p in convergence
+            if not p.converged
+        )
+        super().__init__(
+            f"{model} did not converge (needs R-hat < {MAX_RHAT} and effective sample size "
+            f"> {MIN_ESS}): {failing}"
+        )
+        self.convergence = convergence
+
+    @property
+    def min_ess(self) -> float:
+        return min(p.ess for p in self.convergence)
+
+
+Diagnostics = FrequentistDiagnostics | BayesianDiagnostics
 
 NotPooledReason = Literal[
     "not-connected", "fewer-than-two-arms", "no-events-in-any-arm", "no-events-in-two-arms"

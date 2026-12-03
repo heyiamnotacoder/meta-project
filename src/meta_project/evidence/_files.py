@@ -15,11 +15,14 @@ import yaml
 
 from meta_project.evidence._ledger import LEDGER_FILE, read_ledger
 from meta_project.evidence._types import (
+    Analysis,
     ArmCount,
+    BayesianAnalysis,
     Direction,
     Effects,
     EvidenceError,
     EvidenceState,
+    FrequentistAnalysis,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
     Outcome,
@@ -70,8 +73,7 @@ def _read_yaml(path: Path) -> dict[str, Any]:
 
 
 def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
-    framework = _one_of(data["framework"], ("frequentist",), "framework")
-    effects = _one_of(data["model"]["effects"], ("common", "random"), "model.effects")
+    analysis = _parse_analysis(data["framework"], data["model"])
     treatments = tuple(Treatment(id=str(t["id"]), name=str(t["name"])) for t in data["treatments"])
     outcomes = tuple(
         Outcome(
@@ -98,14 +100,27 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         id=str(data["id"]),
         title=str(data["title"]),
         condition=str(data["condition"]),
-        framework=cast(Literal["frequentist"], framework),
-        effects=cast(Effects, effects),
+        analysis=analysis,
         reference_treatment=reference,
         treatments=treatments,
         outcomes=outcomes,
         eligibility_rule=None if eligibility_rule is None else str(eligibility_rule).strip(),
         search=search,
     )
+
+
+def _parse_analysis(framework: Any, model: dict[str, Any]) -> Analysis:
+    effects = cast(Effects, _one_of(model["effects"], ("common", "random"), "model.effects"))
+    match _one_of(framework, ("frequentist", "bayesian"), "framework"):
+        case "bayesian":
+            seed = model.get("seed")
+            if not isinstance(seed, int) or isinstance(seed, bool):
+                raise EvidenceError("model.seed: a Bayesian analysis needs an integer seed")
+            return BayesianAnalysis(effects=effects, seed=seed)
+        case _:
+            if "seed" in model:
+                raise EvidenceError("model.seed: only a Bayesian analysis takes a seed")
+            return FrequentistAnalysis(effects=effects)
 
 
 def _parse_search(data: dict[str, Any]) -> SearchStrategy:

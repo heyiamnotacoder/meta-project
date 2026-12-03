@@ -30,6 +30,33 @@ class Outcome:
 
 
 @dataclass(frozen=True)
+class FrequentistAnalysis:
+    """Analysed like a frequentist Seed (`netmeta`-style)."""
+
+    effects: Effects
+
+    @property
+    def framework(self) -> Literal["frequentist"]:
+        return "frequentist"
+
+
+@dataclass(frozen=True)
+class BayesianAnalysis:
+    """Analysed like a Bayesian Seed (`gemtc`), with a fixed random seed (ADR-0002)."""
+
+    effects: Effects
+    seed: int
+
+    @property
+    def framework(self) -> Literal["bayesian"]:
+        return "bayesian"
+
+
+Analysis = FrequentistAnalysis | BayesianAnalysis
+"""The statistical framework and model a Living Meta-analysis copies from its Seed."""
+
+
+@dataclass(frozen=True)
 class SearchStrategy:
     """The saved database queries of one Living Meta-analysis, one per searched source."""
 
@@ -46,8 +73,7 @@ class LivingMetaAnalysisDefinition:
     id: str
     title: str
     condition: str
-    framework: Literal["frequentist"]
-    effects: Effects
+    analysis: Analysis
     reference_treatment: str
     treatments: tuple[Treatment, ...]
     outcomes: tuple[Outcome, ...]
@@ -55,6 +81,14 @@ class LivingMetaAnalysisDefinition:
     """What a study must be to be included. Required once there is a Search Strategy."""
     search: SearchStrategy | None = None
     """None until the Living Meta-analysis is searched daily."""
+
+    @property
+    def framework(self) -> Literal["frequentist", "bayesian"]:
+        return self.analysis.framework
+
+    @property
+    def effects(self) -> Effects:
+        return self.analysis.effects
 
     def treatment(self, treatment_id: str) -> Treatment:
         return next(t for t in self.treatments if t.id == treatment_id)

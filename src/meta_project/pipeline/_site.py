@@ -6,7 +6,15 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from meta_project import stats
-from meta_project.evidence import EvidenceState, EvidenceStore, IncludedStudy, Outcome
+from meta_project.evidence import (
+    Analysis,
+    BayesianAnalysis,
+    EvidenceState,
+    EvidenceStore,
+    FrequentistAnalysis,
+    IncludedStudy,
+    Outcome,
+)
 from meta_project.reporting import (
     AnalysedLivingMetaAnalysis,
     OutcomeAnalysis,
@@ -24,7 +32,7 @@ def build_site_data(evidence_root: Path, out_dir: Path) -> Path:
 
 def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
     definition = state.definition
-    model = stats.FrequentistModel(effects=definition.effects)
+    model = _model(definition.analysis)
     outcomes = []
     for outcome in definition.outcomes:
         studies = state.studies_reporting(outcome.id)
@@ -35,6 +43,15 @@ def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
         outcomes=tuple(outcomes),
         screening_ledger=state.screening_ledger,
     )
+
+
+def _model(analysis: Analysis) -> stats.ModelSpec:
+    """The Seed's statistical framework (ADR-0002) as a `stats` model specification."""
+    match analysis:
+        case BayesianAnalysis(effects=effects, seed=seed):
+            return stats.BayesianModel(effects=effects, seed=seed)
+        case FrequentistAnalysis(effects=effects):
+            return stats.FrequentistModel(effects=effects)
 
 
 def _network(
