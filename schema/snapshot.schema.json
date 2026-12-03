@@ -110,7 +110,8 @@
         "estimates",
         "network",
         "league",
-        "ranking"
+        "ranking",
+        "notPooled"
       ],
       "properties": {
         "id": { "type": "string", "minLength": 1 },
@@ -120,15 +121,18 @@
           "description": "Kind of 95% interval: confidence (frequentist) or credible (Bayesian).",
           "enum": ["confidence", "credible"]
         },
-        "model": { "$ref": "#/$defs/Model" },
+        "model": {
+          "description": "Null while no study connects to the reference, so nothing is estimated yet.",
+          "oneOf": [{ "$ref": "#/$defs/Model" }, { "type": "null" }]
+        },
         "studyCount": {
-          "description": "Studies pooled in the estimates. Studies that report the Outcome but cannot be pooled are not counted.",
+          "description": "Studies pooled in the estimates. Studies that report the Outcome but cannot be pooled are not counted; they are in notPooled.",
           "type": "integer",
           "minimum": 0
         },
         "reference": { "$ref": "#/$defs/Treatment" },
         "estimates": {
-          "description": "Each Treatment vs the reference, on the ratio scale.",
+          "description": "Each Treatment vs the reference, on the ratio scale. Empty while model is null.",
           "type": "array",
           "items": { "$ref": "#/$defs/Estimate" }
         },
@@ -138,7 +142,48 @@
           "type": "array",
           "items": { "$ref": "#/$defs/Comparison" }
         },
-        "ranking": { "$ref": "#/$defs/Ranking" }
+        "ranking": {
+          "description": "Null while no study connects to the reference, so nothing is estimated yet.",
+          "oneOf": [{ "$ref": "#/$defs/Ranking" }, { "type": "null" }]
+        },
+        "notPooled": {
+          "description": "Included Studies that report this Outcome but add nothing to its estimates, with the reason.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/NotPooledStudy" }
+        }
+      }
+    },
+    "NotPooledStudy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["study", "reason", "reasonLabel", "detail"],
+      "properties": {
+        "study": { "$ref": "#/$defs/Study" },
+        "reason": {
+          "enum": [
+            "not-connected",
+            "data-not-extractable",
+            "unusable-design",
+            "fewer-than-two-arms",
+            "no-events-in-any-arm",
+            "no-events-in-two-arms"
+          ]
+        },
+        "reasonLabel": { "type": "string", "minLength": 1 },
+        "detail": {
+          "description": "One sentence on this study's case, when there is more to say than the reason.",
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "Study": {
+      "description": "An Included Study.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 }
       }
     },
     "Model": {

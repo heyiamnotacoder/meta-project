@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from meta_project.stats._types import (
     BinaryNetwork,
     BinaryStudy,
+    NoConnectedEvidenceError,
     NotPooled,
     NotPooledReason,
     UnsupportedNetworkError,
@@ -33,7 +34,8 @@ class PooledNetwork:
 
 
 def pooled_network(network: BinaryNetwork, engine_rule: StudyRule | None = None) -> PooledNetwork:
-    """Keep the studies an engine can pool, or raise `UnsupportedNetworkError`.
+    """Keep the studies an engine can pool, or raise `UnsupportedNetworkError`
+    (`NoConnectedEvidenceError` when no poolable study includes the reference).
 
     Applied in order: at least two arms, then `engine_rule`, then connection to the
     reference through the remaining studies.
@@ -49,26 +51,26 @@ def pooled_network(network: BinaryNetwork, engine_rule: StudyRule | None = None)
             reasons[study.study_id] = reason
 
     reached = _reachable(network.reference, candidates)
-    if reached == {network.reference}:
-        raise UnsupportedNetworkError(
-            f"no poolable study includes the reference Treatment {network.reference!r}"
-        )
     pooled = []
     for study in candidates:
         if study.arms[0].treatment in reached:
             pooled.append(study)
         else:
             reasons[study.study_id] = "not-connected"
+    not_pooled = tuple(
+        NotPooled(s.study_id, reasons[s.study_id]) for s in network.studies if s.study_id in reasons
+    )
+    if not pooled:
+        raise NoConnectedEvidenceError(
+            f"no poolable study includes the reference Treatment {network.reference!r}",
+            not_pooled,
+        )
 
     return PooledNetwork(
         reference=network.reference,
         treatments=(network.reference, *sorted(reached - {network.reference})),
         studies=tuple(pooled),
-        not_pooled=tuple(
-            NotPooled(s.study_id, reasons[s.study_id])
-            for s in network.studies
-            if s.study_id in reasons
-        ),
+        not_pooled=not_pooled,
     )
 
 

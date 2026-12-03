@@ -47,6 +47,10 @@ _Avoid_: model version, prompt version (alone)
 A trial that meets a Living Meta-analysis's eligibility rule. It contributes to every Outcome it reports data for, and to no others.
 _Avoid_: added study, new RCT (once included)
 
+**Included but not pooled**:
+An Included Study that reports an Outcome but adds nothing to its pooled estimate, listed on the site with the reason: reported but data not extractable, an unusable design, or not connected to the network (it joins once a linking trial arrives).
+_Avoid_: excluded (it is still an Included Study), dropped
+
 **Registry Result**:
 Trial results posted on a trial registry (e.g. ClinicalTrials.gov) before any journal publication. It counts as evidence and is replaced by the journal publication, matched on registry ID, once that appears. Preprints are never evidence.
 _Avoid_: unpublished data, grey literature

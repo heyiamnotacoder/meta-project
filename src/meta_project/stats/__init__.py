@@ -22,6 +22,7 @@ from meta_project.stats._types import (
     LogInterval,
     ModelSpec,
     NetworkFit,
+    NoConnectedEvidenceError,
     NodeSplit,
     NotPooled,
     NotPooledReason,
@@ -45,6 +46,7 @@ __all__ = [
     "LogInterval",
     "ModelSpec",
     "NetworkFit",
+    "NoConnectedEvidenceError",
     "NodeSplit",
     "NotPooled",
     "NotPooledReason",
@@ -58,6 +60,9 @@ __all__ = [
 
 def fit(network: BinaryNetwork, model: ModelSpec) -> NetworkFit:
     """Fit `network` with `model`, or raise `UnsupportedNetworkError`.
+
+    `NoConnectedEvidenceError` (a subclass) means no poolable study includes the
+    reference yet; it lists every study and why it was not pooled.
 
     Studies that cannot be pooled (fewer than two arms, not connected to the reference,
     or engine-specific reasons) are left out and listed in `NetworkFit.not_pooled`.
