@@ -1,0 +1,113 @@
+"""Plain-text (YAML) evidence files (ADR-0001). Nothing outside `evidence` reads them.
+
+Layout of one Living Meta-analysis:
+
+    <root>/<id>/living-meta-analysis.yaml   the definition
+    <root>/<id>/studies/<study>.yaml        one file per Included Study
+"""
+
+from pathlib import Path
+from typing import Any, Literal, cast
+
+import yaml
+
+from meta_project.evidence._types import (
+    ArmCount,
+    EvidenceError,
+    EvidenceState,
+    IncludedStudy,
+    LivingMetaAnalysis,
+    Outcome,
+    Treatment,
+)
+
+DEFINITION_FILE = "living-meta-analysis.yaml"
+STUDIES_DIR = "studies"
+
+
+def list_ids(root: Path) -> tuple[str, ...]:
+    return tuple(sorted(p.parent.name for p in root.glob(f"*/{DEFINITION_FILE}")))
+
+
+def read_state(root: Path, lma_id: str) -> EvidenceState:
+    folder = root / lma_id
+    try:
+        return _read_state(folder, lma_id)
+    except (KeyError, TypeError, ValueError) as error:
+        if isinstance(error, EvidenceError):
+            raise
+        raise EvidenceError(f"{folder}: malformed evidence ({error!r})") from error
+
+
+def _read_state(folder: Path, lma_id: str) -> EvidenceState:
+    definition = _parse_definition(_read_yaml(folder / DEFINITION_FILE))
+    if definition.id != lma_id:
+        raise EvidenceError(f"{folder}: id {definition.id!r} does not match its folder")
+    studies = tuple(
+        _parse_study(_read_yaml(path), definition, path)
+        for path in sorted((folder / STUDIES_DIR).glob("*.yaml"))
+    )
+    return EvidenceState(definition=definition, studies=studies)
+
+
+def _read_yaml(path: Path) -> dict[str, Any]:
+    if not path.is_file():
+        raise EvidenceError(f"missing evidence file: {path}")
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise EvidenceError(f"{path}: expected a mapping at the top level")
+    return data
+
+
+def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysis:
+    framework = _one_of(data["framework"], ("frequentist",), "framework")
+    effects = _one_of(data["model"]["effects"], ("common", "random"), "model.effects")
+    treatments = tuple(Treatment(id=str(t["id"]), name=str(t["name"])) for t in data["treatments"])
+    outcomes = tuple(
+        Outcome(
+            id=str(o["id"]),
+            name=str(o["name"]),
+            kind=cast(Literal["binary"], _one_of(o["kind"], ("binary",), "outcome kind")),
+            effect_measure=cast(Literal["OR"], _one_of(o["effect_measure"], ("OR",), "measure")),
+        )
+        for o in data["outcomes"]
+    )
+    reference = str(data["reference_treatment"])
+    if reference not in {t.id for t in treatments}:
+        raise EvidenceError(f"reference treatment {reference!r} is not a Treatment")
+    return LivingMetaAnalysis(
+        id=str(data["id"]),
+        title=str(data["title"]),
+        condition=str(data["condition"]),
+        framework=cast(Literal["frequentist"], framework),
+        effects=cast(Literal["common", "random"], effects),
+        reference_treatment=reference,
+        treatments=treatments,
+        outcomes=outcomes,
+    )
+
+
+def _parse_study(data: dict[str, Any], definition: LivingMetaAnalysis, path: Path) -> IncludedStudy:
+    treatment_ids = {t.id for t in definition.treatments}
+    outcome_ids = {o.id for o in definition.outcomes}
+    outcomes: dict[str, tuple[ArmCount, ...]] = {}
+    for outcome_id, arms in data["outcomes"].items():
+        if outcome_id not in outcome_ids:
+            raise EvidenceError(f"{path}: unknown Outcome {outcome_id!r}")
+        counts = tuple(
+            ArmCount(treatment=str(a["treatment"]), events=int(a["events"]), total=int(a["total"]))
+            for a in arms
+        )
+        for arm in counts:
+            if arm.treatment not in treatment_ids:
+                raise EvidenceError(f"{path}: unknown Treatment {arm.treatment!r}")
+            if not 0 <= arm.events <= arm.total:
+                raise EvidenceError(f"{path}: events must be between 0 and total")
+        outcomes[str(outcome_id)] = counts
+    return IncludedStudy(id=str(data["id"]), label=str(data["label"]), outcomes=outcomes)
+
+
+def _one_of(value: object, allowed: tuple[str, ...], field: str) -> str:
+    if value not in allowed:
+        raise EvidenceError(f"{field} must be one of {allowed}, got {value!r}")
+    return str(value)

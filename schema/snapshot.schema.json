@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/heyiamnotacoder/meta-project/schema/snapshot.schema.json",
+  "title": "SiteSnapshot",
+  "description": "Everything the site shows, produced by `reporting`. The site reads nothing else.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "livingMetaAnalyses"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "livingMetaAnalyses": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/LivingMetaAnalysis" }
+    }
+  },
+  "$defs": {
+    "LivingMetaAnalysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "condition", "framework", "outcomes"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "condition": { "type": "string", "minLength": 1 },
+        "framework": { "enum": ["frequentist", "bayesian"] },
+        "outcomes": { "type": "array", "items": { "$ref": "#/$defs/Outcome" } }
+      }
+    },
+    "Outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "effectMeasure",
+        "interval",
+        "model",
+        "studyCount",
+        "reference",
+        "estimates"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "effectMeasure": { "enum": ["OR"] },
+        "interval": {
+          "description": "Kind of 95% interval: confidence (frequentist) or credible (Bayesian).",
+          "enum": ["confidence", "credible"]
+        },
+        "model": { "$ref": "#/$defs/Model" },
+        "studyCount": { "type": "integer", "minimum": 0 },
+        "reference": { "$ref": "#/$defs/Treatment" },
+        "estimates": {
+          "description": "Each Treatment vs the reference, on the ratio scale.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/Estimate" }
+        }
+      }
+    },
+    "Model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["effects", "tau2"],
+      "properties": {
+        "effects": { "enum": ["common", "random"] },
+        "tau2": { "type": "number", "minimum": 0 }
+      }
+    },
+    "Treatment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 }
+      }
+    },
+    "Estimate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["treatment", "estimate", "lower", "upper"],
+      "properties": {
+        "treatment": { "$ref": "#/$defs/Treatment" },
+        "estimate": { "type": "number", "exclusiveMinimum": 0 },
+        "lower": { "type": "number", "exclusiveMinimum": 0 },
+        "upper": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    }
+  }
+}

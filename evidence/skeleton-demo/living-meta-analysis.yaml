@@ -1,0 +1,21 @@
+# A tiny, made-up Living Meta-analysis used by the walking skeleton.
+# None of these drugs or trials exist.
+id: skeleton-demo
+title: Skeleton demo (made-up data)
+condition: Demonstration condition (fictional)
+framework: frequentist
+model:
+  effects: random
+reference_treatment: placebo
+treatments:
+  - id: placebo
+    name: Placebo
+  - id: alfadrug
+    name: Alfadrug 10 mg
+  - id: betadrug
+    name: Betadrug 20 mg
+outcomes:
+  - id: responder
+    name: Treatment response
+    kind: binary
+    effect_measure: OR

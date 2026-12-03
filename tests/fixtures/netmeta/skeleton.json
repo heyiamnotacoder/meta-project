@@ -1,0 +1,89 @@
+{
+  "source": "R 4.3.3, netmeta 3.7.0",
+  "arms": [
+    {
+      "study": "DEMO-1",
+      "treatment": "placebo",
+      "events": 10,
+      "total": 100
+    },
+    {
+      "study": "DEMO-1",
+      "treatment": "alfadrug",
+      "events": 14,
+      "total": 100
+    },
+    {
+      "study": "DEMO-2",
+      "treatment": "placebo",
+      "events": 12,
+      "total": 120
+    },
+    {
+      "study": "DEMO-2",
+      "treatment": "alfadrug",
+      "events": 48,
+      "total": 118
+    },
+    {
+      "study": "DEMO-3",
+      "treatment": "placebo",
+      "events": 8,
+      "total": 90
+    },
+    {
+      "study": "DEMO-3",
+      "treatment": "betadrug",
+      "events": 18,
+      "total": 92
+    },
+    {
+      "study": "DEMO-4",
+      "treatment": "alfadrug",
+      "events": 28,
+      "total": 105
+    },
+    {
+      "study": "DEMO-4",
+      "treatment": "betadrug",
+      "events": 22,
+      "total": 100
+    }
+  ],
+  "reference": "placebo",
+  "Q": 6.44136199749237,
+  "df": 2,
+  "tau2": 0.350437173817987,
+  "common": [
+    {
+      "treatment": "alfadrug",
+      "log_or": 1.23324559671866,
+      "se": 0.248661109230488,
+      "lower": 0.745878778271124,
+      "upper": 1.7206124151662
+    },
+    {
+      "treatment": "betadrug",
+      "log_or": 0.956778195102686,
+      "se": 0.31185410005498,
+      "lower": 0.345555390563775,
+      "upper": 1.5680009996416
+    }
+  ],
+  "random": [
+    {
+      "treatment": "alfadrug",
+      "log_or": 1.1516645051408,
+      "se": 0.451124902064109,
+      "lower": 0.26747594456599,
+      "upper": 2.03585306571561
+    },
+    {
+      "treatment": "betadrug",
+      "log_or": 0.904809177959628,
+      "se": 0.55895189464258,
+      "lower": -0.190716404630255,
+      "upper": 2.00033476054951
+    }
+  ]
+}
