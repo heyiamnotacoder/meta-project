@@ -16,7 +16,7 @@ Paste-ready text for the fields specific to the **topical** pilot. Paste the fie
 
 ### Rationale for the review
 
-> Topical anti-inflammatory treatments are the mainstay of eczema treatment, and new topical drug classes keep arriving (JAK inhibitors, PDE-4 inhibitors, aryl hydrocarbon receptor activators). The most complete comparison, a Cochrane network meta-analysis of 291 trials (Lax et al. 2024), searched to June 2023 and is not a living review, so new trials are not reflected in its estimates. Updating it by hand would take months.
+> Topical anti-inflammatory treatments are the mainstay of eczema treatment, and new topical drug classes keep arriving (JAK inhibitors, PDE-4 inhibitors, aryl hydrocarbon receptor activators). The most complete comparison, a Cochrane network meta-analysis of 291 trials (Lax et al. 2024), searched to June 2023 and is not kept up to date, so new trials are not reflected in its estimates. Updating it by hand would take months.
 >
 > This review tests whether a network meta-analysis can be kept current autonomously: new trials are found, screened, extracted and risk-of-bias assessed by software using large language models, and the network is re-analysed, with humans involved only for pre-specified dilemmas (Escalations). It starts from the Cochrane NMA, keeps its eligibility criteria, treatment definitions, outcomes and frequentist model, and reproduces its published results before any new evidence is added. It is the frequentist companion to a Bayesian pilot (systemic treatments for atopic dermatitis), so the autonomous method is tested in both statistical frameworks.
 
@@ -79,7 +79,7 @@ The eligibility rule is the Seed's (Lax et al., Cochrane Database of Systematic 
 
 ### Context
 
-> This living review is the topical atopic dermatitis pilot of the Meta Project, a website of autonomously updated living network meta-analyses. Its Seed Meta-analysis is the Cochrane review by Lax et al., "Topical anti-inflammatory treatments for eczema: network meta-analysis" (Cochrane Database Syst Rev 2024;8:CD015064, doi:10.1002/14651858.CD015064.pub2; search 29 June 2023; data in OSF project doi:10.17605/OSF.IO/6UJGA). This is an independent review by a different team. It re-uses the Seed's published data and methods so that its results are directly comparable with the Seed.
+> This Living Meta-analysis is the topical atopic dermatitis pilot of the Meta Project, a website of autonomously updated living network meta-analyses. Its Seed Meta-analysis is the Cochrane review by Lax et al., "Topical anti-inflammatory treatments for eczema: network meta-analysis" (Cochrane Database Syst Rev 2024;8:CD015064, doi:10.1002/14651858.CD015064.pub2; search 29 June 2023; data in OSF project doi:10.17605/OSF.IO/6UJGA). This is an independent review by a different team. It re-uses the Seed's published data and methods so that its results are directly comparable with the Seed.
 
 ---
 
@@ -107,7 +107,7 @@ The outcomes are the Seed's network outcomes. Time point: short-term, 1 to 16 we
 
 ### Review timeline
 
-> Start date: `⟨FILL: the date you submit⟩`. End date: `⟨CONFIRM: suggested 31 December 2028⟩`. This is a living review: it is updated daily for as long as it runs, and the end date marks the end of the planned evaluation period. It will be extended by amendment if the review continues.
+> Start date: `⟨FILL: the date you submit⟩`. End date: `⟨CONFIRM: suggested 31 December 2028⟩`. This is a living network meta-analysis: it is updated daily for as long as it runs, and the end date marks the end of the planned evaluation period. It will be extended by amendment if the review continues.
 
 ---
 
@@ -123,13 +123,13 @@ The outcomes are the Seed's network outcomes. Time point: short-term, 1 to 16 we
 
 ### Strategy for data synthesis
 
-> Each outcome is analysed by random-effects network meta-analysis in the Seed's statistical framework: a frequentist, contrast-based multivariate meta-analysis estimated by restricted maximum likelihood, as in Stata's `network`/`mvmeta` commands used by the Seed, with a common heterogeneity variance across comparisons. It is reimplemented in Python and checked against the Seed's published results. Binary outcomes use odds ratios with a 0.5 continuity correction for studies with zero events in some but not all arms (studies with no events in any arm are excluded from that analysis). Continuous outcomes use standardised mean differences of end-of-treatment scores where instruments differ, re-expressed on the POEM or EASI scale. Within-participant trials use paired data with the Seed's correlation assumption. Results are reported as odds ratios or SMDs with 95% confidence intervals for every pair of treatments (league table), and treatments are ranked by SUCRA. Heterogeneity is reported as tau.
+> Each outcome is analysed by random-effects network meta-analysis in the Seed's statistical framework: a frequentist, contrast-based multivariate meta-analysis estimated by restricted maximum likelihood, as in Stata's `network`/`mvmeta` commands used by the Seed, with a common heterogeneity variance across comparisons. It is reimplemented in Python and checked against the Seed's published results. Binary outcomes use odds ratios with a 0.5 continuity correction for studies with zero events in some but not all arms (studies with no events in any arm are excluded from that analysis). Continuous outcomes use standardised mean differences of end-of-treatment scores where instruments differ, re-expressed on the POEM or EASI scale. Within-participant trials use paired data with the Seed's correlation assumption. Results are reported as odds ratios or SMDs with 95% confidence intervals for every pair of treatments (league table), and treatments are ranked by SUCRA. Heterogeneity is reported as tau for each network, and as I² for each pairwise comparison.
 >
 > Before any new evidence is added, the Seed's published results are reproduced from its own dataset (Seed Reproduction). The tolerance is ±0.01 on the ratio scale for each pooled estimate and confidence interval bound, and ±2 percentage points for I². Differences that remain are traced to data entry, estimator differences or errors in the Seed, and are published with the review.
 >
-> Every time evidence changes, each affected outcome's network is re-fitted. Network connectivity is re-checked; studies that do not connect are included but not pooled. Consistency is assessed locally by node-splitting (separating indirect from direct evidence) and globally by the design-by-treatment interaction model. If an update introduces significant inconsistency (node-split or global test p < 0.05), the update is held and raised to a human reviewer. If an update moves any treatment-versus-placebo confidence interval across the null, reverses the direction of an effect, or changes the top-ranked treatment (a Conclusion Flip), it is published with a visible "pending human check" marker.
+> Every time evidence changes, each affected outcome's network is re-fitted. Network connectivity is re-checked; studies that do not connect are included but not pooled. Consistency is assessed locally by node-splitting (separating indirect from direct evidence) and globally by the design-by-treatment interaction model. If an update introduces significant inconsistency (a node-split p < 0.05, or a significant global design-by-treatment test), the update is held and raised to a human reviewer. If an update moves any treatment-versus-placebo confidence interval across the null, reverses the direction of an effect, or changes the top-ranked treatment (a Conclusion Flip), it is published with a visible "pending human check" marker.
 >
-> Each update is published as a new dated, citable version with an Update Note. Its facts (the study added, the outcomes it entered, and how each estimate and ranking moved) are generated by code from the difference between versions. A language model writes 2 to 3 sentences of prose limited to those facts.
+> Each update is published as a new dated, citable version with an Update Note. Its facts (the Included Study added, the outcomes it entered, and how each estimate and ranking moved) are generated by code from the difference between versions. A language model writes 2 to 3 sentences of prose limited to those facts.
 >
 > Sensitivity analysis: the Seed's class-level analysis (topical corticosteroids as mild/moderate and potent/very potent; calcineurin inhibitors as mild and potent; one node per other drug class). Where data are insufficient for a network, results are described narratively.
 
@@ -145,7 +145,7 @@ The outcomes are the Seed's network outcomes. Time point: short-term, 1 to 16 we
 
 PROSPERO may flag other topical eczema NMAs. Reason to give:
 
-> This review deliberately re-uses the eligibility criteria, treatment definitions, outcomes and statistical model of the Cochrane NMA by Lax et al. 2024 (CD015064), starting from its published data, so that its results stay comparable with it. It is distinct in being a living review maintained by a fully automated pipeline (machine screening, extraction and risk of bias assessment, with humans only for pre-specified Escalations), run by an independent team, with the methodological aim of testing autonomous updating.
+> This review deliberately re-uses the eligibility criteria, treatment definitions, outcomes and statistical model of the Cochrane NMA by Lax et al. 2024 (CD015064), starting from its published data, so that its results stay comparable with it. It is distinct in being a living network meta-analysis maintained by a fully automated pipeline (machine screening, extraction and risk of bias assessment, with humans only for pre-specified Escalations), run by an independent team, with the methodological aim of testing autonomous updating.
 
 ### Details of any existing review of the same topic by the same authors
 

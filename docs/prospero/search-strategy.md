@@ -1,6 +1,6 @@
 # Search Strategy: atopic dermatitis Living Meta-analyses
 
-This is the Search Strategy for **both** atopic dermatitis pilots of the Meta Project (systemic and topical treatments). Both Living Meta-analyses run the same high-recall search. Which records are eligible for which Living Meta-analysis is decided at screening, against each one's eligibility rule.
+This document describes the Search Strategy of **each** atopic dermatitis pilot of the Meta Project (systemic and topical treatments). Each Living Meta-analysis owns its own Search Strategy; the two are identical apart from the first search window, so they are described together. Both run the same high-recall search. Which records are eligible for which Living Meta-analysis is decided at screening, against each one's eligibility rule.
 
 The search is deliberately broad: atopic dermatitis and a sensitive randomised-trial filter, with no drug terms. New drugs and new drug classes (for example a first-in-class biologic) are therefore found without changing the search. Tested on records added in October 2026, the strings below returned 103 PubMed records, 51 Europe PMC records and 35 ClinicalTrials.gov studies (5 with posted results). That volume is screened automatically.
 

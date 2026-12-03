@@ -7,11 +7,13 @@ Paste-ready drafts for registering both atopic dermatitis pilots on [PROSPERO](h
 | [`systemic-ad.md`](systemic-ad.md) | Fields specific to record 1, systemic AD (Seed: Drucker living NMA, Bayesian) |
 | [`topical-ad.md`](topical-ad.md) | Fields specific to record 2, topical AD (Seed: Cochrane Lax 2024, frequentist) |
 | [`common-fields.md`](common-fields.md) | Fields identical in both records (screening, extraction, RoB, certainty, team, funding) |
-| [`search-strategy.md`](search-strategy.md) | The Search Strategy to upload to both records (also as `search-strategy.pdf`) |
+| [`search-strategy.md`](search-strategy.md) | The two pilots' (identical) Search Strategies, to upload to both records as `search-strategy.pdf` |
+
+After editing `search-strategy.md`, rebuild the PDF: `pandoc search-strategy.md -s --metadata pagetitle="Search Strategy" -o /tmp/ss.html && libreoffice --headless --convert-to pdf --outdir . /tmp/ss.html && mv ss.pdf search-strategy.pdf`.
 
 All text comes from the spec (#1), `GLOSSARY.md`, ADR-0001 to ADR-0003, and the two Seeds' published methods.
 
-## What only you can fill in
+## What to fill in before submitting
 
 Search the drafts for `⟨FILL` and `⟨CONFIRM`:
 
@@ -22,14 +24,15 @@ Search the drafts for `⟨FILL` and `⟨CONFIRM`:
 5. **Country.**
 6. **Dates:** the start date (the day you submit) and an end date for the evaluation period (2028-12-31 is suggested).
 7. **Systemic Seed's exact last search date** (November 2025). The dataset audit (#4) will confirm it; until then, leave the month.
-8. **Full protocol availability:** the suggested wording says it is published at launch.
+8. **Seed Reproduction tolerance for the systemic mean-difference outcomes.** The spec gives a Bayesian tolerance only on the log-OR scale; #10 should set one for EASI, POEM, DLQI and PP-NRS.
+9. **Full protocol availability:** the suggested wording says it is published at launch.
 
 ## When to submit
 
 PROSPERO does not accept a review registered after data extraction has been completed, and the record must state the review's stage truthfully. Seed data entry (#9, #10) is data extraction for this review, even though it re-uses the Seed's published data.
 
-- **Recommended:** submit before Seed data entry finishes, ideally now, using stage **Version A** in `common-fields.md`. The record then shows that the protocol was fixed before any data were handled, which is what reviewers of the paper will check (#1, user story 73).
-- The spec's launch procedure puts registration after Seed Reproduction (step 5). That is still allowed while extraction of new studies has not started, using stage **Version B**, but the registration looks less prospective.
+- **Recommended:** submit before Seed data entry starts (it hasn't yet), using the first stage table in `common-fields.md`. The record then shows that the protocol was fixed before any data were handled, which is what reviewers of the paper will check (#1, user story 73). This moves step 5 of the spec's launch procedure before step 3.
+- The spec's launch procedure puts registration after Seed Reproduction (step 5). That is still allowed while extraction of new studies has not started, using the second stage table, but the registration looks less prospective.
 
 Either way, register before the first daily run (#23): searching and screening for new studies must not start before the PROSPERO record exists.
 

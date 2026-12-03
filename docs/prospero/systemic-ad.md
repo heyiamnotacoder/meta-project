@@ -80,21 +80,21 @@ The eligibility rule is the Seed's (Drucker et al., JAMA Dermatology 2024).
 
 ### Context
 
-> This living review is the systemic atopic dermatitis pilot of the Meta Project, a website of autonomously updated living network meta-analyses. Its Seed Meta-analysis is the living systematic review and network meta-analysis by Drucker et al. (JAMA Dermatology 2024;160(9):936-944, doi:10.1001/jamadermatol.2024.2192; nemolizumab update, Br J Dermatol 2025;193(3):548-552, doi:10.1093/bjd/ljaf166; PROSPERO CRD42018088112), using its public arm-level dataset (searches to November 2025). This is an independent review by a different team. It re-uses the Seed's published data and methods so that its results are directly comparable with the Seed's manual updates.
+> This Living Meta-analysis is the systemic atopic dermatitis pilot of the Meta Project, a website of autonomously updated living network meta-analyses. Its Seed Meta-analysis is the living systematic review and network meta-analysis by Drucker et al. (JAMA Dermatology 2024;160(9):936-944, doi:10.1001/jamadermatol.2024.2192; nemolizumab update, Br J Dermatol 2025;193(3):548-552, doi:10.1093/bjd/ljaf166; PROSPERO CRD42018088112), using its public arm-level dataset (searches to November 2025). This is an independent review by a different team. It re-uses the Seed's published data and methods so that its results are directly comparable with the Seed's manual updates.
 
 ---
 
 ## Outcomes to be analysed
 
-The outcomes are the Seed's. Time point: the Seed's short-term window (8 to 16 weeks of treatment). As in the Seed, trials in adults (including mixed adult and adolescent trials where most participants are adults) and trials in children are analysed in separate networks.
+The outcomes are the Seed's. Time point: the Seed's short-term window (8 to 16 weeks of treatment).
 
 ### Main outcomes
 
-> Change from baseline, as mean difference with 95% credible interval (standardised mean difference where trials use different scales, as in the Seed), after 8 to 16 weeks of treatment, in:
-> 1. clinical signs, prioritising the Eczema Area and Severity Index (EASI);
-> 2. patient-reported symptoms, prioritising the Patient-Oriented Eczema Measure (POEM);
-> 3. itch, prioritising the Peak Pruritus Numerical Rating Scale (PP-NRS);
-> 4. quality of life, prioritising the Dermatology Life Quality Index (DLQI).
+> Change from baseline after 8 to 16 weeks of treatment, as mean difference with 95% credible interval, in:
+> 1. the Eczema Area and Severity Index (EASI);
+> 2. the Patient-Oriented Eczema Measure (POEM);
+> 3. the Dermatology Life Quality Index (DLQI);
+> 4. the Peak Pruritus Numerical Rating Scale (PP-NRS).
 
 ### Additional outcomes
 
@@ -110,7 +110,7 @@ The outcomes are the Seed's. Time point: the Seed's short-term window (8 to 16 w
 
 ### Review timeline
 
-> Start date: `⟨FILL: the date you submit⟩`. End date: `⟨CONFIRM: suggested 31 December 2028⟩`. This is a living review: it is updated daily for as long as it runs, and the end date marks the end of the planned evaluation period. It will be extended by amendment if the review continues.
+> Start date: `⟨FILL: the date you submit⟩`. End date: `⟨CONFIRM: suggested 31 December 2028⟩`. This is a living network meta-analysis: it is updated daily for as long as it runs, and the end date marks the end of the planned evaluation period. It will be extended by amendment if the review continues.
 
 ---
 
@@ -128,11 +128,11 @@ The outcomes are the Seed's. Time point: the Seed's short-term window (8 to 16 w
 
 > Each outcome is analysed by random-effects Bayesian network meta-analysis in the Seed's statistical framework, reimplemented in Python and checked against R `gemtc` (version 1.0-2, as used by the Seed): the same likelihood and link (normal/identity for continuous outcomes, binomial/logit for binary outcomes), arm-level likelihood with study-specific baselines, and the Seed's priors (non-informative priors for continuous outcomes; for binary outcomes a normal prior on the log odds ratios whose 95% range spans 1/30 to 30). Multi-arm trials are modelled with their within-trial correlation. Results are reported as mean differences or odds ratios with 95% credible intervals for every pair of treatments (league table), and treatments are ranked by SUCRA. Analyses use fixed random seeds and are accepted only after convergence (potential scale reduction factor R-hat < 1.01 and effective sample size > 1000 for all reported parameters).
 >
-> Before any new evidence is added, the Seed's published results are reproduced from its own dataset (Seed Reproduction). The tolerance is ±0.02 on the log odds ratio or mean-difference scale for posterior medians and 95% credible interval bounds (or twice the Monte Carlo standard error, if larger), and ±3 percentage points for SUCRA. Differences that remain are traced to data entry, estimator differences or errors in the Seed, and are published with the review.
+> Before any new evidence is added, the Seed's published results are reproduced from its own dataset (Seed Reproduction). The tolerance, once convergence is achieved, is ±0.02 on the log odds ratio scale for each posterior median and 95% credible interval bound (or twice the Monte Carlo standard error, if larger), and ±3 percentage points for SUCRA. `⟨CONFIRM: tolerance for mean-difference outcomes, to be set in Seed Reproduction (#10) before submitting⟩` Differences that remain are traced to data entry, estimator differences or errors in the Seed, and are published with the review.
 >
-> Every time evidence changes, each affected outcome's network is re-fitted. Network connectivity is re-checked; studies that do not connect are included but not pooled. Consistency is assessed by node-splitting for every comparison with both direct and indirect evidence, and by a global design-by-treatment interaction test. If an update introduces significant inconsistency (node-split or global test p < 0.05), the update is held and raised to a human reviewer. If an update moves any treatment-versus-placebo credible interval across the null, reverses the direction of an effect, or changes the top-ranked treatment (a Conclusion Flip), it is published with a visible "pending human check" marker.
+> Every time evidence changes, each affected outcome's network is re-fitted. Network connectivity is re-checked; studies that do not connect are included but not pooled. Consistency is assessed by node-splitting for every comparison with both direct and indirect evidence, and by a global design-by-treatment interaction test. If an update introduces significant inconsistency (a node-split p < 0.05, or a significant global design-by-treatment test), the update is held and raised to a human reviewer. If an update moves any treatment-versus-placebo credible interval across the null, reverses the direction of an effect, or changes the top-ranked treatment (a Conclusion Flip), it is published with a visible "pending human check" marker.
 >
-> Each update is published as a new dated, citable version with an Update Note. Its facts (the study added, the outcomes it entered, and how each estimate and ranking moved) are generated by code from the difference between versions. A language model writes 2 to 3 sentences of prose limited to those facts.
+> Each update is published as a new dated, citable version with an Update Note. Its facts (the Included Study added, the outcomes it entered, and how each estimate and ranking moved) are generated by code from the difference between versions. A language model writes 2 to 3 sentences of prose limited to those facts.
 >
 > Sensitivity analysis: a class-level analysis where the Seed reports one. Where data are insufficient for a network, results are described narratively.
 
