@@ -37,6 +37,12 @@ export interface Outcome {
    * Each Treatment vs the reference, on the ratio scale.
    */
   estimates: Estimate[];
+  network: Network;
+  /**
+   * The league table: every ordered pair of pooled Treatments, on the ratio scale.
+   */
+  league: Comparison[];
+  ranking: Ranking;
 }
 /**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
@@ -45,6 +51,10 @@ export interface Outcome {
 export interface Model {
   effects: "common" | "random";
   tau2: number;
+  /**
+   * I² from 0 to 1 (frequentist); null when there are no degrees of freedom or the engine does not report it.
+   */
+  i2: number | null;
 }
 /**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
@@ -63,4 +73,84 @@ export interface Estimate {
   estimate: number;
   lower: number;
   upper: number;
+}
+/**
+ * What the network diagram draws: every Treatment in the data and every pair compared head-to-head.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "Network".
+ */
+export interface Network {
+  treatments: NetworkTreatment[];
+  comparisons: DirectComparison[];
+}
+/**
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "NetworkTreatment".
+ */
+export interface NetworkTreatment {
+  treatment: Treatment;
+  studyCount: number;
+  participants: number;
+  /**
+   * False when the Treatment is not connected to the reference, so it has no estimates.
+   */
+  pooled: boolean;
+}
+/**
+ * Two Treatments compared head-to-head in at least one study.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "DirectComparison".
+ */
+export interface DirectComparison {
+  /**
+   * Treatment ids, as in Network.treatments.
+   *
+   * @minItems 2
+   * @maxItems 2
+   */
+  treatments: [string, string];
+  studyCount: number;
+}
+/**
+ * Treatment vs versus (Treatment ids, as in Network.treatments).
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "Comparison".
+ */
+export interface Comparison {
+  treatment: string;
+  versus: string;
+  estimate: number;
+  lower: number;
+  upper: number;
+}
+/**
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "Ranking".
+ */
+export interface Ranking {
+  /**
+   * P-score (frequentist) or SUCRA (Bayesian).
+   */
+  method: "P-score" | "SUCRA";
+  /**
+   * Best first.
+   */
+  scores: RankScore[];
+}
+/**
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "RankScore".
+ */
+export interface RankScore {
+  /**
+   * Treatment id, as in Network.treatments.
+   */
+  treatment: string;
+  /**
+   * From 0 (certainly worst) to 1 (certainly best).
+   */
+  score: number;
 }

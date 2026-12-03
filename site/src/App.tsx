@@ -1,12 +1,9 @@
 import { useEffect, useState } from "react";
-import { ForestPlot } from "./components/ForestPlot";
+import { OutcomeSection } from "./components/OutcomeSection";
 import type { LivingMetaAnalysis, SiteSnapshot } from "./generated/snapshot";
 import { loadSnapshot } from "./snapshot";
 
-type State =
-  | { status: "loading" }
-  | { status: "error"; message: string }
-  | { status: "ready"; snapshot: SiteSnapshot };
+type State = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; snapshot: SiteSnapshot };
 
 export function App() {
   const [state, setState] = useState<State>({ status: "loading" });
@@ -27,7 +24,9 @@ export function App() {
       {state.status === "loading" && <p>Loading…</p>}
       {state.status === "error" && <p role="alert">{state.message}</p>}
       {state.status === "ready" &&
-        state.snapshot.livingMetaAnalyses.map((analysis) => <LivingMetaAnalysisSection key={analysis.id} analysis={analysis} />)}
+        state.snapshot.livingMetaAnalyses.map((analysis) => (
+          <LivingMetaAnalysisSection key={analysis.id} analysis={analysis} />
+        ))}
     </main>
   );
 }
@@ -40,7 +39,7 @@ function LivingMetaAnalysisSection({ analysis }: { analysis: LivingMetaAnalysis 
         {analysis.condition} · {analysis.framework} network meta-analysis
       </p>
       {analysis.outcomes.map((outcome) => (
-        <ForestPlot key={outcome.id} outcome={outcome} />
+        <OutcomeSection key={outcome.id} outcome={outcome} headingId={`outcome-${analysis.id}-${outcome.id}`} />
       ))}
     </section>
   );

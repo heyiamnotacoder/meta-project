@@ -29,4 +29,4 @@ cd site && npm ci && npm run dev
 
 After changing `schema/snapshot.schema.json`, run `npm run generate:types` in `site/` and commit the result. The site build fails while the generated types are out of date.
 
-The `netmeta` reference outputs in `tests/fixtures/netmeta/` are regenerated with `Rscript tests/fixtures/netmeta/skeleton.R` (needs R with `netmeta` and `jsonlite`).
+The `netmeta` reference outputs in `tests/fixtures/netmeta/` are regenerated from the repository root with `Rscript tests/fixtures/netmeta/full-nma.R` (BMJ 2024 migraine network and small edge cases) and `Rscript tests/fixtures/netmeta/skeleton.R`. They need R with `netmeta` 3.7-0 and `jsonlite`; R is never a runtime or CI dependency.

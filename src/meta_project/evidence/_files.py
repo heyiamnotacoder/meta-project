@@ -13,6 +13,7 @@ import yaml
 
 from meta_project.evidence._types import (
     ArmCount,
+    Direction,
     Effects,
     EvidenceError,
     EvidenceState,
@@ -72,6 +73,7 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
             effect_measure=cast(
                 Literal["OR"], _one_of(o["effect_measure"], ("OR",), "effect_measure")
             ),
+            better=cast(Direction, _one_of(o["better"], ("higher", "lower"), "better")),
         )
         for o in data["outcomes"]
     )

@@ -83,7 +83,105 @@ figcaption {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.outcome {
+  margin: 32px 0;
+}
+.outcome h3 {
+  margin-bottom: 4px;
+}
+.network,
+.rankings {
+  margin: 24px 0;
+}
+.network-svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+}
+.network-edge {
+  stroke: var(--line);
+  stroke-linecap: round;
+}
+.network-node {
+  fill: var(--accent);
+}
+.network-node.unpooled {
+  fill: var(--bg);
+  stroke: var(--muted);
+  stroke-dasharray: 3 2;
+}
+.network-label {
+  fill: var(--fg);
+  font-size: 11px;
+}
+.note {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+.ranking-rows {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ranking-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 48px;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0;
+}
+.ranking-name {
+  font-weight: 600;
+}
+.ranking-bar {
+  height: 10px;
+  background: color-mix(in srgb, var(--line) 40%, transparent);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.ranking-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.ranking-value {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.league-scroll {
+  overflow-x: auto;
+  margin: 24px 0;
+}
+.league {
+  border-collapse: collapse;
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+}
+.league caption {
+  color: var(--muted);
+  text-align: left;
+  padding-bottom: 8px;
+}
+.league th,
+.league td {
+  border: 1px solid var(--line);
+  padding: 4px 6px;
+  white-space: nowrap;
+}
+.league th {
+  text-align: left;
+}
+.league-diagonal {
+  background: color-mix(in srgb, var(--line) 40%, transparent);
+}
+.league-clear {
+  font-weight: 600;
+}
 @media (max-width: 640px) {
+  .ranking-row {
+    grid-template-columns: 110px 1fr 40px;
+  }
   .forest-row,
   .forest-axis {
     grid-template-columns: 1fr;

@@ -37,7 +37,10 @@
         "model",
         "studyCount",
         "reference",
-        "estimates"
+        "estimates",
+        "network",
+        "league",
+        "ranking"
       ],
       "properties": {
         "id": { "type": "string", "minLength": 1 },
@@ -54,16 +57,29 @@
           "description": "Each Treatment vs the reference, on the ratio scale.",
           "type": "array",
           "items": { "$ref": "#/$defs/Estimate" }
-        }
+        },
+        "network": { "$ref": "#/$defs/Network" },
+        "league": {
+          "description": "The league table: every ordered pair of pooled Treatments, on the ratio scale.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/Comparison" }
+        },
+        "ranking": { "$ref": "#/$defs/Ranking" }
       }
     },
     "Model": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["effects", "tau2"],
+      "required": ["effects", "tau2", "i2"],
       "properties": {
         "effects": { "enum": ["common", "random"] },
-        "tau2": { "type": "number", "minimum": 0 }
+        "tau2": { "type": "number", "minimum": 0 },
+        "i2": {
+          "description": "I² from 0 to 1 (frequentist); null when there are no degrees of freedom or the engine does not report it.",
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1
+        }
       }
     },
     "Treatment": {
@@ -84,6 +100,99 @@
         "estimate": { "type": "number", "exclusiveMinimum": 0 },
         "lower": { "type": "number", "exclusiveMinimum": 0 },
         "upper": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "Network": {
+      "description": "What the network diagram draws: every Treatment in the data and every pair compared head-to-head.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["treatments", "comparisons"],
+      "properties": {
+        "treatments": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/NetworkTreatment" }
+        },
+        "comparisons": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/DirectComparison" }
+        }
+      }
+    },
+    "NetworkTreatment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["treatment", "studyCount", "participants", "pooled"],
+      "properties": {
+        "treatment": { "$ref": "#/$defs/Treatment" },
+        "studyCount": { "type": "integer", "minimum": 0 },
+        "participants": { "type": "integer", "minimum": 0 },
+        "pooled": {
+          "description": "False when the Treatment is not connected to the reference, so it has no estimates.",
+          "type": "boolean"
+        }
+      }
+    },
+    "DirectComparison": {
+      "description": "Two Treatments compared head-to-head in at least one study.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["treatments", "studyCount"],
+      "properties": {
+        "treatments": {
+          "description": "Treatment ids, as in Network.treatments.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "studyCount": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "Comparison": {
+      "description": "Treatment vs versus (Treatment ids, as in Network.treatments).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["treatment", "versus", "estimate", "lower", "upper"],
+      "properties": {
+        "treatment": { "type": "string", "minLength": 1 },
+        "versus": { "type": "string", "minLength": 1 },
+        "estimate": { "type": "number", "exclusiveMinimum": 0 },
+        "lower": { "type": "number", "exclusiveMinimum": 0 },
+        "upper": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "Ranking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "scores"],
+      "properties": {
+        "method": {
+          "description": "P-score (frequentist) or SUCRA (Bayesian).",
+          "enum": ["P-score", "SUCRA"]
+        },
+        "scores": {
+          "description": "Best first.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/RankScore" }
+        }
+      }
+    },
+    "RankScore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["treatment", "score"],
+      "properties": {
+        "treatment": {
+          "description": "Treatment id, as in Network.treatments.",
+          "type": "string",
+          "minLength": 1
+        },
+        "score": {
+          "description": "From 0 (certainly worst) to 1 (certainly best).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
       }
     }
   }

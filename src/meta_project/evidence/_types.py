@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 Effects = Literal["common", "random"]
+Direction = Literal["higher", "lower"]
 
 
 class EvidenceError(ValueError):
@@ -23,6 +24,8 @@ class Outcome:
     name: str
     kind: Literal["binary"]
     effect_measure: Literal["OR"]
+    better: Direction
+    """Whether a higher or a lower effect measure is better for patients (for rankings)."""
 
 
 @dataclass(frozen=True)

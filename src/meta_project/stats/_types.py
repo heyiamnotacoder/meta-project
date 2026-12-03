@@ -1,10 +1,17 @@
-"""Inputs and outputs of the `stats` interface (ADR-0002, ADR-0003)."""
+"""Inputs and outputs of the `stats` interface (ADR-0002, ADR-0003).
+
+The outputs are engine-neutral: the frequentist and Bayesian engines both fill a
+`NetworkFit`. Only `diagnostics` differs by engine.
+"""
 
 from dataclasses import dataclass
 from typing import Literal
 
 Effects = Literal["common", "random"]
 """Common (fixed) effect or random effects model."""
+
+Direction = Literal["higher", "lower"]
+"""Which direction of the effect measure is better for patients. Rankings need it."""
 
 
 class UnsupportedNetworkError(ValueError):
@@ -32,9 +39,12 @@ class BinaryNetwork:
 
     reference: str
     studies: tuple[BinaryStudy, ...]
+    better: Direction
+    """Whether a higher or a lower odds ratio is better for patients."""
 
     @property
     def treatments(self) -> tuple[str, ...]:
+        """Every Treatment in the data, reference first, then sorted by id."""
         seen = {arm.treatment for study in self.studies for arm in study.arms}
         return (self.reference, *sorted(seen - {self.reference}))
 
@@ -62,9 +72,93 @@ class RelativeEffect:
 
 
 @dataclass(frozen=True)
+class Comparison:
+    """`treatment` vs `versus` on the log scale, with a 95% interval. One league table cell."""
+
+    treatment: str
+    versus: str
+    log_estimate: float
+    lower: float
+    upper: float
+
+
+@dataclass(frozen=True)
+class RankScore:
+    treatment: str
+    score: float
+    """From 0 (certainly worst) to 1 (certainly best)."""
+
+
+@dataclass(frozen=True)
+class Ranking:
+    method: Literal["P-score", "SUCRA"]
+    scores: tuple[RankScore, ...]
+    """Best first."""
+
+
+@dataclass(frozen=True)
+class LogInterval:
+    """An estimate on the log scale with its 95% interval."""
+
+    log_estimate: float
+    lower: float
+    upper: float
+
+
+@dataclass(frozen=True)
+class NodeSplit:
+    """Direct vs indirect evidence for one comparison that has both."""
+
+    treatment: str
+    versus: str
+    direct: LogInterval
+    indirect: LogInterval
+    p_value: float
+    """Two-sided test of direct = indirect. A small value means local inconsistency."""
+
+
+@dataclass(frozen=True)
+class GlobalInconsistencyTest:
+    """Design-by-treatment interaction test: do designs disagree beyond heterogeneity?"""
+
+    q: float
+    df: int
+    p_value: float
+
+
+@dataclass(frozen=True)
+class FrequentistDiagnostics:
+    q: float
+    """Total Cochran's Q of the network (common effects weights)."""
+    df: int
+    i2: float | None
+    """I² from Q and df, from 0 to 1; None when df is 0."""
+    design_by_treatment: GlobalInconsistencyTest | None
+    """For the fitted model's effects; None when no two designs can disagree (df 0)."""
+
+
+Diagnostics = FrequentistDiagnostics
+
+NotPooledReason = Literal["not-connected", "fewer-than-two-arms", "no-events-in-any-arm"]
+
+
+@dataclass(frozen=True)
+class NotPooled:
+    """A study in the input that contributes nothing to the estimates, and why."""
+
+    study_id: str
+    reason: NotPooledReason
+
+
+@dataclass(frozen=True)
 class NetworkFit:
     reference: str
     effects: tuple[RelativeEffect, ...]
+    """Each pooled Treatment vs the reference."""
+    league: tuple[Comparison, ...]
+    """Every ordered pair of pooled Treatments."""
+    ranking: Ranking
+    node_splits: tuple[NodeSplit, ...]
     tau2: float
-    q: float
-    df: int
+    diagnostics: Diagnostics
+    not_pooled: tuple[NotPooled, ...]

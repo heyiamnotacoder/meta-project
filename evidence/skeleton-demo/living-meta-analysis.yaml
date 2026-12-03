@@ -19,3 +19,4 @@ outcomes:
     name: Treatment response
     kind: binary
     effect_measure: OR
+    better: higher
