@@ -7,7 +7,7 @@ from typing import Literal, NotRequired, TypedDict
 
 import jsonschema
 
-from meta_project.evidence import LedgerEntry, LivingMetaAnalysisDefinition
+from meta_project.evidence import IncludedStudy, LedgerEntry, LivingMetaAnalysisDefinition
 from meta_project.reporting._outcome import (
     OutcomeAnalysis,
     OutcomeJson,
@@ -44,6 +44,7 @@ class Snapshot(TypedDict):
 @dataclass(frozen=True)
 class AnalysedLivingMetaAnalysis:
     definition: LivingMetaAnalysisDefinition
+    studies: tuple[IncludedStudy, ...]
     outcomes: tuple[OutcomeAnalysis, ...]
     screening_ledger: tuple[LedgerEntry, ...] = ()
 
@@ -84,7 +85,8 @@ def _living_meta_analysis(analysis: AnalysedLivingMetaAnalysis) -> LivingMetaAna
         "condition": definition.condition,
         "framework": definition.framework,
         "outcomes": [
-            outcome_json(o, definition.effects, interval, treatment) for o in analysis.outcomes
+            outcome_json(o, analysis.studies, definition.effects, interval, treatment)
+            for o in analysis.outcomes
         ],
     }
     # Shown once the Living Meta-analysis is searched, or has a ledger to show.

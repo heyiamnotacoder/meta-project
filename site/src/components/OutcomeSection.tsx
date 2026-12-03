@@ -1,34 +1,45 @@
-import type { Outcome } from "../generated/snapshot";
+import type { Model, Outcome } from "../generated/snapshot";
 import { ForestPlot } from "./ForestPlot";
 import { LeagueTable } from "./LeagueTable";
 import { NetworkDiagram } from "./NetworkDiagram";
+import { NotPooledStudies } from "./NotPooledStudies";
 import { Rankings } from "./Rankings";
 
 /** Everything the site shows for one Outcome. */
 export function OutcomeSection({ outcome, headingId }: { outcome: Outcome; headingId: string }) {
   const names = new Map(outcome.network.treatments.map((t) => [t.treatment.id, t.treatment.name]));
   const name = (id: string) => names.get(id) ?? id;
+  const { model, ranking } = outcome;
 
   return (
     <section className="outcome" aria-labelledby={headingId}>
       <h3 id={headingId}>{outcome.name}</h3>
-      <p className="meta">{heterogeneity(outcome)}</p>
+      <p className="meta">
+        {model
+          ? heterogeneity(model)
+          : `No pooled estimate yet: no study with usable data links a Treatment to ${outcome.reference.name}.`}
+      </p>
       <NetworkDiagram network={outcome.network} outcomeName={outcome.name} />
-      <ForestPlot outcome={outcome} />
-      <Rankings ranking={outcome.ranking} name={name} />
-      <LeagueTable
-        league={outcome.league}
-        order={outcome.ranking.scores.map((s) => s.treatment)}
-        name={name}
-        effectMeasure={outcome.effectMeasure}
-        interval={outcome.interval}
-      />
+      {model && ranking && (
+        <>
+          <ForestPlot outcome={{ ...outcome, model }} />
+          <Rankings ranking={ranking} name={name} />
+          <LeagueTable
+            league={outcome.league}
+            order={ranking.scores.map((s) => s.treatment)}
+            name={name}
+            effectMeasure={outcome.effectMeasure}
+            interval={outcome.interval}
+          />
+        </>
+      )}
+      <NotPooledStudies studies={outcome.notPooled} outcomeName={outcome.name} />
     </section>
   );
 }
 
-function heterogeneity(outcome: Outcome): string {
-  const parts = [`τ² = ${outcome.model.tau2.toFixed(3)}`];
-  if (outcome.model.i2 !== null) parts.push(`I² = ${Math.round(outcome.model.i2 * 100)}%`);
-  return `${outcome.model.effects} effects model, ${parts.join(", ")}`;
+function heterogeneity(model: Model): string {
+  const parts = [`τ² = ${model.tau2.toFixed(3)}`];
+  if (model.i2 !== null) parts.push(`I² = ${Math.round(model.i2 * 100)}%`);
+  return `${model.effects} effects model, ${parts.join(", ")}`;
 }

@@ -29,9 +29,14 @@ def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
     for outcome in definition.outcomes:
         studies = state.studies_reporting(outcome.id)
         network = _network(definition.reference_treatment, outcome, studies)
-        outcomes.append(OutcomeAnalysis(outcome, network, stats.fit(network, model)))
+        try:
+            outcomes.append(OutcomeAnalysis.fitted(outcome, network, stats.fit(network, model)))
+        except stats.NoConnectedEvidenceError as nothing_to_pool:
+            # Reported without estimates until a trial links it to the reference (story 50).
+            outcomes.append(OutcomeAnalysis(outcome, network, None, nothing_to_pool.not_pooled))
     return AnalysedLivingMetaAnalysis(
         definition=definition,
+        studies=state.studies,
         outcomes=tuple(outcomes),
         screening_ledger=state.screening_ledger,
     )
