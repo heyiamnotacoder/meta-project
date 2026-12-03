@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
+import { BenchmarkSection } from "./components/BenchmarkSection";
 import { IncludedStudies } from "./components/IncludedStudies";
 import { OutcomeSection } from "./components/OutcomeSection";
 import { PrismaFlow } from "./components/PrismaFlow";
+import type { BenchmarkResults } from "./generated/benchmark";
 import type { LivingMetaAnalysis, SiteSnapshot } from "./generated/snapshot";
+import { loadBenchmark } from "./benchmark";
 import { loadSnapshot } from "./snapshot";
 
 type State =
@@ -12,12 +15,15 @@ type State =
 
 export function App() {
   const [state, setState] = useState<State>({ status: "loading" });
+  const [benchmark, setBenchmark] = useState<BenchmarkResults | null>(null);
 
   useEffect(() => {
     loadSnapshot().then(
       (snapshot) => setState({ status: "ready", snapshot }),
       (error: unknown) => setState({ status: "error", message: String(error) }),
     );
+    // The Benchmark is optional: until a back-test has run there is nothing to show.
+    loadBenchmark().then(setBenchmark, () => setBenchmark(null));
   }, []);
 
   return (
@@ -30,6 +36,7 @@ export function App() {
       {state.status === "error" && <p role="alert">{state.message}</p>}
       {state.status === "ready" &&
         state.snapshot.livingMetaAnalyses.map((analysis) => <LivingMetaAnalysisSection key={analysis.id} analysis={analysis} />)}
+      {benchmark && benchmark.backTests.length > 0 && <BenchmarkSection results={benchmark} />}
     </main>
   );
 }

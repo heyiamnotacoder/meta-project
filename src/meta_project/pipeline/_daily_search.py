@@ -1,11 +1,12 @@
 """One day's search and screening of one Living Meta-analysis:
 evidence -> search -> screening -> evidence (the Screening Ledger)."""
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import date
+from typing import Protocol
 
 from meta_project import screening, search
-from meta_project.evidence import DateRange, EvidenceStore, LedgerEntry
+from meta_project.evidence import DateRange, EvidenceState, LedgerEntry
 from meta_project.llm import LlmClient
 
 MAX_RECORDS_PER_RUN = 500
@@ -13,8 +14,19 @@ MAX_RECORDS_PER_RUN = 500
 single run grows long or costly. Each window is saved before the next is searched."""
 
 
+class ScreeningStore(Protocol):
+    """What the daily search needs from a store: the real `EvidenceStore`, or the Benchmark's
+    blind in-memory copy (ADR-0008)."""
+
+    def load(self, living_meta_analysis_id: str) -> EvidenceState: ...
+
+    def append_to_screening_ledger(
+        self, living_meta_analysis_id: str, entries: Sequence[LedgerEntry]
+    ) -> None: ...
+
+
 def daily_search(
-    store: EvidenceStore,
+    store: ScreeningStore,
     living_meta_analysis_id: str,
     today: date,
     sources: Mapping[str, search.SearchSource],
