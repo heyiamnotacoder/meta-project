@@ -5,7 +5,7 @@ from typing import Any
 
 import anthropic
 
-from meta_project.llm._types import LlmError, LlmRefusalError, LlmReply, LlmRequest
+from meta_project.llm._types import LlmError, LlmRefusalError, LlmReply, LlmRequest, Usage
 
 
 class AnthropicClient:
@@ -31,15 +31,25 @@ class AnthropicClient:
                 "format": {"type": "json_schema", "schema": dict(request.output_schema)},
             },
         )
+        usage = Usage(
+            input_tokens=response.usage.input_tokens,
+            output_tokens=response.usage.output_tokens,
+            cache_creation_input_tokens=response.usage.cache_creation_input_tokens or 0,
+            cache_read_input_tokens=response.usage.cache_read_input_tokens or 0,
+        )
         if response.stop_reason == "refusal":
-            raise LlmRefusalError(f"{request.model} declined to answer about {request.subject}")
+            raise LlmRefusalError(
+                f"{request.model} declined to answer about {request.subject}", usage
+            )
         if response.stop_reason == "max_tokens":
-            raise LlmError(f"{request.model} ran out of tokens on {request.subject}")
+            raise LlmError(f"{request.model} ran out of tokens on {request.subject}", usage)
         text = "".join(block.text for block in response.content if block.type == "text")
         try:
             data: Any = json.loads(text)
         except json.JSONDecodeError as error:
-            raise LlmError(f"{request.model} returned invalid JSON on {request.subject}") from error
+            raise LlmError(
+                f"{request.model} returned invalid JSON on {request.subject}", usage
+            ) from error
         if not isinstance(data, dict):
-            raise LlmError(f"{request.model} returned non-object JSON on {request.subject}")
-        return LlmReply(data=data, model=response.model)
+            raise LlmError(f"{request.model} returned non-object JSON on {request.subject}", usage)
+        return LlmReply(data=data, model=response.model, usage=usage)
