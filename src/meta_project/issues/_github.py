@@ -9,6 +9,8 @@ from meta_project.issues._types import Issue, IssueRef
 
 LABEL = "ready-for-human"
 PAGE_SIZE = 100
+MAX_BODY = 60_000
+"""GitHub refuses an issue or comment body over 65,536 characters; keep well under."""
 
 Request = Callable[[str, str, Mapping[str, Any] | None], Any]
 """Send `method` to `url` with an optional JSON body, and return the decoded JSON answer."""
@@ -23,16 +25,15 @@ class GitHubIssues:
         self._request = request or _http(token)
 
     def open(self, issue: Issue) -> IssueRef:
+        body = _fit(issue.body)
         existing = self._open_with_title(issue.title)
         if existing is not None:
-            self._request(
-                "POST", f"{self._api}/issues/{existing.number}/comments", {"body": issue.body}
-            )
+            self._request("POST", f"{self._api}/issues/{existing.number}/comments", {"body": body})
             return existing
         created = self._request(
             "POST",
             f"{self._api}/issues",
-            {"title": issue.title, "body": issue.body, "labels": [LABEL]},
+            {"title": issue.title, "body": body, "labels": [LABEL]},
         )
         return IssueRef(number=int(created["number"]), url=str(created["html_url"]))
 
@@ -51,6 +52,13 @@ class GitHubIssues:
             if len(listed) < PAGE_SIZE:
                 return None
             page += 1
+
+
+def _fit(body: str) -> str:
+    if len(body) <= MAX_BODY:
+        return body
+    note = "\n\n…cut short: the full text is in the Actions log."
+    return body[: MAX_BODY - len(note)] + note
 
 
 def _http(token: str) -> Request:

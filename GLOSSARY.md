@@ -68,6 +68,10 @@ _Avoid_: alert, flag, review request
 **Conclusion Flip**:
 An update that moves any Treatment-vs-placebo interval across the null, reverses an effect's direction, or changes the top-ranked Treatment. It is a soft Escalation: the update still publishes, marked as pending a human check.
 
+**Spending Cap**:
+The most the pipeline may spend on language models in one calendar month (UTC). A call that could take the month's spend over it is not made, and the run stops and raises an issue for a human. It is not an Escalation: no study is held, and the next month's runs catch up.
+_Avoid_: budget, quota
+
 ### Validation
 
 **Benchmark**:

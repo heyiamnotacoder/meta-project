@@ -30,10 +30,7 @@ class SpendEntry:
     at: datetime
     model: str
     subject: str
-    input_tokens: int
-    output_tokens: int
-    cache_creation_input_tokens: int
-    cache_read_input_tokens: int
+    usage: Usage
     usd: Decimal
 
 
@@ -58,7 +55,14 @@ class SpendLog:
     def record(self, entry: SpendEntry) -> None:
         month = month_of(entry.at)
         total = self.month_total(month)
-        line = {**asdict(entry), "at": entry.at.isoformat(), "usd": str(entry.usd)}
+        # One flat line: when, who, what about, the token counts, and the cost.
+        line = {
+            "at": entry.at.isoformat(),
+            "model": entry.model,
+            "subject": entry.subject,
+            **asdict(entry.usage),
+            "usd": str(entry.usd),
+        }
         path = self._path(month)
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("a", encoding="utf-8") as log:
@@ -102,14 +106,5 @@ class SpendCappedClient:
 
     def _record(self, request: LlmRequest, answered_by: str, usage: Usage) -> None:
         self._log.record(
-            SpendEntry(
-                at=self._now(),
-                model=answered_by,
-                subject=request.subject,
-                input_tokens=usage.input_tokens,
-                output_tokens=usage.output_tokens,
-                cache_creation_input_tokens=usage.cache_creation_input_tokens,
-                cache_read_input_tokens=usage.cache_read_input_tokens,
-                usd=cost(request.model, usage),
-            )
+            SpendEntry(self._now(), answered_by, request.subject, usage, cost(request.model, usage))
         )

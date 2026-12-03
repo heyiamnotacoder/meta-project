@@ -9,7 +9,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from meta_project.evidence import EvidenceStore
-from meta_project.issues import GitHubIssues
+from meta_project.issues import GitHubIssues, Issue, IssueRef, IssueTracker
 from meta_project.llm import AnthropicClient, SpendCappedClient, SpendLog
 from meta_project.pipeline._run import run_daily_search
 from meta_project.pipeline._site import build_site_data
@@ -50,25 +50,34 @@ def _daily_search_all(evidence_root: Path, spend_log: Path) -> bool:
     store = EvidenceStore(evidence_root)
     sources = {"pubmed": PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None)}
     cap = Decimal(os.environ.get("LLM_MONTHLY_CAP_USD") or DEFAULT_MONTHLY_CAP_USD)
-    llm = SpendCappedClient(AnthropicClient(), SpendLog(spend_log), cap, now)
-    report = run_daily_search(store, now().date(), sources, llm, _issue_tracker(), _run_url())
+    llm = SpendCappedClient(AnthropicClient(), SpendLog(spend_log), cap, _now)
+    report = run_daily_search(store, _now().date(), sources, llm, _issue_tracker(), _run_url())
     for living_meta_analysis_id, screened in report.screened.items():
         print(f"{living_meta_analysis_id}: {screened} new record(s) screened")
-    if report.issue is not None:
-        print(f"the run did not finish; see {report.issue.url}", file=sys.stderr)
-    return report.issue is None
+    for living_meta_analysis_id, trace in report.failures.items():
+        print(f"{living_meta_analysis_id} failed:\n{trace}", file=sys.stderr)
+    for issue in report.issues:
+        print(f"the run did not finish; see {issue.url}", file=sys.stderr)
+    return not report.issues
 
 
-def now() -> datetime:
+def _now() -> datetime:
     return datetime.now(UTC)
 
 
-def _issue_tracker() -> GitHubIssues:
-    """In Actions, the workflow token and repository; elsewhere, set them yourself."""
+def _issue_tracker() -> IssueTracker:
+    """In Actions, GitHub Issues with the workflow token. Run by hand without
+    GITHUB_REPOSITORY and GITHUB_TOKEN, problems are printed instead."""
     repository, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
-    if not repository or not token:
-        sys.exit("daily-search needs GITHUB_REPOSITORY and GITHUB_TOKEN to report problems")
-    return GitHubIssues(repository, token)
+    if repository and token:
+        return GitHubIssues(repository, token)
+    return _PrintedIssues()
+
+
+class _PrintedIssues:
+    def open(self, issue: Issue) -> IssueRef:
+        print(f"## {issue.title}\n\n{issue.body}\n", file=sys.stderr)
+        return IssueRef(number=0, url="(printed above; no issue tracker configured)")
 
 
 def _run_url() -> str | None:

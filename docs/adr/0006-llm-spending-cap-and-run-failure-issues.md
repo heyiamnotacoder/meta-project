@@ -16,12 +16,16 @@ The cap amount comes from the `LLM_MONTHLY_CAP_USD` repository variable and defa
 
 The daily run (`pipeline.run_daily_search`) takes each Living Meta-analysis in turn:
 
-- **The cap is reached:** the whole run stops, because the cap is for all of them, and one issue is opened, titled with the month. Later runs that month comment on it.
-- **Anything else fails** (a search source down, the API down, a parsing crash): the run notes it and goes on to the next Living Meta-analysis. At the end it opens one issue, "Daily run failed", listing each failure. Windows already screened are in the ledger (ADR-0005), so the next successful run searches from where this one stopped and covers the missed days on its own.
+- **Anything fails** (a search source down, the API down, a parsing crash): the run notes it and goes on to the next Living Meta-analysis.
+- **The cap is reached:** the whole run stops, because the cap is for all of them.
 
-Either way the command exits non-zero, so the Actions run shows red too, and if opening the issue itself fails, that error is the last resort.
+At the end the run opens at most two issues: "Daily run failed", listing each failure with its traceback, and "LLM spending cap reached for <month>". Later runs comment on whichever is still open. Records screened before a stop, even partway through a window, are already in the ledger, because they were paid for; the next search reaches a full window back and covers the rest (ADR-0005). The command then exits non-zero, so the Actions run shows red too, and if opening the issue itself fails, that error is the last resort. Run by hand without `GITHUB_REPOSITORY` and `GITHUB_TOKEN`, the issues are printed instead.
 
 **Never two runs at once.** Every workflow that writes to the repository runs in the `evidence-store` concurrency group with `cancel-in-progress: false`, so a second run waits for the first. A test checks every workflow that can push.
+
+## Known gaps
+
+The log can under-count in two ways, both rare. First, a run cancelled by hand or by its timeout, or one whose push fails four times, loses that run's lines. Second, a call the API billed but whose answer never arrived (a dropped connection after generation) is not logged. The cap is a guard against a runaway loop, not an accountant: Anthropic's own console stays the source of truth for the bill.
 
 ## Considered Options
 

@@ -18,8 +18,11 @@ FAILURE_TITLE = "Daily run failed"
 class RunReport:
     screened: Mapping[str, int]
     """Records screened, for each Living Meta-analysis that finished."""
-    issue: IssueRef | None
-    """The issue raised because the run didn't finish, if it didn't."""
+    failures: Mapping[str, str]
+    """The traceback of each Living Meta-analysis that failed."""
+    issues: tuple[IssueRef, ...]
+    """What was raised for a human: the failures, then the cap stop. Empty if the run
+    finished."""
 
 
 def run_daily_search(
@@ -32,25 +35,31 @@ def run_daily_search(
 ) -> RunReport:
     """Search and screen each Living Meta-analysis in turn, one at a time (ADR-0003).
 
-    Reaching the spending cap stops the whole run and raises one issue. Any other failure
-    stops only that Living Meta-analysis; the run goes on, and raises one issue at the end
-    listing every failure. What a failed Living Meta-analysis finished is already in its
-    ledger, so the next run picks up the missed days on its own (ADR-0005, ADR-0006).
+    Any failure stops only that Living Meta-analysis, and the run goes on. Reaching the
+    spending cap stops the whole run. Each kind of problem raises one issue: one listing
+    every failure, and one for the cap. What a Living Meta-analysis screened before it
+    stopped is already in its ledger, so the next run picks up the missed days on its own
+    (ADR-0005, ADR-0006).
     """
     screened: dict[str, int] = {}
     failures: dict[str, str] = {}
+    cap_stop: SpendingCapReached | None = None
     for living_meta_analysis_id in store.living_meta_analysis_ids():
         try:
             screened[living_meta_analysis_id] = daily_search(
                 store, living_meta_analysis_id, today, sources, llm
             )
         except SpendingCapReached as stop:
-            return RunReport(screened, issues.open(_cap_issue(stop, run_url)))
+            cap_stop = stop
+            break
         except Exception as error:
             failures[living_meta_analysis_id] = "".join(traceback.format_exception(error))
+    raised = []
     if failures:
-        return RunReport(screened, issues.open(_failure_issue(today, failures, run_url)))
-    return RunReport(screened, None)
+        raised.append(issues.open(_failure_issue(today, failures, run_url)))
+    if cap_stop is not None:
+        raised.append(issues.open(_cap_issue(cap_stop, run_url)))
+    return RunReport(screened, failures, tuple(raised))
 
 
 def _cap_issue(stop: SpendingCapReached, run_url: str | None) -> Issue:
