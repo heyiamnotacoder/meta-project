@@ -30,7 +30,7 @@ cd site && npm ci && npm run dev
 
 ## Daily search
 
-`uv run meta-project daily-search` searches and screens every Living Meta-analysis whose `living-meta-analysis.yaml` has a `search` block and an `eligibility_rule`, and appends what it screened to that folder's `screening-ledger.jsonl` (ADR-0005). The scheduled workflow runs it every day at 05:17 UTC. It needs the repository secret `ANTHROPIC_API_KEY` once a Living Meta-analysis has a Search Strategy; `NCBI_API_KEY` is optional and raises PubMed's rate limit. Until then the run finds nothing to search and commits nothing.
+`uv run meta-project daily-search` searches and screens every Living Meta-analysis whose `living-meta-analysis.yaml` has a `search` block and an `eligibility_rule`, and appends what it screened to that folder's `screening-ledger.jsonl` (ADR-0005). The scheduled workflow runs it every day at 05:17 UTC. It needs the repository secret `ANTHROPIC_API_KEY` once a Living Meta-analysis has a Search Strategy; `NCBI_API_KEY` is optional and raises PubMed's rate limit. Until then the run finds nothing to search and commits nothing. The first search after a Seed is a long backlog; it is searched in 30-day windows, oldest first, at most 500 records a run, so it is worked through over several days.
 
 ```yaml
 eligibility_rule: >

@@ -76,6 +76,8 @@ class IncludedStudy:
 
 TriageDecision = Literal["pass", "exclude"]
 EligibilityDecision = Literal["include", "exclude", "uncertain"]
+TRIAGE_DECISIONS: tuple[TriageDecision, ...] = get_args(TriageDecision)
+ELIGIBILITY_DECISIONS: tuple[EligibilityDecision, ...] = get_args(EligibilityDecision)
 ExclusionCategory = Literal[
     "not_randomised",
     "wrong_population",
@@ -86,6 +88,14 @@ ExclusionCategory = Literal[
     "other",
 ]
 EXCLUSION_CATEGORIES: tuple[ExclusionCategory, ...] = get_args(ExclusionCategory)
+
+
+@dataclass(frozen=True)
+class DateRange:
+    """Inclusive range of dates."""
+
+    start: date
+    end: date
 
 
 @dataclass(frozen=True)
@@ -127,6 +137,8 @@ class LedgerEntry:
     """One screened record in the Screening Ledger, with every decision made on it."""
 
     record: ScreenedRecord
+    search_window: DateRange
+    """The entry-date window of the search that found the record."""
     screened_on: date
     pipeline_version: str
     triage: TriageJudgement
@@ -145,9 +157,10 @@ class EvidenceState:
     screening_ledger: tuple[LedgerEntry, ...] = ()
 
     @property
-    def last_ledger_change(self) -> date | None:
-        """The last day the Screening Ledger gained entries, or None if it is empty."""
-        return max((e.screened_on for e in self.screening_ledger), default=None)
+    def searched_through(self) -> date | None:
+        """End of the latest search window that found a record now in the Screening Ledger,
+        or None before the first one. Every earlier entry date has been searched."""
+        return max((e.search_window.end for e in self.screening_ledger), default=None)
 
     def studies_reporting(self, outcome_id: str) -> tuple[IncludedStudy, ...]:
         return tuple(s for s in self.studies if outcome_id in s.outcomes)

@@ -7,9 +7,11 @@ Every external boundary is an in-memory fake: the search source, the LLM client
 import hashlib
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
+
+import pytest
 
 from meta_project import screening
 from meta_project.evidence import EvidenceStore
@@ -111,12 +113,13 @@ def test_overlapping_windows_on_consecutive_days_never_screen_a_record_twice(
     llm = FakeLlm()
 
     daily_search(store, LMA, today=date(2026, 12, 1), sources={"pubmed": pubmed}, llm=llm)
+    first_day = list(pubmed.windows)
     pubmed.records.append(_record("2", date(2026, 12, 2)))
     daily_search(store, LMA, today=date(2026, 12, 2), sources={"pubmed": pubmed}, llm=llm)
+    second_day = pubmed.windows[len(first_day) :]
 
-    first, second = pubmed.windows
-    assert first.start == SEED_LAST_SEARCH, "the first window starts at the Seed's last search"
-    assert second.start <= date(2026, 11, 20) <= second.end, "the windows overlap"
+    assert first_day[0].start == SEED_LAST_SEARCH, "the first search starts at the Seed's"
+    assert second_day[0].start <= date(2026, 11, 20), "the second day's search overlaps the first"
     ledger = store.load(LMA).screening_ledger
     assert [entry.record.id for entry in ledger] == ["pubmed:1", "pubmed:2"]
     triaged = [subject for model, subject in llm.calls if model == VERSION.triage_model]
@@ -182,3 +185,38 @@ def test_each_ledger_entry_carries_the_pipeline_version(tmp_path: Path) -> None:
         eligibility,
     )
     assert ledger["pubmed:13"].final_decision == "uncertain"
+
+
+def test_a_long_first_window_is_searched_oldest_first_and_resumes_after_a_failure(
+    tmp_path: Path,
+) -> None:
+    store = _store(tmp_path)
+    december, january, february = (
+        _record("21", date(2025, 12, 15)),
+        _record("22", date(2026, 1, 15)),
+        _record("23", date(2026, 2, 15)),
+    )
+    pubmed = FakePubMed([december, january, february])
+
+    class ApiDown(RuntimeError):
+        pass
+
+    @dataclass
+    class FailsOnFebruary(FakeLlm):
+        def complete_json(self, request: LlmRequest) -> LlmReply:
+            if request.subject == february.id:
+                raise ApiDown("the API is down")
+            return super().complete_json(request)
+
+    with pytest.raises(ApiDown):
+        daily_search(
+            store, LMA, today=date(2026, 3, 1), sources={"pubmed": pubmed}, llm=FailsOnFebruary()
+        )
+    kept = [entry.record.id for entry in store.load(LMA).screening_ledger]
+    assert kept == [december.id, january.id], "finished windows are kept"
+
+    daily_search(store, LMA, today=date(2026, 3, 2), sources={"pubmed": pubmed}, llm=FakeLlm())
+
+    ledger = store.load(LMA).screening_ledger
+    assert [entry.record.id for entry in ledger] == [december.id, january.id, february.id]
+    assert all(window.end - window.start <= timedelta(days=30) for window in pubmed.windows)

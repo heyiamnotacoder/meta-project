@@ -7,7 +7,10 @@ from pathlib import Path
 from typing import Any, cast
 
 from meta_project.evidence._types import (
+    ELIGIBILITY_DECISIONS,
     EXCLUSION_CATEGORIES,
+    TRIAGE_DECISIONS,
+    DateRange,
     EligibilityDecision,
     EligibilityJudgement,
     EvidenceError,
@@ -39,7 +42,11 @@ def append_to_ledger(path: Path, entries: Sequence[LedgerEntry]) -> None:
     if not entries:
         return
     _check_unique([*read_ledger(path), *entries], path)
+    # A hand-edited file may lack its final newline; never glue two entries onto one line.
+    needs_newline = path.is_file() and path.read_bytes()[-1:] not in (b"", b"\n")
     with path.open("a", encoding="utf-8") as ledger:
+        if needs_newline:
+            ledger.write("\n")
         for entry in entries:
             ledger.write(json.dumps(_serialise(entry), ensure_ascii=False) + "\n")
 
@@ -62,6 +69,10 @@ def _serialise(entry: LedgerEntry) -> dict[str, Any]:
         "pmid": record.pmid,
         "doi": record.doi,
         "registry_ids": list(record.registry_ids),
+        "search_window": {
+            "start": entry.search_window.start.isoformat(),
+            "end": entry.search_window.end.isoformat(),
+        },
         "screened_on": entry.screened_on.isoformat(),
         "pipeline_version": entry.pipeline_version,
         "triage": {"decision": triage.decision, "reason": triage.reason, "model": triage.model},
@@ -88,10 +99,14 @@ def _parse(data: dict[str, Any]) -> LedgerEntry:
             doi=_optional(data["doi"]),
             registry_ids=tuple(str(i) for i in data["registry_ids"]),
         ),
+        search_window=DateRange(
+            start=date.fromisoformat(data["search_window"]["start"]),
+            end=date.fromisoformat(data["search_window"]["end"]),
+        ),
         screened_on=date.fromisoformat(data["screened_on"]),
         pipeline_version=str(data["pipeline_version"]),
         triage=TriageJudgement(
-            decision=cast(TriageDecision, _one_of(triage["decision"], ("pass", "exclude"))),
+            decision=cast(TriageDecision, _one_of(triage["decision"], TRIAGE_DECISIONS)),
             reason=str(triage["reason"]),
             model=str(triage["model"]),
         ),
@@ -100,7 +115,7 @@ def _parse(data: dict[str, Any]) -> LedgerEntry:
 
 
 def _parse_eligibility(data: dict[str, Any]) -> EligibilityJudgement:
-    decision = _one_of(data["decision"], ("include", "exclude", "uncertain"))
+    decision = _one_of(data["decision"], ELIGIBILITY_DECISIONS)
     category = data["exclusion_category"]
     if (decision == "exclude") != (category is not None):
         raise ValueError("exclusion_category is set exactly when the decision is exclude")

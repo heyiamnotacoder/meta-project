@@ -32,8 +32,8 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
         run: uv run meta-project --evidence evidence daily-search
-      # Runs even if a later Living Meta-analysis failed, so finished ones are kept.
-      # A failed one wrote nothing: its ledger is appended only after screening ends.
+      # Runs even if the search step failed: every window a Living Meta-analysis
+      # finished is already in its ledger, and the next run resumes from there.
       - name: Commit each Living Meta-analysis that changed
         id: commit
         if: ${{ !cancelled() }}
@@ -54,6 +54,12 @@ jobs:
         if: ${{ !cancelled() && steps.commit.outputs.committed == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
+        # main may have moved during the run. These commits touch only ledger files,
+        # so rebasing onto the new main is safe; retry in case it moves again.
         run: |
-          git push origin HEAD:main
+          for attempt in 1 2 3 4; do
+            git pull --rebase --quiet origin main && git push origin HEAD:main && break
+            if [ "$attempt" = 4 ]; then exit 1; fi
+            sleep $((attempt * 15))
+          done
           gh workflow run ci.yml --ref main

@@ -6,7 +6,10 @@ from datetime import date
 from typing import Any, cast
 
 from meta_project.evidence import (
+    ELIGIBILITY_DECISIONS,
     EXCLUSION_CATEGORIES,
+    TRIAGE_DECISIONS,
+    DateRange,
     EligibilityDecision,
     EligibilityJudgement,
     ExclusionCategory,
@@ -14,7 +17,7 @@ from meta_project.evidence import (
     ScreenedRecord,
     TriageJudgement,
 )
-from meta_project.llm import LlmClient, LlmError, LlmRefusalError, LlmRequest
+from meta_project.llm import LlmClient, LlmError, LlmRequest
 from meta_project.screening import _prompts
 from meta_project.search import Record
 
@@ -46,15 +49,23 @@ def screen(
     eligibility_rule: str,
     llm: LlmClient,
     today: date,
-    version: PipelineVersion = PIPELINE_VERSION,
+    search_window: DateRange,
 ) -> tuple[LedgerEntry, ...]:
-    """Screen each record: triage first, then eligibility for every record triage passes."""
-    return tuple(_screen_one(r, eligibility_rule, llm, today, version) for r in records)
+    """Screen each record found by the search over `search_window`: triage first, then
+    eligibility for every record triage passes.
+
+    A model that declines or gives no usable answer never excludes a record: at triage the
+    record goes on to eligibility, and at eligibility it is held for a human ("uncertain").
+    Failures to reach the API at all are not caught; the run stops and nothing is recorded
+    for these records.
+    """
+    return tuple(_screen_one(r, eligibility_rule, llm, today, search_window) for r in records)
 
 
 def _screen_one(
-    record: Record, rule: str, llm: LlmClient, today: date, version: PipelineVersion
+    record: Record, rule: str, llm: LlmClient, today: date, search_window: DateRange
 ) -> LedgerEntry:
+    version = PIPELINE_VERSION
     triage = _triage(record, rule, llm, version.triage_model)
     eligibility = (
         _eligibility(record, rule, llm, version.eligibility_model)
@@ -71,6 +82,7 @@ def _screen_one(
             doi=record.doi,
             registry_ids=record.registry_ids,
         ),
+        search_window=search_window,
         screened_on=today,
         pipeline_version=version.label,
         triage=triage,
@@ -89,14 +101,13 @@ def _triage(record: Record, rule: str, llm: LlmClient, model: str) -> TriageJudg
     )
     try:
         reply = llm.complete_json(request)
-    except LlmRefusalError:
+        decision = _field(reply.data, "decision", TRIAGE_DECISIONS, record)
+        reason = _reason(reply.data, record)
+    except LlmError as error:
         # High recall: a record the triage model won't judge goes on to the eligibility model.
-        return TriageJudgement("pass", "The triage model declined to answer.", model)
-    decision = _field(reply.data, "decision", ("pass", "exclude"), record)
+        return TriageJudgement("pass", f"No usable triage answer ({error}).", model)
     return TriageJudgement(
-        decision="pass" if decision == "pass" else "exclude",
-        reason=_reason(reply.data, record),
-        model=reply.model,
+        decision="pass" if decision == "pass" else "exclude", reason=reason, model=reply.model
     )
 
 
@@ -111,20 +122,20 @@ def _eligibility(record: Record, rule: str, llm: LlmClient, model: str) -> Eligi
     )
     try:
         reply = llm.complete_json(request)
-    except LlmRefusalError:
-        # Not an automatic exclusion: a human decides (an Escalation, #17).
-        return EligibilityJudgement(
-            "uncertain", None, "The eligibility model declined to answer.", model
+        decision = cast(
+            EligibilityDecision, _field(reply.data, "decision", ELIGIBILITY_DECISIONS, record)
         )
-    decision = cast(
-        EligibilityDecision,
-        _field(reply.data, "decision", ("include", "exclude", "uncertain"), record),
-    )
+        reason = _reason(reply.data, record)
+    except LlmError as error:
+        # Never an automatic exclusion: a human decides (an Escalation, #17).
+        return EligibilityJudgement(
+            "uncertain", None, f"No usable eligibility answer ({error}).", model
+        )
     category: ExclusionCategory | None = None
     if decision == "exclude":
         raw = reply.data.get("exclusion_category")
         category = cast(ExclusionCategory, raw) if raw in EXCLUSION_CATEGORIES else "other"
-    return EligibilityJudgement(decision, category, _reason(reply.data, record), reply.model)
+    return EligibilityJudgement(decision, category, reason, reply.model)
 
 
 def _field(data: Mapping[str, Any], key: str, allowed: tuple[str, ...], record: Record) -> str:

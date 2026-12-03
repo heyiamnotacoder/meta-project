@@ -3,7 +3,7 @@ prompt set: bump `PROMPT_SET` so every ledger entry still names what produced it
 
 from typing import Any
 
-from meta_project.evidence import EXCLUSION_CATEGORIES
+from meta_project.evidence import ELIGIBILITY_DECISIONS, EXCLUSION_CATEGORIES, TRIAGE_DECISIONS
 from meta_project.llm import Effort
 from meta_project.search import Record
 
@@ -51,7 +51,7 @@ or two sentences that names the part of the rule the decision turns on."""
 TRIAGE_SCHEMA: dict[str, Any] = {
     "type": "object",
     "properties": {
-        "decision": {"type": "string", "enum": ["pass", "exclude"]},
+        "decision": {"type": "string", "enum": list(TRIAGE_DECISIONS)},
         "reason": {"type": "string"},
     },
     "required": ["decision", "reason"],
@@ -61,7 +61,7 @@ TRIAGE_SCHEMA: dict[str, Any] = {
 ELIGIBILITY_SCHEMA: dict[str, Any] = {
     "type": "object",
     "properties": {
-        "decision": {"type": "string", "enum": ["include", "exclude", "uncertain"]},
+        "decision": {"type": "string", "enum": list(ELIGIBILITY_DECISIONS)},
         "exclusion_category": {"type": "string", "enum": ["none", *EXCLUSION_CATEGORIES]},
         "reason": {"type": "string"},
     },

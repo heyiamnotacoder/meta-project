@@ -2,6 +2,8 @@
 
 import argparse
 import os
+import sys
+import traceback
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
@@ -29,16 +31,26 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     if args.command == "build-site":
         print(build_site_data(args.evidence, args.out))
-    else:
-        _daily_search_all(args.evidence)
+    elif failed := _daily_search_all(args.evidence):
+        sys.exit(f"daily search failed for: {', '.join(failed)}")
 
 
-def _daily_search_all(evidence_root: Path) -> None:
+def _daily_search_all(evidence_root: Path) -> list[str]:
+    """Search each Living Meta-analysis in turn. One that fails doesn't stop the others;
+    returns the ids that failed."""
     store = EvidenceStore(evidence_root)
     today = datetime.now(UTC).date()
     sources = {"pubmed": PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None)}
     llm = AnthropicClient()
+    failed = []
     # One at a time, never in parallel (ADR-0003): each writes only its own folder.
     for living_meta_analysis_id in store.living_meta_analysis_ids():
-        screened = daily_search(store, living_meta_analysis_id, today, sources, llm)
+        try:
+            screened = daily_search(store, living_meta_analysis_id, today, sources, llm)
+        except Exception:
+            # Windows it finished are already in its ledger; the next run resumes from there.
+            traceback.print_exc()
+            failed.append(living_meta_analysis_id)
+            continue
         print(f"{living_meta_analysis_id}: {screened} new record(s) screened")
+    return failed

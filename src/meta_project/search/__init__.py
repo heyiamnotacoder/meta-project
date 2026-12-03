@@ -7,7 +7,7 @@ arrive with #13, along with deduplication across sources.
 from meta_project.search._find import find_new_records
 from meta_project.search._pubmed import PubMedSource
 from meta_project.search._types import Record, SearchSource, SearchWindow, SourceError
-from meta_project.search._window import WINDOW_DAYS, search_window
+from meta_project.search._window import WINDOW_DAYS, search_windows
 
 __all__ = [
     "WINDOW_DAYS",
@@ -17,5 +17,5 @@ __all__ = [
     "SearchWindow",
     "SourceError",
     "find_new_records",
-    "search_window",
+    "search_windows",
 ]

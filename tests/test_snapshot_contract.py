@@ -47,21 +47,20 @@ def test_the_prisma_counts_on_the_site_equal_the_screening_ledger_totals(tmp_pat
     build_site_data(evidence_root=REPO / "evidence", out_dir=tmp_path)
 
     [skeleton] = json.loads((tmp_path / "snapshot.json").read_text())["livingMetaAnalyses"]
-    ledger_file = REPO / "evidence" / "skeleton-demo" / "screening-ledger.jsonl"
-    ledger = [json.loads(line) for line in ledger_file.read_text().splitlines()]
-    final = [e["eligibility"]["decision"] if e["eligibility"] else "exclude" for e in ledger]
-    assessed = [e for e in ledger if e["eligibility"]]
-
-    screening = skeleton["screening"]
-    assert screening["lastUpdated"] == max(e["screened_on"] for e in ledger)
-    assert screening["prisma"] == {
-        "recordsScreened": len(ledger),
-        "excludedAtTriage": len(ledger) - len(assessed),
-        "assessedForEligibility": len(assessed),
-        "excludedAtEligibility": final.count("exclude") - (len(ledger) - len(assessed)),
-        "exclusionReasons": screening["prisma"]["exclusionReasons"],
-        "awaitingHumanDecision": final.count("uncertain"),
-        "eligible": final.count("include"),
+    # The skeleton's hand-written ledger: 7 records, 3 excluded at triage; of the 4 assessed,
+    # 1 eligible, 1 uncertain, and 1 each excluded for population and for comparator.
+    assert skeleton["screening"] == {
+        "lastUpdated": "2026-11-28",
+        "prisma": {
+            "recordsScreened": 7,
+            "excludedAtTriage": 3,
+            "assessedForEligibility": 4,
+            "excludedAtEligibility": 2,
+            "exclusionReasons": [
+                {"category": "wrong_population", "label": "Ineligible population", "count": 1},
+                {"category": "wrong_comparator", "label": "Ineligible comparator", "count": 1},
+            ],
+            "awaitingHumanDecision": 1,
+            "eligible": 1,
+        },
     }
-    reasons = screening["prisma"]["exclusionReasons"]
-    assert sum(r["count"] for r in reasons) == screening["prisma"]["excludedAtEligibility"]
