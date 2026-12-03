@@ -1,7 +1,7 @@
 """The evidence state of one Living Meta-analysis, as read from the evidence store."""
 
-from collections.abc import Mapping
-from dataclasses import dataclass, field
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, field, replace
 from datetime import date
 from typing import Literal, get_args
 
@@ -83,6 +83,27 @@ class ReportedWithoutData:
     """One sentence for the reader, such as "Only a p-value is reported."."""
 
 
+SourceKind = Literal["registry_results", "abstract"]
+"""Where the text an extraction read came from. Full text (#14) adds kinds here."""
+SOURCE_KINDS: tuple[SourceKind, ...] = get_args(SourceKind)
+
+
+@dataclass(frozen=True)
+class ExtractionProvenance:
+    """How the daily pipeline made an Included Study: which screened record, from which
+    source text, and which Pipeline Version extracted its data."""
+
+    record: str
+    """The Screening Ledger record the study was included from, such as `pubmed:39018058`."""
+    source_kind: SourceKind
+    source_ref: str
+    """Where that source is, such as `NCT06130566` or `pubmed:39018058`."""
+    extracted_on: date
+    pipeline_version: str
+    model: str
+    """The model that actually answered, as the API reported it."""
+
+
 @dataclass(frozen=True)
 class IncludedStudy:
     id: str
@@ -93,6 +114,12 @@ class IncludedStudy:
     reported_without_data: Mapping[str, ReportedWithoutData] = field(default_factory=dict)
     """Outcomes the study reports without usable data, keyed by Outcome id. Never also
     in `outcomes`."""
+    """Arm-level data for each Outcome the study reports, keyed by Outcome id."""
+    pmid: str | None = None
+    doi: str | None = None
+    registry_ids: tuple[str, ...] = ()
+    extraction: ExtractionProvenance | None = None
+    """None for studies entered by hand, such as a Seed's."""
 
 
 TriageDecision = Literal["pass", "exclude"]
@@ -172,10 +199,65 @@ class LedgerEntry:
 
 
 @dataclass(frozen=True)
+class UpdateNote:
+    """What one update changed and why. The facts are written by code from the difference
+    between versions; the prose (two or three sentences) may state only those facts."""
+
+    version: str
+    """The id of the dated version this update published, such as `2026-12-03`."""
+    date: date
+    facts: tuple[str, ...]
+    prose: str
+    prose_by: str
+    """The model that wrote the prose, or `code` when the model's prose was not usable."""
+    pipeline_version: str
+
+
+@dataclass(frozen=True)
+class EvidenceUpdate:
+    """Everything one update writes, all at once (ADR-0007)."""
+
+    studies: tuple[IncludedStudy, ...]
+    note: UpdateNote
+    snapshot: Mapping[str, object]
+    """The frozen site snapshot of the new version, already checked against the schema."""
+
+
+@dataclass(frozen=True)
 class EvidenceState:
     definition: LivingMetaAnalysisDefinition
     studies: tuple[IncludedStudy, ...]
     screening_ledger: tuple[LedgerEntry, ...] = ()
+    update_notes: tuple[UpdateNote, ...] = ()
+    """Oldest first, one per published version."""
+
+    @property
+    def awaiting_inclusion(self) -> tuple[LedgerEntry, ...]:
+        """Eligible records that no Included Study has been made from yet, in ledger order."""
+        included = {s.extraction.record for s in self.studies if s.extraction is not None}
+        return tuple(
+            entry
+            for entry in self.screening_ledger
+            if entry.final_decision == "include" and entry.record.id not in included
+        )
+
+    def with_studies(self, studies: Iterable[IncludedStudy]) -> "EvidenceState":
+        """The state after including `studies`. A study id already in use is an error."""
+        new = tuple(studies)
+        ids = [s.id for s in (*self.studies, *new)]
+        if duplicate := next((i for i in ids if ids.count(i) > 1), None):
+            raise EvidenceError(f"study {duplicate} would be included twice")
+        return replace(self, studies=(*self.studies, *new))
+
+    def next_version(self, today: date) -> str:
+        """The id of a version published `today`: the date, with `-2`, `-3`... for a second
+        or third update the same day."""
+        taken = {note.version for note in self.update_notes}
+        version, n = today.isoformat(), 1
+        while version in taken:
+            n += 1
+            version = f"{today.isoformat()}-{n}"
+        return version
 
     @property
     def searched_through(self) -> date | None:

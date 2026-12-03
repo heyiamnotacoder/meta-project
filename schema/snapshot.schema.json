@@ -17,14 +17,52 @@
     "LivingMetaAnalysis": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "title", "condition", "framework", "outcomes"],
+      "required": ["id", "title", "condition", "framework", "outcomes", "updates"],
       "properties": {
         "id": { "type": "string", "minLength": 1 },
         "title": { "type": "string", "minLength": 1 },
         "condition": { "type": "string", "minLength": 1 },
         "framework": { "enum": ["frequentist", "bayesian"] },
         "outcomes": { "type": "array", "items": { "$ref": "#/$defs/Outcome" } },
-        "screening": { "$ref": "#/$defs/Screening" }
+        "screening": { "$ref": "#/$defs/Screening" },
+        "updates": {
+          "description": "Update Notes, newest first: one for each published version up to this one.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/UpdateNote" }
+        },
+        "version": { "$ref": "#/$defs/Version" }
+      }
+    },
+    "Version": {
+      "description": "Present only in a frozen, dated version (ADR-0007), never in the current snapshot.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "date"],
+      "properties": {
+        "id": {
+          "description": "The version's id and the last part of its URL: its date, with -2, -3... for a later update the same day.",
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}(-\\d+)?$"
+        },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      }
+    },
+    "UpdateNote": {
+      "description": "What one update changed. The facts are written by code from the difference between versions; the prose may state only those facts.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "date", "facts", "prose", "proseBy", "pipelineVersion"],
+      "properties": {
+        "version": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}(-\\d+)?$" },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "facts": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "prose": { "type": "string", "minLength": 1 },
+        "proseBy": {
+          "description": "The model that wrote the prose, or \"code\" when the model's prose was not used.",
+          "type": "string",
+          "minLength": 1
+        },
+        "pipelineVersion": { "type": "string", "minLength": 1 }
       }
     },
     "Screening": {

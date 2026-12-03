@@ -1,0 +1,174 @@
+"""The Update Note: facts written by code from the version difference, and two or three
+sentences of prose by Opus that may state only those facts (spec #1, story 65).
+
+Changing the prompt, schema or effort here is a new prompt set: bump `PROMPT_SET`.
+"""
+
+from dataclasses import dataclass
+from datetime import date
+
+from meta_project.evidence import LivingMetaAnalysisDefinition, Outcome, UpdateNote
+from meta_project.llm import Effort, LlmClient, LlmError, LlmRequest
+from meta_project.reporting._difference import (
+    AddedStudy,
+    EstimateChange,
+    Interval,
+    RankChange,
+    VersionDifference,
+)
+from meta_project.reporting._numbers import states_only
+
+PROMPT_SET = "update-note-1"
+EFFORT: Effort = "medium"
+
+
+@dataclass(frozen=True)
+class UpdateNoteVersion:
+    prompt_set: str
+    model: str
+
+    @property
+    def label(self) -> str:
+        return f"{self.prompt_set} ({self.model})"
+
+
+UPDATE_NOTE_VERSION = UpdateNoteVersion(prompt_set=PROMPT_SET, model="claude-opus-5-5")
+CODE = "code"
+"""`prose_by` when the model's prose was not used and the code wrote it instead."""
+
+SYSTEM = """\
+You write the prose of an Update Note for a living network meta-analysis: {title}. \
+Readers are clinicians. Write two or three plain sentences that summarise the facts \
+below: which study was added, which Outcomes it entered, and how the estimates and \
+rankings moved.
+
+State nothing that is not in the facts. Every number you write, in digits or in words \
+(including "one", "first" or "both"), must appear in the facts exactly as written there, \
+so don't round, convert, compute or combine numbers, and don't write dates. If a sentence \
+would need a number that isn't there, leave the number out. Don't judge clinical \
+importance or speculate about causes."""
+
+SCHEMA = {
+    "type": "object",
+    "properties": {"prose": {"type": "string"}},
+    "required": ["prose"],
+    "additionalProperties": False,
+}
+
+
+def update_note_facts(
+    difference: VersionDifference, definition: LivingMetaAnalysisDefinition
+) -> tuple[str, ...]:
+    """The difference as plain sentences, the only source of the note's numbers."""
+    names = {t.id: t.name for t in definition.treatments}
+    outcomes = {o.id: o for o in definition.outcomes}
+    interval = "95% CI" if definition.framework == "frequentist" else "95% CrI"
+    facts = [_added(study, outcomes) for study in difference.studies_added]
+    facts += [_estimate(c, names, outcomes, interval) for c in difference.estimate_changes]
+    facts += [_rank(c, names, outcomes) for c in difference.rank_changes]
+    return tuple(facts)
+
+
+def write_update_note(
+    difference: VersionDifference,
+    definition: LivingMetaAnalysisDefinition,
+    version: str,
+    today: date,
+    llm: LlmClient,
+) -> UpdateNote:
+    """The Update Note of `version`. The model's prose is used only when every number in it
+    is in the facts; otherwise, or when the model gives no usable answer, the code writes
+    a sentence with no numbers of its own."""
+    facts = update_note_facts(difference, definition)
+    written = _model_prose(definition, version, facts, llm)
+    if written is None or not states_only(written[0], "\n".join(facts)):
+        written = (_code_prose(difference), CODE)
+    prose, prose_by = written
+    return UpdateNote(
+        version=version,
+        date=today,
+        facts=facts,
+        prose=prose,
+        prose_by=prose_by,
+        pipeline_version=UPDATE_NOTE_VERSION.label,
+    )
+
+
+def _model_prose(
+    definition: LivingMetaAnalysisDefinition, version: str, facts: tuple[str, ...], llm: LlmClient
+) -> tuple[str, str] | None:
+    """The model's prose and the model that wrote it, or None when there is none."""
+    request = LlmRequest(
+        model=UPDATE_NOTE_VERSION.model,
+        system=SYSTEM.format(title=definition.title),
+        prompt="Facts:\n" + "\n".join(f"- {fact}" for fact in facts),
+        output_schema=SCHEMA,
+        effort=EFFORT,
+        subject=f"{definition.id}:{version}",
+    )
+    try:
+        reply = llm.complete_json(request)
+    except LlmError:
+        return None
+    prose = reply.data.get("prose")
+    if not isinstance(prose, str) or not prose.strip():
+        return None
+    return " ".join(prose.split()), reply.model
+
+
+def _code_prose(difference: VersionDifference) -> str:
+    added = _join([study.label for study in difference.studies_added])
+    return f"This update adds {added}. The facts below list how the estimates and rankings moved."
+
+
+def _added(study: AddedStudy, outcomes: dict[str, Outcome]) -> str:
+    source = {
+        "registry_results": f"ClinicalTrials.gov posted results ({study.source_ref})",
+        "abstract": f"the PubMed abstract ({study.source_ref})",
+        None: "data entered by hand",
+    }[study.source_kind]
+    names = [outcomes[o].name for o in study.outcomes_entered]
+    entered = (
+        f"entered {_join(names)}"
+        if names
+        else "gave no usable data for any Outcome, so it entered none"
+    )
+    return f"Added {study.label}, from {source}; it {entered}."
+
+
+def _estimate(
+    change: EstimateChange, names: dict[str, str], outcomes: dict[str, Outcome], interval: str
+) -> str:
+    outcome = outcomes[change.outcome]
+    return (
+        f"{outcome.name}, {names[change.treatment]} vs {names[change.versus]}: "
+        f"{outcome.effect_measure} {_interval(change.before, interval)} before, "
+        f"{_interval(change.after, interval)} after."
+    )
+
+
+def _rank(change: RankChange, names: dict[str, str], outcomes: dict[str, Outcome]) -> str:
+    where = f"{outcomes[change.outcome].name} ranking ({change.method})"
+    treatment = names[change.treatment]
+    if change.before is None:
+        return f"{where}: {treatment} entered the ranking at {_ordinal(change.after)}."
+    if change.after is None:
+        return f"{where}: {treatment} left the ranking."
+    return f"{where}: {treatment} moved from {_ordinal(change.before)} to {_ordinal(change.after)}."
+
+
+def _interval(value: Interval | None, kind: str) -> str:
+    if value is None:
+        return "no estimate"
+    return f"{value.estimate:.2f} ({kind} {value.lower:.2f} to {value.upper:.2f})"
+
+
+def _ordinal(place: int | None) -> str:
+    if place is None:
+        return "no place"
+    suffix = "th" if 10 <= place % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(place % 10, "th")
+    return f"{place}{suffix}"
+
+
+def _join(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]

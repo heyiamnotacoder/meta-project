@@ -43,7 +43,7 @@ class PubMedSource:
         pmids = self._search_ids(query, window)
         records: list[Record] = []
         for start in range(0, len(pmids), FETCH_BATCH):
-            records.extend(self._fetch_records(pmids[start : start + FETCH_BATCH]))
+            records.extend(self.fetch(pmids[start : start + FETCH_BATCH]))
         return records
 
     def _search_ids(self, query: str, window: SearchWindow) -> list[str]:
@@ -71,7 +71,8 @@ class PubMedSource:
             )
         return ids
 
-    def _fetch_records(self, pmids: Sequence[str]) -> list[Record]:
+    def fetch(self, pmids: Sequence[str]) -> list[Record]:
+        """The records with these PMIDs (at most `FETCH_BATCH` at a time)."""
         body = self._call("efetch.fcgi", {"db": "pubmed", "id": ",".join(pmids), "retmode": "xml"})
         try:
             root = ElementTree.fromstring(body)
