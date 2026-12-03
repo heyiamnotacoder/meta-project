@@ -1,7 +1,7 @@
 """Seam 1 under the Benchmark (#22): the real daily search, run blind on a past window.
 
 The search source and LLM are in-memory fakes; the Living Meta-analysis definition is real
-evidence-store YAML. The back-test must never touch that store (ADR-0006).
+evidence-store YAML. The back-test must never touch that store (ADR-0008).
 """
 
 import hashlib

@@ -56,7 +56,7 @@ class DisagreementJson(TypedDict):
     kind: DisagreementKind
     study: str | None
     stage: Stage
-    seedDecision: Literal["include", "exclude"]
+    seedDecision: Literal["include", "exclude"] | None
     seedReason: str | None
     records: list[RecordVerdictJson]
 
@@ -74,6 +74,7 @@ class BackTestJson(TypedDict):
     ranOn: str
     pipelineVersion: PipelineVersionJson
     recordsScreened: int
+    recordsHeldForHuman: int
     screening: ScreeningScoreJson
     disagreements: list[DisagreementJson]
 
@@ -118,9 +119,11 @@ def _write(report: Mapping[str, object], path: Path) -> Path:
 
 
 def build_benchmark_site_data(results_dir: Path, out_dir: Path) -> Path:
-    """Collect every report into the site's `benchmark.json`, newest first."""
+    """Collect every report into the site's `benchmark.json`."""
     back_tests = _read_all(results_dir, "back-test--*.json")
-    back_tests.sort(key=lambda r: (r["livingMetaAnalysis"]["id"], r["ranOn"]), reverse=True)
+    # By Living Meta-analysis, then newest run first.
+    back_tests.sort(key=lambda r: r["ranOn"], reverse=True)
+    back_tests.sort(key=lambda r: r["livingMetaAnalysis"]["id"])
     runs = _read_all(results_dir, "benchmark-run--*.json")
     runs.sort(key=lambda r: (r["ranOn"], r["pipelineVersion"]["label"]), reverse=True)
     data: BenchmarkJson = {"schemaVersion": 1, "backTests": back_tests, "benchmarkRuns": runs}
@@ -145,6 +148,7 @@ def back_test_json(result: BackTestResult) -> BackTestJson:
         "ranOn": result.ran_on.isoformat(),
         "pipelineVersion": pipeline_version_json(version),
         "recordsScreened": score.records_screened,
+        "recordsHeldForHuman": score.records_held_for_human,
         "screening": {
             "sensitivity": _stage_rates(score.sensitivity),
             "specificity": _stage_rates(score.specificity),

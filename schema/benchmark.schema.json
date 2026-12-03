@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/heyiamnotacoder/meta-project/schema/benchmark.schema.json",
   "title": "BenchmarkResults",
-  "description": "Benchmark results for each Pipeline Version, produced by `benchmark` (ADR-0006, ADR-0007). The site's Benchmark page reads nothing else.",
+  "description": "Benchmark results for each Pipeline Version, produced by `benchmark` (ADR-0008, ADR-0009). The site's Benchmark page reads nothing else.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -40,6 +40,7 @@
         "ranOn",
         "pipelineVersion",
         "recordsScreened",
+        "recordsHeldForHuman",
         "screening",
         "disagreements"
       ],
@@ -83,6 +84,11 @@
           "$ref": "#/$defs/PipelineVersion"
         },
         "recordsScreened": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recordsHeldForHuman": {
+          "description": "Records with an uncertain eligibility decision, held for a human. They count as kept.",
           "type": "integer",
           "minimum": 0
         },
@@ -213,9 +219,11 @@
           ]
         },
         "seedDecision": {
+          "description": "null for a record the Seed never named; it counts as one the Seed did not include.",
           "enum": [
             "include",
-            "exclude"
+            "exclude",
+            null
           ]
         },
         "seedReason": {

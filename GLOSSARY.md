@@ -47,6 +47,10 @@ _Avoid_: model version, prompt version (alone)
 A trial that meets a Living Meta-analysis's eligibility rule. It contributes to every Outcome it reports data for, and to no others.
 _Avoid_: added study, new RCT (once included)
 
+**Included but not pooled**:
+An Included Study that reports an Outcome but adds nothing to its pooled estimate, listed on the site with the reason: reported but data not extractable, an unusable design, or not connected to the network (it joins once a linking trial arrives).
+_Avoid_: excluded (it is still an Included Study), dropped
+
 **Registry Result**:
 Trial results posted on a trial registry (e.g. ClinicalTrials.gov) before any journal publication. It counts as evidence and is replaced by the journal publication, matched on registry ID, once that appears. Preprints are never evidence.
 _Avoid_: unpublished data, grey literature
@@ -68,6 +72,10 @@ _Avoid_: alert, flag, review request
 **Conclusion Flip**:
 An update that moves any Treatment-vs-placebo interval across the null, reverses an effect's direction, or changes the top-ranked Treatment. It is a soft Escalation: the update still publishes, marked as pending a human check.
 
+**Spending Cap**:
+The most the pipeline may spend on language models in one calendar month (UTC). A call that could take the month's spend over it is not made, and the run stops and raises an issue for a human. It is not an Escalation: no study is held, and the next month's runs catch up.
+_Avoid_: budget, quota
+
 ### Validation
 
 **Benchmark**:
@@ -77,6 +85,10 @@ _Avoid_: test set, eval
 **Back-test**:
 A Benchmark run that applies the pipeline blind to a past window (from an as-of date to the Seed's last search) and scores its screening against the Seed's own included and excluded studies.
 _Avoid_: retrospective test, replay
+
+**Back-test Set**:
+The reference standard of a Back-test: the Seed's studies whose reports appeared in the window, with their identifiers, the Seed's decision on each and its reason for each exclusion. The window runs from the **as-of date** to the Seed's last search.
+_Avoid_: gold standard, labels
 
 **Dummy Study**:
 A synthetic trial record written to test one specific decision, such as an Escalation trigger or a design rule. It never enters a Living Meta-analysis.

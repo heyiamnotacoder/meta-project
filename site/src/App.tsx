@@ -4,7 +4,7 @@ import { OutcomeSection } from "./components/OutcomeSection";
 import { PrismaFlow } from "./components/PrismaFlow";
 import type { BenchmarkResults } from "./generated/benchmark";
 import type { LivingMetaAnalysis, SiteSnapshot } from "./generated/snapshot";
-import { loadBenchmark } from "./loadBenchmark";
+import { loadBenchmark } from "./benchmark";
 import { loadSnapshot } from "./snapshot";
 
 type State =

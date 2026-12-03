@@ -1,4 +1,4 @@
-"""A back-test set: the Seed's own verdict on the studies of one past window (ADR-0006)."""
+"""A back-test set: the Seed's own verdict on the studies of one past window (ADR-0008)."""
 
 import json
 from dataclasses import dataclass
@@ -69,6 +69,8 @@ def _study(data: dict[str, Any]) -> SeedStudy:
     reason = data.get("seedReason")
     if decision == "exclude" and not reason:
         raise BenchmarkError(f"{label}: an excluded study needs the Seed's reason (seedReason)")
+    if decision == "include" and reason is not None:
+        raise BenchmarkError(f"{label}: the Seed gives no reason (seedReason) for an inclusion")
     study = SeedStudy(
         label=label,
         seed_decision=cast(SeedDecision, decision),
@@ -88,6 +90,11 @@ def study_identifiers(study: SeedStudy) -> frozenset[str]:
 
 
 def _check_identifiers_are_unique(back_test: BackTestSet, path: Path) -> None:
+    """Labels name studies in the report, and identifiers tie search hits to them, so each
+    must point to one study only."""
+    labels = [s.label for s in back_test.studies]
+    if duplicates := sorted({label for label in labels if labels.count(label) > 1}):
+        raise BenchmarkError(f"{path}: study labels must be unique: {', '.join(duplicates)}")
     owner: dict[str, str] = {}
     for study in back_test.studies:
         for identifier in study_identifiers(study):

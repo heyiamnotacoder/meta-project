@@ -19,8 +19,8 @@ function formatRate({ agreed, total }: Rate): string {
   return `${agreed} of ${total} (${Math.round((100 * agreed) / total)}%)`;
 }
 
-/** Benchmark results for each Pipeline Version: decision rules and statistics (ADR-0007),
- * then back-tests (ADR-0006). */
+/** Benchmark results for each Pipeline Version: decision rules and statistics (ADR-0009),
+ * then back-tests (ADR-0008). */
 export function BenchmarkSection({ results }: { results: BenchmarkResults }) {
   const empty = results.benchmarkRuns.length === 0 && results.backTests.length === 0;
   return (
@@ -51,8 +51,8 @@ function BackTestResult({ backTest }: { backTest: BackTest }) {
         {backTest.livingMetaAnalysis.title}: back-test against {backTest.seed}
       </h3>
       <p className="meta">
-        Blind from {backTest.asOf} to {backTest.through} · {backTest.recordsScreened} records screened · ran{" "}
-        {backTest.ranOn}
+        Blind from {backTest.asOf} to {backTest.through} · {backTest.recordsScreened} records screened,{" "}
+        {backTest.recordsHeldForHuman} held for a human (counted as kept) · ran {backTest.ranOn}
         <br />
         Pipeline version: {backTest.pipelineVersion.label}
       </p>

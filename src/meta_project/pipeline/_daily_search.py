@@ -16,7 +16,7 @@ single run grows long or costly. Each window is saved before the next is searche
 
 class ScreeningStore(Protocol):
     """What the daily search needs from a store: the real `EvidenceStore`, or the Benchmark's
-    blind in-memory copy (ADR-0006)."""
+    blind in-memory copy (ADR-0008)."""
 
     def load(self, living_meta_analysis_id: str) -> EvidenceState: ...
 
@@ -36,7 +36,8 @@ def daily_search(
     """Search for records not yet screened, screen them, and add them to the ledger.
 
     Windows are searched oldest first, and each window's records are added to the ledger
-    before the next window is searched, so a failed run keeps what it finished. Returns
+    before the next window is searched, so a failed run keeps what it finished, down to
+    the last record it screened. Returns
     the number of records screened. A day with nothing new writes nothing, and so does a
     Living Meta-analysis that has no Search Strategy yet.
     """
@@ -52,10 +53,16 @@ def daily_search(
         records = search.find_new_records(strategy.queries, sources, window, already_screened)
         if not records:
             continue
-        entries = screening.screen(
-            records, rule, llm, today, DateRange(start=window.start, end=window.end)
-        )
-        store.append_to_screening_ledger(living_meta_analysis_id, entries)
+        found_in = DateRange(start=window.start, end=window.end)
+        entries: list[LedgerEntry] = []
+        try:
+            for record in records:
+                entries.extend(screening.screen((record,), rule, llm, today, found_in))
+        finally:
+            # Even if the run stops partway (a failure, or the spending cap), keep what was
+            # screened and paid for. The next search reaches a full window back from this
+            # window's end, so it finds the records left unscreened here (ADR-0005).
+            store.append_to_screening_ledger(living_meta_analysis_id, entries)
         already_screened.update(record.id for record in records)
         screened += len(entries)
     return screened

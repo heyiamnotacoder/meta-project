@@ -1,7 +1,7 @@
 """The evidence state of one Living Meta-analysis, as read from the evidence store."""
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from typing import Literal, get_args
 
@@ -79,12 +79,30 @@ class ArmCount:
     total: int
 
 
+NoDataReason = Literal["data-not-extractable", "unusable-design"]
+"""Why an Outcome a study reports has no usable arm-level data."""
+
+
+@dataclass(frozen=True)
+class ReportedWithoutData:
+    """An Outcome the study reports but cannot contribute to: it is listed on the site
+    as included but not pooled, and left out of the pooled estimate."""
+
+    reason: NoDataReason
+    detail: str
+    """One sentence for the reader, such as "Only a p-value is reported."."""
+
+
 @dataclass(frozen=True)
 class IncludedStudy:
     id: str
     label: str
     outcomes: Mapping[str, tuple[ArmCount, ...]]
-    """Arm-level data for each Outcome the study reports, keyed by Outcome id."""
+    """Arm-level data for each Outcome the study reports, keyed by Outcome id. A study
+    enters these Outcomes and no others."""
+    reported_without_data: Mapping[str, ReportedWithoutData] = field(default_factory=dict)
+    """Outcomes the study reports without usable data, keyed by Outcome id. Never also
+    in `outcomes`."""
 
 
 TriageDecision = Literal["pass", "exclude"]
@@ -172,8 +190,21 @@ class EvidenceState:
     @property
     def searched_through(self) -> date | None:
         """End of the latest search window that found a record now in the Screening Ledger,
-        or None before the first one. Every earlier entry date has been searched."""
+        or None before the first one. Every entry date before that window has been searched;
+        the window itself may have been cut short by a failure, so the next search reaches
+        a full window back (ADR-0005)."""
         return max((e.search_window.end for e in self.screening_ledger), default=None)
 
     def studies_reporting(self, outcome_id: str) -> tuple[IncludedStudy, ...]:
+        """The studies with data for `outcome_id`: the ones that enter its network."""
         return tuple(s for s in self.studies if outcome_id in s.outcomes)
+
+    def reported_without_data(
+        self, outcome_id: str
+    ) -> tuple[tuple[IncludedStudy, ReportedWithoutData], ...]:
+        """The studies that report `outcome_id` but have no usable data for it."""
+        return tuple(
+            (s, s.reported_without_data[outcome_id])
+            for s in self.studies
+            if outcome_id in s.reported_without_data
+        )

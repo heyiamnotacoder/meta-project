@@ -9,7 +9,7 @@ function formatDifference(check: StatisticsCheck): string {
   return check.maxDifference < 0.0001 ? "< 0.0001" : check.maxDifference.toFixed(4);
 }
 
-/** One hand run for one Pipeline Version: Dummy Studies, rule coverage, statistics (ADR-0007). */
+/** One hand run for one Pipeline Version: Dummy Studies, rule coverage, statistics (ADR-0009). */
 export function BenchmarkRunResult({ run }: { run: BenchmarkRun }) {
   const passed = run.dummyStudies.filter((s) => s.passed).length;
   const covered = run.ruleCoverage.filter((r) => r.status === "covered").length;
