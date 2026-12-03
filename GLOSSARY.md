@@ -54,8 +54,11 @@ A dated, human-readable entry on a Living Meta-analysis explaining what changed 
 _Avoid_: changelog, what's new (in code)
 
 **Escalation**:
-A dilemma the automation may not resolve on its own, raised to a human. The affected study is held out of every Outcome until it is resolved. Triggers: uncertain eligibility, an Outcome definition mismatch, a possible duplicate of an Included Study, a retraction or expression of concern, or a conclusion flip.
+A dilemma the automation may not resolve on its own, raised to a human. The affected study is held out of every Outcome until a human resolves it. Triggers: uncertain eligibility, an Outcome definition mismatch, a possible duplicate of an Included Study, or a retraction or expression of concern. New inconsistency in a network is also an Escalation, and it holds the whole update.
 _Avoid_: alert, flag, review request
+
+**Conclusion Flip**:
+An update that moves any Treatment-vs-placebo interval across the null, reverses an effect's direction, or changes the top-ranked Treatment. It is a soft Escalation: the update still publishes, marked as pending a human check.
 
 ### Validation
 
@@ -66,6 +69,3 @@ _Avoid_: test set, eval
 **Dummy Study**:
 A synthetic trial record written to test one specific decision, such as an Escalation trigger or a design rule. It never enters a Living Meta-analysis.
 _Avoid_: fake study, mock study
-
-**Conclusion Flip**:
-An update that changes an Outcome's statistical significance or effect direction. It is a soft Escalation: the update publishes, marked as pending a human check.
