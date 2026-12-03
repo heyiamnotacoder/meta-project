@@ -8,11 +8,12 @@ from typing import Literal, TypedDict
 
 import jsonschema
 
-from meta_project.evidence import LivingMetaAnalysis, Outcome
-from meta_project.stats import NetworkFit
+from meta_project.evidence import LivingMetaAnalysisDefinition, Outcome
+from meta_project.stats import Effects, NetworkFit
 
 # The schema lives at the repository root because the site's TypeScript types are
-# generated from the same file (spec #1, "Contracts").
+# generated from the same file (spec #1, "Contracts"). The pipeline always runs from a
+# checkout of this repository (the evidence store lives here too), so it is not packaged.
 SCHEMA_PATH = Path(__file__).resolve().parents[3] / "schema" / "snapshot.schema.json"
 SNAPSHOT_FILE = "snapshot.json"
 
@@ -34,7 +35,7 @@ class EstimateJson(TypedDict):
 
 
 class ModelJson(TypedDict):
-    effects: Literal["common", "random"]
+    effects: Effects
     tau2: float
 
 
@@ -73,7 +74,7 @@ class OutcomeAnalysis:
 
 @dataclass(frozen=True)
 class AnalysedLivingMetaAnalysis:
-    definition: LivingMetaAnalysis
+    definition: LivingMetaAnalysisDefinition
     outcomes: tuple[OutcomeAnalysis, ...]
 
 
@@ -108,7 +109,7 @@ def _living_meta_analysis(analysis: AnalysedLivingMetaAnalysis) -> LivingMetaAna
     }
 
 
-def _outcome(definition: LivingMetaAnalysis, analysis: OutcomeAnalysis) -> OutcomeJson:
+def _outcome(definition: LivingMetaAnalysisDefinition, analysis: OutcomeAnalysis) -> OutcomeJson:
     fit = analysis.fit
     return {
         "id": analysis.outcome.id,
@@ -130,6 +131,6 @@ def _outcome(definition: LivingMetaAnalysis, analysis: OutcomeAnalysis) -> Outco
     }
 
 
-def _treatment(definition: LivingMetaAnalysis, treatment_id: str) -> TreatmentJson:
+def _treatment(definition: LivingMetaAnalysisDefinition, treatment_id: str) -> TreatmentJson:
     treatment = definition.treatment(treatment_id)
     return {"id": treatment.id, "name": treatment.name}

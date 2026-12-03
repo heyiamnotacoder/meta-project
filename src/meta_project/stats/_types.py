@@ -3,6 +3,9 @@
 from dataclasses import dataclass
 from typing import Literal
 
+Effects = Literal["common", "random"]
+"""Common (fixed) effect or random effects model."""
+
 
 class UnsupportedNetworkError(ValueError):
     """The network cannot be fitted faithfully, so no estimates are produced."""
@@ -40,9 +43,10 @@ class BinaryNetwork:
 class FrequentistModel:
     """Frequentist NMA, `netmeta`-style, with a common or random effects model."""
 
-    effects: Literal["common", "random"]
+    effects: Effects
 
 
+# Every model specification `fit` accepts. The Bayesian engine (#8) adds its own here.
 ModelSpec = FrequentistModel
 
 

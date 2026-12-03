@@ -11,7 +11,7 @@ from meta_project.evidence._types import (
     EvidenceError,
     EvidenceState,
     IncludedStudy,
-    LivingMetaAnalysis,
+    LivingMetaAnalysisDefinition,
     Outcome,
     Treatment,
 )
@@ -22,7 +22,7 @@ __all__ = [
     "EvidenceState",
     "EvidenceStore",
     "IncludedStudy",
-    "LivingMetaAnalysis",
+    "LivingMetaAnalysisDefinition",
     "Outcome",
     "Treatment",
 ]

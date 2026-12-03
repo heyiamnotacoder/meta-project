@@ -43,17 +43,17 @@ export function ForestPlot({ outcome }: { outcome: Outcome }) {
               />
             </svg>
             <span className="forest-value">
-              {outcome.effectMeasure} {fmt(e.estimate)} ({interval} {fmt(e.lower)} to {fmt(e.upper)})
+              {outcome.effectMeasure} {formatRatio(e.estimate)} ({interval} {formatRatio(e.lower)} to {formatRatio(e.upper)})
             </span>
           </li>
         ))}
       </ul>
-      <Axis scale={scale} reference={outcome.reference.name} />
+      <Axis scale={scale} />
     </figure>
   );
 }
 
-function Axis({ scale, reference }: { scale: LogScale; reference: string }) {
+function Axis({ scale }: { scale: LogScale }) {
   return (
     <div className="forest-axis" aria-hidden="true">
       <svg width={PLOT_WIDTH} height={36}>
@@ -67,14 +67,14 @@ function Axis({ scale, reference }: { scale: LogScale; reference: string }) {
           </g>
         ))}
         <text x={scale.x(1) - 6} y={33} textAnchor="end">
-          Favours {reference}
+          ← Lower odds than reference
         </text>
         <text x={scale.x(1) + 6} y={33} textAnchor="start">
-          Favours treatment
+          Higher odds than reference →
         </text>
       </svg>
     </div>
   );
 }
 
-const fmt = (value: number) => value.toFixed(2);
+const formatRatio = (value: number) => value.toFixed(2);

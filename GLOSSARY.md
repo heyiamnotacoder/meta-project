@@ -47,6 +47,10 @@ _Avoid_: added study, new RCT (once included)
 Trial results posted on a trial registry (e.g. ClinicalTrials.gov) before any journal publication. It counts as evidence and is replaced by the journal publication, matched on registry ID, once that appears. Preprints are never evidence.
 _Avoid_: unpublished data, grey literature
 
+**Skeleton Living Meta-analysis**:
+A made-up Living Meta-analysis (fictional Treatments and trials) that exercises every layer end to end, from the evidence store to the site. It has no Seed, so it is exempt from Seed Reproduction, and it is taken off the site before the pilots go live. Its fictional trials are not Dummy Studies: they test the plumbing, not one decision.
+_Avoid_: demo topic, example analysis
+
 ### Change
 
 **Update Note**:

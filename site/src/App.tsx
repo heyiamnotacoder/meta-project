@@ -27,19 +27,19 @@ export function App() {
       {state.status === "loading" && <p>Loading…</p>}
       {state.status === "error" && <p role="alert">{state.message}</p>}
       {state.status === "ready" &&
-        state.snapshot.livingMetaAnalyses.map((lma) => <LivingMetaAnalysisSection key={lma.id} lma={lma} />)}
+        state.snapshot.livingMetaAnalyses.map((analysis) => <LivingMetaAnalysisSection key={analysis.id} analysis={analysis} />)}
     </main>
   );
 }
 
-function LivingMetaAnalysisSection({ lma }: { lma: LivingMetaAnalysis }) {
+function LivingMetaAnalysisSection({ analysis }: { analysis: LivingMetaAnalysis }) {
   return (
-    <section aria-labelledby={`lma-${lma.id}`}>
-      <h2 id={`lma-${lma.id}`}>{lma.title}</h2>
+    <section aria-labelledby={`lma-${analysis.id}`}>
+      <h2 id={`lma-${analysis.id}`}>{analysis.title}</h2>
       <p className="meta">
-        {lma.condition} · {lma.framework} network meta-analysis
+        {analysis.condition} · {analysis.framework} network meta-analysis
       </p>
-      {lma.outcomes.map((outcome) => (
+      {analysis.outcomes.map((outcome) => (
         <ForestPlot key={outcome.id} outcome={outcome} />
       ))}
     </section>

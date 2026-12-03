@@ -13,10 +13,11 @@ import yaml
 
 from meta_project.evidence._types import (
     ArmCount,
+    Effects,
     EvidenceError,
     EvidenceState,
     IncludedStudy,
-    LivingMetaAnalysis,
+    LivingMetaAnalysisDefinition,
     Outcome,
     Treatment,
 )
@@ -29,19 +30,19 @@ def list_ids(root: Path) -> tuple[str, ...]:
     return tuple(sorted(p.parent.name for p in root.glob(f"*/{DEFINITION_FILE}")))
 
 
-def read_state(root: Path, lma_id: str) -> EvidenceState:
-    folder = root / lma_id
+def read_state(root: Path, living_meta_analysis_id: str) -> EvidenceState:
+    folder = root / living_meta_analysis_id
     try:
-        return _read_state(folder, lma_id)
+        return _read_state(folder, living_meta_analysis_id)
     except (KeyError, TypeError, ValueError) as error:
         if isinstance(error, EvidenceError):
             raise
         raise EvidenceError(f"{folder}: malformed evidence ({error!r})") from error
 
 
-def _read_state(folder: Path, lma_id: str) -> EvidenceState:
+def _read_state(folder: Path, living_meta_analysis_id: str) -> EvidenceState:
     definition = _parse_definition(_read_yaml(folder / DEFINITION_FILE))
-    if definition.id != lma_id:
+    if definition.id != living_meta_analysis_id:
         raise EvidenceError(f"{folder}: id {definition.id!r} does not match its folder")
     studies = tuple(
         _parse_study(_read_yaml(path), definition, path)
@@ -59,7 +60,7 @@ def _read_yaml(path: Path) -> dict[str, Any]:
     return data
 
 
-def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysis:
+def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
     framework = _one_of(data["framework"], ("frequentist",), "framework")
     effects = _one_of(data["model"]["effects"], ("common", "random"), "model.effects")
     treatments = tuple(Treatment(id=str(t["id"]), name=str(t["name"])) for t in data["treatments"])
@@ -67,27 +68,31 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysis:
         Outcome(
             id=str(o["id"]),
             name=str(o["name"]),
-            kind=cast(Literal["binary"], _one_of(o["kind"], ("binary",), "outcome kind")),
-            effect_measure=cast(Literal["OR"], _one_of(o["effect_measure"], ("OR",), "measure")),
+            kind=cast(Literal["binary"], _one_of(o["kind"], ("binary",), "kind")),
+            effect_measure=cast(
+                Literal["OR"], _one_of(o["effect_measure"], ("OR",), "effect_measure")
+            ),
         )
         for o in data["outcomes"]
     )
     reference = str(data["reference_treatment"])
     if reference not in {t.id for t in treatments}:
         raise EvidenceError(f"reference treatment {reference!r} is not a Treatment")
-    return LivingMetaAnalysis(
+    return LivingMetaAnalysisDefinition(
         id=str(data["id"]),
         title=str(data["title"]),
         condition=str(data["condition"]),
         framework=cast(Literal["frequentist"], framework),
-        effects=cast(Literal["common", "random"], effects),
+        effects=cast(Effects, effects),
         reference_treatment=reference,
         treatments=treatments,
         outcomes=outcomes,
     )
 
 
-def _parse_study(data: dict[str, Any], definition: LivingMetaAnalysis, path: Path) -> IncludedStudy:
+def _parse_study(
+    data: dict[str, Any], definition: LivingMetaAnalysisDefinition, path: Path
+) -> IncludedStudy:
     treatment_ids = {t.id for t in definition.treatments}
     outcome_ids = {o.id for o in definition.outcomes}
     outcomes: dict[str, tuple[ArmCount, ...]] = {}

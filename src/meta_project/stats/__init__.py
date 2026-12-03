@@ -1,6 +1,8 @@
 """`stats`: fit one Outcome's network with one model specification (ADR-0002).
 
-Every engine sits behind `fit`. The model specification picks the engine.
+Every engine sits behind `fit`. There is one engine so far, the frequentist
+`netmeta`-style one; when the Bayesian engine (#8) arrives, the model specification
+picks the engine.
 """
 
 from meta_project.stats._frequentist import fit_frequentist
@@ -8,6 +10,7 @@ from meta_project.stats._types import (
     BinaryArm,
     BinaryNetwork,
     BinaryStudy,
+    Effects,
     FrequentistModel,
     ModelSpec,
     NetworkFit,
@@ -19,6 +22,7 @@ __all__ = [
     "BinaryArm",
     "BinaryNetwork",
     "BinaryStudy",
+    "Effects",
     "FrequentistModel",
     "ModelSpec",
     "NetworkFit",

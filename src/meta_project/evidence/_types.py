@@ -4,6 +4,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Literal
 
+Effects = Literal["common", "random"]
+
 
 class EvidenceError(ValueError):
     """An evidence file is missing, malformed or inconsistent with its definition."""
@@ -24,14 +26,14 @@ class Outcome:
 
 
 @dataclass(frozen=True)
-class LivingMetaAnalysis:
+class LivingMetaAnalysisDefinition:
     """A Living Meta-analysis's definition: what it covers and how it is analysed."""
 
     id: str
     title: str
     condition: str
     framework: Literal["frequentist"]
-    effects: Literal["common", "random"]
+    effects: Effects
     reference_treatment: str
     treatments: tuple[Treatment, ...]
     outcomes: tuple[Outcome, ...]
@@ -59,7 +61,7 @@ class IncludedStudy:
 
 @dataclass(frozen=True)
 class EvidenceState:
-    definition: LivingMetaAnalysis
+    definition: LivingMetaAnalysisDefinition
     studies: tuple[IncludedStudy, ...]
 
     def studies_reporting(self, outcome_id: str) -> tuple[IncludedStudy, ...]:

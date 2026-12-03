@@ -1,6 +1,7 @@
 """Seam 2: the NMA engines, checked against saved R `netmeta` reference outputs."""
 
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -16,6 +17,7 @@ from meta_project.stats import (
 )
 
 FIXTURE = Path(__file__).parent / "fixtures" / "netmeta" / "skeleton.json"
+# Spec #1, Seed Reproduction tolerance (frequentist): within ±0.01 on the ratio scale.
 TOLERANCE = 0.01
 
 
@@ -43,17 +45,21 @@ def test_skeleton_network_matches_netmeta(model: FrequentistModel) -> None:
     reference = _load_reference()
     network = _network_from_reference(reference)
 
-    result = fit(network, model)
+    network_fit = fit(network, model)
 
-    assert result.reference == "placebo"
-    assert result.tau2 == pytest.approx(reference["tau2"], abs=TOLERANCE)
+    assert network_fit.reference == "placebo"
+    assert network_fit.tau2 == pytest.approx(reference["tau2"], abs=TOLERANCE)
     expected = {e["treatment"]: e for e in reference[model.effects]}
-    assert {e.treatment for e in result.effects} == set(expected)
-    for effect in result.effects:
+    assert {e.treatment for e in network_fit.effects} == set(expected)
+    for effect in network_fit.effects:
         want = expected[effect.treatment]
-        assert effect.log_estimate == pytest.approx(want["log_or"], abs=TOLERANCE)
-        assert effect.lower == pytest.approx(want["lower"], abs=TOLERANCE)
-        assert effect.upper == pytest.approx(want["upper"], abs=TOLERANCE)
+        for ours, theirs in [
+            (effect.log_estimate, want["log_or"]),
+            (effect.lower, want["lower"]),
+            (effect.upper, want["upper"]),
+        ]:
+            assert math.exp(ours) == pytest.approx(math.exp(theirs), abs=TOLERANCE)
+            assert ours == pytest.approx(theirs, abs=TOLERANCE)
 
 
 def _two_arm(study_id: str, a: str, b: str) -> BinaryStudy:

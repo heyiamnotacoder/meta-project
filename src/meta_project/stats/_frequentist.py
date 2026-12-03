@@ -3,6 +3,10 @@
 Scope of this first engine: two-arm studies, binary Outcomes on the log odds ratio
 scale, no zero cells. Anything else raises `UnsupportedNetworkError` rather than
 being fitted approximately.
+
+Known gap vs ADR-0002: a trial that doesn't connect to the network should be
+included but not pooled. Here a disconnected network is refused outright; the
+network growth rules (#15) and the full engine (#6) replace this.
 """
 
 import math
@@ -25,24 +29,24 @@ Z_975 = 1.959963984540054
 def fit_frequentist(network: BinaryNetwork, model: FrequentistModel) -> NetworkFit:
     _check_supported(network)
     treatments = network.treatments
-    basic = {t: i for i, t in enumerate(treatments[1:])}  # effects vs the reference
+    column = {t: i for i, t in enumerate(treatments[1:])}  # parameter: effect vs reference
 
-    design = np.zeros((len(network.studies), len(basic)))
+    design = np.zeros((len(network.studies), len(column)))
     log_or = np.empty(len(network.studies))
     variance = np.empty(len(network.studies))
     for row, study in enumerate(network.studies):
         first, second = study.arms
         log_or[row], variance[row] = _log_odds_ratio(study)
-        if second.treatment in basic:
-            design[row, basic[second.treatment]] = 1.0
-        if first.treatment in basic:
-            design[row, basic[first.treatment]] = -1.0
+        if second.treatment in column:
+            design[row, column[second.treatment]] = 1.0
+        if first.treatment in column:
+            design[row, column[first.treatment]] = -1.0
 
     weights = 1.0 / variance
     estimate, _ = _weighted_least_squares(design, log_or, weights)
     residual = log_or - design @ estimate
     q = float(residual @ (weights * residual))
-    df = len(network.studies) - len(basic)
+    df = len(network.studies) - len(column)
     tau2 = _dersimonian_laird_tau2(design, weights, q, df)
 
     if model.effects == "random":
@@ -51,7 +55,7 @@ def fit_frequentist(network: BinaryNetwork, model: FrequentistModel) -> NetworkF
 
     effects = tuple(
         _relative_effect(treatment, float(estimate[i]), float(covariance[i, i]))
-        for treatment, i in basic.items()
+        for treatment, i in column.items()
     )
     return NetworkFit(reference=network.reference, effects=effects, tau2=tau2, q=q, df=df)
 
