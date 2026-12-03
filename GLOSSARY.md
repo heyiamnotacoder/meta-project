@@ -1,0 +1,71 @@
+# Meta Project
+
+A collection of living meta-analyses that are re-run automatically whenever a newly published trial qualifies for them.
+
+## Language
+
+### Structure
+
+**Meta Project**:
+The whole collection of Living Meta-analyses, published together as one website.
+_Avoid_: platform, hub
+
+**Living Meta-analysis**:
+A network meta-analysis of many treatments for one condition, kept current by a daily search. It owns one Search Strategy and one eligibility rule.
+_Avoid_: meta project (for a single topic), living review, topic
+
+**Outcome**:
+One endpoint inside a Living Meta-analysis, with its own treatment network and pooled estimates.
+_Avoid_: endpoint (in prose), result
+
+**Treatment**:
+One node in a Living Meta-analysis's network, defined at the same granularity as the Seed Meta-analysis. A newly eligible drug becomes a new Treatment automatically.
+_Avoid_: arm, intervention (when meaning a node), drug (when meaning a node)
+
+### Evidence
+
+**Seed Meta-analysis**:
+The recent, most complete published meta-analysis that a Living Meta-analysis is rebuilt from at launch. Its included studies, Treatment definitions and statistical framework (Bayesian or frequentist) are all carried over.
+_Avoid_: base paper, source review
+
+**Seed Reproduction**:
+Recreating the Seed Meta-analysis's pooled results from its own per-study data tables. A Living Meta-analysis goes live only once its Seed Reproduction matches the published results.
+_Avoid_: baseline, initial analysis
+
+**Search Strategy**:
+The saved database queries for one Living Meta-analysis, one per searched database. The search window starts at the Seed Meta-analysis's last search date.
+
+**Screening Ledger**:
+The permanent record of every search hit ever screened for a Living Meta-analysis and the decision made on it. It is the source of the PRISMA flow, and no hit is screened twice.
+_Avoid_: search log, history
+
+**Included Study**:
+A trial that meets a Living Meta-analysis's eligibility rule. It contributes to every Outcome it reports data for, and to no others.
+_Avoid_: added study, new RCT (once included)
+
+**Registry Result**:
+Trial results posted on a trial registry (e.g. ClinicalTrials.gov) before any journal publication. It counts as evidence and is replaced by the journal publication, matched on registry ID, once that appears. Preprints are never evidence.
+_Avoid_: unpublished data, grey literature
+
+### Change
+
+**Update Note**:
+A dated, human-readable entry on a Living Meta-analysis explaining what changed and why, e.g. which study was added and which Outcomes it entered.
+_Avoid_: changelog, what's new (in code)
+
+**Escalation**:
+A dilemma the automation may not resolve on its own, raised to a human. The affected study is held out of every Outcome until a human resolves it. Triggers: uncertain eligibility, an Outcome definition mismatch, a possible duplicate of an Included Study, or a retraction or expression of concern. New inconsistency in a network is also an Escalation, and it holds the whole update.
+_Avoid_: alert, flag, review request
+
+**Conclusion Flip**:
+An update that moves any Treatment-vs-placebo interval across the null, reverses an effect's direction, or changes the top-ranked Treatment. It is a soft Escalation: the update still publishes, marked as pending a human check.
+
+### Validation
+
+**Benchmark**:
+A fixed set of cases with known correct answers that the automation is scored against: real studies from back-tests, synthetic Dummy Studies, and reference statistical results.
+_Avoid_: test set, eval
+
+**Dummy Study**:
+A synthetic trial record written to test one specific decision, such as an Escalation trigger or a design rule. It never enters a Living Meta-analysis.
+_Avoid_: fake study, mock study
