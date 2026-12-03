@@ -1,7 +1,7 @@
-import type { Study } from "../generated/snapshot";
+import type { IncludedStudy } from "../generated/snapshot";
 
 /** Every Included Study, with each Registry Result labelled as such (spec #1, story 13). */
-export function IncludedStudies({ studies }: { studies: Study[] }) {
+export function IncludedStudies({ studies }: { studies: IncludedStudy[] }) {
   return (
     <section className="studies">
       <h3>Included Studies ({studies.length})</h3>

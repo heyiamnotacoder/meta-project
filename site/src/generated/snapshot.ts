@@ -20,7 +20,7 @@ export interface LivingMetaAnalysis {
   /**
    * Every Included Study, ordered by id.
    */
-  studies: Study[];
+  studies: IncludedStudy[];
   screening?: Screening;
 }
 /**
@@ -35,14 +35,17 @@ export interface Outcome {
    * Kind of 95% interval: confidence (frequentist) or credible (Bayesian).
    */
   interval: "confidence" | "credible";
-  model: Model;
   /**
-   * Studies pooled in the estimates. Studies that report the Outcome but cannot be pooled are not counted.
+   * Null while no study connects to the reference, so nothing is estimated yet.
+   */
+  model: Model | null;
+  /**
+   * Studies pooled in the estimates. Studies that report the Outcome but cannot be pooled are not counted; they are in notPooled.
    */
   studyCount: number;
   reference: Treatment;
   /**
-   * Each Treatment vs the reference, on the ratio scale.
+   * Each Treatment vs the reference, on the ratio scale. Empty while model is null.
    */
   estimates: Estimate[];
   network: Network;
@@ -50,7 +53,14 @@ export interface Outcome {
    * The league table: every ordered pair of pooled Treatments, on the ratio scale.
    */
   league: Comparison[];
-  ranking: Ranking;
+  /**
+   * Null while no study connects to the reference, so nothing is estimated yet.
+   */
+  ranking: Ranking | null;
+  /**
+   * Included Studies that report this Outcome but add nothing to its estimates, with the reason.
+   */
+  notPooled: NotPooledStudy[];
 }
 /**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
@@ -164,9 +174,38 @@ export interface RankScore {
 }
 /**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "NotPooledStudy".
+ */
+export interface NotPooledStudy {
+  study: Study;
+  reason:
+    | "not-connected"
+    | "data-not-extractable"
+    | "unusable-design"
+    | "fewer-than-two-arms"
+    | "no-events-in-any-arm"
+    | "no-events-in-two-arms";
+  reasonLabel: string;
+  /**
+   * One sentence on this study's case, when there is more to say than the reason.
+   */
+  detail: string | null;
+}
+/**
+ * An Included Study.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
  * via the `definition` "Study".
  */
 export interface Study {
+  id: string;
+  label: string;
+}
+/**
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "IncludedStudy".
+ */
+export interface IncludedStudy {
   id: string;
   label: string;
   /**

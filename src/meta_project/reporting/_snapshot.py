@@ -16,6 +16,7 @@ from meta_project.evidence import (
 from meta_project.reporting._outcome import (
     OutcomeAnalysis,
     OutcomeJson,
+    StudyJson,
     TreatmentJson,
     outcome_json,
 )
@@ -32,7 +33,7 @@ class SnapshotSchemaError(ValueError):
     """A snapshot does not match the shared JSON Schema, so it is not published."""
 
 
-class StudyJson(TypedDict):
+class IncludedStudyJson(TypedDict):
     id: str
     label: str
     report: StudyReport
@@ -45,7 +46,7 @@ class LivingMetaAnalysisJson(TypedDict):
     condition: str
     framework: Literal["frequentist", "bayesian"]
     outcomes: list[OutcomeJson]
-    studies: list[StudyJson]
+    studies: list[IncludedStudyJson]
     screening: NotRequired[ScreeningJson]
 
 
@@ -57,8 +58,8 @@ class Snapshot(TypedDict):
 @dataclass(frozen=True)
 class AnalysedLivingMetaAnalysis:
     definition: LivingMetaAnalysisDefinition
+    studies: tuple[IncludedStudy, ...]
     outcomes: tuple[OutcomeAnalysis, ...]
-    studies: tuple[IncludedStudy, ...] = ()
     screening_ledger: tuple[LedgerEntry, ...] = ()
 
 
@@ -89,6 +90,11 @@ def _living_meta_analysis(analysis: AnalysedLivingMetaAnalysis) -> LivingMetaAna
         found = definition.treatment(treatment_id)
         return {"id": found.id, "name": found.name}
 
+    labels = {s.id: s.label for s in analysis.studies}
+
+    def study(study_id: str) -> StudyJson:
+        return {"id": study_id, "label": labels[study_id]}
+
     interval: Literal["confidence", "credible"] = (
         "confidence" if definition.framework == "frequentist" else "credible"
     )
@@ -98,7 +104,8 @@ def _living_meta_analysis(analysis: AnalysedLivingMetaAnalysis) -> LivingMetaAna
         "condition": definition.condition,
         "framework": definition.framework,
         "outcomes": [
-            outcome_json(o, definition.effects, interval, treatment) for o in analysis.outcomes
+            outcome_json(o, definition.effects, interval, treatment, study)
+            for o in analysis.outcomes
         ],
         "studies": [
             {

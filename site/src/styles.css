@@ -249,4 +249,14 @@ figcaption {
   border-radius: 4px;
   color: var(--accent);
   font-size: 0.8em;
+.not-pooled h4 {
+  margin: 16px 0 4px;
+}
+.not-pooled ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+}
+.not-pooled-study {
+  color: var(--fg);
 }

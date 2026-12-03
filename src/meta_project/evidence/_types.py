@@ -1,7 +1,7 @@
 """The evidence state of one Living Meta-analysis, as read from the evidence store."""
 
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import date
 from typing import Literal, get_args
 
@@ -75,12 +75,30 @@ ClinicalTrials.gov) is replaced by its journal publication once that appears (AD
 STUDY_REPORTS: tuple[StudyReport, ...] = get_args(StudyReport)
 
 
+NoDataReason = Literal["data-not-extractable", "unusable-design"]
+"""Why an Outcome a study reports has no usable arm-level data."""
+
+
+@dataclass(frozen=True)
+class ReportedWithoutData:
+    """An Outcome the study reports but cannot contribute to: it is listed on the site
+    as included but not pooled, and left out of the pooled estimate."""
+
+    reason: NoDataReason
+    detail: str
+    """One sentence for the reader, such as "Only a p-value is reported."."""
+
+
 @dataclass(frozen=True)
 class IncludedStudy:
     id: str
     label: str
     outcomes: Mapping[str, tuple[ArmCount, ...]]
-    """Arm-level data for each Outcome the study reports, keyed by Outcome id."""
+    """Arm-level data for each Outcome the study reports, keyed by Outcome id. A study
+    enters these Outcomes and no others."""
+    reported_without_data: Mapping[str, ReportedWithoutData] = field(default_factory=dict)
+    """Outcomes the study reports without usable data, keyed by Outcome id. Never also
+    in `outcomes`."""
     registry_ids: tuple[str, ...] = ()
     """Trial registry IDs (such as NCT numbers): one trial's patients are counted once."""
     report: StudyReport = "journal_publication"
@@ -213,7 +231,18 @@ class EvidenceState:
         return max((e.search_window.end for e in self.screening_ledger), default=None)
 
     def studies_reporting(self, outcome_id: str) -> tuple[IncludedStudy, ...]:
+        """The studies with data for `outcome_id`: the ones that enter its network."""
         return tuple(s for s in self.studies if outcome_id in s.outcomes)
+
+    def reported_without_data(
+        self, outcome_id: str
+    ) -> tuple[tuple[IncludedStudy, ReportedWithoutData], ...]:
+        """The studies that report `outcome_id` but have no usable data for it."""
+        return tuple(
+            (s, s.reported_without_data[outcome_id])
+            for s in self.studies
+            if outcome_id in s.reported_without_data
+        )
 
     def with_studies(self, studies: Iterable[IncludedStudy]) -> "EvidenceState":
         """The state after including `studies`, in order, so that no trial's patients are

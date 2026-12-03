@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import type { Study } from "../generated/snapshot";
+import type { IncludedStudy } from "../generated/snapshot";
 import { IncludedStudies } from "./IncludedStudies";
 
-const studies: Study[] = [
+const studies: IncludedStudy[] = [
   { id: "SMITH-2026", label: "Smith 2026", report: "journal_publication", registryIds: ["NCT00000001"] },
   { id: "NCT00000002", label: "Alfadrug phase 3 (posted results)", report: "registry_result", registryIds: ["NCT00000002"] },
 ];
