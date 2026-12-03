@@ -11,6 +11,7 @@ from meta_project.evidence import IncludedStudy, LedgerEntry, LivingMetaAnalysis
 from meta_project.reporting._outcome import (
     OutcomeAnalysis,
     OutcomeJson,
+    StudyJson,
     TreatmentJson,
     outcome_json,
 )
@@ -76,6 +77,11 @@ def _living_meta_analysis(analysis: AnalysedLivingMetaAnalysis) -> LivingMetaAna
         found = definition.treatment(treatment_id)
         return {"id": found.id, "name": found.name}
 
+    labels = {s.id: s.label for s in analysis.studies}
+
+    def study(study_id: str) -> StudyJson:
+        return {"id": study_id, "label": labels[study_id]}
+
     interval: Literal["confidence", "credible"] = (
         "confidence" if definition.framework == "frequentist" else "credible"
     )
@@ -85,7 +91,7 @@ def _living_meta_analysis(analysis: AnalysedLivingMetaAnalysis) -> LivingMetaAna
         "condition": definition.condition,
         "framework": definition.framework,
         "outcomes": [
-            outcome_json(o, analysis.studies, definition.effects, interval, treatment)
+            outcome_json(o, definition.effects, interval, treatment, study)
             for o in analysis.outcomes
         ],
     }

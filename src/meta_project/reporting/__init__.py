@@ -1,6 +1,6 @@
 """`reporting`: turns evidence and fits into what the site shows (ADR-0003)."""
 
-from meta_project.reporting._outcome import OutcomeAnalysis
+from meta_project.reporting._outcome import OutcomeAnalysis, UnpooledStudy
 from meta_project.reporting._snapshot import (
     AnalysedLivingMetaAnalysis,
     Snapshot,
@@ -14,6 +14,7 @@ __all__ = [
     "OutcomeAnalysis",
     "Snapshot",
     "SnapshotSchemaError",
+    "UnpooledStudy",
     "build_snapshot",
     "write_snapshot",
 ]

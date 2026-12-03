@@ -4,24 +4,25 @@ rankings and the Included Studies it could not pool. The shapes mirror
 
 import math
 from collections import Counter
-from collections.abc import Callable, Sequence
+from collections.abc import Callable
 from dataclasses import dataclass
 from itertools import combinations
 from typing import Literal, TypedDict
 
-from meta_project.evidence import IncludedStudy, NoDataReason, Outcome
+from meta_project.evidence import NoDataReason, Outcome
 from meta_project.stats import (
     BinaryNetwork,
     Effects,
     FrequentistDiagnostics,
     NetworkFit,
-    NotPooled,
     NotPooledReason,
 )
 
-NotPooledStudyReason = NotPooledReason | NoDataReason
+UnpooledReason = NotPooledReason | NoDataReason
+"""Why an Included Study adds nothing to an Outcome's estimates: a reason from `stats`
+(it has data the engine can't pool) or from the evidence (it has no usable data)."""
 
-NOT_POOLED_LABELS: dict[NotPooledStudyReason, str] = {
+UNPOOLED_LABELS: dict[UnpooledReason, str] = {
     "not-connected": "Not connected to the network",
     "data-not-extractable": "Reported, data not extractable",
     "unusable-design": "Unusable design",
@@ -91,7 +92,7 @@ class StudyJson(TypedDict):
 
 class NotPooledJson(TypedDict):
     study: StudyJson
-    reason: NotPooledStudyReason
+    reason: UnpooledReason
     reasonLabel: str
     detail: str | None
 
@@ -112,32 +113,39 @@ class OutcomeJson(TypedDict):
 
 
 @dataclass(frozen=True)
+class UnpooledStudy:
+    """An Included Study that reports an Outcome but adds nothing to its estimates."""
+
+    study_id: str
+    reason: UnpooledReason
+    detail: str | None = None
+    """One sentence on this study's case, when there is more to say than the reason."""
+
+
+@dataclass(frozen=True)
 class OutcomeAnalysis:
-    """One Outcome's network, as given to `stats`, and its fit."""
+    """One Outcome's network, as given to `stats`, its fit, and the studies left out."""
 
     outcome: Outcome
     network: BinaryNetwork
     fit: NetworkFit | None
     """None when no poolable study includes the reference, so nothing is estimated yet."""
-    not_pooled: tuple[NotPooled, ...]
-    """Studies in `network` that contribute nothing to the estimates, and why."""
-
-    @classmethod
-    def fitted(cls, outcome: Outcome, network: BinaryNetwork, fit: NetworkFit) -> "OutcomeAnalysis":
-        return cls(outcome, network, fit, fit.not_pooled)
+    unpooled: tuple[UnpooledStudy, ...]
+    """Every Included Study that reports the Outcome but is not in the estimates: the
+    ones `stats` could not pool, then the ones without usable data."""
 
 
 TreatmentLookup = Callable[[str], TreatmentJson]
+StudyLookup = Callable[[str], StudyJson]
 
 
 def outcome_json(
     analysis: OutcomeAnalysis,
-    studies: Sequence[IncludedStudy],
     effects: Effects,
     interval: Literal["confidence", "credible"],
     treatment: TreatmentLookup,
+    study: StudyLookup,
 ) -> OutcomeJson:
-    """`studies` are every Included Study of the Living Meta-analysis, in display order."""
     fit = analysis.fit
     return {
         "id": analysis.outcome.id,
@@ -145,7 +153,7 @@ def outcome_json(
         "effectMeasure": analysis.outcome.effect_measure,
         "interval": interval,
         "model": None if fit is None else {"effects": effects, "tau2": fit.tau2, "i2": _i2(fit)},
-        "studyCount": len(analysis.network.studies) - len(analysis.not_pooled),
+        "studyCount": 0 if fit is None else len(analysis.network.studies) - len(fit.not_pooled),
         "reference": treatment(analysis.network.reference),
         "estimates": [
             {"treatment": treatment(e.treatment), **_ratios(e.log_estimate, e.lower, e.upper)}
@@ -161,7 +169,15 @@ def outcome_json(
             for c in (fit.league if fit else ())
         ],
         "ranking": None if fit is None else _ranking(fit),
-        "notPooled": _not_pooled(analysis, studies),
+        "notPooled": [
+            {
+                "study": study(u.study_id),
+                "reason": u.reason,
+                "reasonLabel": UNPOOLED_LABELS[u.reason],
+                "detail": u.detail,
+            }
+            for u in analysis.unpooled
+        ],
     }
 
 
@@ -170,28 +186,6 @@ def _ranking(fit: NetworkFit) -> RankingJson:
         "method": fit.ranking.method,
         "scores": [{"treatment": s.treatment, "score": s.score} for s in fit.ranking.scores],
     }
-
-
-def _not_pooled(analysis: OutcomeAnalysis, studies: Sequence[IncludedStudy]) -> list[NotPooledJson]:
-    """Included Studies that report this Outcome but add nothing to its estimates: those
-    `stats` could not pool, and those whose data for it could not be used."""
-    from_stats = {n.study_id: n.reason for n in analysis.not_pooled}
-    listed: list[NotPooledJson] = []
-    for study in studies:
-        without_data = study.reported_without_data.get(analysis.outcome.id)
-        reason: NotPooledStudyReason | None = (
-            without_data.reason if without_data else from_stats.get(study.id)
-        )
-        if reason is not None:
-            listed.append(
-                {
-                    "study": {"id": study.id, "label": study.label},
-                    "reason": reason,
-                    "reasonLabel": NOT_POOLED_LABELS[reason],
-                    "detail": without_data.detail if without_data else None,
-                }
-            )
-    return listed
 
 
 class RatiosJson(TypedDict):

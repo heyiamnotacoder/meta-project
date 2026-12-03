@@ -184,4 +184,15 @@ class EvidenceState:
         return max((e.search_window.end for e in self.screening_ledger), default=None)
 
     def studies_reporting(self, outcome_id: str) -> tuple[IncludedStudy, ...]:
+        """The studies with data for `outcome_id`: the ones that enter its network."""
         return tuple(s for s in self.studies if outcome_id in s.outcomes)
+
+    def reported_without_data(
+        self, outcome_id: str
+    ) -> tuple[tuple[IncludedStudy, ReportedWithoutData], ...]:
+        """The studies that report `outcome_id` but have no usable data for it."""
+        return tuple(
+            (s, s.reported_without_data[outcome_id])
+            for s in self.studies
+            if outcome_id in s.reported_without_data
+        )

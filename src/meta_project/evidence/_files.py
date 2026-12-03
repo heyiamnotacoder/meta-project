@@ -4,13 +4,13 @@ Layout of one Living Meta-analysis:
 
     <root>/<id>/living-meta-analysis.yaml   the definition
     <root>/<id>/studies/<study>.yaml        one file per Included Study
+    <root>/<id>/screening-ledger.jsonl      the Screening Ledger (ADR-0005)
 
 A study file holds arm-level data under `outcomes`, and may list Outcomes it reports
 without usable data, each with one sentence for the reader:
 
     not_extractable: {<outcome>: <why>}     reported, but no numbers could be extracted
     unusable_design: {<outcome>: <why>}     e.g. a crossover trial without paired data
-    <root>/<id>/screening-ledger.jsonl      the Screening Ledger (ADR-0005)
 """
 
 from datetime import date
@@ -170,7 +170,9 @@ def _parse_without_data(
                 raise EvidenceError(f"{path}: unknown Outcome {outcome_id!r} in {key}")
             if outcome_id in with_data or outcome_id in without:
                 raise EvidenceError(f"{path}: Outcome {outcome_id!r} is recorded twice")
-            without[str(outcome_id)] = ReportedWithoutData(reason, str(detail).strip())
+            if not isinstance(detail, str) or not detail.strip():
+                raise EvidenceError(f"{path}: {key}.{outcome_id} needs a sentence for the reader")
+            without[str(outcome_id)] = ReportedWithoutData(reason, detail.strip())
     return without
 
 

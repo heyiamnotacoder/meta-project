@@ -173,6 +173,10 @@ def test_an_outcome_that_nothing_connects_to_the_reference_lists_its_studies_wit
             {"response": ISLAND, "unusable_design": {"pruritus": "Cluster trial, no ICC."}},
             id="an unknown Outcome",
         ),
+        pytest.param(
+            {"response": ISLAND, "not_extractable": {"sae": "''"}},
+            id="no sentence for the reader",
+        ),
     ],
 )
 def test_a_contradictory_reported_without_data_mark_is_refused(

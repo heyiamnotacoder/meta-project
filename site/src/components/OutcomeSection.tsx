@@ -17,7 +17,7 @@ export function OutcomeSection({ outcome, headingId }: { outcome: Outcome; headi
       <p className="meta">
         {model
           ? heterogeneity(model)
-          : `No pooled estimate yet: no study with usable data links a Treatment to ${outcome.reference.name}.`}
+          : `No pooled estimate yet: no Included Study has usable data that connects to ${outcome.reference.name}.`}
       </p>
       <NetworkDiagram network={outcome.network} outcomeName={outcome.name} />
       {model && ranking && (
