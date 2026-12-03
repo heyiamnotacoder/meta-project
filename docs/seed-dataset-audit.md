@@ -1,6 +1,6 @@
 # Seed dataset audit
 
-Ticket #4, audited 2026-12-03. This covers the three datasets that the pilots and the statistics fixtures depend on: what we downloaded, whether we may reuse it, and how each one is structured. Where each file came from, its download date and its hash are in the `SOURCE.md` next to it under [`seed-sources/`](../seed-sources/).
+Ticket #4, audited 2026-12-03. AD = atopic dermatitis. This covers the three datasets that the pilots and the statistics fixtures depend on: what we downloaded, whether we may reuse it, and how each one is structured. Where each file came from, its download date and its hash are in the `SOURCE.md` next to it under [`seed-sources/`](../seed-sources/).
 
 ## Summary
 
@@ -13,7 +13,10 @@ Ticket #4, audited 2026-12-03. This covers the three datasets that the pilots an
 
 Blockers raised to the Maintainer:
 
-1. **Drucker rights (decision needed).** The Seed named in the spec, the 2026 website Excel, can't legally back a public site as things stand. The JAMA 2024 copy can. This changes the Seed's last search date from Nov 2025 to Nov 2023, so it is the Maintainer's call (see the Drucker section).
+1. **Drucker rights (decision needed, open).** The Seed named in the spec, the 2026 website Excel, can't legally back a public site as things stand. The JAMA 2024 copy can. This changes the Seed's last search date from Nov 2025 to Nov 2023, so it is the Maintainer's call (see the Drucker section). Raised to the Maintainer in the project thread on 2026-12-03 and not yet answered.
+   - Waiting on it: #10 (systemic Seed Reproduction: which dataset and which published results to match) and the first window of the systemic Search Strategy (it starts at the Seed's last search date).
+   - Once decided, update #1: the Problem Statement and Seed facts ("searched to Nov 2025", "128 studies") and the head-to-head comparison in story 72.
+   - Not waiting on it: #6, #7, #9, and #8 (the `gemtc` settings are the same in both files).
 2. **Cochrane data is not arm-level as published** (not a blocker, but it is effort and risk for #9). Arm-level numbers can be recovered from the arm-pair rows. The analysis-ready datasets for the main NMAs were not posted, though, so Seed Reproduction has to rebuild them from the workbooks.
 
 Not blockers, but they correct facts in the spec (#1):
@@ -29,7 +32,7 @@ Not blockers, but they correct facts in the spec (#1):
 
 - Cell A1 of the STUDIES sheet reads "Copyright © 2023 EczemaTherapies [www.eczematherapies.com]. All rights reserved."
 - The site's [Terms and Conditions](https://eczematherapies.com/terms-and-conditions/) (Women's College Hospital, Ontario law) say: "WCH authorizes you to view or download a single copy of the material on the WCH Website solely for your personal, non-commercial use … Any other use of the material is strictly prohibited without WCH's prior written permission."
-- Building a public website from it, even one showing only derived estimates, is "other use". Verdict: **do not republish arm-level data or derived estimates without written permission.** Keeping the downloaded copy in this private repository for audit is within "a single copy … personal, non-commercial use".
+- Building a public website from it, even one showing only derived estimates, is "other use". Verdict: **do not republish arm-level data or derived estimates without written permission.** We keep the downloaded copy in this private repository as an audit record only. Whether that counts as "a single copy … personal, non-commercial use" is arguable, because the repository is cloned into CI and agent sessions. If the Maintainer picks option A, the copy can be deleted; if the repository is ever made public, it must be removed first (see ADR-0004).
 
 **JAMA Dermatol 2024 Supplement 1** (`jamadermatol-e242192-s001.xlsx`):
 
@@ -44,15 +47,15 @@ The BJD 2025 nemolizumab update (PMID 40334148) is CC BY-NC, and its PMC supplem
 
 | Option | Seed last search | Studies | Republish arm-level? | Seed Reproduction target |
 | --- | --- | --- | --- | --- |
-| **A. JAMA 2024 supplement (recommended)** | 2023-11-03 | 97 | Yes (CC BY) | Peer-reviewed league tables and GRADE in Supplement 2 |
+| **A. JAMA 2024 supplement (recommended, not yet chosen)** | 2023-11-03 | 97 | Yes (CC BY) | Peer-reviewed league tables and GRADE in Supplement 2 |
 | B. 2026 website Excel, after written permission from WCH | 2025-11 | 128 | Only as the permission allows | Website results only (not peer reviewed) |
 | C. 2026 website Excel, derived estimates only | 2025-11 | 128 | No | As B, and still arguably breaches the terms |
 
-Option A also helps the paper. The 31 more studies in Drucker's Nov 2025 dataset become a real test of the autonomous pipeline against six manual updates, instead of a single comparison point. Option B means contacting the Drucker team, which the spec marks as a separate strategic decision.
+Option A also helps the paper. The roughly 30 extra studies in Drucker's Nov 2025 dataset become a real test of the autonomous pipeline against six manual updates, instead of a single comparison point. Option B means contacting the Drucker team, which the spec marks as a separate strategic decision.
 
 ### Structure
 
-Both files have the same sheets. Each is one row per arm, at each level of detail below.
+Both files have the same layout: the sheets below, plus two scratch sheets (`OutcomeCodes_OLD`, `Hoja1`) that the analysis doesn't use. The data is one row per arm, at each level of detail below. Study labels don't always match exactly between sheets, so Seed extraction must reconcile them.
 
 | Sheet | Grain | Key columns |
 | --- | --- | --- |
@@ -64,13 +67,14 @@ Both files have the same sheets. Each is one row per arm, at each level of detai
 | `OutcomeCodes` | one row per scale | maps each scale to an analysis (`easi`, `poem`, `qol`, `itch`, `iga`, `easi50/75/90`, `sae`, `wdr`, SMD pools) and its priority |
 | `DataDic` | data dictionary | label for every column above |
 
-Counts, from the rows with `include` in A/BC/C:
+Counts. The outcome rows count only rows whose `include` is A, BC or C:
 
 | | JAMA 2024 | Website 2026 |
 | --- | --- | --- |
-| Studies | 97 | 128 |
-| Arms | 273 | 360 |
-| Treatment codes | 114 | 155 |
+| Study labels in `OUTCOMES` | 97 | 128 |
+| … with at least one row whose `include` is A/BC/C | 95 | 128 |
+| Rows in `ARMS` (all studies) | 273 | 360 |
+| Distinct treatment codes in `ARMS` | 114 | 155 |
 | Binary outcome rows with both `n` and `cases` | 1,419 of 1,419 | 1,869 of 1,869 |
 | Continuous rows with an arm-level mean (`C`, `F` or `P`) | 843 of 856 | 1,023 of 1,058 |
 | Continuous rows with only a between-arm difference | 8 | 24 |
@@ -92,11 +96,11 @@ From the `gemtc` code (`AD-NMA-Nov-2023-statistical-code.docx`), for #8:
 
 - The OSF project has no licence set. With no licence, the authors keep their default copyright, so we have no grant to redistribute the files.
 - The review itself is CC BY-NC 4.0, but that covers the article, not the OSF files.
-- Verdict: **show derived estimates plus primary-trial citations only.** This is the fallback the spec already defines (user story 36). Arm-level numbers we re-extract ourselves from primary trial reports are our own extraction and can be republished.
+- Verdict: **show derived estimates plus primary-trial citations only.** This is the fallback the spec already defines (user story 36). Seed extraction (#9) reads the OSF workbooks, so the arm-level numbers in our evidence store for Cochrane Seed studies stay unpublished, even after we check them by hand. Only arm-level data for studies the pipeline adds later, extracted from their own reports, may be republished.
 
 ### Structure
 
-The 13 per-outcome workbooks (`20230724_*.xlsx`) are **not one row per arm**:
+The 12 per-outcome workbooks (`20230724_*.xlsx`, plus `20230724_Characteristics.xlsx` for study details) are **not one row per arm**:
 
 - Each row is one pairwise comparison within a study ("Which pairwise comparison?" = "1 of 2", "2 of 2" …).
 - Each row holds both arms side by side: `Intervention successes`/`denominator` and `Comparator successes`/`denominator` for binary outcomes; `Intervention statistic`/`dispersion`/`denominator` and the comparator equivalents for continuous outcomes.
@@ -141,7 +145,7 @@ Rows with numeric data:
 
 - The repository has no licence file.
 - The BMJ article is CC BY 4.0, and its data availability statement says "The full dataset … [is] freely available online at GitHub".
-- Verdict: **using the data as a test fixture in this private repository is fine.** It is never shown on the site. If this repository is made public, keep the attribution in `SOURCE.md`. Asking the authors to add a licence would remove any doubt.
+- Verdict: **using the data as a test fixture in this private repository is fine.** It is never shown on the site. If this repository is made public, this copy can stay (the authors call it freely available), with the attribution in `SOURCE.md`. Asking the authors to add a licence would remove any doubt.
 
 ### Structure
 
@@ -158,6 +162,6 @@ Each of the 30 `df.main - df.rds` files (one per outcome) is **one row per arm**
 
 The adverse-event files add `n_assessed_for_AE` and a column named after the event.
 
-- **Primary outcome:** pain freedom at 2 hours has 116 studies, 305 eligible arms and 18 Treatments.
+- **Primary outcome:** pain freedom at 2 hours has 116 studies, 305 eligible arms and 18 nodes. One study (Goldstein 1998) has only one eligible arm (placebo), so the `netmeta` fit uses 115.
 - **Dose arms are combined:** 43 studies have more than one eligible arm of the same drug (different doses). To reproduce the published `netmeta` fit, sum `n` and `r` over arms of the same drug within a study before `pairwise()`. Doing that reproduces the treatment effect printed in `Pain freedom at 2 hours - NMA.txt` for all 82 two-arm studies we checked, to 3 decimal places.
-- **Reference outputs:** `netmeta` printouts are in `* - NMA.txt` (k = 115, 18 treatments, τ² = 0.0678, I² = 51%). League tables are in `* - league.csv` (OR, fixed and random effects). Node-splitting and rankings are in the `netsplit` and `netrank` `.txt` files.
+- **Reference outputs:** each outcome has four fits: `grouped/` (drug classes as nodes) or `individual/` (drugs as nodes), each with `IV` (inverse variance) or `MH` (Mantel-Haenszel). The fixture for #6 is `individual/IV`, which matches the spec's node level and the engine's random-effects model. Its `netmeta` printout is `* - NMA.txt` (for pain freedom at 2 hours: k = 115, 18 treatments, τ² = 0.0678, I² = 51%). League tables are in `* - league.csv` (OR, fixed and random effects). Node-splitting and rankings are in the `netsplit` and `netrank` `.txt` files.

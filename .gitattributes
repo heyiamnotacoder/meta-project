@@ -1,1 +1,3 @@
 seed-sources/** -text
+seed-sources/README.md text
+seed-sources/*/SOURCE.md text

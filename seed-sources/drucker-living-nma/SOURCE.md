@@ -1,6 +1,6 @@
 # Drucker living NMA: source copy
 
-Systemic atopic dermatitis Seed (Bayesian, R `gemtc`). Files are byte-for-byte as downloaded; `SHA256SUMS` lists every file. Rights and structure are in [`docs/seed-dataset-audit.md`](../../docs/seed-dataset-audit.md).
+Systemic atopic dermatitis Seed (Bayesian, R `gemtc`). Files are byte-for-byte as downloaded; `SHA256SUMS` lists every downloaded file. Rights and structure are in [`docs/seed-dataset-audit.md`](../../docs/seed-dataset-audit.md).
 
 Downloaded 2026-12-03.
 
@@ -15,7 +15,7 @@ From <https://eczematherapies.com/research/>. Use is governed by the site's [Ter
 | `R-code.docx` | https://eczematherapies.com/wp-content/uploads/2023/01/R-code.docx | 2026-04-27 |
 | `Atopic-dermatitis-updated-search-strategy-April-2021-edited-Mar-7-2022.pdf` | https://eczematherapies.com/wp-content/uploads/2022/03/Atopic-dermatitis-updated-search-strategy-April-2021-edited-Mar-7-2022.pdf | 2026-04-27 |
 
-The Excel covers searches to November 2025 (128 studies). `AD-NMA-Nov-2023-statistical-code.docx` is the `gemtc` code the research page links as current; `R-code.docx` is the older version linked from the "Data Analysis" section.
+The Excel covers searches to November 2025 (128 studies). We left out the older datasets the research page still links (the 2020 baseline Excel and appendix, and the June 2021 master file), since the 2026 file and the JAMA 2024 supplement supersede them; their URLs are on the research page. `AD-NMA-Nov-2023-statistical-code.docx` is the `gemtc` code the research page links as current; `R-code.docx` is the older version linked from the "Data Analysis" section.
 
 ## `jama-dermatol-2024-supplement/`
 

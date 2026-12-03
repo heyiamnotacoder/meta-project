@@ -1,6 +1,6 @@
 # Seed sources
 
-Verbatim copies of the third-party datasets that the Living Meta-analyses are seeded from and that the statistics fixtures are built on (ADR-0004). Nothing in here is evidence: the evidence store is built *from* these files, and they are never edited.
+Verbatim copies of the third-party datasets that the Living Meta-analyses are seeded from (the Seed Meta-analyses' data) and that the statistics fixtures are built on (ADR-0004). The migraine dataset is a fixture only, not a Seed. Nothing in here is evidence: the evidence store is built *from* these files, and they are never edited.
 
 | Folder | Dataset | Used for |
 | --- | --- | --- |
@@ -8,7 +8,7 @@ Verbatim copies of the third-party datasets that the Living Meta-analyses are se
 | [`cochrane-lax-2024/`](cochrane-lax-2024/SOURCE.md) | Cochrane topical AD NMA, OSF project 6UJGA | Topical AD Seed |
 | [`migraine-bmj-2024/`](migraine-bmj-2024/SOURCE.md) | BMJ 2024 acute migraine NMA, GitHub `EGOstinelli/NMA-on-migraine` | `netmeta` reference fixture |
 
-Each folder has a `SOURCE.md` (where the files came from, when, and what was left out) and a `SHA256SUMS` covering every file. Check that nothing has changed with:
+Each folder has a `SOURCE.md` (where the files came from, when, and what was left out) and a `SHA256SUMS` covering every copied source file. Check that nothing has changed with:
 
 ```sh
 cd seed-sources/<folder> && sha256sum -c --quiet SHA256SUMS
