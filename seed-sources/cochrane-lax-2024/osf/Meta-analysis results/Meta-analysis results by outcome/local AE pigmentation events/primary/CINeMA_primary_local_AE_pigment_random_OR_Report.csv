@@ -1,0 +1,9 @@
+Comparison,Number of studies,Within-study bias,Reporting bias,Indirectness,Imprecision,Heterogeneity,Incoherence,Confidence rating,Reason(s) for downgrading,
+placebo/vehicle:TCS mild,1,Major concerns,Low risk,No concerns,Major concerns,No concerns,No concerns,Low,"[""Within-study bias"",""Imprecision""]","Low
+[""Within-study bias"",""Imprecision""]"
+placebo/vehicle:TCS potent,1,Major concerns,Low risk,Some concerns,Major concerns,No concerns,No concerns,Low,"[""Within-study bias"",""Indirectness"",""Imprecision""]","Low
+[""Within-study bias"",""Indirectness"",""Imprecision""]"
+crisaborole 2%:placebo/vehicle,1,No concerns,Low risk,No concerns,Major concerns,No concerns,No concerns,Moderate,"[""Imprecision""]","Moderate
+[""Imprecision""]"
+placebo/vehicle:TCS moderate,0,Major concerns,Low risk,Some concerns,Major concerns,No concerns,No concerns,Low,"[""Within-study bias"",""Indirectness"",""Imprecision""]","Low
+[""Within-study bias"",""Indirectness"",""Imprecision""]"

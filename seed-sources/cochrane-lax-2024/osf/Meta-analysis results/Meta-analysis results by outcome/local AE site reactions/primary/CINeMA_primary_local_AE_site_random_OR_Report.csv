@@ -1,0 +1,45 @@
+Comparison,Confidence rating,Reason(s) for downgrading,
+DS107 1%:placebo/vehicle,Moderate,"[""Within-study bias"",""Imprecision""]","Moderate
+[""Within-study bias"",""Imprecision""]"
+DS107 5%:placebo/vehicle,Moderate,"[""Within-study bias"",""Imprecision""]","Moderate
+[""Within-study bias"",""Imprecision""]"
+E6005 0.2%:placebo/vehicle,Moderate,"[""Within-study bias"",""Imprecision""]","Moderate
+[""Within-study bias"",""Imprecision""]"
+PF 07038124 0.01%:placebo/vehicle,Moderate,"[""Imprecision""]","Moderate
+[""Imprecision""]"
+placebo/vehicle:SB414 2%,Low,"[""Within-study bias"",""Imprecision""]","Low
+[""Within-study bias"",""Imprecision""]"
+placebo/vehicle:SB414 6%,Low,"[""Within-study bias"",""Imprecision""]","Low
+[""Within-study bias"",""Imprecision""]"
+placebo/vehicle:TCS mild,Moderate,"[""Within-study bias"",""Heterogeneity""]","Moderate
+[""Within-study bias"",""Heterogeneity""]"
+placebo/vehicle:TCS moderate,Moderate,"[""Within-study bias"",""Heterogeneity""]","Moderate
+[""Within-study bias"",""Heterogeneity""]"
+placebo/vehicle:TCS potent,Moderate,"[""Within-study bias""]","Moderate
+[""Within-study bias""]"
+placebo/vehicle:TCS very potent,Low,"[""Within-study bias"",""Incoherence""]","Low
+[""Within-study bias"",""Incoherence""]"
+crisaborole 2%:placebo/vehicle,High,"[""Heterogeneity""]","High
+[""Heterogeneity""]"
+pimecrolimus 1%:placebo/vehicle,Low,"[""Within-study bias"",""Heterogeneity""]","Low
+[""Within-study bias"",""Heterogeneity""]"
+placebo/vehicle:roflumilast 0.15%,Moderate,"[""Within-study bias"",""Imprecision""]","Moderate
+[""Within-study bias"",""Imprecision""]"
+placebo/vehicle:tacrolimus 0.03%,Low,"[""Within-study bias"",""Heterogeneity""]","Low
+[""Within-study bias"",""Heterogeneity""]"
+placebo/vehicle:tacrolimus 0.1%,Moderate,"[""Within-study bias""]","Moderate
+[""Within-study bias""]"
+placebo/vehicle:tapinarof 1%,Low,"[""Within-study bias"",""Imprecision""]","Low
+[""Within-study bias"",""Imprecision""]"
+placebo/vehicle:tofacitinib 2%,Moderate,"[""Imprecision""]","Moderate
+[""Imprecision""]"
+placebo/vehicle:ufenamate 5%,Low,"[""Within-study bias"",""Indirectness"",""Imprecision""]","Low
+[""Within-study bias"",""Indirectness"",""Imprecision""]"
+azathioprine 4% and TCS potent:placebo/vehicle,Low,"[""Within-study bias"",""Imprecision""]","Low
+[""Within-study bias"",""Imprecision""]"
+pimecrolimus 1% w TCS potent:placebo/vehicle,Low,"[""Within-study bias"",""Imprecision""]","Low
+[""Within-study bias"",""Imprecision""]"
+placebo/vehicle:suprofen 1%,Low,"[""Within-study bias"",""Indirectness"",""Imprecision""]","Low
+[""Within-study bias"",""Indirectness"",""Imprecision""]"
+placebo/vehicle:tacrolimus 0.03% w TCS moderate,Low,"[""Within-study bias"",""Imprecision""]","Low
+[""Within-study bias"",""Imprecision""]"
