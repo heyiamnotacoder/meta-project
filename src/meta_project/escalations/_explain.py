@@ -90,15 +90,17 @@ def issue_for(escalation: Escalation, state: EvidenceState) -> Issue:
 
 def _identifiers(escalation: Escalation, state: EvidenceState) -> list[str]:
     study = next((s for s in state.studies if s.id == escalation.subject), None)
+    entry = next((e for e in state.screening_ledger if e.record.id == escalation.subject), None)
     if study is not None:
         pmid, registry_ids = study.pmid, study.registry_ids
         lines = [f"- Included Study `{study.id}`"]
-    else:
-        entry = next(e for e in state.screening_ledger if e.record.id == escalation.subject)
+    elif entry is not None:
         pmid, registry_ids = entry.record.pmid, entry.record.registry_ids
         lines = [f"- Screening Ledger record `{entry.record.id}`"]
         if entry.record.doi:
             lines.append(f"- DOI [{entry.record.doi}](https://doi.org/{entry.record.doi})")
+    else:
+        return [f"- `{escalation.subject}`"]
     if pmid:
         lines.append(f"- PubMed [{pmid}](https://pubmed.ncbi.nlm.nih.gov/{pmid}/)")
     lines += [f"- Registry [{i}](https://clinicaltrials.gov/study/{i})" for i in registry_ids]

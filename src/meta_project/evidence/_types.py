@@ -252,7 +252,8 @@ class EvidenceState:
 
     def decision_for(self, record_id: str) -> EligibilityDecision:
         """A screened record's eligibility as it now stands: `uncertain` while held for the
-        Maintainer, then their decision, and otherwise the ledger's own decision."""
+        Maintainer, then their decision, and otherwise the ledger's own decision. The record
+        must be in the Screening Ledger (`KeyError` otherwise)."""
         if self.is_held(record_id):
             return "uncertain"
         return self.human_decision(record_id) or self._ledger_by_record[record_id].final_decision

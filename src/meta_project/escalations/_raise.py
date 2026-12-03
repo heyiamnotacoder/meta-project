@@ -63,11 +63,12 @@ def from_screening(
 def from_notices(
     notices: Iterable[PublicationNotice], state: EvidenceState, today: date
 ) -> tuple[Escalation, ...]:
-    """Escalations raised by a retraction or expression of concern on an Included Study."""
+    """Escalations raised by a retraction or expression of concern on an Included Study.
+    A study the Maintainer has already excluded is out of every Outcome, so it is skipped."""
     found: dict[tuple[str, NoticeKind], list[PublicationNotice]] = {}
     for notice in notices:
         for study in state.studies:
-            if study.pmid == notice.pmid:
+            if study.pmid == notice.pmid and state.human_decision(study.id) != "exclude":
                 found.setdefault((study.id, notice.kind), []).append(notice)
     studies = {study.id: study for study in state.studies}
     raised = [
