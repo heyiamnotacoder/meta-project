@@ -15,6 +15,7 @@ from meta_project.stats import (
     FrequentistDiagnostics,
     FrequentistModel,
     NetworkFit,
+    NoConnectedEvidenceError,
     NotPooled,
     UnsupportedNetworkError,
     fit,
@@ -222,6 +223,19 @@ def test_a_trial_that_does_not_connect_is_reported_and_left_out_of_the_fit() -> 
     assert with_island.effects == without.effects
     assert with_island.league == without.league
     assert {s.treatment for s in with_island.ranking.scores} == {"placebo", "a"}
+
+
+def test_when_nothing_connects_to_the_reference_every_study_is_listed_with_its_reason() -> None:
+    island = BinaryStudy("S1", _arms(("a", 10, 100), ("b", 20, 100)))
+    single_arm = BinaryStudy("S2", _arms(("placebo", 10, 100)))
+
+    with pytest.raises(NoConnectedEvidenceError) as raised:
+        fit(BinaryNetwork("placebo", (island, single_arm), "higher"), FrequentistModel("random"))
+
+    assert raised.value.not_pooled == (
+        NotPooled("S1", "not-connected"),
+        NotPooled("S2", "fewer-than-two-arms"),
+    )
 
 
 def test_a_multi_arm_trial_with_two_event_free_arms_is_reported_and_left_out() -> None:

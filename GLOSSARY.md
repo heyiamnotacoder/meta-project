@@ -47,12 +47,16 @@ _Avoid_: model version, prompt version (alone)
 A trial that meets a Living Meta-analysis's eligibility rule. It contributes to every Outcome it reports data for, and to no others.
 _Avoid_: added study, new RCT (once included)
 
+**Included but not pooled**:
+An Included Study that reports an Outcome but adds nothing to its pooled estimate, listed on the site with the reason: reported but data not extractable, an unusable design, or not connected to the network (it joins once a linking trial arrives).
+_Avoid_: excluded (it is still an Included Study), dropped
+
 **Design Rule**:
 A Cochrane Handbook rule that turns a multi-arm, crossover or cluster trial's reported arms into data that counts no patient twice: arms on one Treatment combined, a crossover trial's first-period data, a cluster trial divided by its design effect (ADR-0006).
 _Avoid_: design adjustment, unit-of-analysis fix
 
 **Unusable Design**:
-An Outcome of an Included Study that no Design Rule can turn into usable data, such as a crossover trial with neither paired nor first-period data. It is listed with its reason and never pooled, and it is not an Escalation.
+An Outcome of an Included Study that no Design Rule can turn into usable data, such as a crossover trial with neither paired nor first-period data. It is Included but not pooled, listed with its reason, and it is not an Escalation.
 _Avoid_: invalid design, excluded design
 
 **Registry Result**:
