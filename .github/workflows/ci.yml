@@ -66,7 +66,7 @@ jobs:
       - name: Build the site snapshot from the evidence store
         run: |
           uv sync --locked
-          uv run meta-project --evidence evidence --out site/public/data
+          uv run meta-project --evidence evidence build-site --out site/public/data
       - name: Build the site
         working-directory: site
         env:

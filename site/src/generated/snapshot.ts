@@ -17,6 +17,7 @@ export interface LivingMetaAnalysis {
   condition: string;
   framework: "frequentist" | "bayesian";
   outcomes: Outcome[];
+  screening?: Screening;
 }
 /**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
@@ -63,4 +64,57 @@ export interface Estimate {
   estimate: number;
   lower: number;
   upper: number;
+}
+/**
+ * The daily search so far, counted from the Screening Ledger. Present once the Living Meta-analysis is searched.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "Screening".
+ */
+export interface Screening {
+  /**
+   * The last day the Screening Ledger changed (YYYY-MM-DD), or null before the first screened record.
+   */
+  lastUpdated: string | null;
+  prisma: Prisma;
+}
+/**
+ * PRISMA flow of the records found by the daily search since the Seed's last search.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "Prisma".
+ */
+export interface Prisma {
+  /**
+   * Records screened. A record found again by a later search is not counted twice.
+   */
+  recordsScreened: number;
+  /**
+   * Excluded on title and abstract by the high-recall triage.
+   */
+  excludedAtTriage: number;
+  assessedForEligibility: number;
+  excludedAtEligibility: number;
+  exclusionReasons: ExclusionReason[];
+  /**
+   * Eligibility uncertain, so the record is held for a human decision.
+   */
+  awaitingHumanDecision: number;
+  eligible: number;
+}
+/**
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "ExclusionReason".
+ */
+export interface ExclusionReason {
+  category:
+    | "not_randomised"
+    | "wrong_population"
+    | "wrong_intervention"
+    | "wrong_comparator"
+    | "no_eligible_outcome"
+    | "not_a_trial_report"
+    | "other";
+  label: string;
+  count: number;
 }

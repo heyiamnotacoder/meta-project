@@ -41,3 +41,27 @@ def test_a_snapshot_that_breaks_the_schema_is_never_written(tmp_path: Path) -> N
         write_snapshot(broken, tmp_path)
 
     assert not (tmp_path / "snapshot.json").exists()
+
+
+def test_the_prisma_counts_on_the_site_equal_the_screening_ledger_totals(tmp_path: Path) -> None:
+    build_site_data(evidence_root=REPO / "evidence", out_dir=tmp_path)
+
+    [skeleton] = json.loads((tmp_path / "snapshot.json").read_text())["livingMetaAnalyses"]
+    ledger_file = REPO / "evidence" / "skeleton-demo" / "screening-ledger.jsonl"
+    ledger = [json.loads(line) for line in ledger_file.read_text().splitlines()]
+    final = [e["eligibility"]["decision"] if e["eligibility"] else "exclude" for e in ledger]
+    assessed = [e for e in ledger if e["eligibility"]]
+
+    screening = skeleton["screening"]
+    assert screening["lastUpdated"] == max(e["screened_on"] for e in ledger)
+    assert screening["prisma"] == {
+        "recordsScreened": len(ledger),
+        "excludedAtTriage": len(ledger) - len(assessed),
+        "assessedForEligibility": len(assessed),
+        "excludedAtEligibility": final.count("exclude") - (len(ledger) - len(assessed)),
+        "exclusionReasons": screening["prisma"]["exclusionReasons"],
+        "awaitingHumanDecision": final.count("uncertain"),
+        "eligible": final.count("include"),
+    }
+    reasons = screening["prisma"]["exclusionReasons"]
+    assert sum(r["count"] for r in reasons) == screening["prisma"]["excludedAtEligibility"]
