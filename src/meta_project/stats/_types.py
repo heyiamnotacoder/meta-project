@@ -10,6 +10,10 @@ from typing import Literal
 Effects = Literal["common", "random"]
 """Common (fixed) effect or random effects model."""
 
+FrequentistStyle = Literal["netmeta", "stata-reml"]
+"""Which frequentist model (ADR-0002): graph-theoretical `netmeta` with DerSimonian-Laird τ²,
+or Stata `network`/`mvmeta`'s contrast-based multivariate model with REML τ²."""
+
 Direction = Literal["higher", "lower"]
 """Which direction of the effect measure is better for patients. Rankings need it."""
 
@@ -51,9 +55,10 @@ class BinaryNetwork:
 
 @dataclass(frozen=True)
 class FrequentistModel:
-    """Frequentist NMA, `netmeta`-style, with a common or random effects model."""
+    """Frequentist NMA with a common or random effects model, in the chosen style."""
 
     effects: Effects
+    style: FrequentistStyle = "netmeta"
 
 
 # Every model specification `fit` accepts. The Bayesian engine (#8) adds its own here.
@@ -134,7 +139,11 @@ class FrequentistDiagnostics:
     i2: float | None
     """I² from Q and df, from 0 to 1; None when df is 0."""
     design_by_treatment: GlobalInconsistencyTest | None
-    """For the fitted model's effects; None when no two designs can disagree (df 0)."""
+    """For the fitted model's effects; None when no two designs can disagree (df 0).
+
+    `netmeta` style: Q between designs (`decomp.design`). Stata-REML style: the Wald test
+    of the design-by-treatment interaction model (`network meta inconsistency`).
+    """
 
 
 Diagnostics = FrequentistDiagnostics

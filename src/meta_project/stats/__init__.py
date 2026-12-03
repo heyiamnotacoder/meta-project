@@ -2,9 +2,9 @@
 
 Every engine sits behind `fit` and returns the same `NetworkFit`: estimates vs the
 reference, the league table, rankings, heterogeneity, consistency diagnostics and the
-studies that could not be pooled. There is one engine so far, the frequentist
-`netmeta`-style one; when the Bayesian engine (#8) arrives, the model specification
-picks the engine.
+studies that could not be pooled. There is one engine so far, the frequentist one,
+in two styles (`netmeta` or Stata-REML); when the Bayesian engine (#8) arrives, the model
+specification picks the engine.
 """
 
 from meta_project.stats._frequentist import fit_frequentist
@@ -18,6 +18,7 @@ from meta_project.stats._types import (
     Effects,
     FrequentistDiagnostics,
     FrequentistModel,
+    FrequentistStyle,
     GlobalInconsistencyTest,
     LogInterval,
     ModelSpec,
@@ -41,6 +42,7 @@ __all__ = [
     "Effects",
     "FrequentistDiagnostics",
     "FrequentistModel",
+    "FrequentistStyle",
     "GlobalInconsistencyTest",
     "LogInterval",
     "ModelSpec",

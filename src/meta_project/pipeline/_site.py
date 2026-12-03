@@ -24,7 +24,7 @@ def build_site_data(evidence_root: Path, out_dir: Path) -> Path:
 
 def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
     definition = state.definition
-    model = stats.FrequentistModel(effects=definition.effects)
+    model = stats.FrequentistModel(effects=definition.effects, style=definition.style)
     outcomes = []
     for outcome in definition.outcomes:
         studies = state.studies_reporting(outcome.id)
