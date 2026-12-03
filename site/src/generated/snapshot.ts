@@ -18,6 +18,11 @@ export interface LivingMetaAnalysis {
   framework: "frequentist" | "bayesian";
   outcomes: Outcome[];
   screening?: Screening;
+  /**
+   * Update Notes, newest first: one for each published version up to this one.
+   */
+  updates: UpdateNote[];
+  version?: Version;
 }
 /**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
@@ -249,4 +254,34 @@ export interface ExclusionReason {
     | "other";
   label: string;
   count: number;
+}
+/**
+ * What one update changed. The facts are written by code from the difference between versions; the prose may state only those facts.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "UpdateNote".
+ */
+export interface UpdateNote {
+  version: string;
+  date: string;
+  facts: string[];
+  prose: string;
+  /**
+   * The model that wrote the prose, or "code" when the model's prose was not used.
+   */
+  proseBy: string;
+  pipelineVersion: string;
+}
+/**
+ * Present only in a frozen, dated version (ADR-0007), never in the current snapshot.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "Version".
+ */
+export interface Version {
+  /**
+   * The version's id and the last part of its URL: its date, with -2, -3... for a later update the same day.
+   */
+  id: string;
+  date: string;
 }

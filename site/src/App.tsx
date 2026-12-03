@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { OutcomeSection } from "./components/OutcomeSection";
 import { PrismaFlow } from "./components/PrismaFlow";
+import { UpdateNotes } from "./components/UpdateNotes";
 import type { LivingMetaAnalysis, SiteSnapshot } from "./generated/snapshot";
+import { CURRENT_HREF, parseRoute, type Route } from "./route";
 import { loadSnapshot } from "./snapshot";
 
 type State =
@@ -11,13 +13,19 @@ type State =
 
 export function App() {
   const [state, setState] = useState<State>({ status: "loading" });
+  const route = useRoute();
 
   useEffect(() => {
-    loadSnapshot().then(
-      (snapshot) => setState({ status: "ready", snapshot }),
-      (error: unknown) => setState({ status: "error", message: String(error) }),
+    let current = true;
+    setState({ status: "loading" });
+    loadSnapshot(route).then(
+      (snapshot) => current && setState({ status: "ready", snapshot }),
+      (error: unknown) => current && setState({ status: "error", message: String(error) }),
     );
-  }, []);
+    return () => {
+      current = false;
+    };
+  }, [route.kind, route.kind === "version" ? `${route.livingMetaAnalysis}/${route.version}` : ""]);
 
   return (
     <main>
@@ -33,6 +41,17 @@ export function App() {
   );
 }
 
+/** The route in the URL fragment, kept in step with the browser's back and forward. */
+function useRoute(): Route {
+  const [hash, setHash] = useState(window.location.hash);
+  useEffect(() => {
+    const onChange = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", onChange);
+    return () => window.removeEventListener("hashchange", onChange);
+  }, []);
+  return parseRoute(hash);
+}
+
 function LivingMetaAnalysisSection({ analysis }: { analysis: LivingMetaAnalysis }) {
   return (
     <section aria-labelledby={`lma-${analysis.id}`}>
@@ -40,10 +59,17 @@ function LivingMetaAnalysisSection({ analysis }: { analysis: LivingMetaAnalysis 
       <p className="meta">
         {analysis.condition} · {analysis.framework} network meta-analysis
       </p>
+      {analysis.version && (
+        <p className="version-banner" role="note">
+          This is the version of {analysis.version.id}, frozen as it was published. See the{" "}
+          <a href={CURRENT_HREF}>current version</a>.
+        </p>
+      )}
       {analysis.outcomes.map((outcome) => (
         <OutcomeSection key={outcome.id} outcome={outcome} headingId={`outcome-${analysis.id}-${outcome.id}`} />
       ))}
       {analysis.screening && <PrismaFlow screening={analysis.screening} />}
+      <UpdateNotes livingMetaAnalysis={analysis.id} updates={analysis.updates} />
     </section>
   );
 }
