@@ -74,6 +74,10 @@ An update that moves any Treatment-vs-placebo interval across the null, reverses
 A fixed set of cases with known correct answers that the automation is scored against: real studies from back-tests, synthetic Dummy Studies, and reference statistical results.
 _Avoid_: test set, eval
 
+**Back-test**:
+A Benchmark run that applies the pipeline blind to a past window (from an as-of date to the Seed's last search) and scores its screening against the Seed's own included and excluded studies.
+_Avoid_: retrospective test, replay
+
 **Dummy Study**:
 A synthetic trial record written to test one specific decision, such as an Escalation trigger or a design rule. It never enters a Living Meta-analysis.
 _Avoid_: fake study, mock study
