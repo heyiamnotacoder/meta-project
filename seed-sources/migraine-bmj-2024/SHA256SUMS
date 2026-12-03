@@ -1,0 +1,851 @@
+986fc2ab5eb199f72f00700cd0c10e6f0431c105492752ab9b2f5673e7a98885  repo/README.md
+263b2e68695024b2beaa5f47c1cae6d3d5fbb8116c158cab0851caa33f9a0c23  repo/results/1. primary outcomes/Pain freedom at 2 hours/df.main - df.rds
+ced627e28262be1c2fd9d008e12a210726fda40e40570276827c288e40f5000d  repo/results/1. primary outcomes/Pain freedom at 2 hours/grouped/IV/Pain freedom at 2 hours - IV1 fixed - league.csv
+60735b307d5dc8cfafedc14a9fca96ea9533c598783ad84301bb9319c6a4123e  repo/results/1. primary outcomes/Pain freedom at 2 hours/grouped/IV/Pain freedom at 2 hours - IV1 random - league.csv
+25e0794154b282325777c2449c51ffd6d1c070b12fc9c311c97297d286fbf888  repo/results/1. primary outcomes/Pain freedom at 2 hours/grouped/IV/Pain freedom at 2 hours - NMA.txt
+2521ba4bf0e95d689ccb52e660454fb42df13e85010f0ca674c943210e095859  repo/results/1. primary outcomes/Pain freedom at 2 hours/grouped/IV/Pain freedom at 2 hours - PWMA.txt
+b1de5ca4e49a2d9985f3b85cfe66fa6de423ea4011de26fc3b85b1681071f1a5  repo/results/1. primary outcomes/Pain freedom at 2 hours/grouped/IV/Pain freedom at 2 hours - dataset_CINeMA.xlsx
+e2b9e3a368ad4e4027207e05097175b096a3ca0a4e5d644c3d49dec572835491  repo/results/1. primary outcomes/Pain freedom at 2 hours/grouped/IV/Pain freedom at 2 hours - funnel linreg.txt
+5cb4996f2e45996341fe975971895336831025370847d77b17ae5c738f6a062f  repo/results/1. primary outcomes/Pain freedom at 2 hours/grouped/IV/Pain freedom at 2 hours - netrank.txt
+b53aa37e6d12f7b10467e8b3a5ba10b73cbfb105dd7284e318bd4990eb86ac46  repo/results/1. primary outcomes/Pain freedom at 2 hours/grouped/IV/Pain freedom at 2 hours - netsplit.txt
+a4b5ed45e79f9b4c647d86fc0fb429e1ef07ea5f75552158ce17ba258de35c29  repo/results/1. primary outcomes/Pain freedom at 2 hours/grouped/MH/Pain freedom at 2 hours - MH1 - league.csv
+7356a16b685353f1a53cb20c2c290860c82330b9047aa083e7639e1e667344eb  repo/results/1. primary outcomes/Pain freedom at 2 hours/grouped/MH/Pain freedom at 2 hours - NMA.txt
+9513e46c7ced13183de3997098f431a249b1c306c044a1afe8fa9cb5724827e0  repo/results/1. primary outcomes/Pain freedom at 2 hours/grouped/MH/Pain freedom at 2 hours - dataset_CINeMA.xlsx
+e2b9e3a368ad4e4027207e05097175b096a3ca0a4e5d644c3d49dec572835491  repo/results/1. primary outcomes/Pain freedom at 2 hours/grouped/MH/Pain freedom at 2 hours - funnel linreg.txt
+6b45a12f659aecc70abbfa64ca0dc5d4867b5249c8d0e64610a75474f3e04df5  repo/results/1. primary outcomes/Pain freedom at 2 hours/grouped/MH/Pain freedom at 2 hours - netrank.txt
+9ba7f2171b7c9b21b30e5138a8c59bae6b7ab68ea7f6b9f90aaa2b5c68efee95  repo/results/1. primary outcomes/Pain freedom at 2 hours/grouped/MH/Pain freedom at 2 hours - netsplit.txt
+9efbd65e908e62b0fc3585a28c55ee0ab7d08742e440951b25a8b8e164b1379c  repo/results/1. primary outcomes/Pain freedom at 2 hours/individual/IV/Pain freedom at 2 hours - IV2 fixed - league.csv
+3c561a35de6dfea69c4387ee67d05dd8d223cb22804fe95236dcfc31e9ab6e89  repo/results/1. primary outcomes/Pain freedom at 2 hours/individual/IV/Pain freedom at 2 hours - IV2 random - league transformed.csv
+430e5cfac82bdb89b6bef0437aac5a1b6cde0122e1bc77b900d973963bf1a6b9  repo/results/1. primary outcomes/Pain freedom at 2 hours/individual/IV/Pain freedom at 2 hours - IV2 random - league.csv
+eb15b3616b8073b13cf7d464a62564f424f60e6201a2389e45d1cde1d3418c78  repo/results/1. primary outcomes/Pain freedom at 2 hours/individual/IV/Pain freedom at 2 hours - NMA.txt
+d0796a1def94e8cd6194f7ce3b94fedcdf7a225b2df5bd116cc3a5bc4a347169  repo/results/1. primary outcomes/Pain freedom at 2 hours/individual/IV/Pain freedom at 2 hours - PWMA.txt
+1e2df7c258a38a194a99aa4ae398c72c1a62f859d533c89057aa8676cee9815e  repo/results/1. primary outcomes/Pain freedom at 2 hours/individual/IV/Pain freedom at 2 hours - dataset_CINeMA.xlsx
+e2b9e3a368ad4e4027207e05097175b096a3ca0a4e5d644c3d49dec572835491  repo/results/1. primary outcomes/Pain freedom at 2 hours/individual/IV/Pain freedom at 2 hours - funnel linreg.txt
+3851ce334b7604a96899915e6e6c4187c183a1abda335da260290c895eb19944  repo/results/1. primary outcomes/Pain freedom at 2 hours/individual/IV/Pain freedom at 2 hours - netrank.txt
+41508bdffa32b66179e68f94c2f5af15230bcbcd60636dde1a803710b785fab9  repo/results/1. primary outcomes/Pain freedom at 2 hours/individual/IV/Pain freedom at 2 hours - netsplit.txt
+8965e560d60b3d18cc658d13207c003c618648976252f63bbbeef34e538de800  repo/results/1. primary outcomes/Pain freedom at 2 hours/individual/MH/Pain freedom at 2 hours - MH2 - league.csv
+bda350c93d28f4adc943b52778e94bb3fb5dea4a98abb6ab62f2e233a6a3594f  repo/results/1. primary outcomes/Pain freedom at 2 hours/individual/MH/Pain freedom at 2 hours - NMA.txt
+16bf80f67689a21f0cb5b7e5d8c26d3dc919115b1cebff24c02233b9bd8f434f  repo/results/1. primary outcomes/Pain freedom at 2 hours/individual/MH/Pain freedom at 2 hours - dataset_CINeMA.xlsx
+e2b9e3a368ad4e4027207e05097175b096a3ca0a4e5d644c3d49dec572835491  repo/results/1. primary outcomes/Pain freedom at 2 hours/individual/MH/Pain freedom at 2 hours - funnel linreg.txt
+2dcae68e1122428a39e2b1e4764eb5214152d318deafc981768006db67573444  repo/results/1. primary outcomes/Pain freedom at 2 hours/individual/MH/Pain freedom at 2 hours - netrank.txt
+05b24ecf7d9edb3aa6cab5ed611a7b39c82241fe4a1f30357964dedaf2b623e5  repo/results/1. primary outcomes/Pain freedom at 2 hours/individual/MH/Pain freedom at 2 hours - netsplit.txt
+cd2d56ec8d55512238d1afc96db3ec8650dd63018bc7a16697e825c1bc01bf98  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/df.main - df.rds
+d55a12a5dfe73fc20fac1aa234f17c4a1ccfd91b0e120cdb049d0434681e7b50  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/grouped/IV/Sustained pain freedom from 2-24 hours - IV1 fixed - league.csv
+2560d0a941424e63c18f12ad6d5a43cd65e46c11ea2395be1def414968e3580d  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/grouped/IV/Sustained pain freedom from 2-24 hours - IV1 random - league.csv
+d8d231278e7ed997ef762b90261b8c2463289caff228544515c2c512b5d99330  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/grouped/IV/Sustained pain freedom from 2-24 hours - NMA.txt
+3bf4469d14d3db92f93712f9117242e0be8a83c11e05d784947461f7044e92e8  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/grouped/IV/Sustained pain freedom from 2-24 hours - PWMA.txt
+04d4ad60d9e1187f79f9ea052667038eb4af625438f41dcb0fc972ccfab6485e  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/grouped/IV/Sustained pain freedom from 2-24 hours - dataset_CINeMA.xlsx
+1016e977114c4c26a8d7f1f9806f858c22de6cbc3cdd0ee222e6a47c29003c37  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/grouped/IV/Sustained pain freedom from 2-24 hours - funnel linreg.txt
+69052d4aaf8647a86bd038eca95d29de60bc2291329b69dbf965a63f5d6c89c9  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/grouped/IV/Sustained pain freedom from 2-24 hours - netrank.txt
+0dedec6df44943903f014750925b569031a7fe0b8a7d411362ba14017b120688  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/grouped/IV/Sustained pain freedom from 2-24 hours - netsplit.txt
+0851e6f32e44d510cbdc07a92c76f3ab6670d61c3805d2df0110503e2855fcce  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/grouped/MH/Sustained pain freedom from 2-24 hours - MH1 - league.csv
+9c1b829ec1463eaca6f934a3fc60276c5a857a9bd6ffbca0b6a5eac40706e9fc  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/grouped/MH/Sustained pain freedom from 2-24 hours - NMA.txt
+f17ef6902639009fdcdb02bbc46c8e2b5900d1a405ade182aeebb25a26316855  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/grouped/MH/Sustained pain freedom from 2-24 hours - dataset_CINeMA.xlsx
+1016e977114c4c26a8d7f1f9806f858c22de6cbc3cdd0ee222e6a47c29003c37  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/grouped/MH/Sustained pain freedom from 2-24 hours - funnel linreg.txt
+ec41e4028b46638fc4961f33012acce21f5e55e7962860e0dcbd3050e350ca9b  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/grouped/MH/Sustained pain freedom from 2-24 hours - netrank.txt
+8ef6f29b5f98273d999dc85b6228ece524c08e1a9d099b678020e2dcf3bd702b  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/grouped/MH/Sustained pain freedom from 2-24 hours - netsplit.txt
+6df15f8e3c0a45e23093aef8562f4ecf3ba3e1311d0ff346995446be4e1c6c4e  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/IV/20230718_WK_CINEMAROBMEN/SPF224H.xlsx
+144142ab986fae08b771f3089c2551334abf91955ec1a60da9954479e719f717  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/IV/20230718_WK_CINEMAROBMEN/SPF224H_CINEMA_ROBMEN_WK_20230718.csv
+5965a8bec8a5605bb0261e424452ef09bdf167713ab85cf6e4ede4178d31595c  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/IV/20230718_WK_CINEMAROBMEN/SPF224H_CINEMA_ROBMEN_WK_20230718.xlsx
+b3c53c320f013e1f06e18da384cd8e1a90fdfe13c868fbd9009f24d36616e6f4  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/IV/20230718_WK_CINEMAROBMEN/SPF224H_CINEMA_ROBMEN_WK_20230718_random_OR_Report.csv
+b3c53c320f013e1f06e18da384cd8e1a90fdfe13c868fbd9009f24d36616e6f4  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/IV/20230718_WK_CINEMAROBMEN/SPF224H_CINEMA_ROBMEN_WK_20230718_random_OR_Report_FINAL.csv
+5965a8bec8a5605bb0261e424452ef09bdf167713ab85cf6e4ede4178d31595c  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/IV/20230718_WK_CINEMAROBMEN/SPF224H_CINEMA_WK_20230718.xlsx
+32c58f5a22a2aee8911d5692ea717cba7a6a3e7d217c6e5911077dde3599f3d9  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/IV/20230718_WK_CINEMAROBMEN/SPF224H_ROBMEN_WK_20230718.xlsx
+8f2e2dd4be3311245bfada8c235e124887a6b08a1ccf7642272c6023c7c87af7  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/IV/20230718_WK_CINEMAROBMEN/rob_table.csv
+12304ee41e9f9a0cc9aeea80b152283e99736b0853a4eb84c122fc4bbd3c0748  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/IV/Sustained pain freedom from 2-24 hours - IV2 fixed - league.csv
+6da5fa499dfa2f78e88ea8cf4cc25add8daec5818f624326d7c255a5585b13a7  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/IV/Sustained pain freedom from 2-24 hours - IV2 random - league.csv
+7a7b9fa4fb8b5948dd5bad4f13cfe7cf522772e5b9ae10586a2006a79fd3c12c  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/IV/Sustained pain freedom from 2-24 hours - NMA.txt
+ae5f668e4d5b94395462820e377a3cb4c9123e656a24aeebce0bc1b700751845  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/IV/Sustained pain freedom from 2-24 hours - PWMA.txt
+5a3e1fb679ecae2080184cffdbaa6090c315a7b7b4c98bdead7667bb975e95b1  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/IV/Sustained pain freedom from 2-24 hours - dataset_CINeMA.xlsx
+1016e977114c4c26a8d7f1f9806f858c22de6cbc3cdd0ee222e6a47c29003c37  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/IV/Sustained pain freedom from 2-24 hours - funnel linreg.txt
+aa12dd7750ebdceda7b9e510fe5ad99d1b1c374c600fc720fcd4b9c1bdf1e61a  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/IV/Sustained pain freedom from 2-24 hours - netrank.txt
+74de3abd41aaa7fcb9b937dfbae6db53d57d5a7912e22b3bedad4b8a73aa9e99  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/IV/Sustained pain freedom from 2-24 hours - netsplit.txt
+a4b49bf562029c70497490854245cc3d483bf8836a899b53fd4ce7bbacad3a1c  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/MH/Sustained pain freedom from 2-24 hours - MH2 - league.csv
+6d3b98151f46d1bb25a8e034909617832d38298896eeeb983f5bfcd502c4605e  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/MH/Sustained pain freedom from 2-24 hours - NMA.txt
+724281e8b7b777e53c7f6ca2e52636b0aa14d5c595c4c4715b1237a9132a267c  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/MH/Sustained pain freedom from 2-24 hours - dataset_CINeMA.xlsx
+1016e977114c4c26a8d7f1f9806f858c22de6cbc3cdd0ee222e6a47c29003c37  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/MH/Sustained pain freedom from 2-24 hours - funnel linreg.txt
+6fd22811ed0cce967c4c1509651d695c109646e5823577e8c611ff7d7e5d88c7  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/MH/Sustained pain freedom from 2-24 hours - netrank.txt
+1e021f3ca0ac3e49ed5cd9fc53b8dec6ff23271b4b910d58814afd6a010c14e8  repo/results/1. primary outcomes/Sustained pain freedom from 2-24 hours/individual/MH/Sustained pain freedom from 2-24 hours - netsplit.txt
+d94a4e2a20404af8772cd8e66c71013f3942c5529aa6f404012f653740dfd687  repo/results/2. secondary outcomes/Any serious adverse events/df.main - df.rds
+79ba249a7650fb051a83ff843d4a217d70e2515a5d77d842755b5e68fb72bfd5  repo/results/2. secondary outcomes/Any serious adverse events/grouped/IV/Serious adverse events - IV1 fixed - league.csv
+79ba249a7650fb051a83ff843d4a217d70e2515a5d77d842755b5e68fb72bfd5  repo/results/2. secondary outcomes/Any serious adverse events/grouped/IV/Serious adverse events - IV1 random - league.csv
+3f5267b570bf9c9df65c0b6ce92300b4da0762bc85698a6eb07a42a44509aa33  repo/results/2. secondary outcomes/Any serious adverse events/grouped/IV/Serious adverse events - NMA.txt
+777d2bf7f98a5718961beef7e9b56e74c8d4a8fa50dd177274dc5c1b2efb2921  repo/results/2. secondary outcomes/Any serious adverse events/grouped/IV/Serious adverse events - PWMA.txt
+e634d82bbdd345a86bf80fa1cb9b18134159148edeec44c3a2e351487f0c2a85  repo/results/2. secondary outcomes/Any serious adverse events/grouped/IV/Serious adverse events - dataset_CINeMA.xlsx
+1ef5285a04c7283be834c1ea56a80864922d654982ded43adc2589a85c584669  repo/results/2. secondary outcomes/Any serious adverse events/grouped/IV/Serious adverse events - funnel linreg.txt
+6d5748a0f701590d48c1f2cb42ebc290cae0a10a8efc3be7933f1dc17e96dfde  repo/results/2. secondary outcomes/Any serious adverse events/grouped/IV/Serious adverse events - netrank.txt
+c9e9bce8f4cda77ff64f9d3844f0c3c91ba8222406228dc177c7dcc737d19ae4  repo/results/2. secondary outcomes/Any serious adverse events/grouped/IV/Serious adverse events - netsplit.txt
+5c28d94f6b2be2387f29c5162ba192e6b0d74e9afbfe79a267a83b19914b7a92  repo/results/2. secondary outcomes/Any serious adverse events/grouped/MH/Serious adverse events - MH1 - league.csv
+c314bbe1a0c11677b208b53a7994743c8da54c5aee3e56bee845ebe9555cf27b  repo/results/2. secondary outcomes/Any serious adverse events/grouped/MH/Serious adverse events - NMA.txt
+2ecb71ac76adf62dc0b4ee241df5ebddbf41be0c44107411060f2547e016b6d1  repo/results/2. secondary outcomes/Any serious adverse events/grouped/MH/Serious adverse events - dataset_CINeMA.xlsx
+1ef5285a04c7283be834c1ea56a80864922d654982ded43adc2589a85c584669  repo/results/2. secondary outcomes/Any serious adverse events/grouped/MH/Serious adverse events - funnel linreg.txt
+e118b8f0098a3d2055cac42a47eb46605cf773a740415ae0cd2d9bdc8d433202  repo/results/2. secondary outcomes/Any serious adverse events/grouped/MH/Serious adverse events - netrank.txt
+fedf6a79296462107cbd0242cb6a43c8f065acaf2e437b38338ba3e49de98530  repo/results/2. secondary outcomes/Any serious adverse events/grouped/MH/Serious adverse events - netsplit.txt
+d07262e90c028b4684ec7a6fde8810b17fb11119804ca137ded3ec05acc1565a  repo/results/2. secondary outcomes/Any serious adverse events/individual/IV/Serious adverse events - IV2 fixed - league.csv
+d07262e90c028b4684ec7a6fde8810b17fb11119804ca137ded3ec05acc1565a  repo/results/2. secondary outcomes/Any serious adverse events/individual/IV/Serious adverse events - IV2 random - league.csv
+e2255995768574bf2820ad3d4bb9f3f13fe43c6cd3e710baaa13801c61f29213  repo/results/2. secondary outcomes/Any serious adverse events/individual/IV/Serious adverse events - NMA.txt
+f66f5f08bab938ced020ee08e896552a05e8736dadd4cecc67a59ceb5e4805b5  repo/results/2. secondary outcomes/Any serious adverse events/individual/IV/Serious adverse events - PWMA.txt
+1d6016b2e7a449a2b68b785dafbe0a16e148c19e2bf4911d17403c16d089c57d  repo/results/2. secondary outcomes/Any serious adverse events/individual/IV/Serious adverse events - dataset_CINeMA.xlsx
+7747ba4852170f5b0a25b098ed72f37d16af64ce9e2bf6f20fbd16193a46b185  repo/results/2. secondary outcomes/Any serious adverse events/individual/IV/Serious adverse events - funnel linreg.txt
+f0331b90641df2de537218fd8b9b8bd81fcad32d245e0e15b5285819ddfb67a0  repo/results/2. secondary outcomes/Any serious adverse events/individual/IV/Serious adverse events - netrank.txt
+97f4afb662e024753b11885e29c59c72f39be20d3d66ad59a91850c7e7aca352  repo/results/2. secondary outcomes/Any serious adverse events/individual/IV/Serious adverse events - netsplit.txt
+74a9f1b47dabbd50c31c856d858dd4dd8acb94e6f22753c1892f153c4674949a  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/df.main - df.rds
+40c59139384e5aa2ae84bdfd7d1866462247bafff962dc03ba2aaee71e00f8f0  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/grouped/IV/Abdominal pain - IV1 fixed - league.csv
+340b0ec2810f16e8267fcd761b04dc9312e7e1451fcd435f1457da0bbf28445c  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/grouped/IV/Abdominal pain - IV1 random - league.csv
+5c5717862708aa0dc1e4e3f6dbed27dbf594cc7edf01fda3a9918abac395d4a0  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/grouped/IV/Abdominal pain - NMA.txt
+70324f2dfd3dd63f56d58976ee5873adff6d8b4c80059e37cdc6ca323e6c064f  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/grouped/IV/Abdominal pain - PWMA.txt
+3c62a1bfc89296b6da2997325072d9f4fd674cfe2cc6bb56bea620e304842ff5  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/grouped/IV/Abdominal pain - dataset_CINeMA.xlsx
+6d8c5b0b77ec1c271775fd742ba431986b945985a57bc2b8737280dc9c82a83d  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/grouped/IV/Abdominal pain - funnel linreg.txt
+a32e24ed63e2162128422525385509506ef2d45753da911d5cf51c1b98782620  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/grouped/IV/Abdominal pain - netrank.txt
+1fc676c99b47d4e64b0b641a96f72fcc7f087d63903181425ac7380467b29887  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/grouped/IV/Abdominal pain - netsplit.txt
+4f7d0b5fd3b3bdf7d4e6ea3e04398acb9ae4cfdf1c181b6c89c9b30c1de10361  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/grouped/MH/Abdominal pain - MH1 - league.csv
+5cd8b20bd1fb7e47441c436e5ff6b246b151c0b834ae8e56c03d94c919d098c1  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/grouped/MH/Abdominal pain - NMA.txt
+4f1dcbd923ddce086e4a29a01c6256b0557dcd4526a1066d96ef1ddc70652045  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/grouped/MH/Abdominal pain - dataset_CINeMA.xlsx
+6d8c5b0b77ec1c271775fd742ba431986b945985a57bc2b8737280dc9c82a83d  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/grouped/MH/Abdominal pain - funnel linreg.txt
+ecc93f9224565bf58460099b2a266a24f5d0db85d0509ddf0ea5b14596facfb2  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/grouped/MH/Abdominal pain - netrank.txt
+b6c872887a58d838bb7416394cd66a6c599f5429c64fd761061390c2b3b6da32  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/grouped/MH/Abdominal pain - netsplit.txt
+eb69173e84b2d63b2e72935cdd6596df90fbabed3576f831d745a7c0d5f7c8d7  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/individual/IV/Abdominal pain - IV2 fixed - league.csv
+66d59531bbf367b8933599eb0418811f529d399bc0d51cddb4bfa5b580176b74  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/individual/IV/Abdominal pain - IV2 random - league.csv
+e4004226f732deb3d252bc14506499f9ed38b3003a4f1ed697e30f219b046de1  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/individual/IV/Abdominal pain - NMA.txt
+9e3b3e03454740a9156237f11ae9f14cce78c407d967a0ab5f325aabc6ad1606  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/individual/IV/Abdominal pain - PWMA.txt
+98252aef5c628716acd8ccd3bf02112098eaaba4f760a3034fdd300c37a7d22b  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/individual/IV/Abdominal pain - dataset_CINeMA.xlsx
+6d8c5b0b77ec1c271775fd742ba431986b945985a57bc2b8737280dc9c82a83d  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/individual/IV/Abdominal pain - funnel linreg.txt
+0c84964c7d87dc48e2dba1b64034c05cc11b5b459c686b62ed85d22cd8a6be08  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/individual/IV/Abdominal pain - netrank.txt
+50eaa41da2533709cb7735cc75175ca9bdeed8bdf66695a867e4ccd766426b56  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/individual/IV/Abdominal pain - netsplit.txt
+79a47807c17ab6ce46d263258a56a1dc102d6b252250927e7bd27d85a134b751  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/individual/MH/Abdominal pain - MH2 - league.csv
+5a4dfd8dd0ca9486b53646972ffbd9bfce46769ceb07107a3fbfb1aa34bea816  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/individual/MH/Abdominal pain - NMA.txt
+90e1668ae8532f456cd58acb15ab35d4dcb7411eafe4755182c9b80638cc5d8b  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/individual/MH/Abdominal pain - dataset_CINeMA.xlsx
+e01c587b0600f60a3f2880466429b50cf0d39523ae47ae800cca6c0ce9e9092d  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/individual/MH/Abdominal pain - funnel linreg.txt
+5ae253df2faf4b14fb66b76e8638b4cf2a0733ba6aeee966e52b22998a4ca8f7  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/individual/MH/Abdominal pain - netrank.txt
+fdbfd5d74fe52d758ebefc53262d543a7534780e5c02942165566a1e18e8e38b  repo/results/2. secondary outcomes/Non-serious adverse events/Abdominal pain/individual/MH/Abdominal pain - netsplit.txt
+9df223a3b5ee77dcdc2ae56eec65d915b085c4901773d1a6bd7dde78fd14a04f  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/df.main - df.rds
+50ff4f9ddfd8e05912adb5509192a7f25bb7defa3785d9fe38c35d1fc2802c12  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/grouped/IV/Allergic reaction - IV1 fixed - league.csv
+50ff4f9ddfd8e05912adb5509192a7f25bb7defa3785d9fe38c35d1fc2802c12  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/grouped/IV/Allergic reaction - IV1 random - league.csv
+30733bb8f9be85dafce6fb23633ea21c76ff01393e28c0d30b77acdae5e54e5b  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/grouped/IV/Allergic reaction - NMA.txt
+278e8118e0606ca89dc397e4692203beb9f21d0eceaf73423012194afeea4909  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/grouped/IV/Allergic reaction - PWMA.txt
+69c73da162717a9bbe988f043c1f38af73fae50996e02c1000eff8b9e3cd2c2c  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/grouped/IV/Allergic reaction - dataset_CINeMA.xlsx
+a7125252d1af205c41316376e6f2fc72b71aa4fa3477903e76b485d2c9b305dd  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/grouped/IV/Allergic reaction - funnel linreg.txt
+ae11b4d035c719c68a9dfad64fa01ccff7e6514e94784b937a8c55d84894b778  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/grouped/IV/Allergic reaction - netrank.txt
+50916f94da0063099e591942cfea00edb2dfc42315b50a849186b0bc197b6a86  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/grouped/IV/Allergic reaction - netsplit.txt
+50ff4f9ddfd8e05912adb5509192a7f25bb7defa3785d9fe38c35d1fc2802c12  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/grouped/MH/Allergic reaction - MH1 - league.csv
+d1e5929e90a132b4d3be77c61142e8e8497356d7b90794cee3c9102d96b19cc2  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/grouped/MH/Allergic reaction - NMA.txt
+9d63a5dd18b90ef6bdcc94e9bcbd791e57efeeda403834a690d0b0eb2e0068a4  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/grouped/MH/Allergic reaction - dataset_CINeMA.xlsx
+a7125252d1af205c41316376e6f2fc72b71aa4fa3477903e76b485d2c9b305dd  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/grouped/MH/Allergic reaction - funnel linreg.txt
+825db94deca1d6c8fe7b97d06b895241aa8da08433804efc905a9e445f6f7fae  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/grouped/MH/Allergic reaction - netrank.txt
+ee863e8e98beb7067d9ddb327b460ed2bc0db2e8d929a241d5a21478d27fa270  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/grouped/MH/Allergic reaction - netsplit.txt
+bad41e75de639ffdfef8f09f5107e9f350462c6e3591dc84c6f5573623a26a3a  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/individual/IV/Allergic reaction - IV2 fixed - league.csv
+bad41e75de639ffdfef8f09f5107e9f350462c6e3591dc84c6f5573623a26a3a  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/individual/IV/Allergic reaction - IV2 random - league.csv
+566fd5311aeb2c62dfc3ef8d1058261cc2ec2e2cdffa397c162106df99e4ea84  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/individual/IV/Allergic reaction - NMA.txt
+c3d29c12018a994c6074827dce8f0f9d5136a7d9e3796061bbb0b86758958227  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/individual/IV/Allergic reaction - PWMA.txt
+2d0a854da25f0b77bc8d320c9ff57214962858064bd03eb92b81731c08662e5c  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/individual/IV/Allergic reaction - dataset_CINeMA.xlsx
+a7125252d1af205c41316376e6f2fc72b71aa4fa3477903e76b485d2c9b305dd  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/individual/IV/Allergic reaction - funnel linreg.txt
+9f064f53fb351e57b45ef5bdb155eebc7854c0260bdc8ff615cf5f9132478607  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/individual/IV/Allergic reaction - netrank.txt
+36f95ca79284dad47cc9c47b90de9c32147a22a9e05bf61e6dc9c4eae84caacd  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/individual/IV/Allergic reaction - netsplit.txt
+bad41e75de639ffdfef8f09f5107e9f350462c6e3591dc84c6f5573623a26a3a  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/individual/MH/Allergic reaction - MH2 - league.csv
+f56a29e6c2fc7ae74381b3baa94584f4dcf501b78e54cb4be409a592485a03fc  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/individual/MH/Allergic reaction - NMA.txt
+851bfb45b29c1297ba80dfb84a8442faa64045ca4971ee3ababcbd44165f9b15  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/individual/MH/Allergic reaction - dataset_CINeMA.xlsx
+a7125252d1af205c41316376e6f2fc72b71aa4fa3477903e76b485d2c9b305dd  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/individual/MH/Allergic reaction - funnel linreg.txt
+71008836eaf11255d883cbb531efada5c0127737af5e15db75d3ad60955394ba  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/individual/MH/Allergic reaction - netrank.txt
+1dc3c2363c6e5318d004f922ad29d52d78338e814179d9315c7ea2b4098feff0  repo/results/2. secondary outcomes/Non-serious adverse events/Allergic reaction/individual/MH/Allergic reaction - netsplit.txt
+ecbbd316e0d9fe3429e981796cfe19829dc3565a71ecdba180f21e48a5c796a7  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/df.main - df.rds
+17d1bd0407087c0fa172f08e978864c4f3ef2228425ca16835235dac5682b734  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/grouped/IV/Chest pain or discomfort - IV1 fixed - league.csv
+501e1fb8216784a8d863cf242c70ea49a1efbb6827bc761ccac3d5fb22dbce52  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/grouped/IV/Chest pain or discomfort - IV1 random - league.csv
+3b5ec6048eebc33ee7fc2bf180a4edd3a7c8b3187cb5dc4c8cca7d6482d141c3  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/grouped/IV/Chest pain or discomfort - NMA.txt
+2c858c10750ed6e13f940235d327bc9a0a1b04ce919c3fd7c730d9dfeeef9cf7  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/grouped/IV/Chest pain or discomfort - PWMA.txt
+d6d728080e90a6d37f706403e96542894aaf0967e102019b3c293eee9c64bb98  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/grouped/IV/Chest pain or discomfort - dataset_CINeMA.xlsx
+286286d13fe9422a5af28ac33bbcc4e8ba3fb5119bdfd7abad7feda86c057208  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/grouped/IV/Chest pain or discomfort - funnel linreg.txt
+65f58796c3994c4a10ec981589288a965952abd33ca96985334f316a9675c6d5  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/grouped/IV/Chest pain or discomfort - netrank.txt
+e171b4796ff8d59071c80d1483d4486a5eafdf132470c2181961a90ac1bbf28f  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/grouped/IV/Chest pain or discomfort - netsplit.txt
+733906a41354eff9048b7e2c9d79689a5f1658bc632765ca56eed880c1eec80a  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/grouped/MH/Chest pain or discomfort - MH1 - league.csv
+0844ce1e5388c92f404be75ef77221e9aad72ffa4ee435b38ed341e74e92f88f  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/grouped/MH/Chest pain or discomfort - NMA.txt
+e5ccbc9bd3a39e03178537ef33f2f7ab13cac52f8f4c139a3f1f4f0002ef238b  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/grouped/MH/Chest pain or discomfort - dataset_CINeMA.xlsx
+286286d13fe9422a5af28ac33bbcc4e8ba3fb5119bdfd7abad7feda86c057208  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/grouped/MH/Chest pain or discomfort - funnel linreg.txt
+eea647b147eba13fd52b7a33ffa587369768c40303551a39e1cf19f5dad54ad4  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/grouped/MH/Chest pain or discomfort - netrank.txt
+4faf804116dc45126d025dda3ffc0e79f4d26b4c879af838b9ff4c13eecb8e4f  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/grouped/MH/Chest pain or discomfort - netsplit.txt
+182cc52771cc6d12884dca74619009f13a1b2b4878b9d54e212477154ea3d3f9  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/individual/IV/Chest pain or discomfort - IV2 fixed - league.csv
+92a64c839280c9428628df304306d1febb3293133211aa8a3a2b5c1b3a31a1aa  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/individual/IV/Chest pain or discomfort - IV2 random - league.csv
+3e2488e90a97b71d49271d2a2cff06c74c271f3bff086e97b91487a1ebdcbd19  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/individual/IV/Chest pain or discomfort - NMA.txt
+ec4ed856ed7dab3d5a977242f57ef4d409c05c1b0f0936c9000e91f60ca1aea3  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/individual/IV/Chest pain or discomfort - PWMA.txt
+ca55c4ec8abd548d252face20aaa870d0bb5f68391b1b184c7e2e3f2dfe37589  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/individual/IV/Chest pain or discomfort - dataset_CINeMA.xlsx
+286286d13fe9422a5af28ac33bbcc4e8ba3fb5119bdfd7abad7feda86c057208  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/individual/IV/Chest pain or discomfort - funnel linreg.txt
+acac25b7ddd587ccf0de450cac4652c1a4778a287085451eedfa0405b1221108  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/individual/IV/Chest pain or discomfort - netrank.txt
+a2f3837c5672fe571d37d106e6f1b0401fc4fe58627c1b66141dee71e0e70911  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/individual/IV/Chest pain or discomfort - netsplit.txt
+341fad7ed05fb47f93940dc964d2585d5cdba0702b410639d1cd03dcc44da006  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/individual/MH/Chest pain or discomfort - MH2 - league.csv
+9299b3161e57d4d6cd3d3ef099b49b4926a9e8838f7fd6dfd68929a605749fc7  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/individual/MH/Chest pain or discomfort - NMA.txt
+ca821a9ee2cc0819f878e4d0200cbf1f8012f5c375738b9f42802f7cc30ad179  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/individual/MH/Chest pain or discomfort - dataset_CINeMA.xlsx
+286286d13fe9422a5af28ac33bbcc4e8ba3fb5119bdfd7abad7feda86c057208  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/individual/MH/Chest pain or discomfort - funnel linreg.txt
+5a1d0a81fc1756543ff3b5862772c683af436d62708a7a831ec0f1bea49d1493  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/individual/MH/Chest pain or discomfort - netrank.txt
+097c7f8b581d3b34bf5dd5d4ed06d6215be626da4ac2e14b1811cb378375ea41  repo/results/2. secondary outcomes/Non-serious adverse events/Chest pain or discomfort/individual/MH/Chest pain or discomfort - netsplit.txt
+823f3f5fccf9d00bced63b59aa3669d4e0e15d06d58e06a1bb636d92e3b5e05a  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/df.main - df.rds
+cf1b4cb07d06c9297d6454eb21aee581d1d3db5e1a71e4d451dc1f824463b635  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/grouped/IV/Constipation - IV1 fixed - league.csv
+cf1b4cb07d06c9297d6454eb21aee581d1d3db5e1a71e4d451dc1f824463b635  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/grouped/IV/Constipation - IV1 random - league.csv
+91a2c4bfefbf09d90dc04a2979a5a3cf52797cb8f7ac1ac0184fab7b8b761aeb  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/grouped/IV/Constipation - NMA.txt
+a5c42c8079da576d32cbb8386433a76edab70914f380526ab22063aba3d5d0a3  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/grouped/IV/Constipation - PWMA.txt
+bef516bed28139483110d3ff79e3d062573e172de55de6618c2c36199074520a  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/grouped/IV/Constipation - dataset_CINeMA.xlsx
+1e97a2c4f82b50a748c00b3dcd3edc4fbc030199005bb97732dfd9a585d1c991  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/grouped/IV/Constipation - funnel linreg.txt
+ddb46f0d76a8a1d4b798ed78bbff176a4c50af3ca9ae79346ff596a1fad29a6a  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/grouped/IV/Constipation - netrank.txt
+f722b09a29a923cf0c165a2d3931e4159b8245e89e65006ddd3715edfb814329  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/grouped/IV/Constipation - netsplit.txt
+cf1b4cb07d06c9297d6454eb21aee581d1d3db5e1a71e4d451dc1f824463b635  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/grouped/MH/Constipation - MH1 - league.csv
+39af1897923795ca1d2f6feb035ca23fbb206e6859aa76ab5f2fd5c06a8f543f  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/grouped/MH/Constipation - NMA.txt
+b68ada624c1f87da8cc326af2f338108be66eac6ef16c647de9eda1b64c461de  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/grouped/MH/Constipation - dataset_CINeMA.xlsx
+1e97a2c4f82b50a748c00b3dcd3edc4fbc030199005bb97732dfd9a585d1c991  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/grouped/MH/Constipation - funnel linreg.txt
+8d1c7132559af1c94334c895811930b8c003fda94ce0399a27361a442b1bc8c3  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/grouped/MH/Constipation - netrank.txt
+f487ecf74491e449bc007345797221be3a21adbe8d9a433c8b171c69ed19b249  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/grouped/MH/Constipation - netsplit.txt
+cec68ff4d2e63265ac944278b24d7eac831cd15a55e9b58b36bf03d5bcfb2c89  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/individual/IV/Constipation - IV2 fixed - league.csv
+cec68ff4d2e63265ac944278b24d7eac831cd15a55e9b58b36bf03d5bcfb2c89  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/individual/IV/Constipation - IV2 random - league.csv
+9bebb907012d62c33665c8ed80a569c07b535baea5d6ae6345c8ff3491ca49ea  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/individual/IV/Constipation - NMA.txt
+3b00f9374db968fa3636ecd18e55a253d52619d23b69b92a8e6421151dc73237  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/individual/IV/Constipation - PWMA.txt
+898fdda0b543c56c50e237da39fe71c512869907a880bd64d9b76bc8d350159f  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/individual/IV/Constipation - dataset_CINeMA.xlsx
+1e97a2c4f82b50a748c00b3dcd3edc4fbc030199005bb97732dfd9a585d1c991  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/individual/IV/Constipation - funnel linreg.txt
+a1b33ff131bedca7f33d2100b4446b9d39c5078d666e41e9f3dc48dcb6804e63  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/individual/IV/Constipation - netrank.txt
+0508ee0b9be39d527da5ebe89b898a04b6701979091c9cf9fd14ecddc69d49c0  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/individual/IV/Constipation - netsplit.txt
+cec68ff4d2e63265ac944278b24d7eac831cd15a55e9b58b36bf03d5bcfb2c89  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/individual/MH/Constipation - MH2 - league.csv
+2a0590c01f16449eec2567c7ac8840020a894024e7a087065b3192beeb10cb8a  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/individual/MH/Constipation - NMA.txt
+dde07e75eb5bfb6a21ce317d622b54267f997fec19d7b05bb859b9b5fcf171c5  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/individual/MH/Constipation - dataset_CINeMA.xlsx
+1e97a2c4f82b50a748c00b3dcd3edc4fbc030199005bb97732dfd9a585d1c991  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/individual/MH/Constipation - funnel linreg.txt
+6e49d0faccdc6b9a4912cb07a7449a7289d471769a36f02fc9bb2cdef01c62f5  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/individual/MH/Constipation - netrank.txt
+faafc5e21bc65ae884ea480195c615ef1e74c12084b0fdef16261144cfd65d33  repo/results/2. secondary outcomes/Non-serious adverse events/Constipation/individual/MH/Constipation - netsplit.txt
+2253faf17c82d564c30cdef3be6c47ed555129600a7f4958ea027c5181ab21ad  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/df.main - df.rds
+da2dac9d59e2a18a296824c6983d8f79eb46d39ed5bd1ba179ff3fefb19f7a5f  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/grouped/IV/Diarrhoea - IV1 fixed - league.csv
+da2dac9d59e2a18a296824c6983d8f79eb46d39ed5bd1ba179ff3fefb19f7a5f  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/grouped/IV/Diarrhoea - IV1 random - league.csv
+42ea83acc107a17b80c2d57040cf6eb1be3258062d3d170429dbf414a3188563  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/grouped/IV/Diarrhoea - NMA.txt
+ac8cab33f4e3cb55ab9602df5bcbc0904c23d1447ff07f5bc39374b624043400  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/grouped/IV/Diarrhoea - PWMA.txt
+9e50ab29d4a501cf04b62137a4ba36367e2e09d354e33a6f86e83b5a1f1efba4  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/grouped/IV/Diarrhoea - dataset_CINeMA.xlsx
+92d6b0e06ceae92d4318e4e4c9b8e31e993b5ff7cf0972dcf0e9acc7e451b20c  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/grouped/IV/Diarrhoea - funnel linreg.txt
+9006796e49e15d7a4c9fcbb738ea454d6354b34d14d337850bcc76920ddfd1ac  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/grouped/IV/Diarrhoea - netrank.txt
+59bdfb20f801addd0adbc357d7e1c0b4b7ecf8135a32dc55de4b0b47bc57baed  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/grouped/IV/Diarrhoea - netsplit.txt
+45f2252fc5c7ba6ddeaf2e3e7d0494e483aab05a0f96073b3f1d4e3d381d9b5a  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/grouped/MH/Diarrhoea - MH1 - league.csv
+7f78ae5f763191ea6bc0b3cd27def421d31573428d7fa0a86b5c951027e19044  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/grouped/MH/Diarrhoea - NMA.txt
+015e386f492974807d8a60ccdf7b8ac512712beb9aaf7f039c50bb2ac0d7d7ff  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/grouped/MH/Diarrhoea - dataset_CINeMA.xlsx
+92d6b0e06ceae92d4318e4e4c9b8e31e993b5ff7cf0972dcf0e9acc7e451b20c  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/grouped/MH/Diarrhoea - funnel linreg.txt
+cb4262d011a600000dc404bd64ad187d8f73387bb7f7c67e81eab575a81bb60b  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/grouped/MH/Diarrhoea - netrank.txt
+4e870bba05923cb176cff04a6996d3cece9013791af5911f1ff939bfd5b344eb  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/grouped/MH/Diarrhoea - netsplit.txt
+b792e466560ff5f092a41a8a76c865341d988ab7b66ae611ae16d3ad32d111c3  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/individual/IV/Diarrhoea - IV2 fixed - league.csv
+b792e466560ff5f092a41a8a76c865341d988ab7b66ae611ae16d3ad32d111c3  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/individual/IV/Diarrhoea - IV2 random - league.csv
+38719a9ced391c57badd1a001b8d8a94da7ed2b0105ff9d7c355d1ec2c8f604d  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/individual/IV/Diarrhoea - NMA.txt
+4123d37d245836037e71c32765d727ac5acb87686223b623e3c776260e7b4f88  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/individual/IV/Diarrhoea - PWMA.txt
+e2789d02f98cdff11aca8299bdd5de6d87fa86fe7cdaf105e9c1da967421b2be  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/individual/IV/Diarrhoea - dataset_CINeMA.xlsx
+92d6b0e06ceae92d4318e4e4c9b8e31e993b5ff7cf0972dcf0e9acc7e451b20c  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/individual/IV/Diarrhoea - funnel linreg.txt
+1dbba24aa823b163630578cade1f6fb2194f2973b9bbb56da0827702d6655951  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/individual/IV/Diarrhoea - netrank.txt
+6e6513e5c1f930ebbc4ad7b7fd96df7f4f31dcd84c3fdf9f3f49e8df15f352cf  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/individual/IV/Diarrhoea - netsplit.txt
+db0310df38734b5b5e3ef1d71ca9f0c137840394e0782474bcf1978ccd8be25f  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/individual/MH/Diarrhoea - MH2 - league.csv
+85f56ce186db733e67f3a45978563b3fd2947daf1725ca18e0b33216cfedb576  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/individual/MH/Diarrhoea - NMA.txt
+6a895f93eac9513af6e1beac951f9af8b0580a680851d5cf66ebec7c227d7b87  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/individual/MH/Diarrhoea - dataset_CINeMA.xlsx
+92d6b0e06ceae92d4318e4e4c9b8e31e993b5ff7cf0972dcf0e9acc7e451b20c  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/individual/MH/Diarrhoea - funnel linreg.txt
+0088a24b75fb1ea9d856c1ab1d42f4816ae53fc5e063e009250c34395792bc41  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/individual/MH/Diarrhoea - netrank.txt
+34fa6d35400b341b1ba20fb3f90f5dcc5fb36b3cc69a22f98dcdcc1a636f135c  repo/results/2. secondary outcomes/Non-serious adverse events/Diarrhoea/individual/MH/Diarrhoea - netsplit.txt
+6a49a99278d0dec7de556471f0f371682ef97bccd9793d98d9bd46d7eb008348  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/df.main - df.rds
+9c8ce5133073b969fa9f98ed80872f619ffe6a1c9f3fd61d9c873665dc42a8a2  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/grouped/IV/Dizziness - IV1 fixed - league.csv
+32a9c9f5df00d4a143c3dbe5fb43d1549b2ff2fa14183a665bc8c06a2f2c7df5  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/grouped/IV/Dizziness - IV1 random - league.csv
+9a2eed530e01c0e41d2d5a52303037e4129542ced75c2d6f3b96f9c318198a79  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/grouped/IV/Dizziness - NMA.txt
+762c90df2884228398b258b422afbbeea088a14a96bf492ae99fbdaec01c8a84  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/grouped/IV/Dizziness - PWMA.txt
+31236370eb3f29bda9b8fdfe41c7ade242cb8e51f5dcbc90b04d15b92648f45f  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/grouped/IV/Dizziness - dataset_CINeMA.xlsx
+64e90f06ea9a30d2b31af4a7d73c073e401115117b101b913828803c428de265  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/grouped/IV/Dizziness - funnel linreg.txt
+0cc961bcd644a67d4ace0c6a0cce9c44665ed75f58163419d928d0d495022895  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/grouped/IV/Dizziness - netrank.txt
+ddac8e3f84e4435a524101d3dd5cd909db46ef5787bf8cfb698b6f642ac95455  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/grouped/IV/Dizziness - netsplit.txt
+c6b3af780cb9959ce593814b0bb83d64c06bb882b2d3180065dbafbdd0808961  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/grouped/MH/Dizziness - MH1 - league.csv
+5003bca0ad29f8e078c33fcc2355061657fd1f8058911bcf686e71aff1c66ed4  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/grouped/MH/Dizziness - NMA.txt
+9904a1aafec54148a89a5f491acb2acdeebcba9285783a06a09d15c1a825b0f1  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/grouped/MH/Dizziness - dataset_CINeMA.xlsx
+64e90f06ea9a30d2b31af4a7d73c073e401115117b101b913828803c428de265  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/grouped/MH/Dizziness - funnel linreg.txt
+7659362df2d48dcf53bf1b240aa1733ad7eaaea10d70b5065ecb1549425860a5  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/grouped/MH/Dizziness - netrank.txt
+a47f919d37d2c5793672f00ff0c5546d5893b03db5f8679bfd79679e90c10ec7  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/grouped/MH/Dizziness - netsplit.txt
+879b6538e277f86442fdc9e5366c58e9fe95d67cbb97839d62f7a5f190301950  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/individual/IV/Dizziness - IV2 fixed - league.csv
+67f42e67a7102a75fa24505b7eedc41b306bd1e04d8beb71833c61bef6f8f6fe  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/individual/IV/Dizziness - IV2 random - league.csv
+cadc7053632ae93471c772b24b4795568b75431e74aed9e89844852c4f855ada  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/individual/IV/Dizziness - NMA.txt
+3acd3b175605183e2b2d2b96160d11b03fe4efcabd47076588340c436d154b3c  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/individual/IV/Dizziness - PWMA.txt
+f7f49c7d297d6c1413167888c2910fd1e98b8af0de57d00a20dbc28860e8d650  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/individual/IV/Dizziness - dataset_CINeMA.xlsx
+e1bc57e85596cf9bdd98f96664bb4c88901adb48f4689244ecaa93adb4844111  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/individual/IV/Dizziness - funnel linreg.txt
+7609a51cd8889cbd1759833abb343b8e89d3d25115d2a024fb099a9a987c858e  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/individual/IV/Dizziness - netrank.txt
+c3eb2e035360b5e67d068220e879ab44f8c023d9c0ee6280fb0f7a7b16a34b46  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/individual/IV/Dizziness - netsplit.txt
+6bf1f84a1a10343712dd3e30982d51f51a81247b245661ed88aa186bc61580a9  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/individual/MH/Dizziness - MH2 - league.csv
+ea1eab194905be736dd3b820f936fb6da0103ad68914154efd6c926e4bd138d7  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/individual/MH/Dizziness - NMA.txt
+d805f7b1d99decf2fc46eac6fa05ac6da83b1d727f963f82627586e5c05560f9  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/individual/MH/Dizziness - dataset_CINeMA.xlsx
+e1bc57e85596cf9bdd98f96664bb4c88901adb48f4689244ecaa93adb4844111  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/individual/MH/Dizziness - funnel linreg.txt
+868fda3d503dadc3e5fb088524cc10893614c71485b286d267cd8d12d86c852b  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/individual/MH/Dizziness - netrank.txt
+8f84d984201847d10aa21cf2e22e348944530eca49adad1eccb15fc02a120f2c  repo/results/2. secondary outcomes/Non-serious adverse events/Dizziness/individual/MH/Dizziness - netsplit.txt
+88208abf3782fbaf7854de79d3e0d10c03c3f22dcbd3c2c59343c3ef4aac39c1  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/df.main - df.rds
+fff3870b352402664809e6e9ca6a09cb203fd20feaa9ad3e0db3a832bb81c327  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/grouped/IV/Dry mouth - IV1 fixed - league.csv
+747bb47a26392c49277dae2198565176d69c40e7a1ade2e1c70cd95108c20436  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/grouped/IV/Dry mouth - IV1 random - league.csv
+1cfb04df1f8f6fbb11ef3898dd7fd1b22c9820bd4a6b4e0270e9428cba227070  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/grouped/IV/Dry mouth - NMA.txt
+7056c6a2e5e1016e3dccb7481f1983ea48abf790f1ba0d0adf5631176186263a  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/grouped/IV/Dry mouth - PWMA.txt
+8d2feb9fdbeba5562f3a9688a2bf53b49ab7dc4cc98c3ef89ee098f69ffae27d  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/grouped/IV/Dry mouth - dataset_CINeMA.xlsx
+3120edaf28acbcd3dd2c3c817a77defb5f97b179b5dccd38c622fe1d40b76171  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/grouped/IV/Dry mouth - funnel linreg.txt
+5d78cb47911ce4fac1e996d1a0c80d65af236846ccfe8a790988f365a7c21066  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/grouped/IV/Dry mouth - netrank.txt
+5ae99c09830ec14a67d1a48f9603a69ca53c60baa89e6be68a3682df2f57dbe6  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/grouped/IV/Dry mouth - netsplit.txt
+5b27f6734e67cadc45f887c5c1f41ddd1b967aa6dc676172512d229fd68fe5f4  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/grouped/MH/Dry mouth - MH1 - league.csv
+8ab12da6419c30e7413c823c4813ecaa850694c15a64c0522faf01c9f905bd26  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/grouped/MH/Dry mouth - NMA.txt
+bb5ba400c98863a9197408ff84a69d62532a8b742e9afd83f68aadbf7756d2da  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/grouped/MH/Dry mouth - dataset_CINeMA.xlsx
+3120edaf28acbcd3dd2c3c817a77defb5f97b179b5dccd38c622fe1d40b76171  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/grouped/MH/Dry mouth - funnel linreg.txt
+bd699727c1a8fed3147082e39c51533d207118a28a4febb4c0322108151bce4e  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/grouped/MH/Dry mouth - netrank.txt
+04ea1d25bf7dac67d1b67db74edfe6199400544fba98718ef216aa8b8863b110  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/grouped/MH/Dry mouth - netsplit.txt
+fdc5398d1185b5b2f5b829b0cb16dfddbefa5407a006d799037163a1ea4a1494  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/individual/IV/Dry mouth - IV2 fixed - league.csv
+165ed485400fe7d502c1860d38ebe47cc23d505d7f5b61c0e5ab42acc82cdfed  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/individual/IV/Dry mouth - IV2 random - league.csv
+fac715a839bd78b2b63255327cb24e38bc7a105577b2c10313b07fc1a8c619be  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/individual/IV/Dry mouth - NMA.txt
+1ccaee3f2dd90edf084b71c2d45d3776e8cd09ba9c7d8deb8995e6f8cb105048  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/individual/IV/Dry mouth - PWMA.txt
+59b2c15478c966386fd8b725f27b52e3dbaf0ccdaa44d2f9092ff34b69393c76  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/individual/IV/Dry mouth - dataset_CINeMA.xlsx
+3120edaf28acbcd3dd2c3c817a77defb5f97b179b5dccd38c622fe1d40b76171  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/individual/IV/Dry mouth - funnel linreg.txt
+5f746be1ed43a424acd6af6ba8a253591315baca49db2dd1950fd9e5fc1a6fbd  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/individual/IV/Dry mouth - netrank.txt
+ca18b7ffe45799259a7a942e91716df86c08347c3de66f84871ec97f68b8c73d  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/individual/IV/Dry mouth - netsplit.txt
+0f9dc15a0f7537e1b6cf05ad06250837e7f15aa049cbe76ba39574b5a1921319  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/individual/MH/Dry mouth - MH2 - league.csv
+49b37978a0c6f18f181df58b7f610252ee80f8d61f677b66a783e50291204ffb  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/individual/MH/Dry mouth - NMA.txt
+497300b5211b41b6a11169189a4309b7e2ef4b07a512c606cc1a7dc809533fff  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/individual/MH/Dry mouth - dataset_CINeMA.xlsx
+3120edaf28acbcd3dd2c3c817a77defb5f97b179b5dccd38c622fe1d40b76171  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/individual/MH/Dry mouth - funnel linreg.txt
+ae2fd999f87523706d2ba5153e36e27f7085f6dca54a378d7df9834e5a75f2c7  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/individual/MH/Dry mouth - netrank.txt
+b6c9a8ab049cb71bddcf46167357c49de0b6e6c13be16164ac8f9d3a2939afc7  repo/results/2. secondary outcomes/Non-serious adverse events/Dry mouth/individual/MH/Dry mouth - netsplit.txt
+7d255601245475928d233b546d75a3556d05c4f5f75ed3644907c22c18ac0b58  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/df.main - df.rds
+6d20a4269ac3fbb90fbdd63fa6cadd7bfa4ea95756df1e7e6c0d8a9bb410e20c  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/grouped/IV/Dyspepsia - IV1 fixed - league.csv
+816cf176f6c122e75ac8138883615d880727a92212ab7a30cdf09d844507e5b1  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/grouped/IV/Dyspepsia - IV1 random - league.csv
+a5361e4a128248269bf1a3dd3773848ea449d4e5fa5466e5ed708bf9b9ac9234  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/grouped/IV/Dyspepsia - NMA.txt
+a04f0a63ca16fd7528d46e824d74d899a16c4c294628c46a5f9c31100f2d568e  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/grouped/IV/Dyspepsia - PWMA.txt
+cbbac8175ed68d0dc2e82dfa4fe29f5677cc6b0bbaaca6e907b28c6adf4e3f36  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/grouped/IV/Dyspepsia - dataset_CINeMA.xlsx
+0dac3261a41f7955ed7012c06e2226926895ad6d00965573e0e65b82acf06eb9  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/grouped/IV/Dyspepsia - funnel linreg.txt
+3d78d33fd2ead43a9696272cb9f2bc675756593fd9de9cf05bf3a68f8d42eb89  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/grouped/IV/Dyspepsia - netrank.txt
+6e6f4e06ff1270088f77827495db506e031789be092458b4a61dbc745097c855  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/grouped/IV/Dyspepsia - netsplit.txt
+cb3b393d83765db87eadda5a594892aef5ef9127269ba8ed0f8495c8bb825736  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/grouped/MH/Dyspepsia - MH1 - league.csv
+183a430a16768262734327db811de4971774e2553c70272d5a2f2ed1f1527ae5  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/grouped/MH/Dyspepsia - NMA.txt
+ce0ef82285b54ca64ad0b1fd50c2e7b221b4935d6e89c979bf1676bb2f4bc7ea  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/grouped/MH/Dyspepsia - dataset_CINeMA.xlsx
+0dac3261a41f7955ed7012c06e2226926895ad6d00965573e0e65b82acf06eb9  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/grouped/MH/Dyspepsia - funnel linreg.txt
+4f713f173467fcba32362e733d63c5395bd434cba73f1ccad236ecb97ec0afe7  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/grouped/MH/Dyspepsia - netrank.txt
+338aae12c5c4acaa7bfa5e0d9d170cd9a822f36dba94f80a8f442b88a61244a8  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/grouped/MH/Dyspepsia - netsplit.txt
+4f01d62b54eae5796b5e2405c6b5d360398eb5a294504a1fa0b83556d27a2f04  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/individual/IV/Dyspepsia - IV2 fixed - league.csv
+350bf7963fabe1e523356963ea67bb2603f2e93308f580ea488943a437aaa0fd  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/individual/IV/Dyspepsia - IV2 random - league.csv
+585e92d3c468bc71fea2778680b0bfe81b0fcad32be4ddfd3ccb6d3c38006769  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/individual/IV/Dyspepsia - NMA.txt
+b51156767c8fd3002fe8e3f92a626f5efcaa6689c2eebf9b9f099c8f85e548d5  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/individual/IV/Dyspepsia - PWMA.txt
+0ca1c521efdfaf39c50a76cf9fc4ef3db3fb072ca3ae96c435b8704803f5154f  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/individual/IV/Dyspepsia - dataset_CINeMA.xlsx
+0dac3261a41f7955ed7012c06e2226926895ad6d00965573e0e65b82acf06eb9  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/individual/IV/Dyspepsia - funnel linreg.txt
+330d41f12744e0ec653bdd7000ad109062747fad9ede27c1fe4946a38d75e16a  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/individual/IV/Dyspepsia - netrank.txt
+3e4c740bf75986c1a2a7e30df3a62d3d5aa8132524b9c8cdaf311e2f675f2f56  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/individual/IV/Dyspepsia - netsplit.txt
+a3f8a546a9aa6324f25509c179845cdfe93acabb993b201e932383685a463c1b  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/individual/MH/Dyspepsia - MH2 - league.csv
+db9caa7afc0b4b64f0b46026c1b370f0cd0775b275391823010705cc26b44a5e  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/individual/MH/Dyspepsia - NMA.txt
+f9407e845692cc40f6a1a95912a7f484b31e5528052cbfdfdc0716ef70f06c8d  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/individual/MH/Dyspepsia - dataset_CINeMA.xlsx
+0dac3261a41f7955ed7012c06e2226926895ad6d00965573e0e65b82acf06eb9  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/individual/MH/Dyspepsia - funnel linreg.txt
+0637e80d2e2a6dc53df6459a408df09c9e69a977bb872d26067975b8e18cb182  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/individual/MH/Dyspepsia - netrank.txt
+6151189320ebd1fe5996781d1c36c5f53eec215ead4008181b57b2d0b4ae2753  repo/results/2. secondary outcomes/Non-serious adverse events/Dyspepsia/individual/MH/Dyspepsia - netsplit.txt
+1ddde0eddf1f400086b0f4ead2b725e18d6a6a47c01a2c38472fbb8e5e52fc6d  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/df.main - df.rds
+f20d8131714094e2f9a062bed0a8ef53e82f68b85ae3c8e1ce939f27e32ce112  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/grouped/IV/Fatigue - asthenia - IV1 fixed - league.csv
+4da889601fb3e0bda1eff0745d148389a6c27add622fbbc8027915cdf649d463  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/grouped/IV/Fatigue - asthenia - IV1 random - league.csv
+50b691c5a44afc314299080daac6726aac1b1ce4febd7f20997470df01e30e6e  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/grouped/IV/Fatigue - asthenia - NMA.txt
+406a96fd56b924dd30302cfb490c3b9bac37329c087308832dd71d048b90cfbb  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/grouped/IV/Fatigue - asthenia - PWMA.txt
+a59c35adca1526d1f5320d421c476868116f31a4b561b52a5bc714219695fb82  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/grouped/IV/Fatigue - asthenia - dataset_CINeMA.xlsx
+c3ecc3e8d73535d7449753e870487ffb7bbedabc35a45214d09e318aa3c734dd  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/grouped/IV/Fatigue - asthenia - funnel linreg.txt
+4a411c9f87e9d394accf9092d95a0c932f0aad41b3c4005e07232e515cdc5786  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/grouped/IV/Fatigue - asthenia - netrank.txt
+6aba9c7614db72bd343c0e9e2102613cfd05d628ccce8c9eb982101cf06e6051  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/grouped/IV/Fatigue - asthenia - netsplit.txt
+d7d5cfc940780660153818fecfaec11d00287a007381e12bc5565d622934adff  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/grouped/MH/Fatigue - asthenia - MH1 - league.csv
+022f6ee985f80f5b012a208d466a03457374c604df3f550d0d25f5509b927b01  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/grouped/MH/Fatigue - asthenia - NMA.txt
+9317740f0acfc693ca44582ef84f829bf37ed77fef2a0d8b31d59f7ff76abd5e  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/grouped/MH/Fatigue - asthenia - dataset_CINeMA.xlsx
+c3ecc3e8d73535d7449753e870487ffb7bbedabc35a45214d09e318aa3c734dd  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/grouped/MH/Fatigue - asthenia - funnel linreg.txt
+844ac65f7ad25fdd05c7eba7d83e31aff5f7b1635efabe2064483d4955146aaf  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/grouped/MH/Fatigue - asthenia - netrank.txt
+9e89e49e827be0306d22a870ee43de17c116cfa922296283d4c53e1817e774ab  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/grouped/MH/Fatigue - asthenia - netsplit.txt
+380b9f1cd7678d655cbf5384de506525d17ff6c6e6b5d16a8f521a7bac5d8745  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/individual/IV/Fatigue - asthenia - IV2 fixed - league.csv
+c0ac305a056e48f7526caa70f9369e4761ac4ed01ae94f2d233cd43adeb6b4a6  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/individual/IV/Fatigue - asthenia - IV2 random - league.csv
+c93528c0e51a0d0b2d77db12d17f6b72d5db7f6f328d18d644f732bfaef0ad0b  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/individual/IV/Fatigue - asthenia - NMA.txt
+9336b5b5febbd1aecf777649ffde9cc0c7eea998b167d4134fff8bfada267128  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/individual/IV/Fatigue - asthenia - PWMA.txt
+25856fb9ce32f6620a6ab516fae173af5f68156c92fbc8f4b5239aff01c4e4e9  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/individual/IV/Fatigue - asthenia - dataset_CINeMA.xlsx
+c3ecc3e8d73535d7449753e870487ffb7bbedabc35a45214d09e318aa3c734dd  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/individual/IV/Fatigue - asthenia - funnel linreg.txt
+4bd769bb7630a861c97ef948a4ba81e04cbf9c281235c0f5d5441ad0e80f193c  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/individual/IV/Fatigue - asthenia - netrank.txt
+bd483beda39d1e3586977beff04f6688adf4c8ca1d06b3dbc4bf3bb7cac02ee3  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/individual/IV/Fatigue - asthenia - netsplit.txt
+5d84d1d215e0aea1c168062a6e5947a14c3309efb1e9b818efa54bc412e148ff  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/individual/MH/Fatigue - asthenia - MH2 - league.csv
+3d7bb2b1b8cf783d89c95d70c7436251170bc704ea5417c60a6bc67c1436a2db  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/individual/MH/Fatigue - asthenia - NMA.txt
+d27b7bf609b7f57435a560fcc1ab0ccabcd58975a2b70146a6fe2be95df8f78b  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/individual/MH/Fatigue - asthenia - dataset_CINeMA.xlsx
+c3ecc3e8d73535d7449753e870487ffb7bbedabc35a45214d09e318aa3c734dd  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/individual/MH/Fatigue - asthenia - funnel linreg.txt
+323687f63921ba62d64e0ffda0cb5586b542232a42b5c40d308bd2b664d4a3a7  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/individual/MH/Fatigue - asthenia - netrank.txt
+2d5cad4782296d322f04abb08b5b726ae98e2612ef118ac96de7f0dc52c0d443  repo/results/2. secondary outcomes/Non-serious adverse events/Fatigue - asthenia/individual/MH/Fatigue - asthenia - netsplit.txt
+1fa07a60541e98bd76debb6970403cf6ec634b1354267e00957aea32e3c06afc  repo/results/2. secondary outcomes/Non-serious adverse events/Gastrointestinal bleeding/df.main - df.rds
+7cfa54c8f499dd1dd54e0c38fcfab503b81e32c24f3cdce2b273b070277ddc64  repo/results/2. secondary outcomes/Non-serious adverse events/Gastrointestinal bleeding/grouped/IV/Gastrointestinal bleeding - PWMA.txt
+32199940609bc47e60e734766a1dc9dad9813473f7ea3b9d035374480691d4de  repo/results/2. secondary outcomes/Non-serious adverse events/Gastrointestinal bleeding/individual/IV/Gastrointestinal bleeding - PWMA.txt
+4c14620277a47065e30bc1ae2a6e7dcb6b5bbbd5207070dab911c53687772268  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/df.main - df.rds
+c8de44c9ef12681404cbb1e33d261b7237f08fbaac20ead1bfc81d3370e82e72  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/grouped/IV/Hepatic toxicity - IV1 fixed - league.csv
+cda8e6750edfdb43be4d59aa2cf39b56cb6e88b4f92058cfa4d6a933db36cfbe  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/grouped/IV/Hepatic toxicity - IV1 random - league.csv
+7cfdb348e008f406855e662d06588f711a7efd8c6f20159a7591ef02503fdcf6  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/grouped/IV/Hepatic toxicity - NMA.txt
+c48c349df5e24e2f97768d07fbd79f67c26f4c9da38eae2df992dbda2076a6dd  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/grouped/IV/Hepatic toxicity - PWMA.txt
+180bdc71f6e05bff290c21032c1210f5252b9078f91142e1e2e26cd545e73342  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/grouped/IV/Hepatic toxicity - dataset_CINeMA.xlsx
+fa970c8861d3d5b9d3d50f1840c23aaf0752fa29d9d27aa1417a439b42e27678  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/grouped/IV/Hepatic toxicity - funnel linreg.txt
+126175f3f07f7d9b8e005b12c4283a97895c0772ecd8e46c4d489c424383987a  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/grouped/IV/Hepatic toxicity - netrank.txt
+ef9c4f4df0344cf605cead31d9fb18832592011778d0d437ebac753d4f14221e  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/grouped/IV/Hepatic toxicity - netsplit.txt
+7d2f50b5525011666d8bbf35d3bf2480f6a833b064047d2260f5d3c2184677c5  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/grouped/MH/Hepatic toxicity - MH1 - league.csv
+53ec9fb37ec3d64ee4799e0e45de3b846f627fb9843f11bef4f8008399e15c0e  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/grouped/MH/Hepatic toxicity - NMA.txt
+5081488308f71339a4e4a6a426c9de7139f84e35ddc2d20fcb71ef70f417d7ed  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/grouped/MH/Hepatic toxicity - dataset_CINeMA.xlsx
+fa970c8861d3d5b9d3d50f1840c23aaf0752fa29d9d27aa1417a439b42e27678  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/grouped/MH/Hepatic toxicity - funnel linreg.txt
+a8705afef6b561bb7692f0f8fadb0b603d988067b969644e3a24eaf34680b601  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/grouped/MH/Hepatic toxicity - netrank.txt
+c69324078cbf34285a0a7d713897b77cf550c80dda3ab02c57620de6dee7a9b2  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/grouped/MH/Hepatic toxicity - netsplit.txt
+f171d43060e6fd2555f71efb1e6047a63dc90f3d1c29766ce8596fcd248005c3  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/individual/IV/Hepatic toxicity - IV2 fixed - league.csv
+30a0ee710efd575d456c83afd3f4a37be06da8d7c7366a2cf18d23865b244c80  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/individual/IV/Hepatic toxicity - IV2 random - league.csv
+cc2b0d0053f836a9b6813de25ae74c138d04eb8be45809882137d491a86a3189  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/individual/IV/Hepatic toxicity - NMA.txt
+6f8e5090301d7aba5fd6f8270d33f5c9ef3dc6b1045a35063852711df472725f  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/individual/IV/Hepatic toxicity - PWMA.txt
+ce6badab8b9eda832aefbba07b3b0747beb4522768b8d72d8c5e9d2d0809ae32  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/individual/IV/Hepatic toxicity - dataset_CINeMA.xlsx
+fa970c8861d3d5b9d3d50f1840c23aaf0752fa29d9d27aa1417a439b42e27678  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/individual/IV/Hepatic toxicity - funnel linreg.txt
+a6c26ad55c2f96eb03cd40037e5c535b4a9309496be624e6e3430b0c6c2476fd  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/individual/IV/Hepatic toxicity - netrank.txt
+c03f30000773b3f0a1637e3bdd38e99437ba12e8979b9f26490d225a72976c77  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/individual/IV/Hepatic toxicity - netsplit.txt
+2a46d0e2e8a38079431c490206737f1fd50beccdab8374e87cb3dc2325d0b69e  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/individual/MH/Hepatic toxicity - MH2 - league.csv
+65c1f66dd3d2171fac9fa66d1ba24ca903382ad186ded770cc627594226b2b59  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/individual/MH/Hepatic toxicity - NMA.txt
+3d9ca1162e25567029ecaccedb30bc2386bc392a9644c0ec51f9880a4d28574e  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/individual/MH/Hepatic toxicity - dataset_CINeMA.xlsx
+fa970c8861d3d5b9d3d50f1840c23aaf0752fa29d9d27aa1417a439b42e27678  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/individual/MH/Hepatic toxicity - funnel linreg.txt
+38d0bf37e218e74f6a6a59690b5d122d6679c82bb1008596a5324c85715a28cf  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/individual/MH/Hepatic toxicity - netrank.txt
+5ae8bbbbcc33b6eee5fcf816ddac08afd930c5ca5cce7e1f544ec96354c0aac6  repo/results/2. secondary outcomes/Non-serious adverse events/Hepatic toxicity/individual/MH/Hepatic toxicity - netsplit.txt
+7dbdfe1c38fbd0a19c3e54f389809dbd37456f58ef89ce8e638c75fa721a6640  repo/results/2. secondary outcomes/Non-serious adverse events/MACE/df.main - df.rds
+e04e37ad79b5c63a52aa2b18861fd0a204a25a8e47d2c5713b5ab9ea99a4b4ab  repo/results/2. secondary outcomes/Non-serious adverse events/MACE/grouped/IV/MACE - PWMA.txt
+fb0251b0d5f754072644ac01c6137fac8727bec28b3cb1d91c220f8d610d568f  repo/results/2. secondary outcomes/Non-serious adverse events/MACE/individual/IV/MACE - PWMA.txt
+da776e30196073af2f7b6a7e0f53d0cc22ec713dfb027982f77b439fc33ba4db  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/df.main - df.rds
+a1fa754ffc507381c24eca6f3a5e14ff962857aa1a8688b09b4587aa58d71e30  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/grouped/IV/Nausea - IV1 fixed - league.csv
+a1fa754ffc507381c24eca6f3a5e14ff962857aa1a8688b09b4587aa58d71e30  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/grouped/IV/Nausea - IV1 random - league.csv
+fa288cb31317cf03c3c4e098140094d3e391f95a235ffb6bbfb014cd71b60ab1  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/grouped/IV/Nausea - NMA.txt
+3a6e95669bb1f88451c802492a82c0f220b0ae396948d9fd4f5d400a4f843fdb  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/grouped/IV/Nausea - PWMA.txt
+97407cf8361e0ef4a9a00c8ee2e84d59d191eab774390d40661ac8184dcf5da6  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/grouped/IV/Nausea - dataset_CINeMA.xlsx
+442f405b21cfcc3ad85998af30a52525ce3c36f3b4b69b1c14eef3aaee7f0a90  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/grouped/IV/Nausea - funnel linreg.txt
+9913e250a49e93304c778a1fe80695788da8e5facd7052763dffaf8db32391b0  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/grouped/IV/Nausea - netrank.txt
+4224a97b2f0be1fde7f0945db7ce3dec56780bad92f58bbcfb924cc44bd42e1b  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/grouped/IV/Nausea - netsplit.txt
+907d9df56884583aa535b8881ac07cb2b3f266834f6f3c4f00ec8b1e7d95f6ad  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/grouped/MH/Nausea - MH1 - league.csv
+aba42ecee8ef483c10d562d4a1312d72aaf3f794a537266ea0a088560e8c60cf  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/grouped/MH/Nausea - NMA.txt
+827d2cd8a1d027a616c3fa9504ead7202720a0dc7c089d6c9e2f70835e8585a0  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/grouped/MH/Nausea - dataset_CINeMA.xlsx
+442f405b21cfcc3ad85998af30a52525ce3c36f3b4b69b1c14eef3aaee7f0a90  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/grouped/MH/Nausea - funnel linreg.txt
+1eb66046a7684c30446ff2d1c83239fd6201a6b1108330b2046d6bf8c19441e4  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/grouped/MH/Nausea - netrank.txt
+71d12684890ec0e3897cd383b2afbcfd3eddfc08c2ca41d0394337007682cfad  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/grouped/MH/Nausea - netsplit.txt
+318162586bee0635b97cde68bb90778ef403967cfd4ace5ec93c339be29cf0d6  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/individual/IV/Nausea - IV2 fixed - league.csv
+318162586bee0635b97cde68bb90778ef403967cfd4ace5ec93c339be29cf0d6  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/individual/IV/Nausea - IV2 random - league.csv
+2c0a4b660bcb5c82288316a6863bf0959e709fec2c6fadec335981915a8dae81  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/individual/IV/Nausea - NMA.txt
+4e6a3770afcf773406e2e8575f20e59b211da2946f90ac0f47dfda3a09a4141c  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/individual/IV/Nausea - PWMA.txt
+00a30e2af9e363589b5b92c8201e39357549200decf1b901e9e775d43f7610fd  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/individual/IV/Nausea - dataset_CINeMA.xlsx
+442f405b21cfcc3ad85998af30a52525ce3c36f3b4b69b1c14eef3aaee7f0a90  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/individual/IV/Nausea - funnel linreg.txt
+f6b9698deed7b6b14c528c1fabce63843105e91ff859ff729230583de39f3690  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/individual/IV/Nausea - netrank.txt
+454d5d25e366e030c871154e9582eeb8f9df2bb7c2e647065645b4eea889b234  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/individual/IV/Nausea - netsplit.txt
+8870090bb26c59ca83a0fe91e3d8c5e5fc7dbaffcc1f828ec6753ed5d939d472  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/individual/MH/Nausea - MH2 - league.csv
+2b7490acc92ddb0a8b66cac4a2544e164774f38de390e2cb6b98745340caa897  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/individual/MH/Nausea - NMA.txt
+b6ad4aec8e85eb62e9b709b629226c6967f4504cf12ead2f657db0c2717cc91a  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/individual/MH/Nausea - dataset_CINeMA.xlsx
+442f405b21cfcc3ad85998af30a52525ce3c36f3b4b69b1c14eef3aaee7f0a90  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/individual/MH/Nausea - funnel linreg.txt
+c27d3c18ff05b792b6ccb80f19b0a93ecdb6d6a0e35261e182d1664017d0dbc5  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/individual/MH/Nausea - netrank.txt
+23a36c442a95365947bf63da3937bdd0ddec6254a82b4938ecb2ef20236e2d02  repo/results/2. secondary outcomes/Non-serious adverse events/Nausea/individual/MH/Nausea - netsplit.txt
+ac4250e9130e1d6a14ad2f8aa23b1ce1ba46a59aef921bd7b5352af669f4d65f  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/df.main - df.rds
+9c5e6a9ff7838d2c54bdf46cc1db1dfe0764d28a8aca50b096d7a3e062b0721f  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/grouped/IV/Paraesthesia - IV1 fixed - league.csv
+2cf2444e9b5ada1a254518a70fe8c43afd5946fa27267ac1d5e81e4e8f02cd9b  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/grouped/IV/Paraesthesia - IV1 random - league.csv
+fdf6d201b8f331dbb5b09c1eb1cf3150321d0a4a2bd4d7ae4a1acf3ca04b390c  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/grouped/IV/Paraesthesia - NMA.txt
+eedd77b31c7dd6a3dea93a5cb00588aae4113890161bc8daf49e5be375533e5a  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/grouped/IV/Paraesthesia - PWMA.txt
+87b5b228d846883354078e150b66847adc24660af185463d2b5d6534f9230790  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/grouped/IV/Paraesthesia - dataset_CINeMA.xlsx
+1d198a57d7e67bf41e37cb1fffc18ab99e3115ec56ccc1d2d446450806c04fc2  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/grouped/IV/Paraesthesia - funnel linreg.txt
+06c3ebf887451e548996abd11841eea0eafb8f3a4be42f753338573527999837  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/grouped/IV/Paraesthesia - netrank.txt
+037f87c545a2f7e92267ed3ef549b1839f03badae679cd0945b1cfdf01abc931  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/grouped/IV/Paraesthesia - netsplit.txt
+e2e3878e740ad8d805534eab2b3302b4ac77b0b659830fe47aa59e0225f059e2  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/grouped/MH/Paraesthesia - MH1 - league.csv
+49a8ad08d719efb6709bfc080f09d4ed1fba6e3596bcd906472825a4bbe6e934  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/grouped/MH/Paraesthesia - NMA.txt
+6972bb00c19e43410c75bba39604fa67c011105ce056192f6ffaaaaef118df1f  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/grouped/MH/Paraesthesia - dataset_CINeMA.xlsx
+1d198a57d7e67bf41e37cb1fffc18ab99e3115ec56ccc1d2d446450806c04fc2  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/grouped/MH/Paraesthesia - funnel linreg.txt
+c42034cb419b672f0b28bcccde50a9841fc33910f90b2ca22592fbce3266303e  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/grouped/MH/Paraesthesia - netrank.txt
+8cd8dd092af2b56bdb92c1b9059682533d3a81a4f8384e56d021c84058c190a9  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/grouped/MH/Paraesthesia - netsplit.txt
+9fa0342b5e4f3c52b4f7cbdbd694731a9d5134534ecd5a8386f79145459a8f1a  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/individual/IV/Paraesthesia - IV2 fixed - league.csv
+bd6ba5c18d9846f44c79035254dbfb95d6f6bafa522cb6741d7116842f3928d8  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/individual/IV/Paraesthesia - IV2 random - league.csv
+997e31df66139e43bc3b507c8700b89e8434d51a7350c0b3c2c9c90833569e2a  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/individual/IV/Paraesthesia - NMA.txt
+99ec46cb384aec36355cf674f8854afa58cbbc293a56fbed79c649893ef51a4e  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/individual/IV/Paraesthesia - PWMA.txt
+cda0e71824720ba0f13069b8713a735b653ddb77a8f355a5aed80eac59aea421  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/individual/IV/Paraesthesia - dataset_CINeMA.xlsx
+1d198a57d7e67bf41e37cb1fffc18ab99e3115ec56ccc1d2d446450806c04fc2  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/individual/IV/Paraesthesia - funnel linreg.txt
+b2dbf5a847ebb6a3c7a4f5b1a665749de71d399a3a73d5013db716dd12048123  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/individual/IV/Paraesthesia - netrank.txt
+f8c0c3ab0e4c701b4fc1cf729846d9e93b6fa725f1beecde6a1f8c7d38fe8d94  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/individual/IV/Paraesthesia - netsplit.txt
+18c61af417390cf506540bab72dfd3750967431e03d740875f0f17003f2eeb93  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/individual/MH/Paraesthesia - MH2 - league.csv
+4996b0b9a99ab0a1fa0f704575b419b55f896d4f149bdf4b78a7844889199ef6  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/individual/MH/Paraesthesia - NMA.txt
+83a79cc194ed22d07894311fa915b3a6df82deab5f26b3738cbbf90aea33ff39  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/individual/MH/Paraesthesia - dataset_CINeMA.xlsx
+1d198a57d7e67bf41e37cb1fffc18ab99e3115ec56ccc1d2d446450806c04fc2  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/individual/MH/Paraesthesia - funnel linreg.txt
+d2a48a219d3b7677bb3f7b340f4937ca8b35542ca7f67e41c7d8c55b8b845d00  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/individual/MH/Paraesthesia - netrank.txt
+9362f80c248b52f3e5db23bda5eaefeea7260f91b576a8ffff91ade015e5ef97  repo/results/2. secondary outcomes/Non-serious adverse events/Paraesthesia/individual/MH/Paraesthesia - netsplit.txt
+7349b90273a4eaaff1cb776c5e88d7d733a840a3c39e4c67ea122a0bfe6cca05  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/df.main - df.rds
+920c6f067e35485a58c9e6f72c617f496c859d035d30b68b0efa1e34c53e11fe  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/grouped/IV/Pruritus - IV1 fixed - league.csv
+af6ef86c8f3367b171a23038b9b46e4e2c274f87d7eecbd0713ce66412c37173  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/grouped/IV/Pruritus - IV1 random - league.csv
+a8c87c607bc6186857f8fd0e51ede9ef5cd7404bda22e9ac4dfab7dbc39283b1  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/grouped/IV/Pruritus - NMA.txt
+cc3055cc8313cc21151b8b39dd67d45364cfd17ee5496be59b3d86697f8e0935  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/grouped/IV/Pruritus - PWMA.txt
+d92cbe22f01757332d71fe26a880c2eebd9f2a9954d7ac1b2e8e38b99199def1  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/grouped/IV/Pruritus - dataset_CINeMA.xlsx
+5babe3897b10c4f31077f7460d69d857ae4207118f5243bd2829d1131add6fae  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/grouped/IV/Pruritus - funnel linreg.txt
+9c011b0ba9d6931285d8bb38302877acd4b1afb00df8affb6432d897bae30b73  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/grouped/IV/Pruritus - netrank.txt
+38017bc0b1f8d20f1fdb21f2e7e17a606955d26f8aaa2039d050a694c9442a96  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/grouped/IV/Pruritus - netsplit.txt
+903ef66216c60085a23bc566f50431620616c88d45b846903de5add6d58fed01  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/grouped/MH/Pruritus - MH1 - league.csv
+b44ed7f4b246a230f51ef42288ea76fbf0b87f400eb505341e7c6ae7a2e852f9  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/grouped/MH/Pruritus - NMA.txt
+da874dafe09e1a46f2fff8c12e8e420ae61c76b02bc5861d4ee5cc8c36174868  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/grouped/MH/Pruritus - dataset_CINeMA.xlsx
+5babe3897b10c4f31077f7460d69d857ae4207118f5243bd2829d1131add6fae  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/grouped/MH/Pruritus - funnel linreg.txt
+acdabba9106c10ad60d4775dd4dc385a33459077ab6f711dca62058e33abdb6c  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/grouped/MH/Pruritus - netrank.txt
+735a5514b1289830ae3e55a0db67aa4b15a2ea6e16b9f5a2ede4498cce0b9ce7  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/grouped/MH/Pruritus - netsplit.txt
+69b1fb443e82141bdb46b66024c06936576694d7ddffc39be5a25593d61382cc  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/individual/IV/Pruritus - IV2 fixed - league.csv
+b17ae40908eee7efbaccdc1b130cf1d4645ca64f92ac666e478c38ad41a05441  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/individual/IV/Pruritus - IV2 random - league.csv
+5bf71cfd9429b2feec34582e77fa6cb920210fab6bec5eba579515d7d1439861  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/individual/IV/Pruritus - NMA.txt
+acad73279f3d1850e2b400e776284d47c0662c447a3b7b5a721acc1d688873a7  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/individual/IV/Pruritus - PWMA.txt
+738ee1e77a3c3e4d09c149d7dc1095927397e9d84a6ff43454e9912bae427b25  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/individual/IV/Pruritus - dataset_CINeMA.xlsx
+5babe3897b10c4f31077f7460d69d857ae4207118f5243bd2829d1131add6fae  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/individual/IV/Pruritus - funnel linreg.txt
+1dface5b7fbc92a7031016163a894f115faf4f32986271c44855e61dcc732040  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/individual/IV/Pruritus - netrank.txt
+e1913e0caca4d3e654a963598ce62ccabdca8c29507c7cfdf8ddb457859947fc  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/individual/IV/Pruritus - netsplit.txt
+45ab37568a5b33feb4e5a565fe6ea6c7cfe84bc0944241df7ec5cfb7f03e3a85  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/individual/MH/Pruritus - MH2 - league.csv
+7012431777f962e55e40bcec9f7695b3d0f50d76cda1b9bdbafc6d2ab6ea1276  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/individual/MH/Pruritus - NMA.txt
+42a6e99dcab08f92deb553fad46506d501aadfd1b52a64611fe02964fcc5b645  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/individual/MH/Pruritus - dataset_CINeMA.xlsx
+5babe3897b10c4f31077f7460d69d857ae4207118f5243bd2829d1131add6fae  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/individual/MH/Pruritus - funnel linreg.txt
+8c228c6123f1a16bbf3990569615ee00f9f901488e60f5a9398c94bfa5ea571e  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/individual/MH/Pruritus - netrank.txt
+db06a7a1df7857a2401ab1d3566150dd5cc8448676588d71f3833cd402329c3c  repo/results/2. secondary outcomes/Non-serious adverse events/Pruritus/individual/MH/Pruritus - netsplit.txt
+4cfca8b90b3aceae4da404f1237c12a03098d549e2e5990459c8fb08a121b011  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/df.main - df.rds
+28788215f4c71b80d1e5e7e12bea1bd01730f9112d2c82b356b01e41ce19937d  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/grouped/IV/Sedation - somnolence - IV1 fixed - league.csv
+e12a02fbca54927eaf78276780c1cace2d80c282e201b742b12a2191675b8ce6  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/grouped/IV/Sedation - somnolence - IV1 random - league.csv
+5070ce3293349023ecbf48b08ae3c75978e55c4e95a6b819b7bc84868eb662f0  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/grouped/IV/Sedation - somnolence - NMA.txt
+ba670c8f5502365c823cb98809d734b64d4d8da3bed2f137e32b6be36373468a  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/grouped/IV/Sedation - somnolence - PWMA.txt
+b29fb0b05e6e23a4e3c2dedfd8e8f1e91b914c94968c888996ea373b842c22e5  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/grouped/IV/Sedation - somnolence - dataset_CINeMA.xlsx
+1496ee35bd49e704fde5cf4a288066d55580908c707b8463be995e24f9b67080  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/grouped/IV/Sedation - somnolence - funnel linreg.txt
+bdf3b790cd99ae33ac8a845e8113f82319a13abaea14d4f7efaae17163fc2e74  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/grouped/IV/Sedation - somnolence - netrank.txt
+ee74438c2d0d73f69c813ea2c5006f803f23d7c92aae6991549bcd81bbdf83fe  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/grouped/IV/Sedation - somnolence - netsplit.txt
+e5aa7e2591f3599bdf1aa2291913f2dbbcd284fe430d5ae0e00110a96c39dd60  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/grouped/MH/Sedation - somnolence - MH1 - league.csv
+fea513b62bc901731e4a8bb36110b70ee3f94f1d46516d2ad002a0b2e6f2c7ba  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/grouped/MH/Sedation - somnolence - NMA.txt
+11ad03eecbcdf750023e34c4fd30be9e247d35cd70b7b003fb1971e37dd5c22a  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/grouped/MH/Sedation - somnolence - dataset_CINeMA.xlsx
+1496ee35bd49e704fde5cf4a288066d55580908c707b8463be995e24f9b67080  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/grouped/MH/Sedation - somnolence - funnel linreg.txt
+1ed96c6e928c981c9d76d9dc7b5790c56da5f13107ef23d4ee7cf61b1d5099a3  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/grouped/MH/Sedation - somnolence - netrank.txt
+aaefec22a044dba136d8c6fbd5da99067199b1f1e3651c2fbc2b5ac18abeee16  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/grouped/MH/Sedation - somnolence - netsplit.txt
+b01dcea4d23dc8494e5c46e524432060cece5021ae2408a692785ca798d874b9  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/individual/IV/Sedation - somnolence - IV2 fixed - league.csv
+650de18d6f2665c72dfabc7ed7cc3dc14e76b6ac4b6123df68c5e969d5e65e45  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/individual/IV/Sedation - somnolence - IV2 random - league.csv
+61fff91a1ef9e07456a32526640447df499bfd62a7989e2edf2441fccdb6fc32  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/individual/IV/Sedation - somnolence - NMA.txt
+c970c9015a74116f7151dc2fb40f6b59097229a13f68d94adc9c1c12243908d0  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/individual/IV/Sedation - somnolence - PWMA.txt
+09c388821d935e26db6afbb5ea925bb8e7d16803dcafdfb4e3d8a21023cd85c3  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/individual/IV/Sedation - somnolence - dataset_CINeMA.xlsx
+1496ee35bd49e704fde5cf4a288066d55580908c707b8463be995e24f9b67080  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/individual/IV/Sedation - somnolence - funnel linreg.txt
+786a2dd1be8211fdd07c29e2cc8c44045f144ed4bf576cf2a42644142664631e  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/individual/IV/Sedation - somnolence - netrank.txt
+a43429e838b0afa32d9dbe6c2c256ce3c56563951f2ad1cd79b39230e01c75ac  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/individual/IV/Sedation - somnolence - netsplit.txt
+c331771715eadb50961adcda8973f747be732d5cefc3bc68dccb7be3985c4259  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/individual/MH/Sedation - somnolence - MH2 - league.csv
+cc35f4462e9e6645c4ef13c2b3c175d8ee5c9c0af77fa40038276719e01ab552  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/individual/MH/Sedation - somnolence - NMA.txt
+441ecc0da1b154eabc82715b8a48545a45c2a60df590a3ef52a7701805ebec9b  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/individual/MH/Sedation - somnolence - dataset_CINeMA.xlsx
+1496ee35bd49e704fde5cf4a288066d55580908c707b8463be995e24f9b67080  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/individual/MH/Sedation - somnolence - funnel linreg.txt
+de750e3d243c7b9c9ad7b2d002365767531be813d509dc62fd7169ced3fbff06  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/individual/MH/Sedation - somnolence - netrank.txt
+7374208c881936e8f94244be449c7fd4677160725ddf8e340eda18f500567498  repo/results/2. secondary outcomes/Non-serious adverse events/Sedation - somnolence/individual/MH/Sedation - somnolence - netsplit.txt
+810fdd9fdb2dc0846d0cad0d12969bd0f762a124f6c5a4205943ba6ea869ff69  repo/results/2. secondary outcomes/Non-serious adverse events/Serotonergic syndrome/df.main - df.rds
+f14213afe30b38e3e27018b41e41871a2c000ad4b22e56b26a52c045a7e873f5  repo/results/2. secondary outcomes/Non-serious adverse events/Serotonergic syndrome/grouped/IV/Serotonergic syndrome - PWMA.txt
+d66a90daa43f1b82581318ff662c6565ecb6db86e7a2d673decb905acc55b546  repo/results/2. secondary outcomes/Non-serious adverse events/Serotonergic syndrome/individual/IV/Serotonergic syndrome - PWMA.txt
+8e8128590276432fa46df571d91fe323f99f40fec4af7af3d9da8bb57f395f8b  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/df.main - df.rds
+d4119ee512bdfe2cd9fadb89e694d45971464b42bbf5837d4651c397b1b978be  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/grouped/IV/Vertigo - IV1 fixed - league.csv
+5bbf4fadeebadd62ca51110f4f8d9dbb57f3a765e2a475a89e8d778aaf0ff680  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/grouped/IV/Vertigo - IV1 random - league.csv
+361dd99be69536e092931975de13ae22c43626236dd3c2709a66e9aa008f0e14  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/grouped/IV/Vertigo - NMA.txt
+930f38501d42f879e8729065a8b7be407170460c1229740f39fa10c7dfd3e1c2  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/grouped/IV/Vertigo - PWMA.txt
+2073928f9bede6fd647ddbd92f5f515cfbe3c5bf13c1c0abf107aa5fc01fd7d8  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/grouped/IV/Vertigo - dataset_CINeMA.xlsx
+faa7ff8694497b7662ab6a55129b77bc7be335c2857f9e8001f682a361193cf4  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/grouped/IV/Vertigo - funnel linreg.txt
+515d755db19aed0bc9e93d27203cf1967b8e35e0d3098c3e4860738da997747f  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/grouped/IV/Vertigo - netrank.txt
+8b23fc16557ce587634ab2e75d6313abd9447635588ce7fed59ded36bc49b79d  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/grouped/IV/Vertigo - netsplit.txt
+fa91f7fdcd71ec3a8a99f27073b07c80dc2acda7bbc5c4a94fd04156b1cbfaf6  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/grouped/MH/Vertigo - MH1 - league.csv
+0477c64760f8a7b6c009450b3c85d3da54cb5b0a7034befdf0c50c8f8a47b720  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/grouped/MH/Vertigo - NMA.txt
+7ca42b6854655e141768a2a4dc62f4cca029ce4d0d111fb2e526de42960f5016  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/grouped/MH/Vertigo - dataset_CINeMA.xlsx
+faa7ff8694497b7662ab6a55129b77bc7be335c2857f9e8001f682a361193cf4  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/grouped/MH/Vertigo - funnel linreg.txt
+5956b92561fdaf8df2b80b5001dd50e29ddcc3e2d8d122b2c2547030d8768179  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/grouped/MH/Vertigo - netrank.txt
+bd3e4b6df08e8794d757f88a485e6c1c5ecc76ff23cae321fd99b405f0646639  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/grouped/MH/Vertigo - netsplit.txt
+c19868166553615315acb15aa4cbb155127f96584d649f59c05f82bc04d4e705  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/individual/IV/Vertigo - IV2 fixed - league.csv
+c5663fde0c298a52b24f3447ad7ec89895dd785649d37ce9f4ab570e744c4e56  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/individual/IV/Vertigo - IV2 random - league.csv
+69114fbc4f891b8d1c61948475aa445fa1bc2e69c469a4589307d964406f32c1  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/individual/IV/Vertigo - NMA.txt
+efb20aa29752d5eec07547e41bd6e3abfd8b8954d38b851db07501ae8ddfe5e9  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/individual/IV/Vertigo - PWMA.txt
+7b839ce2a13b055a6af4e685e5bcab80fb28036e1ffad88fe8adffb99b34a797  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/individual/IV/Vertigo - dataset_CINeMA.xlsx
+faa7ff8694497b7662ab6a55129b77bc7be335c2857f9e8001f682a361193cf4  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/individual/IV/Vertigo - funnel linreg.txt
+f90a8b4a903a7e3adcac3a6e71243a2ff7db36a4f2ac8e27779b2d1f823cd774  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/individual/IV/Vertigo - netrank.txt
+900680f46054099a326e66362bc4a4f2c29aaf187f055dfd6408804670c838df  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/individual/IV/Vertigo - netsplit.txt
+eb123afe4248c5706679cf763860ed52e2e00c8c4a5bcc01a1969bcb8cfe15b5  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/individual/MH/Vertigo - MH2 - league.csv
+471d2c1e8cd5ac19a631cd607cc1c7220d813841578dedb462b437b87ebd1bf2  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/individual/MH/Vertigo - NMA.txt
+d139317c0d968aaebae5b75371015f91ed7d6a742ee50e0333f168022dd0d1b9  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/individual/MH/Vertigo - dataset_CINeMA.xlsx
+2f5f6bf8d3b538ee7c24c8f13954c12729be4c6aeb5399c09c3e26b67b2314fa  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/individual/MH/Vertigo - funnel linreg.txt
+36f2bafb3dd52872405981835f9b09cf3ca616bc77d4ec0d047493bd9eee6999  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/individual/MH/Vertigo - netrank.txt
+5f63168c1d8eb85a875b5822b174d316b67a8212db258ea18d96579821ce7c89  repo/results/2. secondary outcomes/Non-serious adverse events/Vertigo/individual/MH/Vertigo - netsplit.txt
+d8eca51ae79d7507816674884cafcf9f100efa67ca43282e0cb324f0328e0c52  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/df.main - df.rds
+1d14303c929d6db722c3bd917d93f5f687d984a5845af9a55049b6b9d6fb1423  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/grouped/IV/Vomiting - IV1 fixed - league.csv
+1d14303c929d6db722c3bd917d93f5f687d984a5845af9a55049b6b9d6fb1423  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/grouped/IV/Vomiting - IV1 random - league.csv
+3640e1b79e1f568c8035ef3a61505bb3f7c243efa51a1fc1f46e79742cf97ace  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/grouped/IV/Vomiting - NMA.txt
+a961f7789eb976fc44504f506e2ca6479c9b8d962d7031179e8b85221543b0bd  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/grouped/IV/Vomiting - PWMA.txt
+eaafcbbeca9e1b4b500aeff01470ba0dd31c97b56fe08f325aee8ac860fb88a7  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/grouped/IV/Vomiting - dataset_CINeMA.xlsx
+c123f4d1f73707e62dac24fc03c6fc731ab195ced102ee135ab1fd7e6bd5aaca  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/grouped/IV/Vomiting - funnel linreg.txt
+451feb10aedf8ea00412e017a20021259c0305ac145d302b8da9cfb6ecbb9dbb  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/grouped/IV/Vomiting - netrank.txt
+b1f701615b9a6c6dc71e862de319e787f07a9ed1a82612eab72e96278d4145c2  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/grouped/IV/Vomiting - netsplit.txt
+c8175122898233314a7ecc72247304a7fdebbf44e6734c1059f9cd8d8119a360  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/grouped/MH/Vomiting - MH1 - league.csv
+6c0c2d25d33c5dc58194a73d6ccafe1658d8902935afcbf705b982824b5a94e9  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/grouped/MH/Vomiting - NMA.txt
+ba46e37c2f281abb2ada6fa724fc18b4c680b930648ea7dc5c69ed16800a0240  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/grouped/MH/Vomiting - dataset_CINeMA.xlsx
+c123f4d1f73707e62dac24fc03c6fc731ab195ced102ee135ab1fd7e6bd5aaca  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/grouped/MH/Vomiting - funnel linreg.txt
+2ed426c0a5ce387d3df6aeb95a352bf9ef3ea9fd52bca7278d8db6e6878b31b5  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/grouped/MH/Vomiting - netrank.txt
+81762622394155011e9488a0c4dc41220b5aebaf2e5a17a301632db143b67787  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/grouped/MH/Vomiting - netsplit.txt
+eb432a178ad9cac908da8660a9e2d86d83c1467a1af1cd7ba5264eb4b54f4866  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/individual/IV/Vomiting - IV2 fixed - league.csv
+167fc3c121dcaddf088ce0b7cdcba03e4db150fb3a36c35ed873b0d1cfa92c74  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/individual/IV/Vomiting - IV2 random - league.csv
+becef2723b23f1e467c8caf01096e97be16b10da89010955ee9bc50af5c0d6fa  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/individual/IV/Vomiting - NMA.txt
+2be5ac44c3c4e014f3d913ad5b30540136a7e03fc15729e5aa8f625204b8e6ce  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/individual/IV/Vomiting - PWMA.txt
+762659760924fa1574d6c9f24e5f8e4addcb166ce1b3331595ded3b692100e93  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/individual/IV/Vomiting - dataset_CINeMA.xlsx
+c123f4d1f73707e62dac24fc03c6fc731ab195ced102ee135ab1fd7e6bd5aaca  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/individual/IV/Vomiting - funnel linreg.txt
+0482e4a3294eb622fe8ded8ec87acf76e0dd54cd5a5deb1abd70fe042e65dc91  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/individual/IV/Vomiting - netrank.txt
+d9d365a94b500911b7e7f039dc44c4c917f14904090dbd3745fcccadd24076df  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/individual/IV/Vomiting - netsplit.txt
+1b3dd8113787606374d3907112f2d907a7aff30f04c9f7bed09538b21b002ac2  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/individual/MH/Vomiting - MH2 - league.csv
+0d60508909900f056bcfc3c218574270b63b68543494fa5aa8210eec4929e129  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/individual/MH/Vomiting - NMA.txt
+bb387d070417cb7de1feac79ac9b281f6b09ae42f39315882ec92810431a315e  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/individual/MH/Vomiting - dataset_CINeMA.xlsx
+c123f4d1f73707e62dac24fc03c6fc731ab195ced102ee135ab1fd7e6bd5aaca  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/individual/MH/Vomiting - funnel linreg.txt
+68c320059d4116d2e6e1aebc4304b5a4940c58af1ec441ccb954dd17a91ca0b2  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/individual/MH/Vomiting - netrank.txt
+3be7dc58985535ede34d99e15400a4ec6fc4a24c6cfc0409cde99b40f9b39d80  repo/results/2. secondary outcomes/Non-serious adverse events/Vomiting/individual/MH/Vomiting - netsplit.txt
+a2d3b47057a61adb288110c56693f32aca89913b95728b927341d2de06a4f780  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/df.main - df.rds
+61e24dc20937e4c2930275aa27b141fdb2d43b88a78a93e5f09a22276a99bf58  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/grouped/IV/Pain relapse within 2-24 hours - IV1 fixed - league.csv
+3f385c82084d9a541c8dd186102e9a02017bd65ee0dfa99b40f4f934fbe5ec39  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/grouped/IV/Pain relapse within 2-24 hours - IV1 random - league.csv
+108079ba66e478087a1839c595f2cbc066fbedcabdebb31f1f29ec1401a60bd8  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/grouped/IV/Pain relapse within 2-24 hours - NMA.txt
+18faed9a7c55f7d9e446cd19bb2c90d3eef4d1baf9f11288a9e3eb5f58a29eac  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/grouped/IV/Pain relapse within 2-24 hours - PWMA.txt
+a51da2781a4253b822f892cb09f8ffe805543500dfd02ecb58460deefd21f65f  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/grouped/IV/Pain relapse within 2-24 hours - dataset_CINeMA.xlsx
+92a0f94291979db6b5ee42a0f4ef294793081e5e74c4d9b4f6447df3224a386d  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/grouped/IV/Pain relapse within 2-24 hours - funnel linreg.txt
+e4d8a4d19c976fb0f324e20e3e898331a6133eb315434286ce8a18fbdff52c81  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/grouped/IV/Pain relapse within 2-24 hours - netrank.txt
+f48689502f7abf49adf13a5cef70168a3681c3967fe831047f7a37f50d0b7ef3  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/grouped/IV/Pain relapse within 2-24 hours - netsplit.txt
+9a4c0067e3edaaece70e1e29af30e01f57f1a2b7fba815199370b658d8c2c97c  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/grouped/MH/Pain relapse within 2-24 hours - MH1 - league.csv
+2488a1d8d65c1f881f9cbc93b995d8dddf73d179b84d84049274e4743ccee7c5  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/grouped/MH/Pain relapse within 2-24 hours - NMA.txt
+afbf41b1a318322fcad904045edddb9b9cf49a29e6fcc22260fc6eb03bb320f4  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/grouped/MH/Pain relapse within 2-24 hours - dataset_CINeMA.xlsx
+92a0f94291979db6b5ee42a0f4ef294793081e5e74c4d9b4f6447df3224a386d  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/grouped/MH/Pain relapse within 2-24 hours - funnel linreg.txt
+0e656fe07a11c0abadb3c7ae28e74769b95184902ae1954aef31da3aa7686af0  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/grouped/MH/Pain relapse within 2-24 hours - netrank.txt
+2ef4ce2f2533859a9012264dbee16856895d1520f40ab6db7837d20e1862fc4a  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/grouped/MH/Pain relapse within 2-24 hours - netsplit.txt
+fbc1266c9a607bf388404703cc5d4965e59daaa832eb720e21da7f38a91f9567  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/individual/IV/Pain relapse within 2-24 hours - IV2 fixed - league.csv
+fbc1266c9a607bf388404703cc5d4965e59daaa832eb720e21da7f38a91f9567  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/individual/IV/Pain relapse within 2-24 hours - IV2 random - league.csv
+6cf25f38a522d0a5c235ef44f335a1e1cf2c84320eb52efb8249f3caf024091d  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/individual/IV/Pain relapse within 2-24 hours - NMA.txt
+dcc25ed17c739ad14c6abade423fd730fb43007f6e863f660daa9ecfd1ae02af  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/individual/IV/Pain relapse within 2-24 hours - PWMA.txt
+8b1e8a7df838958a6f82d6fae1d13a9737b51ac7cf9bfcb29d5007d84c6e233c  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/individual/IV/Pain relapse within 2-24 hours - dataset_CINeMA.xlsx
+92a0f94291979db6b5ee42a0f4ef294793081e5e74c4d9b4f6447df3224a386d  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/individual/IV/Pain relapse within 2-24 hours - funnel linreg.txt
+fdecf4b77fe4a95b7d6d1eaf89876b140477a54a171eef06ef96e15708669a48  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/individual/IV/Pain relapse within 2-24 hours - netrank.txt
+582e8b609a8939a0db3e87c1491f3cc82643948da4a2c5aceb4d8386d0db60dc  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/individual/IV/Pain relapse within 2-24 hours - netsplit.txt
+994da17c2fe9fc27b8c8428a733da57bb514a935e71508633f0a5b45247702e6  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/individual/MH/Pain relapse within 2-24 hours - MH2 - league.csv
+19eaa0df69e3ead953a142c24eb4624a881adbe29f715f28b5c7202826a712fa  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/individual/MH/Pain relapse within 2-24 hours - NMA.txt
+12d393d8def17326771885cf9fc35d87ae07014c7c0b5d6e80891e74a786ae33  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/individual/MH/Pain relapse within 2-24 hours - dataset_CINeMA.xlsx
+92a0f94291979db6b5ee42a0f4ef294793081e5e74c4d9b4f6447df3224a386d  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/individual/MH/Pain relapse within 2-24 hours - funnel linreg.txt
+ba8b6d762be510afbb41660d92e7fc821f80ac4edcc2aefefc773a5b3493cd41  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/individual/MH/Pain relapse within 2-24 hours - netrank.txt
+1c2e74ddff6483001bec18ce546f44ac7911dad4e83a14d266e8a7a39a7862a4  repo/results/2. secondary outcomes/Pain relapse within 2-24 hours/individual/MH/Pain relapse within 2-24 hours - netsplit.txt
+9d63cc2f35b00a78e9a4ede02c29d0fccf7f8a0f58dc8380ae690bd83f1b8327  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/df.main - df.rds
+bfe91beb65e0efa43e8b69cdd6613e1101f37cc6d25618d3ba74621e719730a4  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/grouped/IV/Pain relapse within 2-48 hours - IV1 fixed - league.csv
+bfe91beb65e0efa43e8b69cdd6613e1101f37cc6d25618d3ba74621e719730a4  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/grouped/IV/Pain relapse within 2-48 hours - IV1 random - league.csv
+ddebff3fad1a9acb7bf4a9bd6ca86b1e4675ae1b8f7960251b4833a2b893ee1f  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/grouped/IV/Pain relapse within 2-48 hours - NMA.txt
+0c7311738fe7491cca1899ef0de86bba0d5b362159014405b549a6bb599bcd74  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/grouped/IV/Pain relapse within 2-48 hours - PWMA.txt
+31e8a84beb1bd4418cf33a6c9c5df43a0bfe779ea3d163d63708f433a5b6ab6b  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/grouped/IV/Pain relapse within 2-48 hours - dataset_CINeMA.xlsx
+cf45df3541ba2bc0082e66e801eb6faf42bbe1a39a0d13038b49b193cae681d7  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/grouped/IV/Pain relapse within 2-48 hours - funnel linreg.txt
+4c22e2e0635c8a69348e483fc8742cc9168a0647257990384468c970a746bb00  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/grouped/IV/Pain relapse within 2-48 hours - netrank.txt
+11dfa3057d8309fe93e52df32ec3c7cbe7c583c27ad15b6be90f73b4afb68e59  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/grouped/IV/Pain relapse within 2-48 hours - netsplit.txt
+f9380385bddd990eff83b3c073bf44ec4f3c69e0eeb235e2f0d75b8388da0ddd  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/grouped/MH/Pain relapse within 2-48 hours - MH1 - league.csv
+7c35b5db1220a714ef975d7e1d6f55ab508b7bc09f97045895adccf00bbe1a9b  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/grouped/MH/Pain relapse within 2-48 hours - NMA.txt
+f6bc323af5b391709b8507da3b0f57482c456200d41936360153802418628ca6  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/grouped/MH/Pain relapse within 2-48 hours - dataset_CINeMA.xlsx
+cf45df3541ba2bc0082e66e801eb6faf42bbe1a39a0d13038b49b193cae681d7  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/grouped/MH/Pain relapse within 2-48 hours - funnel linreg.txt
+56ab27b36d4d1aa54fcb7b2d5603ad497109b0b8084af28dae5fbbe307076e4d  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/grouped/MH/Pain relapse within 2-48 hours - netrank.txt
+d700e1a43ced9ae1e4f365d0565e3f2df18527d1bbfda0c25504d97b2854a621  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/grouped/MH/Pain relapse within 2-48 hours - netsplit.txt
+07bbc67581e4633ec5322deb4533b08f2e2bdf4a9974d689f2b8c3d699e7e3d8  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/individual/IV/Pain relapse within 2-48 hours - IV2 fixed - league.csv
+07bbc67581e4633ec5322deb4533b08f2e2bdf4a9974d689f2b8c3d699e7e3d8  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/individual/IV/Pain relapse within 2-48 hours - IV2 random - league.csv
+9e7fcf873340fcdc2a38b76043fe3d6d2150626ecc53bb066526540015adca36  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/individual/IV/Pain relapse within 2-48 hours - NMA.txt
+7eaa7ab447c8555eb2e9004985a1e554a26893280074a0189897e233ad8fca84  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/individual/IV/Pain relapse within 2-48 hours - PWMA.txt
+b677755780955a4d478fb5f600fc9d3602e91ae264a2151fba4c86edc14614a3  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/individual/IV/Pain relapse within 2-48 hours - dataset_CINeMA.xlsx
+cf45df3541ba2bc0082e66e801eb6faf42bbe1a39a0d13038b49b193cae681d7  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/individual/IV/Pain relapse within 2-48 hours - funnel linreg.txt
+b460c8f32e59b6a5e87b332506c5610db8a176192e727afd05b97fb53e63de57  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/individual/IV/Pain relapse within 2-48 hours - netrank.txt
+ccf3693a8775f42d69d8d691f92e27d869cf06eab4a4e28cab863818b10c7e37  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/individual/IV/Pain relapse within 2-48 hours - netsplit.txt
+6b64a129943d55d369057fcb700299ef0c14476dc4e8ce0ee11f2fdae2058a95  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/individual/MH/Pain relapse within 2-48 hours - MH2 - league.csv
+09d019b8dec6878b9ad8c17bab9318e0fc706bca17130a989cbe55fcb908b3f1  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/individual/MH/Pain relapse within 2-48 hours - NMA.txt
+7cc4229c72afc6895393370386c117bda70f04dd0ecbcb9140ff5fc0f6ee32d8  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/individual/MH/Pain relapse within 2-48 hours - dataset_CINeMA.xlsx
+cf45df3541ba2bc0082e66e801eb6faf42bbe1a39a0d13038b49b193cae681d7  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/individual/MH/Pain relapse within 2-48 hours - funnel linreg.txt
+f0b42ba3ce37cf0b744e2cbbdaec1c954065495fef2185be6514e34708e1e7e9  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/individual/MH/Pain relapse within 2-48 hours - netrank.txt
+4759bac33db42a4e1fdfc3a155bdafc4f61cb41e41dc7e76ae9b2721ea0c3a81  repo/results/2. secondary outcomes/Pain relapse within 2-48 hours/individual/MH/Pain relapse within 2-48 hours - netsplit.txt
+fbc7fc881ea51afd2073a71da1ee21ef614ee274c3c7e2eb550ae92b8d95ccb1  repo/results/2. secondary outcomes/Pain relief at 2 hours/df.main - df.rds
+8840f99811fc2f5384284d048f4f412eb65ce51def2d72246f369d80a2cab43a  repo/results/2. secondary outcomes/Pain relief at 2 hours/grouped/IV/Pain relief at 2 hours - IV1 fixed - league.csv
+c19a5c20d19be1654304d26b4acbe5cfb6fc474ec6394b2fe26039e01b6f04f7  repo/results/2. secondary outcomes/Pain relief at 2 hours/grouped/IV/Pain relief at 2 hours - IV1 random - league.csv
+796bac6c79c9d49dc52aa7a2dbe488489cb14b5a86694a301d3575658a38da71  repo/results/2. secondary outcomes/Pain relief at 2 hours/grouped/IV/Pain relief at 2 hours - NMA.txt
+41d4309e5515007fc218307d22ef6c407b778644be19c539f36d6841b25aff20  repo/results/2. secondary outcomes/Pain relief at 2 hours/grouped/IV/Pain relief at 2 hours - PWMA.txt
+2997b8fcee98eaa5fc0283739f58ef88bffe71bb1feaccedbae6ba4c1d5fc756  repo/results/2. secondary outcomes/Pain relief at 2 hours/grouped/IV/Pain relief at 2 hours - dataset_CINeMA.xlsx
+c3ed272159ca47af2bd4ee7d8f7af43b3cf498fe0a6c2378271450e71e630f5c  repo/results/2. secondary outcomes/Pain relief at 2 hours/grouped/IV/Pain relief at 2 hours - funnel linreg.txt
+4e9d1ebcd5662f5d892256043d0ab1678a56108dbe45343705603dc5d0f6271c  repo/results/2. secondary outcomes/Pain relief at 2 hours/grouped/IV/Pain relief at 2 hours - netrank.txt
+96f77d52c3f9710d71fa9854228a9fb1b35b6aa143801d01f6233e2c61fba8f9  repo/results/2. secondary outcomes/Pain relief at 2 hours/grouped/IV/Pain relief at 2 hours - netsplit.txt
+e27545931132be3cf7ff96e2ad65938c08968203e6ffdd5d760e8f4b02713e42  repo/results/2. secondary outcomes/Pain relief at 2 hours/grouped/MH/Pain relief at 2 hours - MH1 - league.csv
+f5e51462c168e08a4ea7c1a7cb646491465cce43c40827eded5493fae6a84cfd  repo/results/2. secondary outcomes/Pain relief at 2 hours/grouped/MH/Pain relief at 2 hours - NMA.txt
+01391125c84a6d218922a351fb579b41826e23665f00fc45aaba4cca271bc4b7  repo/results/2. secondary outcomes/Pain relief at 2 hours/grouped/MH/Pain relief at 2 hours - dataset_CINeMA.xlsx
+c3ed272159ca47af2bd4ee7d8f7af43b3cf498fe0a6c2378271450e71e630f5c  repo/results/2. secondary outcomes/Pain relief at 2 hours/grouped/MH/Pain relief at 2 hours - funnel linreg.txt
+5577a4c90683086fb97041314803724c9429842840a8700d0a1289d5485471ea  repo/results/2. secondary outcomes/Pain relief at 2 hours/grouped/MH/Pain relief at 2 hours - netrank.txt
+c192f84c2d6bca73e92d95570da524f9415784291da68a29e071ae0a35afa7cd  repo/results/2. secondary outcomes/Pain relief at 2 hours/grouped/MH/Pain relief at 2 hours - netsplit.txt
+aa76b8e91460da8cf0d06e4d70561deb8eb05cbbeb8c252696082201634295b4  repo/results/2. secondary outcomes/Pain relief at 2 hours/individual/IV/Pain relief at 2 hours - IV2 fixed - league.csv
+c35034555498d03fc3dfc96811da399354bfcca1fa6fc8ec4e947ff2c03acec9  repo/results/2. secondary outcomes/Pain relief at 2 hours/individual/IV/Pain relief at 2 hours - IV2 random - league.csv
+24bf68b4fd432c81b0d3c73ea859624aa5c28727807487418efbfea7c3db34c2  repo/results/2. secondary outcomes/Pain relief at 2 hours/individual/IV/Pain relief at 2 hours - NMA.txt
+06124f3fa6b5218d20606e8139532e23f5cf572dcecee13be98463461f61135e  repo/results/2. secondary outcomes/Pain relief at 2 hours/individual/IV/Pain relief at 2 hours - PWMA.txt
+37b4622bd082e27e42dbdd1f7383d6b9b4ad3fb7fbc57f244af28cda903d97bb  repo/results/2. secondary outcomes/Pain relief at 2 hours/individual/IV/Pain relief at 2 hours - dataset_CINeMA.xlsx
+c3ed272159ca47af2bd4ee7d8f7af43b3cf498fe0a6c2378271450e71e630f5c  repo/results/2. secondary outcomes/Pain relief at 2 hours/individual/IV/Pain relief at 2 hours - funnel linreg.txt
+a71ca24b51b6ad2e9bd415e74f681e2ca008d3aaa9840eacc4e7fc0131eda44f  repo/results/2. secondary outcomes/Pain relief at 2 hours/individual/IV/Pain relief at 2 hours - netrank.txt
+e7d8d887e1f7487230c252c61a1aa2044f71a292f77c3e59c290aaafd99168de  repo/results/2. secondary outcomes/Pain relief at 2 hours/individual/IV/Pain relief at 2 hours - netsplit.txt
+d702b8a5bee906832febe7399192cb33a38240790982535089801b63e4c88315  repo/results/2. secondary outcomes/Pain relief at 2 hours/individual/MH/Pain relief at 2 hours - MH2 - league.csv
+ef312ef99082cd4616e79892bfb47d562c4144a084eb83c6b2b3f257524c76e1  repo/results/2. secondary outcomes/Pain relief at 2 hours/individual/MH/Pain relief at 2 hours - NMA.txt
+e94993870eb8e0a0409c08d8ab605de39e093be1fa314209bff83da8b9125440  repo/results/2. secondary outcomes/Pain relief at 2 hours/individual/MH/Pain relief at 2 hours - dataset_CINeMA.xlsx
+c3ed272159ca47af2bd4ee7d8f7af43b3cf498fe0a6c2378271450e71e630f5c  repo/results/2. secondary outcomes/Pain relief at 2 hours/individual/MH/Pain relief at 2 hours - funnel linreg.txt
+c8c4457b373158d0b3303c55054170d682a9259de20c2be69e9918a728ba3e6f  repo/results/2. secondary outcomes/Pain relief at 2 hours/individual/MH/Pain relief at 2 hours - netrank.txt
+74858eb9cab99e551e0433944d9529268058479d3e072098f37293469cbc7838  repo/results/2. secondary outcomes/Pain relief at 2 hours/individual/MH/Pain relief at 2 hours - netsplit.txt
+c72cad09c9d4bcab3e3cddc18fd366f31999079b0ec2941231c636990ba3da0f  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Abdominal pain (SAE)/note.txt
+d75953a9acab95245ff57557d2df57d88b0e556d900d9e84358690a503c3f736  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Allergic reaction (SAE)/df.main - df.rds
+13e213e9088f729bf28b2c8d5ba62c80c24ce01cc50dcee534751a9b96d22a2e  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Allergic reaction (SAE)/grouped/IV/Allergic reaction (SAE) - IV1 fixed - league.csv
+13e213e9088f729bf28b2c8d5ba62c80c24ce01cc50dcee534751a9b96d22a2e  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Allergic reaction (SAE)/grouped/IV/Allergic reaction (SAE) - IV1 random - league.csv
+7423a939cd047ab5fba12926cf612b09d37108a34bb7d1ff41ebe01e58b02299  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Allergic reaction (SAE)/grouped/IV/Allergic reaction (SAE) - NMA.txt
+942178c652c6881292f166918e2b135331b9ca61c63a437df40a98b34477ffa8  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Allergic reaction (SAE)/grouped/IV/Allergic reaction (SAE) - PWMA.txt
+d6afab3caf2c1b47bcc2ed8e405a4c9ec920e361decf2152b53716487c3fa826  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Allergic reaction (SAE)/grouped/IV/Allergic reaction (SAE) - dataset_CINeMA.xlsx
+6cc1af5bb78b0ccbc25e58edb3cab0a2125bd793541892046e707e404a2bc53d  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Allergic reaction (SAE)/grouped/IV/Allergic reaction (SAE) - funnel linreg.txt
+2c25ae07daff50b7a9785a8ba253addde4c8fe2747d6958340065e90ab6faeef  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Allergic reaction (SAE)/grouped/IV/Allergic reaction (SAE) - netrank.txt
+a34bb07fa05e291f4e40f88c4246e9358c5e1bc432e21874d5e5e764a5ace375  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Allergic reaction (SAE)/grouped/IV/Allergic reaction (SAE) - netsplit.txt
+1146b7cd3ed71e2174628bf4ba51208fb8ae698294cd055593c40dd27d207a35  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Allergic reaction (SAE)/individual/IV/Allergic reaction (SAE) - IV2 fixed - league.csv
+1146b7cd3ed71e2174628bf4ba51208fb8ae698294cd055593c40dd27d207a35  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Allergic reaction (SAE)/individual/IV/Allergic reaction (SAE) - IV2 random - league.csv
+e645a924392a6fb26ef15463383d5e54fa7edaf328238a3c5989c9a774101520  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Allergic reaction (SAE)/individual/IV/Allergic reaction (SAE) - NMA.txt
+26e0992c0facab10251fc6f16e03b7deecc48aff3e034341eb7fc1ed89bb01db  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Allergic reaction (SAE)/individual/IV/Allergic reaction (SAE) - dataset_CINeMA.xlsx
+6cc1af5bb78b0ccbc25e58edb3cab0a2125bd793541892046e707e404a2bc53d  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Allergic reaction (SAE)/individual/IV/Allergic reaction (SAE) - funnel linreg.txt
+0339dbb8425cc04fa3a00ff93682f8c15ad62307e0559406726fb28f4320e429  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Allergic reaction (SAE)/individual/IV/Allergic reaction (SAE) - netrank.txt
+47e309bffb61e150507fc6fa2bbb27a44aba1993d67697fd958f55bae08fc479  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Allergic reaction (SAE)/individual/IV/Allergic reaction (SAE) - netsplit.txt
+810079b2170db33963e2213f60ff7f4dc6246f97d5345247139d3e354aa693b1  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Chest pain or discomfort (SAE)/df.main - df.rds
+471d00fd1c8c720d876644b107257078a1c485c6b82291d3c9a7e58cb666246a  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Chest pain or discomfort (SAE)/grouped/IV/Chest pain or discomfort (SAE) - IV1 fixed - league.csv
+471d00fd1c8c720d876644b107257078a1c485c6b82291d3c9a7e58cb666246a  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Chest pain or discomfort (SAE)/grouped/IV/Chest pain or discomfort (SAE) - IV1 random - league.csv
+5925de457fe9a1568398c75e0e86882c7c4e256493eb846f591ebe470e10ed6e  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Chest pain or discomfort (SAE)/grouped/IV/Chest pain or discomfort (SAE) - NMA.txt
+492689d9a21f5f2c02b5992748d394ce66ca4f42b1fc3bc6facbeae05556fb9e  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Chest pain or discomfort (SAE)/grouped/IV/Chest pain or discomfort (SAE) - PWMA.txt
+d54d75914b93fc7b94857e034a02b5151ec6f529a7883107dd4578b037d3de60  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Chest pain or discomfort (SAE)/grouped/IV/Chest pain or discomfort (SAE) - dataset_CINeMA.xlsx
+37cf5ade910527c4b3cfde4a258893d99b4cb85a325fa59187c98335ef0b635c  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Chest pain or discomfort (SAE)/grouped/IV/Chest pain or discomfort (SAE) - funnel linreg.txt
+17b671286bc66881c38987b63ecc53ae8ae1faa3755635bfa22b5643c1ee2c17  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Chest pain or discomfort (SAE)/grouped/IV/Chest pain or discomfort (SAE) - netrank.txt
+aba12336d2041817394c4c5af666594c5056144ffddc2a485dfabb6846252655  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Chest pain or discomfort (SAE)/grouped/IV/Chest pain or discomfort (SAE) - netsplit.txt
+9c9bac2236a569d038a482ef96c5450e26d3fac396531bde719c5b1150070489  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Chest pain or discomfort (SAE)/individual/IV/Chest pain or discomfort (SAE) - IV2 fixed - league.csv
+9c9bac2236a569d038a482ef96c5450e26d3fac396531bde719c5b1150070489  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Chest pain or discomfort (SAE)/individual/IV/Chest pain or discomfort (SAE) - IV2 random - league.csv
+4858fb88f65f8b8399963be5cadffd5ab6318116b4d4a8fc82294f11b5d399b4  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Chest pain or discomfort (SAE)/individual/IV/Chest pain or discomfort (SAE) - NMA.txt
+bf94a0bd4617f41ea82e61ea93826bac41e486b69d6d2e1bf84dfa78621655a3  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Chest pain or discomfort (SAE)/individual/IV/Chest pain or discomfort (SAE) - PWMA.txt
+7bb06922d010f7bbe50c1cfce95213b369ee31267888c7414d2fa08cd7e726f7  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Chest pain or discomfort (SAE)/individual/IV/Chest pain or discomfort (SAE) - dataset_CINeMA.xlsx
+37cf5ade910527c4b3cfde4a258893d99b4cb85a325fa59187c98335ef0b635c  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Chest pain or discomfort (SAE)/individual/IV/Chest pain or discomfort (SAE) - funnel linreg.txt
+37265b8fe5aec453ed8604c8b4d622e3fb2544b1ae229186765e5a121aa720ce  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Chest pain or discomfort (SAE)/individual/IV/Chest pain or discomfort (SAE) - netrank.txt
+330d634f3e679ccd5ab1a9fb2e4bf29a47bc659096834fa8b4d5085c6d90f31e  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Chest pain or discomfort (SAE)/individual/IV/Chest pain or discomfort (SAE) - netsplit.txt
+66f72a0de3c0490aaae1dde6fe6ac137c327af98b47579a791c96c7af7b44a63  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Dizziness (SAE)/df.main - df.rds
+afad7919b5811f86fc95cea8a28f2ac43e1e6fbd72ed4e0518409956bf3e57c1  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Dizziness (SAE)/grouped/IV/Dizziness (SAE) - NMA.txt
+12940a8cf02aab39acccb00b29d3a327b7ee3d13f82962ca5d3d3bc085a98625  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Dizziness (SAE)/grouped/IV/Dizziness (SAE) - PWMA.txt
+abe27f5621315170a482cea954b51b76ea257c77fa56224488bf37868bccfd91  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Dizziness (SAE)/individual/IV/Dizziness (SAE) - PWMA.txt
+c72cad09c9d4bcab3e3cddc18fd366f31999079b0ec2941231c636990ba3da0f  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Dyspepsia (SAE)/note.txt
+89fbb016d685cf402b8a21067e0c441ce2458a09a6fec33805a6a96086bab34c  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Major cardiovascular event (SAE)/df.main - df.rds
+2c84d8af14155301938f08c14892538df01610af63dcbbc014a32be52b16c817  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Major cardiovascular event (SAE)/grouped/IV/Major cardiovascular event (SAE) - IV1 fixed - league.csv
+2c84d8af14155301938f08c14892538df01610af63dcbbc014a32be52b16c817  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Major cardiovascular event (SAE)/grouped/IV/Major cardiovascular event (SAE) - IV1 random - league.csv
+c1bad2fdc5dc7d6cdd5a5187168e9d4eb868f5ddf4c33978f89c383d52308bc5  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Major cardiovascular event (SAE)/grouped/IV/Major cardiovascular event (SAE) - NMA.txt
+57ae0266138eee5fc1f2f656f588c27d988f7146f812d5abae477ba1a2200b50  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Major cardiovascular event (SAE)/grouped/IV/Major cardiovascular event (SAE) - PWMA.txt
+167a310e0d53cd11705e63032b3e7276c500d81c11e2f781b89d2905072b6f55  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Major cardiovascular event (SAE)/grouped/IV/Major cardiovascular event (SAE) - dataset_CINeMA.xlsx
+a3fa63388b5120f2f5b89b2dd9317d036b818ee29c2774a3e7d059f290203000  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Major cardiovascular event (SAE)/grouped/IV/Major cardiovascular event (SAE) - funnel linreg.txt
+39c3f1a88f14f574b54b8cd1bd09ec66aa36af8572d5213ba605ab41bd5c77bb  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Major cardiovascular event (SAE)/grouped/IV/Major cardiovascular event (SAE) - netrank.txt
+94a94b82d77de2355ee4ebca9854dd4bec332ee5ae9597ca2b066683b737c340  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Major cardiovascular event (SAE)/grouped/IV/Major cardiovascular event (SAE) - netsplit.txt
+2bc0a7d8554092ff5b71b8f0a6548306a0d7ffa30f6ca380dfb1de378f1a1d0c  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Major cardiovascular event (SAE)/individual/IV/Major cardiovascular event (SAE) - IV2 fixed - league.csv
+2bc0a7d8554092ff5b71b8f0a6548306a0d7ffa30f6ca380dfb1de378f1a1d0c  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Major cardiovascular event (SAE)/individual/IV/Major cardiovascular event (SAE) - IV2 random - league.csv
+c0fda51576301a740bd7cbaad7ef8eb0594cf7836800c7a3df7134a87c105a1b  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Major cardiovascular event (SAE)/individual/IV/Major cardiovascular event (SAE) - NMA.txt
+3099baca0842dc2e607cae92284682edd30bc4762bf61e4acbab6468fc54b9ac  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Major cardiovascular event (SAE)/individual/IV/Major cardiovascular event (SAE) - PWMA.txt
+0491587b3fd68b07b9c302f2ec810ee6ca274da7281a07b85cf31fcaa9d66aae  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Major cardiovascular event (SAE)/individual/IV/Major cardiovascular event (SAE) - dataset_CINeMA.xlsx
+a3fa63388b5120f2f5b89b2dd9317d036b818ee29c2774a3e7d059f290203000  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Major cardiovascular event (SAE)/individual/IV/Major cardiovascular event (SAE) - funnel linreg.txt
+7587ab70036521b9ed04eb4a1acb3324387c306d32be159580639edf867b8fe5  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Major cardiovascular event (SAE)/individual/IV/Major cardiovascular event (SAE) - netrank.txt
+39d986846d7cc505d6fabefa394e8f23f961539ce9cfcb252dd2a574ad2f4f2e  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Major cardiovascular event (SAE)/individual/IV/Major cardiovascular event (SAE) - netsplit.txt
+c72cad09c9d4bcab3e3cddc18fd366f31999079b0ec2941231c636990ba3da0f  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Nausea (SAE)/note.txt
+942178c652c6881292f166918e2b135331b9ca61c63a437df40a98b34477ffa8  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Serotonergic syndrome (SAE)/grouped/IV/Serotonergic syndrome (SAE) - PWMA.txt
+c72cad09c9d4bcab3e3cddc18fd366f31999079b0ec2941231c636990ba3da0f  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Serotonergic syndrome (SAE)/note.txt
+c72cad09c9d4bcab3e3cddc18fd366f31999079b0ec2941231c636990ba3da0f  repo/results/2. secondary outcomes/Serious adverse events (SAE)/Vomiting (SAE)/note.txt
+88f34b44991c27ea9343e9dfda221adcfbe714fbbd1b00c54290f7868e00abef  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/df.main - df.rds
+398ea2472fd454a28c3b85ac9b4832c1ecdbb65466545ba906a84d101e9d6d7b  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/grouped/IV/Use of rescue medication within 2-24 hours - IV1 fixed - league.csv
+0e40d34d4598cfdabaa42673ee6f5720514a30d9d1c5d727ed51695d9c1748d6  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/grouped/IV/Use of rescue medication within 2-24 hours - IV1 random - league.csv
+d0ceb2e753ca91a1852e4a35a82771fb1017dc56fbe4936cddcd78a96f5e0157  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/grouped/IV/Use of rescue medication within 2-24 hours - NMA.txt
+30b4bc51f7dbd73ab66dc6d70f52a636fa48b2303b83e44e6493287e35b6fad9  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/grouped/IV/Use of rescue medication within 2-24 hours - PWMA.txt
+a6f2decc11fbf23b5f9c51ed96ebbdf8a8da510ec1373797dba72d14383a7325  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/grouped/IV/Use of rescue medication within 2-24 hours - dataset_CINeMA.xlsx
+4d9b1980ed638c733fe6606445b848c0324bcd2c3a83f49119075ca4e4da7aa5  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/grouped/IV/Use of rescue medication within 2-24 hours - funnel linreg.txt
+a26f8b3ae284635b1ae10fc0317818b7626e46e0aba990da63d62b36062364e2  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/grouped/IV/Use of rescue medication within 2-24 hours - netrank.txt
+f7c6374d3874e9b14ed2614bfb305ad86665a022c62e2a7fb7119beb7c4c71e7  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/grouped/IV/Use of rescue medication within 2-24 hours - netsplit.txt
+a0e4f328349f7a9dc2391307fd7740c55c5e2934db3b2df2e8cc57da30f690ff  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/grouped/MH/Use of rescue medication within 2-24 hours - MH1 - league.csv
+a7fec5897bad727e892553e58e35c727b1c81bdfdf4bd4a0e046d58f42f9d504  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/grouped/MH/Use of rescue medication within 2-24 hours - NMA.txt
+3dfdcd5250c2d0c36450f6998574db0af8e3dfd091693b17f68074d270b51afc  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/grouped/MH/Use of rescue medication within 2-24 hours - dataset_CINeMA.xlsx
+4d9b1980ed638c733fe6606445b848c0324bcd2c3a83f49119075ca4e4da7aa5  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/grouped/MH/Use of rescue medication within 2-24 hours - funnel linreg.txt
+eb93e462dda634688340d9c49fd2fb9da9150f5914a637ca0e5758fa4c0ef3a9  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/grouped/MH/Use of rescue medication within 2-24 hours - netrank.txt
+47c7c69612e2c89bad441f8aa63f5ee75f3d82cb6b69d29ec3691ce235b496fd  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/grouped/MH/Use of rescue medication within 2-24 hours - netsplit.txt
+8b9cecf38aecc8a9b76ac4c042297b9b38cf3271756062d0948779c1331d2b63  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/individual/IV/Use of rescue medication within 2-24 hours - IV2 fixed - league.csv
+96f822be356ce9d7f74b140d85ffec91f97887ab689e4c3edb1daef4bbce0d49  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/individual/IV/Use of rescue medication within 2-24 hours - IV2 random - league.csv
+4f1f8c217f43f04352e7006c6b6f5a04514ace979acbf231051b5d6a901b528e  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/individual/IV/Use of rescue medication within 2-24 hours - NMA.txt
+0eb4d60a01b0918be88b819fcfff05db78cff24c77c1204c7ed0e4d9ccf2d283  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/individual/IV/Use of rescue medication within 2-24 hours - PWMA.txt
+00ba670f455421e36d7bfd4b46e73e7c7dc5ddc2498a9f9a8297b6f719b569a5  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/individual/IV/Use of rescue medication within 2-24 hours - dataset_CINeMA.xlsx
+4d9b1980ed638c733fe6606445b848c0324bcd2c3a83f49119075ca4e4da7aa5  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/individual/IV/Use of rescue medication within 2-24 hours - funnel linreg.txt
+6d8062d0fb2d75f390810c750753495c381069d5d2006ef7d85a6a7457fa8fc2  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/individual/IV/Use of rescue medication within 2-24 hours - netrank.txt
+3a1630db884076cdc394bee0783626cee75b4f979eb1339c2183a260fdc048c0  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/individual/IV/Use of rescue medication within 2-24 hours - netsplit.txt
+c2adcc11e3e84af03556111b6abc4127eacc65b3663f385efd0066d062a3176a  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/individual/MH/Use of rescue medication within 2-24 hours - MH2 - league.csv
+a5c4f1cb23ad08300475fc73dd36b0681c44edb7d5ada5024952e132ed08edfb  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/individual/MH/Use of rescue medication within 2-24 hours - NMA.txt
+67af58ab070f17febec539e1720566ef68694326e9209180a53bd461894dbb54  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/individual/MH/Use of rescue medication within 2-24 hours - dataset_CINeMA.xlsx
+3f757b6a8e6182e1fc4f3f8b89da10f800770e4077535970681e261172130f14  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/individual/MH/Use of rescue medication within 2-24 hours - funnel linreg.txt
+f17dc46543cbe217ae961d9f446c8dc2285e98702b8fb4c8261a4e6609b5cabd  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/individual/MH/Use of rescue medication within 2-24 hours - netrank.txt
+709724bc5a1d24d3b1cd8ae9d89be66052c425423e73c99cbd5ab795e8554a96  repo/results/2. secondary outcomes/Use of rescue medication within 2-24 hours/individual/MH/Use of rescue medication within 2-24 hours - netsplit.txt
+5b6cf464574953f619c50e9487e9690498cb38abc1f9583107451ff20e55a166  repo/results/3. sensitivity/Pain freedom at 2 hours/FDA licensed/grouped/Pain freedom at 2 hours - FDA licensed - NMA.txt
+c897e86a909c3817bd5d2ce58cc0528d4850bb078535c328633ebf619017df2f  repo/results/3. sensitivity/Pain freedom at 2 hours/FDA licensed/grouped/Pain freedom at 2 hours - FDA licensed - PWMA.txt
+e96bb2cf81f3c5235d8fd9c5c66f02ac01bba3d43639c21ea8c0db4b486263e2  repo/results/3. sensitivity/Pain freedom at 2 hours/FDA licensed/grouped/Pain freedom at 2 hours - FDA licensed - league.csv
+0024a7c98adbcbd117581ab1ea7638d853b5228a05f02fce604e9eaf1dc32d2b  repo/results/3. sensitivity/Pain freedom at 2 hours/FDA licensed/grouped/Pain freedom at 2 hours - FDA licensed - netrank.txt
+1f22414c91b487db7820393dd6ad267fcfb8d216549317442171916ebc5bec34  repo/results/3. sensitivity/Pain freedom at 2 hours/FDA licensed/grouped/Pain freedom at 2 hours - NMA.rds
+747e5669f9432fa39a2c19efa53913e3ed69391fd99b8e75a7c6f701d146f960  repo/results/3. sensitivity/Pain freedom at 2 hours/FDA licensed/individual/Pain freedom at 2 hours - FDA licensed - NMA.txt
+7671c708d9ce17f88e4108f9e2d69c231e6caf58e18493daddda08a340626f9a  repo/results/3. sensitivity/Pain freedom at 2 hours/FDA licensed/individual/Pain freedom at 2 hours - FDA licensed - PWMA.txt
+430e5cfac82bdb89b6bef0437aac5a1b6cde0122e1bc77b900d973963bf1a6b9  repo/results/3. sensitivity/Pain freedom at 2 hours/FDA licensed/individual/Pain freedom at 2 hours - FDA licensed - league.csv
+3b37ee91a97c374038cbfce22ca90e2728313bfd91d7de395bdf49317d0c5e82  repo/results/3. sensitivity/Pain freedom at 2 hours/FDA licensed/individual/Pain freedom at 2 hours - FDA licensed - netrank.txt
+163fa94f25b0ca18ac4ae138c65b03d82b42a226c0b250d70b6c9019a715d797  repo/results/3. sensitivity/Pain freedom at 2 hours/FDA licensed/individual/Pain freedom at 2 hours - NMA.rds
+0b8863c7288a6912ead7bf02441475e18fb9517eb8aaa0d670f3b828db3ccc3e  repo/results/3. sensitivity/Pain freedom at 2 hours/after 1997/grouped/Pain freedom at 2 hours - after 1997 - NMA.txt
+56cc6563620fbe6ef966147e7d5837236a78632b6cded4810d274933f03c16a2  repo/results/3. sensitivity/Pain freedom at 2 hours/after 1997/grouped/Pain freedom at 2 hours - after 1997 - PWMA.txt
+994e178efc665f404aae2e0b428706c6e8054cd1102da7fbb8c401ada9a34b40  repo/results/3. sensitivity/Pain freedom at 2 hours/after 1997/grouped/Pain freedom at 2 hours - after 1997 - league.csv
+0c36fd7b2bcb0a9f63b5236a58eb846542507e4a3c3e0142cb318babb788c9a3  repo/results/3. sensitivity/Pain freedom at 2 hours/after 1997/grouped/Pain freedom at 2 hours - after 1997 - netrank.txt
+dd03626a6933153822c88644edaee06ea6cfba9affd5a284fafc80ce37f54773  repo/results/3. sensitivity/Pain freedom at 2 hours/after 1997/individual/Pain freedom at 2 hours - after 1997 - NMA.txt
+9b8e100f36a60ed8272f09b8be5928978a96853c3d9ec0d111fbc3af967c9184  repo/results/3. sensitivity/Pain freedom at 2 hours/after 1997/individual/Pain freedom at 2 hours - after 1997 - PWMA.txt
+bdf6728f70e7a6952283e294282e9a20f6990ca26f767b3909154cd2e345232d  repo/results/3. sensitivity/Pain freedom at 2 hours/after 1997/individual/Pain freedom at 2 hours - after 1997 - league.csv
+f30e0e5b0454d5920558ed3192dea27a81e962e266cf13d2950ed7c477d4b3a7  repo/results/3. sensitivity/Pain freedom at 2 hours/after 1997/individual/Pain freedom at 2 hours - after 1997 - netrank.txt
+18646eefe1c6657efa84dc5baeb01da4bf61faf6395f92b6f3f2506e52051d5f  repo/results/3. sensitivity/Pain freedom at 2 hours/comorbidity/grouped/Pain freedom at 2 hours - comorbidity - info.txt
+18646eefe1c6657efa84dc5baeb01da4bf61faf6395f92b6f3f2506e52051d5f  repo/results/3. sensitivity/Pain freedom at 2 hours/comorbidity/individual/Pain freedom at 2 hours - comorbidity - info.txt
+2e167702adeeb398cc358f1846753a2415c42097d84e31a5a9b1f78e65f7d57c  repo/results/3. sensitivity/Pain freedom at 2 hours/dose/grouped/Pain freedom at 2 hours - dose - NMA.txt
+aaac40bc424095e9a5db1db45d0a010a1f26a00650d280ea6b80a7a64b975ac9  repo/results/3. sensitivity/Pain freedom at 2 hours/dose/grouped/Pain freedom at 2 hours - dose - PWMA.txt
+b109c6bad9f2ae6dc33b2c8e54f41678d1e6aa77131263c071ef54dcebca8f16  repo/results/3. sensitivity/Pain freedom at 2 hours/dose/grouped/Pain freedom at 2 hours - dose - league.csv
+a9d4a941eab5a8b30bc47db5e57675878d8d2ec8379e03f5be5c0221d41abb9f  repo/results/3. sensitivity/Pain freedom at 2 hours/dose/grouped/Pain freedom at 2 hours - dose - netrank.txt
+a4ee97f494810ad34c9f4e4cb22700a62e310a66d562e1557526462bf22da4b1  repo/results/3. sensitivity/Pain freedom at 2 hours/dose/individual/Pain freedom at 2 hours - dose - NMA.txt
+2ef748d1b036e3fabc65c67804c18aa310a71a1364c27d63044b38b03ad70bb8  repo/results/3. sensitivity/Pain freedom at 2 hours/dose/individual/Pain freedom at 2 hours - dose - PWMA.txt
+6a97e29fc0a028faf0d2d1d33af91972f80b41652737a407d7f822b002e968cf  repo/results/3. sensitivity/Pain freedom at 2 hours/dose/individual/Pain freedom at 2 hours - dose - league.csv
+47148c71680c412c958e10757285eb0ac5bf89ceebca15c1313687134e5e68af  repo/results/3. sensitivity/Pain freedom at 2 hours/dose/individual/Pain freedom at 2 hours - dose - netrank.txt
+ba524648985765e096d82c22e8fa0e094a15e3ff8871167812a599112ed828da  repo/results/3. sensitivity/Pain freedom at 2 hours/low RoB/grouped/Pain freedom at 2 hours - low RoB - NMA.txt
+329d7cdbbc8414c74bc99e507290c85f4e3e40174d143a361e9e30ce5e2637ee  repo/results/3. sensitivity/Pain freedom at 2 hours/low RoB/grouped/Pain freedom at 2 hours - low RoB - PWMA.txt
+de10ddae29b3221c346d14ad7cdb2b504956fb5082d327505206397fd05be471  repo/results/3. sensitivity/Pain freedom at 2 hours/low RoB/grouped/Pain freedom at 2 hours - low RoB - league.csv
+1130236570054ec0ad9a11bee91fa83cb201d3c7fb7df148fe6c67b08ca50714  repo/results/3. sensitivity/Pain freedom at 2 hours/low RoB/grouped/Pain freedom at 2 hours - low RoB - netrank.txt
+deff6c9f02e46ab857c9e29aa35878717dc44c5af056783c475f2c61f187acc5  repo/results/3. sensitivity/Pain freedom at 2 hours/low RoB/individual/Pain freedom at 2 hours - low RoB - NMA.txt
+3cdf8a60a2c6e6bab9077361d17b8270a94102c74ae71d3588aaa8999db58559  repo/results/3. sensitivity/Pain freedom at 2 hours/low RoB/individual/Pain freedom at 2 hours - low RoB - PWMA.txt
+61a6822c619e21a0e9157df026d72f179679d6bfb650ef3a9e78e5742618f1b1  repo/results/3. sensitivity/Pain freedom at 2 hours/low RoB/individual/Pain freedom at 2 hours - low RoB - league.csv
+d4b310e538f7b61f2226b4683fc5054d37f660bdbd25083a40e360f4215fd053  repo/results/3. sensitivity/Pain freedom at 2 hours/low RoB/individual/Pain freedom at 2 hours - low RoB - netrank.txt
+abe971ec7637a9865f2a38020455033eb917c14cbba89d1e275b51f970b097c2  repo/results/3. sensitivity/Pain freedom at 2 hours/menstrual migraine/grouped/Pain freedom at 2 hours - menstrual migraine - PWMA.txt
+b4f03c9134d4af0d987de17ec814138491e8d691254f6e78c744a20e01936024  repo/results/3. sensitivity/Pain freedom at 2 hours/menstrual migraine/individual/Pain freedom at 2 hours - menstrual migraine - NMA.txt
+2985216f9a1831cd428f1b7d69a57ad4083766e33a9cf20ee7263f2102cfc324  repo/results/3. sensitivity/Pain freedom at 2 hours/menstrual migraine/individual/Pain freedom at 2 hours - menstrual migraine - PWMA.txt
+f7c2080d8f9cd1d64cae0dba888704462825adfdd8f95d7a99e3802d69c3d093  repo/results/3. sensitivity/Pain freedom at 2 hours/menstrual migraine/individual/Pain freedom at 2 hours - menstrual migraine - league.csv
+be252f3fcbeebce6d155ef38192a16acb481a2e19320efa102ef9c2763779d82  repo/results/3. sensitivity/Pain freedom at 2 hours/menstrual migraine/individual/Pain freedom at 2 hours - menstrual migraine - netrank.txt
+fc951d3e666cecd258884f1bb41927d902515830d7e62ea483a71778ee7f12a8  repo/results/3. sensitivity/Pain freedom at 2 hours/moderate-severe headache/grouped/Pain freedom at 2 hours - moderate-severe headache - NMA.txt
+839319abd9ffc265017d4035e727e70087da78cf512595f2a78ff7480d3ff66d  repo/results/3. sensitivity/Pain freedom at 2 hours/moderate-severe headache/grouped/Pain freedom at 2 hours - moderate-severe headache - PWMA.txt
+5799d26199fc9d8982649df28c1c8570d22d4e6fa69f1cd86ccc496c362b8771  repo/results/3. sensitivity/Pain freedom at 2 hours/moderate-severe headache/grouped/Pain freedom at 2 hours - moderate-severe headache - league.csv
+22e355d279b94e55ce76ee9a1d6c559f0c82ceeea396fcde41a3d03607aef2a2  repo/results/3. sensitivity/Pain freedom at 2 hours/moderate-severe headache/grouped/Pain freedom at 2 hours - moderate-severe headache - netrank.txt
+eeafa0e437a106e2e2f0a871e99006af388b75933575f989709f9bcae8372489  repo/results/3. sensitivity/Pain freedom at 2 hours/moderate-severe headache/individual/Pain freedom at 2 hours - moderate-severe headache - NMA.txt
+99213ca2342126e61a6282c4522983e4dca291a907a62b186aa4d29a8fad6575  repo/results/3. sensitivity/Pain freedom at 2 hours/moderate-severe headache/individual/Pain freedom at 2 hours - moderate-severe headache - PWMA.txt
+2c51ff6b018fe07473d5957b331b86d62b393135771334a651e97dbc52416276  repo/results/3. sensitivity/Pain freedom at 2 hours/moderate-severe headache/individual/Pain freedom at 2 hours - moderate-severe headache - league.csv
+ce8134062593b5e01bdc7af498f5235c81b17bf51c0997f3bab81cb3a9ad3c7e  repo/results/3. sensitivity/Pain freedom at 2 hours/moderate-severe headache/individual/Pain freedom at 2 hours - moderate-severe headache - netrank.txt
+cecf052084645b26a7dea9ebf4c8e441fb120c00374ee093a729e3bfa6936e41  repo/results/3. sensitivity/Pain freedom at 2 hours/preventive medication/grouped/Pain freedom at 2 hours - preventive medication - NMA.txt
+d21463c6ea0203e0f88f09b6110add7f632cf9c4da7d8d0a7006ecf1da430e1d  repo/results/3. sensitivity/Pain freedom at 2 hours/preventive medication/grouped/Pain freedom at 2 hours - preventive medication - PWMA.txt
+7efdccfe120b7ee089350498fe086d73838c59663686989fee4847c8d4c22017  repo/results/3. sensitivity/Pain freedom at 2 hours/preventive medication/grouped/Pain freedom at 2 hours - preventive medication - league.csv
+e41d5f8dfd1ff66600291e9b5d6df89de07fdbe284a03501f617283dd970f991  repo/results/3. sensitivity/Pain freedom at 2 hours/preventive medication/grouped/Pain freedom at 2 hours - preventive medication - netrank.txt
+681a872a2741cdd37e165987b1a25a2d154067330d0e2ebfe321eaba20fd26e2  repo/results/3. sensitivity/Pain freedom at 2 hours/preventive medication/individual/Pain freedom at 2 hours - preventive medication - NMA.txt
+d37d8c38086d898df5f1d176fe3d2dcd48348b8ce077021a3c05ae3421825f91  repo/results/3. sensitivity/Pain freedom at 2 hours/preventive medication/individual/Pain freedom at 2 hours - preventive medication - PWMA.txt
+93fff8cbf0a4b735e575735baa53f015a35411e6943a4aead795da811b79c5b2  repo/results/3. sensitivity/Pain freedom at 2 hours/preventive medication/individual/Pain freedom at 2 hours - preventive medication - league.csv
+ee703d76b0722f776b7c0050cca37b1060d05c70c53d571413902319db1c93cf  repo/results/3. sensitivity/Pain freedom at 2 hours/preventive medication/individual/Pain freedom at 2 hours - preventive medication - netrank.txt
+37ebd773eeb75f5438f0bd8089e949010b3819744b034e0f144a944f6eaef5db  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/FDA licensed/grouped/Sustained pain freedom from 2-24 hours - FDA licensed - NMA.txt
+da04ba30749ac479bb64b5704a5f74b7e8e6357e69f6027d562c199c6ee1400b  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/FDA licensed/grouped/Sustained pain freedom from 2-24 hours - FDA licensed - PWMA.txt
+142e0011676a9b585b477eb7e42ecfd0eca32633546afc5041a13417f980632c  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/FDA licensed/grouped/Sustained pain freedom from 2-24 hours - FDA licensed - league.csv
+ef8340f1317c76f7cdab1c69fa5504d6f94a17ae549fee6d0565a22a23165d90  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/FDA licensed/grouped/Sustained pain freedom from 2-24 hours - FDA licensed - netrank.txt
+836c8a0d8bf27f9547fe7b3a7825002023ae20dab11b5b3cfa11ef2121d3e172  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/FDA licensed/grouped/Sustained pain freedom from 2-24 hours - NMA.rds
+38bfda62bdb2c42bc111982fd6d037f78f4fd5cbb3d91cdb2ae26b8c7e6d439e  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/FDA licensed/individual/Sustained pain freedom from 2-24 hours - FDA licensed - NMA.txt
+b691465b1a7ebc5ba9d1ae27c610276876c25dbf45acabb3c7b5713e8cfb286e  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/FDA licensed/individual/Sustained pain freedom from 2-24 hours - FDA licensed - PWMA.txt
+52f5f4f2bff9a2cc3faa2bca5650a66b8f175bddd82cd73fa126bce0d0df314c  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/FDA licensed/individual/Sustained pain freedom from 2-24 hours - FDA licensed - league.csv
+2c40dbf80fca3b277141a645ba8988275527fff535d1fc3b55204d14a905ead7  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/FDA licensed/individual/Sustained pain freedom from 2-24 hours - FDA licensed - netrank.txt
+3320d217d17ae32604296392bec084e29cd961d9d154f41f0cdd3835b72690b0  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/FDA licensed/individual/Sustained pain freedom from 2-24 hours - NMA.rds
+18646eefe1c6657efa84dc5baeb01da4bf61faf6395f92b6f3f2506e52051d5f  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/comorbidity/grouped/Sustained pain freedom from 2-24 hours - comorbidity - info.txt
+18646eefe1c6657efa84dc5baeb01da4bf61faf6395f92b6f3f2506e52051d5f  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/comorbidity/individual/Sustained pain freedom from 2-24 hours - comorbidity - info.txt
+e7262ab28c75a4a8c8fec04491fb53d7fd9a17e57b470638a37c4df5810bdd03  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/dose/grouped/Sustained pain freedom from 2-24 hours - dose - NMA.txt
+95164795599e9ba79d1d3f4cb976d4484f227192292eb786ddf06abd10c67719  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/dose/grouped/Sustained pain freedom from 2-24 hours - dose - PWMA.txt
+17b93569e1523a351e59ae84ffd251b08c74952f55984ba80732a0394a5146ec  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/dose/grouped/Sustained pain freedom from 2-24 hours - dose - league.csv
+3907b89eaffa9e7f3ef594773f7e60661a8d7c2a7adb18137b61533ffc0c92ff  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/dose/grouped/Sustained pain freedom from 2-24 hours - dose - netrank.txt
+14570e09124089af4c7080e96813025354457e5f837dd1e8f7403352cdb1702a  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/dose/individual/Sustained pain freedom from 2-24 hours - dose - NMA.txt
+a62a89343a796eff117a482dec5e7f6d622eb71c37630345478df5481dc80075  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/dose/individual/Sustained pain freedom from 2-24 hours - dose - PWMA.txt
+b851b787f3509da280cceb91749f13c2e4f0762906ee8312cb55333e32b5dc40  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/dose/individual/Sustained pain freedom from 2-24 hours - dose - league.csv
+0e1ce93053a003bd804004c553637d5983d9d1684618d084020e8ba96bbada73  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/dose/individual/Sustained pain freedom from 2-24 hours - dose - netrank.txt
+75d032fb31c5fd642de93e68094a8d50dc0edff810b87424bea6509b999bb98b  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/low RoB/grouped/Sustained pain freedom from 2-24 hours - low RoB - NMA.txt
+a74f699d04fa235dfe20deb36e30bd0b90d6426e0948171d5fea7c122a845733  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/low RoB/grouped/Sustained pain freedom from 2-24 hours - low RoB - PWMA.txt
+9fe522f2756332eb2a8cf24de81aaa661cf5387cc70fd65c745db18f0f8d0c8c  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/low RoB/grouped/Sustained pain freedom from 2-24 hours - low RoB - league.csv
+d90e888b15cabf19f9cf866b3a2799320d85b57c3546c5230dee7b6389561704  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/low RoB/grouped/Sustained pain freedom from 2-24 hours - low RoB - netrank.txt
+1e73a0d46cfe6fd9f3c9c275ff92adf2a916d2faead8107762156a0555786ae9  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/low RoB/individual/Sustained pain freedom from 2-24 hours - low RoB - NMA.txt
+77142f1cfc77ba74dfc9dfd903779c2bcfa462993e2b86dea7656017548dae9f  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/low RoB/individual/Sustained pain freedom from 2-24 hours - low RoB - PWMA.txt
+c38f2b4beafba7552a18a074dd44d2dda32fb9f4db717a4aa0d7a5901f4965ae  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/low RoB/individual/Sustained pain freedom from 2-24 hours - low RoB - league.csv
+8643203b75526725b2e1ffd439506fab207f07e7f05594504cdedb951bc90ae6  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/low RoB/individual/Sustained pain freedom from 2-24 hours - low RoB - netrank.txt
+a6e52f296bff3a1cf39d8f1ac80593044b67f620bfe7fd6286f984d0c599d712  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/menstrual migraine/grouped/Sustained pain freedom from 2-24 hours - menstrual migraine - PWMA.txt
+18493ee2a58b0b79cd676d83b90aae557d39854eb8bc51c49303f56aeee2d8a2  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/menstrual migraine/individual/Sustained pain freedom from 2-24 hours - menstrual migraine - PWMA.txt
+4cff74f4bab782039938d898c7c2e16acc1e15659c42c673c42e91f255241161  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/moderate-severe headache/grouped/Sustained pain freedom from 2-24 hours - moderate-severe headache - NMA.txt
+b6a96a1153e0f91e4492b20073cf10692614f2ffe0be8ae9fee051829e1de628  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/moderate-severe headache/grouped/Sustained pain freedom from 2-24 hours - moderate-severe headache - PWMA.txt
+dc10cd0d89b21cffbac304064b2983fc410dba8be3ea05790b21cdff4c2aa94a  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/moderate-severe headache/grouped/Sustained pain freedom from 2-24 hours - moderate-severe headache - league.csv
+e5fc5a4f14121d5b990b4eaa5a1e0a4fc960aba9382e31a0df5ad7fb891c5872  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/moderate-severe headache/grouped/Sustained pain freedom from 2-24 hours - moderate-severe headache - netrank.txt
+111ec136fd04decdd355dbfee475d525601468f1734eba7f8d47a10d57a984f0  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/moderate-severe headache/individual/Sustained pain freedom from 2-24 hours - moderate-severe headache - NMA.txt
+9345014f3348129494750e900aeb424ff327ee67e755f97ef6d7ec4670a93b80  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/moderate-severe headache/individual/Sustained pain freedom from 2-24 hours - moderate-severe headache - PWMA.txt
+aa53fb622b8c9a19b52654e388b04615e8dd95cc93051eae5cf36f95b01cdd5c  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/moderate-severe headache/individual/Sustained pain freedom from 2-24 hours - moderate-severe headache - league.csv
+dae0cb6e8dccd9dd6ace4d9dfeb2da2d5d5c565b3fc910b57f2abd325ab21d46  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/moderate-severe headache/individual/Sustained pain freedom from 2-24 hours - moderate-severe headache - netrank.txt
+b9afbe022c57e810d34d3bf7117915e9c7d71183c557d1084b4584bbb32c229a  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/preventive medication/grouped/Sustained pain freedom from 2-24 hours - preventive medication - NMA.txt
+7d82b1a1dff2f063ecfc6ce7f348e99609ff46e000491f1270674f40232ef886  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/preventive medication/grouped/Sustained pain freedom from 2-24 hours - preventive medication - PWMA.txt
+5a99bc2f2b23cf156183db9ce1ac51d18485690d9721cb2b4f26e3c140821e7b  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/preventive medication/grouped/Sustained pain freedom from 2-24 hours - preventive medication - league.csv
+1686ae0f7295c425c5a88b183b3dbf3aaa1df9ba9efb57dc809df70952a9424d  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/preventive medication/grouped/Sustained pain freedom from 2-24 hours - preventive medication - netrank.txt
+b58adf122c23fd3c3c565da9aefe36347354c8203328f55249de05260c68f0cd  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/preventive medication/individual/Sustained pain freedom from 2-24 hours - preventive medication - NMA.txt
+060f6148e99114e98e8d80ebb1a9061e6fc74d041d1770393f72a08d95b962f8  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/preventive medication/individual/Sustained pain freedom from 2-24 hours - preventive medication - PWMA.txt
+597909d26d8dc51c478fb9b5ca8b36fdbffbb8a2dfa445db5d5df7e09464e3c4  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/preventive medication/individual/Sustained pain freedom from 2-24 hours - preventive medication - league.csv
+4ea827d1ce783179a3262f3aad88e8f67e589465bb47d528ba92bdd41e37bf97  repo/results/3. sensitivity/Sustained pain freedom from 2-24 hours/preventive medication/individual/Sustained pain freedom from 2-24 hours - preventive medication - netrank.txt
+499ad149ff6a4dc3f31188148e92a4949babd3e97ad0da36818e43f860fe6b7f  repo/results/4. sub-group/Pain freedom at 2 hours/aura/Pain freedom at 2 hours - Bayesian bench.csv
+df8cbbd315b43ac614316b4dc5abad359f4f00bf97eb8b9edae42e4c961ab5e9  repo/results/4. sub-group/Pain freedom at 2 hours/aura/Pain freedom at 2 hours - aura - nmr.txt
+05a251339c177b19d08ec274e1cfd24e8c954c10191913e6d43a365d08fd0a58  repo/results/4. sub-group/Pain freedom at 2 hours/sex/Pain freedom at 2 hours - Bayesian bench.csv
+ead94beffedbbe35a595003dc8362e1553da07fabc8ec899807f05cfd957149d  repo/results/4. sub-group/Pain freedom at 2 hours/sex/Pain freedom at 2 hours - sex - nmr.txt
+9cda314131646b3a1af6621e7efab763f06e5bdf59c2162a419cc4265c013325  repo/results/4. sub-group/Sustained pain freedom from 2-24 hours/aura/Sustained pain freedom from 2-24 hours - Bayesian bench.csv
+e037db1e1e23e77fe1aabe5b14e05b56058bbe62aec52b374d55aaafdee29cf3  repo/results/4. sub-group/Sustained pain freedom from 2-24 hours/aura/Sustained pain freedom from 2-24 hours - aura - nmr.txt
+dfb89c56eac34eba84381acfd202f1f0aca04926c55c881c70501818a6728161  repo/results/4. sub-group/Sustained pain freedom from 2-24 hours/sex/Sustained pain freedom from 2-24 hours - Bayesian bench.csv
+572e5263209b53be7bb1341ecd45df40e84f1f79f9b9f0aa4aeb82eb1f1c206d  repo/results/4. sub-group/Sustained pain freedom from 2-24 hours/sex/Sustained pain freedom from 2-24 hours - sex - nmr.txt

@@ -1,0 +1,47 @@
+Comparison,Confidence rating,Reason(s) for downgrading,
+AN2898 1%:placebo/vehicle,Very low,"[""Within-study bias"",""Reporting bias"",""Indirectness"",""Imprecision""]","Very low 
+[""Within-study bias"",""Reporting bias"",""Indirectness"",""Imprecision""]"
+E6005 0.01%:placebo/vehicle,Low,"[""Within-study bias"",""Reporting bias"",""Heterogeneity""]","Low 
+[""Within-study bias"",""Reporting bias"",""Heterogeneity""]"
+E6005 0.2%:placebo/vehicle,Low,"[""Within-study bias"",""Reporting bias"",""Imprecision""]","Low 
+[""Within-study bias"",""Reporting bias"",""Imprecision""]"
+placebo/vehicle:TCS mild,Moderate,"[""Within-study bias"",""Reporting bias""]","Moderate 
+[""Within-study bias"",""Reporting bias""]"
+placebo/vehicle:TCS moderate,Low,"[""Within-study bias"",""Reporting bias"",""Heterogeneity""]","Low 
+[""Within-study bias"",""Reporting bias"",""Heterogeneity""]"
+placebo/vehicle:TCS potent,Moderate,"[""Within-study bias"",""Reporting bias""]","Moderate 
+[""Within-study bias"",""Reporting bias""]"
+placebo/vehicle:UR 1505 1%,Very low,"[""Within-study bias"",""Reporting bias"",""Indirectness"",""Imprecision"",""Incoherence""]","Very low 
+[""Within-study bias"",""Reporting bias"",""Indirectness"",""Imprecision"",""Incoherence""]"
+brepocitinib 1%:placebo/vehicle,Low,"[""Within-study bias"",""Reporting bias"",""Imprecision""]","Low 
+[""Within-study bias"",""Reporting bias"",""Imprecision""]"
+crisaborole 2%:placebo/vehicle,Low,"[""Within-study bias"",""Reporting bias"",""Indirectness"",""Heterogeneity""]","Low 
+[""Within-study bias"",""Reporting bias"",""Indirectness"",""Heterogeneity""]"
+delgocitinib 0.25%:placebo/vehicle,Low,"[""Within-study bias"",""Reporting bias"",""Heterogeneity""]","Low 
+[""Within-study bias"",""Reporting bias"",""Heterogeneity""]"
+delgocitinib 0.5%:placebo/vehicle,Moderate,"[""Within-study bias"",""Reporting bias""]","Moderate 
+[""Within-study bias"",""Reporting bias""]"
+difamilast 0.3%:placebo/vehicle,Low,"[""Within-study bias"",""Reporting bias"",""Heterogeneity""]","Low 
+[""Within-study bias"",""Reporting bias"",""Heterogeneity""]"
+difamilast 1%:placebo/vehicle,Moderate,"[""Within-study bias"",""Reporting bias""]","Moderate 
+[""Within-study bias"",""Reporting bias""]"
+pimecrolimus 1%:placebo/vehicle,Low,"[""Within-study bias"",""Reporting bias"",""Incoherence""]","Low 
+[""Within-study bias"",""Reporting bias"",""Incoherence""]"
+placebo/vehicle:roflumilast 0.15%,Low,"[""Within-study bias"",""Reporting bias"",""Imprecision""]","Low 
+[""Within-study bias"",""Reporting bias"",""Imprecision""]"
+placebo/vehicle:ruxolitinib 1.5%,Moderate,"[""Within-study bias"",""Reporting bias""]","Moderate 
+[""Within-study bias"",""Reporting bias""]"
+placebo/vehicle:tacrolimus 0.03%,Moderate,"[""Within-study bias"",""Reporting bias""]","Moderate 
+[""Within-study bias"",""Reporting bias""]"
+placebo/vehicle:tacrolimus 0.1%,Low,"[""Within-study bias"",""Reporting bias"",""Incoherence""]","Low 
+[""Within-study bias"",""Reporting bias"",""Incoherence""]"
+placebo/vehicle:tapinarof 1%,Low,"[""Within-study bias"",""Reporting bias"",""Imprecision"",""Heterogeneity""]","Low 
+[""Within-study bias"",""Reporting bias"",""Imprecision"",""Heterogeneity""]"
+placebo/vehicle:tofacitinib 2%,High,[],"High 
+[]"
+placebo/vehicle:TCS very potent,Moderate,"[""Within-study bias"",""Reporting bias""]","Moderate 
+[""Within-study bias"",""Reporting bias""]"
+azathioprine 4% and TCS potent:placebo/vehicle,Moderate,"[""Within-study bias"",""Reporting bias""]","Moderate 
+[""Within-study bias"",""Reporting bias""]"
+pimecrolimus 1% with TCS potent:placebo/vehicle,Moderate,"[""Within-study bias"",""Reporting bias""]","Moderate 
+[""Within-study bias"",""Reporting bias""]"
