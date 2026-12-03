@@ -5,7 +5,7 @@ Layout of one Living Meta-analysis:
     <root>/<id>/living-meta-analysis.yaml   the definition
     <root>/<id>/studies/<study>.yaml        one file per Included Study
     <root>/<id>/screening-ledger.jsonl      the Screening Ledger (ADR-0005)
-    <root>/<id>/escalations/<escalation>.yaml  one file per Escalation (ADR-0006)
+    <root>/<id>/escalations/<escalation>.yaml  one file per Escalation (ADR-0007)
 """
 
 from datetime import date
@@ -18,6 +18,7 @@ from meta_project.evidence._escalations import ESCALATIONS_DIR, read_escalations
 from meta_project.evidence._ledger import LEDGER_FILE, read_ledger
 from meta_project.evidence._types import (
     ArmCount,
+    Direction,
     Effects,
     EvidenceError,
     EvidenceState,
@@ -83,6 +84,7 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
             effect_measure=cast(
                 Literal["OR"], _one_of(o["effect_measure"], ("OR",), "effect_measure")
             ),
+            better=cast(Direction, _one_of(o["better"], ("higher", "lower"), "better")),
         )
         for o in data["outcomes"]
     )

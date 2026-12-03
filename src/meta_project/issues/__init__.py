@@ -1,44 +1,10 @@
-"""`issues`: the issue tracker (GitHub Issues), where the Maintainer hears from the pipeline.
+"""`issues`: the boundary to the issue tracker (ADR-0006, ADR-0007).
 
-Placeholder for the interface the #20 thread is building; replaced by it on rebase.
+Run failures, spending-cap stops and Escalations all reach the Maintainer as GitHub
+Issues labelled `ready-for-human`. Tests swap in a fake tracker.
 """
 
-from dataclasses import dataclass
-from datetime import date
-from typing import Protocol
+from meta_project.issues._github import GitHubIssues
+from meta_project.issues._types import Issue, IssueComment, IssueRef, IssueTracker
 
-
-@dataclass(frozen=True)
-class Issue:
-    title: str
-    body: str
-
-
-@dataclass(frozen=True)
-class IssueRef:
-    number: int
-    url: str
-
-
-@dataclass(frozen=True)
-class IssueComment:
-    author: str
-    author_association: str
-    """GitHub's relation of the author to the repository, such as OWNER or NONE."""
-    body: str
-    created_on: date
-    url: str
-
-
-class IssueTracker(Protocol):
-    def open(self, issue: Issue) -> IssueRef:
-        """Open a `ready-for-human` issue."""
-        ...
-
-    def comments(self, number: int) -> list[IssueComment]:
-        """Every comment on issue `number`, oldest first."""
-        ...
-
-    def close(self, number: int, comment: str) -> None:
-        """Comment on issue `number`, then close it."""
-        ...
+__all__ = ["GitHubIssues", "Issue", "IssueComment", "IssueRef", "IssueTracker"]

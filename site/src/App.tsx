@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ForestPlot } from "./components/ForestPlot";
+import { OutcomeSection } from "./components/OutcomeSection";
 import { PrismaFlow } from "./components/PrismaFlow";
 import type { LivingMetaAnalysis, SiteSnapshot } from "./generated/snapshot";
 import { loadSnapshot } from "./snapshot";
@@ -41,7 +41,7 @@ function LivingMetaAnalysisSection({ analysis }: { analysis: LivingMetaAnalysis 
         {analysis.condition} · {analysis.framework} network meta-analysis
       </p>
       {analysis.outcomes.map((outcome) => (
-        <ForestPlot key={outcome.id} outcome={outcome} />
+        <OutcomeSection key={outcome.id} outcome={outcome} headingId={`outcome-${analysis.id}-${outcome.id}`} />
       ))}
       {analysis.screening && <PrismaFlow screening={analysis.screening} />}
     </section>

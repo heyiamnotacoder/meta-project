@@ -6,7 +6,7 @@ We chose JSON Lines over YAML (ADR-0004's format for study files) because the le
 
 A day with no new records must change nothing in the repository (spec #1, story 40), so the ledger cannot also record when the last search ran. What has been searched is therefore derived from the ledger itself: the first search starts at the Seed's last search date, and later searches reach 30 days back from the end of the latest window that found a record. On a quiet stretch the search widens instead of losing days, which costs a little search time and nothing else, because records already in the ledger are skipped.
 
-The search runs in windows of at most 30 days, oldest first, and each window's records are appended before the next window is searched. The first search after a Seed covers months or years (the topical pilot's starts in June 2023), so this keeps each query under PubMed's 10,000-result limit, lets a failed run keep the windows it finished, and lets a backlog be spread over several daily runs (at most 500 records a run).
+The search runs in windows of at most 30 days, oldest first, and each window's records are appended before the next window is searched. The first search after a Seed covers months or years (the topical pilot's starts in June 2023), so this keeps each query under PubMed's 10,000-result limit, lets a failed run keep the windows it finished, and lets a backlog be spread over several daily runs (at most 500 records a run). A window cut short by a failure or the Spending Cap keeps the records it screened (ADR-0006); the next search reaches a full window back from that window's end, so it finds the rest.
 
 ## Considered Options
 

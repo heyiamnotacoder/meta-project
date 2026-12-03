@@ -1,13 +1,17 @@
 import type { Outcome } from "../generated/snapshot";
+import { intervalLabel } from "./labels";
 import { logScale, type LogScale } from "./logScale";
 
 const PLOT_WIDTH = 320;
 const ROW_HEIGHT = 28;
 
-const intervalLabel = { confidence: "95% CI", credible: "95% CrI" } as const;
+type ForestPlotOutcome = Pick<
+  Outcome,
+  "name" | "effectMeasure" | "interval" | "model" | "studyCount" | "reference" | "estimates"
+>;
 
 /** Each Treatment's estimate vs the reference, on a log axis with the null line at 1. */
-export function ForestPlot({ outcome }: { outcome: Outcome }) {
+export function ForestPlot({ outcome }: { outcome: ForestPlotOutcome }) {
   const scale = logScale(
     outcome.estimates.flatMap((e) => [e.lower, e.upper]),
     PLOT_WIDTH,

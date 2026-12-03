@@ -42,6 +42,7 @@ outcomes:
     name: Treatment response
     kind: binary
     effect_measure: OR
+    better: higher
 eligibility_rule: Randomised trials of any systemic drug vs placebo in adults with the condition.
 search:
   seed_last_search: 2026-11-01
@@ -172,7 +173,7 @@ class World:
 
     def pooled(self) -> int:
         [outcome] = analyse(self.store.load(LMA)).outcomes
-        return outcome.study_count
+        return len(outcome.network.studies)
 
 
 @pytest.fixture

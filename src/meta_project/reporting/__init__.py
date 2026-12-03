@@ -1,8 +1,8 @@
 """`reporting`: turns evidence and fits into what the site shows (ADR-0003)."""
 
+from meta_project.reporting._outcome import OutcomeAnalysis
 from meta_project.reporting._snapshot import (
     AnalysedLivingMetaAnalysis,
-    OutcomeAnalysis,
     Snapshot,
     SnapshotSchemaError,
     build_snapshot,

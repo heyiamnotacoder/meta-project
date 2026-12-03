@@ -16,4 +16,4 @@ Only comments from people with a role in the repository (owner, member, collabor
 
 ## Consequences
 
-The daily workflow needs `issues: write`. Triggers raised outside screening and the retraction check (an Outcome definition mismatch from extraction, new inconsistency from the re-fit) use the same files and the same rule; each holds its own subjects. A Maintainer who changes their mind after the issue is closed edits the resolution in the Escalation file by hand; the git history keeps both.
+The daily workflow needs `issues: write`, which ADR-0006 already gave it. Triggers raised outside screening and the retraction check (an Outcome definition mismatch from extraction, new inconsistency from the re-fit) use the same files and the same rule; each holds its own subjects. A Maintainer who changes their mind after the issue is closed edits the resolution in the Escalation file by hand; the git history keeps both.

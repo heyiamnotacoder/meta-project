@@ -5,7 +5,7 @@ from collections.abc import Mapping
 from datetime import date
 
 from meta_project import escalations, screening, search
-from meta_project.evidence import DateRange, EvidenceStore
+from meta_project.evidence import DateRange, EvidenceStore, LedgerEntry
 from meta_project.llm import LlmClient
 
 MAX_RECORDS_PER_RUN = 500
@@ -24,10 +24,11 @@ def daily_search(
     """Search for records not yet screened, screen them, and add them to the ledger.
 
     Windows are searched oldest first, and each window's records are added to the ledger
-    before the next window is searched, so a failed run keeps what it finished. Returns
-    the number of records screened. A record that needs the Maintainer is recorded as an
-    Escalation alongside its ledger entry. A day with nothing new writes nothing, and so
-    does a Living Meta-analysis that has no Search Strategy yet.
+    before the next window is searched, so a failed run keeps what it finished, down to
+    the last record it screened. Returns the number of records screened. A record that
+    needs the Maintainer is recorded as an Escalation alongside its ledger entry (#17). A
+    day with nothing new writes nothing, and so does a Living Meta-analysis that has no
+    Search Strategy yet.
     """
     state = store.load(living_meta_analysis_id)
     strategy, rule = state.definition.search, state.definition.eligibility_rule
@@ -41,14 +42,20 @@ def daily_search(
         records = search.find_new_records(strategy.queries, sources, window, already_screened)
         if not records:
             continue
-        entries = screening.screen(
-            records, rule, llm, today, DateRange(start=window.start, end=window.end)
-        )
-        store.append_to_screening_ledger(living_meta_analysis_id, entries)
-        # Uncertain or possibly duplicate records are held from now on (#17).
-        store.add_escalations(
-            living_meta_analysis_id, escalations.from_screening(entries, state, today)
-        )
+        found_in = DateRange(start=window.start, end=window.end)
+        entries: list[LedgerEntry] = []
+        try:
+            for record in records:
+                entries.extend(screening.screen((record,), rule, llm, today, found_in))
+        finally:
+            # Even if the run stops partway (a failure, or the spending cap), keep what was
+            # screened and paid for. The next search reaches a full window back from this
+            # window's end, so it finds the records left unscreened here (ADR-0005).
+            store.append_to_screening_ledger(living_meta_analysis_id, entries)
+            # Uncertain or possibly duplicate records are held from now on (#17).
+            store.add_escalations(
+                living_meta_analysis_id, escalations.from_screening(entries, state, today)
+            )
         already_screened.update(record.id for record in records)
         screened += len(entries)
     return screened

@@ -1,4 +1,4 @@
-"""Escalation files: one YAML file per Escalation under `escalations/` (ADR-0006).
+"""Escalation files: one YAML file per Escalation under `escalations/` (ADR-0007).
 
 A file is written when the Escalation is raised, and rewritten when its issue is opened
 and when the Maintainer's decision is recorded, so each step's diff reads as one change.
