@@ -41,3 +41,26 @@ def test_a_snapshot_that_breaks_the_schema_is_never_written(tmp_path: Path) -> N
         write_snapshot(broken, tmp_path)
 
     assert not (tmp_path / "snapshot.json").exists()
+
+
+def test_the_prisma_counts_on_the_site_equal_the_screening_ledger_totals(tmp_path: Path) -> None:
+    build_site_data(evidence_root=REPO / "evidence", out_dir=tmp_path)
+
+    [skeleton] = json.loads((tmp_path / "snapshot.json").read_text())["livingMetaAnalyses"]
+    # The skeleton's hand-written ledger: 7 records, 3 excluded at triage; of the 4 assessed,
+    # 1 eligible, 1 uncertain, and 1 each excluded for population and for comparator.
+    assert skeleton["screening"] == {
+        "lastUpdated": "2026-11-28",
+        "prisma": {
+            "recordsScreened": 7,
+            "excludedAtTriage": 3,
+            "assessedForEligibility": 4,
+            "excludedAtEligibility": 2,
+            "exclusionReasons": [
+                {"category": "wrong_population", "label": "Ineligible population", "count": 1},
+                {"category": "wrong_comparator", "label": "Ineligible comparator", "count": 1},
+            ],
+            "awaitingHumanDecision": 1,
+            "eligible": 1,
+        },
+    }

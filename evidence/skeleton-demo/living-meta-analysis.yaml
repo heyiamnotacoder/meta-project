@@ -1,5 +1,7 @@
 # A tiny, made-up Living Meta-analysis used by the walking skeleton.
-# None of these drugs or trials exist.
+# None of these drugs or trials exist. Its screening-ledger.jsonl is hand-written too:
+# made-up records and decisions, so the site's PRISMA flow has something to show.
+# It has no Search Strategy, so the daily search skips it.
 id: skeleton-demo
 title: Skeleton demo (made-up data)
 condition: Demonstration condition (fictional)

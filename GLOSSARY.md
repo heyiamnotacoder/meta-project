@@ -39,6 +39,10 @@ The saved database queries for one Living Meta-analysis, one per searched databa
 The permanent record of every search hit ever screened for a Living Meta-analysis and the decision made on it. It is the source of the PRISMA flow, and no hit is screened twice.
 _Avoid_: search log, history
 
+**Pipeline Version**:
+The model IDs plus the prompt-set version that made an automated decision. Every Screening Ledger entry, extraction, RoB judgement and Update Note records one, so each decision can be scored against that version's Benchmark.
+_Avoid_: model version, prompt version (alone)
+
 **Included Study**:
 A trial that meets a Living Meta-analysis's eligibility rule. It contributes to every Outcome it reports data for, and to no others.
 _Avoid_: added study, new RCT (once included)

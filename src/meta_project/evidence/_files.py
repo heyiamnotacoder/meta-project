@@ -4,13 +4,16 @@ Layout of one Living Meta-analysis:
 
     <root>/<id>/living-meta-analysis.yaml   the definition
     <root>/<id>/studies/<study>.yaml        one file per Included Study
+    <root>/<id>/screening-ledger.jsonl      the Screening Ledger (ADR-0005)
 """
 
+from datetime import date
 from pathlib import Path
 from typing import Any, Literal, cast
 
 import yaml
 
+from meta_project.evidence._ledger import LEDGER_FILE, read_ledger
 from meta_project.evidence._types import (
     ArmCount,
     Effects,
@@ -19,6 +22,7 @@ from meta_project.evidence._types import (
     IncludedStudy,
     LivingMetaAnalysisDefinition,
     Outcome,
+    SearchStrategy,
     Treatment,
 )
 
@@ -48,7 +52,11 @@ def _read_state(folder: Path, living_meta_analysis_id: str) -> EvidenceState:
         _parse_study(_read_yaml(path), definition, path)
         for path in sorted((folder / STUDIES_DIR).glob("*.yaml"))
     )
-    return EvidenceState(definition=definition, studies=studies)
+    return EvidenceState(
+        definition=definition,
+        studies=studies,
+        screening_ledger=read_ledger(folder / LEDGER_FILE),
+    )
 
 
 def _read_yaml(path: Path) -> dict[str, Any]:
@@ -78,6 +86,12 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
     reference = str(data["reference_treatment"])
     if reference not in {t.id for t in treatments}:
         raise EvidenceError(f"reference treatment {reference!r} is not a Treatment")
+    eligibility_rule = data.get("eligibility_rule")
+    search = _parse_search(data["search"]) if "search" in data else None
+    if search is not None and not eligibility_rule:
+        raise EvidenceError(
+            "a Living Meta-analysis with a Search Strategy needs an eligibility_rule"
+        )
     return LivingMetaAnalysisDefinition(
         id=str(data["id"]),
         title=str(data["title"]),
@@ -87,7 +101,19 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         reference_treatment=reference,
         treatments=treatments,
         outcomes=outcomes,
+        eligibility_rule=None if eligibility_rule is None else str(eligibility_rule).strip(),
+        search=search,
     )
+
+
+def _parse_search(data: dict[str, Any]) -> SearchStrategy:
+    seed_last_search = data["seed_last_search"]
+    if not isinstance(seed_last_search, date):
+        raise EvidenceError("search.seed_last_search must be a date (YYYY-MM-DD)")
+    queries = {str(source): str(query).strip() for source, query in data["queries"].items()}
+    if not queries:
+        raise EvidenceError("search.queries must name at least one source")
+    return SearchStrategy(seed_last_search=seed_last_search, queries=queries)
 
 
 def _parse_study(

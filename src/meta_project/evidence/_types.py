@@ -2,7 +2,8 @@
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Literal
+from datetime import date
+from typing import Literal, get_args
 
 Effects = Literal["common", "random"]
 
@@ -26,6 +27,16 @@ class Outcome:
 
 
 @dataclass(frozen=True)
+class SearchStrategy:
+    """The saved database queries of one Living Meta-analysis, one per searched source."""
+
+    seed_last_search: date
+    """The Seed Meta-analysis's last search date, where the first search window starts."""
+    queries: Mapping[str, str]
+    """Query text keyed by source name, such as `pubmed`."""
+
+
+@dataclass(frozen=True)
 class LivingMetaAnalysisDefinition:
     """A Living Meta-analysis's definition: what it covers and how it is analysed."""
 
@@ -37,6 +48,10 @@ class LivingMetaAnalysisDefinition:
     reference_treatment: str
     treatments: tuple[Treatment, ...]
     outcomes: tuple[Outcome, ...]
+    eligibility_rule: str | None = None
+    """What a study must be to be included. Required once there is a Search Strategy."""
+    search: SearchStrategy | None = None
+    """None until the Living Meta-analysis is searched daily."""
 
     def treatment(self, treatment_id: str) -> Treatment:
         return next(t for t in self.treatments if t.id == treatment_id)
@@ -59,10 +74,93 @@ class IncludedStudy:
     """Arm-level data for each Outcome the study reports, keyed by Outcome id."""
 
 
+TriageDecision = Literal["pass", "exclude"]
+EligibilityDecision = Literal["include", "exclude", "uncertain"]
+TRIAGE_DECISIONS: tuple[TriageDecision, ...] = get_args(TriageDecision)
+ELIGIBILITY_DECISIONS: tuple[EligibilityDecision, ...] = get_args(EligibilityDecision)
+ExclusionCategory = Literal[
+    "not_randomised",
+    "wrong_population",
+    "wrong_intervention",
+    "wrong_comparator",
+    "no_eligible_outcome",
+    "not_a_trial_report",
+    "other",
+]
+EXCLUSION_CATEGORIES: tuple[ExclusionCategory, ...] = get_args(ExclusionCategory)
+
+
+@dataclass(frozen=True)
+class DateRange:
+    """Inclusive range of dates."""
+
+    start: date
+    end: date
+
+
+@dataclass(frozen=True)
+class ScreenedRecord:
+    """What the Screening Ledger keeps about a search hit: who it is, not its full text."""
+
+    id: str
+    """`<source>:<source's own id>`, such as `pubmed:39018058`. Unique within a ledger."""
+    source: str
+    title: str
+    entry_date: date
+    pmid: str | None
+    doi: str | None
+    registry_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class TriageJudgement:
+    """The high-recall first pass on title and abstract."""
+
+    decision: TriageDecision
+    reason: str
+    model: str
+
+
+@dataclass(frozen=True)
+class EligibilityJudgement:
+    """The eligibility decision against the Living Meta-analysis's eligibility rule."""
+
+    decision: EligibilityDecision
+    exclusion_category: ExclusionCategory | None
+    """Set only when `decision` is `exclude`."""
+    reason: str
+    model: str
+
+
+@dataclass(frozen=True)
+class LedgerEntry:
+    """One screened record in the Screening Ledger, with every decision made on it."""
+
+    record: ScreenedRecord
+    search_window: DateRange
+    """The entry-date window of the search that found the record."""
+    screened_on: date
+    pipeline_version: str
+    triage: TriageJudgement
+    eligibility: EligibilityJudgement | None
+    """None when triage excluded the record."""
+
+    @property
+    def final_decision(self) -> EligibilityDecision:
+        return "exclude" if self.eligibility is None else self.eligibility.decision
+
+
 @dataclass(frozen=True)
 class EvidenceState:
     definition: LivingMetaAnalysisDefinition
     studies: tuple[IncludedStudy, ...]
+    screening_ledger: tuple[LedgerEntry, ...] = ()
+
+    @property
+    def searched_through(self) -> date | None:
+        """End of the latest search window that found a record now in the Screening Ledger,
+        or None before the first one. Every earlier entry date has been searched."""
+        return max((e.search_window.end for e in self.screening_ledger), default=None)
 
     def studies_reporting(self, outcome_id: str) -> tuple[IncludedStudy, ...]:
         return tuple(s for s in self.studies if outcome_id in s.outcomes)

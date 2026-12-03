@@ -4,11 +4,12 @@ import json
 import math
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal, TypedDict
+from typing import Literal, NotRequired, TypedDict
 
 import jsonschema
 
-from meta_project.evidence import LivingMetaAnalysisDefinition, Outcome
+from meta_project.evidence import LedgerEntry, LivingMetaAnalysisDefinition, Outcome
+from meta_project.reporting._prisma import ScreeningJson, screening_summary
 from meta_project.stats import Effects, NetworkFit
 
 # The schema lives at the repository root because the site's TypeScript types are
@@ -56,6 +57,7 @@ class LivingMetaAnalysisJson(TypedDict):
     condition: str
     framework: Literal["frequentist", "bayesian"]
     outcomes: list[OutcomeJson]
+    screening: NotRequired[ScreeningJson]
 
 
 class Snapshot(TypedDict):
@@ -76,6 +78,7 @@ class OutcomeAnalysis:
 class AnalysedLivingMetaAnalysis:
     definition: LivingMetaAnalysisDefinition
     outcomes: tuple[OutcomeAnalysis, ...]
+    screening_ledger: tuple[LedgerEntry, ...] = ()
 
 
 def build_snapshot(analyses: tuple[AnalysedLivingMetaAnalysis, ...]) -> Snapshot:
@@ -100,13 +103,17 @@ def write_snapshot(snapshot: Snapshot, out_dir: Path) -> Path:
 
 def _living_meta_analysis(analysis: AnalysedLivingMetaAnalysis) -> LivingMetaAnalysisJson:
     definition = analysis.definition
-    return {
+    result: LivingMetaAnalysisJson = {
         "id": definition.id,
         "title": definition.title,
         "condition": definition.condition,
         "framework": definition.framework,
         "outcomes": [_outcome(definition, o) for o in analysis.outcomes],
     }
+    # Shown once the Living Meta-analysis is searched, or has a ledger to show.
+    if definition.search is not None or analysis.screening_ledger:
+        result["screening"] = screening_summary(analysis.screening_ledger)
+    return result
 
 
 def _outcome(definition: LivingMetaAnalysisDefinition, analysis: OutcomeAnalysis) -> OutcomeJson:

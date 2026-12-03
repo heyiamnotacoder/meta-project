@@ -10,6 +10,8 @@ The daily pipeline is a thin GitHub Actions workflow. For one Living Meta-analys
 - `stats`: Bayesian and frequentist NMA engines behind one interface
 - `reporting`: the difference between versions, Update Notes, and site JSON snapshots
 
+They reach the language models through one more module, `llm`, the only code that talks to the Anthropic API, so the spending cap and the test fakes each have one home.
+
 The site (Vite + React + TypeScript) reads only those snapshots. `benchmark` sits outside the daily path and is run by hand.
 
 We chose this over one end-to-end LLM agent for three reasons. Every decision must be traceable to a pipeline version for the paper. The two stats engines must be swappable per Seed. And the evidence store (ADR-0001) must have exactly one module that writes to it.
