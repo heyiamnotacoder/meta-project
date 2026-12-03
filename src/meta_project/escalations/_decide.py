@@ -11,9 +11,7 @@ MAINTAINER_ROLES = frozenset({"OWNER", "MEMBER", "COLLABORATOR"})
 """Only people with a role in the repository can decide; anyone else's comment is ignored."""
 
 
-def read_decision(
-    escalation: Escalation, comments: Sequence[IssueComment], today: date
-) -> Resolution | None:
+def read_decision(comments: Sequence[IssueComment], today: date) -> Resolution | None:
     """The Maintainer's latest decision on the issue, or None if there is none yet.
 
     A decision is a comment from someone with a role in the repository holding one command

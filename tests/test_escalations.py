@@ -210,6 +210,7 @@ def test_a_record_sharing_a_registry_id_with_an_included_study_is_escalated(
     world.pubmed.records.append(_record("90000002", registry_ids=("NCT80000001",)))
 
     world.run(date(2026, 12, 1))
+    world.run(date(2026, 12, 2))
 
     [issue] = world.tracker.issues.values()
     assert "NCT80000001" in issue.body and "ALPHA-1" in issue.body
@@ -301,3 +302,49 @@ def test_the_prisma_flow_counts_held_records_then_the_maintainers_decision(
     decided = prisma()
     assert (decided["awaitingHumanDecision"], decided["excludedAtEligibility"]) == (0, 1)
     assert [r["category"] for r in decided["exclusionReasons"]] == ["excluded_by_maintainer"]
+
+
+def test_escalations_raised_before_a_search_failure_still_get_their_issue(world: World) -> None:
+    world.pubmed.records.append(_record("90000001"))
+    world.pubmed.records.append(_record("90000003"))
+    world.llm.eligibility = {"pubmed:90000001": UNCERTAIN}
+
+    @dataclass
+    class FailsOnSecondRecord(FakeLlm):
+        def complete_json(self, request: LlmRequest) -> LlmReply:
+            if request.subject == "pubmed:90000003":
+                raise RuntimeError("the API is down")
+            return super().complete_json(request)
+
+    world.llm = FailsOnSecondRecord(world.llm.eligibility)
+    with pytest.raises(RuntimeError):
+        world.run(date(2026, 12, 1))
+
+    assert len(world.tracker.issues) == 1
+    assert world.store.load(LMA).is_held("pubmed:90000001")
+
+
+def test_an_issue_that_failed_to_close_is_closed_by_the_next_run(world: World) -> None:
+    world.pubmed.notices.append(
+        PublicationNotice(pmid="80000002", kind="retraction", notice="Retraction (PMID 9)")
+    )
+    world.run(date(2026, 12, 1))
+    world.tracker.reply(1, "/exclude")
+
+    @dataclass
+    class CloseFailsOnce(FakeIssueTracker):
+        failed: bool = False
+
+        def close(self, number: int, comment: str) -> None:
+            if not self.failed:
+                self.failed = True
+                raise RuntimeError("GitHub is down")
+            super().close(number, comment)
+
+    world.tracker = CloseFailsOnce(world.tracker.issues)
+    with pytest.raises(RuntimeError):
+        world.run(date(2026, 12, 5))
+    world.run(date(2026, 12, 6))
+
+    assert world.tracker.issues[1].closed_with is not None
+    assert world.pooled() == 1

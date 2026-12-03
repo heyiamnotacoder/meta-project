@@ -3,9 +3,13 @@
 from collections.abc import Iterable, Sequence
 from datetime import date
 
-from meta_project.evidence import Escalation, EvidenceState, LedgerEntry
+from meta_project.evidence import Escalation, EscalationTrigger, EvidenceState, LedgerEntry
 from meta_project.search import NoticeKind, PublicationNotice
 
+NOTICE_TRIGGERS: dict[NoticeKind, EscalationTrigger] = {
+    "retraction": "retraction",
+    "expression_of_concern": "expression_of_concern",
+}
 NOTICE_NAMES: dict[NoticeKind, str] = {
     "retraction": "a retraction",
     "expression_of_concern": "an expression of concern",
@@ -39,6 +43,7 @@ def from_screening(
         overlaps = [
             (study, sorted(set(record.registry_ids) & set(study.registry_ids)))
             for study in state.studies
+            if state.human_decision(study.id) != "exclude"
         ]
         shared = [
             f"{', '.join(ids)} with {study.id} ({study.label})" for study, ids in overlaps if ids
@@ -73,7 +78,7 @@ def from_notices(
     studies = {study.id: study for study in state.studies}
     raised = [
         Escalation(
-            trigger=kind,
+            trigger=NOTICE_TRIGGERS[kind],
             subject=study_id,
             subject_title=studies[study_id].label,
             raised_on=today,

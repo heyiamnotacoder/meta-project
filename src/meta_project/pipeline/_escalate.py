@@ -19,30 +19,28 @@ def record_decisions(
     for escalation in store.load(living_meta_analysis_id).escalations:
         if not escalation.is_open or escalation.issue is None:
             continue
-        resolution = escalations.read_decision(
-            escalation, tracker.comments(escalation.issue), today
-        )
+        resolution = escalations.read_decision(tracker.comments(escalation.issue), today)
         if resolution is None:
             continue
         done = replace(escalation, resolution=resolution)
-        store.update_escalation(living_meta_analysis_id, done)
+        # Closed first: if saving then fails, the next run reads the same decision from
+        # the closed issue and tries again, instead of leaving the issue open for good.
         tracker.close(escalation.issue, escalations.closing_comment(done))
+        store.update_escalation(living_meta_analysis_id, done)
         resolved.append(done)
     return tuple(resolved)
 
 
 def check_publication_notices(
     store: EvidenceStore, living_meta_analysis_id: str, notices: NoticeSource, today: date
-) -> int:
-    """Escalate each new retraction or expression of concern on an Included Study.
-    Returns the number raised."""
+) -> None:
+    """Escalate each new retraction or expression of concern on an Included Study. Only
+    studies with a PMID can be looked up; Registry Results have no notices to find."""
     state = store.load(living_meta_analysis_id)
     pmids = sorted({study.pmid for study in state.studies if study.pmid})
-    if not pmids:
-        return 0
-    raised = escalations.from_notices(notices.publication_notices(pmids), state, today)
-    store.add_escalations(living_meta_analysis_id, raised)
-    return len(raised)
+    if pmids:
+        raised = escalations.from_notices(notices.publication_notices(pmids), state, today)
+        store.add_escalations(living_meta_analysis_id, raised)
 
 
 def open_issues(store: EvidenceStore, living_meta_analysis_id: str, tracker: IssueTracker) -> int:

@@ -1,5 +1,7 @@
 """One daily run of one Living Meta-analysis: the Maintainer's decisions first, then the
-search and screening, then the retraction check, then issues for any new Escalation."""
+search and screening, then the retraction check, then issues for any new Escalation.
+A failing search skips the retraction check until the next run, which catches up: a
+notice, once published, stays linked to its article."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -18,9 +20,9 @@ class DailyRun:
     """What one daily run changed."""
 
     resolved: tuple[Escalation, ...]
-    """Escalations the Maintainer resolved since the last run; they apply from this run."""
+    """Escalations the Maintainer resolved since the last run; they apply from this run.
+    The Update Note reports them as resolved by a human (#12)."""
     screened: int
-    escalations_opened: int
 
 
 def daily_run(
@@ -33,7 +35,11 @@ def daily_run(
     notices: search.NoticeSource,
 ) -> DailyRun:
     resolved = record_decisions(store, living_meta_analysis_id, tracker, today)
-    screened = daily_search(store, living_meta_analysis_id, today, sources, llm)
+    try:
+        screened = daily_search(store, living_meta_analysis_id, today, sources, llm)
+    finally:
+        # Escalations raised before a failure or a cap stop still reach the Maintainer today.
+        open_issues(store, living_meta_analysis_id, tracker)
     check_publication_notices(store, living_meta_analysis_id, notices, today)
-    opened = open_issues(store, living_meta_analysis_id, tracker)
-    return DailyRun(resolved=resolved, screened=screened, escalations_opened=opened)
+    open_issues(store, living_meta_analysis_id, tracker)
+    return DailyRun(resolved=resolved, screened=screened)

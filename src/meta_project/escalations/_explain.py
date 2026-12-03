@@ -4,48 +4,61 @@ It states the trigger, the study, what the automation saw and the decision neede
 how to answer, so the Maintainer can decide without redoing the investigation.
 """
 
+from dataclasses import dataclass
+
 from meta_project.escalations._decide import COMMANDS
-from meta_project.evidence import Escalation, EscalationTrigger, EvidenceState
+from meta_project.evidence import Escalation, EscalationTrigger, EvidenceState, HumanDecision
 from meta_project.issues import Issue
 
 TITLE_LENGTH = 90
 
-LABELS: dict[EscalationTrigger, str] = {
-    "uncertain_eligibility": "Uncertain eligibility",
-    "shared_registry_id": "Registry ID shared with an Included Study",
-    "retraction": "Retraction of an Included Study",
-    "expression_of_concern": "Expression of concern on an Included Study",
+
+@dataclass(frozen=True)
+class TriggerText:
+    """How the issue words one trigger."""
+
+    label: str
+    question: str
+    """The decision needed."""
+    meanings: dict[HumanDecision, str]
+    """What each decision does to the subject."""
+
+
+KEEP_OR_DROP: dict[HumanDecision, str] = {
+    "include": "keep the study in every Outcome it reports",
+    "exclude": "take the study out of every Outcome",
 }
 
-QUESTIONS: dict[EscalationTrigger, str] = {
-    "uncertain_eligibility": "Does this record meet the eligibility rule?",
-    "shared_registry_id": (
-        "Is this a separate trial that should be included, or another report of the trial "
-        "already included, which should be left out?"
+TEXTS: dict[EscalationTrigger, TriggerText] = {
+    "uncertain_eligibility": TriggerText(
+        label="Uncertain eligibility",
+        question="Does this record meet the eligibility rule?",
+        meanings={
+            "include": "it is eligible; it goes on to extraction like any included record",
+            "exclude": "it is not eligible; it is excluded",
+        },
     ),
-    "retraction": "Should this study stay in the analysis now that it has been retracted?",
-    "expression_of_concern": (
-        "Should this study stay in the analysis despite the expression of concern?"
+    "shared_registry_id": TriggerText(
+        label="Registry ID shared with an Included Study",
+        question=(
+            "Is this a separate trial that should be included, or another report of the "
+            "trial already included, which should be left out?"
+        ),
+        meanings={
+            "include": "it is a separate trial; it goes on to extraction",
+            "exclude": "it reports a trial already counted; it is left out",
+        },
     ),
-}
-
-MEANINGS: dict[EscalationTrigger, dict[str, str]] = {
-    "uncertain_eligibility": {
-        "include": "it is eligible; it goes on to extraction like any included record",
-        "exclude": "it is not eligible; it is excluded",
-    },
-    "shared_registry_id": {
-        "include": "it is a separate trial; it goes on to extraction",
-        "exclude": "it reports a trial already counted; it is left out",
-    },
-    "retraction": {
-        "include": "keep the study in every Outcome it reports",
-        "exclude": "take the study out of every Outcome",
-    },
-    "expression_of_concern": {
-        "include": "keep the study in every Outcome it reports",
-        "exclude": "take the study out of every Outcome",
-    },
+    "retraction": TriggerText(
+        label="Retraction of an Included Study",
+        question="Should this study stay in the analysis now that it has been retracted?",
+        meanings=KEEP_OR_DROP,
+    ),
+    "expression_of_concern": TriggerText(
+        label="Expression of concern on an Included Study",
+        question="Should this study stay in the analysis despite the expression of concern?",
+        meanings=KEEP_OR_DROP,
+    ),
 }
 
 
@@ -54,9 +67,9 @@ def issue_for(escalation: Escalation, state: EvidenceState) -> Issue:
     title = escalation.subject_title
     if len(title) > TITLE_LENGTH:
         title = title[: TITLE_LENGTH - 1].rstrip() + "…"
-    meanings = MEANINGS[escalation.trigger]
+    text = TEXTS[escalation.trigger]
     lines = [
-        f"**{LABELS[escalation.trigger]}** in the Living Meta-analysis **{definition.title}** "
+        f"**{text.label}** in the Living Meta-analysis **{definition.title}** "
         f"(`{definition.id}`), raised by the daily run of {escalation.raised_on.isoformat()}.",
         "",
         f"**Study:** {escalation.subject_title}",
@@ -64,7 +77,7 @@ def issue_for(escalation: Escalation, state: EvidenceState) -> Issue:
         "",
         f"**What the automation saw:** {escalation.evidence_seen}",
         "",
-        f"**Decision needed:** {QUESTIONS[escalation.trigger]}",
+        f"**Decision needed:** {text.question}",
     ]
     if escalation.trigger == "uncertain_eligibility" and definition.eligibility_rule:
         lines += ["", "The eligibility rule:", "", f"> {definition.eligibility_rule}"]
@@ -75,15 +88,14 @@ def issue_for(escalation: Escalation, state: EvidenceState) -> Issue:
         "**To decide,** comment with one of these on a line of its own "
         "(add a note on other lines if you like):",
         "",
-        *(f"- `{command}`: {meanings[decision]}" for command, decision in COMMANDS.items()),
+        *(f"- `{command}`: {text.meanings[decision]}" for command, decision in COMMANDS.items()),
         "",
         "The next daily run records your decision, applies it and closes this issue.",
         "",
         f"<!-- meta-project-escalation: {definition.id}/{escalation.id} -->",
     ]
     return Issue(
-        title=f"Escalation ({definition.id}): {LABELS[escalation.trigger]}: {title} "
-        f"[{escalation.subject}]",
+        title=f"Escalation ({definition.id}): {text.label}: {title} [{escalation.subject}]",
         body="\n".join(lines),
     )
 

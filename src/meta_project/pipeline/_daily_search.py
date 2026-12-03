@@ -51,11 +51,13 @@ def daily_search(
             # Even if the run stops partway (a failure, or the spending cap), keep what was
             # screened and paid for. The next search reaches a full window back from this
             # window's end, so it finds the records left unscreened here (ADR-0005).
-            store.append_to_screening_ledger(living_meta_analysis_id, entries)
-            # Uncertain or possibly duplicate records are held from now on (#17).
+            # Uncertain or possibly duplicate records are held from now on (#17). The hold
+            # is saved first: if the ledger write then fails, the record is screened again
+            # and its Escalation, already raised, is not raised twice.
             store.add_escalations(
                 living_meta_analysis_id, escalations.from_screening(entries, state, today)
             )
+            store.append_to_screening_ledger(living_meta_analysis_id, entries)
         already_screened.update(record.id for record in records)
         screened += len(entries)
     return screened

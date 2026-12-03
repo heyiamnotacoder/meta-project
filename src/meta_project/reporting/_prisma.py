@@ -55,13 +55,14 @@ def screening_summary(
     the Maintainer's decision replaces the model's. A record missing from `decisions` keeps
     its ledger decision."""
     assessed = [e for e in ledger if e.eligibility is not None]
-    now = Counter(decisions.get(e.record.id, e.final_decision) for e in assessed)
+    now: Counter[EligibilityDecision] = Counter()
     reasons: Counter[ReportedExclusion] = Counter()
     for entry in assessed:
-        if decisions.get(entry.record.id, entry.final_decision) != "exclude":
-            continue
-        category = entry.eligibility.exclusion_category if entry.eligibility else None
-        reasons[category or "excluded_by_maintainer"] += 1
+        decision = decisions.get(entry.record.id, entry.final_decision)
+        now[decision] += 1
+        if decision == "exclude":
+            category = entry.eligibility.exclusion_category if entry.eligibility else None
+            reasons[category or "excluded_by_maintainer"] += 1
     last = max((e.screened_on for e in ledger), default=None)
     return {
         "lastUpdated": None if last is None else last.isoformat(),

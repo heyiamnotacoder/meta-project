@@ -52,7 +52,13 @@ def _daily_search_all(evidence_root: Path, spend_log: Path) -> bool:
     cap = Decimal(os.environ.get("LLM_MONTHLY_CAP_USD") or DEFAULT_MONTHLY_CAP_USD)
     llm = SpendCappedClient(AnthropicClient(), SpendLog(spend_log), cap, _now)
     report = run_daily_search(
-        store, _now().date(), sources, llm, _issue_tracker(), sources["pubmed"], _run_url()
+        store,
+        _now().date(),
+        sources,
+        llm,
+        _issue_tracker(),
+        notices=sources["pubmed"],
+        run_url=_run_url(),
     )
     for living_meta_analysis_id, screened in report.screened.items():
         print(f"{living_meta_analysis_id}: {screened} new record(s) screened")

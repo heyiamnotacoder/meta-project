@@ -165,10 +165,6 @@ EscalationTrigger = Literal[
     "expression_of_concern",
 ]
 ESCALATION_TRIGGERS: tuple[EscalationTrigger, ...] = get_args(EscalationTrigger)
-RECORD_TRIGGERS: frozenset[EscalationTrigger] = frozenset(
-    {"uncertain_eligibility", "shared_registry_id"}
-)
-"""Triggers raised on a Screening Ledger record; the others are raised on an Included Study."""
 HumanDecision = Literal["include", "exclude"]
 HUMAN_DECISIONS: tuple[HumanDecision, ...] = get_args(HumanDecision)
 
