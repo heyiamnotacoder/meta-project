@@ -195,7 +195,9 @@ class EvidenceState:
     @property
     def searched_through(self) -> date | None:
         """End of the latest search window that found a record now in the Screening Ledger,
-        or None before the first one. Every earlier entry date has been searched."""
+        or None before the first one. Every entry date before that window has been searched;
+        the window itself may have been cut short by a failure, so the next search reaches
+        a full window back (ADR-0005)."""
         return max((e.search_window.end for e in self.screening_ledger), default=None)
 
     def studies_reporting(self, outcome_id: str) -> tuple[IncludedStudy, ...]:

@@ -1,9 +1,11 @@
 name: Daily search
 
 # Searches and screens every Living Meta-analysis that has a Search Strategy (#11),
-# one at a time, and commits each one that changed. A day with nothing new commits
-# nothing. Pushes made with the workflow token don't trigger other workflows, so
-# after a commit this run starts CI on main itself, which rebuilds and deploys the site.
+# one at a time, and commits each one that changed, then the month's LLM spend log.
+# A day with nothing new commits nothing. A run that hits the spending cap or fails
+# opens one ready-for-human issue (ADR-0006). Pushes made with the workflow token don't
+# trigger other workflows, so after a commit this run starts CI on main itself, which
+# rebuilds and deploys the site.
 on:
   schedule:
     - cron: "17 5 * * *"
@@ -17,6 +19,7 @@ concurrency:
 permissions:
   contents: write
   actions: write
+  issues: write
 
 jobs:
   search:
@@ -31,7 +34,10 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
-        run: uv run meta-project --evidence evidence daily-search
+          GITHUB_TOKEN: ${{ github.token }}
+          # Unset means the default of $50 a month.
+          LLM_MONTHLY_CAP_USD: ${{ vars.LLM_MONTHLY_CAP_USD }}
+        run: uv run meta-project --evidence evidence --spend-log llm-spend daily-search
       # Runs even if the search step failed: every window a Living Meta-analysis
       # finished is already in its ledger, and the next run resumes from there.
       - name: Commit each Living Meta-analysis that changed
@@ -49,13 +55,18 @@ jobs:
               committed=true
             fi
           done
+          if [ -n "$(git status --porcelain -- llm-spend)" ]; then
+            git add -- llm-spend
+            git commit --quiet -m "Record LLM spend ($(date -u +%F))"
+            committed=true
+          fi
           echo "committed=$committed" >> "$GITHUB_OUTPUT"
       - name: Push and rebuild the site
         if: ${{ !cancelled() && steps.commit.outputs.committed == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        # main may have moved during the run. These commits touch only ledger files,
-        # so rebasing onto the new main is safe; retry in case it moves again.
+        # main may have moved during the run. These commits touch only ledger files and
+        # the spend log, so rebasing onto the new main is safe; retry in case it moves again.
         run: |
           for attempt in 1 2 3 4; do
             git pull --rebase --quiet origin main && git push origin HEAD:main && break
