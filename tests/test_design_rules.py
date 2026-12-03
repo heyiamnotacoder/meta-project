@@ -1,10 +1,5 @@
-"""The design rules (ticket #16, spec #1 stories 51-53): what one study's reported arms
-become before they enter the evidence store.
-
-Arm-level rules only. Paired crossover estimates and cluster-adjusted estimates are
-effect estimates, which study files and engines can't hold yet (#33), so a
-study offering only those is unusable for now.
-"""
+"""The design rules (#16, ADR-0006): what one study's reported arms become before they
+enter the evidence store."""
 
 import pytest
 
@@ -12,7 +7,10 @@ from meta_project.evidence import ArmCount
 from meta_project.extraction import (
     DEFAULT_ICC,
     ClusterDesign,
+    CombinedArms,
     CrossoverDesign,
+    DesignEffect,
+    FirstPeriodData,
     ParallelDesign,
     ReportedArm,
     ReportedOutcome,
@@ -36,6 +34,7 @@ def test_a_parallel_two_arm_trial_passes_through_unchanged() -> None:
 
     assert applied.outcomes == {"easi75": (ArmCount("a", 30, 100), ArmCount("pbo", 10, 98))}
     assert applied.unusable == {}
+    assert applied.adjustments == {}
 
 
 def test_multi_arm_combines_arms_on_one_treatment_and_drops_ineligible_arms() -> None:
@@ -52,7 +51,7 @@ def test_multi_arm_combines_arms_on_one_treatment_and_drops_ineligible_arms() ->
 
     assert applied.outcomes == {"easi75": (ArmCount("a", 50, 200), ArmCount("pbo", 10, 100))}
     assert participants(applied.outcomes["easi75"]) == 300  # each eligible patient once
-    assert "combined" in applied.notes["easi75"].lower()
+    assert applied.adjustments == {"easi75": (CombinedArms(),)}
 
 
 def test_multi_arm_keeps_arms_on_different_treatments_without_splitting_the_control() -> None:
@@ -93,7 +92,7 @@ def test_crossover_uses_first_period_data_and_never_the_pooled_periods() -> None
 
     assert applied.outcomes == {"easi75": (ArmCount("a", 14, 30), ArmCount("pbo", 5, 30))}
     assert participants(applied.outcomes["easi75"]) == 60
-    assert "first-period" in applied.notes["easi75"].lower()
+    assert applied.adjustments == {"easi75": (FirstPeriodData(),)}
 
 
 @pytest.mark.parametrize(
@@ -132,8 +131,9 @@ def test_cluster_trial_is_shrunk_by_the_design_effect_with_the_default_icc() -> 
 
     # 15.5 and 4.5 round half up, as in the Cochrane Handbook's worked example.
     assert applied.outcomes == {"easi75": (ArmCount("a", 16, 100), ArmCount("pbo", 5, 90))}
-    assert f"ICC {DEFAULT_ICC}" in applied.notes["easi75"]
-    assert "default" in applied.notes["easi75"]
+    assert applied.adjustments == {
+        "easi75": (DesignEffect(value=2, mean_cluster_size=21, icc=0.05, icc_reported=False),)
+    }
 
 
 def test_cluster_trial_uses_its_own_reported_icc_over_the_default() -> None:
@@ -143,6 +143,10 @@ def test_cluster_trial_uses_its_own_reported_icc_over_the_default() -> None:
     )
 
     assert applied.outcomes == {"easi75": (ArmCount("a", 10, 100), ArmCount("pbo", 5, 100))}
+    (effect,) = applied.adjustments["easi75"]
+    assert isinstance(effect, DesignEffect)
+    assert effect.value == pytest.approx(3.0)
+    assert (effect.icc, effect.icc_reported) == (0.2, True)
 
 
 @pytest.mark.parametrize(

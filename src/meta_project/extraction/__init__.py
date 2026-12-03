@@ -5,9 +5,13 @@ Applies the design rules (multi-arm, crossover, cluster) before data reaches `ev
 
 from meta_project.extraction._design_rules import (
     DEFAULT_ICC,
+    Adjustment,
     AppliedDesign,
     ClusterDesign,
+    CombinedArms,
     CrossoverDesign,
+    DesignEffect,
+    FirstPeriodData,
     ParallelDesign,
     ReportedArm,
     ReportedOutcome,
@@ -17,9 +21,13 @@ from meta_project.extraction._design_rules import (
 
 __all__ = [
     "DEFAULT_ICC",
+    "Adjustment",
     "AppliedDesign",
     "ClusterDesign",
+    "CombinedArms",
     "CrossoverDesign",
+    "DesignEffect",
+    "FirstPeriodData",
     "ParallelDesign",
     "ReportedArm",
     "ReportedOutcome",

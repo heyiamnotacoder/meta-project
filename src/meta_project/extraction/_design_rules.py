@@ -1,26 +1,13 @@
 """The design rules: what one study's reported arms become before they reach `evidence`.
 
-Cochrane Handbook rules (spec #1, stories 51-53), applied per Outcome, because what a
-study reports (first-period data, a cluster-adjusted estimate) can differ by Outcome:
-
-- **Multi-arm:** arms not in the network are dropped, and arms that map to the same
-  Treatment are combined. Arms on different Treatments stay as one multi-arm study:
-  both engines model the correlation between its comparisons, as both Seeds do, so the
-  shared control is entered once and never split.
-- **Crossover:** first-period data, which is a parallel trial. Data pooled over periods
-  holds every patient in every arm, so it is never used.
-- **Cluster-RCT:** the design-effect adjustment, dividing events and participants by
-  1 + (m - 1) * ICC, with the trial's own ICC or else `DEFAULT_ICC`.
-
-The Handbook prefers a paired estimate for a crossover trial and a cluster-adjusted
-estimate for a cluster trial. Both are effect estimates with a standard error, which
-study files and the engines don't hold yet, so for now they don't make an Outcome
-usable on their own. Such an Outcome is unusable, with a reason that says so.
+Cochrane Handbook rules for multi-arm, crossover and cluster trials (spec #1, stories
+51-53), applied per Outcome, because what a study reports can differ by Outcome. What
+each rule does, and why a shared control is never split, is in ADR-0006.
 """
 
 import math
 from collections.abc import Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import assert_never
 
 from meta_project.evidence import ArmCount
@@ -93,16 +80,42 @@ StudyDesign = ParallelDesign | CrossoverDesign | ClusterDesign
 
 
 @dataclass(frozen=True)
+class CombinedArms:
+    """Arms on the same Treatment were summed into one."""
+
+
+@dataclass(frozen=True)
+class FirstPeriodData:
+    """A crossover trial's first-period data was used, as a parallel trial."""
+
+
+@dataclass(frozen=True)
+class DesignEffect:
+    """A cluster trial's events and participants were divided by `value`."""
+
+    value: float
+    """1 + (mean_cluster_size - 1) * icc."""
+    mean_cluster_size: float
+    icc: float
+    icc_reported: bool
+    """True when the trial reported its own ICC, False when the default was assumed."""
+
+
+Adjustment = CombinedArms | FirstPeriodData | DesignEffect
+"""What a design rule changed, in order, for the Update Note to state."""
+
+
+@dataclass(frozen=True)
 class AppliedDesign:
     """One study after the design rules, ready for the evidence store."""
 
-    outcomes: Mapping[str, tuple[ArmCount, ...]] = field(default_factory=dict)
+    outcomes: Mapping[str, tuple[ArmCount, ...]]
     """Arm data for each Outcome that can be analysed, with at least two Treatments."""
-    unusable: Mapping[str, str] = field(default_factory=dict)
+    unusable: Mapping[str, str]
     """Outcomes reported but unusable because of the design, each with its reason.
     Included, listed, never pooled, never an Escalation."""
-    notes: Mapping[str, str] = field(default_factory=dict)
-    """What a rule changed for an analysable Outcome, in a sentence for the Update Note."""
+    adjustments: Mapping[str, tuple[Adjustment, ...]]
+    """What the rules changed for each analysable Outcome; absent when nothing changed."""
 
 
 def apply_design_rules(
@@ -114,19 +127,16 @@ def apply_design_rules(
     """Apply the design rules to every Outcome a study reports."""
     analysable: dict[str, tuple[ArmCount, ...]] = {}
     unusable: dict[str, str] = {}
-    notes: dict[str, str] = {}
+    adjustments: dict[str, tuple[Adjustment, ...]] = {}
     for outcome_id, reported in outcomes.items():
-        result = _one_outcome(design, reported, default_icc)
+        result = _apply_to_outcome(design, reported, default_icc)
         if isinstance(result, _Unusable):
             unusable[outcome_id] = result.reason
-            continue
-        arms, steps = result
-        if len(arms) >= 2:
-            analysable[outcome_id] = arms
-            if steps:
-                note = "; ".join(steps)
-                notes[outcome_id] = note[0].upper() + note[1:] + "."
-    return AppliedDesign(outcomes=analysable, unusable=unusable, notes=notes)
+        elif len(result.arms) >= 2:
+            analysable[outcome_id] = result.arms
+            if result.adjustments:
+                adjustments[outcome_id] = result.adjustments
+    return AppliedDesign(outcomes=analysable, unusable=unusable, adjustments=adjustments)
 
 
 @dataclass(frozen=True)
@@ -134,16 +144,18 @@ class _Unusable:
     reason: str
 
 
-_Analysable = tuple[tuple[ArmCount, ...], list[str]]
-"""Arms after the rules, and the steps that changed them."""
+@dataclass(frozen=True)
+class _Analysable:
+    arms: tuple[ArmCount, ...]
+    adjustments: tuple[Adjustment, ...]
 
 
-def _one_outcome(
+def _apply_to_outcome(
     design: StudyDesign, reported: ReportedOutcome, default_icc: float
 ) -> _Analysable | _Unusable:
     match design:
         case ParallelDesign():
-            return _combined(reported.arms, [])
+            return _combine_arms(reported.arms)
         case CrossoverDesign():
             if reported.first_period_arms is None:
                 return _Unusable(
@@ -152,7 +164,7 @@ def _one_outcome(
                     if reported.paired_estimate
                     else "crossover trial reports neither paired nor first-period data"
                 )
-            return _combined(reported.first_period_arms, ["first-period data of a crossover trial"])
+            return _combine_arms(reported.first_period_arms, FirstPeriodData())
         case ClusterDesign(mean_cluster_size=None):
             return _Unusable(
                 "cluster trial reports only a cluster-adjusted estimate, which can't be "
@@ -163,52 +175,42 @@ def _one_outcome(
             )
         case ClusterDesign(mean_cluster_size=cluster_size, icc=icc):
             assert cluster_size is not None  # the case above took None
-            return _design_effect_adjusted(
-                _combined(reported.arms, []), cluster_size, icc, default_icc
+            effect = DesignEffect(
+                value=1 + (cluster_size - 1) * (default_icc if icc is None else icc),
+                mean_cluster_size=cluster_size,
+                icc=default_icc if icc is None else icc,
+                icc_reported=icc is not None,
             )
+            return _divide_by_design_effect(_combine_arms(reported.arms), effect)
         case _:
             assert_never(design)
 
 
-def _combined(arms: tuple[ReportedArm, ...], steps: list[str]) -> _Analysable:
-    combined = _combine_by_treatment(arms)
-    if len(combined) < sum(1 for a in arms if a.treatment is not None):
-        steps = [*steps, "arms on the same Treatment combined"]
-    return combined, steps
-
-
-def _design_effect_adjusted(
-    analysable: _Analysable, cluster_size: float, icc: float | None, default_icc: float
-) -> _Analysable:
-    arms, steps = analysable
-    used_icc, icc_source = (icc, "reported") if icc is not None else (default_icc, "default")
-    design_effect = 1 + (cluster_size - 1) * used_icc
-    adjusted = tuple(
-        ArmCount(
-            a.treatment,
-            _round_half_up(a.events / design_effect),
-            _round_half_up(a.total / design_effect),
-        )
-        for a in arms
-    )
-    step = (
-        f"cluster trial divided by design effect {design_effect:.3g} "
-        f"(mean cluster size {cluster_size:g}, {icc_source} ICC {used_icc:g})"
-    )
-    return adjusted, [*steps, step]
-
-
-def _combine_by_treatment(arms: tuple[ReportedArm, ...]) -> tuple[ArmCount, ...]:
+def _combine_arms(arms: tuple[ReportedArm, ...], *done: Adjustment) -> _Analysable:
     """Drop arms outside the network and sum arms on one Treatment, in reported order."""
     combined: dict[str, ArmCount] = {}
-    for arm in arms:
-        if arm.treatment is None:
-            continue
+    in_network = [arm for arm in arms if arm.treatment is not None]
+    for arm in in_network:
+        assert arm.treatment is not None
         before = combined.get(arm.treatment, ArmCount(arm.treatment, 0, 0))
         combined[arm.treatment] = ArmCount(
             arm.treatment, before.events + arm.events, before.total + arm.total
         )
-    return tuple(combined.values())
+    if len(combined) < len(in_network):
+        done = (*done, CombinedArms())
+    return _Analysable(tuple(combined.values()), done)
+
+
+def _divide_by_design_effect(analysable: _Analysable, effect: DesignEffect) -> _Analysable:
+    arms = tuple(
+        ArmCount(
+            a.treatment,
+            _round_half_up(a.events / effect.value),
+            _round_half_up(a.total / effect.value),
+        )
+        for a in analysable.arms
+    )
+    return _Analysable(arms, (*analysable.adjustments, effect))
 
 
 def _round_half_up(value: float) -> int:
