@@ -239,3 +239,14 @@ figcaption {
     margin-left: 32px;
   }
 }
+.studies ul {
+  padding-left: 20px;
+}
+.badge {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  color: var(--accent);
+  font-size: 0.8em;
+}

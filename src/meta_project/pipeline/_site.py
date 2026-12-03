@@ -33,6 +33,7 @@ def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
     return AnalysedLivingMetaAnalysis(
         definition=definition,
         outcomes=tuple(outcomes),
+        studies=state.studies,
         screening_ledger=state.screening_ledger,
     )
 

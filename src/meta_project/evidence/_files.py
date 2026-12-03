@@ -15,6 +15,7 @@ import yaml
 
 from meta_project.evidence._ledger import LEDGER_FILE, read_ledger
 from meta_project.evidence._types import (
+    STUDY_REPORTS,
     ArmCount,
     Direction,
     Effects,
@@ -24,6 +25,7 @@ from meta_project.evidence._types import (
     LivingMetaAnalysisDefinition,
     Outcome,
     SearchStrategy,
+    StudyReport,
     Treatment,
 )
 
@@ -137,7 +139,15 @@ def _parse_study(
             if not 0 <= arm.events <= arm.total:
                 raise EvidenceError(f"{path}: events must be between 0 and total")
         outcomes[str(outcome_id)] = counts
-    return IncludedStudy(id=str(data["id"]), label=str(data["label"]), outcomes=outcomes)
+    return IncludedStudy(
+        id=str(data["id"]),
+        label=str(data["label"]),
+        outcomes=outcomes,
+        registry_ids=tuple(str(i) for i in data.get("registry_ids", ())),
+        report=cast(
+            StudyReport, _one_of(data.get("report", "journal_publication"), STUDY_REPORTS, "report")
+        ),
+    )
 
 
 def _one_of(value: object, allowed: tuple[str, ...], field: str) -> str:

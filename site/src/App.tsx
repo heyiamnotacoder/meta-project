@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { IncludedStudies } from "./components/IncludedStudies";
 import { OutcomeSection } from "./components/OutcomeSection";
 import { PrismaFlow } from "./components/PrismaFlow";
 import type { LivingMetaAnalysis, SiteSnapshot } from "./generated/snapshot";
@@ -43,6 +44,7 @@ function LivingMetaAnalysisSection({ analysis }: { analysis: LivingMetaAnalysis 
       {analysis.outcomes.map((outcome) => (
         <OutcomeSection key={outcome.id} outcome={outcome} headingId={`outcome-${analysis.id}-${outcome.id}`} />
       ))}
+      <IncludedStudies studies={analysis.studies} />
       {analysis.screening && <PrismaFlow screening={analysis.screening} />}
     </section>
   );

@@ -32,7 +32,12 @@ def daily_search(
     strategy, rule = state.definition.search, state.definition.eligibility_rule
     if strategy is None or rule is None:
         return 0
-    already_screened = {entry.record.id for entry in state.screening_ledger}
+    already_screened = search.SeenRecords(
+        search.RecordIdentity(
+            key=r.id, kind=r.kind, pmid=r.pmid, doi=r.doi, registry_ids=r.registry_ids
+        )
+        for r in (entry.record for entry in state.screening_ledger)
+    )
     screened = 0
     for window in search.search_windows(strategy.seed_last_search, state.searched_through, today):
         if screened >= max_records:
@@ -44,6 +49,7 @@ def daily_search(
             records, rule, llm, today, DateRange(start=window.start, end=window.end)
         )
         store.append_to_screening_ledger(living_meta_analysis_id, entries)
-        already_screened.update(record.id for record in records)
+        for record in records:
+            already_screened.add(record.identity)
         screened += len(entries)
     return screened

@@ -17,14 +17,33 @@
     "LivingMetaAnalysis": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "title", "condition", "framework", "outcomes"],
+      "required": ["id", "title", "condition", "framework", "outcomes", "studies"],
       "properties": {
         "id": { "type": "string", "minLength": 1 },
         "title": { "type": "string", "minLength": 1 },
         "condition": { "type": "string", "minLength": 1 },
         "framework": { "enum": ["frequentist", "bayesian"] },
         "outcomes": { "type": "array", "items": { "$ref": "#/$defs/Outcome" } },
+        "studies": {
+          "description": "Every Included Study, ordered by id.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/Study" }
+        },
         "screening": { "$ref": "#/$defs/Screening" }
+      }
+    },
+    "Study": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "report", "registryIds"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "report": {
+          "description": "Where the study's data comes from. A registry_result (results posted on a trial registry, not yet through journal peer review) is labelled on the site and is replaced by its journal publication once that appears.",
+          "enum": ["journal_publication", "registry_result"]
+        },
+        "registryIds": { "type": "array", "items": { "type": "string", "minLength": 1 } }
       }
     },
     "Screening": {
@@ -47,6 +66,7 @@
       "additionalProperties": false,
       "required": [
         "recordsScreened",
+        "excludedAsPreprints",
         "excludedAtTriage",
         "assessedForEligibility",
         "excludedAtEligibility",
@@ -57,6 +77,11 @@
       "properties": {
         "recordsScreened": {
           "description": "Records screened. A record found again by a later search is not counted twice.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "excludedAsPreprints": {
+          "description": "Preprints, rejected by rule before triage: preprints are never evidence.",
           "type": "integer",
           "minimum": 0
         },

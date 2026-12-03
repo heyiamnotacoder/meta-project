@@ -17,6 +17,10 @@ export interface LivingMetaAnalysis {
   condition: string;
   framework: "frequentist" | "bayesian";
   outcomes: Outcome[];
+  /**
+   * Every Included Study, ordered by id.
+   */
+  studies: Study[];
   screening?: Screening;
 }
 /**
@@ -159,6 +163,19 @@ export interface RankScore {
   score: number;
 }
 /**
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "Study".
+ */
+export interface Study {
+  id: string;
+  label: string;
+  /**
+   * Where the study's data comes from. A registry_result (results posted on a trial registry, not yet through journal peer review) is labelled on the site and is replaced by its journal publication once that appears.
+   */
+  report: "journal_publication" | "registry_result";
+  registryIds: string[];
+}
+/**
  * The daily search so far, counted from the Screening Ledger. Present once the Living Meta-analysis is searched.
  *
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
@@ -182,6 +199,10 @@ export interface Prisma {
    * Records screened. A record found again by a later search is not counted twice.
    */
   recordsScreened: number;
+  /**
+   * Preprints, rejected by rule before triage: preprints are never evidence.
+   */
+  excludedAsPreprints: number;
   /**
    * Excluded on title and abstract by the high-recall triage.
    */

@@ -14,6 +14,7 @@ from meta_project.evidence import (
     EligibilityJudgement,
     ExclusionCategory,
     LedgerEntry,
+    RuleExclusion,
     ScreenedRecord,
     TriageJudgement,
 )
@@ -37,6 +38,8 @@ class PipelineVersion:
         )
 
 
+PREPRINT_REASON = "A preprint. Preprints are never evidence, so no model judged it."
+
 PIPELINE_VERSION = PipelineVersion(
     prompt_set=_prompts.PROMPT_SET,
     triage_model="claude-haiku-5-5",
@@ -52,7 +55,8 @@ def screen(
     search_window: DateRange,
 ) -> tuple[LedgerEntry, ...]:
     """Screen each record found by the search over `search_window`: triage first, then
-    eligibility for every record triage passes.
+    eligibility for every record triage passes. Preprints are rejected by rule before
+    either, since they are never evidence (ADR-0006).
 
     A model that declines or gives no usable answer never excludes a record: at triage the
     record goes on to eligibility, and at eligibility it is held for a human ("uncertain").
@@ -66,6 +70,26 @@ def _screen_one(
     record: Record, rule: str, llm: LlmClient, today: date, search_window: DateRange
 ) -> LedgerEntry:
     version = PIPELINE_VERSION
+    screened = ScreenedRecord(
+        id=record.id,
+        source=record.source,
+        kind=record.kind,
+        title=record.title,
+        entry_date=record.entry_date,
+        pmid=record.pmid,
+        doi=record.doi,
+        registry_ids=record.registry_ids,
+    )
+    if record.kind == "preprint":
+        return LedgerEntry(
+            record=screened,
+            search_window=search_window,
+            screened_on=today,
+            pipeline_version=version.label,
+            triage=None,
+            eligibility=None,
+            rule_exclusion=RuleExclusion("preprint", PREPRINT_REASON),
+        )
     triage = _triage(record, rule, llm, version.triage_model)
     eligibility = (
         _eligibility(record, rule, llm, version.eligibility_model)
@@ -73,15 +97,7 @@ def _screen_one(
         else None
     )
     return LedgerEntry(
-        record=ScreenedRecord(
-            id=record.id,
-            source=record.source,
-            title=record.title,
-            entry_date=record.entry_date,
-            pmid=record.pmid,
-            doi=record.doi,
-            registry_ids=record.registry_ids,
-        ),
+        record=screened,
         search_window=search_window,
         screened_on=today,
         pipeline_version=version.label,

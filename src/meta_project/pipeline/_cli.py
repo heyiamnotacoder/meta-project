@@ -12,7 +12,12 @@ from meta_project.evidence import EvidenceStore
 from meta_project.llm import AnthropicClient
 from meta_project.pipeline._daily_search import daily_search
 from meta_project.pipeline._site import build_site_data
-from meta_project.search import PubMedSource
+from meta_project.search import (
+    ClinicalTrialsGovSource,
+    EuropePmcSource,
+    PubMedSource,
+    SearchSource,
+)
 
 
 def main(argv: Sequence[str] | None = None) -> None:
@@ -40,7 +45,11 @@ def _daily_search_all(evidence_root: Path) -> list[str]:
     returns the ids that failed."""
     store = EvidenceStore(evidence_root)
     today = datetime.now(UTC).date()
-    sources = {"pubmed": PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None)}
+    sources: dict[str, SearchSource] = {
+        "pubmed": PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None),
+        "europepmc": EuropePmcSource(),
+        "clinicaltrials.gov": ClinicalTrialsGovSource(),
+    }
     llm = AnthropicClient()
     failed = []
     # One at a time, never in parallel (ADR-0003): each writes only its own folder.
