@@ -12,7 +12,7 @@ const MAX_EDGE_WIDTH = 8;
 /**
  * Treatments on a circle; a line joins two Treatments compared head-to-head.
  * Node area grows with participants, line width with the number of studies.
- * Treatments that don't connect to the reference are drawn dashed (not pooled).
+ * Treatments without a pooled estimate (e.g. not connected to the reference) are dashed.
  */
 export function NetworkDiagram({ network, outcomeName }: { network: Network; outcomeName: string }) {
   const nodes = placeOnCircle(network.treatments, { x: WIDTH / 2, y: HEIGHT / 2 }, RADIUS);
@@ -72,7 +72,8 @@ export function NetworkDiagram({ network, outcomeName }: { network: Network; out
       </ul>
       {unpooled.length > 0 && (
         <p className="note">
-          Not connected to the rest of the network, so not pooled: {unpooled.map((t) => t.treatment.name).join(", ")}.
+          No pooled estimate (no study links it to the reference with usable data):{" "}
+          {unpooled.map((t) => t.treatment.name).join(", ")}.
         </p>
       )}
     </figure>

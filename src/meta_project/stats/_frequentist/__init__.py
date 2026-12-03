@@ -1,8 +1,8 @@
 """Frequentist NMA matching R `netmeta`: graph-theoretical, inverse variance (Rücker 2012).
 
 Binary Outcomes on the log odds ratio scale. A study with a zero cell gets 0.5 added to
-every cell; a study without events in any arm is not pooled. τ² is the generalised
-DerSimonian-Laird estimate. Rankings are P-scores; consistency is checked by
+every cell; a study whose odds ratios cannot be estimated (no events) is not pooled.
+τ² is the generalised DerSimonian-Laird estimate. Rankings are P-scores; consistency is checked by
 node-splitting (back-calculation) and the design-by-treatment interaction test.
 """
 
@@ -17,6 +17,7 @@ from meta_project.stats._frequentist._graph import (
     fit_graph,
 )
 from meta_project.stats._frequentist._ranking import p_scores
+from meta_project.stats._frequentist._wald import wald_interval
 from meta_project.stats._network import pooled_network
 from meta_project.stats._types import (
     BinaryNetwork,
@@ -28,8 +29,6 @@ from meta_project.stats._types import (
 )
 
 __all__ = ["fit_frequentist"]
-
-Z_975 = 1.959963984540054
 
 
 def fit_frequentist(network: BinaryNetwork, model: FrequentistModel) -> NetworkFit:
@@ -69,23 +68,19 @@ def _i2(q: float, df: int) -> float | None:
 
 def _relative_effect(fitted: GraphFit, treatment: str, reference: str) -> RelativeEffect:
     estimate, variance = fitted.effect(treatment, reference)
-    se = math.sqrt(variance)
+    lower, upper = wald_interval(estimate, variance)
     return RelativeEffect(
         treatment=treatment,
         log_estimate=estimate,
-        standard_error=se,
-        lower=estimate - Z_975 * se,
-        upper=estimate + Z_975 * se,
+        standard_error=math.sqrt(variance),
+        lower=lower,
+        upper=upper,
     )
 
 
 def _comparison(fitted: GraphFit, treatment: str, versus: str) -> Comparison:
     estimate, variance = fitted.effect(treatment, versus)
-    half_width = Z_975 * math.sqrt(variance)
+    lower, upper = wald_interval(estimate, variance)
     return Comparison(
-        treatment=treatment,
-        versus=versus,
-        log_estimate=estimate,
-        lower=estimate - half_width,
-        upper=estimate + half_width,
+        treatment=treatment, versus=versus, log_estimate=estimate, lower=lower, upper=upper
     )

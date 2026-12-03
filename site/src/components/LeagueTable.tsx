@@ -1,6 +1,5 @@
-import type { Comparison } from "../generated/snapshot";
-
-const intervalLabel = { confidence: "95% CI", credible: "95% CrI" } as const;
+import type { Comparison, Outcome } from "../generated/snapshot";
+import { intervalLabel } from "./labels";
 
 interface Props {
   league: Comparison[];
@@ -8,7 +7,7 @@ interface Props {
   order: string[];
   name: (id: string) => string;
   effectMeasure: string;
-  interval: keyof typeof intervalLabel;
+  interval: Outcome["interval"];
 }
 
 /** Every pair of Treatments: the cell in row A, column B is A vs B. */

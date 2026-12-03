@@ -1,10 +1,9 @@
 import type { Outcome } from "../generated/snapshot";
+import { intervalLabel } from "./labels";
 import { logScale, type LogScale } from "./logScale";
 
 const PLOT_WIDTH = 320;
 const ROW_HEIGHT = 28;
-
-const intervalLabel = { confidence: "95% CI", credible: "95% CrI" } as const;
 
 type ForestPlotOutcome = Pick<
   Outcome,
@@ -22,8 +21,8 @@ export function ForestPlot({ outcome }: { outcome: ForestPlotOutcome }) {
   return (
     <figure className="forest" aria-label={`${outcome.name}: ${outcome.effectMeasure} vs ${outcome.reference.name}`}>
       <figcaption>
-        {outcome.name}: {outcome.effectMeasure} vs {outcome.reference.name} ({interval}, {outcome.model.effects}{" "}
-        effects, {outcome.studyCount} studies)
+        {outcome.name}: {outcome.effectMeasure} vs {outcome.reference.name} ({interval},{" "}
+        {outcome.model.effects} effects, {outcome.studyCount} studies)
       </figcaption>
       <ul className="forest-rows">
         {outcome.estimates.map((e) => (
@@ -39,11 +38,16 @@ export function ForestPlot({ outcome }: { outcome: ForestPlotOutcome }) {
                 y1={ROW_HEIGHT / 2}
                 y2={ROW_HEIGHT / 2}
               />
-              <rect className="point" x={scale.x(e.estimate) - 5} y={ROW_HEIGHT / 2 - 5} width={10} height={10} />
+              <rect
+                className="point"
+                x={scale.x(e.estimate) - 5}
+                y={ROW_HEIGHT / 2 - 5}
+                width={10}
+                height={10}
+              />
             </svg>
             <span className="forest-value">
-              {outcome.effectMeasure} {formatRatio(e.estimate)} ({interval} {formatRatio(e.lower)} to{" "}
-              {formatRatio(e.upper)})
+              {outcome.effectMeasure} {formatRatio(e.estimate)} ({interval} {formatRatio(e.lower)} to {formatRatio(e.upper)})
             </span>
           </li>
         ))}

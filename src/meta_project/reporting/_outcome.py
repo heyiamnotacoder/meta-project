@@ -104,25 +104,18 @@ def outcome_json(
         "effectMeasure": analysis.outcome.effect_measure,
         "interval": interval,
         "model": {"effects": effects, "tau2": fit.tau2, "i2": _i2(fit)},
-        "studyCount": len(analysis.network.studies),
+        "studyCount": len(analysis.network.studies) - len(fit.not_pooled),
         "reference": treatment(fit.reference),
         "estimates": [
-            {
-                "treatment": treatment(effect.treatment),
-                "estimate": math.exp(effect.log_estimate),
-                "lower": math.exp(effect.lower),
-                "upper": math.exp(effect.upper),
-            }
-            for effect in fit.effects
+            {"treatment": treatment(e.treatment), **_ratios(e.log_estimate, e.lower, e.upper)}
+            for e in fit.effects
         ],
         "network": _network(analysis.network, fit, treatment),
         "league": [
             {
                 "treatment": c.treatment,
                 "versus": c.versus,
-                "estimate": math.exp(c.log_estimate),
-                "lower": math.exp(c.lower),
-                "upper": math.exp(c.upper),
+                **_ratios(c.log_estimate, c.lower, c.upper),
             }
             for c in fit.league
         ],
@@ -133,12 +126,24 @@ def outcome_json(
     }
 
 
+class RatiosJson(TypedDict):
+    estimate: float
+    lower: float
+    upper: float
+
+
+def _ratios(log_estimate: float, lower: float, upper: float) -> RatiosJson:
+    """Back from the log scale to the ratio scale the site shows."""
+    return {"estimate": math.exp(log_estimate), "lower": math.exp(lower), "upper": math.exp(upper)}
+
+
 def _i2(fit: NetworkFit) -> float | None:
     return fit.diagnostics.i2 if isinstance(fit.diagnostics, FrequentistDiagnostics) else None
 
 
 def _network(network: BinaryNetwork, fit: NetworkFit, treatment: TreatmentLookup) -> NetworkJson:
-    """Every Treatment and head-to-head comparison in the data, pooled or not."""
+    """Every Treatment and head-to-head comparison in the data, pooled or not, so that
+    the diagram also shows trials that are included but not (yet) pooled."""
     pooled = {fit.reference} | {e.treatment for e in fit.effects}
     study_count: Counter[str] = Counter()
     participants: Counter[str] = Counter()

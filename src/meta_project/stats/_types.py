@@ -139,7 +139,9 @@ class FrequentistDiagnostics:
 
 Diagnostics = FrequentistDiagnostics
 
-NotPooledReason = Literal["not-connected", "fewer-than-two-arms", "no-events-in-any-arm"]
+NotPooledReason = Literal[
+    "not-connected", "fewer-than-two-arms", "no-events-in-any-arm", "no-events-in-two-arms"
+]
 
 
 @dataclass(frozen=True)

@@ -51,7 +51,11 @@
           "enum": ["confidence", "credible"]
         },
         "model": { "$ref": "#/$defs/Model" },
-        "studyCount": { "type": "integer", "minimum": 0 },
+        "studyCount": {
+          "description": "Studies pooled in the estimates. Studies that report the Outcome but cannot be pooled are not counted.",
+          "type": "integer",
+          "minimum": 0
+        },
         "reference": { "$ref": "#/$defs/Treatment" },
         "estimates": {
           "description": "Each Treatment vs the reference, on the ratio scale.",
@@ -127,7 +131,7 @@
         "studyCount": { "type": "integer", "minimum": 0 },
         "participants": { "type": "integer", "minimum": 0 },
         "pooled": {
-          "description": "False when the Treatment is not connected to the reference, so it has no estimates.",
+          "description": "False when no study of this Treatment could be pooled (e.g. none connects it to the reference), so it has no estimates.",
           "type": "boolean"
         }
       }

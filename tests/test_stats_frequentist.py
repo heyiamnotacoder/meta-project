@@ -224,6 +224,21 @@ def test_a_trial_that_does_not_connect_is_reported_and_left_out_of_the_fit() -> 
     assert {s.treatment for s in with_island.ranking.scores} == {"placebo", "a"}
 
 
+def test_a_multi_arm_trial_with_two_event_free_arms_is_reported_and_left_out() -> None:
+    # netmeta drops the event-free comparison and then cannot fit the trial at all.
+    trial = BinaryStudy("S1", _arms(("placebo", 0, 30), ("a", 0, 30), ("b", 5, 30)))
+    others = (
+        BinaryStudy("S2", _arms(("placebo", 10, 100), ("a", 20, 100))),
+        BinaryStudy("S3", _arms(("placebo", 12, 90), ("b", 30, 95))),
+    )
+    model = FrequentistModel("random")
+
+    with_trial = fit(BinaryNetwork("placebo", (trial, *others), "higher"), model)
+
+    assert with_trial.not_pooled == (NotPooled("S1", "no-events-in-two-arms"),)
+    assert with_trial.league == fit(BinaryNetwork("placebo", others, "higher"), model).league
+
+
 @pytest.mark.parametrize(
     "studies",
     [

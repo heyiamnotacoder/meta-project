@@ -3,7 +3,10 @@ import { OutcomeSection } from "./components/OutcomeSection";
 import type { LivingMetaAnalysis, SiteSnapshot } from "./generated/snapshot";
 import { loadSnapshot } from "./snapshot";
 
-type State = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; snapshot: SiteSnapshot };
+type State =
+  | { status: "loading" }
+  | { status: "error"; message: string }
+  | { status: "ready"; snapshot: SiteSnapshot };
 
 export function App() {
   const [state, setState] = useState<State>({ status: "loading" });
@@ -24,9 +27,7 @@ export function App() {
       {state.status === "loading" && <p>Loading…</p>}
       {state.status === "error" && <p role="alert">{state.message}</p>}
       {state.status === "ready" &&
-        state.snapshot.livingMetaAnalyses.map((analysis) => (
-          <LivingMetaAnalysisSection key={analysis.id} analysis={analysis} />
-        ))}
+        state.snapshot.livingMetaAnalyses.map((analysis) => <LivingMetaAnalysisSection key={analysis.id} analysis={analysis} />)}
     </main>
   );
 }

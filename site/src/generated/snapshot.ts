@@ -31,6 +31,9 @@ export interface Outcome {
    */
   interval: "confidence" | "credible";
   model: Model;
+  /**
+   * Studies pooled in the estimates. Studies that report the Outcome but cannot be pooled are not counted.
+   */
   studyCount: number;
   reference: Treatment;
   /**
@@ -93,7 +96,7 @@ export interface NetworkTreatment {
   studyCount: number;
   participants: number;
   /**
-   * False when the Treatment is not connected to the reference, so it has no estimates.
+   * False when no study of this Treatment could be pooled (e.g. none connects it to the reference), so it has no estimates.
    */
   pooled: boolean;
 }

@@ -8,7 +8,6 @@ from meta_project.stats._types import (
     BinaryArm,
     BinaryStudy,
     NotPooledReason,
-    UnsupportedNetworkError,
 )
 
 CONTINUITY_CORRECTION = 0.5
@@ -27,8 +26,17 @@ class Contrast:
 
 
 def no_events_rule(study: BinaryStudy) -> NotPooledReason | None:
-    """A study with no events in any arm (or only events) carries no information on the OR."""
-    return "no-events-in-any-arm" if _no_events(*study.arms) else None
+    """Studies whose odds ratios `netmeta` cannot estimate.
+
+    No events in any arm (or only events): the study carries no information on the OR.
+    Two arms of a multi-arm study both without events (or both all events) while another
+    arm has some: netmeta drops that comparison and then cannot fit the study.
+    """
+    if _no_events(*study.arms):
+        return "no-events-in-any-arm"
+    if any(_no_events(a, b) for a, b in combinations(study.arms, 2)):
+        return "no-events-in-two-arms"
+    return None
 
 
 def _no_events(*arms: BinaryArm) -> bool:
@@ -36,19 +44,15 @@ def _no_events(*arms: BinaryArm) -> bool:
 
 
 def study_contrasts(study: BinaryStudy) -> tuple[Contrast, ...]:
-    """Every pairwise comparison within `study`, with a continuity correction if needed."""
-    has_zero_cell = any(arm.events in (0, arm.total) for arm in study.arms)
+    """Every pairwise comparison within `study`, with a continuity correction if needed.
+
+    `study` must have passed `no_events_rule`.
+    """
+    has_zero_cell = any(_no_events(arm) for arm in study.arms)
     increment = CONTINUITY_CORRECTION if has_zero_cell else 0.0
     cells = [(arm.events + increment, arm.total - arm.events + increment) for arm in study.arms]
     contrasts = []
     for i, j in combinations(range(len(study.arms)), 2):
-        if _no_events(study.arms[i], study.arms[j]):
-            # Two arms of a multi-arm study both without events (or both all events) while
-            # another arm has some: netmeta drops that comparison and then cannot fit the
-            # study, so neither do we.
-            raise UnsupportedNetworkError(
-                f"{study.study_id}: a comparison within a multi-arm study has no events"
-            )
         (a, b), (c, d) = cells[i], cells[j]
         contrasts.append(
             Contrast(

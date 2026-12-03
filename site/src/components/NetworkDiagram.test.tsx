@@ -17,7 +17,7 @@ const network: Network = {
 };
 
 describe("NetworkDiagram", () => {
-  it("lists each head-to-head comparison and says which Treatments are not pooled", () => {
+  it("lists each head-to-head comparison and says which Treatments have no pooled estimate", () => {
     render(<NetworkDiagram network={network} outcomeName="Response" />);
 
     const diagram = screen.getByRole("figure", { name: /Response: network/ });
@@ -26,6 +26,8 @@ describe("NetworkDiagram", () => {
         .getAllByRole("listitem")
         .map((item) => item.textContent),
     ).toEqual(["Drug A vs Placebo: 2 studies", "Drug B vs Drug C: 1 study"]);
-    expect(diagram.textContent).toContain("not pooled: Drug B, Drug C.");
+    expect(diagram.textContent).toContain(
+      "No pooled estimate (no study links it to the reference with usable data): Drug B, Drug C.",
+    );
   });
 });

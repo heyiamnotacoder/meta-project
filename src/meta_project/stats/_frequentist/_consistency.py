@@ -14,9 +14,9 @@ from meta_project.stats._frequentist._graph import (
     dersimonian_laird_scale,
     fit_graph,
 )
+from meta_project.stats._frequentist._wald import wald_interval
 from meta_project.stats._types import GlobalInconsistencyTest, LogInterval, NodeSplit
 
-Z_975 = 1.959963984540054
 # netsplit's `tol.direct`: a proportion of direct evidence this close to 1 means there is
 # no indirect evidence to split off.
 _TOLERANCE_DIRECT = 5e-4
@@ -95,8 +95,7 @@ def _direct(model: GraphFit, treatment: str, versus: str) -> tuple[float, float]
 
 
 def _interval(estimate: float, variance: float) -> LogInterval:
-    se = math.sqrt(variance)
-    return LogInterval(estimate, estimate - Z_975 * se, estimate + Z_975 * se)
+    return LogInterval(estimate, *wald_interval(estimate, variance))
 
 
 def _designs(contrasts: Sequence[Contrast]) -> list[list[Contrast]]:
