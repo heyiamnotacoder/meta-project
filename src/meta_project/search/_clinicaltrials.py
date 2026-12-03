@@ -32,7 +32,7 @@ class ClinicalTrialsGovSource:
 
     Only studies with results are asked for: an entry without results has nothing to pool.
     Posting results updates the entry, so a trial is found when its results appear. Every
-    hit is a Registry Result (ADR-0006). The query is API v2's `query.term` (Essie syntax).
+    hit is a Registry Result (ADR-0007). The query is API v2's `query.term` (Essie syntax).
     """
 
     def __init__(self, fetch: Fetch | None = None, min_interval: float = 1.2) -> None:

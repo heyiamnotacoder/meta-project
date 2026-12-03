@@ -1,13 +1,17 @@
 """Search hits and the source interface."""
 
+import re
 from dataclasses import dataclass
 from datetime import date
 from typing import Literal, Protocol, get_args
 
 RecordKind = Literal["journal_article", "preprint", "registry_result"]
-"""What a hit reports (ADR-0006). A `registry_result` is a ClinicalTrials.gov entry with
+"""What a hit reports (ADR-0007). A `registry_result` is a ClinicalTrials.gov entry with
 posted results. Preprints are never evidence."""
 RECORD_KINDS: tuple[RecordKind, ...] = get_args(RecordKind)
+
+REGISTRY_ID = re.compile(r"\bNCT\d{8}\b")
+"""A ClinicalTrials.gov registry ID, as it appears in titles and abstracts."""
 
 
 class SourceError(RuntimeError):
@@ -25,7 +29,7 @@ class SearchWindow:
 
 @dataclass(frozen=True)
 class RecordIdentity:
-    """The identifiers that tell whether two hits report the same thing (ADR-0006)."""
+    """The identifiers that tell whether two hits report the same thing (ADR-0007)."""
 
     key: str
     """`<source>:<native id>`, the key of the Screening Ledger."""
@@ -33,6 +37,9 @@ class RecordIdentity:
     pmid: str | None
     doi: str | None
     registry_ids: tuple[str, ...]
+    excluded: bool = False
+    """Screened and excluded. Its registry IDs may only be trials it cites, so it never
+    stands for a trial's Registry Result."""
 
 
 @dataclass(frozen=True)

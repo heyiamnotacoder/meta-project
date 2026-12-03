@@ -35,9 +35,14 @@ def daily_search(
         return 0
     already_screened = search.SeenRecords(
         search.RecordIdentity(
-            key=r.id, kind=r.kind, pmid=r.pmid, doi=r.doi, registry_ids=r.registry_ids
+            key=e.record.id,
+            kind=e.record.kind,
+            pmid=e.record.pmid,
+            doi=e.record.doi,
+            registry_ids=e.record.registry_ids,
+            excluded=e.final_decision == "exclude",
         )
-        for r in (entry.record for entry in state.screening_ledger)
+        for e in state.screening_ledger
     )
     screened = 0
     for window in search.search_windows(strategy.seed_last_search, state.searched_through, today):

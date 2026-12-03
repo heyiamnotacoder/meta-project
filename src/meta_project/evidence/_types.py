@@ -71,7 +71,7 @@ class ArmCount:
 
 StudyReport = Literal["journal_publication", "registry_result"]
 """Where an Included Study's data comes from. A Registry Result (results posted on
-ClinicalTrials.gov) is replaced by its journal publication once that appears (ADR-0006)."""
+ClinicalTrials.gov) is replaced by its journal publication once that appears (ADR-0007)."""
 STUDY_REPORTS: tuple[StudyReport, ...] = get_args(StudyReport)
 
 
@@ -87,7 +87,7 @@ class IncludedStudy:
 
 
 RecordKind = Literal["journal_article", "preprint", "registry_result"]
-"""What a screened record reports (ADR-0006). The same values as `search.RecordKind`."""
+"""What a screened record reports (ADR-0007). The same values as `search.RecordKind`."""
 RECORD_KINDS: tuple[RecordKind, ...] = get_args(RecordKind)
 ExclusionRule = Literal["preprint"]
 """Fixed rules that exclude a record before any model sees it."""
@@ -186,6 +186,18 @@ class LedgerEntry:
         return "exclude" if self.eligibility is None else self.eligibility.decision
 
 
+def without_superseded_registry_results(
+    studies: Iterable[IncludedStudy],
+) -> tuple[IncludedStudy, ...]:
+    """`studies` less each Registry Result that shares a registry ID with a journal
+    publication among them: the publication replaces it, so its patients count once."""
+    studies = tuple(studies)
+    published = {i for s in studies if s.report == "journal_publication" for i in s.registry_ids}
+    return tuple(
+        s for s in studies if s.report != "registry_result" or not published & set(s.registry_ids)
+    )
+
+
 @dataclass(frozen=True)
 class EvidenceState:
     definition: LivingMetaAnalysisDefinition
@@ -205,7 +217,7 @@ class EvidenceState:
 
     def with_studies(self, studies: Iterable[IncludedStudy]) -> "EvidenceState":
         """The state after including `studies`, in order, so that no trial's patients are
-        ever counted twice (ADR-0006).
+        ever counted twice (ADR-0007).
 
         A journal publication sharing a registry ID with an included Registry Result
         replaces it. Any other shared registry ID, or a study id already used, raises
@@ -227,6 +239,5 @@ class EvidenceState:
                     f"Included Study {', '.join(s.id for s in overlapping)}; its patients "
                     "would be counted twice"
                 )
-            replaced = {s.id for s in overlapping}
-            included = [*(s for s in included if s.id not in replaced), study]
-        return replace(self, studies=tuple(included))
+            included.append(study)
+        return replace(self, studies=without_superseded_registry_results(included))

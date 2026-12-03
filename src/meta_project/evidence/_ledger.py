@@ -98,7 +98,7 @@ def _serialise(entry: LedgerEntry) -> dict[str, Any]:
 
 
 def _parse(data: dict[str, Any]) -> LedgerEntry:
-    """One ledger line. Lines written before ADR-0006 have no `kind` or `rule_exclusion`:
+    """One ledger line. Lines written before ADR-0007 have no `kind` or `rule_exclusion`:
     they are journal articles that the models screened."""
     triage, eligibility = data["triage"], data["eligibility"]
     rule = data.get("rule_exclusion")

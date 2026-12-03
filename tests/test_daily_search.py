@@ -13,7 +13,7 @@ from typing import Any
 
 import pytest
 
-from meta_project import screening
+from meta_project import evidence, screening, search
 from meta_project.evidence import EvidenceStore
 from meta_project.llm import LlmReply, LlmRequest
 from meta_project.pipeline import daily_search
@@ -225,7 +225,7 @@ def test_a_long_first_window_is_searched_oldest_first_and_resumes_after_a_failur
     assert all(window.end - window.start <= timedelta(days=30) for window in pubmed.windows)
 
 
-# --- Three sources (#13, ADR-0006) -------------------------------------------------------
+# --- Three sources (#13, ADR-0007) -------------------------------------------------------
 
 ALL_SOURCES = ("pubmed", "europepmc", "clinicaltrials.gov")
 
@@ -328,3 +328,27 @@ def test_the_journal_article_of_a_screened_registry_result_is_screened_too(
         ("clinicaltrials.gov:NCT00000041", "registry_result"),
         ("pubmed:41", "journal_article"),
     ]
+
+
+def test_an_excluded_article_that_names_a_trial_does_not_hide_its_registry_result(
+    tmp_path: Path,
+) -> None:
+    store = _store(tmp_path, ("pubmed", "clinicaltrials.gov"))
+    # A commentary that cites the trial's NCT ID is excluded at triage.
+    commentary = _record("51", date(2026, 11, 20))
+    llm = FakeLlm(
+        {(VERSION.triage_model, commentary.id): {"decision": "exclude", "reason": "A commentary."}}
+    )
+    registry = FakeSource([])
+    sources = {"pubmed": FakeSource([commentary]), "clinicaltrials.gov": registry}
+    daily_search(store, LMA, today=date(2026, 12, 1), sources=sources, llm=llm)
+
+    registry.records.append(_registry_result(commentary.registry_ids[0], date(2026, 12, 3)))
+    daily_search(store, LMA, today=date(2026, 12, 4), sources=sources, llm=llm)
+
+    ledger = store.load(LMA).screening_ledger
+    assert [e.record.id for e in ledger] == ["pubmed:51", "clinicaltrials.gov:NCT00000051"]
+
+
+def test_search_and_evidence_agree_on_the_kinds_of_record() -> None:
+    assert search.RECORD_KINDS == evidence.RECORD_KINDS

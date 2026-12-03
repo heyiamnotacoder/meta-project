@@ -1,20 +1,23 @@
 """PubMed adapter over NCBI E-utilities: `esearch` by entry date, then `efetch` the records."""
 
 import json
-import re
 import xml.etree.ElementTree as ElementTree
 from collections.abc import Mapping, Sequence
 from datetime import date
 
 from meta_project.search._http import Fetch, Throttle, http_post
-from meta_project.search._types import Record, RecordKind, SearchWindow, SourceError
+from meta_project.search._types import (
+    REGISTRY_ID,
+    Record,
+    RecordKind,
+    SearchWindow,
+    SourceError,
+)
 
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 MAX_RESULTS = 10_000
 """E-utilities returns at most this many ids per search; a bigger window must be split."""
 FETCH_BATCH = 200
-REGISTRY_ID = re.compile(r"\bNCT\d{8}\b")
-"""A ClinicalTrials.gov registry ID, as it appears in titles and abstracts."""
 
 
 class PubMedSource:

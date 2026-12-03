@@ -8,8 +8,13 @@ from datetime import date
 from typing import Any
 
 from meta_project.search._http import Fetch, Throttle, http_get
-from meta_project.search._pubmed import REGISTRY_ID
-from meta_project.search._types import Record, RecordKind, SearchWindow, SourceError
+from meta_project.search._types import (
+    REGISTRY_ID,
+    Record,
+    RecordKind,
+    SearchWindow,
+    SourceError,
+)
 
 SEARCH_URL = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
 PAGE_SIZE = 1000
@@ -24,7 +29,7 @@ class EuropePmcSource:
     """Searches Europe PMC by the date a record was first indexed there.
 
     Europe PMC holds PubMed's records too (source `MED`); those share a PMID with the
-    PubMed hit and are dropped as duplicates (ADR-0006). Its preprints (source `PPR`) are
+    PubMed hit and are dropped as duplicates (ADR-0007). Its preprints (source `PPR`) are
     returned marked as such, so screening can reject them with a reason.
     """
 

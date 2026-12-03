@@ -1,4 +1,4 @@
-"""Which hits report something already screened (ADR-0006)."""
+"""Which hits report something already screened (ADR-0007)."""
 
 from collections.abc import Iterable
 
@@ -10,8 +10,9 @@ class SeenRecords:
 
     A hit is a duplicate when its ledger key, PMID or DOI has been seen, or when it is a
     Registry Result whose registry ID belongs to a journal article or Registry Result seen
-    before. A journal article is never dropped for its registry ID alone: it may publish
-    a screened Registry Result (and replace it), or be a secondary analysis (an Escalation).
+    before and not excluded. A journal article is never dropped for its registry ID alone:
+    it may publish a screened Registry Result (and replace it), or be a secondary analysis
+    (an Escalation).
     """
 
     def __init__(self, identities: Iterable[RecordIdentity] = ()) -> None:
@@ -28,7 +29,7 @@ class SeenRecords:
             self._pmids.add(identity.pmid)
         if identity.doi:
             self._dois.add(normalise_doi(identity.doi))
-        if identity.kind != "preprint":
+        if identity.kind != "preprint" and not identity.excluded:
             self._trials.update(identity.registry_ids)
 
     def copy(self) -> "SeenRecords":
@@ -52,6 +53,12 @@ class SeenRecords:
 def normalise_doi(doi: str) -> str:
     """DOIs are case-insensitive, and some sources give them as a doi.org link."""
     doi = doi.strip().lower()
-    for prefix in ("https://doi.org/", "http://doi.org/", "https://dx.doi.org/", "doi:"):
+    for prefix in (
+        "https://doi.org/",
+        "http://doi.org/",
+        "https://dx.doi.org/",
+        "http://dx.doi.org/",
+        "doi:",
+    ):
         doi = doi.removeprefix(prefix)
     return doi

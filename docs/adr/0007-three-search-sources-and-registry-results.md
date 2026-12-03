@@ -10,7 +10,7 @@ A hit is dropped as a duplicate when any of these holds, checked against the Scr
 
 - its ledger key (`<source>:<id>`) is there;
 - its PMID is there, or its DOI (compared case-insensitively, without a `doi.org` prefix);
-- it is a `registry_result` and its registry ID is carried by a kept journal article or Registry Result.
+- it is a `registry_result` and its registry ID is carried by a journal article or Registry Result that was kept and not excluded. An excluded record (a commentary or protocol paper that cites the trial, say) never hides the trial's Registry Result. If one is hidden within a window by an article that is then excluded, the next day's overlapping window finds the Registry Result again and screens it.
 
 Within a window, journal articles are considered first, then preprints, then Registry Results, so a trial found in all three sources is screened once, as its journal article.
 
@@ -26,6 +26,8 @@ An Included Study says what reports it: `report: journal_publication` (the defau
 
 - a journal publication sharing a registry ID with an included Registry Result **replaces** it;
 - a Registry Result whose trial is already included is refused, and so is any other overlap of registry IDs (the screening Escalation, #17, catches those first).
+
+The same rule holds when the evidence is read: a Registry Result whose journal publication is also on file is left out, even if its file has not been removed yet. Two journal publications sharing a registry ID are still read as they are, because a Seed's own data may split one trial that way.
 
 The site labels each Included Study that is a Registry Result.
 

@@ -56,7 +56,7 @@ def screen(
 ) -> tuple[LedgerEntry, ...]:
     """Screen each record found by the search over `search_window`: triage first, then
     eligibility for every record triage passes. Preprints are rejected by rule before
-    either, since they are never evidence (ADR-0006).
+    either, since they are never evidence (ADR-0007).
 
     A model that declines or gives no usable answer never excludes a record: at triage the
     record goes on to eligibility, and at eligibility it is held for a human ("uncertain").

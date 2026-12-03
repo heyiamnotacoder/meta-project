@@ -1,4 +1,4 @@
-"""Registry Results in the evidence (#13, ADR-0006): included and labelled on the site, then
+"""Registry Results in the evidence (#13, ADR-0007): included and labelled on the site, then
 replaced by their journal publication, so a trial's patients are never counted twice."""
 
 from pathlib import Path
@@ -119,3 +119,18 @@ def test_a_trial_already_included_is_never_counted_again(tmp_path: Path) -> None
         state.with_studies([secondary_analysis])
     with pytest.raises(EvidenceError, match="SEED-1"):
         state.with_studies([IncludedStudy("SEED-1", "Seed trial 1 again", PUBLICATION.outcomes)])
+
+
+def test_a_registry_result_left_beside_its_journal_publication_is_never_counted(
+    tmp_path: Path,
+) -> None:
+    store = _store(tmp_path)
+    publication = REGISTRY_RESULT.replace("id: NCT00000002", "id: SMITH-2027").replace(
+        "report: registry_result", "report: journal_publication"
+    )
+    (tmp_path / LMA / "studies" / "smith-2027.yaml").write_text(publication, encoding="utf-8")
+
+    state = store.load(LMA)
+
+    assert sorted(s.id for s in state.studies) == ["SEED-1", "SMITH-2027"]
+    assert _participants(state.studies) == 422

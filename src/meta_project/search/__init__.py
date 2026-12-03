@@ -1,7 +1,7 @@
 """`search`: date-windowed queries that return records not yet screened (ADR-0003).
 
 One adapter per source: PubMed, Europe PMC and ClinicalTrials.gov. Hits that repeat a
-screened record, or each other, are dropped by DOI, PMID and registry ID (ADR-0006).
+screened record, or each other, are dropped by DOI, PMID and registry ID (ADR-0007).
 """
 
 from meta_project.search._clinicaltrials import ClinicalTrialsGovSource
