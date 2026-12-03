@@ -1,0 +1,284 @@
+{
+  "source": "R 4.3.3, netmeta 3.7.0",
+  "reference": "placebo",
+  "better": "lower",
+  "arms": [
+    {
+      "study": "S1",
+      "treatment": "placebo",
+      "events": 0,
+      "total": 40
+    },
+    {
+      "study": "S1",
+      "treatment": "a",
+      "events": 6,
+      "total": 40
+    },
+    {
+      "study": "S1",
+      "treatment": "b",
+      "events": 9,
+      "total": 42
+    },
+    {
+      "study": "S2",
+      "treatment": "placebo",
+      "events": 5,
+      "total": 60
+    },
+    {
+      "study": "S2",
+      "treatment": "a",
+      "events": 15,
+      "total": 58
+    },
+    {
+      "study": "S3",
+      "treatment": "a",
+      "events": 10,
+      "total": 50
+    },
+    {
+      "study": "S3",
+      "treatment": "b",
+      "events": 14,
+      "total": 52
+    },
+    {
+      "study": "S4",
+      "treatment": "placebo",
+      "events": 3,
+      "total": 45
+    },
+    {
+      "study": "S4",
+      "treatment": "b",
+      "events": 12,
+      "total": 47
+    },
+    {
+      "study": "S5",
+      "treatment": "placebo",
+      "events": 0,
+      "total": 30
+    },
+    {
+      "study": "S5",
+      "treatment": "a",
+      "events": 0,
+      "total": 30
+    }
+  ],
+  "pooled_treatments": ["a", "b", "placebo"],
+  "Q": 0.96440818335546,
+  "df": 3,
+  "I2": 0,
+  "tau2": 0,
+  "common": {
+    "league": [
+      {
+        "treatment": "a",
+        "versus": "b",
+        "log_or": -0.384335535742529,
+        "lower": -1.04001678934303,
+        "upper": 0.271345717857968
+      },
+      {
+        "treatment": "a",
+        "versus": "placebo",
+        "log_or": 1.39963221953629,
+        "lower": 0.545875095361461,
+        "upper": 2.25338934371112
+      },
+      {
+        "treatment": "b",
+        "versus": "a",
+        "log_or": 0.384335535742529,
+        "lower": -0.271345717857969,
+        "upper": 1.04001678934303
+      },
+      {
+        "treatment": "b",
+        "versus": "placebo",
+        "log_or": 1.78396775527882,
+        "lower": 0.88649560017932,
+        "upper": 2.68143991037832
+      },
+      {
+        "treatment": "placebo",
+        "versus": "a",
+        "log_or": -1.39963221953629,
+        "lower": -2.25338934371112,
+        "upper": -0.545875095361461
+      },
+      {
+        "treatment": "placebo",
+        "versus": "b",
+        "log_or": -1.78396775527882,
+        "lower": -2.68143991037832,
+        "upper": -0.88649560017932
+      }
+    ],
+    "p_scores": {
+      "a": 0.437674479697652,
+      "b": 0.0626782205990768,
+      "placebo": 0.999647299703271
+    },
+    "node_splits": [
+      {
+        "treatment": "a",
+        "versus": "b",
+        "direct": {
+          "log_or": -0.396473599543736,
+          "lower": -1.10581236847405,
+          "upper": 0.312865169386575
+        },
+        "indirect": {
+          "log_or": -0.313088734618822,
+          "lower": -2.03163676288976,
+          "upper": 1.40545929365212
+        },
+        "p_value": 0.929952321138134
+      },
+      {
+        "treatment": "a",
+        "versus": "placebo",
+        "direct": {
+          "log_or": 1.51382936931045,
+          "lower": 0.494706753594994,
+          "upper": 2.5329519850259
+        },
+        "indirect": {
+          "log_or": 1.13086941261884,
+          "lower": -0.432578406689882,
+          "upper": 2.69431723192756
+        },
+        "p_value": 0.687547814038747
+      },
+      {
+        "treatment": "b",
+        "versus": "placebo",
+        "direct": {
+          "log_or": 1.84795120800382,
+          "lower": 0.631259032246318,
+          "upper": 3.06464338376132
+        },
+        "indirect": {
+          "log_or": 1.70760514320223,
+          "lower": 0.378414525940644,
+          "upper": 3.03679576046381
+        },
+        "p_value": 0.878673038910864
+      }
+    ],
+    "design_by_treatment": {
+      "q": 0.964408183355459,
+      "df": 3,
+      "p_value": 0.809863208975921
+    }
+  },
+  "random": {
+    "league": [
+      {
+        "treatment": "a",
+        "versus": "b",
+        "log_or": -0.384335535742529,
+        "lower": -1.04001678934303,
+        "upper": 0.271345717857968
+      },
+      {
+        "treatment": "a",
+        "versus": "placebo",
+        "log_or": 1.39963221953629,
+        "lower": 0.545875095361461,
+        "upper": 2.25338934371112
+      },
+      {
+        "treatment": "b",
+        "versus": "a",
+        "log_or": 0.384335535742529,
+        "lower": -0.271345717857969,
+        "upper": 1.04001678934303
+      },
+      {
+        "treatment": "b",
+        "versus": "placebo",
+        "log_or": 1.78396775527882,
+        "lower": 0.88649560017932,
+        "upper": 2.68143991037832
+      },
+      {
+        "treatment": "placebo",
+        "versus": "a",
+        "log_or": -1.39963221953629,
+        "lower": -2.25338934371112,
+        "upper": -0.545875095361461
+      },
+      {
+        "treatment": "placebo",
+        "versus": "b",
+        "log_or": -1.78396775527882,
+        "lower": -2.68143991037832,
+        "upper": -0.88649560017932
+      }
+    ],
+    "p_scores": {
+      "a": 0.437674479697652,
+      "b": 0.0626782205990768,
+      "placebo": 0.999647299703271
+    },
+    "node_splits": [
+      {
+        "treatment": "a",
+        "versus": "b",
+        "direct": {
+          "log_or": -0.396473599543736,
+          "lower": -1.10581236847405,
+          "upper": 0.312865169386575
+        },
+        "indirect": {
+          "log_or": -0.313088734618822,
+          "lower": -2.03163676288976,
+          "upper": 1.40545929365212
+        },
+        "p_value": 0.929952321138134
+      },
+      {
+        "treatment": "a",
+        "versus": "placebo",
+        "direct": {
+          "log_or": 1.51382936931045,
+          "lower": 0.494706753594994,
+          "upper": 2.5329519850259
+        },
+        "indirect": {
+          "log_or": 1.13086941261884,
+          "lower": -0.432578406689882,
+          "upper": 2.69431723192756
+        },
+        "p_value": 0.687547814038747
+      },
+      {
+        "treatment": "b",
+        "versus": "placebo",
+        "direct": {
+          "log_or": 1.84795120800382,
+          "lower": 0.631259032246318,
+          "upper": 3.06464338376132
+        },
+        "indirect": {
+          "log_or": 1.70760514320223,
+          "lower": 0.378414525940644,
+          "upper": 3.03679576046381
+        },
+        "p_value": 0.878673038910864
+      }
+    ],
+    "design_by_treatment": {
+      "q": 0.964408183355459,
+      "df": 3,
+      "p_value": 0.809863208975921
+    }
+  }
+}

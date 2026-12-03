@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from meta_project import stats
-from meta_project.evidence import EvidenceState, EvidenceStore, IncludedStudy
+from meta_project.evidence import EvidenceState, EvidenceStore, IncludedStudy, Outcome
 from meta_project.reporting import (
     AnalysedLivingMetaAnalysis,
     OutcomeAnalysis,
@@ -28,8 +28,8 @@ def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
     outcomes = []
     for outcome in definition.outcomes:
         studies = state.studies_reporting(outcome.id)
-        network = _network(definition.reference_treatment, outcome.id, studies)
-        outcomes.append(OutcomeAnalysis(outcome, len(studies), stats.fit(network, model)))
+        network = _network(definition.reference_treatment, outcome, studies)
+        outcomes.append(OutcomeAnalysis(outcome, network, stats.fit(network, model)))
     return AnalysedLivingMetaAnalysis(
         definition=definition,
         outcomes=tuple(outcomes),
@@ -38,16 +38,17 @@ def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
 
 
 def _network(
-    reference: str, outcome_id: str, studies: Sequence[IncludedStudy]
+    reference: str, outcome: Outcome, studies: Sequence[IncludedStudy]
 ) -> stats.BinaryNetwork:
     return stats.BinaryNetwork(
         reference=reference,
+        better=outcome.better,
         studies=tuple(
             stats.BinaryStudy(
                 study_id=study.id,
                 arms=tuple(
                     stats.BinaryArm(arm.treatment, arm.events, arm.total)
-                    for arm in study.outcomes[outcome_id]
+                    for arm in study.outcomes[outcome.id]
                 ),
             )
             for study in studies

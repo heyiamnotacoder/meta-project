@@ -1,21 +1,19 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import type { Outcome } from "../generated/snapshot";
 import { ForestPlot } from "./ForestPlot";
 
-const outcome: Outcome = {
-  id: "responder",
+const outcome = {
   name: "Treatment response",
   effectMeasure: "OR",
   interval: "confidence",
-  model: { effects: "random", tau2: 0.12 },
+  model: { effects: "random", tau2: 0.12, i2: 0.4 },
   studyCount: 4,
   reference: { id: "placebo", name: "Placebo" },
   estimates: [
     { treatment: { id: "a", name: "Drug A" }, estimate: 3.456, lower: 1.5, upper: 7.96 },
     { treatment: { id: "b", name: "Drug B" }, estimate: 0.8, lower: 0.41, upper: 1.56 },
   ],
-};
+} as const satisfies Parameters<typeof ForestPlot>[0]["outcome"];
 
 describe("ForestPlot", () => {
   it("shows each Treatment's estimate vs the reference with its 95% interval", () => {

@@ -1,6 +1,8 @@
 """`stats`: fit one Outcome's network with one model specification (ADR-0002).
 
-Every engine sits behind `fit`. There is one engine so far, the frequentist
+Every engine sits behind `fit` and returns the same `NetworkFit`: estimates vs the
+reference, the league table, rankings, heterogeneity, consistency diagnostics and the
+studies that could not be pooled. There is one engine so far, the frequentist
 `netmeta`-style one; when the Bayesian engine (#8) arrives, the model specification
 picks the engine.
 """
@@ -10,10 +12,21 @@ from meta_project.stats._types import (
     BinaryArm,
     BinaryNetwork,
     BinaryStudy,
+    Comparison,
+    Diagnostics,
+    Direction,
     Effects,
+    FrequentistDiagnostics,
     FrequentistModel,
+    GlobalInconsistencyTest,
+    LogInterval,
     ModelSpec,
     NetworkFit,
+    NodeSplit,
+    NotPooled,
+    NotPooledReason,
+    Ranking,
+    RankScore,
     RelativeEffect,
     UnsupportedNetworkError,
 )
@@ -22,10 +35,21 @@ __all__ = [
     "BinaryArm",
     "BinaryNetwork",
     "BinaryStudy",
+    "Comparison",
+    "Diagnostics",
+    "Direction",
     "Effects",
+    "FrequentistDiagnostics",
     "FrequentistModel",
+    "GlobalInconsistencyTest",
+    "LogInterval",
     "ModelSpec",
     "NetworkFit",
+    "NodeSplit",
+    "NotPooled",
+    "NotPooledReason",
+    "RankScore",
+    "Ranking",
     "RelativeEffect",
     "UnsupportedNetworkError",
     "fit",
@@ -33,5 +57,9 @@ __all__ = [
 
 
 def fit(network: BinaryNetwork, model: ModelSpec) -> NetworkFit:
-    """Fit `network` with `model`, or raise `UnsupportedNetworkError`."""
+    """Fit `network` with `model`, or raise `UnsupportedNetworkError`.
+
+    Studies that cannot be pooled (fewer than two arms, not connected to the reference,
+    or engine-specific reasons) are left out and listed in `NetworkFit.not_pooled`.
+    """
     return fit_frequentist(network, model)
