@@ -6,7 +6,13 @@ monthly spending cap (ADR-0006) has one place to live, and tests swap in a fake 
 """
 
 from meta_project.llm._anthropic import AnthropicClient
-from meta_project.llm._budget import SpendCappedClient, SpendEntry, SpendingCapReached, SpendLog
+from meta_project.llm._budget import (
+    DEFAULT_MONTHLY_CAP_USD,
+    SpendCappedClient,
+    SpendEntry,
+    SpendingCapReached,
+    SpendLog,
+)
 from meta_project.llm._pricing import UnpricedModelError
 from meta_project.llm._types import (
     Effort,
@@ -19,6 +25,7 @@ from meta_project.llm._types import (
 )
 
 __all__ = [
+    "DEFAULT_MONTHLY_CAP_USD",
     "AnthropicClient",
     "Effort",
     "LlmClient",

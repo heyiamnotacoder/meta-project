@@ -90,6 +90,14 @@ _Avoid_: budget, quota
 A fixed set of cases with known correct answers that the automation is scored against: real studies from back-tests, synthetic Dummy Studies, and reference statistical results.
 _Avoid_: test set, eval
 
+**Back-test**:
+A Benchmark run that applies the pipeline blind to a past window (from an as-of date to the Seed's last search) and scores its screening against the Seed's own included and excluded studies.
+_Avoid_: retrospective test, replay
+
+**Back-test Set**:
+The reference standard of a Back-test: the Seed's studies whose reports appeared in the window, with their identifiers, the Seed's decision on each and its reason for each exclusion. The window runs from the **as-of date** to the Seed's last search.
+_Avoid_: gold standard, labels
+
 **Dummy Study**:
 A synthetic trial record written to test one specific decision, such as an Escalation trigger or a design rule. It never enters a Living Meta-analysis.
 _Avoid_: fake study, mock study

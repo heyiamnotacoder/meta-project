@@ -10,6 +10,10 @@ from pathlib import Path
 from meta_project.llm._pricing import cost, most_it_could_cost
 from meta_project.llm._types import LlmClient, LlmError, LlmReply, LlmRequest, Usage
 
+DEFAULT_MONTHLY_CAP_USD = Decimal("50")
+"""Spec #1: the monthly LLM spending cap starts at $50. Every run that calls a model, the
+daily search and the hand-run Benchmark alike, counts against the same cap."""
+
 
 class SpendingCapReached(Exception):
     """The next call could take this month's spend over the cap, so it was not made.
