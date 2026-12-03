@@ -8,10 +8,16 @@ from typing import Literal, NotRequired, TypedDict
 
 import jsonschema
 
-from meta_project.evidence import EligibilityDecision, LedgerEntry, LivingMetaAnalysisDefinition
+from meta_project.evidence import (
+    EligibilityDecision,
+    IncludedStudy,
+    LedgerEntry,
+    LivingMetaAnalysisDefinition,
+)
 from meta_project.reporting._outcome import (
     OutcomeAnalysis,
     OutcomeJson,
+    StudyJson,
     TreatmentJson,
     outcome_json,
 )
@@ -45,6 +51,7 @@ class Snapshot(TypedDict):
 @dataclass(frozen=True)
 class AnalysedLivingMetaAnalysis:
     definition: LivingMetaAnalysisDefinition
+    studies: tuple[IncludedStudy, ...]
     outcomes: tuple[OutcomeAnalysis, ...]
     screening_ledger: tuple[LedgerEntry, ...] = ()
     screening_decisions: Mapping[str, EligibilityDecision] = field(default_factory=dict)
@@ -79,6 +86,11 @@ def _living_meta_analysis(analysis: AnalysedLivingMetaAnalysis) -> LivingMetaAna
         found = definition.treatment(treatment_id)
         return {"id": found.id, "name": found.name}
 
+    labels = {s.id: s.label for s in analysis.studies}
+
+    def study(study_id: str) -> StudyJson:
+        return {"id": study_id, "label": labels[study_id]}
+
     interval: Literal["confidence", "credible"] = (
         "confidence" if definition.framework == "frequentist" else "credible"
     )
@@ -88,7 +100,8 @@ def _living_meta_analysis(analysis: AnalysedLivingMetaAnalysis) -> LivingMetaAna
         "condition": definition.condition,
         "framework": definition.framework,
         "outcomes": [
-            outcome_json(o, definition.effects, interval, treatment) for o in analysis.outcomes
+            outcome_json(o, definition.effects, interval, treatment, study)
+            for o in analysis.outcomes
         ],
     }
     # Shown once the Living Meta-analysis is searched, or has a ledger to show.

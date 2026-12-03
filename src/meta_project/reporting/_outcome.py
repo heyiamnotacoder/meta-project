@@ -1,5 +1,6 @@
-"""One Outcome's part of the site snapshot: forest plot, network diagram, league table and
-rankings. The shapes mirror `schema/snapshot.schema.json`; all ratios are exp(log)."""
+"""One Outcome's part of the site snapshot: forest plot, network diagram, league table,
+rankings and the Included Studies it could not pool. The shapes mirror
+`schema/snapshot.schema.json`; all ratios are exp(log)."""
 
 import math
 from collections import Counter
@@ -8,8 +9,31 @@ from dataclasses import dataclass
 from itertools import combinations
 from typing import Literal, TypedDict
 
-from meta_project.evidence import Outcome
-from meta_project.stats import BinaryNetwork, Effects, FrequentistDiagnostics, NetworkFit
+from meta_project.evidence import NoDataReason, Outcome
+from meta_project.stats import (
+    BinaryNetwork,
+    Effects,
+    FrequentistDiagnostics,
+    NetworkFit,
+    NotPooledReason,
+)
+
+EscalationReason = Literal["held-for-maintainer", "excluded-by-maintainer"]
+UnpooledReason = NotPooledReason | NoDataReason | EscalationReason
+"""Why an Included Study adds nothing to an Outcome's estimates: a reason from `stats`
+(it has data the engine can't pool), from the evidence (it has no usable data), or an
+Escalation (held for the Maintainer, or excluded by them)."""
+
+UNPOOLED_LABELS: dict[UnpooledReason, str] = {
+    "not-connected": "Not connected to the network",
+    "data-not-extractable": "Reported, data not extractable",
+    "unusable-design": "Unusable design",
+    "fewer-than-two-arms": "Fewer than two arms with data",
+    "no-events-in-any-arm": "No events (or only events) in every arm",
+    "no-events-in-two-arms": "Two arms with no events (or only events)",
+    "held-for-maintainer": "Held for the Maintainer's decision",
+    "excluded-by-maintainer": "Excluded by the Maintainer",
+}
 
 
 class TreatmentJson(TypedDict):
@@ -65,30 +89,58 @@ class RankingJson(TypedDict):
     scores: list[RankScoreJson]
 
 
+class StudyJson(TypedDict):
+    id: str
+    label: str
+
+
+class NotPooledJson(TypedDict):
+    study: StudyJson
+    reason: UnpooledReason
+    reasonLabel: str
+    detail: str | None
+
+
 class OutcomeJson(TypedDict):
     id: str
     name: str
     effectMeasure: Literal["OR"]
     interval: Literal["confidence", "credible"]
-    model: ModelJson
+    model: ModelJson | None
     studyCount: int
     reference: TreatmentJson
     estimates: list[EstimateJson]
     network: NetworkJson
     league: list[ComparisonJson]
-    ranking: RankingJson
+    ranking: RankingJson | None
+    notPooled: list[NotPooledJson]
+
+
+@dataclass(frozen=True)
+class UnpooledStudy:
+    """An Included Study that reports an Outcome but adds nothing to its estimates."""
+
+    study_id: str
+    reason: UnpooledReason
+    detail: str | None = None
+    """One sentence on this study's case, when there is more to say than the reason."""
 
 
 @dataclass(frozen=True)
 class OutcomeAnalysis:
-    """One Outcome's network, as given to `stats`, and its fit."""
+    """One Outcome's network, as given to `stats`, its fit, and the studies left out."""
 
     outcome: Outcome
     network: BinaryNetwork
-    fit: NetworkFit
+    fit: NetworkFit | None
+    """None when no poolable study includes the reference, so nothing is estimated yet."""
+    unpooled: tuple[UnpooledStudy, ...]
+    """Every Included Study that reports the Outcome but is not in the estimates: the
+    ones `stats` could not pool, then the ones without usable data."""
 
 
 TreatmentLookup = Callable[[str], TreatmentJson]
+StudyLookup = Callable[[str], StudyJson]
 
 
 def outcome_json(
@@ -96,6 +148,7 @@ def outcome_json(
     effects: Effects,
     interval: Literal["confidence", "credible"],
     treatment: TreatmentLookup,
+    study: StudyLookup,
 ) -> OutcomeJson:
     fit = analysis.fit
     return {
@@ -103,12 +156,12 @@ def outcome_json(
         "name": analysis.outcome.name,
         "effectMeasure": analysis.outcome.effect_measure,
         "interval": interval,
-        "model": {"effects": effects, "tau2": fit.tau2, "i2": _i2(fit)},
-        "studyCount": len(analysis.network.studies) - len(fit.not_pooled),
-        "reference": treatment(fit.reference),
+        "model": None if fit is None else {"effects": effects, "tau2": fit.tau2, "i2": _i2(fit)},
+        "studyCount": 0 if fit is None else len(analysis.network.studies) - len(fit.not_pooled),
+        "reference": treatment(analysis.network.reference),
         "estimates": [
             {"treatment": treatment(e.treatment), **_ratios(e.log_estimate, e.lower, e.upper)}
-            for e in fit.effects
+            for e in (fit.effects if fit else ())
         ],
         "network": _network(analysis.network, fit, treatment),
         "league": [
@@ -117,12 +170,25 @@ def outcome_json(
                 "versus": c.versus,
                 **_ratios(c.log_estimate, c.lower, c.upper),
             }
-            for c in fit.league
+            for c in (fit.league if fit else ())
         ],
-        "ranking": {
-            "method": fit.ranking.method,
-            "scores": [{"treatment": s.treatment, "score": s.score} for s in fit.ranking.scores],
-        },
+        "ranking": None if fit is None else _ranking(fit),
+        "notPooled": [
+            {
+                "study": study(u.study_id),
+                "reason": u.reason,
+                "reasonLabel": UNPOOLED_LABELS[u.reason],
+                "detail": u.detail,
+            }
+            for u in analysis.unpooled
+        ],
+    }
+
+
+def _ranking(fit: NetworkFit) -> RankingJson:
+    return {
+        "method": fit.ranking.method,
+        "scores": [{"treatment": s.treatment, "score": s.score} for s in fit.ranking.scores],
     }
 
 
@@ -141,10 +207,12 @@ def _i2(fit: NetworkFit) -> float | None:
     return fit.diagnostics.i2 if isinstance(fit.diagnostics, FrequentistDiagnostics) else None
 
 
-def _network(network: BinaryNetwork, fit: NetworkFit, treatment: TreatmentLookup) -> NetworkJson:
+def _network(
+    network: BinaryNetwork, fit: NetworkFit | None, treatment: TreatmentLookup
+) -> NetworkJson:
     """Every Treatment and head-to-head comparison in the data, pooled or not, so that
     the diagram also shows trials that are included but not (yet) pooled."""
-    pooled = {fit.reference} | {e.treatment for e in fit.effects}
+    pooled = set() if fit is None else {fit.reference} | {e.treatment for e in fit.effects}
     study_count: Counter[str] = Counter()
     participants: Counter[str] = Counter()
     edges: Counter[tuple[str, str]] = Counter()

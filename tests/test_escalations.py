@@ -235,6 +235,10 @@ def test_a_notice_on_an_included_study_removes_it_from_the_pooled_estimates(
     [issue] = world.tracker.issues.values()
     assert stated in issue.body and "ALPHA-2" in issue.body and "PMID 90000099" in issue.body
     assert world.pooled() == 1, "held out pending the Maintainer's decision"
+    [outcome] = analyse(world.store.load(LMA)).outcomes
+    assert [(u.study_id, u.reason) for u in outcome.unpooled] == [
+        ("ALPHA-2", "held-for-maintainer")
+    ]
 
 
 @pytest.mark.parametrize(("decision", "pooled"), [("/exclude", 1), ("/include", 2)])
@@ -250,6 +254,9 @@ def test_the_maintainers_decision_on_a_retraction_is_applied_on_the_next_run(
     world.run(date(2026, 12, 5))
 
     assert world.pooled() == pooled
+    [outcome] = analyse(world.store.load(LMA)).outcomes
+    unpooled = [(u.study_id, u.reason) for u in outcome.unpooled]
+    assert unpooled == ([("ALPHA-2", "excluded-by-maintainer")] if pooled == 1 else [])
     assert world.tracker.issues[1].closed_with is not None
     world.run(date(2026, 12, 6))
     assert len(world.tracker.issues) == 1, "a resolved notice is never escalated again"

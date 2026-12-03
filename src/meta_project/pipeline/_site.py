@@ -10,6 +10,7 @@ from meta_project.evidence import EvidenceState, EvidenceStore, IncludedStudy, O
 from meta_project.reporting import (
     AnalysedLivingMetaAnalysis,
     OutcomeAnalysis,
+    UnpooledStudy,
     build_snapshot,
     write_snapshot,
 )
@@ -25,18 +26,51 @@ def build_site_data(evidence_root: Path, out_dir: Path) -> Path:
 def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
     definition = state.definition
     model = stats.FrequentistModel(effects=definition.effects)
-    outcomes = []
-    for outcome in definition.outcomes:
-        studies = state.pooled_studies(outcome.id)
-        network = _network(definition.reference_treatment, outcome, studies)
-        outcomes.append(OutcomeAnalysis(outcome, network, stats.fit(network, model)))
     return AnalysedLivingMetaAnalysis(
         definition=definition,
-        outcomes=tuple(outcomes),
+        studies=state.studies,
+        outcomes=tuple(_analyse_outcome(state, outcome, model) for outcome in definition.outcomes),
         screening_ledger=state.screening_ledger,
         screening_decisions={
             entry.record.id: state.decision_for(entry.record.id) for entry in state.screening_ledger
         },
+    )
+
+
+def _analyse_outcome(
+    state: EvidenceState, outcome: Outcome, model: stats.ModelSpec
+) -> OutcomeAnalysis:
+    """Fit one Outcome's network. A study enters only the Outcomes it has data for, and not
+    while an Escalation holds it or after the Maintainer excluded it (#17). Studies that
+    report the Outcome but add nothing to its estimates are listed with the reason (#15)."""
+    pooled = state.pooled_studies(outcome.id)
+    network = _network(state.definition.reference_treatment, outcome, pooled)
+    fit: stats.NetworkFit | None
+    try:
+        fit = stats.fit(network, model)
+        engine_not_pooled = fit.not_pooled
+    except stats.NoConnectedEvidenceError as nothing_to_pool:
+        # Shown without estimates until a trial links it to the reference (story 50).
+        fit, engine_not_pooled = None, nothing_to_pool.not_pooled
+    return OutcomeAnalysis(
+        outcome,
+        network,
+        fit,
+        unpooled=(
+            *(UnpooledStudy(n.study_id, n.reason) for n in engine_not_pooled),
+            *(
+                UnpooledStudy(study.id, without.reason, without.detail)
+                for study, without in state.reported_without_data(outcome.id)
+            ),
+            *(
+                UnpooledStudy(
+                    study.id,
+                    "held-for-maintainer" if state.is_held(study.id) else "excluded-by-maintainer",
+                )
+                for study in state.studies_reporting(outcome.id)
+                if study not in pooled
+            ),
+        ),
     )
 
 
