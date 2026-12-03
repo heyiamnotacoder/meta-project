@@ -23,7 +23,77 @@
         "title": { "type": "string", "minLength": 1 },
         "condition": { "type": "string", "minLength": 1 },
         "framework": { "enum": ["frequentist", "bayesian"] },
-        "outcomes": { "type": "array", "items": { "$ref": "#/$defs/Outcome" } }
+        "outcomes": { "type": "array", "items": { "$ref": "#/$defs/Outcome" } },
+        "screening": { "$ref": "#/$defs/Screening" }
+      }
+    },
+    "Screening": {
+      "description": "The daily search so far, counted from the Screening Ledger. Present once the Living Meta-analysis is searched.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lastUpdated", "prisma"],
+      "properties": {
+        "lastUpdated": {
+          "description": "The last day the Screening Ledger changed (YYYY-MM-DD), or null before the first screened record.",
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "prisma": { "$ref": "#/$defs/Prisma" }
+      }
+    },
+    "Prisma": {
+      "description": "PRISMA flow of the records found by the daily search since the Seed's last search.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recordsScreened",
+        "excludedAtTriage",
+        "assessedForEligibility",
+        "excludedAtEligibility",
+        "exclusionReasons",
+        "awaitingHumanDecision",
+        "eligible"
+      ],
+      "properties": {
+        "recordsScreened": {
+          "description": "Records screened. A record found again by a later search is not counted twice.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "excludedAtTriage": {
+          "description": "Excluded on title and abstract by the high-recall triage.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "assessedForEligibility": { "type": "integer", "minimum": 0 },
+        "excludedAtEligibility": { "type": "integer", "minimum": 0 },
+        "exclusionReasons": { "type": "array", "items": { "$ref": "#/$defs/ExclusionReason" } },
+        "awaitingHumanDecision": {
+          "description": "Eligibility uncertain, so the record is held for a human decision.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "eligible": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "ExclusionReason": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "label", "count"],
+      "properties": {
+        "category": {
+          "enum": [
+            "not_randomised",
+            "wrong_population",
+            "wrong_intervention",
+            "wrong_comparator",
+            "no_eligible_outcome",
+            "not_a_trial_report",
+            "other"
+          ]
+        },
+        "label": { "type": "string", "minLength": 1 },
+        "count": { "type": "integer", "minimum": 1 }
       }
     },
     "Outcome": {

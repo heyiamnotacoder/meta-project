@@ -1,0 +1,11 @@
+"""`pipeline`: thin orchestration of the pipeline modules (ADR-0003).
+
+It calls the modules in order for one Living Meta-analysis at a time and owns
+nothing else: no I/O of its own beyond choosing the real adapters in the CLI.
+"""
+
+from meta_project.pipeline._cli import main
+from meta_project.pipeline._daily_search import daily_search
+from meta_project.pipeline._site import analyse, build_site_data
+
+__all__ = ["analyse", "build_site_data", "daily_search", "main"]

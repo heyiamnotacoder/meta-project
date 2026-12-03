@@ -1,10 +1,7 @@
-"""Thin orchestration of the pipeline modules (ADR-0003).
-
-For now it builds the site's data from the evidence store:
+"""Build the site's data from the evidence store:
 evidence -> stats (one fit per Outcome) -> reporting (schema-checked snapshot).
 """
 
-import argparse
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -33,7 +30,11 @@ def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
         studies = state.studies_reporting(outcome.id)
         network = _network(definition.reference_treatment, outcome, studies)
         outcomes.append(OutcomeAnalysis(outcome, network, stats.fit(network, model)))
-    return AnalysedLivingMetaAnalysis(definition=definition, outcomes=tuple(outcomes))
+    return AnalysedLivingMetaAnalysis(
+        definition=definition,
+        outcomes=tuple(outcomes),
+        screening_ledger=state.screening_ledger,
+    )
 
 
 def _network(
@@ -53,15 +54,3 @@ def _network(
             for study in studies
         ),
     )
-
-
-def main(argv: Sequence[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="Build the site snapshot from the evidence store.")
-    parser.add_argument("--evidence", type=Path, default=Path("evidence"))
-    parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args(argv)
-    print(build_site_data(args.evidence, args.out))
-
-
-if __name__ == "__main__":
-    main()

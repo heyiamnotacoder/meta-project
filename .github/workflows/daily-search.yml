@@ -1,0 +1,65 @@
+name: Daily search
+
+# Searches and screens every Living Meta-analysis that has a Search Strategy (#11),
+# one at a time, and commits each one that changed. A day with nothing new commits
+# nothing. Pushes made with the workflow token don't trigger other workflows, so
+# after a commit this run starts CI on main itself, which rebuilds and deploys the site.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+# Never two updates at once (ADR-0001): a queued run waits rather than cancelling.
+concurrency:
+  group: evidence-store
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Search and screen
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+        run: uv run meta-project --evidence evidence daily-search
+      # Runs even if the search step failed: every window a Living Meta-analysis
+      # finished is already in its ledger, and the next run resumes from there.
+      - name: Commit each Living Meta-analysis that changed
+        id: commit
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "meta-project-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          committed=false
+          for folder in evidence/*/; do
+            id=$(basename "$folder")
+            if [ -n "$(git status --porcelain -- "$folder")" ]; then
+              git add -- "$folder"
+              git commit --quiet -m "Daily search: screen new records for $id ($(date -u +%F))"
+              committed=true
+            fi
+          done
+          echo "committed=$committed" >> "$GITHUB_OUTPUT"
+      - name: Push and rebuild the site
+        if: ${{ !cancelled() && steps.commit.outputs.committed == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # main may have moved during the run. These commits touch only ledger files,
+        # so rebasing onto the new main is safe; retry in case it moves again.
+        run: |
+          for attempt in 1 2 3 4; do
+            git pull --rebase --quiet origin main && git push origin HEAD:main && break
+            if [ "$attempt" = 4 ]; then exit 1; fi
+            sleep $((attempt * 15))
+          done
+          gh workflow run ci.yml --ref main

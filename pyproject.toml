@@ -5,6 +5,7 @@ description = "Autonomous living network meta-analyses (pipeline and statistics)
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "anthropic>=2.17.0",
     "jsonschema>=4.23",
     "numpy>=2.1",
     "pyyaml>=6.0",
@@ -55,12 +56,12 @@ root_package = "meta_project"
 include_external_packages = true
 
 [[tool.importlinter.contracts]]
-name = "Pipeline modules are layered: pipeline -> reporting -> stats | evidence"
+name = "Pipeline modules are layered: pipeline -> reporting | screening -> the rest"
 type = "layers"
 layers = [
     "meta_project.pipeline",
-    "meta_project.reporting",
-    "meta_project.stats | meta_project.evidence",
+    "meta_project.reporting | meta_project.screening",
+    "meta_project.stats | meta_project.evidence | meta_project.search | meta_project.llm",
 ]
 
 [[tool.importlinter.contracts]]
@@ -70,7 +71,24 @@ source_modules = [
     "meta_project.pipeline",
     "meta_project.reporting",
     "meta_project.stats",
+    "meta_project.search",
+    "meta_project.screening",
+    "meta_project.llm",
 ]
 forbidden_modules = ["yaml"]
 # Going through `meta_project.evidence` is the allowed route.
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Only the llm module talks to the Anthropic API"
+type = "forbidden"
+source_modules = [
+    "meta_project.pipeline",
+    "meta_project.reporting",
+    "meta_project.stats",
+    "meta_project.evidence",
+    "meta_project.search",
+    "meta_project.screening",
+]
+forbidden_modules = ["anthropic"]
 allow_indirect_imports = true

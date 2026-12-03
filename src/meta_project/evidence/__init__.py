@@ -3,28 +3,54 @@
 This is the only module that reads or writes the evidence files.
 """
 
+from collections.abc import Sequence
 from pathlib import Path
 
 from meta_project.evidence._files import list_ids, read_state
+from meta_project.evidence._ledger import LEDGER_FILE, append_to_ledger
 from meta_project.evidence._types import (
+    ELIGIBILITY_DECISIONS,
+    EXCLUSION_CATEGORIES,
+    TRIAGE_DECISIONS,
     ArmCount,
+    DateRange,
+    EligibilityDecision,
+    EligibilityJudgement,
     EvidenceError,
     EvidenceState,
+    ExclusionCategory,
     IncludedStudy,
+    LedgerEntry,
     LivingMetaAnalysisDefinition,
     Outcome,
+    ScreenedRecord,
+    SearchStrategy,
     Treatment,
+    TriageDecision,
+    TriageJudgement,
 )
 
 __all__ = [
+    "ELIGIBILITY_DECISIONS",
+    "EXCLUSION_CATEGORIES",
+    "TRIAGE_DECISIONS",
     "ArmCount",
+    "DateRange",
+    "EligibilityDecision",
+    "EligibilityJudgement",
     "EvidenceError",
     "EvidenceState",
     "EvidenceStore",
+    "ExclusionCategory",
     "IncludedStudy",
+    "LedgerEntry",
     "LivingMetaAnalysisDefinition",
     "Outcome",
+    "ScreenedRecord",
+    "SearchStrategy",
     "Treatment",
+    "TriageDecision",
+    "TriageJudgement",
 ]
 
 
@@ -39,3 +65,10 @@ class EvidenceStore:
 
     def load(self, living_meta_analysis_id: str) -> EvidenceState:
         return read_state(self._root, living_meta_analysis_id)
+
+    def append_to_screening_ledger(
+        self, living_meta_analysis_id: str, entries: Sequence[LedgerEntry]
+    ) -> None:
+        """Add newly screened records. Nothing is written when `entries` is empty, and a
+        record already in the ledger raises `EvidenceError` instead of being screened twice."""
+        append_to_ledger(self._root / living_meta_analysis_id / LEDGER_FILE, entries)

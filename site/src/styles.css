@@ -195,3 +195,47 @@ figcaption {
     max-width: 100%;
   }
 }
+.prisma {
+  margin: 24px 0;
+}
+.prisma-flow {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.prisma-flow li {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.prisma-stage {
+  font-weight: 600;
+}
+.prisma-stage,
+.prisma-exit,
+.prisma-reason {
+  max-width: 320px;
+}
+.prisma-exit {
+  margin-left: 48px;
+  color: var(--muted);
+}
+.prisma-reason {
+  margin-left: 72px;
+  border-style: dashed;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+.prisma-count {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px) {
+  .prisma-exit {
+    margin-left: 16px;
+  }
+  .prisma-reason {
+    margin-left: 32px;
+  }
+}

@@ -7,10 +7,11 @@ A website of living network meta-analyses, kept current automatically. See issue
 | Path | What it is |
 | --- | --- |
 | `evidence/` | The evidence store (ADR-0001, ADR-0004). Only `meta_project.evidence` reads or writes it. |
-| `src/meta_project/` | Python pipeline modules (ADR-0003): `evidence`, `stats`, `reporting`, and the `pipeline` orchestrator. |
+| `src/meta_project/` | Python pipeline modules (ADR-0003): `search`, `screening`, `evidence`, `stats`, `reporting`, `llm` (the only door to the models), and the `pipeline` orchestrator. |
 | `schema/snapshot.schema.json` | The JSON contract between the pipeline and the site. |
 | `site/` | Vite + React + TypeScript static site. Its types are generated from the schema. |
-| `tests/` | Python tests at Seam 2 (NMA engines vs R reference outputs) and Seam 3 (the snapshot contract). |
+| `tests/` | Python tests at Seam 1 (a daily update with fake search, LLM and clock), Seam 2 (NMA engines vs R reference outputs) and Seam 3 (the snapshot contract). |
+| `.github/workflows/daily-search.yml` | The scheduled daily search and screening. One commit per Living Meta-analysis that changed. |
 
 ## Develop
 
@@ -23,9 +24,25 @@ uv run lint-imports      # module boundaries
 uv run ruff check . && uv run ruff format --check .
 
 # Build the site's data from the evidence store, then run the site
-uv run meta-project --evidence evidence --out site/public/data
+uv run meta-project --evidence evidence build-site --out site/public/data
 cd site && npm ci && npm run dev
 ```
+
+## Daily search
+
+`uv run meta-project daily-search` searches and screens every Living Meta-analysis whose `living-meta-analysis.yaml` has a `search` block and an `eligibility_rule`, and appends what it screened to that folder's `screening-ledger.jsonl` (ADR-0005). The scheduled workflow runs it every day at 05:17 UTC. It needs the repository secret `ANTHROPIC_API_KEY` once a Living Meta-analysis has a Search Strategy; `NCBI_API_KEY` is optional and raises PubMed's rate limit. Until then the run finds nothing to search and commits nothing. The first search after a Seed is a long backlog; it is searched in 30-day windows, oldest first, at most 500 records a run, so it is worked through over several days.
+
+```yaml
+eligibility_rule: >
+  Randomised controlled trials of ... in ...
+search:
+  seed_last_search: 2025-11-30   # the Seed Meta-analysis's last search; the first window starts here
+  queries:
+    pubmed: |
+      ("Dermatitis, Atopic"[mh] OR ...) AND (...)
+```
+
+Each screening decision records the pipeline version (`meta_project.screening.PIPELINE_VERSION`: model IDs plus prompt set). Changing a prompt, schema or effort level in `screening/_prompts.py` means bumping `PROMPT_SET`.
 
 After changing `schema/snapshot.schema.json`, run `npm run generate:types` in `site/` and commit the result. The site build fails while the generated types are out of date.
 
