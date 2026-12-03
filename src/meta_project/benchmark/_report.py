@@ -50,7 +50,7 @@ class DisagreementJson(TypedDict):
     kind: DisagreementKind
     study: str | None
     stage: Stage
-    seedDecision: Literal["include", "exclude"]
+    seedDecision: Literal["include", "exclude"] | None
     seedReason: str | None
     records: list[RecordVerdictJson]
 
@@ -75,6 +75,7 @@ class BackTestJson(TypedDict):
     ranOn: str
     pipelineVersion: PipelineVersionJson
     recordsScreened: int
+    recordsHeldForHuman: int
     screening: ScreeningScoreJson
     disagreements: list[DisagreementJson]
 
@@ -106,7 +107,9 @@ def build_benchmark_site_data(results_dir: Path, out_dir: Path) -> Path:
         json.loads(p.read_text(encoding="utf-8"))
         for p in sorted(results_dir.glob("back-test--*.json"))
     ]
-    reports.sort(key=lambda r: (r["livingMetaAnalysis"]["id"], r["ranOn"]), reverse=True)
+    # By Living Meta-analysis, then newest run first.
+    reports.sort(key=lambda r: r["ranOn"], reverse=True)
+    reports.sort(key=lambda r: r["livingMetaAnalysis"]["id"])
     data: BenchmarkJson = {"schemaVersion": 1, "backTests": reports}
     _validate(data)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -130,6 +133,7 @@ def back_test_json(result: BackTestResult) -> BackTestJson:
             "eligibilityModel": version.eligibility_model,
         },
         "recordsScreened": score.records_screened,
+        "recordsHeldForHuman": score.records_held_for_human,
         "screening": {
             "sensitivity": _stage_rates(score.sensitivity),
             "specificity": _stage_rates(score.specificity),

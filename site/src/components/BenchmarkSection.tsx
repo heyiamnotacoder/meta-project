@@ -24,8 +24,8 @@ export function BenchmarkSection({ results }: { results: BenchmarkResults }) {
     <section aria-labelledby="benchmark" className="benchmark">
       <h2 id="benchmark">Benchmark</h2>
       <p className="meta">
-        How the automation's screening compares with each Seed's own decisions, run blind on the
-        Seed's last two years of search.
+        How the automation's screening compares with each Seed's own decisions, run blind on a
+        past stretch of the Seed's search.
       </p>
       {results.backTests.map((backTest) => (
         <BackTestResult key={`${backTest.livingMetaAnalysis.id}-${backTest.pipelineVersion.label}`} backTest={backTest} />
@@ -42,8 +42,8 @@ function BackTestResult({ backTest }: { backTest: BackTest }) {
         {backTest.livingMetaAnalysis.title}: back-test against {backTest.seed}
       </h3>
       <p className="meta">
-        Blind from {backTest.asOf} to {backTest.through} · {backTest.recordsScreened} records screened · ran{" "}
-        {backTest.ranOn}
+        Blind from {backTest.asOf} to {backTest.through} · {backTest.recordsScreened} records screened,{" "}
+        {backTest.recordsHeldForHuman} held for a human (counted as kept) · ran {backTest.ranOn}
         <br />
         Pipeline version: {backTest.pipelineVersion.label}
       </p>

@@ -61,7 +61,8 @@ class Disagreement:
     """The Seed study's label, or None for a record the Seed never judged by name."""
     stage: Stage
     """Where the automation parted from the Seed."""
-    seed_decision: SeedDecision
+    seed_decision: SeedDecision | None
+    """None for a record the Seed never named (it counts as one the Seed did not include)."""
     seed_reason: str | None
     records: tuple[RecordVerdict, ...]
     """The automation's verdict on each record involved; empty when the search missed it."""
@@ -70,6 +71,8 @@ class Disagreement:
 @dataclass(frozen=True)
 class ScreeningScore:
     records_screened: int
+    records_held_for_human: int
+    """Records with an uncertain eligibility decision, which count as kept."""
     sensitivity: StageRates
     specificity: StageRates
     disagreements: tuple[Disagreement, ...]
@@ -92,6 +95,7 @@ def score_screening(ledger: Sequence[LedgerEntry], back_test: BackTestSet) -> Sc
     included_studies = [s for s in back_test.studies if s.seed_decision == "include"]
     return ScreeningScore(
         records_screened=len(ledger),
+        records_held_for_human=sum(e.final_decision == "uncertain" for e in ledger),
         sensitivity=_sensitivity(included_studies, by_study),
         specificity=_specificity([entry for entry, _ in others]),
         disagreements=(
@@ -157,7 +161,7 @@ def _kept_others(others: Sequence[tuple[LedgerEntry, SeedStudy | None]]) -> list
             kind="kept_record_seed_did_not_include",
             study=None if study is None else study.label,
             stage="eligibility",
-            seed_decision="exclude",
+            seed_decision=None if study is None else study.seed_decision,
             seed_reason=None if study is None else study.seed_reason,
             records=(_verdict(entry),),
         )

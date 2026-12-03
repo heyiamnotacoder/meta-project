@@ -28,6 +28,10 @@ export interface BackTest {
   pipelineVersion: PipelineVersion;
   recordsScreened: number;
   /**
+   * Records with an uncertain eligibility decision, held for a human. They count as kept.
+   */
+  recordsHeldForHuman: number;
+  /**
    * Sensitivity is per Seed-included study: kept if any of its records is kept (included or uncertain). Specificity is per record that belongs to no Seed-included study: agreed if excluded.
    */
   screening: {
@@ -80,7 +84,10 @@ export interface Disagreement {
    */
   study: string | null;
   stage: "search" | "triage" | "eligibility";
-  seedDecision: "include" | "exclude";
+  /**
+   * null for a record the Seed never named; it counts as one the Seed did not include.
+   */
+  seedDecision: "include" | "exclude" | null;
   /**
    * The Seed's reason for an exclusion, when it gave one.
    */

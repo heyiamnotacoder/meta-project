@@ -16,6 +16,7 @@ const backTest: BackTest = {
     eligibilityModel: "claude-opus-5-5",
   },
   recordsScreened: 9,
+  recordsHeldForHuman: 1,
   screening: {
     sensitivity: {
       triage: { agreed: 3, total: 4 },
@@ -56,6 +57,7 @@ describe("BenchmarkSection", () => {
 
     const section = screen.getByRole("region", { name: "Benchmark" });
     expect(section.textContent).toContain(backTest.pipelineVersion.label);
+    expect(section.textContent).toContain("1 held for a human");
     const rows = within(section)
       .getAllByRole("row")
       .map((row) => within(row).queryAllByRole("cell").map((cell) => cell.textContent));

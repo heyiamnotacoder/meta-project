@@ -98,6 +98,7 @@ def test_sensitivity_counts_studies_and_specificity_counts_other_records() -> No
     assert score.specificity.eligibility == Rate(agreed=1, total=3)
     assert score.specificity.overall == Rate(agreed=2, total=4)
     assert score.records_screened == 9
+    assert score.records_held_for_human == 1
 
 
 def test_every_disagreement_is_listed_with_the_automations_reason() -> None:
@@ -107,6 +108,7 @@ def test_every_disagreement_is_listed_with_the_automations_reason() -> None:
         (
             d.kind,
             d.study,
+            d.seed_decision,
             d.stage,
             d.seed_reason,
             [(r.record_id, r.decision, r.reason) for r in d.records],
@@ -117,6 +119,7 @@ def test_every_disagreement_is_listed_with_the_automations_reason() -> None:
         (
             "missed_included_study",
             "Lost at triage 2022",
+            "include",
             "triage",
             None,
             [("pubmed:104", "excluded_at_triage", "Not a randomised trial.")],
@@ -124,20 +127,23 @@ def test_every_disagreement_is_listed_with_the_automations_reason() -> None:
         (
             "missed_included_study",
             "Lost at eligibility 2022",
+            "include",
             "eligibility",
             None,
             [("pubmed:105", "excluded_at_eligibility", "Adults with psoriasis.")],
         ),
-        ("missed_included_study", "Never found 2023", "search", None, []),
+        ("missed_included_study", "Never found 2023", "include", "search", None, []),
         (
             "kept_record_seed_did_not_include",
             "Seed excluded 2022",
+            "exclude",
             "eligibility",
             "Systemic drug",
             [("pubmed:107", "included", "Looks topical.")],
         ),
         (
             "kept_record_seed_did_not_include",
+            None,
             None,
             "eligibility",
             None,

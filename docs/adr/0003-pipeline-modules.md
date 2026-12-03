@@ -12,10 +12,10 @@ The daily pipeline is a thin GitHub Actions workflow. For one Living Meta-analys
 
 They reach the language models through one more module, `llm`, the only code that talks to the Anthropic API, so the spending cap and the test fakes each have one home.
 
-The site (Vite + React + TypeScript) reads only those snapshots. `benchmark` sits outside the daily path and is run by hand.
+The site (Vite + React + TypeScript) reads only those snapshots, plus the Benchmark results that `benchmark` collects (ADR-0006). `benchmark` sits outside the daily path and is run by hand; CI only gathers the reports it has already written, before each deploy.
 
 We chose this over one end-to-end LLM agent for three reasons. Every decision must be traceable to a pipeline version for the paper. The two stats engines must be swappable per Seed. And the evidence store (ADR-0001) must have exactly one module that writes to it.
 
 ## Consequences
 
-Living Meta-analyses are processed one at a time, never in parallel, so commits to the evidence store never conflict. The site and the Python side share a JSON Schema, and the TypeScript types are generated from it.
+Living Meta-analyses are processed one at a time, never in parallel, so commits to the evidence store never conflict. The site and the Python side share JSON Schemas (the snapshot's and the Benchmark results'), and the TypeScript types are generated from them.

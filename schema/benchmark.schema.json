@@ -33,6 +33,7 @@
         "ranOn",
         "pipelineVersion",
         "recordsScreened",
+        "recordsHeldForHuman",
         "screening",
         "disagreements"
       ],
@@ -76,6 +77,11 @@
           "$ref": "#/$defs/PipelineVersion"
         },
         "recordsScreened": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recordsHeldForHuman": {
+          "description": "Records with an uncertain eligibility decision, held for a human. They count as kept.",
           "type": "integer",
           "minimum": 0
         },
@@ -206,9 +212,11 @@
           ]
         },
         "seedDecision": {
+          "description": "null for a record the Seed never named; it counts as one the Seed did not include.",
           "enum": [
             "include",
-            "exclude"
+            "exclude",
+            null
           ]
         },
         "seedReason": {

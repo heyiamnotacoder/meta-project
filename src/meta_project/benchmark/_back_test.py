@@ -72,6 +72,8 @@ class _BlindStore:
                 "rule to back-test"
             )
         self._id = back_test.living_meta_analysis_id
+        # The daily search starts where the Seed stopped searching; making that the as-of
+        # date is what makes the copy blind to everything after it.
         self._definition = replace(
             real.definition, search=replace(strategy, seed_last_search=back_test.as_of)
         )
