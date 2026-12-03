@@ -1,0 +1,112 @@
+"""Escalation files: one YAML file per Escalation under `escalations/` (ADR-0006).
+
+A file is written when the Escalation is raised, and rewritten when its issue is opened
+and when the Maintainer's decision is recorded, so each step's diff reads as one change.
+"""
+
+from datetime import date
+from pathlib import Path
+from typing import Any, cast
+
+import yaml
+
+from meta_project.evidence._types import (
+    ESCALATION_TRIGGERS,
+    HUMAN_DECISIONS,
+    Escalation,
+    EscalationTrigger,
+    EvidenceError,
+    HumanDecision,
+    Resolution,
+)
+
+ESCALATIONS_DIR = "escalations"
+
+
+def read_escalations(folder: Path) -> tuple[Escalation, ...]:
+    escalations = []
+    for path in sorted(folder.glob("*.yaml")):
+        try:
+            escalation = _parse(yaml.safe_load(path.read_text(encoding="utf-8")))
+        except (KeyError, TypeError, ValueError) as error:
+            raise EvidenceError(f"{path}: malformed Escalation ({error!r})") from error
+        if path.stem != escalation.id:
+            raise EvidenceError(f"{path}: file name does not match its id {escalation.id!r}")
+        escalations.append(escalation)
+    return tuple(escalations)
+
+
+def add_escalations(folder: Path, escalations: tuple[Escalation, ...]) -> None:
+    """Write newly raised Escalations. One already raised is an error, never a duplicate."""
+    for escalation in escalations:
+        if (folder / f"{escalation.id}.yaml").exists():
+            raise EvidenceError(f"{folder}: Escalation {escalation.id} was already raised")
+    for escalation in escalations:
+        _write(folder, escalation)
+
+
+def update_escalation(folder: Path, escalation: Escalation) -> None:
+    """Rewrite an Escalation already raised, such as when its issue is opened or resolved."""
+    if not (folder / f"{escalation.id}.yaml").is_file():
+        raise EvidenceError(f"{folder}: no Escalation {escalation.id} to update")
+    _write(folder, escalation)
+
+
+def _write(folder: Path, escalation: Escalation) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    text = yaml.safe_dump(_serialise(escalation), sort_keys=False, allow_unicode=True, width=88)
+    (folder / f"{escalation.id}.yaml").write_text(text, encoding="utf-8")
+
+
+def _serialise(escalation: Escalation) -> dict[str, Any]:
+    resolution = escalation.resolution
+    return {
+        "trigger": escalation.trigger,
+        "subject": escalation.subject,
+        "subject_title": escalation.subject_title,
+        "raised_on": escalation.raised_on.isoformat(),
+        "evidence_seen": escalation.evidence_seen,
+        "issue": escalation.issue,
+        "resolution": None
+        if resolution is None
+        else {
+            "decision": resolution.decision,
+            "decided_by": resolution.decided_by,
+            "decided_on": resolution.decided_on.isoformat(),
+            "source": resolution.source,
+            "recorded_on": resolution.recorded_on.isoformat(),
+        },
+    }
+
+
+def _parse(data: dict[str, Any]) -> Escalation:
+    resolution = data["resolution"]
+    issue = data["issue"]
+    return Escalation(
+        trigger=cast(EscalationTrigger, _one_of(data["trigger"], ESCALATION_TRIGGERS)),
+        subject=str(data["subject"]),
+        subject_title=str(data["subject_title"]),
+        raised_on=_date(data["raised_on"]),
+        evidence_seen=str(data["evidence_seen"]),
+        issue=None if issue is None else int(issue),
+        resolution=None
+        if resolution is None
+        else Resolution(
+            decision=cast(HumanDecision, _one_of(resolution["decision"], HUMAN_DECISIONS)),
+            decided_by=str(resolution["decided_by"]),
+            decided_on=_date(resolution["decided_on"]),
+            source=str(resolution["source"]),
+            recorded_on=_date(resolution["recorded_on"]),
+        ),
+    )
+
+
+def _date(value: object) -> date:
+    # Hand-edited YAML may hold an unquoted date, which the parser already made a date.
+    return value if isinstance(value, date) else date.fromisoformat(str(value))
+
+
+def _one_of(value: object, allowed: tuple[str, ...]) -> str:
+    if value not in allowed:
+        raise ValueError(f"expected one of {allowed}, got {value!r}")
+    return str(value)

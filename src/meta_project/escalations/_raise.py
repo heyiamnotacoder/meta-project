@@ -1,0 +1,97 @@
+"""The hard Escalation triggers: what raises one, on which subject."""
+
+from collections.abc import Iterable, Sequence
+from datetime import date
+
+from meta_project.evidence import Escalation, EvidenceState, LedgerEntry
+from meta_project.search import NoticeKind, PublicationNotice
+
+NOTICE_NAMES: dict[NoticeKind, str] = {
+    "retraction": "a retraction",
+    "expression_of_concern": "an expression of concern",
+}
+
+
+def from_screening(
+    entries: Sequence[LedgerEntry], state: EvidenceState, today: date
+) -> tuple[Escalation, ...]:
+    """Escalations raised by newly screened records: uncertain eligibility, and a registry
+    ID shared with an Included Study (a possible duplicate, secondary analysis or longer
+    follow-up of a trial already counted)."""
+    raised = []
+    for entry in entries:
+        record, eligibility = entry.record, entry.eligibility
+        if eligibility is not None and eligibility.decision == "uncertain":
+            raised.append(
+                Escalation(
+                    trigger="uncertain_eligibility",
+                    subject=record.id,
+                    subject_title=record.title,
+                    raised_on=today,
+                    evidence_seen=(
+                        f"The eligibility model ({eligibility.model}) could not decide: "
+                        f"{eligibility.reason}"
+                    ),
+                )
+            )
+        if entry.final_decision == "exclude":
+            continue
+        overlaps = [
+            (study, sorted(set(record.registry_ids) & set(study.registry_ids)))
+            for study in state.studies
+        ]
+        shared = [
+            f"{', '.join(ids)} with {study.id} ({study.label})" for study, ids in overlaps if ids
+        ]
+        if shared:
+            raised.append(
+                Escalation(
+                    trigger="shared_registry_id",
+                    subject=record.id,
+                    subject_title=record.title,
+                    raised_on=today,
+                    evidence_seen=(
+                        f"It shares registry ID {'; '.join(shared)}, an Included Study. It may "
+                        "be a secondary analysis, a longer follow-up or another report of that "
+                        "trial, which must not be counted twice."
+                    ),
+                )
+            )
+    return _new(raised, state)
+
+
+def from_notices(
+    notices: Iterable[PublicationNotice], state: EvidenceState, today: date
+) -> tuple[Escalation, ...]:
+    """Escalations raised by a retraction or expression of concern on an Included Study."""
+    found: dict[tuple[str, NoticeKind], list[PublicationNotice]] = {}
+    for notice in notices:
+        for study in state.studies:
+            if study.pmid == notice.pmid:
+                found.setdefault((study.id, notice.kind), []).append(notice)
+    studies = {study.id: study for study in state.studies}
+    raised = [
+        Escalation(
+            trigger=kind,
+            subject=study_id,
+            subject_title=studies[study_id].label,
+            raised_on=today,
+            evidence_seen=(
+                f"PubMed links {NOTICE_NAMES[kind]} to this study's publication "
+                f"(PMID {studies[study_id].pmid}): "
+                + "; ".join(sorted({n.notice for n in kind_notices}))
+            ),
+        )
+        for (study_id, kind), kind_notices in found.items()
+    ]
+    return _new(raised, state)
+
+
+def _new(raised: Iterable[Escalation], state: EvidenceState) -> tuple[Escalation, ...]:
+    """Each trigger is raised once per subject, ever: a resolved one is not raised again."""
+    known = {e.id for e in state.escalations}
+    new: dict[str, Escalation] = {}
+    for escalation in raised:
+        if escalation.id not in known:
+            new.setdefault(escalation.id, escalation)
+    return tuple(new.values())

@@ -69,7 +69,7 @@
         "excludedAtEligibility": { "type": "integer", "minimum": 0 },
         "exclusionReasons": { "type": "array", "items": { "$ref": "#/$defs/ExclusionReason" } },
         "awaitingHumanDecision": {
-          "description": "Eligibility uncertain, so the record is held for a human decision.",
+          "description": "Held for the Maintainer by an open Escalation (uncertain eligibility, or a registry ID shared with an Included Study).",
           "type": "integer",
           "minimum": 0
         },
@@ -89,7 +89,8 @@
             "wrong_comparator",
             "no_eligible_outcome",
             "not_a_trial_report",
-            "other"
+            "other",
+            "excluded_by_maintainer"
           ]
         },
         "label": { "type": "string", "minLength": 1 },

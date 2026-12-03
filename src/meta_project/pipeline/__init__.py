@@ -5,7 +5,8 @@ nothing else: no I/O of its own beyond choosing the real adapters in the CLI.
 """
 
 from meta_project.pipeline._cli import main
+from meta_project.pipeline._daily_run import DailyRun, daily_run
 from meta_project.pipeline._daily_search import daily_search
 from meta_project.pipeline._site import analyse, build_site_data
 
-__all__ = ["analyse", "build_site_data", "daily_search", "main"]
+__all__ = ["DailyRun", "analyse", "build_site_data", "daily_run", "daily_search", "main"]

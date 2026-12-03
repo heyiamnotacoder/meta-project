@@ -5,7 +5,7 @@ from collections.abc import Mapping
 from datetime import date
 from pathlib import Path
 
-from meta_project.search import PubMedSource, Record, SearchWindow
+from meta_project.search import PublicationNotice, PubMedSource, Record, SearchWindow
 
 EFETCH = (Path(__file__).parent / "fixtures" / "pubmed" / "efetch.xml").read_bytes()
 
@@ -55,5 +55,32 @@ def test_searches_by_entry_date_and_reads_each_record() -> None:
             abstract="",
             entry_date=date(2026, 12, 1),
             pmid="90000003",
+        ),
+    ]
+
+
+def test_reads_retraction_and_expression_of_concern_notices_and_ignores_comments() -> None:
+    notices_xml = (Path(__file__).parent / "fixtures" / "pubmed" / "notices.xml").read_bytes()
+    asked: list[str] = []
+
+    def fetch(url: str, params: Mapping[str, str]) -> bytes:
+        asked.append(params["id"])
+        return notices_xml
+
+    source = PubMedSource(fetch=fetch, min_interval=0)
+
+    notices = source.publication_notices(["80000001", "80000002"])
+
+    assert asked == ["80000001,80000002"]
+    assert notices == [
+        PublicationNotice(
+            pmid="80000001",
+            kind="retraction",
+            notice="Test J. 2026 Nov;3(4):5. doi: 10.9999/retraction. (PMID 80000011)",
+        ),
+        PublicationNotice(
+            pmid="80000001",
+            kind="expression_of_concern",
+            notice="Test J. 2026 Oct;3(3):9. (PMID 80000012)",
         ),
     ]

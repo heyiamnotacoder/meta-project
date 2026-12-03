@@ -5,6 +5,7 @@ Layout of one Living Meta-analysis:
     <root>/<id>/living-meta-analysis.yaml   the definition
     <root>/<id>/studies/<study>.yaml        one file per Included Study
     <root>/<id>/screening-ledger.jsonl      the Screening Ledger (ADR-0005)
+    <root>/<id>/escalations/<escalation>.yaml  one file per Escalation (ADR-0006)
 """
 
 from datetime import date
@@ -13,6 +14,7 @@ from typing import Any, Literal, cast
 
 import yaml
 
+from meta_project.evidence._escalations import ESCALATIONS_DIR, read_escalations
 from meta_project.evidence._ledger import LEDGER_FILE, read_ledger
 from meta_project.evidence._types import (
     ArmCount,
@@ -56,6 +58,7 @@ def _read_state(folder: Path, living_meta_analysis_id: str) -> EvidenceState:
         definition=definition,
         studies=studies,
         screening_ledger=read_ledger(folder / LEDGER_FILE),
+        escalations=read_escalations(folder / ESCALATIONS_DIR),
     )
 
 
@@ -135,7 +138,14 @@ def _parse_study(
             if not 0 <= arm.events <= arm.total:
                 raise EvidenceError(f"{path}: events must be between 0 and total")
         outcomes[str(outcome_id)] = counts
-    return IncludedStudy(id=str(data["id"]), label=str(data["label"]), outcomes=outcomes)
+    pmid = data.get("pmid")
+    return IncludedStudy(
+        id=str(data["id"]),
+        label=str(data["label"]),
+        outcomes=outcomes,
+        pmid=None if pmid is None else str(pmid),
+        registry_ids=tuple(str(i) for i in data.get("registry_ids") or ()),
+    )
 
 
 def _one_of(value: object, allowed: tuple[str, ...], field: str) -> str:

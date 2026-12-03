@@ -1,12 +1,20 @@
 """The PRISMA flow of a Living Meta-analysis's daily search, counted from its Screening Ledger."""
 
 from collections import Counter
-from collections.abc import Sequence
-from typing import TypedDict
+from collections.abc import Mapping, Sequence
+from typing import Literal, TypedDict
 
-from meta_project.evidence import EXCLUSION_CATEGORIES, ExclusionCategory, LedgerEntry
+from meta_project.evidence import (
+    EligibilityDecision,
+    ExclusionCategory,
+    LedgerEntry,
+)
 
-EXCLUSION_LABELS: dict[ExclusionCategory, str] = {
+ReportedExclusion = ExclusionCategory | Literal["excluded_by_maintainer"]
+"""Why a record was excluded: the model's category, or the Maintainer's decision on an
+Escalation."""
+
+EXCLUSION_LABELS: dict[ReportedExclusion, str] = {
     "not_randomised": "Not a randomised trial",
     "wrong_population": "Ineligible population",
     "wrong_intervention": "Ineligible intervention",
@@ -14,11 +22,12 @@ EXCLUSION_LABELS: dict[ExclusionCategory, str] = {
     "no_eligible_outcome": "No eligible Outcome",
     "not_a_trial_report": "Not a trial report",
     "other": "Other reason",
+    "excluded_by_maintainer": "Excluded by the Maintainer after an Escalation",
 }
 
 
 class ExclusionReasonJson(TypedDict):
-    category: ExclusionCategory
+    category: ReportedExclusion
     label: str
     count: int
 
@@ -38,10 +47,21 @@ class ScreeningJson(TypedDict):
     prisma: PrismaJson
 
 
-def screening_summary(ledger: Sequence[LedgerEntry]) -> ScreeningJson:
-    assessed = [e.eligibility for e in ledger if e.eligibility is not None]
-    decisions = Counter(judgement.decision for judgement in assessed)
-    reasons = Counter(j.exclusion_category for j in assessed if j.exclusion_category is not None)
+def screening_summary(
+    ledger: Sequence[LedgerEntry], decisions: Mapping[str, EligibilityDecision]
+) -> ScreeningJson:
+    """Count the flow from the ledger, with each record's eligibility as it now stands
+    (`decisions`, by record id): held for the Maintainer counts as awaiting a decision, and
+    the Maintainer's decision replaces the model's. A record missing from `decisions` keeps
+    its ledger decision."""
+    assessed = [e for e in ledger if e.eligibility is not None]
+    now = Counter(decisions.get(e.record.id, e.final_decision) for e in assessed)
+    reasons: Counter[ReportedExclusion] = Counter()
+    for entry in assessed:
+        if decisions.get(entry.record.id, entry.final_decision) != "exclude":
+            continue
+        category = entry.eligibility.exclusion_category if entry.eligibility else None
+        reasons[category or "excluded_by_maintainer"] += 1
     last = max((e.screened_on for e in ledger), default=None)
     return {
         "lastUpdated": None if last is None else last.isoformat(),
@@ -49,13 +69,13 @@ def screening_summary(ledger: Sequence[LedgerEntry]) -> ScreeningJson:
             "recordsScreened": len(ledger),
             "excludedAtTriage": len(ledger) - len(assessed),
             "assessedForEligibility": len(assessed),
-            "excludedAtEligibility": decisions["exclude"],
+            "excludedAtEligibility": now["exclude"],
             "exclusionReasons": [
-                {"category": c, "label": EXCLUSION_LABELS[c], "count": reasons[c]}
-                for c in EXCLUSION_CATEGORIES
+                {"category": c, "label": label, "count": reasons[c]}
+                for c, label in EXCLUSION_LABELS.items()
                 if reasons[c]
             ],
-            "awaitingHumanDecision": decisions["uncertain"],
-            "eligible": decisions["include"],
+            "awaitingHumanDecision": now["uncertain"],
+            "eligible": now["include"],
         },
     }

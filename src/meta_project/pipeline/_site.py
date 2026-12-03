@@ -27,13 +27,16 @@ def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
     model = stats.FrequentistModel(effects=definition.effects)
     outcomes = []
     for outcome in definition.outcomes:
-        studies = state.studies_reporting(outcome.id)
+        studies = state.pooled_studies(outcome.id)
         network = _network(definition.reference_treatment, outcome.id, studies)
         outcomes.append(OutcomeAnalysis(outcome, len(studies), stats.fit(network, model)))
     return AnalysedLivingMetaAnalysis(
         definition=definition,
         outcomes=tuple(outcomes),
         screening_ledger=state.screening_ledger,
+        screening_decisions={
+            entry.record.id: state.decision_for(entry.record.id) for entry in state.screening_ledger
+        },
     )
 
 

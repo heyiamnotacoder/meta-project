@@ -4,7 +4,7 @@ evidence -> search -> screening -> evidence (the Screening Ledger)."""
 from collections.abc import Mapping
 from datetime import date
 
-from meta_project import screening, search
+from meta_project import escalations, screening, search
 from meta_project.evidence import DateRange, EvidenceStore
 from meta_project.llm import LlmClient
 
@@ -25,8 +25,9 @@ def daily_search(
 
     Windows are searched oldest first, and each window's records are added to the ledger
     before the next window is searched, so a failed run keeps what it finished. Returns
-    the number of records screened. A day with nothing new writes nothing, and so does a
-    Living Meta-analysis that has no Search Strategy yet.
+    the number of records screened. A record that needs the Maintainer is recorded as an
+    Escalation alongside its ledger entry. A day with nothing new writes nothing, and so
+    does a Living Meta-analysis that has no Search Strategy yet.
     """
     state = store.load(living_meta_analysis_id)
     strategy, rule = state.definition.search, state.definition.eligibility_rule
@@ -44,6 +45,10 @@ def daily_search(
             records, rule, llm, today, DateRange(start=window.start, end=window.end)
         )
         store.append_to_screening_ledger(living_meta_analysis_id, entries)
+        # Uncertain or possibly duplicate records are held from now on (#17).
+        store.add_escalations(
+            living_meta_analysis_id, escalations.from_screening(entries, state, today)
+        )
         already_screened.update(record.id for record in records)
         screened += len(entries)
     return screened

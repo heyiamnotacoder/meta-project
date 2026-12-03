@@ -97,7 +97,7 @@ export interface Prisma {
   excludedAtEligibility: number;
   exclusionReasons: ExclusionReason[];
   /**
-   * Eligibility uncertain, so the record is held for a human decision.
+   * Held for the Maintainer by an open Escalation (uncertain eligibility, or a registry ID shared with an Included Study).
    */
   awaitingHumanDecision: number;
   eligible: number;
@@ -114,7 +114,8 @@ export interface ExclusionReason {
     | "wrong_comparator"
     | "no_eligible_outcome"
     | "not_a_trial_report"
-    | "other";
+    | "other"
+    | "excluded_by_maintainer";
   label: string;
   count: number;
 }
