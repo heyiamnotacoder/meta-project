@@ -1,4 +1,4 @@
-import type { Outcome } from "../generated/snapshot";
+import type { Model, Outcome } from "../generated/snapshot";
 import { intervalLabel } from "./labels";
 import { logScale, type LogScale } from "./logScale";
 
@@ -7,8 +7,8 @@ const ROW_HEIGHT = 28;
 
 type ForestPlotOutcome = Pick<
   Outcome,
-  "name" | "effectMeasure" | "interval" | "model" | "studyCount" | "reference" | "estimates"
->;
+  "name" | "effectMeasure" | "interval" | "studyCount" | "reference" | "estimates"
+> & { model: Model };
 
 /** Each Treatment's estimate vs the reference, on a log axis with the null line at 1. */
 export function ForestPlot({ outcome }: { outcome: ForestPlotOutcome }) {
