@@ -48,6 +48,7 @@ outcomes:
     name: Treatment response
     kind: binary
     effect_measure: OR
+    better: higher
 eligibility_rule: Randomised trials of any topical drug in people with the condition.
 search:
   seed_last_search: {SEED_LAST_SEARCH.isoformat()}
