@@ -1,0 +1,19 @@
+# The pipeline is split into single-purpose modules, and only `evidence` touches the evidence files
+
+The daily pipeline is a thin GitHub Actions workflow. For one Living Meta-analysis at a time, it calls these modules in order:
+
+- `search`: date-windowed queries that return records not already in the Screening Ledger
+- `screening`: Haiku triage, then Opus eligibility
+- `retrieval`: registry JSON, PMC XML, or an open-access PDF converted to markdown by Docling
+- `extraction`: Opus pulls per-arm data, then the design rules are applied
+- `evidence`: reads and writes the repository's evidence files; the only module that does
+- `stats`: Bayesian and frequentist NMA engines behind one interface
+- `reporting`: the difference between versions, Update Notes, and site JSON snapshots
+
+The site (Vite + React + TypeScript) reads only those snapshots. `benchmark` sits outside the daily path and is run by hand.
+
+We chose this over one end-to-end LLM agent for three reasons. Every decision must be traceable to a pipeline version for the paper. The two stats engines must be swappable per Seed. And the evidence store (ADR-0001) must have exactly one module that writes to it.
+
+## Consequences
+
+Living Meta-analyses are processed one at a time, never in parallel, so commits to the evidence store never conflict. The site and the Python side share a JSON Schema, and the TypeScript types are generated from it.
