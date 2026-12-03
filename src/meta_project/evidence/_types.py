@@ -7,6 +7,13 @@ from typing import Literal, get_args
 
 Effects = Literal["common", "random"]
 Direction = Literal["higher", "lower"]
+Purpose = Literal["live", "benchmark"]
+PURPOSES: tuple[Purpose, ...] = get_args(Purpose)
+
+DUMMY_SOURCE = "dummy"
+"""The search source of every Dummy Study's record. Only a Living Meta-analysis whose
+purpose is `benchmark` may hold one (spec #1: a Dummy Study never enters a Living
+Meta-analysis)."""
 
 
 class EvidenceError(ValueError):
@@ -55,6 +62,9 @@ class LivingMetaAnalysisDefinition:
     """What a study must be to be included. Required once there is a Search Strategy."""
     search: SearchStrategy | None = None
     """None until the Living Meta-analysis is searched daily."""
+    purpose: Purpose = "live"
+    """`benchmark` for the made-up Living Meta-analyses the Benchmark runs Dummy Studies
+    through. Every other Living Meta-analysis is `live`, and refuses Dummy Studies."""
 
     def treatment(self, treatment_id: str) -> Treatment:
         return next(t for t in self.treatments if t.id == treatment_id)

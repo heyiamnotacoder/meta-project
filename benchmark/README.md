@@ -1,6 +1,23 @@
 # Benchmark
 
-Hand-run validation for the paper, never a CI gate (spec #1; ADR-0003, ADR-0006). Code lives in `src/meta_project/benchmark/`.
+Hand-run validation for the paper, never a CI gate (spec #1; ADR-0003, ADR-0006, ADR-0007). Code lives in `src/meta_project/benchmark/`.
+
+## Dummy Studies and statistics fixtures (#21)
+
+One run scores two things, tied to the Pipeline Version and the git commit:
+
+- **Dummy Studies**: made-up trial records, each written to test one decision rule, run one at a time through the real daily pipeline on a scratch copy of `dummy-studies/benchmark-systemic-ad/` and scored against a known correct outcome. The catalogue is `src/meta_project/benchmark/_catalogue.py`. Every decision rule in the spec is listed, with its Dummy Studies or the ticket whose stage it is waiting for.
+- **Statistics fixtures** (Seam 2): each NMA engine fitted to its reference outputs (R `netmeta` now; R `gemtc` with #8, Stata REML with #7), every quantity scored against the spec's tolerance.
+
+A Dummy Study can never enter a real Living Meta-analysis: its record comes from the reserved `dummy` source, which the evidence store refuses unless the definition says `purpose: benchmark`.
+
+Run it after any model or prompt change (needs `ANTHROPIC_API_KEY`), then commit the report:
+
+```sh
+uv run meta-project-benchmark run
+```
+
+It writes `results/benchmark-run--<pipeline-version>.json`, replacing the earlier report for the same Pipeline Version.
 
 ## Back-tests (#22)
 
@@ -15,7 +32,7 @@ Run one with the real models (needs `ANTHROPIC_API_KEY`; `NCBI_API_KEY` is optio
 uv run meta-project-benchmark back-test benchmark/back-tests/<living-meta-analysis>.json
 ```
 
-The site's Benchmark section is built from every report in `results/` by `meta-project-benchmark build-site --out site/public/data`, which CI runs before each deploy.
+The site's Benchmark page (`#benchmark`) is built from every report in `results/` by `meta-project-benchmark build-site --out site/public/data`, which CI runs before each deploy.
 
 A back-test set file looks like this:
 

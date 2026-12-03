@@ -52,7 +52,7 @@ const backTest: BackTest = {
 
 describe("BenchmarkSection", () => {
   it("shows each back-test's rates under its Pipeline Version, and every disagreement with both reasons", () => {
-    render(<BenchmarkSection results={{ schemaVersion: 1, backTests: [backTest] }} />);
+    render(<BenchmarkSection results={{ schemaVersion: 1, backTests: [backTest], benchmarkRuns: [] }} />);
 
     const section = screen.getByRole("region", { name: "Benchmark" });
     expect(section.textContent).toContain(backTest.pipelineVersion.label);

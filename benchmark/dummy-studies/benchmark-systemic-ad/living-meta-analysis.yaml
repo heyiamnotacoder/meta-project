@@ -1,0 +1,43 @@
+# The made-up Living Meta-analysis that Dummy Studies run through (ticket #21).
+# It is copied into a scratch folder for each Dummy Study and never published.
+# `purpose: benchmark` is what lets it hold Dummy Studies; every real Living Meta-analysis
+# refuses them. The eligibility rule follows the systemic atopic dermatitis pilot's
+# (docs/prospero/systemic-ad.md), so Dummy Studies test the screening prompts on a real rule.
+id: benchmark-systemic-ad
+title: "Benchmark: systemic atopic dermatitis (Dummy Studies only)"
+condition: Moderate-to-severe atopic dermatitis
+purpose: benchmark
+framework: frequentist
+model:
+  effects: random
+reference_treatment: placebo
+treatments:
+  - id: placebo
+    name: Placebo
+  - id: dupilumab-300-q2w
+    name: Dupilumab 300 mg every 2 weeks
+  - id: upadacitinib-15
+    name: Upadacitinib 15 mg daily
+outcomes:
+  - id: easi-75
+    name: EASI-75
+    kind: binary
+    effect_measure: OR
+    better: higher
+eligibility_rule: >
+  Randomised controlled trials (including multi-arm, crossover and cluster-randomised
+  trials; journal publications or results posted on ClinicalTrials.gov; not preprints) in
+  participants of any age with moderate-to-severe atopic dermatitis, as defined by each
+  trial, of systemic (oral, subcutaneous, intramuscular or intravenous) immunomodulatory
+  medications given for at least 8 weeks, alone or with topical anti-inflammatory
+  treatment, compared with placebo, another eligible systemic immunomodulatory treatment,
+  or a different dose of the same drug. Excluded: trials limited to other forms of eczema
+  or dermatitis (contact, seborrhoeic, hand eczema) or to mild atopic dermatitis only;
+  treatments given for less than 8 weeks; phototherapy, antihistamines, dietary
+  supplements, probiotics and topical treatments alone; non-randomised or
+  quasi-randomised studies.
+search:
+  # Dummy Studies are dated the day after this, and screened the day after that.
+  seed_last_search: 2026-11-30
+  queries:
+    dummy: Dummy Studies

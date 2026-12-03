@@ -1,11 +1,33 @@
 /* Generated from schema/benchmark.schema.json by scripts/generate-types.mjs. Do not edit. */
 
 /**
- * Benchmark results for each Pipeline Version, produced by `benchmark` (ADR-0006). The site's Benchmark section reads nothing else.
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "DecisionRule".
+ */
+export type DecisionRule =
+  | "uncertain-eligibility"
+  | "outcome-definition-mismatch"
+  | "shared-registry-id"
+  | "retraction"
+  | "multi-arm"
+  | "crossover"
+  | "cluster-rct"
+  | "partial-reporting"
+  | "data-not-extractable"
+  | "new-treatment"
+  | "not-connected"
+  | "registry-result"
+  | "preprint"
+  | "conclusion-flip"
+  | "new-inconsistency";
+
+/**
+ * Benchmark results for each Pipeline Version, produced by `benchmark` (ADR-0006, ADR-0007). The site's Benchmark page reads nothing else.
  */
 export interface BenchmarkResults {
   schemaVersion: 1;
   backTests: BackTest[];
+  benchmarkRuns: BenchmarkRun[];
 }
 /**
  * One back-test: the pipeline run blind from `asOf` to `through` (the Seed's last search), scored against the Seed's own included and excluded studies.
@@ -98,4 +120,110 @@ export interface RecordVerdict {
   title: string;
   decision: "excluded_at_triage" | "excluded_at_eligibility" | "uncertain" | "included";
   reason: string;
+}
+/**
+ * One hand run (ticket #21): every Dummy Study through the daily pipeline with the Pipeline Version's models, and every NMA engine against its reference fixtures.
+ *
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "BenchmarkRun".
+ */
+export interface BenchmarkRun {
+  ranOn: string;
+  pipelineVersion: PipelineVersion;
+  /**
+   * The git commit the run used, when known.
+   */
+  codeVersion: string | null;
+  dummyStudies: DummyStudyResult[];
+  ruleCoverage: RuleCoverage[];
+  statistics: StatisticsSuite[];
+}
+/**
+ * One Dummy Study, scored against its known correct outcome.
+ *
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "DummyStudyResult".
+ */
+export interface DummyStudyResult {
+  id: string;
+  rule: DecisionRule;
+  /**
+   * What makes this made-up study test its rule.
+   */
+  summary: string;
+  /**
+   * The known correct outcome.
+   */
+  expected: string;
+  /**
+   * What the pipeline did, in the same terms.
+   */
+  observed: string;
+  /**
+   * Why, as the pipeline recorded it (such as the model's reason).
+   */
+  detail: string;
+  passed: boolean;
+}
+/**
+ * One decision rule from the spec and the Dummy Studies that test it.
+ *
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "RuleCoverage".
+ */
+export interface RuleCoverage {
+  rule: DecisionRule;
+  group: "Escalation trigger" | "Design rule" | "Network growth" | "Evidence source" | "Update check";
+  description: string;
+  status: "covered" | "awaiting";
+  dummyStudies: string[];
+  /**
+   * The ticket that builds this rule's stage, while it has no Dummy Study.
+   */
+  awaiting: string | null;
+}
+/**
+ * One reference program (such as R netmeta) and the engine that must match it.
+ *
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "StatisticsSuite".
+ */
+export interface StatisticsSuite {
+  reference: string;
+  referenceVersion: string | null;
+  engine: string;
+  status: "ran" | "pending";
+  /**
+   * For a pending suite, the ticket that builds the engine.
+   */
+  awaiting: string | null;
+  passed: boolean;
+  cases: StatisticsCase[];
+}
+/**
+ * One fixture fitted with one model.
+ *
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "StatisticsCase".
+ */
+export interface StatisticsCase {
+  name: string;
+  passed: boolean;
+  checks: StatisticsCheck[];
+}
+/**
+ * One quantity compared with the reference.
+ *
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "StatisticsCheck".
+ */
+export interface StatisticsCheck {
+  quantity: string;
+  compared: number;
+  /**
+   * Largest difference from the reference; null when the two do not report the same values.
+   */
+  maxDifference: number | null;
+  tolerance: number;
+  passed: boolean;
 }

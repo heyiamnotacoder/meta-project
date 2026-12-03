@@ -3,13 +3,19 @@ chosen here, and only here."""
 
 import argparse
 import os
+import subprocess
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
 from meta_project.benchmark._back_test import run_back_test
 from meta_project.benchmark._back_test_set import load_back_test_set
-from meta_project.benchmark._report import build_benchmark_site_data, write_back_test_report
+from meta_project.benchmark._report import (
+    build_benchmark_site_data,
+    write_back_test_report,
+    write_benchmark_run_report,
+)
+from meta_project.benchmark._run import run_benchmark
 from meta_project.evidence import EvidenceStore
 from meta_project.llm import AnthropicClient
 from meta_project.search import PubMedSource
@@ -26,6 +32,11 @@ def main(argv: Sequence[str] | None = None) -> None:
         "and write the scored report.",
     )
     back_test.add_argument("back_test_set", type=Path)
+    commands.add_parser(
+        "run",
+        help="Run every Dummy Study through the pipeline with the real models and every NMA "
+        "engine against its reference fixtures, and write the scored report.",
+    )
     site = commands.add_parser(
         "build-site", help="Collect every Benchmark report into the site's benchmark.json."
     )
@@ -35,6 +46,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     if args.command == "build-site":
         print(build_benchmark_site_data(args.results, args.out))
         return
+    if args.command == "run":
+        run = run_benchmark(AnthropicClient(), datetime.now(UTC).date(), _code_version())
+        print(write_benchmark_run_report(run, args.results))
+        return
     result = run_back_test(
         EvidenceStore(args.evidence),
         load_back_test_set(args.back_test_set),
@@ -43,3 +58,20 @@ def main(argv: Sequence[str] | None = None) -> None:
         ran_on=datetime.now(UTC).date(),
     )
     print(write_back_test_report(result, args.results))
+
+
+def _code_version() -> str | None:
+    """The checked-out commit, marked `-dirty` when there are uncommitted changes."""
+    try:
+        commit = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, check=True
+        ).stdout.strip()
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=no"],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return f"{commit}-dirty" if dirty else commit

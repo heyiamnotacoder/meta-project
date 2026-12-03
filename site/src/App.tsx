@@ -15,13 +15,14 @@ type State =
 export function App() {
   const [state, setState] = useState<State>({ status: "loading" });
   const [benchmark, setBenchmark] = useState<BenchmarkResults | null>(null);
+  const page = usePage();
 
   useEffect(() => {
     loadSnapshot().then(
       (snapshot) => setState({ status: "ready", snapshot }),
       (error: unknown) => setState({ status: "error", message: String(error) }),
     );
-    // The Benchmark is optional: until a back-test has run there is nothing to show.
+    // No benchmark.json until a Benchmark has run; the Benchmark page then says so.
     loadBenchmark().then(setBenchmark, () => setBenchmark(null));
   }, []);
 
@@ -30,14 +31,45 @@ export function App() {
       <header>
         <h1>Meta Project</h1>
         <p className="lede">Living network meta-analyses, kept current automatically.</p>
+        <nav className="site-nav">
+          <a href="#" aria-current={page === "analyses" ? "page" : undefined}>
+            Living Meta-analyses
+          </a>
+          <a href="#benchmark" aria-current={page === "benchmark" ? "page" : undefined}>
+            Benchmark
+          </a>
+        </nav>
       </header>
-      {state.status === "loading" && <p>Loading…</p>}
-      {state.status === "error" && <p role="alert">{state.message}</p>}
-      {state.status === "ready" &&
-        state.snapshot.livingMetaAnalyses.map((analysis) => <LivingMetaAnalysisSection key={analysis.id} analysis={analysis} />)}
-      {benchmark && benchmark.backTests.length > 0 && <BenchmarkSection results={benchmark} />}
+      {page === "benchmark" ? (
+        <BenchmarkSection results={benchmark ?? noBenchmark} />
+      ) : (
+        <>
+          {state.status === "loading" && <p>Loading…</p>}
+          {state.status === "error" && <p role="alert">{state.message}</p>}
+          {state.status === "ready" &&
+            state.snapshot.livingMetaAnalyses.map((analysis) => (
+              <LivingMetaAnalysisSection key={analysis.id} analysis={analysis} />
+            ))}
+        </>
+      )}
     </main>
   );
+}
+
+const noBenchmark: BenchmarkResults = { schemaVersion: 1, backTests: [], benchmarkRuns: [] };
+
+type Page = "analyses" | "benchmark";
+
+/** The Benchmark is its own page at `#benchmark`; everything else is the analyses. */
+function usePage(): Page {
+  const read = (): Page => (window.location.hash === "#benchmark" ? "benchmark" : "analyses");
+  const [page, setPage] = useState<Page>(read);
+  useEffect(() => {
+    const onChange = () => setPage(read());
+    window.addEventListener("hashchange", onChange);
+    return () => window.removeEventListener("hashchange", onChange);
+  }, []);
+  return page;
 }
 
 function LivingMetaAnalysisSection({ analysis }: { analysis: LivingMetaAnalysis }) {

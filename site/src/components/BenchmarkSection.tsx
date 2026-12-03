@@ -1,4 +1,5 @@
 import type { BackTest, BenchmarkResults, Disagreement, Rate, RecordVerdict } from "../generated/benchmark";
+import { BenchmarkRunResult } from "./BenchmarkRunResult";
 
 const stages = [
   { key: "triage", label: "Triage (title and abstract)" },
@@ -18,15 +19,23 @@ function formatRate({ agreed, total }: Rate): string {
   return `${agreed} of ${total} (${Math.round((100 * agreed) / total)}%)`;
 }
 
-/** Benchmark results, one block per back-test and Pipeline Version (ADR-0006). */
+/** Benchmark results for each Pipeline Version: decision rules and statistics (ADR-0007),
+ * then back-tests (ADR-0006). */
 export function BenchmarkSection({ results }: { results: BenchmarkResults }) {
+  const empty = results.benchmarkRuns.length === 0 && results.backTests.length === 0;
   return (
     <section aria-labelledby="benchmark" className="benchmark">
       <h2 id="benchmark">Benchmark</h2>
       <p className="meta">
-        How the automation's screening compares with each Seed's own decisions, run blind on the
-        Seed's last two years of search.
+        How accurate the automation is, for each Pipeline Version (the models and prompts that made
+        its decisions): made-up Dummy Studies that each test one decision rule, the statistics
+        engines checked against established software, and back-tests of screening against each
+        Seed's own decisions.
       </p>
+      {empty && <p>No Benchmark has been run yet.</p>}
+      {results.benchmarkRuns.map((run) => (
+        <BenchmarkRunResult key={run.pipelineVersion.label} run={run} />
+      ))}
       {results.backTests.map((backTest) => (
         <BackTestResult key={`${backTest.livingMetaAnalysis.id}-${backTest.pipelineVersion.label}`} backTest={backTest} />
       ))}
