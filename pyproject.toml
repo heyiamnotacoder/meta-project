@@ -1,0 +1,74 @@
+[project]
+name = "meta-project"
+version = "0.1.0"
+description = "Autonomous living network meta-analyses (pipeline and statistics)."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "jsonschema>=4.23",
+    "numpy>=2.1",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "import-linter>=2.1",
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "ruff>=0.8",
+    "types-jsonschema>=4.23",
+    "types-pyyaml>=6.0",
+]
+
+[project.scripts]
+meta-project = "meta_project.pipeline:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/meta_project"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".claude"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+# ADR-0003: one-way dependencies between pipeline modules, and ADR-0001:
+# only `evidence` touches the evidence files (it alone may use the YAML parser).
+[tool.importlinter]
+root_package = "meta_project"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Pipeline modules are layered: pipeline -> reporting -> stats | evidence"
+type = "layers"
+layers = [
+    "meta_project.pipeline",
+    "meta_project.reporting",
+    "meta_project.stats | meta_project.evidence",
+]
+
+[[tool.importlinter.contracts]]
+name = "Only the evidence module reads or writes evidence files"
+type = "forbidden"
+source_modules = [
+    "meta_project.pipeline",
+    "meta_project.reporting",
+    "meta_project.stats",
+]
+forbidden_modules = ["yaml"]
+# Going through `meta_project.evidence` is the allowed route.
+allow_indirect_imports = true

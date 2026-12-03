@@ -1,0 +1,6 @@
+id: DEMO-3
+label: Demo trial 3 (fictional)
+outcomes:
+  responder:
+    - {treatment: placebo, events: 8, total: 90}
+    - {treatment: betadrug, events: 18, total: 92}

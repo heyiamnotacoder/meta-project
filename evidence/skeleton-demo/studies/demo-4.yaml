@@ -1,0 +1,6 @@
+id: DEMO-4
+label: Demo trial 4 (fictional)
+outcomes:
+  responder:
+    - {treatment: alfadrug, events: 28, total: 105}
+    - {treatment: betadrug, events: 22, total: 100}

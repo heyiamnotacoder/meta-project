@@ -1,0 +1,99 @@
+:root {
+  --bg: #fbfaf7;
+  --fg: #1d1d1b;
+  --muted: #6b6a65;
+  --line: #c9c6bd;
+  --accent: #1f5f8b;
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181a;
+    --fg: #ecebe6;
+    --muted: #a3a19a;
+    --line: #4a4a46;
+    --accent: #7db8e0;
+  }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+h1 {
+  margin: 0;
+}
+.lede,
+.meta,
+figcaption {
+  color: var(--muted);
+}
+.forest {
+  margin: 24px 0;
+}
+.forest-rows {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.forest-row,
+.forest-axis {
+  display: grid;
+  grid-template-columns: 140px 320px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.forest-axis svg {
+  grid-column: 2;
+  overflow: visible;
+}
+.forest-name {
+  font-weight: 600;
+}
+.forest-value {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9em;
+}
+.null-line,
+.axis-line {
+  stroke: var(--line);
+}
+.interval {
+  stroke: var(--fg);
+  stroke-width: 2;
+}
+.point {
+  fill: var(--accent);
+}
+.forest-axis text {
+  fill: var(--muted);
+  font-size: 11px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .forest-row,
+  .forest-axis {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .forest-axis svg {
+    grid-column: 1;
+  }
+  .forest-row svg,
+  .forest-axis svg {
+    max-width: 100%;
+  }
+}
