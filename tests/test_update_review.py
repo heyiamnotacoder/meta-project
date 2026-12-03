@@ -1,9 +1,13 @@
 """Reviewing an update: the Conclusion Flip marker (soft) and the inconsistency gate (hard).
 
-`review_update` compares each Outcome's fit before and after an update. It only reads the
-engine-neutral `NetworkFit`, so the same rules hold for the frequentist and Bayesian engines.
-Most tests describe the fits directly, so each rule is checked on exactly the numbers it reads;
-the last test runs the real engine on a network that a new trial makes inconsistent.
+`review_update` compares each Outcome's fit before and after an update. It reads only the
+engine-neutral `NetworkFit`, plus the global test where an engine has one. Most tests describe
+the fits directly, so each rule is checked on exactly the numbers it reads; the last test runs
+the real engine on a network that a new trial makes inconsistent.
+
+The fits here have no global test unless one is given, so the node-split rule is also checked
+for an engine without one. The Bayesian engine (#8) is not merged yet; its own diagnostics
+type must be handled in `_global_test` before it type-checks, and its fits join these tests.
 """
 
 from dataclasses import replace
@@ -37,7 +41,6 @@ from meta_project.stats import (
 
 OUTCOME = "responder"
 PLACEBO = "placebo"
-ENGINES = ["frequentist", "bayesian"]
 
 Interval = tuple[float, float, float]
 """(log estimate, lower, upper)."""
@@ -46,34 +49,36 @@ Interval = tuple[float, float, float]
 def _fit(
     vs_placebo: dict[str, Interval],
     *,
-    engine: str = "frequentist",
     ranking: tuple[str, ...] | None = None,
-    drug_vs_drug: dict[tuple[str, str], Interval] | None = None,
+    between_treatments: dict[tuple[str, str], Interval] | None = None,
     node_splits: dict[tuple[str, str], float] | None = None,
     global_p: float | None = None,
 ) -> NetworkFit:
-    """A fit with these Treatment-vs-placebo log odds ratios, best first in `ranking`,
-    node-split p-values by comparison, and a global test p-value. The two engines' fits
-    differ only where the engines do: the ranking method, and no global test (Bayesian)."""
+    """A fit with these Treatment-vs-placebo log odds ratios and league entries between
+    other Treatments, best first in `ranking`, node-split p-values by comparison, and a
+    global test p-value."""
     effects = tuple(
         RelativeEffect(t, est, standard_error=0.1, lower=lo, upper=hi)
         for t, (est, lo, hi) in vs_placebo.items()
     )
     order = ranking or (*vs_placebo, PLACEBO)
     league = tuple(
-        Comparison(t, v, est, lo, hi) for (t, v), (est, lo, hi) in (drug_vs_drug or {}).items()
+        Comparison(t, v, est, lo, hi)
+        for (t, v), (est, lo, hi) in (
+            {(t, PLACEBO): interval for t, interval in vs_placebo.items()}
+            | (between_treatments or {})
+        ).items()
     )
     splits = tuple(
         NodeSplit(t, v, LogInterval(0.0, -1.0, 1.0), LogInterval(0.0, -1.0, 1.0), p)
         for (t, v), p in (node_splits or {}).items()
     )
-    bayesian = engine == "bayesian"
     return NetworkFit(
         reference=PLACEBO,
         effects=effects,
         league=league,
         ranking=Ranking(
-            method="SUCRA" if bayesian else "P-score",
+            method="P-score",
             scores=tuple(RankScore(t, 1 - i / len(order)) for i, t in enumerate(order)),
         ),
         node_splits=splits,
@@ -83,9 +88,7 @@ def _fit(
             df=1,
             i2=0.0,
             design_by_treatment=(
-                None
-                if bayesian or global_p is None
-                else GlobalInconsistencyTest(q=1.0, df=1, p_value=global_p)
+                None if global_p is None else GlobalInconsistencyTest(q=1.0, df=1, p_value=global_p)
             ),
         ),
         not_pooled=(),
@@ -104,7 +107,6 @@ HARM = (-0.6, -1.0, -0.2)
 # --- Conclusion Flip (soft: the update publishes, marked pending a human check) ---------
 
 
-@pytest.mark.parametrize("engine", ENGINES)
 @pytest.mark.parametrize(
     ("before", "after", "rules"),
     [
@@ -117,10 +119,10 @@ HARM = (-0.6, -1.0, -0.2)
     ],
 )
 def test_a_treatment_vs_placebo_change_across_the_null_is_a_conclusion_flip(
-    engine: str, before: Interval, after: Interval, rules: set[str]
+    before: Interval, after: Interval, rules: set[str]
 ) -> None:
-    old = _fit({"alfadrug": before, "betadrug": (0.4, 0.1, 0.7)}, engine=engine)
-    new = _fit({"alfadrug": after, "betadrug": (0.4, 0.1, 0.7)}, engine=engine)
+    old = _fit({"alfadrug": before, "betadrug": (0.4, 0.1, 0.7)})
+    new = _fit({"alfadrug": after, "betadrug": (0.4, 0.1, 0.7)})
     # Keep the top-ranked Treatment fixed so only the effect rules can fire.
     old, new = _same_top_rank(old, new)
 
@@ -136,11 +138,10 @@ def test_a_treatment_vs_placebo_change_across_the_null_is_a_conclusion_flip(
     assert (flip.before.log_estimate, flip.after.log_estimate) == (before[0], after[0])
 
 
-@pytest.mark.parametrize("engine", ENGINES)
-def test_a_new_top_ranked_treatment_is_a_conclusion_flip(engine: str) -> None:
+def test_a_new_top_ranked_treatment_is_a_conclusion_flip() -> None:
     effects = {"alfadrug": BENEFIT, "betadrug": BENEFIT}
-    old = _fit(effects, engine=engine, ranking=("alfadrug", "betadrug", PLACEBO))
-    new = _fit(effects, engine=engine, ranking=("betadrug", "alfadrug", PLACEBO))
+    old = _fit(effects, ranking=("alfadrug", "betadrug", PLACEBO))
+    new = _fit(effects, ranking=("betadrug", "alfadrug", PLACEBO))
 
     review = review_update({OUTCOME: old}, {OUTCOME: new})
 
@@ -148,21 +149,18 @@ def test_a_new_top_ranked_treatment_is_a_conclusion_flip(engine: str) -> None:
     assert review.conclusion_flips == (TopRankFlip(OUTCOME, before="alfadrug", after="betadrug"),)
 
 
-@pytest.mark.parametrize("engine", ENGINES)
-def test_drug_vs_drug_changes_and_reranking_below_the_top_are_not_flips(engine: str) -> None:
+def test_changes_between_two_treatments_or_below_the_top_rank_are_not_flips() -> None:
     old = _fit(
         {"alfadrug": BENEFIT, "betadrug": (0.5, 0.1, 0.9), "gammadrug": (0.3, 0.05, 0.55)},
-        engine=engine,
         ranking=("alfadrug", "betadrug", "gammadrug", PLACEBO),
-        drug_vs_drug={("alfadrug", "betadrug"): (0.1, 0.02, 0.18)},
+        between_treatments={("alfadrug", "betadrug"): (0.1, 0.02, 0.18)},
     )
     new = _fit(
         # Every vs-placebo interval moves, but stays on its side of the null.
         {"alfadrug": (0.7, 0.3, 1.1), "betadrug": (0.2, 0.01, 0.39), "gammadrug": (0.4, 0.1, 0.7)},
-        engine=engine,
         ranking=("alfadrug", "gammadrug", "betadrug", PLACEBO),
-        # The drug-vs-drug interval now spans the null and its direction reverses.
-        drug_vs_drug={("alfadrug", "betadrug"): (-0.05, -0.3, 0.2)},
+        # The alfadrug-vs-betadrug interval now spans the null and its direction reverses.
+        between_treatments={("alfadrug", "betadrug"): (-0.05, -0.3, 0.2)},
     )
 
     review = review_update({OUTCOME: old}, {OUTCOME: new})
@@ -187,12 +185,11 @@ def test_a_new_treatment_is_compared_only_from_the_next_update_on() -> None:
 # --- Inconsistency gate (hard: the whole update is held and an Escalation is raised) ---
 
 
-@pytest.mark.parametrize("engine", ENGINES)
-def test_a_node_split_that_becomes_significant_holds_the_update(engine: str) -> None:
+def test_a_node_split_that_becomes_significant_holds_the_update() -> None:
     effects = {"alfadrug": BENEFIT, "betadrug": BENEFIT}
-    old = _fit(effects, engine=engine, node_splits={("alfadrug", "betadrug"): 0.30})
+    old = _fit(effects, node_splits={("alfadrug", "betadrug"): 0.30})
     # The engine may name the pair the other way round in the next fit.
-    new = _fit(effects, engine=engine, node_splits={("betadrug", "alfadrug"): 0.01})
+    new = _fit(effects, node_splits={("betadrug", "alfadrug"): 0.01})
 
     review = review_update({OUTCOME: old}, {OUTCOME: new})
 

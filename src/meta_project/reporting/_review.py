@@ -8,8 +8,14 @@ Two rules compare each Outcome's fit before and after an update:
 - **New inconsistency** (hard): a node-split, or the global design-by-treatment test, becomes
   significant (p < 0.05). The whole update is held and an Escalation is raised.
 
-Placebo is each network's reference Treatment. Only the engine-neutral parts of `NetworkFit`
-are read, plus the global test where an engine has one, so both engines are reviewed alike.
+Placebo is the reference Treatment of the network after the update. A Treatment new to an
+Outcome is compared with placebo from the next update on, but it can still take the top rank.
+The rules follow the spec literally: a point estimate that moves from just above to just below
+the null reverses direction even when both intervals are wide, and the top-ranked Treatment is
+the first in the engine's ranking.
+
+Only the engine-neutral parts of `NetworkFit` are read, plus the global test where an engine
+has one, so both engines are reviewed alike.
 """
 
 from collections.abc import Mapping
@@ -113,25 +119,28 @@ def review_update(
 
 
 def _conclusion_flips(outcome_id: str, old: NetworkFit, new: NetworkFit) -> list[ConclusionFlip]:
-    if old.reference != new.reference:
-        raise ValueError(
-            f"{outcome_id}: the reference changed from {old.reference} to {new.reference}"
-        )
     flips: list[ConclusionFlip] = []
-    previous = {e.treatment: e for e in old.effects}
-    for effect in new.effects:
-        if (was := previous.get(effect.treatment)) is None:
+    placebo = new.reference
+    previous = _vs(old, placebo)
+    for treatment, after in _vs(new, placebo).items():
+        if (before := previous.get(treatment)) is None:
             continue  # A new Treatment: compared from the next update on.
-        before = LogInterval(was.log_estimate, was.lower, was.upper)
-        after = LogInterval(effect.log_estimate, effect.lower, effect.upper)
         for rule in _effect_rules(before, after):
-            flips.append(
-                EffectFlip(outcome_id, rule, effect.treatment, new.reference, before, after)
-            )
+            flips.append(EffectFlip(outcome_id, rule, treatment, placebo, before, after))
     old_top, new_top = _top_ranked(old), _top_ranked(new)
     if old_top is not None and new_top is not None and old_top != new_top:
         flips.append(TopRankFlip(outcome_id, before=old_top, after=new_top))
     return flips
+
+
+def _vs(fit: NetworkFit, versus: str) -> dict[str, LogInterval]:
+    """Each pooled Treatment vs `versus`, read from the league table so that it does not
+    matter which Treatment the engine used as its reference."""
+    return {
+        c.treatment: LogInterval(c.log_estimate, c.lower, c.upper)
+        for c in fit.league
+        if c.versus == versus
+    }
 
 
 def _effect_rules(before: LogInterval, after: LogInterval) -> list[EffectFlipRule]:
@@ -164,11 +173,11 @@ def _new_inconsistency(
     previous = {} if old is None else {_pair(s): s.p_value for s in old.node_splits}
     for split in new.node_splits:
         was = previous.get(_pair(split))
-        if _significant(split.p_value) and not _significant(was):
+        if _became_significant(split.p_value, was):
             found.append(NewNodeSplitInconsistency(outcome_id, split, previous_p_value=was))
     test = _global_test(new)
     was_global = None if old is None or (t := _global_test(old)) is None else t.p_value
-    if test is not None and _significant(test.p_value) and not _significant(was_global):
+    if test is not None and _became_significant(test.p_value, was_global):
         found.append(NewGlobalInconsistency(outcome_id, test, previous_p_value=was_global))
     return found
 
@@ -176,6 +185,11 @@ def _new_inconsistency(
 def _pair(split: NodeSplit) -> frozenset[str]:
     """A comparison regardless of which way round the engine names it."""
     return frozenset((split.treatment, split.versus))
+
+
+def _became_significant(p_value: float, previous_p_value: float | None) -> bool:
+    """Significant now, and not before (or not tested before)."""
+    return _significant(p_value) and not _significant(previous_p_value)
 
 
 def _significant(p_value: float | None) -> bool:
