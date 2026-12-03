@@ -60,7 +60,7 @@ name = "Pipeline modules are layered: pipeline -> reporting | screening -> the r
 type = "layers"
 layers = [
     "meta_project.pipeline",
-    "meta_project.reporting | meta_project.screening",
+    "meta_project.reporting | meta_project.screening | meta_project.extraction",
     "meta_project.stats | meta_project.evidence | meta_project.search | meta_project.llm",
 ]
 
@@ -73,6 +73,7 @@ source_modules = [
     "meta_project.stats",
     "meta_project.search",
     "meta_project.screening",
+    "meta_project.extraction",
     "meta_project.llm",
 ]
 forbidden_modules = ["yaml"]
@@ -89,6 +90,7 @@ source_modules = [
     "meta_project.evidence",
     "meta_project.search",
     "meta_project.screening",
+    "meta_project.extraction",
 ]
 forbidden_modules = ["anthropic"]
 allow_indirect_imports = true
