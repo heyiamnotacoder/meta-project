@@ -80,6 +80,14 @@ StudyDesign = ParallelDesign | CrossoverDesign | ClusterDesign
 
 
 @dataclass(frozen=True)
+class ArmsOutsideNetwork:
+    """Arms on drugs outside the network were left out."""
+
+    labels: tuple[str, ...]
+    """The arms as named in the study."""
+
+
+@dataclass(frozen=True)
 class CombinedArms:
     """Arms on the same Treatment were summed into one."""
 
@@ -101,7 +109,7 @@ class DesignEffect:
     """True when the trial reported its own ICC, False when the default was assumed."""
 
 
-Adjustment = CombinedArms | FirstPeriodData | DesignEffect
+Adjustment = ArmsOutsideNetwork | CombinedArms | FirstPeriodData | DesignEffect
 """What a design rule changed, in order, for the Update Note to state."""
 
 
@@ -110,7 +118,8 @@ class AppliedDesign:
     """One study after the design rules, ready for the evidence store."""
 
     outcomes: Mapping[str, tuple[ArmCount, ...]]
-    """Arm data for each Outcome that can be analysed, with at least two Treatments."""
+    """Arm data for each Outcome with at least one arm in the network. One with a single
+    Treatment adds no comparison; stats lists it as not pooled."""
     unusable: Mapping[str, str]
     """Outcomes reported but unusable because of the design, each with its reason.
     Included, listed, never pooled, never an Escalation."""
@@ -125,6 +134,8 @@ def apply_design_rules(
     default_icc: float = DEFAULT_ICC,
 ) -> AppliedDesign:
     """Apply the design rules to every Outcome a study reports."""
+    if not 0 <= default_icc <= 1:
+        raise ValueError(f"default_icc must be between 0 and 1, got {default_icc}")
     analysable: dict[str, tuple[ArmCount, ...]] = {}
     unusable: dict[str, str] = {}
     adjustments: dict[str, tuple[Adjustment, ...]] = {}
@@ -132,7 +143,7 @@ def apply_design_rules(
         result = _apply_to_outcome(design, reported, default_icc)
         if isinstance(result, _Unusable):
             unusable[outcome_id] = result.reason
-        elif len(result.arms) >= 2:
+        elif result.arms:
             analysable[outcome_id] = result.arms
             if result.adjustments:
                 adjustments[outcome_id] = result.adjustments
@@ -187,21 +198,25 @@ def _apply_to_outcome(
 
 
 def _combine_arms(arms: tuple[ReportedArm, ...], *done: Adjustment) -> _Analysable:
-    """Drop arms outside the network and sum arms on one Treatment, in reported order."""
+    """Leave out arms outside the network and sum arms on one Treatment, in reported order."""
+    outside = tuple(arm.label for arm in arms if arm.treatment is None)
+    if outside:
+        done = (*done, ArmsOutsideNetwork(outside))
     combined: dict[str, ArmCount] = {}
-    in_network = [arm for arm in arms if arm.treatment is not None]
-    for arm in in_network:
-        assert arm.treatment is not None
-        before = combined.get(arm.treatment, ArmCount(arm.treatment, 0, 0))
-        combined[arm.treatment] = ArmCount(
-            arm.treatment, before.events + arm.events, before.total + arm.total
-        )
-    if len(combined) < len(in_network):
+    for arm in arms:
+        if arm.treatment is not None:
+            before = combined.get(arm.treatment, ArmCount(arm.treatment, 0, 0))
+            combined[arm.treatment] = ArmCount(
+                arm.treatment, before.events + arm.events, before.total + arm.total
+            )
+    if len(combined) < len(arms) - len(outside):
         done = (*done, CombinedArms())
     return _Analysable(tuple(combined.values()), done)
 
 
-def _divide_by_design_effect(analysable: _Analysable, effect: DesignEffect) -> _Analysable:
+def _divide_by_design_effect(
+    analysable: _Analysable, effect: DesignEffect
+) -> _Analysable | _Unusable:
     arms = tuple(
         ArmCount(
             a.treatment,
@@ -210,6 +225,10 @@ def _divide_by_design_effect(analysable: _Analysable, effect: DesignEffect) -> _
         )
         for a in analysable.arms
     )
+    if any(a.total == 0 for a in arms):
+        return _Unusable(
+            f"cluster trial's design effect {effect.value:.3g} leaves an arm with no participants"
+        )
     return _Analysable(arms, (*analysable.adjustments, effect))
 
 

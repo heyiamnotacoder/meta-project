@@ -6,6 +6,7 @@ import pytest
 from meta_project.evidence import ArmCount
 from meta_project.extraction import (
     DEFAULT_ICC,
+    ArmsOutsideNetwork,
     ClusterDesign,
     CombinedArms,
     CrossoverDesign,
@@ -51,7 +52,7 @@ def test_multi_arm_combines_arms_on_one_treatment_and_drops_ineligible_arms() ->
 
     assert applied.outcomes == {"easi75": (ArmCount("a", 50, 200), ArmCount("pbo", 10, 100))}
     assert participants(applied.outcomes["easi75"]) == 300  # each eligible patient once
-    assert applied.adjustments == {"easi75": (CombinedArms(),)}
+    assert applied.adjustments == {"easi75": (ArmsOutsideNetwork(("other drug",)), CombinedArms())}
 
 
 def test_multi_arm_keeps_arms_on_different_treatments_without_splitting_the_control() -> None:
@@ -68,13 +69,14 @@ def test_multi_arm_keeps_arms_on_different_treatments_without_splitting_the_cont
     )
 
 
-def test_an_outcome_left_with_one_treatment_is_not_a_comparison() -> None:
+def test_an_outcome_left_with_one_treatment_is_kept_so_it_can_be_listed() -> None:
+    # It adds no comparison, but stats lists it as not pooled rather than it vanishing.
     reported = (arm("drug", "a", 20, 100), arm("other drug", None, 25, 100))
 
     applied = apply_design_rules(ParallelDesign(), {"easi75": ReportedOutcome(arms=reported)})
 
-    assert applied.outcomes == {}
-    assert applied.unusable == {}
+    assert applied.outcomes == {"easi75": (ArmCount("a", 20, 100),)}
+    assert applied.adjustments == {"easi75": (ArmsOutsideNetwork(("other drug",)),)}
 
 
 def test_crossover_uses_first_period_data_and_never_the_pooled_periods() -> None:
@@ -129,7 +131,7 @@ def test_cluster_trial_is_shrunk_by_the_design_effect_with_the_default_icc() -> 
         {"easi75": ReportedOutcome(arms=(arm("drug", "a", 31, 200), arm("pbo", "pbo", 9, 180)))},
     )
 
-    # 15.5 and 4.5 round half up, as in the Cochrane Handbook's worked example.
+    # Rounded to whole numbers, halves up: 15.5 -> 16 and 4.5 -> 5.
     assert applied.outcomes == {"easi75": (ArmCount("a", 16, 100), ArmCount("pbo", 5, 90))}
     assert applied.adjustments == {
         "easi75": (DesignEffect(value=2, mean_cluster_size=21, icc=0.05, icc_reported=False),)
@@ -168,6 +170,21 @@ def test_cluster_trial_without_a_cluster_size_is_unusable(
 
     assert applied.outcomes == {}
     assert reason_mentions in applied.unusable["easi75"]
+
+
+def test_a_design_effect_that_leaves_an_arm_empty_makes_the_outcome_unusable() -> None:
+    applied = apply_design_rules(
+        ClusterDesign(mean_cluster_size=100, icc=None),  # design effect 5.95
+        {"easi75": ReportedOutcome(arms=(arm("drug", "a", 1, 2), arm("pbo", "pbo", 9, 180)))},
+    )
+
+    assert applied.outcomes == {}
+    assert "design effect" in applied.unusable["easi75"]
+
+
+def test_the_default_icc_must_be_a_correlation() -> None:
+    with pytest.raises(ValueError, match="default_icc"):
+        apply_design_rules(ParallelDesign(), {}, default_icc=-3)
 
 
 def test_an_arm_cannot_report_more_events_than_participants() -> None:
