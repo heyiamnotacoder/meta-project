@@ -4,18 +4,18 @@ design: parallel
 outcomes:
   application-site-reactions:
   - treatment: e6005-0-2pct
-    events: 8
+    events: 0
     total: 52
   - treatment: placebo
-    events: 4
+    events: 1
     total: 26
 sources:
   application-site-reactions:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Local AE.xlsx
     rows:
-    - 308
-    note: first of 2 rows used; rows 309 not used
+    - 309
+    note: row 309 of 2 used; rows 308 not used
 rob2:
   application-site-reactions:
     overall: some-concerns

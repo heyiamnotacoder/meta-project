@@ -78,9 +78,19 @@ def test_data_that_cannot_be_read_is_recorded_as_reported_without_data() -> None
     assert "percentage without a denominator" in without.detail
 
 
-def test_doses_match_the_seeds_nodes_as_numbers_and_every_study_has_its_design() -> None:
-    # NCT01037881 reports "LEO29102 0.10%"; the Seed's node is "LEO29102 0.1%".
-    assert "leo29102-0-1pct" in arms("NCT01037881 2009", "iga-success")
+def test_rows_and_arms_are_chosen_as_the_seeds_own_files_show() -> None:
+    # The Seed's site-reaction analysis file: NCT01037881 is pimecrolimus 1/25 vs placebo 0/25,
+    # from its second block, and its "LEO29102 0.10%" arm never met the node "LEO29102 0.1%".
+    assert arms("NCT01037881 2009", "application-site-reactions") == {
+        "placebo": (0, 25),
+        "pimecrolimus-1pct": (1, 25),
+    }
+    # Griffiths 2002: cipamfylline in two comparisons on different participants is summed
+    # (15/51 and 17/48, divided by 1.5 as a split-body trial).
+    assert arms("Griffiths 2002", "patient-symptoms-binary")["cipamfylline-0-15pct"] == (21, 66)
+
+
+def test_every_study_has_its_design() -> None:
     # "Barba-Rubio 1976 BC" in the Characteristics workbook.
     assert all(s.design is not None for s in seed().studies)
 

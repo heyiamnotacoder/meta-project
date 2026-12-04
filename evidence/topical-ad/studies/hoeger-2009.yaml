@@ -4,10 +4,10 @@ design: parallel
 outcomes:
   application-site-reactions:
   - treatment: pimecrolimus-1pct
-    events: 5
+    events: 2
     total: 99
   - treatment: placebo
-    events: 5
+    events: 1
     total: 101
 not_extractable:
   iga-success: 'Numbers could not be read: ''pimecrolimus 1% (row 33)'' left out: empty; ''placebo/vehicle
@@ -19,8 +19,8 @@ sources:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Local AE.xlsx
     rows:
-    - 36
-    note: first of 2 rows used; rows 37 not used
+    - 37
+    note: row 37 of 2 used; rows 36 not used
 rob2:
   application-site-reactions:
     overall: some-concerns

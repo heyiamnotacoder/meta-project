@@ -3,7 +3,6 @@
 import pytest
 
 from meta_project.seed._cochrane_lax_2024._cells import Count, Unusable, count, node, rob2_overall
-from meta_project.seed._cochrane_lax_2024._load import _dose_as_number
 
 
 @pytest.mark.parametrize(
@@ -27,14 +26,11 @@ def test_cells_that_are_not_counts_are_unusable(cell: str | float) -> None:
         count(cell)
 
 
-def test_steroid_nodes_and_doses_follow_the_seed() -> None:
+def test_steroid_nodes_take_their_potency() -> None:
     assert node("TCS (see potency)", "potent") == "TCS potent"
     assert node("pimecrolimus 1% with TCS (see potency)", "potent") == (
         "pimecrolimus 1% with TCS potent"
     )
-    assert _dose_as_number("LEO29102 0.10%") == "LEO29102 0.1%"
-    assert _dose_as_number("tacrolimus 0.03%") == "tacrolimus 0.03%"
-    assert _dose_as_number("SB414 2.0%") == "SB414 2%"
 
 
 def test_overall_risk_of_bias_follows_the_seeds_rule() -> None:
