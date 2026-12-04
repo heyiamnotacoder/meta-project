@@ -1,0 +1,8 @@
+id: sigurgeirsson-2015
+label: Sigurgeirsson 2015
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: 'Numbers could not be read: ''TCS mild/moderate (row 71)'' left out: a percentage without
+    a denominator: ''73.3 (%)''; ''pimecrolimus 1% (row 71)'' left out: a percentage without a denominator:
+    ''67.9 (%)''.'

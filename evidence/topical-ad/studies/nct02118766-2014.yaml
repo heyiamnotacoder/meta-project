@@ -1,0 +1,72 @@
+id: nct02118766-2014
+label: NCT02118766 2014
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: crisaborole-2pct
+    events: 260
+    total: 503
+  - treatment: placebo
+    events: 104
+    total: 256
+  application-site-reactions:
+  - treatment: crisaborole-2pct
+    events: 120
+    total: 502
+  - treatment: placebo
+    events: 48
+    total: 252
+  pigmentation-changes:
+  - treatment: crisaborole-2pct
+    events: 1
+    total: 502
+  - treatment: placebo
+    events: 0
+    total: 252
+not_extractable:
+  patient-symptoms-binary: 'Numbers could not be read: ''crisaborole 2% (row 359)'' left out: a percentage
+    without a denominator: ''63 (%)''; ''placebo/vehicle (row 359)'' left out: a percentage without a
+    denominator: ''53 (%)''.'
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 389
+    note: '''crisaborole 2%'' events are 51.7% of 503; ''placebo/vehicle'' events are 40.6% of 256'
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 469
+    note: first of 3 rows used; rows 470, 471 not used
+  pigmentation-changes:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 472
+rob2:
+  iga-success:
+    overall: low
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  application-site-reactions:
+    overall: low
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  pigmentation-changes:
+    overall: low
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low

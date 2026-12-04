@@ -1,0 +1,8 @@
+id: hofman-2006
+label: Hofman 2006
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: 'Numbers could not be read: ''TCS potent (row 127)'' left out: a percentage without a denominator:
+    ''29.8 (%)''; ''tacrolimus 0.03% (row 127)'' left out: a percentage without a denominator: ''41.1
+    (%)''.'

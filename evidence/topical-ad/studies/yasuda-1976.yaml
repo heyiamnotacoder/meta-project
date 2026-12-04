@@ -1,0 +1,33 @@
+id: yasuda-1976
+label: Yasuda 1976
+design: within-participant
+outcomes:
+  clinician-signs-binary:
+  - treatment: tcs-potent
+    events: 11
+    total: 19
+  - treatment: tcs-mild
+    events: 2
+    total: 19
+  - treatment: placebo
+    events: 1
+    total: 25
+sources:
+  clinician-signs-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_bin.xlsx
+    rows:
+    - 253
+    - 254
+    note: events and participants divided by the design effect 1.5 (assumed ICC 0.5)
+rob2:
+  clinician-signs-binary:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

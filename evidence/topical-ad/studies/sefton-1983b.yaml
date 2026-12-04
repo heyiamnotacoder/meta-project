@@ -1,0 +1,52 @@
+id: sefton-1983b
+label: Sefton 1983b
+design: within-participant
+outcomes:
+  application-site-reactions:
+  - treatment: tcs-moderate
+    events: 1
+    total: 26
+  - treatment: tcs-potent
+    events: 0
+    total: 26
+  pigmentation-changes:
+  - treatment: tcs-moderate
+    events: 0
+    total: 26
+  - treatment: tcs-potent
+    events: 0
+    total: 26
+sources:
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 278
+    note: events and participants divided by the design effect 1.5 (assumed ICC 0.5)
+  pigmentation-changes:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 279
+    note: events and participants divided by the design effect 1.5 (assumed ICC 0.5)
+rob2:
+  application-site-reactions:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  pigmentation-changes:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
