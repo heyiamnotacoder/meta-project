@@ -20,15 +20,14 @@ has one, so both engines are reviewed alike.
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Literal, assert_never
+from typing import Literal
 
 from meta_project.stats import (
-    BayesianDiagnostics,
-    FrequentistDiagnostics,
     GlobalInconsistencyTest,
     LogInterval,
     NetworkFit,
     NodeSplit,
+    global_inconsistency_test,
 )
 
 SIGNIFICANCE = 0.05
@@ -176,8 +175,8 @@ def _new_inconsistency(
         was = previous.get(_pair(split))
         if _became_significant(split.p_value, was):
             found.append(NewNodeSplitInconsistency(outcome_id, split, previous_p_value=was))
-    test = _global_test(new)
-    was_global = None if old is None or (t := _global_test(old)) is None else t.p_value
+    test = global_inconsistency_test(new)
+    was_global = None if old is None or (t := global_inconsistency_test(old)) is None else t.p_value
     if test is not None and _became_significant(test.p_value, was_global):
         found.append(NewGlobalInconsistency(outcome_id, test, previous_p_value=was_global))
     return found
@@ -195,14 +194,3 @@ def _became_significant(p_value: float, previous_p_value: float | None) -> bool:
 
 def _significant(p_value: float | None) -> bool:
     return p_value is not None and p_value < SIGNIFICANCE
-
-
-def _global_test(fit: NetworkFit) -> GlobalInconsistencyTest | None:
-    """The engine's global inconsistency test, if it has one. A new engine's diagnostics
-    must be added here (the type checker enforces it)."""
-    diagnostics = fit.diagnostics
-    if isinstance(diagnostics, FrequentistDiagnostics):
-        return diagnostics.design_by_treatment
-    if isinstance(diagnostics, BayesianDiagnostics):
-        return None  # gemtc has no global test; node-splits only (ADR-0013)
-    assert_never(diagnostics)

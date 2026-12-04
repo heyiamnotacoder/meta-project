@@ -1,12 +1,14 @@
 """Build the site's data from the evidence store:
-evidence -> stats (one fit per Outcome) -> reporting (schema-checked snapshot),
-plus every published version, frozen as it was (ADR-0011).
+evidence -> stats (one fit per Outcome) -> certainty (each comparison's rating) ->
+reporting (schema-checked snapshot), plus every published version, frozen as it was
+(ADR-0011).
 """
 
 from collections.abc import Sequence
+from dataclasses import replace
 from pathlib import Path
 
-from meta_project import stats
+from meta_project import certainty, stats
 from meta_project.evidence import (
     Analysis,
     BayesianAnalysis,
@@ -19,6 +21,7 @@ from meta_project.evidence import (
 from meta_project.reporting import (
     AnalysedLivingMetaAnalysis,
     OutcomeAnalysis,
+    StudyRob,
     UnpooledStudy,
     build_snapshot,
     write_snapshot,
@@ -87,6 +90,15 @@ def _analyse_outcome(
         outcome,
         network,
         fit,
+        certainty=() if fit is None else _rate_certainty(network, fit, model, outcome, pooled),
+        risk_of_bias=tuple(
+            StudyRob(
+                study.id,
+                study.rob2.get(outcome.id),
+                None if study.extraction is None else study.extraction.pipeline_version,
+            )
+            for study in pooled
+        ),
         unpooled=(
             *(UnpooledStudy(n.study_id, n.reason) for n in engine_not_pooled),
             *(
@@ -102,6 +114,25 @@ def _analyse_outcome(
                 if study not in pooled
             ),
         ),
+    )
+
+
+def _rate_certainty(
+    network: stats.BinaryNetwork,
+    fit: stats.NetworkFit,
+    model: stats.ModelSpec,
+    outcome: Outcome,
+    studies: Sequence[IncludedStudy],
+) -> tuple[certainty.ComparisonCertainty, ...]:
+    """Rate every comparison of the fit from the studies it pooled and their RoB (ADR-0012)."""
+    left_out = {n.study_id for n in fit.not_pooled}
+    fitted = replace(
+        network, studies=tuple(s for s in network.studies if s.study_id not in left_out)
+    )
+    return certainty.rate_certainty(
+        fit,
+        stats.comparison_evidence(fitted, model.effects),
+        {s.id: s.rob2[outcome.id].overall for s in studies if outcome.id in s.rob2},
     )
 
 

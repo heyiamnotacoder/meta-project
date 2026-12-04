@@ -8,3 +8,7 @@ outcomes:
   responder:
     - {treatment: alfadrug, events: 28, total: 105}
     - {treatment: betadrug, events: 22, total: 100}
+rob2:
+  responder:
+    overall: some-concerns
+    domains: {randomisation: low, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}

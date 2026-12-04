@@ -7,7 +7,7 @@ studies that could not be pooled. The model specification's type picks the engin
 """
 
 from meta_project.stats._bayesian import fit_bayesian
-from meta_project.stats._frequentist import fit_frequentist
+from meta_project.stats._frequentist import comparison_evidence, fit_frequentist
 from meta_project.stats._types import (
     BayesianDiagnostics,
     BayesianModel,
@@ -15,6 +15,7 @@ from meta_project.stats._types import (
     BinaryNetwork,
     BinaryStudy,
     Comparison,
+    ComparisonEvidence,
     Diagnostics,
     Direction,
     Effects,
@@ -36,7 +37,9 @@ from meta_project.stats._types import (
     RankScore,
     RelativeEffect,
     SamplerSettings,
+    StudyEstimate,
     UnsupportedNetworkError,
+    global_inconsistency_test,
 )
 
 __all__ = [
@@ -46,6 +49,7 @@ __all__ = [
     "BinaryNetwork",
     "BinaryStudy",
     "Comparison",
+    "ComparisonEvidence",
     "Diagnostics",
     "Direction",
     "Effects",
@@ -67,8 +71,11 @@ __all__ = [
     "Ranking",
     "RelativeEffect",
     "SamplerSettings",
+    "StudyEstimate",
     "UnsupportedNetworkError",
+    "comparison_evidence",
     "fit",
+    "global_inconsistency_test",
 ]
 
 
