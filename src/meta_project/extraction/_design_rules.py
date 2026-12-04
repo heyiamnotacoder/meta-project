@@ -15,6 +15,10 @@ from meta_project.evidence import ArmCount
 DEFAULT_ICC = 0.05
 """The intra-cluster correlation assumed when a cluster trial doesn't report its own."""
 
+DEFAULT_WITHIN_PARTICIPANT_ICC = 0.5
+"""The correlation assumed between a participant's two sides in a split-body trial, as in
+Cochrane Lax 2024, the Seed whose network has such trials."""
+
 
 @dataclass(frozen=True)
 class ReportedArm:
@@ -154,7 +158,8 @@ class AppliedDesign:
     """Arm data for each Outcome with at least one arm in the network. One with a single
     Treatment adds no comparison; stats lists it as not pooled."""
     unusable: Mapping[str, str]
-    """Outcomes reported but unusable because of the design, each with its reason.
+    """Outcomes reported but unusable because of the design, each with its reason as one
+    sentence for the reader.
     Included, listed, never pooled, never an Escalation."""
     adjustments: Mapping[str, tuple[Adjustment, ...]]
     """What the rules changed for each analysable Outcome; absent when nothing changed."""
@@ -197,25 +202,40 @@ class _Analysable:
 def _apply_to_outcome(
     design: StudyDesign, reported: ReportedOutcome, default_icc: float
 ) -> _Analysable | _Unusable:
+    result = _apply_rule(design, reported, default_icc)
+    if isinstance(result, _Analysable) and not result.arms:
+        # No arm counts in the network, but an estimate: listed, not silently lost.
+        if reported.cluster_adjusted_estimate:
+            return _Unusable(
+                "The trial reports only a cluster-adjusted estimate, which can't be pooled yet."
+            )
+        if reported.paired_estimate:
+            return _Unusable("The trial reports only a paired estimate, which can't be pooled yet.")
+    return result
+
+
+def _apply_rule(
+    design: StudyDesign, reported: ReportedOutcome, default_icc: float
+) -> _Analysable | _Unusable:
     match design:
         case ParallelDesign():
             return _combine_arms(reported.arms)
         case CrossoverDesign():
-            if reported.first_period_arms is None:
+            if not reported.first_period_arms:
                 return _Unusable(
-                    "crossover trial reports only a paired estimate, which can't be "
-                    "pooled yet, and no first-period data"
+                    "Crossover trial reports only a paired estimate, which can't be "
+                    "pooled yet, and no first-period data."
                     if reported.paired_estimate
-                    else "crossover trial reports neither paired nor first-period data"
+                    else "Crossover trial reports neither paired nor first-period data."
                 )
             return _combine_arms(reported.first_period_arms, FirstPeriodData())
         case ClusterDesign(mean_cluster_size=None):
             return _Unusable(
-                "cluster trial reports only a cluster-adjusted estimate, which can't be "
-                "pooled yet, and no mean cluster size"
+                "Cluster trial reports only a cluster-adjusted estimate, which can't be "
+                "pooled yet, and no mean cluster size."
                 if reported.cluster_adjusted_estimate
-                else "cluster trial reports neither a cluster-adjusted estimate nor a "
-                "mean cluster size"
+                else "Cluster trial reports neither a cluster-adjusted estimate nor a "
+                "mean cluster size."
             )
         case ClusterDesign(mean_cluster_size=cluster_size, icc=icc):
             assert cluster_size is not None  # the case above took None
@@ -262,7 +282,9 @@ def _divide_by_design_effect(
         for a in analysable.arms
     )
     if any(a.total == 0 for a in arms):
-        return _Unusable(f"the design effect {effect.value:.3g} leaves an arm with no participants")
+        return _Unusable(
+            f"The design effect {effect.value:.3g} leaves an arm with no participants."
+        )
     return _Analysable(arms, (*analysable.adjustments, effect))
 
 
