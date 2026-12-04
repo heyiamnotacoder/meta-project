@@ -128,7 +128,7 @@ def test_the_report_names_its_pipeline_version_and_reaches_the_benchmark_page(
     assert {r["rule"] for r in report["ruleCoverage"]} == set(DECISION_RULES)
     assert [s["reference"] for s in report["statistics"]] == [
         "R netmeta",
-        "R gemtc",
         "Stata multivariate REML",
+        "R gemtc",
     ]
     assert report["statistics"][0]["passed"]
