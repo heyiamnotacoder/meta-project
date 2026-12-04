@@ -304,3 +304,15 @@ def _effect_flips(review: UpdateReview) -> list[EffectFlip]:
 
 def _same_top_rank(old: NetworkFit, new: NetworkFit) -> tuple[NetworkFit, NetworkFit]:
     return old, replace(new, ranking=old.ranking)
+
+
+def test_inconsistency_the_maintainer_already_accepted_does_not_hold_the_update() -> None:
+    effects = {"alfadrug": BENEFIT, "betadrug": BENEFIT}
+    before = _fit(effects, node_splits={("alfadrug", "betadrug"): 0.40}, global_p=0.40)
+    # The same network plus the studies a Maintainer included despite their inconsistency.
+    accepted = _fit(effects, node_splits={("alfadrug", "betadrug"): 0.01}, global_p=0.02)
+    after = _fit(effects, node_splits={("alfadrug", "betadrug"): 0.01}, global_p=0.02)
+
+    assert review_update({OUTCOME: before}, {OUTCOME: after}).held
+    review = review_update({OUTCOME: before}, {OUTCOME: after}, accepted={OUTCOME: accepted})
+    assert not review.held

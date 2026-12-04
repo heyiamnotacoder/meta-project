@@ -4,10 +4,17 @@ It states the trigger, the study, what the automation saw and the decision neede
 how to answer, so the Maintainer can decide without redoing the investigation.
 """
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from meta_project.escalations._decide import COMMANDS
-from meta_project.evidence import Escalation, EscalationTrigger, EvidenceState, HumanDecision
+from meta_project.evidence import (
+    Escalation,
+    EscalationTrigger,
+    EvidenceState,
+    HumanDecision,
+    LivingMetaAnalysisDefinition,
+)
 from meta_project.issues import Issue
 
 TITLE_LENGTH = 90
@@ -59,31 +66,71 @@ TEXTS: dict[EscalationTrigger, TriggerText] = {
         question="Should this study stay in the analysis despite the expression of concern?",
         meanings=KEEP_OR_DROP,
     ),
+    "new_inconsistency": TriggerText(
+        label="New inconsistency",
+        question=(
+            "This update makes the network significantly inconsistent, so the whole update "
+            "is held. Should its studies be included anyway?"
+        ),
+        meanings={
+            "include": "include them as they are; the next run publishes the update",
+            "exclude": "leave them out of every Outcome",
+        },
+    ),
 }
 
 
-def issue_for(escalation: Escalation, state: EvidenceState) -> Issue:
+def issues_for(
+    escalations: Sequence[Escalation], state: EvidenceState
+) -> list[tuple[Issue, tuple[Escalation, ...]]]:
+    """The issues to open for `escalations`, each with the Escalations it answers.
+
+    New inconsistency holds a whole update, so the Escalations on its studies share one
+    issue and one decision. Every other trigger gets an issue of its own."""
+    groups: dict[tuple[str, ...], list[Escalation]] = {}
+    for escalation in escalations:
+        key = (
+            (escalation.trigger, escalation.raised_on.isoformat())
+            if escalation.trigger == "new_inconsistency"
+            else (escalation.id,)
+        )
+        groups.setdefault(key, []).append(escalation)
+    return [(issue_for(tuple(group), state), tuple(group)) for group in groups.values()]
+
+
+def issue_for(escalations: tuple[Escalation, ...], state: EvidenceState) -> Issue:
+    """One issue for Escalations that share a trigger, a run and the evidence seen."""
+    first = escalations[0]
     definition = state.definition
-    title = escalation.subject_title
-    if len(title) > TITLE_LENGTH:
-        title = title[: TITLE_LENGTH - 1].rstrip() + "…"
-    text = TEXTS[escalation.trigger]
+    text = TEXTS[first.trigger]
+    if len(escalations) == 1:
+        title = first.subject_title
+        if len(title) > TITLE_LENGTH:
+            title = title[: TITLE_LENGTH - 1].rstrip() + "…"
+        what = f"{title} [{first.subject}]"
+        studies = [f"**Study:** {first.subject_title}", *_identifiers(first, state)]
+        held = "the study is"
+    else:
+        what = f"{len(escalations)} studies of the update of {first.raised_on.isoformat()}"
+        studies = ["**Studies:**"]
+        for escalation in escalations:
+            studies += ["", escalation.subject_title, *_identifiers(escalation, state)]
+        held = "these studies are"
     lines = [
         f"**{text.label}** in the Living Meta-analysis **{definition.title}** "
-        f"(`{definition.id}`), raised by the daily run of {escalation.raised_on.isoformat()}.",
+        f"(`{definition.id}`), raised by the daily run of {first.raised_on.isoformat()}.",
         "",
-        f"**Study:** {escalation.subject_title}",
-        *_identifiers(escalation, state),
+        *studies,
         "",
-        f"**What the automation saw:** {escalation.evidence_seen}",
+        f"**What the automation saw:** {first.evidence_seen}",
         "",
         f"**Decision needed:** {text.question}",
     ]
-    if escalation.trigger == "uncertain_eligibility" and definition.eligibility_rule:
+    if first.trigger == "uncertain_eligibility" and definition.eligibility_rule:
         lines += ["", "The eligibility rule:", "", f"> {definition.eligibility_rule}"]
     lines += [
         "",
-        "Until you decide, the study is held out of every Outcome.",
+        f"Until you decide, {held} held out of every Outcome.",
         "",
         "**To decide,** comment with one of these on a line of its own "
         "(add a note on other lines if you like):",
@@ -92,10 +139,32 @@ def issue_for(escalation: Escalation, state: EvidenceState) -> Issue:
         "",
         "The next daily run records your decision, applies it and closes this issue.",
         "",
-        f"<!-- meta-project-escalation: {definition.id}/{escalation.id} -->",
+        *(f"<!-- meta-project-escalation: {definition.id}/{e.id} -->" for e in escalations),
     ]
     return Issue(
-        title=f"Escalation ({definition.id}): {text.label}: {title} [{escalation.subject}]",
+        title=f"Escalation ({definition.id}): {text.label}: {what}",
+        body="\n".join(lines),
+    )
+
+
+def conclusion_flip_issue(
+    definition: LivingMetaAnalysisDefinition, version: str, flips: Sequence[str]
+) -> Issue:
+    """The soft check on a Conclusion Flip: the update has published, marked as pending."""
+    lines = [
+        f"The update of **{definition.title}** (`{definition.id}`) published as version "
+        f"{version} is a **Conclusion Flip**. It is published, and the site and its Update "
+        "Note mark it as pending a human check.",
+        "",
+        "**What changed:**",
+        "",
+        *(f"- {flip}" for flip in flips),
+        "",
+        "**Check needed:** do these changed conclusions look right? If something is wrong, "
+        "an Escalation decision or a fix to the evidence corrects it in the next update.",
+    ]
+    return Issue(
+        title=f"Conclusion Flip ({definition.id}): version {version} pending a human check",
         body="\n".join(lines),
     )
 

@@ -4,6 +4,7 @@ sentences of prose by Opus that may state only those facts (spec #1, story 65).
 Changing the prompt, schema or effort here is a new prompt set: bump `PROMPT_SET`.
 """
 
+import math
 from dataclasses import dataclass
 from datetime import date
 from typing import assert_never
@@ -18,6 +19,13 @@ from meta_project.reporting._difference import (
     VersionDifference,
 )
 from meta_project.reporting._numbers import states_only
+from meta_project.reporting._review import (
+    ConclusionFlip,
+    EffectFlip,
+    EffectFlipRule,
+    TopRankFlip,
+)
+from meta_project.stats import LogInterval
 
 PROMPT_SET = "update-note-1"
 EFFORT: Effort = "medium"
@@ -67,6 +75,7 @@ def update_note_facts(
     facts = [_added(study, outcomes) for study in difference.studies_added]
     facts += [_estimate(c, names, outcomes, interval) for c in difference.estimate_changes]
     facts += [_rank(c, names, outcomes) for c in difference.rank_changes]
+    facts += [_flip(f, names, outcomes, interval) for f in difference.review.conclusion_flips]
     return tuple(facts)
 
 
@@ -92,6 +101,7 @@ def write_update_note(
         prose=prose,
         prose_by=prose_by,
         pipeline_version=UPDATE_NOTE_VERSION.label,
+        pending_human_check=difference.review.pending_human_check,
     )
 
 
@@ -160,6 +170,38 @@ def _rank(change: RankChange, names: dict[str, str], outcomes: dict[str, Outcome
     if change.after is None:
         return f"{where}: {treatment} left the ranking."
     return f"{where}: {treatment} moved from {_ordinal(change.before)} to {_ordinal(change.after)}."
+
+
+FLIP = "Conclusion Flip, pending a human check"
+FLIP_RULES: dict[EffectFlipRule, str] = {
+    "interval-crossed-null": "the interval moved across no effect",
+    "direction-reversed": "the effect changed direction",
+}
+
+
+def _flip(
+    flip: ConclusionFlip, names: dict[str, str], outcomes: dict[str, Outcome], interval: str
+) -> str:
+    outcome = outcomes[flip.outcome_id]
+    match flip:
+        case EffectFlip():
+            return (
+                f"{FLIP}: {outcome.name}, {names[flip.treatment]} vs {names[flip.versus]}: "
+                f"{FLIP_RULES[flip.rule]}, {outcome.effect_measure} "
+                f"{_interval(_ratio(flip.before), interval)} before, "
+                f"{_interval(_ratio(flip.after), interval)} after."
+            )
+        case TopRankFlip():
+            return (
+                f"{FLIP}: {outcome.name}: the top-ranked Treatment changed from "
+                f"{names[flip.before]} to {names[flip.after]}."
+            )
+        case unknown:
+            assert_never(unknown)
+
+
+def _ratio(log: LogInterval) -> Interval:
+    return Interval(math.exp(log.log_estimate), math.exp(log.lower), math.exp(log.upper))
 
 
 def _interval(value: Interval | None, kind: str) -> str:

@@ -8,7 +8,9 @@ import math
 from dataclasses import dataclass
 
 from meta_project.evidence import IncludedStudy, SourceKind
+from meta_project.stats import NetworkFit
 from meta_project.reporting._outcome import OutcomeAnalysis
+from meta_project.reporting._review import UpdateReview, review_update
 from meta_project.reporting._snapshot import AnalysedLivingMetaAnalysis
 
 
@@ -60,11 +62,18 @@ class VersionDifference:
     """Each Treatment of a new study vs the reference, in every Outcome the study entered."""
     rank_changes: tuple[RankChange, ...]
     """Every Treatment whose place changed, in every Outcome a new study entered."""
+    review: UpdateReview
+    """Conclusion Flips (the update publishes, marked) and new inconsistency (it is held)."""
 
 
 def difference(
-    before: AnalysedLivingMetaAnalysis, after: AnalysedLivingMetaAnalysis
+    before: AnalysedLivingMetaAnalysis,
+    after: AnalysedLivingMetaAnalysis,
+    accepted: AnalysedLivingMetaAnalysis | None = None,
 ) -> VersionDifference:
+    """The difference from `before` to `after`. `accepted` is `before` plus only the new
+    studies the Maintainer let in despite the inconsistency they bring (see `review_update`).
+    """
     old_ids = {study.id for study in before.studies}
     added = tuple(study for study in after.studies if study.id not in old_ids)
     outcome_order = [o.id for o in after.definition.outcomes]
@@ -79,7 +88,14 @@ def difference(
         studies_added=tuple(_added(study, outcome_order) for study in added),
         estimate_changes=tuple(estimates),
         rank_changes=tuple(ranks),
+        review=review_update(
+            _fits(before), _fits(after), None if accepted is None else _fits(accepted)
+        ),
     )
+
+
+def _fits(analysis: AnalysedLivingMetaAnalysis) -> dict[str, NetworkFit]:
+    return {o.outcome.id: o.fit for o in analysis.outcomes if o.fit is not None}
 
 
 def _added(study: IncludedStudy, outcome_order: list[str]) -> AddedStudy:
