@@ -14,6 +14,7 @@ export function PrismaFlow({ screening }: { screening: Screening }) {
   const { prisma, lastUpdated } = screening;
   const rows: Row[] = [
     { label: "Records screened", count: prisma.recordsScreened, kind: "stage" },
+    { label: "Preprints (never evidence)", count: prisma.excludedAsPreprints, kind: "exit" },
     { label: "Excluded on title and abstract", count: prisma.excludedAtTriage, kind: "exit" },
     { label: "Assessed for eligibility", count: prisma.assessedForEligibility, kind: "stage" },
     { label: "Excluded", count: prisma.excludedAtEligibility, kind: "exit" },

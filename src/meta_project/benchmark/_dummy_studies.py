@@ -32,6 +32,9 @@ from meta_project.evidence import (
     EligibilityDecision,
     EvidenceState,
     EvidenceStore,
+    ExclusionRule,
+    LedgerEntry,
+    RecordKind,
 )
 from meta_project.llm import LlmClient, LlmError, LlmReply, LlmRequest
 from meta_project.search import Record, SearchWindow
@@ -71,13 +74,42 @@ class ScreenedAs:
         return self.decision
 
     def observe(self, state: EvidenceState, record_id: str) -> Observation:
-        entry = next((e for e in state.screening_ledger if e.record.id == record_id), None)
+        entry = _ledger_entry(state, record_id)
         if entry is None:
             return Observation(False, "not screened", "The record never reached screening.")
-        judgement = entry.eligibility or entry.triage
         return Observation(
-            entry.final_decision == self.decision, entry.final_decision, judgement.reason
+            entry.final_decision == self.decision, entry.final_decision, _reason(entry)
         )
+
+
+@dataclass(frozen=True)
+class ExcludedByRule:
+    """A fixed rule excludes the record before any model sees it."""
+
+    rule: ExclusionRule
+
+    @property
+    def expected(self) -> str:
+        return f"excluded by rule: {self.rule}"
+
+    def observe(self, state: EvidenceState, record_id: str) -> Observation:
+        entry = _ledger_entry(state, record_id)
+        if entry is None:
+            return Observation(False, "not screened", "The record never reached screening.")
+        if entry.rule_exclusion is None:
+            return Observation(False, f"{entry.final_decision} by the models", _reason(entry))
+        observed = f"excluded by rule: {entry.rule_exclusion.rule}"
+        return Observation(entry.rule_exclusion.rule == self.rule, observed, _reason(entry))
+
+
+def _ledger_entry(state: EvidenceState, record_id: str) -> LedgerEntry | None:
+    return next((e for e in state.screening_ledger if e.record.id == record_id), None)
+
+
+def _reason(entry: LedgerEntry) -> str:
+    """The reason given by whatever made the final decision."""
+    decided_by = entry.eligibility or entry.triage or entry.rule_exclusion
+    return "" if decided_by is None else decided_by.reason
 
 
 @dataclass(frozen=True)
@@ -91,6 +123,8 @@ class DummyStudy:
     abstract: str
     expected: Expectation
     registry_ids: tuple[str, ...] = ()
+    kind: RecordKind = "journal_article"
+    """What the record is, as the search source would report it."""
     living_meta_analysis: str = "benchmark-systemic-ad"
     """The benchmark Living Meta-analysis it runs through, in `DUMMY_STUDY_EVIDENCE`."""
 
@@ -136,6 +170,7 @@ def _run(templates: EvidenceStore, study: DummyStudy, llm: LlmClient) -> DummySt
             abstract=study.abstract,
             entry_date=found_on,
             registry_ids=study.registry_ids,
+            kind=study.kind,
         )
         pipeline.daily_search(
             store,

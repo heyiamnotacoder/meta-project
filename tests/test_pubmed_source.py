@@ -1,11 +1,13 @@
 """The PubMed adapter, against made-up E-utilities answers (no network)."""
 
 import json
+import xml.etree.ElementTree as ElementTree
 from collections.abc import Mapping
 from datetime import date
 from pathlib import Path
 
 from meta_project.search import PubMedSource, Record, SearchWindow
+from meta_project.search._pubmed import parse_article
 
 EFETCH = (Path(__file__).parent / "fixtures" / "pubmed" / "efetch.xml").read_bytes()
 
@@ -57,3 +59,16 @@ def test_searches_by_entry_date_and_reads_each_record() -> None:
             pmid="90000003",
         ),
     ]
+
+
+def test_a_record_typed_as_a_preprint_is_marked_as_one() -> None:
+    article = ElementTree.fromstring(
+        "<PubmedArticle><MedlineCitation><PMID>90000009</PMID><Article>"
+        "<ArticleTitle>A trial, before peer review.</ArticleTitle><PublicationTypeList>"
+        "<PublicationType>Preprint</PublicationType></PublicationTypeList></Article>"
+        "</MedlineCitation><PubmedData><History><PubMedPubDate PubStatus='entrez'>"
+        "<Year>2026</Year><Month>12</Month><Day>2</Day></PubMedPubDate></History>"
+        "</PubmedData></PubmedArticle>"
+    )
+
+    assert parse_article(article).kind == "preprint"

@@ -18,7 +18,12 @@ from meta_project.llm import (
 )
 from meta_project.pipeline._run import run_daily_search
 from meta_project.pipeline._site import build_site_data
-from meta_project.search import PubMedSource
+from meta_project.search import (
+    ClinicalTrialsGovSource,
+    EuropePmcSource,
+    PubMedSource,
+    SearchSource,
+)
 
 
 def main(argv: Sequence[str] | None = None) -> None:
@@ -50,7 +55,11 @@ def main(argv: Sequence[str] | None = None) -> None:
 def _daily_search_all(evidence_root: Path, spend_log: Path) -> bool:
     """Run the daily search with the real adapters. Returns whether it finished."""
     store = EvidenceStore(evidence_root)
-    sources = {"pubmed": PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None)}
+    sources: dict[str, SearchSource] = {
+        "pubmed": PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None),
+        "europepmc": EuropePmcSource(),
+        "clinicaltrials.gov": ClinicalTrialsGovSource(),
+    }
     # Override the cap with LLM_MONTHLY_CAP_USD.
     cap = Decimal(os.environ.get("LLM_MONTHLY_CAP_USD") or DEFAULT_MONTHLY_CAP_USD)
     llm = SpendCappedClient(AnthropicClient(), SpendLog(spend_log), cap, _now)

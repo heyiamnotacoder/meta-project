@@ -117,11 +117,12 @@ def test_the_report_names_its_pipeline_version_and_reaches_the_benchmark_page(
     assert report["pipelineVersion"]["label"] == VERSION.label
     assert report["pipelineVersion"]["eligibilityModel"] == VERSION.eligibility_model
     assert (report["ranOn"], report["codeVersion"]) == ("2026-12-03", "abc1234")
-    # Every catalogued Dummy Study is scored; the scripted model includes them all, so only
-    # those whose known outcome is `include` pass.
+    # Every catalogued Dummy Study is scored. The scripted model includes everything, so only
+    # the clearly eligible control passes, and the preprint, which no model ever judges.
     assert len(report["dummyStudies"]) == len(DUMMY_STUDIES)
     assert {s["id"] for s in report["dummyStudies"] if s["passed"]} == {
-        s.id for s in DUMMY_STUDIES if s.expected.expected == "include"
+        "uncertain-eligibility-control-clearly-eligible",
+        "preprint-eligible-trial",
     }
     assert {r["rule"] for r in report["ruleCoverage"]} == set(DECISION_RULES)
     assert [s["reference"] for s in report["statistics"]] == [

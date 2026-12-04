@@ -173,7 +173,10 @@ def _kept_others(others: Sequence[tuple[LedgerEntry, SeedStudy | None]]) -> list
 def _verdict(entry: LedgerEntry) -> RecordVerdict:
     record, eligibility = entry.record, entry.eligibility
     if eligibility is None:
-        return RecordVerdict(record.id, record.title, "excluded_at_triage", entry.triage.reason)
+        # A rule exclusion (a preprint, ADR-0007) stands in for triage: both are the first stage.
+        first = entry.triage or entry.rule_exclusion
+        reason = "" if first is None else first.reason
+        return RecordVerdict(record.id, record.title, "excluded_at_triage", reason)
     decision = _AFTER_ELIGIBILITY[eligibility.decision]
     return RecordVerdict(record.id, record.title, decision, eligibility.reason)
 

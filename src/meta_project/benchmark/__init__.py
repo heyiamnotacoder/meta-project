@@ -20,6 +20,7 @@ from meta_project.benchmark._cli import main
 from meta_project.benchmark._dummy_studies import (
     DummyStudy,
     DummyStudyResult,
+    ExcludedByRule,
     Expectation,
     Observation,
     ScreenedAs,
@@ -70,6 +71,7 @@ __all__ = [
     "Disagreement",
     "DummyStudy",
     "DummyStudyResult",
+    "ExcludedByRule",
     "Expectation",
     "NetmetaSuite",
     "Observation",

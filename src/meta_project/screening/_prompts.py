@@ -7,7 +7,7 @@ from meta_project.evidence import ELIGIBILITY_DECISIONS, EXCLUSION_CATEGORIES, T
 from meta_project.llm import Effort
 from meta_project.search import Record
 
-PROMPT_SET = "screening-1"
+PROMPT_SET = "screening-2"
 
 TRIAGE_EFFORT: Effort = "medium"
 ELIGIBILITY_EFFORT: Effort = "high"
@@ -45,6 +45,9 @@ best explains why.
 borderline population, dose or comparator, or an abstract too thin to judge. These \
 records are held for a human, so use it for real dilemmas, not as a default.
 
+A ClinicalTrials.gov registry entry with posted results is a trial report: judge the \
+trial it describes.
+
 Set exclusion_category to "none" unless the decision is "exclude". Give a reason of one \
 or two sentences that names the part of the rule the decision turns on."""
 
@@ -76,6 +79,8 @@ def describe(record: Record) -> str:
         f"Title: {record.title}",
         f"Abstract: {record.abstract or 'No abstract available.'}",
     ]
+    if record.kind == "registry_result":
+        lines.insert(0, "Record type: ClinicalTrials.gov registry entry with posted results")
     if record.registry_ids:
         lines.append(f"Trial registry IDs: {', '.join(record.registry_ids)}")
     return "\n\n".join(lines)

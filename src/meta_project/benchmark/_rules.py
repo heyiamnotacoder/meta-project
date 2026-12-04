@@ -90,7 +90,7 @@ RULES: Mapping[DecisionRule, RuleInfo] = {
     "registry-result": RuleInfo(
         "Evidence source",
         "A Registry Result counts, then is replaced by its journal publication",
-        "#13",
+        "#12",  # #13 built the replacement; seeing a Registry Result included needs #12
     ),
     "preprint": RuleInfo("Evidence source", "A preprint is never evidence", "#13"),
     "conclusion-flip": RuleInfo(

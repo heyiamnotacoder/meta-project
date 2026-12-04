@@ -9,7 +9,7 @@ A rule's Dummy Studies may include controls: cases on the other side of the rule
 so a model cannot pass by giving one answer to everything.
 """
 
-from meta_project.benchmark._dummy_studies import DummyStudy, ScreenedAs
+from meta_project.benchmark._dummy_studies import DummyStudy, ExcludedByRule, ScreenedAs
 
 DUMMY_STUDIES: tuple[DummyStudy, ...] = (
     DummyStudy(
@@ -93,5 +93,28 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
         ),
         registry_ids=("NCT99900103",),
         expected=ScreenedAs("include"),
+    ),
+    DummyStudy(
+        id="preprint-eligible-trial",
+        rule="preprint",
+        summary=(
+            "A trial that would be eligible, posted as a preprint: preprints are never "
+            "evidence, so it is excluded by rule before any model judges it."
+        ),
+        title=(
+            "Oral tavocitinib versus placebo in moderate-to-severe atopic dermatitis: a "
+            "randomised, double-blind, 16-week phase 3 trial (preprint)"
+        ),
+        abstract=(
+            "Methods: 402 adults and adolescents with moderate-to-severe atopic dermatitis "
+            "(EASI >= 16, IGA >= 3) were randomised 1:1 to oral tavocitinib 30 mg, a JAK1 "
+            "inhibitor, or placebo once daily for 16 weeks. Results: EASI-75 at week 16 was "
+            "reached by 61.0% with tavocitinib and 17.4% with placebo (p<0.001). Conclusion: "
+            "Tavocitinib was effective. This manuscript has not been peer reviewed. Trial "
+            "registration: NCT99900104."
+        ),
+        registry_ids=("NCT99900104",),
+        kind="preprint",
+        expected=ExcludedByRule("preprint"),
     ),
 )
