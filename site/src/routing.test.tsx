@@ -19,6 +19,7 @@ const analysis = (updates: UpdateNote[], version?: string): LivingMetaAnalysis =
   condition: "Test condition",
   framework: "frequentist",
   outcomes: [],
+  studies: [],
   updates,
   ...(version ? { version: { id: version, date: version.slice(0, 10) } } : {}),
 });

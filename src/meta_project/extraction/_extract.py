@@ -83,6 +83,7 @@ def extract(
             pmid=record.pmid,
             doi=record.doi,
             registry_ids=record.registry_ids,
+            report="registry_result" if record.kind == "registry_result" else "journal_publication",
             extraction=ExtractionProvenance(
                 record=record.id,
                 source_kind=source.kind,

@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react";
+import { BenchmarkSection } from "./components/BenchmarkSection";
+import { IncludedStudies } from "./components/IncludedStudies";
 import { OutcomeSection } from "./components/OutcomeSection";
 import { PrismaFlow } from "./components/PrismaFlow";
 import { UpdateNotes } from "./components/UpdateNotes";
+import type { BenchmarkResults } from "./generated/benchmark";
 import type { LivingMetaAnalysis, SiteSnapshot } from "./generated/snapshot";
+import { loadBenchmark } from "./benchmark";
 import { CURRENT_HREF, parseRoute, type Route } from "./route";
 import { loadSnapshot } from "./snapshot";
 
@@ -14,6 +18,7 @@ type State =
 export function App() {
   const [state, setState] = useState<State>({ status: "loading" });
   const route = useRoute();
+  const [benchmark, setBenchmark] = useState<BenchmarkResults | null>(null);
 
   useEffect(() => {
     let current = true;
@@ -27,6 +32,11 @@ export function App() {
     };
   }, [route.kind, route.kind === "version" ? `${route.livingMetaAnalysis}/${route.version}` : ""]);
 
+  useEffect(() => {
+    // The Benchmark is optional: until a back-test has run there is nothing to show.
+    loadBenchmark().then(setBenchmark, () => setBenchmark(null));
+  }, []);
+
   return (
     <main>
       <header>
@@ -37,6 +47,7 @@ export function App() {
       {state.status === "error" && <p role="alert">{state.message}</p>}
       {state.status === "ready" &&
         state.snapshot.livingMetaAnalyses.map((analysis) => <LivingMetaAnalysisSection key={analysis.id} analysis={analysis} />)}
+      {benchmark && benchmark.backTests.length > 0 && <BenchmarkSection results={benchmark} />}
     </main>
   );
 }
@@ -68,6 +79,7 @@ function LivingMetaAnalysisSection({ analysis }: { analysis: LivingMetaAnalysis 
       {analysis.outcomes.map((outcome) => (
         <OutcomeSection key={outcome.id} outcome={outcome} headingId={`outcome-${analysis.id}-${outcome.id}`} />
       ))}
+      <IncludedStudies studies={analysis.studies} />
       {analysis.screening && <PrismaFlow screening={analysis.screening} />}
       <UpdateNotes livingMetaAnalysis={analysis.id} updates={analysis.updates} />
     </section>

@@ -11,7 +11,7 @@ without usable data, each with one sentence for the reader:
 
     not_extractable: {<outcome>: <why>}     reported, but no numbers could be extracted
     unusable_design: {<outcome>: <why>}     e.g. a crossover trial without paired data
-    <root>/<id>/update-notes/<version>.yaml  one Update Note per published version (ADR-0007)
+    <root>/<id>/update-notes/<version>.yaml  one Update Note per published version (ADR-0009)
     <root>/<id>/versions/<version>.json      the frozen site snapshot of that version
 """
 
@@ -25,6 +25,7 @@ import yaml
 from meta_project.evidence._ledger import LEDGER_FILE, read_ledger
 from meta_project.evidence._types import (
     SOURCE_KINDS,
+    STUDY_REPORTS,
     ArmCount,
     Direction,
     Effects,
@@ -39,8 +40,10 @@ from meta_project.evidence._types import (
     ReportedWithoutData,
     SearchStrategy,
     SourceKind,
+    StudyReport,
     Treatment,
     UpdateNote,
+    without_superseded_registry_results,
 )
 
 DEFINITION_FILE = "living-meta-analysis.yaml"
@@ -71,7 +74,11 @@ def _read_state(folder: Path, living_meta_analysis_id: str) -> EvidenceState:
     definition = _parse_definition(_read_yaml(folder / DEFINITION_FILE))
     if definition.id != living_meta_analysis_id:
         raise EvidenceError(f"{folder}: id {definition.id!r} does not match its folder")
-    studies = tuple(_parse_study(data, definition, path) for path, data in _study_files(folder))
+    # A Registry Result whose journal publication is also on file is replaced by it
+    # (ADR-0007), even if its file has not been removed yet.
+    studies = without_superseded_registry_results(
+        _parse_study(data, definition, path) for path, data in _study_files(folder)
+    )
     notes = sorted(
         (_parse_note(_read_yaml(path)) for path in (folder / NOTES_DIR).glob("*.yaml")),
         key=lambda note: (note.date, _version_order(note.version)),
@@ -86,7 +93,7 @@ def _read_state(folder: Path, living_meta_analysis_id: str) -> EvidenceState:
 
 def write_update(root: Path, living_meta_analysis_id: str, update: EvidenceUpdate) -> None:
     """Write one update: its studies, Update Note and frozen version, after checking all of
-    them, so that a bad update writes nothing (ADR-0007)."""
+    them, so that a bad update writes nothing (ADR-0009)."""
     folder = root / living_meta_analysis_id
     before = read_state(root, living_meta_analysis_id)
     after = before.with_studies(update.studies)
@@ -228,12 +235,21 @@ def _parse_study(
         id=str(data["id"]),
         label=str(data["label"]),
         outcomes=outcomes,
+        registry_ids=_registry_ids(data.get("registry_ids", []), path),
+        report=cast(
+            StudyReport, _one_of(data.get("report", "journal_publication"), STUDY_REPORTS, "report")
+        ),
         reported_without_data=_parse_without_data(data, outcomes, outcome_ids, path),
         pmid=_optional(data.get("pmid")),
         doi=_optional(data.get("doi")),
-        registry_ids=tuple(str(i) for i in data.get("registry_ids", ())),
         extraction=None if provenance is None else _parse_provenance(provenance),
     )
+
+
+def _registry_ids(value: object, path: Path) -> tuple[str, ...]:
+    if not isinstance(value, list):
+        raise EvidenceError(f"{path}: registry_ids must be a list")
+    return tuple(str(i) for i in value)
 
 
 def _parse_without_data(
@@ -276,6 +292,8 @@ def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
             data[key] = value
     if study.registry_ids:
         data["registry_ids"] = list(study.registry_ids)
+    if study.report != "journal_publication":
+        data["report"] = study.report
     data["outcomes"] = {
         outcome_id: [{"treatment": a.treatment, "events": a.events, "total": a.total} for a in arms]
         for outcome_id, arms in study.outcomes.items()

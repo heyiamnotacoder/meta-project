@@ -2,7 +2,7 @@ import type { SiteSnapshot } from "./generated/snapshot";
 import type { Route } from "./route";
 
 /** The site reads only the snapshots that `reporting` publishes next to it: the current
- * one, and one frozen file per dated version (ADR-0007). */
+ * one, and one frozen file per dated version (ADR-0009). */
 export async function loadSnapshot(route: Route = { kind: "current" }): Promise<SiteSnapshot> {
   const path =
     route.kind === "current"

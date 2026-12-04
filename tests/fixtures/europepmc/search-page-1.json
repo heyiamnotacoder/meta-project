@@ -1,0 +1,29 @@
+{
+  "_comment": "Made-up records in the shape Europe PMC's REST search returns (resultType=core, trimmed). Not real articles.",
+  "version": "6.9",
+  "hitCount": 3,
+  "nextCursorMark": "CURSOR-2",
+  "resultList": {
+    "result": [
+      {
+        "id": "90000001",
+        "source": "MED",
+        "pmid": "90000001",
+        "doi": "10.9999/alfa.1",
+        "title": "Alfadrug versus placebo in moderate-to-severe test condition: a randomised trial.",
+        "abstractText": "<h4>Background</h4>Alfadrug blocks a made-up pathway.<h4>Methods</h4>A double-blind trial (NCT90000002) of <i>alfadrug</i> &amp; placebo.",
+        "pubTypeList": { "pubType": ["Randomized Controlled Trial", "Journal Article"] },
+        "firstIndexDate": "2026-11-29"
+      },
+      {
+        "id": "PPR900004",
+        "source": "PPR",
+        "doi": "10.21203/rs.3.rs-900004/v1",
+        "title": "Betadrug in the test condition: a randomised trial",
+        "abstractText": "Not yet peer reviewed.",
+        "pubTypeList": { "pubType": ["Preprint"] },
+        "firstIndexDate": "2026-11-30"
+      }
+    ]
+  }
+}

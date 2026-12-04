@@ -12,7 +12,7 @@ export function parseRoute(hash: string): Route {
   return { kind: "version", livingMetaAnalysis: decodeURIComponent(livingMetaAnalysis), version };
 }
 
-/** The stable, citable address of one dated version (ADR-0007). */
+/** The stable, citable address of one dated version (ADR-0009). */
 export function versionHref(livingMetaAnalysis: string, version: string): string {
   return `#/${encodeURIComponent(livingMetaAnalysis)}/${version}`;
 }

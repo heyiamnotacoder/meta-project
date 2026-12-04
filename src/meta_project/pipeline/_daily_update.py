@@ -49,7 +49,7 @@ def include_eligible(
 
     Everything is worked out before anything is written, and then written in one call,
     so a failure leaves the store as it was and the records waiting for the next run
-    (ADR-0007). A record with no source text, or that the model won't extract, waits too;
+    (ADR-0009). A record with no source text, or that the model won't extract, waits too;
     the others go ahead. Returns the published version (None if nothing was included)
     and the records left waiting.
     """

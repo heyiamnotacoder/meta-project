@@ -13,6 +13,7 @@ from meta_project.evidence import (
     IncludedStudy,
     LedgerEntry,
     LivingMetaAnalysisDefinition,
+    StudyReport,
     UpdateNote,
 )
 from meta_project.reporting._outcome import (
@@ -50,12 +51,20 @@ class VersionJson(TypedDict):
     date: str
 
 
+class IncludedStudyJson(TypedDict):
+    id: str
+    label: str
+    report: StudyReport
+    registryIds: list[str]
+
+
 class LivingMetaAnalysisJson(TypedDict):
     id: str
     title: str
     condition: str
     framework: Literal["frequentist", "bayesian"]
     outcomes: list[OutcomeJson]
+    studies: list[IncludedStudyJson]
     screening: NotRequired[ScreeningJson]
     updates: list[UpdateNoteJson]
     version: NotRequired[VersionJson]
@@ -87,7 +96,7 @@ def build_snapshot(analyses: tuple[AnalysedLivingMetaAnalysis, ...]) -> Snapshot
 def build_version_snapshot(
     analysis: AnalysedLivingMetaAnalysis, version: str, published: date
 ) -> Snapshot:
-    """The frozen snapshot of one published version (ADR-0007), checked against the schema."""
+    """The frozen snapshot of one published version (ADR-0009), checked against the schema."""
     living_meta_analysis = _living_meta_analysis(analysis)
     living_meta_analysis["version"] = {"id": version, "date": published.isoformat()}
     snapshot: Snapshot = {"schemaVersion": 1, "livingMetaAnalyses": [living_meta_analysis]}
@@ -117,7 +126,7 @@ def write_version_snapshot(
     snapshot: Mapping[str, Any], living_meta_analysis_id: str, version: str, out_dir: Path
 ) -> Path:
     """Publish a frozen version as it was written, after checking it still matches the
-    schema (ADR-0007: a schema change must keep every published version valid)."""
+    schema (ADR-0009: a schema change must keep every published version valid)."""
     check_snapshot(snapshot)
     path = out_dir / VERSIONS_DIR / living_meta_analysis_id / f"{version}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -150,6 +159,15 @@ def _living_meta_analysis(analysis: AnalysedLivingMetaAnalysis) -> LivingMetaAna
             for o in analysis.outcomes
         ],
         "updates": [_update_note(note) for note in reversed(analysis.update_notes)],
+        "studies": [
+            {
+                "id": study.id,
+                "label": study.label,
+                "report": study.report,
+                "registryIds": list(study.registry_ids),
+            }
+            for study in sorted(analysis.studies, key=lambda s: s.id)
+        ],
     }
     # Shown once the Living Meta-analysis is searched, or has a ledger to show.
     if definition.search is not None or analysis.screening_ledger:

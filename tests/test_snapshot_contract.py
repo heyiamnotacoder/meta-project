@@ -27,6 +27,12 @@ def test_skeleton_snapshot_passes_the_schema_and_shows_netmeta_estimates(tmp_pat
     [skeleton] = snapshot["livingMetaAnalyses"]
     [outcome] = skeleton["outcomes"]
     assert outcome["studyCount"] == 4
+    assert [(s["id"], s["report"]) for s in skeleton["studies"]] == [
+        ("DEMO-1", "journal_publication"),
+        ("DEMO-2", "journal_publication"),
+        ("DEMO-3", "journal_publication"),
+        ("DEMO-4", "registry_result"),
+    ]
     assert outcome["reference"]["id"] == "placebo"
     shown = {e["treatment"]["id"]: e for e in outcome["estimates"]}
     for ref in NETMETA["random"]:
@@ -83,12 +89,14 @@ def test_the_prisma_counts_on_the_site_equal_the_screening_ledger_totals(tmp_pat
     build_site_data(evidence_root=REPO / "evidence", out_dir=tmp_path)
 
     [skeleton] = json.loads((tmp_path / "snapshot.json").read_text())["livingMetaAnalyses"]
-    # The skeleton's hand-written ledger: 7 records, 3 excluded at triage; of the 4 assessed,
-    # 1 eligible, 1 uncertain, and 1 each excluded for population and for comparator.
+    # The skeleton's hand-written ledger: 8 records, 1 preprint rejected by rule, 3 excluded
+    # at triage; of the 4 assessed, 1 eligible, 1 uncertain, and 1 each excluded for
+    # population and for comparator.
     assert skeleton["screening"] == {
         "lastUpdated": "2026-11-28",
         "prisma": {
-            "recordsScreened": 7,
+            "recordsScreened": 8,
+            "excludedAsPreprints": 1,
             "excludedAtTriage": 3,
             "assessedForEligibility": 4,
             "excludedAtEligibility": 2,

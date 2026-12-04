@@ -1,6 +1,6 @@
 """Build the site's data from the evidence store:
 evidence -> stats (one fit per Outcome) -> reporting (schema-checked snapshot),
-plus every published version, frozen as it was (ADR-0007).
+plus every published version, frozen as it was (ADR-0009).
 """
 
 from collections.abc import Sequence

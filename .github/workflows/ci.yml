@@ -67,6 +67,7 @@ jobs:
         run: |
           uv sync --locked
           uv run meta-project --evidence evidence build-site --out site/public/data
+          uv run meta-project-benchmark build-site --out site/public/data
       - name: Build the site
         working-directory: site
         env:
