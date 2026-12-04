@@ -146,6 +146,16 @@ STUDY_DESIGNS: tuple[StudyDesign, ...] = get_args(StudyDesign)
 
 RoB2Level = Literal["low", "some-concerns", "high"]
 ROB2_LEVELS: tuple[RoB2Level, ...] = get_args(RoB2Level)
+RoB2Domain = Literal[
+    "randomisation",
+    "period_and_carryover",
+    "deviations_from_intended_interventions",
+    "missing_outcome_data",
+    "measurement_of_the_outcome",
+    "selection_of_the_reported_result",
+]
+"""The RoB 2 domains in the tool's order. Period and carryover is for crossover trials only."""
+ROB2_DOMAINS: tuple[RoB2Domain, ...] = get_args(RoB2Domain)
 
 
 @dataclass(frozen=True)

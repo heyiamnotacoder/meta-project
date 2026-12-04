@@ -33,6 +33,7 @@ from meta_project.evidence._ledger import LEDGER_FILE, read_ledger
 from meta_project.evidence._types import (
     PURPOSES,
     REPUBLISH,
+    ROB2_DOMAINS,
     ROB2_LEVELS,
     SOURCE_KINDS,
     STUDY_DESIGNS,
@@ -364,7 +365,10 @@ def _parse_rob2(data: dict[str, Any]) -> RoB2Judgement:
 
     return RoB2Judgement(
         overall=level(data["overall"], "rob2.overall"),
-        domains={str(d): level(v, f"rob2.{d}") for d, v in (data.get("domains") or {}).items()},
+        domains={
+            _one_of(d, ROB2_DOMAINS, "rob2 domain"): level(v, f"rob2.{d}")
+            for d, v in (data.get("domains") or {}).items()
+        },
         overall_derived=data.get("overall_derived") is True,
     )
 

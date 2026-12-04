@@ -8,6 +8,7 @@ The daily pipeline is a thin GitHub Actions workflow. For one Living Meta-analys
 - `extraction`: Opus pulls per-arm data, then the design rules are applied
 - `evidence`: reads and writes the repository's evidence files; the only module that does
 - `stats`: Bayesian and frequentist NMA engines behind one interface
+- `certainty`: each comparison's certainty, by fixed rules from the fit and the RoB Judgements (ADR-0012)
 - `reporting`: the difference between versions, Update Notes, and site JSON snapshots
 
 They reach the language models through one more module, `llm`, the only code that talks to the Anthropic API, so the spending cap and the test fakes each have one home. Likewise `issues` is the only code that talks to the issue tracker, where Escalations, run failures and Spending Cap stops reach a human (ADR-0006).
