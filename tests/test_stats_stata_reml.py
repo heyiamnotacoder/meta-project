@@ -147,7 +147,7 @@ def test_common_effects_model_is_the_netmeta_one() -> None:
     stata = fit(network, FrequentistModel("common", style="stata-reml"))
     netmeta = fit(network, FrequentistModel("common"))
 
-    assert stata.tau2 == 0.0
+    assert stata.tau2 == fit(network, STATA_REML).tau2  # still reported, as netmeta does
     for ours, theirs in zip(stata.league, netmeta.league, strict=True):
         assert (ours.treatment, ours.versus) == (theirs.treatment, theirs.versus)
         assert ours.log_estimate == pytest.approx(theirs.log_estimate, abs=1e-9)

@@ -34,7 +34,6 @@ _LIKELIHOOD_TOLERANCE = 1e-12
 class StudyData:
     """One study's contrasts: estimates, their within-study covariance, and design rows."""
 
-    study_id: str
     estimates: FloatArray
     """y, shape (k,)."""
     covariance: FloatArray
@@ -69,17 +68,17 @@ def fit_mvmeta(studies: Sequence[StudyData], tau2: float | None = None) -> Mvmet
     The parameters must be `identifiable`. With no residual degrees of freedom the data say
     nothing about τ², so it is 0, as in `netmeta`.
     """
-    groups = _Groups(studies)
+    stacks = _StudyStacks(studies)
     estimated = tau2 is None
     if tau2 is None:
-        tau2 = _reml_tau(groups) ** 2 if groups.df > 0 else 0.0
-    coefficients, covariance, q = groups.gls(tau2)
+        tau2 = _reml_tau(stacks) ** 2 if stacks.df > 0 else 0.0
+    coefficients, covariance, q = stacks.gls(tau2)
     if estimated and tau2 > 0:
-        covariance = groups.allow_for_tau2_uncertainty(tau2, coefficients, covariance)
-    return MvmetaFit(tau2=tau2, coefficients=coefficients, covariance=covariance, q=q, df=groups.df)
+        covariance = stacks.allow_for_tau2_uncertainty(tau2, coefficients, covariance)
+    return MvmetaFit(tau2=tau2, coefficients=coefficients, covariance=covariance, q=q, df=stacks.df)
 
 
-class _Groups:
+class _StudyStacks:
     """Studies stacked by number of contrasts, so each τ is one batched linear solve."""
 
     def __init__(self, studies: Sequence[StudyData]) -> None:
@@ -161,7 +160,11 @@ class _Groups:
             + 2 * residual_term
         )
         m_inv_b = covariance @ b
-        return covariance + np.outer(m_inv_b, m_inv_b) / (c - float(b @ m_inv_b))
+        tau2_information = c - float(b @ m_inv_b)
+        if tau2_information <= 0:
+            # Not a maximum in τ² (a flat likelihood): no information to correct with.
+            return covariance
+        return covariance + np.outer(m_inv_b, m_inv_b) / tau2_information
 
     def restricted_log_likelihood(self, tau: float) -> float:
         """Up to a constant: -½ (Σ log|V| + log|X'V⁻¹X| + Σ r'V⁻¹r)."""
@@ -171,16 +174,16 @@ class _Groups:
         return -0.5 * (log_det + information_log_det + self._residual_q(coefficients, inverses))
 
 
-def _reml_tau(groups: _Groups) -> float:
+def _reml_tau(stacks: _StudyStacks) -> float:
     """τ maximising the restricted likelihood on [0, upper]: a grid, then Brent's method
     between the best grid point's neighbours."""
-    upper = 10.0 + 3.0 * groups.largest_estimate
+    upper = 10.0 + 3.0 * stacks.largest_estimate
     grid = np.concatenate([[0.0], np.geomspace(1e-4, upper, _GRID_POINTS)])
-    values = [groups.restricted_log_likelihood(float(tau)) for tau in grid]
+    values = [stacks.restricted_log_likelihood(float(tau)) for tau in grid]
     best = int(np.argmax(values))
     low, high = float(grid[max(best - 1, 0)]), float(grid[min(best + 1, len(grid) - 1)])
     result = minimize_scalar(
-        lambda tau: -groups.restricted_log_likelihood(tau),
+        lambda tau: -stacks.restricted_log_likelihood(tau),
         bounds=(low, high),
         method="bounded",
         options={"xatol": _TAU_TOLERANCE},

@@ -49,13 +49,42 @@ __all__ = ["fit_stata_reml"]
 Fitter = Callable[[Sequence[StudyData]], MvmetaFit]
 
 
-class _Arms:
-    """One study's arms in network order, as log odds and their variances."""
+class _BasicParameters:
+    """The consistency model's parameters: each Treatment's effect vs the reference, which
+    has no parameter of its own (it is fixed at 0)."""
 
-    def __init__(self, study: BinaryStudy, order: dict[str, int]) -> None:
+    def __init__(self, treatments: Sequence[str]) -> None:
+        self.treatments = tuple(treatments)
+        self._rank = {t: i for i, t in enumerate(self.treatments)}
+        self.count = len(self.treatments) - 1
+
+    def rank(self, treatment: str) -> int:
+        """Position in network order: the reference is 0."""
+        return self._rank[treatment]
+
+    def contrast(self, treatment: str, versus: str, size: int | None = None) -> FloatArray:
+        """Weights giving `treatment` vs `versus` from the parameters (padded to `size`)."""
+        weights = np.zeros(self.count if size is None else size)
+        if self._rank[treatment] > 0:
+            weights[self._rank[treatment] - 1] += 1.0
+        if self._rank[versus] > 0:
+            weights[self._rank[versus] - 1] -= 1.0
+        return weights
+
+    def rows(self, study_treatments: Sequence[str]) -> FloatArray:
+        """Design rows for a study's contrasts vs its first Treatment."""
+        base = study_treatments[0]
+        return np.array([self.contrast(t, base) for t in study_treatments[1:]])
+
+
+class _StudyContrasts:
+    """One study's log odds ratios vs its first Treatment (in network order), with their
+    within-study covariance."""
+
+    def __init__(self, study: BinaryStudy, parameters: _BasicParameters) -> None:
         cells = corrected_cells(study)
         ranked = sorted(
-            zip(study.arms, cells, strict=True), key=lambda pair: order[pair[0].treatment]
+            zip(study.arms, cells, strict=True), key=lambda pair: parameters.rank(pair[0].treatment)
         )
         self.study_id = study.study_id
         self.treatments = tuple(arm.treatment for arm, _ in ranked)
@@ -65,67 +94,51 @@ class _Arms:
         self.covariance: FloatArray = np.diag(variances[1:]) + variances[0]
 
     def data(self, design: FloatArray) -> StudyData:
-        return StudyData(self.study_id, self.estimates, self.covariance, design)
+        return StudyData(self.estimates, self.covariance, design)
 
 
 def fit_stata_reml(network: BinaryNetwork, effects: Effects) -> NetworkFit:
     pooled = pooled_network(network)
     treatments = pooled.treatments
-    order = {t: i for i, t in enumerate(treatments)}
-    studies = [_Arms(study, order) for study in pooled.studies]
+    parameters = _BasicParameters(treatments)
+    studies = [_StudyContrasts(study, parameters) for study in pooled.studies]
 
     def fitter(data: Sequence[StudyData]) -> MvmetaFit:
         return fit_mvmeta(data, tau2=0.0 if effects == "common" else None)
 
-    consistency = [s.data(_contrast_rows(s.treatments, order)) for s in studies]
+    consistency = [s.data(parameters.rows(s.treatments)) for s in studies]
     fitted = fitter(consistency)
-    common = fitted if effects == "common" else fit_mvmeta(consistency, tau2=0.0)
+    common = fit_mvmeta(consistency, tau2=0.0)
+    # Reported for both effects models, as the netmeta style does.
+    tau2 = fitted.tau2 if effects == "random" else fit_mvmeta(consistency).tau2
 
     def effect(treatment: str, versus: str) -> tuple[float, float]:
-        return _difference(fitted, order[treatment] - 1, order[versus] - 1)
+        return _estimate(fitted, parameters.contrast(treatment, versus))
 
     return NetworkFit(
         reference=pooled.reference,
         effects=relative_effects(effect, treatments),
         league=league(effect, treatments),
         ranking=p_scores(treatments, effect, network.better),
-        node_splits=_side_splits(studies, treatments, fitter),
-        tau2=fitted.tau2,
+        node_splits=_side_splits(studies, parameters, fitter),
+        tau2=tau2,
         diagnostics=FrequentistDiagnostics(
             q=common.q,
             df=common.df,
             i2=i2(common.q, common.df),
-            design_by_treatment=_design_by_treatment_test(studies, treatments, fitter),
+            design_by_treatment=_design_by_treatment_test(studies, parameters, fitter),
         ),
         not_pooled=pooled.not_pooled,
     )
 
 
-def _contrast_rows(treatments: Sequence[str], order: dict[str, int]) -> FloatArray:
-    """Rows mapping the basic parameters (each Treatment vs the reference) to a study's
-    contrasts vs its first arm. The reference has no column."""
-    rows = np.zeros((len(treatments) - 1, len(order) - 1))
-    base = order[treatments[0]]
-    for row, treatment in enumerate(treatments[1:]):
-        if order[treatment] > 0:
-            rows[row, order[treatment] - 1] += 1.0
-        if base > 0:
-            rows[row, base - 1] -= 1.0
-    return rows
-
-
-def _difference(fit: MvmetaFit, i: int, j: int) -> tuple[float, float]:
-    """β_i - β_j and its variance, where index -1 is the reference (fixed at 0)."""
-    weights = np.zeros(len(fit.coefficients))
-    if i >= 0:
-        weights[i] += 1.0
-    if j >= 0:
-        weights[j] -= 1.0
+def _estimate(fit: MvmetaFit, weights: FloatArray) -> tuple[float, float]:
+    """w'β̂ and its variance."""
     return float(weights @ fit.coefficients), float(weights @ fit.covariance @ weights)
 
 
 def _side_splits(
-    studies: Sequence[_Arms], treatments: Sequence[str], fitter: Fitter
+    studies: Sequence[_StudyContrasts], parameters: _BasicParameters, fitter: Fitter
 ) -> tuple[NodeSplit, ...]:
     """`network sidesplit all`, symmetric: for each side with direct evidence, studies
     containing both Treatments get an extra parameter ω, shared as +ω/2 on `treatment`
@@ -133,9 +146,8 @@ def _side_splits(
 
     A side is split only if ω is identifiable, i.e. there is indirect evidence on it.
     """
-    order = {t: i for i, t in enumerate(treatments)}
     splits = []
-    for versus, treatment in combinations(treatments, 2):
+    for versus, treatment in combinations(parameters.treatments, 2):
         direct_ids = {s.study_id for s in studies if {versus, treatment} <= set(s.treatments)}
         if not direct_ids:
             continue
@@ -145,35 +157,31 @@ def _side_splits(
             if study.study_id in direct_ids:
                 shift = [_shift(t, treatment, versus) for t in study.treatments]
                 omega[:, 0] = np.array(shift[1:]) - shift[0]
-            rows = np.hstack([_contrast_rows(study.treatments, order), omega])
-            data.append(study.data(rows))
+            data.append(study.data(np.hstack([parameters.rows(study.treatments), omega])))
         if not identifiable(data):
             continue
         fit = fitter(data)
-        omega_index = len(fit.coefficients) - 1
-        indirect = _difference(fit, order[treatment] - 1, order[versus] - 1)
-        weights = np.zeros(len(fit.coefficients))
-        if order[treatment] > 0:
-            weights[order[treatment] - 1] += 1.0
-        if order[versus] > 0:
-            weights[order[versus] - 1] -= 1.0
-        weights[omega_index] = 1.0
-        direct = (float(weights @ fit.coefficients), float(weights @ fit.covariance @ weights))
-        omega_z = fit.coefficients[omega_index] / math.sqrt(fit.covariance[-1, -1])
+        indirect_weights = parameters.contrast(treatment, versus, size=parameters.count + 1)
+        omega_weights = np.zeros(parameters.count + 1)
+        omega_weights[-1] = 1.0
+        omega_estimate, omega_variance = _estimate(fit, omega_weights)
         splits.append(
             NodeSplit(
                 treatment=treatment,
                 versus=versus,
-                direct=_interval(*direct),
-                indirect=_interval(*indirect),
-                p_value=math.erfc(abs(float(omega_z)) / math.sqrt(2)),
+                direct=_interval(*_estimate(fit, indirect_weights + omega_weights)),
+                indirect=_interval(*_estimate(fit, indirect_weights)),
+                p_value=math.erfc(abs(omega_estimate) / math.sqrt(2 * omega_variance)),
             )
         )
     return tuple(splits)
 
 
-def _shift(arm: str, treatment: str, versus: str) -> float:
-    return 0.5 if arm == treatment else -0.5 if arm == versus else 0.0
+def _shift(treatment_in_study: str, treatment: str, versus: str) -> float:
+    """How much of ω a Treatment of a direct study carries."""
+    if treatment_in_study == treatment:
+        return 0.5
+    return -0.5 if treatment_in_study == versus else 0.0
 
 
 def _interval(estimate: float, variance: float) -> LogInterval:
@@ -181,7 +189,7 @@ def _interval(estimate: float, variance: float) -> LogInterval:
 
 
 def _design_by_treatment_test(
-    studies: Sequence[_Arms], treatments: Sequence[str], fitter: Fitter
+    studies: Sequence[_StudyContrasts], parameters: _BasicParameters, fitter: Fitter
 ) -> GlobalInconsistencyTest | None:
     """`network meta inconsistency`: every design (set of Treatments compared) gets its own
     contrasts vs its first Treatment, with one common τ². The Wald test asks whether those
@@ -191,25 +199,24 @@ def _design_by_treatment_test(
     so it is min over β of (μ̂ - Zβ)' Cov(μ̂)⁻¹ (μ̂ - Zβ), where Z maps the basic
     parameters to the design contrasts μ.
     """
-    order = {t: i for i, t in enumerate(treatments)}
     columns: dict[tuple[str, ...], int] = {}
     for study in studies:
         if study.treatments not in columns:
             columns[study.treatments] = sum(len(d) - 1 for d in columns)
-    parameters = sum(len(d) - 1 for d in columns)
-    df = parameters - (len(treatments) - 1)
+    design_parameters = sum(len(d) - 1 for d in columns)
+    df = design_parameters - parameters.count
     if df <= 0:
         return None
 
     data = []
     for study in studies:
-        rows = np.zeros((len(study.treatments) - 1, parameters))
+        rows = np.zeros((len(study.treatments) - 1, design_parameters))
         start = columns[study.treatments]
         rows[:, start : start + len(study.treatments) - 1] = np.eye(len(study.treatments) - 1)
         data.append(study.data(rows))
     fit = fitter(data)
 
-    consistency = np.vstack([_contrast_rows(design, order) for design in columns])
+    consistency = np.vstack([parameters.rows(design) for design in columns])
     weight = np.linalg.inv(fit.covariance)
     beta = np.linalg.solve(
         consistency.T @ weight @ consistency, consistency.T @ weight @ fit.coefficients
