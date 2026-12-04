@@ -17,6 +17,7 @@ from meta_project.extraction._design_rules import (
     ReportedArm,
     ReportedOutcome,
     StudyDesign,
+    WithinParticipantDesign,
     apply_design_rules,
 )
 
@@ -34,5 +35,6 @@ __all__ = [
     "ReportedArm",
     "ReportedOutcome",
     "StudyDesign",
+    "WithinParticipantDesign",
     "apply_design_rules",
 ]
