@@ -1,0 +1,69 @@
+id: euctr2005-001650-25-de-2005
+label: EUCTR2005-001650-25-DE 2005
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: pimecrolimus-1pct
+    events: 73
+    total: 98
+  - treatment: placebo
+    events: 51
+    total: 100
+  clinician-signs-binary:
+  - treatment: pimecrolimus-1pct
+    events: 70
+    total: 98
+  - treatment: placebo
+    events: 38
+    total: 100
+  patient-symptoms-binary:
+  - treatment: pimecrolimus-1pct
+    events: 92
+    total: 98
+  - treatment: placebo
+    events: 68
+    total: 100
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 472
+  clinician-signs-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_bin.xlsx
+    rows:
+    - 435
+  patient-symptoms-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_bin.xlsx
+    rows:
+    - 430
+rob2:
+  iga-success:
+    overall: some-concerns
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  clinician-signs-binary:
+    overall: some-concerns
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  patient-symptoms-binary:
+    overall: some-concerns
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low

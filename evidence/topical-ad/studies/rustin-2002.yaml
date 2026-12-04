@@ -1,0 +1,58 @@
+id: rustin-2002
+label: Rustin 2002
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tcs-mild
+    events: 29
+    total: 185
+  - treatment: tacrolimus-0-03pct
+    events: 72
+    total: 187
+  - treatment: tacrolimus-0-1pct
+    events: 89
+    total: 184
+  application-site-reactions:
+  - treatment: tcs-mild
+    events: 13
+    total: 185
+  - treatment: tacrolimus-0-03pct
+    events: 35
+    total: 189
+  - treatment: tacrolimus-0-1pct
+    events: 38
+    total: 186
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 439
+    - 440
+    - 441
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 508
+    - 509
+    - 510
+rob2:
+  iga-success:
+    overall: some-concerns
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  application-site-reactions:
+    overall: some-concerns
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

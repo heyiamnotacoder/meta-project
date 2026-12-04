@@ -1,0 +1,7 @@
+id: haribhakti-1982
+label: Haribhakti 1982
+design: within-participant
+outcomes: {}
+not_extractable:
+  skin-thinning: 'Numbers could not be read: ''TCS moderate (row 158)'' left out: no denominator: '''';
+    ''TCS mild (row 158)'' left out: no denominator: ''''.'

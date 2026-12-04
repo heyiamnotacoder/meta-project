@@ -1,0 +1,7 @@
+id: abbasi-2017
+label: Abbasi 2017
+design: parallel
+outcomes: {}
+not_extractable:
+  application-site-reactions: 'Numbers could not be read: ''TCS mild (row 543)'' left out: empty; ''placebo/vehicle
+    (row 543)'' left out: empty.'

@@ -1,0 +1,7 @@
+id: stein-gold-2013
+label: Stein-Gold 2013
+design: within-participant
+outcomes: {}
+not_extractable:
+  application-site-reactions: 'Numbers could not be read: only subgroups reported (once daily, twice daily);
+    summed; ''crisaborole 0.5% (row 526)'' left out: empty; ''crisaborole 0.5% (row 527)'' left out: empty.'

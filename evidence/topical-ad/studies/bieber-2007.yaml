@@ -1,0 +1,48 @@
+id: bieber-2007
+label: Bieber 2007
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tcs-potent
+    events: 86
+    total: 129
+  - treatment: tacrolimus-0-03pct
+    events: 91
+    total: 136
+  withdrawals-adverse-events:
+  - treatment: tcs-potent
+    events: 0
+    total: 129
+  - treatment: tacrolimus-0-03pct
+    events: 3
+    total: 136
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 9
+  withdrawals-adverse-events:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Withdrawals.xlsx
+    rows:
+    - 9
+rob2:
+  iga-success:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  withdrawals-adverse-events:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
