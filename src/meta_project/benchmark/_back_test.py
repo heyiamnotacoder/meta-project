@@ -9,6 +9,7 @@ from meta_project import pipeline, screening, search
 from meta_project.benchmark._back_test_set import BackTestSet, BenchmarkError
 from meta_project.benchmark._scoring import ScreeningScore, score_screening
 from meta_project.evidence import (
+    Escalation,
     EvidenceState,
     EvidenceStore,
     LedgerEntry,
@@ -78,16 +79,29 @@ class _BlindStore:
             real.definition, search=replace(strategy, seed_last_search=back_test.as_of)
         )
         self.ledger: tuple[LedgerEntry, ...] = ()
+        self.escalations: tuple[Escalation, ...] = ()
 
     def load(self, living_meta_analysis_id: str) -> EvidenceState:
         self._check(living_meta_analysis_id)
-        return EvidenceState(self._definition, studies=(), screening_ledger=self.ledger)
+        return EvidenceState(
+            self._definition,
+            studies=(),
+            screening_ledger=self.ledger,
+            escalations=self.escalations,
+        )
 
     def append_to_screening_ledger(
         self, living_meta_analysis_id: str, entries: Sequence[LedgerEntry]
     ) -> None:
         self._check(living_meta_analysis_id)
         self.ledger = (*self.ledger, *entries)
+
+    def add_escalations(
+        self, living_meta_analysis_id: str, escalations: Sequence[Escalation]
+    ) -> None:
+        """Kept in memory only: a back-test raises no issue and is scored on the ledger."""
+        self._check(living_meta_analysis_id)
+        self.escalations = (*self.escalations, *escalations)
 
     def _check(self, living_meta_analysis_id: str) -> None:
         if living_meta_analysis_id != self._id:

@@ -1,0 +1,440 @@
+{
+ "source": "White IR. Network meta-analysis. Stata Journal 2015;15(4):951-985, doi:10.1177/1536867X1501500403, section 4.1 (smoking data of Hasselblad 1998 / Lu & Ades 2006). Numbers are copied from the printed Stata output: `network meta consistency` after `network convert standard` (exact, no augmentation), `network meta inconsistency` and `network sidesplit all` (augmented format, symmetric). Zero cells: studies 9 and 20 (0.5 added to every cell by `network setup`).",
+ "reference": "no-contact",
+ "better": "higher",
+ "arms": [
+  {
+   "study": "study-01",
+   "treatment": "group-counselling",
+   "events": 10,
+   "total": 138
+  },
+  {
+   "study": "study-01",
+   "treatment": "individual-counselling",
+   "events": 23,
+   "total": 140
+  },
+  {
+   "study": "study-01",
+   "treatment": "no-contact",
+   "events": 9,
+   "total": 140
+  },
+  {
+   "study": "study-02",
+   "treatment": "group-counselling",
+   "events": 29,
+   "total": 170
+  },
+  {
+   "study": "study-02",
+   "treatment": "individual-counselling",
+   "events": 12,
+   "total": 85
+  },
+  {
+   "study": "study-02",
+   "treatment": "self-help",
+   "events": 11,
+   "total": 78
+  },
+  {
+   "study": "study-03",
+   "treatment": "no-contact",
+   "events": 79,
+   "total": 702
+  },
+  {
+   "study": "study-03",
+   "treatment": "self-help",
+   "events": 77,
+   "total": 694
+  },
+  {
+   "study": "study-04",
+   "treatment": "no-contact",
+   "events": 18,
+   "total": 671
+  },
+  {
+   "study": "study-04",
+   "treatment": "self-help",
+   "events": 21,
+   "total": 535
+  },
+  {
+   "study": "study-05",
+   "treatment": "no-contact",
+   "events": 8,
+   "total": 116
+  },
+  {
+   "study": "study-05",
+   "treatment": "self-help",
+   "events": 19,
+   "total": 146
+  },
+  {
+   "study": "study-06",
+   "treatment": "individual-counselling",
+   "events": 363,
+   "total": 714
+  },
+  {
+   "study": "study-06",
+   "treatment": "no-contact",
+   "events": 75,
+   "total": 731
+  },
+  {
+   "study": "study-07",
+   "treatment": "individual-counselling",
+   "events": 9,
+   "total": 205
+  },
+  {
+   "study": "study-07",
+   "treatment": "no-contact",
+   "events": 2,
+   "total": 106
+  },
+  {
+   "study": "study-08",
+   "treatment": "individual-counselling",
+   "events": 237,
+   "total": 1561
+  },
+  {
+   "study": "study-08",
+   "treatment": "no-contact",
+   "events": 58,
+   "total": 549
+  },
+  {
+   "study": "study-09",
+   "treatment": "individual-counselling",
+   "events": 9,
+   "total": 48
+  },
+  {
+   "study": "study-09",
+   "treatment": "no-contact",
+   "events": 0,
+   "total": 33
+  },
+  {
+   "study": "study-10",
+   "treatment": "individual-counselling",
+   "events": 31,
+   "total": 98
+  },
+  {
+   "study": "study-10",
+   "treatment": "no-contact",
+   "events": 3,
+   "total": 100
+  },
+  {
+   "study": "study-11",
+   "treatment": "individual-counselling",
+   "events": 26,
+   "total": 95
+  },
+  {
+   "study": "study-11",
+   "treatment": "no-contact",
+   "events": 1,
+   "total": 31
+  },
+  {
+   "study": "study-12",
+   "treatment": "individual-counselling",
+   "events": 17,
+   "total": 77
+  },
+  {
+   "study": "study-12",
+   "treatment": "no-contact",
+   "events": 6,
+   "total": 39
+  },
+  {
+   "study": "study-13",
+   "treatment": "individual-counselling",
+   "events": 134,
+   "total": 1031
+  },
+  {
+   "study": "study-13",
+   "treatment": "no-contact",
+   "events": 95,
+   "total": 1107
+  },
+  {
+   "study": "study-14",
+   "treatment": "individual-counselling",
+   "events": 35,
+   "total": 504
+  },
+  {
+   "study": "study-14",
+   "treatment": "no-contact",
+   "events": 15,
+   "total": 187
+  },
+  {
+   "study": "study-15",
+   "treatment": "individual-counselling",
+   "events": 73,
+   "total": 675
+  },
+  {
+   "study": "study-15",
+   "treatment": "no-contact",
+   "events": 78,
+   "total": 584
+  },
+  {
+   "study": "study-16",
+   "treatment": "individual-counselling",
+   "events": 54,
+   "total": 888
+  },
+  {
+   "study": "study-16",
+   "treatment": "no-contact",
+   "events": 69,
+   "total": 1177
+  },
+  {
+   "study": "study-17",
+   "treatment": "individual-counselling",
+   "events": 107,
+   "total": 761
+  },
+  {
+   "study": "study-17",
+   "treatment": "no-contact",
+   "events": 64,
+   "total": 642
+  },
+  {
+   "study": "study-18",
+   "treatment": "individual-counselling",
+   "events": 8,
+   "total": 90
+  },
+  {
+   "study": "study-18",
+   "treatment": "no-contact",
+   "events": 5,
+   "total": 62
+  },
+  {
+   "study": "study-19",
+   "treatment": "individual-counselling",
+   "events": 34,
+   "total": 237
+  },
+  {
+   "study": "study-19",
+   "treatment": "no-contact",
+   "events": 20,
+   "total": 234
+  },
+  {
+   "study": "study-20",
+   "treatment": "group-counselling",
+   "events": 9,
+   "total": 20
+  },
+  {
+   "study": "study-20",
+   "treatment": "no-contact",
+   "events": 0,
+   "total": 20
+  },
+  {
+   "study": "study-21",
+   "treatment": "individual-counselling",
+   "events": 16,
+   "total": 43
+  },
+  {
+   "study": "study-21",
+   "treatment": "self-help",
+   "events": 20,
+   "total": 49
+  },
+  {
+   "study": "study-22",
+   "treatment": "group-counselling",
+   "events": 32,
+   "total": 127
+  },
+  {
+   "study": "study-22",
+   "treatment": "self-help",
+   "events": 7,
+   "total": 66
+  },
+  {
+   "study": "study-23",
+   "treatment": "group-counselling",
+   "events": 20,
+   "total": 74
+  },
+  {
+   "study": "study-23",
+   "treatment": "individual-counselling",
+   "events": 12,
+   "total": 76
+  },
+  {
+   "study": "study-24",
+   "treatment": "group-counselling",
+   "events": 3,
+   "total": 26
+  },
+  {
+   "study": "study-24",
+   "treatment": "individual-counselling",
+   "events": 9,
+   "total": 55
+  }
+ ],
+ "consistency": {
+  "tau": 0.67446638,
+  "effects": {
+   "self-help": {
+    "log_or": 0.3984487,
+    "se": 0.3311044,
+    "lower": -0.250504,
+    "upper": 1.047401
+   },
+   "individual-counselling": {
+    "log_or": 0.7023556,
+    "se": 0.1991095,
+    "lower": 0.3121081,
+    "upper": 1.092603
+   },
+   "group-counselling": {
+    "log_or": 0.8658902,
+    "se": 0.3762928,
+    "lower": 0.1283699,
+    "upper": 1.603411
+   }
+  }
+ },
+ "inconsistency": {
+  "chi2": 5.11,
+  "df": 7,
+  "p_value": 0.6464,
+  "tau": 0.74313772
+ },
+ "sidesplit": [
+  {
+   "treatment": "self-help",
+   "versus": "no-contact",
+   "direct": {
+    "log_or": 0.3266968,
+    "se": 0.4431874
+   },
+   "indirect": {
+    "log_or": 0.5101193,
+    "se": 0.5274799
+   },
+   "difference": {
+    "log_or": -0.1834225,
+    "se": 0.6881715
+   },
+   "p_value": 0.79
+  },
+  {
+   "treatment": "individual-counselling",
+   "versus": "no-contact",
+   "direct": {
+    "log_or": 0.7215198,
+    "se": 0.2132355
+   },
+   "indirect": {
+    "log_or": 0.5736366,
+    "se": 0.6371481
+   },
+   "difference": {
+    "log_or": 0.1478833,
+    "se": 0.6675922
+   },
+   "p_value": 0.825
+  },
+  {
+   "treatment": "group-counselling",
+   "versus": "no-contact",
+   "direct": {
+    "log_or": 0.8201395,
+    "se": 0.7576194
+   },
+   "indirect": {
+    "log_or": 0.8893868,
+    "se": 0.4420005
+   },
+   "difference": {
+    "log_or": -0.0692474,
+    "se": 0.8743754
+   },
+   "p_value": 0.937
+  },
+  {
+   "treatment": "individual-counselling",
+   "versus": "self-help",
+   "direct": {
+    "log_or": -0.0756829,
+    "se": 0.5752542
+   },
+   "indirect": {
+    "log_or": 0.5163241,
+    "se": 0.4300301
+   },
+   "difference": {
+    "log_or": -0.592007,
+    "se": 0.7180019
+   },
+   "p_value": 0.41
+  },
+  {
+   "treatment": "group-counselling",
+   "versus": "self-help",
+   "direct": {
+    "log_or": 0.6231378,
+    "se": 0.5693373
+   },
+   "indirect": {
+    "log_or": 0.2974687,
+    "se": 0.604145
+   },
+   "difference": {
+    "log_or": 0.3256691,
+    "se": 0.8305243
+   },
+   "p_value": 0.695
+  },
+  {
+   "treatment": "group-counselling",
+   "versus": "individual-counselling",
+   "direct": {
+    "log_or": -0.075668,
+    "se": 0.411104
+   },
+   "indirect": {
+    "log_or": 0.8722707,
+    "se": 0.70663
+   },
+   "difference": {
+    "log_or": -0.9479387,
+    "se": 0.8161917
+   },
+   "p_value": 0.245
+  }
+ ]
+}

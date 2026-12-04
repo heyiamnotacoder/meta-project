@@ -8,6 +8,8 @@ from datetime import date
 from meta_project.search._http import Fetch, Throttle, http_post
 from meta_project.search._types import (
     REGISTRY_ID,
+    NoticeKind,
+    PublicationNotice,
     Record,
     RecordKind,
     SearchWindow,
@@ -18,6 +20,12 @@ EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 MAX_RESULTS = 10_000
 """E-utilities returns at most this many ids per search; a bigger window must be split."""
 FETCH_BATCH = 200
+NOTICE_KINDS: Mapping[str, NoticeKind] = {
+    "RetractionIn": "retraction",
+    "PartialRetractionIn": "retraction",
+    "ExpressionOfConcernIn": "expression_of_concern",
+}
+"""PubMed's `CommentsCorrections` link types that point from an article to a notice on it."""
 
 
 class PubMedSource:
@@ -42,6 +50,13 @@ class PubMedSource:
         for start in range(0, len(pmids), FETCH_BATCH):
             records.extend(self._fetch_records(pmids[start : start + FETCH_BATCH]))
         return records
+
+    def publication_notices(self, pmids: Sequence[str]) -> list[PublicationNotice]:
+        notices: list[PublicationNotice] = []
+        for start in range(0, len(pmids), FETCH_BATCH):
+            for article in self._fetch_articles(pmids[start : start + FETCH_BATCH]):
+                notices.extend(parse_notices(article))
+        return notices
 
     def _search_ids(self, query: str, window: SearchWindow) -> list[str]:
         body = self._call(
@@ -69,12 +84,15 @@ class PubMedSource:
         return ids
 
     def _fetch_records(self, pmids: Sequence[str]) -> list[Record]:
+        return [parse_article(article) for article in self._fetch_articles(pmids)]
+
+    def _fetch_articles(self, pmids: Sequence[str]) -> list[ElementTree.Element]:
         body = self._call("efetch.fcgi", {"db": "pubmed", "id": ",".join(pmids), "retmode": "xml"})
         try:
             root = ElementTree.fromstring(body)
         except ElementTree.ParseError as error:
             raise SourceError(f"PubMed efetch returned invalid XML: {error}") from error
-        return [parse_article(article) for article in root.iter("PubmedArticle")]
+        return list(root.iter("PubmedArticle"))
 
     def _call(self, endpoint: str, params: Mapping[str, str]) -> bytes:
         self._throttle.wait()
@@ -118,6 +136,26 @@ def parse_article(article: ElementTree.Element) -> Record:
         registry_ids=tuple(sorted({*banks, *REGISTRY_ID.findall(abstract)})),
         kind=_kind(article),
     )
+
+
+def parse_notices(article: ElementTree.Element) -> list[PublicationNotice]:
+    """The retractions and expressions of concern that PubMed links to this article."""
+    pmid = _text(article.find("MedlineCitation/PMID"))
+    notices = []
+    for link in article.iterfind("MedlineCitation/CommentsCorrectionsList/CommentsCorrections"):
+        kind = NOTICE_KINDS.get(link.get("RefType", ""))
+        if kind is None:
+            continue
+        citation = _text(link.find("RefSource"))
+        notice_pmid = _text(link.find("PMID"))
+        notices.append(
+            PublicationNotice(
+                pmid=pmid,
+                kind=kind,
+                notice=f"{citation} (PMID {notice_pmid})" if notice_pmid else citation,
+            )
+        )
+    return notices
 
 
 def _kind(article: ElementTree.Element) -> RecordKind:

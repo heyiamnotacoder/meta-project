@@ -1,6 +1,7 @@
 """Search hits and the source interface."""
 
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date
 from typing import Literal, Protocol, get_args
@@ -71,4 +72,24 @@ class Record:
 class SearchSource(Protocol):
     def search(self, query: str, window: SearchWindow) -> list[Record]:
         """Every record matching `query` whose search date falls in `window`."""
+        ...
+
+
+NoticeKind = Literal["retraction", "expression_of_concern"]
+
+
+@dataclass(frozen=True)
+class PublicationNotice:
+    """A retraction or expression of concern published about an article."""
+
+    pmid: str
+    """The article the notice is about."""
+    kind: NoticeKind
+    notice: str
+    """The notice's citation, as the source gives it."""
+
+
+class NoticeSource(Protocol):
+    def publication_notices(self, pmids: Sequence[str]) -> list[PublicationNotice]:
+        """Every retraction or expression of concern on the articles `pmids`."""
         ...

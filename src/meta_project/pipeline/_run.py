@@ -9,7 +9,7 @@ from meta_project import search
 from meta_project.evidence import EvidenceStore
 from meta_project.issues import Issue, IssueRef, IssueTracker
 from meta_project.llm import LlmClient, SpendingCapReached
-from meta_project.pipeline._daily_search import daily_search
+from meta_project.pipeline._daily_run import daily_run
 
 FAILURE_TITLE = "Daily run failed"
 
@@ -31,9 +31,12 @@ def run_daily_search(
     sources: Mapping[str, search.SearchSource],
     llm: LlmClient,
     issues: IssueTracker,
+    notices: search.NoticeSource,
     run_url: str | None = None,
 ) -> RunReport:
-    """Search and screen each Living Meta-analysis in turn, one at a time (ADR-0003).
+    """Run each Living Meta-analysis's daily run in turn, one at a time (ADR-0003):
+    the Maintainer's decisions on Escalations, the search and screening, the retraction
+    check, and an issue for each new Escalation (`daily_run`).
 
     Any failure stops only that Living Meta-analysis, and the run goes on. Reaching the
     spending cap stops the whole run. Each kind of problem raises one issue: one listing
@@ -46,9 +49,8 @@ def run_daily_search(
     cap_stop: SpendingCapReached | None = None
     for living_meta_analysis_id in store.living_meta_analysis_ids():
         try:
-            screened[living_meta_analysis_id] = daily_search(
-                store, living_meta_analysis_id, today, sources, llm
-            )
+            run = daily_run(store, living_meta_analysis_id, today, sources, llm, issues, notices)
+            screened[living_meta_analysis_id] = run.screened
         except SpendingCapReached as stop:
             cap_stop = stop
             break

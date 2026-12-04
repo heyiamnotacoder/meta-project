@@ -18,9 +18,11 @@ from meta_project.stats import (
     NotPooledReason,
 )
 
-UnpooledReason = NotPooledReason | NoDataReason
+EscalationReason = Literal["held-for-maintainer", "excluded-by-maintainer"]
+UnpooledReason = NotPooledReason | NoDataReason | EscalationReason
 """Why an Included Study adds nothing to an Outcome's estimates: a reason from `stats`
-(it has data the engine can't pool) or from the evidence (it has no usable data)."""
+(it has data the engine can't pool), from the evidence (it has no usable data), or an
+Escalation (held for the Maintainer, or excluded by them)."""
 
 UNPOOLED_LABELS: dict[UnpooledReason, str] = {
     "not-connected": "Not connected to the network",
@@ -29,6 +31,8 @@ UNPOOLED_LABELS: dict[UnpooledReason, str] = {
     "fewer-than-two-arms": "Fewer than two arms with data",
     "no-events-in-any-arm": "No events (or only events) in every arm",
     "no-events-in-two-arms": "Two arms with no events (or only events)",
+    "held-for-maintainer": "Held for the Maintainer's decision",
+    "excluded-by-maintainer": "Excluded by the Maintainer",
 }
 
 
