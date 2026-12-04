@@ -9,8 +9,9 @@ Every estimate is on the analysis scale, where no effect is 0: the log odds rati
 the difference itself for MD and SMD. Reporting turns it into the scale readers see.
 """
 
+from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Literal
+from typing import Literal, assert_never
 
 Effects = Literal["common", "random"]
 """Common (fixed) effect or random effects model."""
@@ -77,7 +78,7 @@ class ContinuousStudy:
 ContinuousMeasure = Literal["MD", "SMD"]
 """Mean difference (one scale across the network) or standardised mean difference
 (for Outcomes measured on different scales; each style computes it as its Seed's
-software does, ADR-0012)."""
+software does, ADR-0013)."""
 
 
 @dataclass(frozen=True)
@@ -238,3 +239,33 @@ class NetworkFit:
     tau2: float
     diagnostics: Diagnostics
     not_pooled: tuple[NotPooled, ...]
+
+
+@dataclass(frozen=True)
+class StudyEstimate:
+    """One study's own estimate of a comparison, on the analysis scale."""
+
+    study_id: str
+    estimate: float
+    standard_error: float
+
+
+@dataclass(frozen=True)
+class ComparisonEvidence:
+    """What one network estimate (`treatment` vs `versus`) rests on (ADR-0012)."""
+
+    treatment: str
+    versus: str
+    contributions: Mapping[str, float]
+    """Each contributing study's share of the estimate, by study id. The shares sum to 1."""
+    direct: tuple[StudyEstimate, ...]
+    """The studies that compare the two Treatments directly, as `treatment` vs `versus`."""
+
+
+def global_inconsistency_test(fit: NetworkFit) -> GlobalInconsistencyTest | None:
+    """The engine's global inconsistency test, if it has one. A new engine's diagnostics
+    must be added here (the type checker enforces it)."""
+    diagnostics = fit.diagnostics
+    if isinstance(diagnostics, FrequentistDiagnostics):
+        return diagnostics.design_by_treatment
+    assert_never(diagnostics)

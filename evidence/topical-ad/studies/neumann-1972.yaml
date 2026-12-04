@@ -1,0 +1,8 @@
+id: neumann-1972
+label: Neumann 1972
+design: within-participant
+outcomes: {}
+not_extractable:
+  iga-success: 'Numbers could not be read: ''TCS potent'' events are 33% of 63; ''TCS potent (row 410)''
+    left out: a percentage without a denominator: ''59.99 (%)''; ''placebo/vehicle (row 411)'' left out:
+    a percentage without a denominator: ''27.77 (%)''.'

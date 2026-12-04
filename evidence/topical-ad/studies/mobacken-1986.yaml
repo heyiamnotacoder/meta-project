@@ -1,0 +1,27 @@
+id: mobacken-1986
+label: Mobacken 1986
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tcs-moderate
+    events: 27
+    total: 29
+  - treatment: tcs-mild
+    events: 18
+    total: 29
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 158
+rob2:
+  iga-success:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

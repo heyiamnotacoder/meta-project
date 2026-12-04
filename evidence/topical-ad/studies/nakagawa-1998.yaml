@@ -1,0 +1,8 @@
+id: nakagawa-1998
+label: Nakagawa 1998
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: 'Numbers could not be read: ''tacrolimus 0.1% (row 388)'' left out: a percentage without
+    a denominator: ''86.3 (%)''; ''TCS unclassified (row 388)'' left out: a percentage without a denominator:
+    ''35.7 (%)''.'

@@ -1,5 +1,6 @@
 """The evidence state of one Living Meta-analysis, as read from the evidence store."""
 
+import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field, replace
 from datetime import date
@@ -25,7 +26,7 @@ EFFECT_MEASURES: dict[OutcomeKind, tuple[EffectMeasure, ...]] = {
 }
 """The effect measures each kind of Outcome can be analysed with: odds ratios for binary
 Outcomes; for continuous ones, the mean difference when every study uses one scale, or
-the standardised mean difference when they use different scales (ADR-0012)."""
+the standardised mean difference when they use different scales (ADR-0013)."""
 
 
 class EvidenceError(ValueError):
@@ -33,9 +34,31 @@ class EvidenceError(ValueError):
 
 
 @dataclass(frozen=True)
+class TreatmentAddition:
+    """When the pipeline created a Treatment for an eligible drug new to the network."""
+
+    version: str
+    """The version that added it."""
+    study: str
+    """The Included Study whose arm it was created for."""
+
+
+@dataclass(frozen=True)
 class Treatment:
     id: str
     name: str
+    added: TreatmentAddition | None = None
+    """None for a Treatment of the definition (the Seed's); set for one the pipeline
+    created automatically, at the Seed's level of detail (spec #1, story 49)."""
+
+    @property
+    def name_key(self) -> str:
+        """The name with case, spaces and punctuation ignored: "Drug 5mg" is "drug 5 mg"."""
+        return treatment_name_key(self.name)
+
+
+def treatment_name_key(name: str) -> str:
+    return re.sub(r"[\W_]+", "", name.casefold())
 
 
 @dataclass(frozen=True)
@@ -66,6 +89,35 @@ class SearchStrategy:
     """Query text keyed by source name, such as `pubmed`."""
 
 
+Republish = Literal["arm-level", "derived-estimates-only"]
+REPUBLISH: tuple[Republish, ...] = get_args(Republish)
+"""What the site may show from a Seed's data (docs/seed-dataset-audit.md, spec story 36)."""
+
+
+@dataclass(frozen=True)
+class SignOff:
+    """A Maintainer's sign-off: who checked, and when."""
+
+    by: str
+    on: date
+
+
+@dataclass(frozen=True)
+class SeedMetaAnalysis:
+    """The published meta-analysis a Living Meta-analysis was rebuilt from at launch."""
+
+    citation: str
+    doi: str
+    pmid: str
+    data: str
+    """Where the Seed's data was published (a URL)."""
+    last_search: date
+    republish: Republish
+    data_signed_off: SignOff | None = None
+    """Set once the Maintainer has checked the Seed data loaded into the evidence store.
+    Until then the Living Meta-analysis is not published."""
+
+
 @dataclass(frozen=True)
 class LivingMetaAnalysisDefinition:
     """A Living Meta-analysis's definition: what it covers and how it is analysed."""
@@ -87,9 +139,29 @@ class LivingMetaAnalysisDefinition:
     purpose: Purpose = "live"
     """`benchmark` for the made-up Living Meta-analyses the Benchmark runs Dummy Studies
     through. Every other Living Meta-analysis is `live`, and refuses Dummy Studies."""
+    seed: SeedMetaAnalysis | None = None
+    """None for a Living Meta-analysis without a Seed (the Skeleton)."""
+
+    @property
+    def ready_to_publish(self) -> bool:
+        """A Living Meta-analysis built from a Seed goes on the site only once the
+        Maintainer has signed off the Seed data loaded into the evidence store (#9)."""
+        return self.seed is None or self.seed.data_signed_off is not None
 
     def treatment(self, treatment_id: str) -> Treatment:
         return next(t for t in self.treatments if t.id == treatment_id)
+
+    def with_treatments(self, treatments: Iterable[Treatment]) -> "LivingMetaAnalysisDefinition":
+        """The definition with Treatments the pipeline added for drugs new to the network.
+        An id or name already in the network raises `EvidenceError`."""
+        current = list(self.treatments)
+        for treatment in treatments:
+            if treatment.added is None:
+                raise EvidenceError(f"Treatment {treatment.id} was not added by an update")
+            if any(t.id == treatment.id or t.name_key == treatment.name_key for t in current):
+                raise EvidenceError(f"Treatment {treatment.id} ({treatment.name}) already exists")
+            current.append(treatment)
+        return replace(self, treatments=tuple(current))
 
 
 @dataclass(frozen=True)
@@ -137,6 +209,46 @@ class ReportedWithoutData:
     """One sentence for the reader, such as "Only a p-value is reported."."""
 
 
+StudyDesign = Literal["parallel", "within-participant", "crossover", "cluster"]
+STUDY_DESIGNS: tuple[StudyDesign, ...] = get_args(StudyDesign)
+
+RoB2Level = Literal["low", "some-concerns", "high"]
+ROB2_LEVELS: tuple[RoB2Level, ...] = get_args(RoB2Level)
+RoB2Domain = Literal[
+    "randomisation",
+    "period_and_carryover",
+    "deviations_from_intended_interventions",
+    "missing_outcome_data",
+    "measurement_of_the_outcome",
+    "selection_of_the_reported_result",
+]
+"""The RoB 2 domains in the tool's order. Period and carryover is for crossover trials only."""
+ROB2_DOMAINS: tuple[RoB2Domain, ...] = get_args(RoB2Domain)
+
+
+@dataclass(frozen=True)
+class DataSource:
+    """Where one Outcome's numbers in a study came from."""
+
+    file: str
+    """Repository-relative path of the source, e.g. a Seed workbook in `seed-sources/`."""
+    rows: tuple[int, ...]
+    """Spreadsheet rows read (1-based, as the spreadsheet shows them)."""
+    note: str | None = None
+    """How the stored numbers were derived from the source, when not copied as they are."""
+
+
+@dataclass(frozen=True)
+class RoB2Judgement:
+    """A RoB 2 judgement for one study result: overall, and per domain."""
+
+    overall: RoB2Level
+    domains: Mapping[str, RoB2Level]
+    overall_derived: bool = False
+    """True when the source gave only the domains and `overall` was worked out from them by
+    the source's own rule, rather than given."""
+
+
 SourceKind = Literal["registry_results", "abstract"]
 """Where the text an extraction read came from. Full text (#14) adds kinds here."""
 SOURCE_KINDS: tuple[SourceKind, ...] = get_args(SourceKind)
@@ -169,11 +281,17 @@ class IncludedStudy:
     """Outcomes the study reports without usable data, keyed by Outcome id. Never also
     in `outcomes`."""
     pmid: str | None = None
+    """The journal publication's PMID, which the daily retraction check looks up."""
     doi: str | None = None
     registry_ids: tuple[str, ...] = ()
     """Trial registry IDs (such as NCT numbers): one trial's patients are counted once, and a
     new record sharing one with a journal publication is escalated (#17)."""
     report: StudyReport = "journal_publication"
+    design: StudyDesign | None = None
+    sources: Mapping[str, DataSource] = field(default_factory=dict)
+    """Where each Outcome's arm-level data came from, keyed by Outcome id."""
+    rob2: Mapping[str, RoB2Judgement] = field(default_factory=dict)
+    """RoB 2 per Outcome, keyed by Outcome id. Seed studies carry the Seed's judgements."""
     extraction: ExtractionProvenance | None = None
     """None for studies entered by hand, such as a Seed's."""
 
@@ -367,6 +485,8 @@ class EvidenceUpdate:
     note: UpdateNote
     snapshot: Mapping[str, object]
     """The frozen site snapshot of the new version, already checked against the schema."""
+    treatments: tuple[Treatment, ...] = ()
+    """Treatments created by this update for drugs new to the network (ADR-0012)."""
 
 
 @dataclass(frozen=True)
@@ -431,6 +551,10 @@ class EvidenceState:
             for s in self.studies
             if outcome_id in s.reported_without_data
         )
+
+    def with_treatments(self, treatments: Iterable[Treatment]) -> "EvidenceState":
+        """The state after adding Treatments for drugs new to the network (ADR-0012)."""
+        return replace(self, definition=self.definition.with_treatments(treatments))
 
     def with_studies(self, studies: Iterable[IncludedStudy]) -> "EvidenceState":
         """The state after including `studies`, in order, so that no trial's patients are

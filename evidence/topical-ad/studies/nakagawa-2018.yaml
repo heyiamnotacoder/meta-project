@@ -1,0 +1,105 @@
+id: nakagawa-2018
+label: Nakagawa 2018
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: placebo
+    events: 1
+    total: 31
+  - treatment: delgocitinib-0-25pct
+    events: 7
+    total: 69
+  - treatment: delgocitinib-0-5pct
+    events: 7
+    total: 65
+  - treatment: tacrolimus-0-1pct
+    events: 2
+    total: 30
+  clinician-signs-binary:
+  - treatment: placebo
+    events: 3
+    total: 31
+  - treatment: delgocitinib-0-25pct
+    events: 20
+    total: 69
+  - treatment: delgocitinib-0-5pct
+    events: 27
+    total: 65
+  - treatment: tacrolimus-0-1pct
+    events: 15
+    total: 30
+  withdrawals-adverse-events:
+  - treatment: placebo
+    events: 0
+    total: 32
+  - treatment: delgocitinib-0-25pct
+    events: 1
+    total: 69
+  - treatment: delgocitinib-0-5pct
+    events: 1
+    total: 65
+  - treatment: tacrolimus-0-1pct
+    events: 1
+    total: 30
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 165
+    - 166
+    - 167
+    - 168
+    - 169
+    - 170
+    note: 'left out, not Treatments of the network: delgocitinib 1% (row 168), delgocitinib 3% (row 169)'
+  clinician-signs-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_bin.xlsx
+    rows:
+    - 153
+    - 154
+    - 155
+    - 156
+    - 157
+    - 158
+    note: 'left out, not Treatments of the network: delgocitinib 1% (row 156), delgocitinib 3% (row 157)'
+  withdrawals-adverse-events:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Withdrawals.xlsx
+    rows:
+    - 151
+    - 152
+    - 153
+    - 154
+    - 155
+    - 156
+    note: 'left out, not Treatments of the network: delgocitinib 1% (row 154), delgocitinib 3% (row 155)'
+rob2:
+  iga-success:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-binary:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  withdrawals-adverse-events:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

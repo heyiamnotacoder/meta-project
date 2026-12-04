@@ -54,11 +54,14 @@ class PairwiseNetwork:
     not_pooled: tuple[NotPooled, ...]
 
 
-def pairwise(network: Network) -> PairwiseNetwork:
-    """Every poolable study's pairwise contrasts on the network's effect measure."""
+def pairwise(network: Network, *, drop_inestimable: bool = True) -> PairwiseNetwork:
+    """Every poolable study's pairwise contrasts on the network's effect measure. With
+    `drop_inestimable`, binary studies `netmeta` can't estimate (`no_events_rule`) are not
+    pooled; without it, they are kept with their continuity correction."""
     match network:
         case BinaryNetwork():
-            return _pairwise(pooled_network(network, engine_rule=no_events_rule), _odds_ratios)
+            rule = no_events_rule if drop_inestimable else None
+            return _pairwise(pooled_network(network, engine_rule=rule), _odds_ratios)
         case ContinuousNetwork(measure=measure):
             return _pairwise(pooled_network(network), lambda s: _differences(s, measure))
 

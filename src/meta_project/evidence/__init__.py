@@ -18,6 +18,7 @@ from meta_project.evidence._files import (
     read_definition,
     read_state,
     read_version,
+    write_study,
     write_update,
 )
 from meta_project.evidence._ledger import LEDGER_FILE, append_to_ledger
@@ -30,12 +31,14 @@ from meta_project.evidence._types import (
     EXCLUSION_RULES,
     HUMAN_DECISIONS,
     RECORD_KINDS,
+    ROB2_DOMAINS,
     SOURCE_KINDS,
     STUDY_REPORTS,
     TRIAGE_DECISIONS,
     ArmCount,
     ArmData,
     ArmMean,
+    DataSource,
     DateRange,
     EffectMeasure,
     EligibilityDecision,
@@ -58,16 +61,25 @@ from meta_project.evidence._types import (
     Purpose,
     RecordKind,
     ReportedWithoutData,
+    Republish,
     Resolution,
+    RoB2Domain,
+    RoB2Judgement,
+    RoB2Level,
     RuleExclusion,
     ScreenedRecord,
     SearchStrategy,
+    SeedMetaAnalysis,
+    SignOff,
     SourceKind,
+    StudyDesign,
     StudyReport,
     Treatment,
+    TreatmentAddition,
     TriageDecision,
     TriageJudgement,
     UpdateNote,
+    treatment_name_key,
 )
 
 __all__ = [
@@ -79,12 +91,14 @@ __all__ = [
     "EXCLUSION_RULES",
     "HUMAN_DECISIONS",
     "RECORD_KINDS",
+    "ROB2_DOMAINS",
     "SOURCE_KINDS",
     "STUDY_REPORTS",
     "TRIAGE_DECISIONS",
     "ArmCount",
     "ArmData",
     "ArmMean",
+    "DataSource",
     "DateRange",
     "EffectMeasure",
     "EligibilityDecision",
@@ -108,16 +122,25 @@ __all__ = [
     "Purpose",
     "RecordKind",
     "ReportedWithoutData",
+    "Republish",
     "Resolution",
+    "RoB2Domain",
+    "RoB2Judgement",
+    "RoB2Level",
     "RuleExclusion",
     "ScreenedRecord",
     "SearchStrategy",
+    "SeedMetaAnalysis",
+    "SignOff",
     "SourceKind",
+    "StudyDesign",
     "StudyReport",
     "Treatment",
+    "TreatmentAddition",
     "TriageDecision",
     "TriageJudgement",
     "UpdateNote",
+    "treatment_name_key",
 ]
 
 
@@ -142,6 +165,10 @@ class EvidenceStore:
 
     def load(self, living_meta_analysis_id: str) -> EvidenceState:
         return read_state(self._root, living_meta_analysis_id)
+
+    def write_study(self, living_meta_analysis_id: str, study: IncludedStudy) -> Path:
+        """Add or replace one Included Study's file."""
+        return write_study(self._root, living_meta_analysis_id, study)
 
     def append_to_screening_ledger(
         self, living_meta_analysis_id: str, entries: Sequence[LedgerEntry]

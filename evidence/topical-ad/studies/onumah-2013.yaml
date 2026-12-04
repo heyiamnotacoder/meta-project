@@ -1,0 +1,8 @@
+id: onumah-2013
+label: Onumah 2013
+design: parallel
+outcomes: {}
+not_extractable:
+  patient-symptoms-binary: 'Numbers could not be read: ''pimecrolimus 1% (row 188)'' left out: a percentage
+    without a denominator: ''33 (%)''; ''tacrolimus 1% (row 188)'' left out: a percentage without a denominator:
+    ''0 (%)''.'

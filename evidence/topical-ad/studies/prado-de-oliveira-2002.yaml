@@ -1,0 +1,52 @@
+id: prado-de-oliveira-2002
+label: Prado de Oliveira 2002
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tcs-potent
+    events: 10
+    total: 13
+  - treatment: tcs-mild
+    events: 7
+    total: 10
+  skin-thinning:
+  - treatment: tcs-potent
+    events: 4
+    total: 13
+  - treatment: tcs-mild
+    events: 2
+    total: 12
+not_extractable:
+  patient-symptoms-binary: 'Numbers could not be read: ''TCS potent (row 193)'' left out: a percentage
+    without a denominator: ''92.3 (%)''; ''TCS mild (row 193)'' left out: a percentage without a denominator:
+    ''80 (%)''.'
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 208
+  skin-thinning:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 243
+rob2:
+  iga-success:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  skin-thinning:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

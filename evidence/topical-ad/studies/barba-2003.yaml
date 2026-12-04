@@ -1,0 +1,13 @@
+id: barba-2003
+label: Barba 2003
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: 'Numbers could not be read: ''pimecrolimus 1% (row 7)'' left out: a percentage without
+    a denominator: ''53 (%)''; ''placebo/vehicle (row 7)'' left out: a percentage without a denominator:
+    ''23 (%)''.'
+  patient-symptoms-binary: 'Numbers could not be read: ''pimecrolimus 1% (row 7)'' left out: a percentage
+    without a denominator: ''90 (%)''; ''placebo/vehicle (row 7)'' left out: a percentage without a denominator:
+    ''46 (%)''.'
+  pigmentation-changes: 'Numbers could not be read: ''pimecrolimus 1% (row 8)'' left out: a percentage
+    without a denominator: ''2.7 (%)''; ''placebo/vehicle (row 8)'' left out: not a count: ''not stated''.'

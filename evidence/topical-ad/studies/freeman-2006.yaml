@@ -1,0 +1,7 @@
+id: freeman-2006
+label: Freeman 2006
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: 'Numbers could not be read: ''TCS potent (row 27)'' left out: empty; ''placebo/vehicle
+    (row 27)'' left out: empty.'

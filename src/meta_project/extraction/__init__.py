@@ -21,7 +21,9 @@ from meta_project.extraction._design_rules import (
     ReportedArm,
     ReportedOutcome,
     StudyDesign,
+    WithinParticipantDesign,
     apply_design_rules,
+    describe,
 )
 from meta_project.extraction._extract import (
     PIPELINE_VERSION,
@@ -29,9 +31,11 @@ from meta_project.extraction._extract import (
     ExtractionVersion,
     extract,
 )
+from meta_project.extraction._prompts import NEW_TREATMENT
 
 __all__ = [
     "DEFAULT_ICC",
+    "NEW_TREATMENT",
     "PIPELINE_VERSION",
     "Adjustment",
     "AppliedDesign",
@@ -47,6 +51,8 @@ __all__ = [
     "ReportedArm",
     "ReportedOutcome",
     "StudyDesign",
+    "WithinParticipantDesign",
     "apply_design_rules",
+    "describe",
     "extract",
 ]

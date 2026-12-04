@@ -1,0 +1,13 @@
+id: kang-1998
+label: Kang 1998
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: 'Numbers could not be read: ''tacrolimus 0.3% (row 294)'' left out: a percentage without
+    a denominator: ''86 (%)''; ''tacrolimus 0.1% (row 295)'' left out: a percentage without a denominator:
+    ''100 (%)''; ''tacrolimus 0.03% (row 296)'' left out: a percentage without a denominator: ''0 (%)'';
+    ''placebo/vehicle (row 297)'' left out: a percentage without a denominator: ''0 (%)''.'
+  application-site-reactions: 'Numbers could not be read: ''tacrolimus 0.3% (row 361)'' left out: not
+    a count: ''see narrative''; ''tacrolimus 0.1% (row 362)'' left out: not a count: ''see narrative'';
+    ''tacrolimus 0.03% (row 363)'' left out: not a count: ''see narrative''; ''placebo/vehicle (row 364)''
+    left out: not a count: ''see narrative''.'

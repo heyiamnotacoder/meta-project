@@ -1,0 +1,8 @@
+id: levy-2005
+label: Levy 2005
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: 'Numbers could not be read: ''tacrolimus 0.01% (row 370)'' left out: a percentage without
+    a denominator: ''27.7 (%)''; ''tacrolimus 0.03% (row 371)'' left out: a percentage without a denominator:
+    ''37.8 (%)''; ''placebo/vehicle (row 372)'' left out: a percentage without a denominator: ''22 (%)''.'

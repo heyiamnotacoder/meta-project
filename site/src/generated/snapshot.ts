@@ -1,6 +1,12 @@
 /* Generated from schema/snapshot.schema.json by scripts/generate-types.mjs. Do not edit. */
 
 /**
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "RobLevel".
+ */
+export type RobLevel = "low" | "some-concerns" | "high";
+
+/**
  * Everything the site shows, produced by `reporting`. The site reads nothing else.
  */
 export interface SiteSnapshot {
@@ -69,6 +75,14 @@ export interface Outcome {
    * Included Studies that report this Outcome but add nothing to its estimates, with the reason.
    */
   notPooled: NotPooledStudy[];
+  /**
+   * Each comparison of the pooled network once (the later Treatment vs the earlier, reference first), rated by fixed CINeMA rules (ADR-0012). Empty while nothing is estimated. Optional so that versions frozen before certainty was shown stay valid (ADR-0011); the pipeline always writes it.
+   */
+  certainty?: ComparisonCertainty[];
+  /**
+   * RoB 2 of each study with data for this Outcome. Optional so that versions frozen before RoB was shown stay valid (ADR-0011); the pipeline always writes it.
+   */
+  riskOfBias?: StudyRob[];
 }
 /**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
@@ -210,6 +224,65 @@ export interface NotPooledStudy {
 export interface Study {
   id: string;
   label: string;
+}
+/**
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "ComparisonCertainty".
+ */
+export interface ComparisonCertainty {
+  treatment: string;
+  versus: string;
+  /**
+   * Null when a study the estimate rests on has no RoB judgement yet.
+   */
+  level: "high" | "moderate" | "low" | "very-low" | null;
+  domains: {
+    withinStudyBias: DomainRating;
+    reportingBias: DomainRating;
+    imprecision: DomainRating;
+    heterogeneity: DomainRating;
+    incoherence: DomainRating;
+  };
+}
+/**
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "DomainRating".
+ */
+export interface DomainRating {
+  concern: "no-concerns" | "some-concerns" | "major-concerns" | "not-assessed";
+  reason: string;
+}
+/**
+ * One study's RoB 2 judgement for this Outcome. A Seed study keeps the Seed's own judgement; a study the pipeline included was judged by the Pipeline Version named.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "StudyRob".
+ */
+export interface StudyRob {
+  study: Study;
+  /**
+   * Null until the study has been assessed for this Outcome.
+   */
+  overall: "low" | "some-concerns" | "high" | null;
+  /**
+   * True when the source gave only the domains and the overall judgement was worked out from them by the source's own rule.
+   */
+  overallDerived: boolean;
+  /**
+   * In the tool's order. Period and carryover appears for crossover trials only.
+   */
+  domains: {
+    domain:
+      | "randomisation"
+      | "period_and_carryover"
+      | "deviations_from_intended_interventions"
+      | "missing_outcome_data"
+      | "measurement_of_the_outcome"
+      | "selection_of_the_reported_result";
+    level: RobLevel;
+  }[];
+  assessedBy: "seed" | "pipeline";
+  pipelineVersion: string | null;
 }
 /**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema

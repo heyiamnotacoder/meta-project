@@ -15,11 +15,11 @@ A network meta-analysis of many treatments for one condition, kept current by a 
 _Avoid_: meta project (for a single topic), living review, topic
 
 **Outcome**:
-One endpoint inside a Living Meta-analysis, with its own treatment network and pooled estimates. Binary (events per arm, pooled as odds ratios) or continuous (mean, SD and n per arm, pooled as a mean difference, or a standardised mean difference when trials use different scales) (ADR-0012).
+One endpoint inside a Living Meta-analysis, with its own treatment network and pooled estimates. Binary (events per arm, pooled as odds ratios) or continuous (mean, SD and n per arm, pooled as a mean difference, or a standardised mean difference when trials use different scales) (ADR-0013).
 _Avoid_: endpoint (in prose), result
 
 **Effect measure**:
-How an Outcome compares two Treatments: the odds ratio (OR) for a binary Outcome; the mean difference (MD) or standardised mean difference (SMD) for a continuous one. The statistics work on its analysis scale, where no effect is 0 (the log odds ratio, or the difference itself); the site shows odds ratios as ratios (ADR-0012).
+How an Outcome compares two Treatments: the odds ratio (OR) for a binary Outcome; the mean difference (MD) or standardised mean difference (SMD) for a continuous one. The statistics work on its analysis scale, where no effect is 0 (the log odds ratio, or the difference itself); the site shows odds ratios as ratios (ADR-0013).
 _Avoid_: effect size (for the measure itself), metric
 
 **Treatment**:
@@ -56,7 +56,7 @@ An Included Study that reports an Outcome but adds nothing to its pooled estimat
 _Avoid_: excluded (it is still an Included Study), dropped
 
 **Design Rule**:
-A Cochrane Handbook rule that turns a multi-arm, crossover or cluster trial's reported arms into data that counts no patient twice: arms on one Treatment combined, a crossover trial's first-period data, a cluster trial divided by its design effect (ADR-0006).
+A Cochrane Handbook rule that turns a multi-arm, crossover, cluster or split-body trial's reported arms into data that counts no patient twice: arms on one Treatment combined, a crossover trial's first-period data, a cluster trial divided by its design effect, a split-body (within-participant) trial divided by the design effect of a pair, 1 + ICC (ADR-0006).
 _Avoid_: design adjustment, unit-of-analysis fix
 
 **Unusable Design**:
@@ -66,6 +66,14 @@ _Avoid_: invalid design, excluded design
 **Registry Result**:
 Trial results posted on a trial registry (e.g. ClinicalTrials.gov) before any journal publication. It counts as evidence and is replaced by the journal publication, matched on registry ID, once that appears. Preprints are never evidence.
 _Avoid_: unpublished data, grey literature
+
+**RoB Judgement**:
+An Included Study's RoB 2 judgement for one Outcome: overall and for each domain. A Seed study keeps the Seed's own judgements; a study the pipeline includes is judged by Opus when its data is extracted, under that extraction's Pipeline Version.
+_Avoid_: quality score, bias rating
+
+**Certainty**:
+How far to trust one comparison's estimate: high, moderate, low or very low. It is worked out by fixed rules, never by a model, from five CINeMA domains: within-study bias (the RoB Judgements, weighted by how much each study contributes), reporting bias (small-study effects, with 10 or more direct studies), imprecision, heterogeneity and incoherence.
+_Avoid_: confidence (alone), quality of evidence, GRADE rating
 
 **Skeleton Living Meta-analysis**:
 A made-up Living Meta-analysis (fictional Treatments and trials) that exercises every layer end to end, from the evidence store to the site. It has no Seed, so it is exempt from Seed Reproduction, and it is taken off the site before the pilots go live. Its fictional trials are not Dummy Studies: they test the plumbing, not one decision.
