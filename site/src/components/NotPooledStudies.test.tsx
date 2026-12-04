@@ -62,6 +62,7 @@ describe("OutcomeSection", () => {
       league: [],
       ranking: null,
       notPooled: notPooled.slice(0, 1),
+      certainty: [],
     };
 
     render(<OutcomeSection outcome={outcome} headingId="itch" />);

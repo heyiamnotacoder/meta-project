@@ -20,11 +20,11 @@ from meta_project.evidence import (
 from meta_project.reporting._outcome import (
     OutcomeAnalysis,
     OutcomeJson,
-    StudyJson,
     TreatmentJson,
     outcome_json,
 )
 from meta_project.reporting._prisma import ScreeningJson, screening_summary
+from meta_project.reporting._study_json import StudyJson
 
 # The schema lives at the repository root because the site's TypeScript types are
 # generated from the same file (spec #1, "Contracts"). The pipeline always runs from a

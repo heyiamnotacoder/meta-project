@@ -8,11 +8,12 @@ Both fill the same `NetworkFit`. With common effects they give the same estimate
 differ in τ², in which studies they can pool, and in how they check consistency.
 """
 
+from meta_project.stats._frequentist._contributions import comparison_evidence
 from meta_project.stats._frequentist._netmeta import fit_netmeta
 from meta_project.stats._frequentist._stata import fit_stata_reml
 from meta_project.stats._types import BinaryNetwork, FrequentistModel, NetworkFit
 
-__all__ = ["fit_frequentist"]
+__all__ = ["comparison_evidence", "fit_frequentist"]
 
 
 def fit_frequentist(network: BinaryNetwork, model: FrequentistModel) -> NetworkFit:

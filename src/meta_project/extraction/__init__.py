@@ -31,9 +31,11 @@ from meta_project.extraction._extract import (
     ExtractionVersion,
     extract,
 )
+from meta_project.extraction._prompts import NEW_TREATMENT
 
 __all__ = [
     "DEFAULT_ICC",
+    "NEW_TREATMENT",
     "PIPELINE_VERSION",
     "Adjustment",
     "AppliedDesign",

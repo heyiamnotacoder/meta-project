@@ -1,5 +1,8 @@
-"""One eligible record's source text -> one Included Study, with its provenance."""
+"""One eligible record's source text -> one Included Study, with its provenance, and a new
+Treatment for each eligible drug not yet in the network. The design rules (ADR-0006) turn
+the arms the study reports into the arms it is analysed with."""
 
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
@@ -7,11 +10,14 @@ from typing import Any
 
 from meta_project.evidence import (
     STUDY_DESIGNS,
+    ArmCount,
     ExtractionProvenance,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
     ReportedWithoutData,
     ScreenedRecord,
+    Treatment,
+    treatment_name_key,
 )
 from meta_project.evidence import StudyDesign as DesignKind
 from meta_project.extraction import _prompts
@@ -49,8 +55,11 @@ PIPELINE_VERSION = ExtractionVersion(prompt_set=_prompts.PROMPT_SET, model="clau
 @dataclass(frozen=True)
 class Extraction:
     study: IncludedStudy
+    new_treatments: tuple[Treatment, ...]
+    """Eligible drugs not yet in the network, at its level of detail, that `study`'s arms
+    use. The caller adds them to the network with the study (ADR-0012)."""
     unmapped_arms: tuple[str, ...]
-    """Arms the model could not map to a Treatment, as the source names them."""
+    """Arms on drugs that don't meet the eligibility rule, as the source names them."""
 
 
 def extract(
@@ -62,9 +71,13 @@ def extract(
 ) -> Extraction:
     """Extract `record`'s arm-level data from `source`, then apply the design rules.
 
-    The study enters the Outcomes it reports usable arms for; an Outcome its design makes
-    unusable is kept as reported without data. Raises `LlmError` when the model declines
-    or gives no usable answer, so nothing is included from it.
+    The study enters only the Outcomes with at least two analysable arms; one its design
+    makes unusable is recorded as reported without data, with the reason. Outcomes the source
+    reports without usable numbers are recorded as "reported, data not extractable". An
+    arm on an eligible drug new to the network gets a new Treatment, named by the model at
+    the network's level of detail; one whose name matches a Treatment already there maps
+    to it. Raises `LlmError` when the model declines or gives no usable answer, so nothing
+    is included from it.
     """
     version = PIPELINE_VERSION
     reply = llm.complete_json(
@@ -81,25 +94,32 @@ def extract(
     raw_outcomes = data.get("outcomes")
     if not isinstance(raw_outcomes, list):
         raise LlmError(f"{record.id}: the extraction has no list of outcomes")
-    treatment_ids = {t.id for t in definition.treatments}
+    kind, design = _design(data.get("design"), record.id)
+    treatments = _TreatmentMap(definition.treatments)
     reported: dict[str, ReportedOutcome] = {}
+    unusable: dict[str, ReportedWithoutData] = {}
     for outcome in definition.outcomes:  # definition order, the first answer for each
         raw = next((o for o in raw_outcomes if _get(o, "outcome") == outcome.id), None)
-        parsed = None if raw is None else _reported_outcome(raw, treatment_ids)
-        if parsed is not None:
+        parsed = None if raw is None else _reported_outcome(raw, treatments)
+        if isinstance(parsed, ReportedWithoutData):
+            unusable[outcome.id] = parsed
+        elif parsed is not None:
             reported[outcome.id] = parsed
-    kind, design = _design(data.get("design"), record.id)
     applied = apply_design_rules(design, reported)
+    outcomes = {o: arms for o, arms in applied.outcomes.items() if len(arms) >= 2}
+    unusable |= {
+        o: ReportedWithoutData("unusable-design", reason) for o, reason in applied.unusable.items()
+    }
     label = data.get("study_label")
     unmapped = data.get("unmapped_arms")
     return Extraction(
         study=IncludedStudy(
             id=record.id.replace(":", "-"),
             label=label.strip() if isinstance(label, str) and label.strip() else record.title,
-            outcomes=applied.outcomes,
+            outcomes=outcomes,
             reported_without_data={
-                outcome_id: ReportedWithoutData("unusable-design", reason)
-                for outcome_id, reason in applied.unusable.items()
+                **_without_numbers(data.get("reported_without_numbers"), definition, outcomes),
+                **unusable,
             },
             pmid=record.pmid,
             doi=record.doi,
@@ -114,13 +134,73 @@ def extract(
                 pipeline_version=version.label,
                 model=reply.model,
                 notes={
-                    outcome_id: _sentence("; ".join(describe(a) for a in adjustments))
-                    for outcome_id, adjustments in applied.adjustments.items()
+                    o: _sentence("; ".join(describe(a) for a in adjustments))
+                    for o, adjustments in applied.adjustments.items()
+                    if o in outcomes
                 },
             ),
         ),
+        new_treatments=treatments.used_new(outcomes),
         unmapped_arms=tuple(str(a) for a in unmapped) if isinstance(unmapped, list) else (),
     )
+
+
+class _TreatmentMap:
+    """The model's arm labels -> Treatment ids, creating a Treatment for a new drug."""
+
+    def __init__(self, existing: Sequence[Treatment]) -> None:
+        self._ids = {t.id for t in existing}
+        self._by_name = {t.name_key: t.id for t in existing}
+        self._new: dict[str, Treatment] = {}
+
+    def resolve(self, treatment: object, new_name: object) -> str | None:
+        """The Treatment id of one arm, or None when it is outside the network."""
+        if treatment in self._ids:
+            return str(treatment)
+        if treatment != _prompts.NEW_TREATMENT or not isinstance(new_name, str):
+            return None
+        name = " ".join(new_name.split())
+        if not name:
+            return None
+        if (known := self._by_name.get(treatment_name_key(name))) is not None:
+            return known
+        new = Treatment(id=self._free_id(name), name=name)
+        self._new[new.id] = new
+        self._ids.add(new.id)
+        self._by_name[new.name_key] = new.id
+        return new.id
+
+    def used_new(self, outcomes: Mapping[str, tuple[ArmCount, ...]]) -> tuple[Treatment, ...]:
+        """The new Treatments that an arm kept in `outcomes` uses, in order of creation."""
+        used = {arm.treatment for arms in outcomes.values() for arm in arms}
+        return tuple(t for t in self._new.values() if t.id in used)
+
+    def _free_id(self, name: str) -> str:
+        base = re.sub(r"[^a-z0-9]+", "-", name.casefold()).strip("-") or "treatment"
+        candidate, n = base, 1
+        while candidate in self._ids:
+            n += 1
+            candidate = f"{base}-{n}"
+        return candidate
+
+
+def _without_numbers(
+    raw: object,
+    definition: LivingMetaAnalysisDefinition,
+    with_data: Mapping[str, tuple[ArmCount, ...]],
+) -> dict[str, ReportedWithoutData]:
+    """Outcomes reported without usable numbers. An Outcome that has data is never one."""
+    outcome_ids = {o.id for o in definition.outcomes}
+    without: dict[str, ReportedWithoutData] = {}
+    for item in raw if isinstance(raw, list) else ():
+        outcome, why = _get(item, "outcome"), _get(item, "why")
+        if outcome in outcome_ids and outcome not in with_data and outcome not in without:
+            detail = why.strip() if isinstance(why, str) and why.strip() else _NO_DETAIL
+            without[str(outcome)] = ReportedWithoutData("data-not-extractable", detail)
+    return without
+
+
+_NO_DETAIL = "The source reports it without numbers that can be used."
 
 
 def _design(raw: object, record_id: str) -> tuple[DesignKind, StudyDesign]:
@@ -149,15 +229,18 @@ def _design(raw: object, record_id: str) -> tuple[DesignKind, StudyDesign]:
     )
 
 
-def _reported_outcome(raw: object, treatment_ids: set[str]) -> ReportedOutcome | None:
-    """One Outcome as the model reports it, or None when its numbers are impossible."""
-    arms = _reported_arms(_get(raw, "arms"), treatment_ids)
+def _reported_outcome(
+    raw: object, treatments: _TreatmentMap
+) -> ReportedOutcome | ReportedWithoutData | None:
+    """One Outcome as the source reports it; "data not extractable" when its numbers
+    can't be used; None when it has no list of arms."""
+    arms = _reported_arms(_get(raw, "arms"), treatments)
+    if arms is None or isinstance(arms, ReportedWithoutData):
+        return arms
     first_period = _get(raw, "first_period_arms")
-    first_period_arms = (
-        None if first_period is None else _reported_arms(first_period, treatment_ids)
-    )
-    if arms is None or (first_period is not None and first_period_arms is None):
-        return None
+    first_period_arms = None if first_period is None else _reported_arms(first_period, treatments)
+    if isinstance(first_period_arms, ReportedWithoutData):
+        return first_period_arms
     return ReportedOutcome(
         arms=arms,
         first_period_arms=first_period_arms,
@@ -166,46 +249,48 @@ def _reported_outcome(raw: object, treatment_ids: set[str]) -> ReportedOutcome |
     )
 
 
-def _reported_arms(raw_arms: object, treatment_ids: set[str]) -> tuple[ReportedArm, ...] | None:
-    """The arms as reported, or None when a count is impossible, which leaves the Outcome
-    out rather than guessing. An arm on an unknown Treatment is outside the network."""
+def _reported_arms(
+    raw_arms: object, treatments: _TreatmentMap
+) -> tuple[ReportedArm, ...] | ReportedWithoutData | None:
+    """Every arm as reported, in the network or not (the design rules combine and drop
+    them); "data not extractable" when a count in the network is impossible, rather than
+    guessing. An arm outside the network is never analysed, so its counts cost nothing."""
     if not isinstance(raw_arms, Sequence) or isinstance(raw_arms, str):
         return None
     arms: list[ReportedArm] = []
     for raw in raw_arms:
-        treatment, events, total = _get(raw, "treatment"), _get(raw, "events"), _get(raw, "total")
-        in_network = treatment in treatment_ids
+        treatment = treatments.resolve(_get(raw, "treatment"), _get(raw, "new_treatment_name"))
+        events, total = _get(raw, "events"), _get(raw, "total")
         try:
-            if not (isinstance(events, int) and isinstance(total, int)) or total == 0:
+            if not (isinstance(events, int) and isinstance(total, int)) or total <= 0:
                 raise ValueError("counts are not whole numbers of participants")
             arms.append(
-                ReportedArm(
-                    label=_arm_label(raw, treatment),
-                    treatment=treatment if in_network else None,
-                    events=events,
-                    total=total,
-                )
+                ReportedArm(_arm_label(raw, treatment), treatment, events=events, total=total)
             )
         except ValueError:
-            if in_network:
-                return None
-            # An arm outside the network is never analysed: its numbers cost nothing.
+            if treatment is not None:
+                return _UNUSABLE_NUMBERS
     return tuple(arms)
 
 
-def _arm_label(raw: object, treatment: object) -> str:
+def _arm_label(raw: object, treatment: str | None) -> str:
     for name in (_get(raw, "arm"), treatment):
         if isinstance(name, str) and name.strip():
             return name.strip()
     return "unnamed arm"
 
 
+def _number(value: object) -> float | None:
+    return float(value) if isinstance(value, int | float) and not isinstance(value, bool) else None
+
+
 def _sentence(text: str) -> str:
     return f"{text[:1].upper()}{text[1:]}."
 
 
-def _number(value: object) -> float | None:
-    return float(value) if isinstance(value, int | float) and not isinstance(value, bool) else None
+_UNUSABLE_NUMBERS = ReportedWithoutData(
+    "data-not-extractable", "The numbers reported for its arms are incomplete or inconsistent."
+)
 
 
 def _get(value: object, key: str) -> Any:
