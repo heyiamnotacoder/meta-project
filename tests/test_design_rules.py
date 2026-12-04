@@ -15,6 +15,7 @@ from meta_project.extraction import (
     ParallelDesign,
     ReportedArm,
     ReportedOutcome,
+    WithinParticipantDesign,
     apply_design_rules,
 )
 
@@ -190,3 +191,22 @@ def test_the_default_icc_must_be_a_correlation() -> None:
 def test_an_arm_cannot_report_more_events_than_participants() -> None:
     with pytest.raises(ValueError, match="events"):
         arm("drug", "a", 11, 10)
+
+
+def test_within_participant_trial_is_shrunk_by_the_design_effect_of_a_pair() -> None:
+    # Split-body: each participant gives two sides, so m = 2 and the design effect is
+    # 1 + ICC. Cochrane Lax 2024 (ICC 0.5): Asada 1987's 41/92 and 35/92 sides are
+    # 27/61 and 23/61 in its own analysis file.
+    applied = apply_design_rules(
+        WithinParticipantDesign(icc=0.5),
+        {
+            "signs": ReportedOutcome(
+                arms=(arm("suprofen", "s", 41, 92), arm("ufenamate", "u", 35, 92))
+            )
+        },
+    )
+
+    assert applied.outcomes == {"signs": (ArmCount("s", 27, 61), ArmCount("u", 23, 61))}
+    assert applied.adjustments["signs"] == (
+        DesignEffect(value=1.5, mean_cluster_size=2, icc=0.5, icc_reported=False),
+    )

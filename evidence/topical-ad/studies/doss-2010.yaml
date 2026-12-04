@@ -1,0 +1,34 @@
+id: doss-2010
+label: Doss 2010
+design: parallel
+outcomes:
+  application-site-reactions:
+  - treatment: tacrolimus-0-03pct
+    events: 18
+    total: 237
+  - treatment: tcs-potent
+    events: 6
+    total: 239
+not_extractable:
+  iga-success: 'Numbers could not be read: ''tacrolimus 0.03% (row 107)'' left out: a percentage without
+    a denominator: ''21.31 (%)''; ''TCS potent (row 107)'' left out: a percentage without a denominator:
+    ''26.3 (%)''.'
+  clinician-signs-binary: 'Numbers could not be read: ''tacrolimus 0.03% (row 97)'' left out: a percentage
+    without a denominator: ''84.3 (%)''; ''TCS potent (row 97)'' left out: a percentage without a denominator:
+    ''89.5 (%)''.'
+sources:
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 139
+rob2:
+  application-site-reactions:
+    overall: some-concerns
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

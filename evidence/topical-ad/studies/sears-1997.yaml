@@ -1,0 +1,87 @@
+id: sears-1997
+label: Sears 1997
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tcs-moderate
+    events: 73
+    total: 106
+  - treatment: placebo
+    events: 16
+    total: 62
+  patient-symptoms-binary:
+  - treatment: tcs-moderate
+    events: 73
+    total: 106
+  - treatment: placebo
+    events: 20
+    total: 62
+  application-site-reactions:
+  - treatment: tcs-moderate
+    events: 2
+    total: 121
+  - treatment: placebo
+    events: 3
+    total: 73
+  withdrawals-adverse-events:
+  - treatment: tcs-moderate
+    events: 2
+    total: 121
+  - treatment: placebo
+    events: 0
+    total: 73
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 69
+  patient-symptoms-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_bin.xlsx
+    rows:
+    - 68
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 77
+    note: '''TCS moderate'' events are 2% of 121; ''placebo/vehicle'' events are 4% of 73'
+  withdrawals-adverse-events:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Withdrawals.xlsx
+    rows:
+    - 67
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: some-concerns
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-binary:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: some-concerns
+      selection_of_the_reported_result: some-concerns
+  application-site-reactions:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: some-concerns
+      selection_of_the_reported_result: some-concerns
+  withdrawals-adverse-events:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: some-concerns
+      selection_of_the_reported_result: some-concerns

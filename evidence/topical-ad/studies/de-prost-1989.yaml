@@ -1,0 +1,7 @@
+id: de-prost-1989
+label: de Prost 1989
+design: within-participant
+outcomes: {}
+not_extractable:
+  withdrawals-adverse-events: 'Numbers could not be read: ''cyclosporin A 10% (row 19)'' left out: not
+    a count: ''see narrative''; ''placebo/vehicle (row 19)'' left out: empty.'

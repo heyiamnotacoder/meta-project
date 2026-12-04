@@ -1,0 +1,52 @@
+id: innocenti-1977
+label: Innocenti 1977
+design: within-participant
+outcomes:
+  iga-success:
+  - treatment: tcs-potent
+    events: 1
+    total: 2
+  - treatment: tcs-moderate
+    events: 0
+    total: 2
+  skin-thinning:
+  - treatment: tcs-potent
+    events: 0
+    total: 2
+  - treatment: tcs-moderate
+    events: 0
+    total: 2
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 129
+    note: events and participants divided by the design effect 1.5 (assumed ICC 0.5)
+  skin-thinning:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 164
+    note: events and participants divided by the design effect 1.5 (assumed ICC 0.5)
+rob2:
+  iga-success:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  skin-thinning:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

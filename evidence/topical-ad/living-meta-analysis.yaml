@@ -1,0 +1,128 @@
+# The topical atopic dermatitis pilot, rebuilt from its Seed (#9): Cochrane, Lax 2024.
+# Treatments are the Seed's 54 NMA nodes with the Seed's own names ("Interventions
+# included in NMA.xlsx"): drug + concentration, topical steroids grouped by potency, and
+# one placebo/vehicle node. Seed loading matches workbook arms to Treatments by name.
+# Study files under studies/ were loaded from the Seed's OSF workbooks by
+# `meta-project seed-load topical-ad`; the Seed's data may not be republished
+# (docs/seed-dataset-audit.md), so the site shows only derived estimates and citations.
+# No `search` block yet: daily updates start at go-live (#23).
+id: topical-ad
+title: Topical anti-inflammatory treatments for atopic eczema
+condition: Atopic eczema (atopic dermatitis)
+framework: frequentist
+model:
+  effects: random
+  style: stata-reml  # the Seed ran Stata network/mvmeta (REML); Seed Reproduction needs the same
+eligibility_rule: >
+  Randomised controlled trials (parallel-group, within-participant, crossover or
+  cluster-randomised) in people of any age with a clinical diagnosis of atopic eczema,
+  comparing a topical anti-inflammatory treatment used once or twice daily for at least
+  one week (topical corticosteroids, alone or with an antimicrobial or salicylic acid;
+  topical calcineurin inhibitors; topical PDE-4 inhibitors; topical JAK inhibitors; aryl
+  hydrocarbon receptor activators; other topical anti-inflammatory agents) with another
+  such treatment, placebo, vehicle, emollient or no treatment. Excluded: clinically
+  infected eczema and other forms of eczema, unless atopic eczema data are reported
+  separately; systemic treatments; historical treatments no longer used; preprints.
+reference_treatment: placebo
+seed:
+  citation: >
+    Lax SJ, Van Vogt E, Candy B, Steele L, Reynolds C, Stuart B, Parker R, Axon E,
+    Roberts A, Doyle M, Chu DK, Futamura M, Santer M, Williams HC, Cro S, Drucker AM,
+    Boyle RJ. Topical anti-inflammatory treatments for eczema: network meta-analysis.
+    Cochrane Database of Systematic Reviews 2024, Issue 8. Art. No.: CD015064.
+  doi: 10.1002/14651858.CD015064.pub2
+  pmid: "39105474"
+  data: https://doi.org/10.17605/OSF.IO/6UJGA
+  last_search: 2023-06-29
+  republish: derived-estimates-only
+treatments:
+  - {id: placebo, name: "placebo/vehicle"}
+  - {id: ruxolitinib-1-5pct, name: "ruxolitinib 1.5%"}
+  - {id: crisaborole-2pct, name: "crisaborole 2%"}
+  - {id: tacrolimus-0-1pct, name: "tacrolimus 0.1%"}
+  - {id: pimecrolimus-1pct, name: "pimecrolimus 1%"}
+  - {id: tacrolimus-0-03pct, name: "tacrolimus 0.03%"}
+  - {id: tacrolimus-0-03pct-or-0-1pct, name: "tacrolimus 0.03% or 0.1%"}
+  - {id: tcs-mild, name: "TCS mild"}
+  - {id: tcs-potent, name: "TCS potent"}
+  - {id: tcs-moderate, name: "TCS moderate"}
+  - {id: tcs-very-potent, name: "TCS very potent"}
+  - {id: tcs-na, name: "TCS NA"}
+  - {id: tcs-mild-to-potent, name: "TCS mild to potent"}
+  - {id: tcs-mild-or-moderate, name: "TCS mild/moderate"}
+  - {id: delgocitinib-0-25pct, name: "delgocitinib 0.25%"}
+  - {id: delgocitinib-0-5pct, name: "delgocitinib 0.5%"}
+  - {id: difamilast-1pct, name: "difamilast 1%"}
+  - {id: difamilast-0-3pct, name: "difamilast 0.3%"}
+  - {id: roflumilast-0-15pct, name: "roflumilast 0.15%"}
+  - {id: tapinarof-1pct, name: "tapinarof 1%"}
+  - {id: tacrolimus-0-1pct-with-tcs-potent, name: "tacrolimus 0.1% with TCS potent"}
+  - {id: azathioprine-4pct-and-tcs-potent, name: "azathioprine 4% and TCS potent"}
+  - {id: pimecrolimus-1pct-with-tcs-potent, name: "pimecrolimus 1% with TCS potent"}
+  - {id: tacrolimus-0-03pct-with-tcs-moderate, name: "tacrolimus 0.03% with TCS moderate"}
+  - {id: tacrolimus-0-1pct-with-tcs-moderate, name: "tacrolimus 0.1% with TCS moderate"}
+  - {id: tofacitinib-2pct, name: "tofacitinib 2%"}
+  - {id: brepocitinib-1pct, name: "brepocitinib 1%"}
+  - {id: ufenamate-5pct, name: "ufenamate 5%"}
+  - {id: suprofen-1pct, name: "suprofen 1%"}
+  - {id: bendazac-3pct, name: "bendazac 3%"}
+  - {id: mapracorat-0-3pct, name: "mapracorat 0.3%"}
+  - {id: mapracorat-0-1pct, name: "mapracorat 0.1%"}
+  - {id: mapracorat-1pct, name: "mapracorat 1%"}
+  - {id: sb414-2pct, name: "SB414 2%"}
+  - {id: sb414-6pct, name: "SB414 6%"}
+  - {id: ds107-5pct, name: "DS107 5%"}
+  - {id: ds107-1pct, name: "DS107 1%"}
+  - {id: arsanilic-acid-4pct, name: "arsanilic acid 4%"}
+  - {id: arsanilic-acid-2pct, name: "arsanilic acid 2%"}
+  - {id: ct-327, name: "CT 327"}
+  - {id: mrx-6-2pct, name: "MRX-6 2%"}
+  - {id: hy209-0-3pct, name: "HY209 0.3%"}
+  - {id: hy209-0-5pct, name: "HY209 0.5%"}
+  - {id: ur-1505-1pct, name: "UR-1505 1%"}
+  - {id: leo29102-0-3pct, name: "LEO29102 0.3%"}
+  - {id: leo29102-1pct, name: "LEO29102 1%"}
+  - {id: leo29102-0-03pct, name: "LEO29102 0.03%"}
+  - {id: leo29102-2-5pct, name: "LEO29102 2.5%"}
+  - {id: leo29102-0-1pct, name: "LEO29102 0.1%"}
+  - {id: e6005-0-2pct, name: "E6005 0.2%"}
+  - {id: cipamfylline-0-15pct, name: "cipamfylline 0.15%"}
+  - {id: pf-07038124-0-01pct, name: "PF-07038124 0.01%"}
+  - {id: e6005-0-01pct, name: "E6005 0.01%"}
+  - {id: an2898-1pct, name: "AN2898 1%"}
+outcomes:
+  - id: iga-success
+    name: Investigator Global Assessment success (clear or almost clear)
+    kind: binary
+    effect_measure: OR
+    better: higher
+  - id: clinician-signs-binary
+    name: Clinician-reported signs of eczema (binary)
+    kind: binary
+    effect_measure: OR
+    better: higher
+  - id: patient-symptoms-binary
+    name: Patient-reported symptoms of eczema (binary)
+    kind: binary
+    effect_measure: OR
+    better: higher
+  - id: application-site-reactions
+    name: "Local adverse events: application-site reactions"
+    kind: binary
+    effect_measure: OR
+    better: lower
+  - id: pigmentation-changes
+    name: "Local adverse events: pigmentation changes"
+    kind: binary
+    effect_measure: OR
+    better: lower
+  - id: skin-thinning
+    name: "Local adverse events: skin thinning"
+    kind: binary
+    effect_measure: OR
+    better: lower
+  - id: withdrawals-adverse-events
+    name: Withdrawals due to adverse events
+    kind: binary
+    effect_measure: OR
+    better: lower

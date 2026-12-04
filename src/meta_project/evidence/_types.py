@@ -49,6 +49,35 @@ class SearchStrategy:
     """Query text keyed by source name, such as `pubmed`."""
 
 
+Republish = Literal["arm-level", "derived-estimates-only"]
+REPUBLISH: tuple[Republish, ...] = get_args(Republish)
+"""What the site may show from a Seed's data (docs/seed-dataset-audit.md, spec story 36)."""
+
+
+@dataclass(frozen=True)
+class SignOff:
+    """A Maintainer's sign-off: who checked, and when."""
+
+    by: str
+    on: date
+
+
+@dataclass(frozen=True)
+class SeedMetaAnalysis:
+    """The published meta-analysis a Living Meta-analysis was rebuilt from at launch."""
+
+    citation: str
+    doi: str
+    pmid: str
+    data: str
+    """Where the Seed's data was published (a URL)."""
+    last_search: date
+    republish: Republish
+    data_signed_off: SignOff | None = None
+    """Set once the Maintainer has checked the Seed data loaded into the evidence store.
+    Until then the Living Meta-analysis is not published."""
+
+
 @dataclass(frozen=True)
 class LivingMetaAnalysisDefinition:
     """A Living Meta-analysis's definition: what it covers and how it is analysed."""
@@ -70,6 +99,14 @@ class LivingMetaAnalysisDefinition:
     purpose: Purpose = "live"
     """`benchmark` for the made-up Living Meta-analyses the Benchmark runs Dummy Studies
     through. Every other Living Meta-analysis is `live`, and refuses Dummy Studies."""
+    seed: SeedMetaAnalysis | None = None
+    """None for a Living Meta-analysis without a Seed (the Skeleton)."""
+
+    @property
+    def ready_to_publish(self) -> bool:
+        """A Living Meta-analysis built from a Seed goes on the site only once the
+        Maintainer has signed off the Seed data loaded into the evidence store (#9)."""
+        return self.seed is None or self.seed.data_signed_off is not None
 
     def treatment(self, treatment_id: str) -> Treatment:
         return next(t for t in self.treatments if t.id == treatment_id)
@@ -104,6 +141,36 @@ class ReportedWithoutData:
     """One sentence for the reader, such as "Only a p-value is reported."."""
 
 
+StudyDesign = Literal["parallel", "within-participant", "crossover", "cluster"]
+STUDY_DESIGNS: tuple[StudyDesign, ...] = get_args(StudyDesign)
+
+RoB2Level = Literal["low", "some-concerns", "high"]
+ROB2_LEVELS: tuple[RoB2Level, ...] = get_args(RoB2Level)
+
+
+@dataclass(frozen=True)
+class DataSource:
+    """Where one Outcome's numbers in a study came from."""
+
+    file: str
+    """Repository-relative path of the source, e.g. a Seed workbook in `seed-sources/`."""
+    rows: tuple[int, ...]
+    """Spreadsheet rows read (1-based, as the spreadsheet shows them)."""
+    note: str | None = None
+    """How the stored numbers were derived from the source, when not copied as they are."""
+
+
+@dataclass(frozen=True)
+class RoB2Judgement:
+    """A RoB 2 judgement for one study result: overall, and per domain."""
+
+    overall: RoB2Level
+    domains: Mapping[str, RoB2Level]
+    overall_derived: bool = False
+    """True when the source gave only the domains and `overall` was worked out from them by
+    the source's own rule, rather than given."""
+
+
 SourceKind = Literal["registry_results", "abstract"]
 """Where the text an extraction read came from. Full text (#14) adds kinds here."""
 SOURCE_KINDS: tuple[SourceKind, ...] = get_args(SourceKind)
@@ -136,11 +203,17 @@ class IncludedStudy:
     """Outcomes the study reports without usable data, keyed by Outcome id. Never also
     in `outcomes`."""
     pmid: str | None = None
+    """The journal publication's PMID, which the daily retraction check looks up."""
     doi: str | None = None
     registry_ids: tuple[str, ...] = ()
     """Trial registry IDs (such as NCT numbers): one trial's patients are counted once, and a
     new record sharing one with a journal publication is escalated (#17)."""
     report: StudyReport = "journal_publication"
+    design: StudyDesign | None = None
+    sources: Mapping[str, DataSource] = field(default_factory=dict)
+    """Where each Outcome's arm-level data came from, keyed by Outcome id."""
+    rob2: Mapping[str, RoB2Judgement] = field(default_factory=dict)
+    """RoB 2 per Outcome, keyed by Outcome id. Seed studies carry the Seed's judgements."""
     extraction: ExtractionProvenance | None = None
     """None for studies entered by hand, such as a Seed's."""
 

@@ -1,0 +1,53 @@
+id: kirkup-2003a
+label: Kirkup 2003a
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tcs-potent
+    events: 41
+    total: 62
+  - treatment: tcs-mild
+    events: 25
+    total: 65
+  patient-symptoms-binary:
+  - treatment: tcs-potent
+    events: 41
+    total: 53
+  - treatment: tcs-mild
+    events: 40
+    total: 54
+not_extractable:
+  skin-thinning: 'Numbers could not be read: ''TCS potent (row 45)'' left out: no denominator: ''''; ''TCS
+    mild (row 45)'' left out: no denominator: ''''.'
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 40
+    note: '''TCS potent'' events are 66% of 62; ''TCS mild'' events are 38% of 65'
+  patient-symptoms-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_bin.xlsx
+    rows:
+    - 39
+    note: '''TCS potent'' events are 77% of 53; ''TCS mild'' events are 74% of 54'
+rob2:
+  iga-success:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-binary:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

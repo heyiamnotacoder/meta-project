@@ -1,0 +1,58 @@
+id: nakagawa-2019
+label: Nakagawa 2019
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: placebo
+    events: 1
+    total: 35
+  - treatment: delgocitinib-0-25pct
+    events: 9
+    total: 34
+  - treatment: delgocitinib-0-5pct
+    events: 14
+    total: 34
+  clinician-signs-binary:
+  - treatment: placebo
+    events: 3
+    total: 35
+  - treatment: delgocitinib-0-25pct
+    events: 13
+    total: 34
+  - treatment: delgocitinib-0-5pct
+    events: 17
+    total: 34
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 171
+    - 172
+    - 173
+  clinician-signs-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_bin.xlsx
+    rows:
+    - 159
+    - 160
+    - 161
+rob2:
+  iga-success:
+    overall: some-concerns
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-binary:
+    overall: some-concerns
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

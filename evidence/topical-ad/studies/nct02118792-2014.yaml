@@ -1,0 +1,48 @@
+id: nct02118792-2014
+label: NCT02118792 2014
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: crisaborole-2pct
+    events: 249
+    total: 513
+  - treatment: placebo
+    events: 74
+    total: 250
+  application-site-reactions:
+  - treatment: crisaborole-2pct
+    events: 137
+    total: 474
+  - treatment: placebo
+    events: 48
+    total: 213
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 392
+    note: '''crisaborole 2%'' events are 48.5% of 513; ''placebo/vehicle'' events are 29.7% of 250'
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 473
+    note: '''crisaborole 2%'' events are 28.9% of 474; ''placebo/vehicle'' events are 22.5% of 213'
+rob2:
+  iga-success:
+    overall: low
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  application-site-reactions:
+    overall: low
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
