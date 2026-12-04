@@ -13,6 +13,7 @@ from typing import Any
 import pytest
 
 from meta_project.evidence import (
+    FrequentistAnalysis,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
     Outcome,
@@ -27,8 +28,7 @@ DEFINITION = LivingMetaAnalysisDefinition(
     id="lma",
     title="Test",
     condition="Test condition",
-    framework="frequentist",
-    effects="common",
+    analysis=FrequentistAnalysis(effects="common"),
     reference_treatment="vehicle",
     treatments=(Treatment("vehicle", "Vehicle"), Treatment("cream", "Cream 1%")),
     outcomes=(Outcome("clear", "Clear skin", "binary", "OR", "higher"),),
