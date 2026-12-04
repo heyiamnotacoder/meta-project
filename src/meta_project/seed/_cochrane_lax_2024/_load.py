@@ -141,15 +141,13 @@ class _Study:
     without_data: dict[str, ReportedWithoutData] = field(default_factory=dict)
 
 
-def load_cochrane_lax_2024(
-    seed_sources: Path, definition: LivingMetaAnalysisDefinition
-) -> SeedLoad:
-    """Read the Seed's workbooks under `seed_sources` for every Outcome of `definition`,
+def load_cochrane_lax_2024(seed_folder: Path, definition: LivingMetaAnalysisDefinition) -> SeedLoad:
+    """Read the Seed's workbooks in `seed_folder` for every Outcome of `definition`,
     whose Treatment names must be the Seed's node names."""
     missing = [o.id for o in definition.outcomes if o.id not in OUTCOMES]
     if missing:
         raise EvidenceError(f"no Seed workbook for Outcomes {missing}")
-    folder = seed_sources / DATASET
+    folder = seed_folder
     treatments = {t.name: t.id for t in definition.treatments}
     designs = _designs(read_rows(folder / CHARACTERISTICS))
 

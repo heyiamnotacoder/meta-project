@@ -1,0 +1,73 @@
+"""Seed Reproduction: compare our fits of the loaded Seed data with the Seed's published
+pooled estimates (#9)."""
+
+import math
+from collections.abc import Mapping
+from datetime import date
+from pathlib import Path
+
+from meta_project import stats
+from meta_project.evidence import (
+    LivingMetaAnalysisDefinition,
+    OutcomeReproduction,
+    PublishedEstimate,
+    ReproducedEstimate,
+    SeedReproduction,
+)
+from meta_project.seed._load import dataset
+
+TOLERANCE = (
+    "Each estimate and 95% CI bound within 0.01 of the Seed's, on the ratio scale. Where the "
+    "Seed printed fewer than two decimals (35.9), within one unit of the last printed digit."
+)
+
+
+def matches(printed: str, ours: float) -> bool:
+    """Whether `ours` reproduces a number the Seed printed as `printed`."""
+    decimals = len(printed.partition(".")[2])
+    allowed = max(0.01, 10.0**-decimals) + 1e-9
+    return abs(ours - float(printed)) <= allowed
+
+
+def reproduce(
+    definition: LivingMetaAnalysisDefinition,
+    fits: Mapping[str, stats.NetworkFit | None],
+    seed_sources: Path,
+    run_on: date,
+) -> SeedReproduction:
+    """`fits` is our fit of each Outcome, from the loaded Seed data and the definition's
+    model; None where nothing could be pooled."""
+    found = dataset(definition)
+    published = found.published(seed_sources / found.folder, definition)
+    return SeedReproduction(
+        run_on=run_on,
+        tolerance=TOLERANCE,
+        outcomes=tuple(
+            OutcomeReproduction(
+                outcome=outcome.id,
+                source=f"seed-sources/{found.folder}/{published[outcome.id].source}",
+                estimates=tuple(
+                    _compare(estimate, fits[outcome.id])
+                    for estimate in published[outcome.id].estimates
+                ),
+                trace=found.traces.get(outcome.id),
+            )
+            for outcome in definition.outcomes
+        ),
+    )
+
+
+def _compare(published: PublishedEstimate, fit: stats.NetworkFit | None) -> ReproducedEstimate:
+    ours = next(
+        (e for e in fit.effects if e.treatment == published.treatment) if fit else iter(()),
+        None,
+    )
+    if ours is None:
+        return ReproducedEstimate(published, None, None, None, matches=False)
+    values = (math.exp(ours.log_estimate), math.exp(ours.lower), math.exp(ours.upper))
+    printed = (published.estimate, published.lower, published.upper)
+    return ReproducedEstimate(
+        published,
+        *values,
+        matches=all(matches(p, v) for p, v in zip(printed, values, strict=True)),
+    )

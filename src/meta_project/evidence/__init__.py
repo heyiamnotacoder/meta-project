@@ -18,6 +18,7 @@ from meta_project.evidence._files import (
     read_definition,
     read_state,
     read_version,
+    write_seed_reproduction,
     write_study,
     write_update,
 )
@@ -53,9 +54,12 @@ from meta_project.evidence._types import (
     LivingMetaAnalysisDefinition,
     NoDataReason,
     Outcome,
+    OutcomeReproduction,
+    PublishedEstimate,
     Purpose,
     RecordKind,
     ReportedWithoutData,
+    ReproducedEstimate,
     Republish,
     Resolution,
     RoB2Domain,
@@ -65,6 +69,7 @@ from meta_project.evidence._types import (
     ScreenedRecord,
     SearchStrategy,
     SeedMetaAnalysis,
+    SeedReproduction,
     SignOff,
     SourceKind,
     StudyDesign,
@@ -109,9 +114,12 @@ __all__ = [
     "LivingMetaAnalysisDefinition",
     "NoDataReason",
     "Outcome",
+    "OutcomeReproduction",
+    "PublishedEstimate",
     "Purpose",
     "RecordKind",
     "ReportedWithoutData",
+    "ReproducedEstimate",
     "Republish",
     "Resolution",
     "RoB2Domain",
@@ -121,6 +129,7 @@ __all__ = [
     "ScreenedRecord",
     "SearchStrategy",
     "SeedMetaAnalysis",
+    "SeedReproduction",
     "SignOff",
     "SourceKind",
     "StudyDesign",
@@ -155,6 +164,12 @@ class EvidenceStore:
 
     def load(self, living_meta_analysis_id: str) -> EvidenceState:
         return read_state(self._root, living_meta_analysis_id)
+
+    def write_seed_reproduction(
+        self, living_meta_analysis_id: str, reproduction: SeedReproduction
+    ) -> Path:
+        """Replace the Seed Reproduction record (#9)."""
+        return write_seed_reproduction(self._root, living_meta_analysis_id, reproduction)
 
     def write_study(self, living_meta_analysis_id: str, study: IncludedStudy) -> Path:
         """Add or replace one Included Study's file."""

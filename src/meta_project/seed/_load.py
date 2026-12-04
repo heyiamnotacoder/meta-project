@@ -1,26 +1,49 @@
-"""Which loader reads which Seed's data."""
+"""Which Seed's data is read by which code."""
 
 from collections.abc import Callable, Mapping
+from dataclasses import dataclass
 from pathlib import Path
 
 from meta_project.evidence import EvidenceError, LivingMetaAnalysisDefinition
-from meta_project.seed._cochrane_lax_2024 import load_cochrane_lax_2024
-from meta_project.seed._types import SeedLoad
+from meta_project.seed._cochrane_lax_2024 import (
+    DATASET,
+    TRACES,
+    load_cochrane_lax_2024,
+    published_cochrane_lax_2024,
+)
+from meta_project.seed._types import Published, SeedLoad
 
-Loader = Callable[[Path, LivingMetaAnalysisDefinition], SeedLoad]
-"""Reads its Seed's folder under the `seed-sources/` folder it is given."""
 
-LOADERS: Mapping[str, Loader] = {
-    "https://doi.org/10.17605/OSF.IO/6UJGA": load_cochrane_lax_2024,
+@dataclass(frozen=True)
+class SeedDataset:
+    folder: str
+    """The Seed's folder in `seed-sources/`."""
+    load: Callable[[Path, LivingMetaAnalysisDefinition], SeedLoad]
+    """Reads the folder's data tables as Included Studies."""
+    published: Callable[[Path, LivingMetaAnalysisDefinition], Mapping[str, Published]]
+    """Reads the folder's published pooled estimates, by Outcome."""
+    traces: Mapping[str, str]
+    """Outcome id -> why its mismatched estimates differ, with the evidence."""
+
+
+DATASETS: Mapping[str, SeedDataset] = {
+    "https://doi.org/10.17605/OSF.IO/6UJGA": SeedDataset(
+        DATASET, load_cochrane_lax_2024, published_cochrane_lax_2024, TRACES
+    ),
 }
-"""A Seed's published data (`seed.data` in the definition) -> the loader that reads it."""
+"""A Seed's published data (`seed.data` in the definition) -> the code that reads it."""
+
+
+def dataset(definition: LivingMetaAnalysisDefinition) -> SeedDataset:
+    if definition.seed is None:
+        raise EvidenceError(f"{definition.id} has no Seed Meta-analysis")
+    found = DATASETS.get(definition.seed.data)
+    if found is None:
+        raise EvidenceError(f"{definition.id}: no loader for Seed data {definition.seed.data}")
+    return found
 
 
 def load_seed(definition: LivingMetaAnalysisDefinition, seed_sources: Path) -> SeedLoad:
     """Load the Seed's data for `definition`. `seed_sources` is the `seed-sources/` folder."""
-    if definition.seed is None:
-        raise EvidenceError(f"{definition.id} has no Seed Meta-analysis")
-    loader = LOADERS.get(definition.seed.data)
-    if loader is None:
-        raise EvidenceError(f"{definition.id}: no loader for Seed data {definition.seed.data}")
-    return loader(seed_sources, definition)
+    found = dataset(definition)
+    return found.load(seed_sources / found.folder, definition)

@@ -1,9 +1,11 @@
 """Loading a Seed's data into the evidence store, for the Maintainer to check and sign off."""
 
+from datetime import date
 from pathlib import Path
 
-from meta_project.evidence import EvidenceError, EvidenceStore, IncludedStudy
-from meta_project.seed import SeedLoad, load_seed
+from meta_project.evidence import EvidenceError, EvidenceStore, IncludedStudy, SeedReproduction
+from meta_project.pipeline._site import analyse
+from meta_project.seed import SeedLoad, load_seed, reproduce
 
 
 def load_seed_into(
@@ -35,3 +37,15 @@ def load_seed_into(
 def _changed(stored: tuple[IncludedStudy, ...], loaded: SeedLoad) -> bool:
     by_id = {s.id: s for s in stored}
     return any(by_id.get(s.id) != s for s in loaded.studies)
+
+
+def reproduce_seed(
+    store: EvidenceStore, living_meta_analysis_id: str, seed_sources: Path, today: date
+) -> SeedReproduction:
+    """Fit every Outcome from the loaded data, compare with the Seed's published pooled
+    estimates, and record the result in the evidence store."""
+    state = store.load(living_meta_analysis_id)
+    fits = {o.outcome.id: o.fit for o in analyse(state).outcomes}
+    reproduction = reproduce(state.definition, fits, seed_sources, today)
+    store.write_seed_reproduction(living_meta_analysis_id, reproduction)
+    return reproduction

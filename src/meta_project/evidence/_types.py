@@ -125,12 +125,6 @@ class LivingMetaAnalysisDefinition:
     seed: SeedMetaAnalysis | None = None
     """None for a Living Meta-analysis without a Seed (the Skeleton)."""
 
-    @property
-    def ready_to_publish(self) -> bool:
-        """A Living Meta-analysis built from a Seed goes on the site only once the
-        Maintainer has signed off the Seed data loaded into the evidence store (#9)."""
-        return self.seed is None or self.seed.data_signed_off is not None
-
     def treatment(self, treatment_id: str) -> Treatment:
         return next(t for t in self.treatments if t.id == treatment_id)
 
@@ -457,6 +451,62 @@ class EvidenceUpdate:
 
 
 @dataclass(frozen=True)
+class PublishedEstimate:
+    """One pooled estimate as the Seed printed it: a ratio vs the reference and its 95%
+    interval, kept as text so the printed precision is known."""
+
+    treatment: str
+    estimate: str
+    lower: str
+    upper: str
+
+
+@dataclass(frozen=True)
+class ReproducedEstimate:
+    published: PublishedEstimate
+    estimate: float | None
+    """Ours, on the ratio scale; None when our network has no estimate for the Treatment."""
+    lower: float | None
+    upper: float | None
+    matches: bool
+
+
+@dataclass(frozen=True)
+class OutcomeReproduction:
+    outcome: str
+    source: str
+    """The Seed's results file, relative to the repository root."""
+    estimates: tuple[ReproducedEstimate, ...]
+    trace: str | None = None
+    """Why the estimates that do not match differ: what was found, with its evidence."""
+
+    @property
+    def matched(self) -> int:
+        return sum(e.matches for e in self.estimates)
+
+    @property
+    def accounted_for(self) -> bool:
+        """Every estimate matches, or the mismatches are traced."""
+        return self.matched == len(self.estimates) or self.trace is not None
+
+
+@dataclass(frozen=True)
+class SeedReproduction:
+    """The Seed's published pooled estimates against ours, fitted from the loaded data
+    (#9). A Living Meta-analysis built from a Seed goes live only once every Outcome is
+    accounted for."""
+
+    run_on: date
+    tolerance: str
+    """How a match is judged, in words, for the page."""
+    outcomes: tuple[OutcomeReproduction, ...]
+
+    @property
+    def accounted_for(self) -> bool:
+        return all(o.accounted_for for o in self.outcomes)
+
+
+@dataclass(frozen=True)
 class EvidenceState:
     definition: LivingMetaAnalysisDefinition
     studies: tuple[IncludedStudy, ...]
@@ -464,6 +514,22 @@ class EvidenceState:
     update_notes: tuple[UpdateNote, ...] = ()
     """Oldest first, one per published version."""
     escalations: tuple[Escalation, ...] = ()
+    seed_reproduction: SeedReproduction | None = None
+
+    @property
+    def ready_to_publish(self) -> bool:
+        """A Living Meta-analysis built from a Seed goes on the site only once the
+        Maintainer has signed off the loaded Seed data and its Seed Reproduction accounts
+        for every published estimate (#9, ADR-0012)."""
+        seed = self.definition.seed
+        if seed is None:
+            return True
+        reproduction = self.seed_reproduction
+        return (
+            seed.data_signed_off is not None
+            and reproduction is not None
+            and reproduction.accounted_for
+        )
 
     @property
     def awaiting_inclusion(self) -> tuple[LedgerEntry, ...]:

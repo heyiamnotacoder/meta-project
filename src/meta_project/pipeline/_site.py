@@ -28,7 +28,7 @@ def build_site_data(evidence_root: Path, out_dir: Path) -> Path:
     states = tuple(
         state
         for state in (store.load(i) for i in store.living_meta_analysis_ids())
-        if state.definition.ready_to_publish
+        if state.ready_to_publish
     )
     for state in states:
         lma_id = state.definition.id
