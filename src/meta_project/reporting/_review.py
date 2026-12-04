@@ -153,7 +153,8 @@ def _effect_rules(before: Interval, after: Interval) -> list[EffectFlipRule]:
 
 
 def _side_of_null(interval: Interval) -> Literal["above", "below", "spans"]:
-    """Where the interval lies relative to the null (log ratio 0). Touching it spans it."""
+    """Where the interval lies relative to no effect (0 on the analysis scale). Touching it
+    spans it."""
     if interval.lower > 0:
         return "above"
     if interval.upper < 0:

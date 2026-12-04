@@ -10,6 +10,8 @@ other arm is contrasted with its first:
 - SMD: Hedges' g with the SD pooled over all of the study's arms, and the exact
   corrections of White & Thomas (2005), equations (9) and (14) (`smd`, default
   `sdpool(on)`). Pooling over all arms keeps a multi-arm study's contrasts consistent.
+  A study without the reference also pools the near-empty reference arm Stata adds to
+  it before converting to the standard format (`_augmented_sd`).
 """
 
 import math
@@ -65,8 +67,9 @@ def network_setup(network: Network) -> SetUpNetwork:
         case BinaryNetwork():
             return _set_up(pooled_network(network), _log_odds_ratios)
         case ContinuousNetwork(measure=measure):
-            setup = _mean_differences if measure == "MD" else _hedges_g
-            return _set_up(pooled_network(network), setup)
+            if measure == "MD":
+                return _set_up(pooled_network(network), _mean_differences)
+            return _set_up(pooled_network(network), lambda s: _hedges_g(s, network.reference))
 
 
 def _set_up[S: (BinaryStudy, ContinuousStudy)](
@@ -95,10 +98,28 @@ def _mean_differences(study: ContinuousStudy) -> tuple[FloatArray, FloatArray]:
     return means[1:] - means[0], np.diag(variances[1:]) + variances[0]
 
 
-def _hedges_g(study: ContinuousStudy) -> tuple[FloatArray, FloatArray]:
-    sd, df = pooled_sd(study.arms)
+def _hedges_g(study: ContinuousStudy, reference: str) -> tuple[FloatArray, FloatArray]:
+    sds = [arm.sd for arm in study.arms]
+    totals: list[float] = [arm.total for arm in study.arms]
+    if all(arm.treatment != reference for arm in study.arms):
+        sds.append(_augmented_sd(study))
+        totals.append(AUGMENT)
+    sd, df = pooled_sd(sds, totals)
     means = np.array([arm.mean for arm in study.arms])
     g = hedges_j(df) * (means[1:] - means[0]) / sd
     inverse_totals = np.array([1 / arm.total for arm in study.arms])
     covariance = np.diag(inverse_totals[1:]) + inverse_totals[0] + hedges_k(df) * np.outer(g, g)
     return g, covariance
+
+
+AUGMENT = 1e-5
+"""Participants in the reference arm `network setup` adds to a study without the reference
+(its default `augment()` since version 1.4.1)."""
+
+
+def _augmented_sd(study: ContinuousStudy) -> float:
+    """The SD of the near-empty reference arm (n = `AUGMENT`) Stata gives a study without
+    the reference, before it converts to the standard format: the arms' n-weighted mean SD
+    (`augsd` default). The arm's contrasts cancel in the conversion, but it stays in the
+    pooled SD and its degrees of freedom, so it moves Hedges' g slightly."""
+    return sum(arm.sd * arm.total for arm in study.arms) / sum(arm.total for arm in study.arms)

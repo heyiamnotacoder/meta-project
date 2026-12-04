@@ -14,13 +14,12 @@ each as its Seed's software does:
 import math
 from collections.abc import Sequence
 
-from meta_project.stats._types import ContinuousArm
 
-
-def pooled_sd(arms: Sequence[ContinuousArm]) -> tuple[float, int]:
-    """The SD pooled over `arms`, and its degrees of freedom Σ (n - 1)."""
-    df = sum(arm.total - 1 for arm in arms)
-    return math.sqrt(sum((arm.total - 1) * arm.sd**2 for arm in arms) / df), df
+def pooled_sd(sds: Sequence[float], totals: Sequence[float]) -> tuple[float, float]:
+    """The SD pooled over arms with these SDs and sizes, and its degrees of freedom
+    Σ (n - 1)."""
+    df = sum(n - 1 for n in totals)
+    return math.sqrt(sum((n - 1) * sd**2 for sd, n in zip(sds, totals, strict=True)) / df), df
 
 
 def hedges_j(df: float) -> float:

@@ -7,7 +7,7 @@ Two of the Cochrane topical Seed's short-term NMAs and four of the Drucker syste
 "SMD" is not one estimator. Each frequentist style computes it as the software of the Seeds it reproduces does, because a Seed Reproduction must match to ±0.01:
 
 - **`netmeta` style** (R `meta::pairwise`, netmeta ≥ 2.0): Cohen's d, the SD pooled over all of a study's arms, Var = 1/n₁ + 1/n₂ + d²/(2N) with N the study's total (Crippa & Orsini 2016).
-- **Stata-REML style** (`network setup`, version 1.4.1, `smd` with its default `sdpool(on)`): Hedges' g = J(df)·d, the SD pooled over all arms with df = Σ(n − 1), Var = 1/n₁ + 1/n₂ + K(df)·g², and covariance 1/n_base + K·g₁g₂ between a study's contrasts (White & Thomas 2005, equations 9 and 14).
+- **Stata-REML style** (`network setup`, version 1.4.1, `smd` with its default `sdpool(on)`): Hedges' g = J(df)·d, the SD pooled over all arms with df = Σ(n − 1), Var = 1/n₁ + 1/n₂ + K(df)·g², and covariance 1/n_base + K·g₁g₂ between a study's contrasts (White & Thomas 2005, equations 9 and 14). Stata sets up every study in its augmented format first, so a study without the reference Treatment gets a reference arm of 10⁻⁵ participants with the study's n-weighted mean SD. That arm's contrasts cancel when Stata converts to the standard format, but it stays in the pooled SD and lowers its degrees of freedom by almost 1, so we pool it too. This is unlike ADR-0009, where augmentation was an approximation we could drop: here it is part of the SMD the Seed analysed.
 
 The MD is the same in both: each arm keeps its own SD (`meta`'s default, and Stata's default `sdpool(off)` for `md`).
 

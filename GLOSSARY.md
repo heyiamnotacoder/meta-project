@@ -18,6 +18,10 @@ _Avoid_: meta project (for a single topic), living review, topic
 One endpoint inside a Living Meta-analysis, with its own treatment network and pooled estimates. Binary (events per arm, pooled as odds ratios) or continuous (mean, SD and n per arm, pooled as a mean difference, or a standardised mean difference when trials use different scales) (ADR-0012).
 _Avoid_: endpoint (in prose), result
 
+**Effect measure**:
+How an Outcome compares two Treatments: the odds ratio (OR) for a binary Outcome; the mean difference (MD) or standardised mean difference (SMD) for a continuous one. The statistics work on its analysis scale, where no effect is 0 (the log odds ratio, or the difference itself); the site shows odds ratios as ratios (ADR-0012).
+_Avoid_: effect size (for the measure itself), metric
+
 **Treatment**:
 One node in a Living Meta-analysis's network, defined at the same granularity as the Seed Meta-analysis. A newly eligible drug becomes a new Treatment automatically.
 _Avoid_: arm, intervention (when meaning a node), drug (when meaning a node)

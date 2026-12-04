@@ -144,3 +144,26 @@ def test_the_smd_is_hedges_g_in_stata_and_cohens_d_in_netmeta() -> None:
     cohens_d = -3.0 / math.sqrt((11 * 16 + 9 * 4) / df)
     assert netmeta.estimate == pytest.approx(cohens_d)
     assert stata.estimate == pytest.approx(hedges_j * cohens_d)
+
+
+def test_stata_pools_a_head_to_head_trials_sd_with_its_augmented_reference_arm() -> None:
+    # `network setup` first gives a trial without the reference a near-empty reference arm
+    # (n = 1e-5, the trial's n-weighted mean SD), and that arm stays in the pooled SD and
+    # its degrees of freedom when the contrasts are converted to the standard format.
+    placebo_trial = ContinuousStudy(
+        "S1", (ContinuousArm("placebo", 6.0, 2.5, 15), ContinuousArm("a", 5.0, 2.5, 15))
+    )
+    head_to_head = ContinuousStudy(
+        "S2", (ContinuousArm("a", 5.0, 2.0, 10), ContinuousArm("b", 4.0, 3.0, 12))
+    )
+    network = ContinuousNetwork("placebo", (placebo_trial, head_to_head), "lower", "SMD")
+
+    league = fit(network, FrequentistModel("common", style="stata-reml")).league
+
+    augment = 1e-5
+    augmented_sd = (10 * 2.0 + 12 * 3.0) / 22
+    df = 9 + 11 + (augment - 1)
+    sd = math.sqrt((9 * 2.0**2 + 11 * 3.0**2 + (augment - 1) * augmented_sd**2) / df)
+    hedges_j = math.exp(math.lgamma(df / 2) - 0.5 * math.log(df / 2) - math.lgamma((df - 1) / 2))
+    [b_vs_a] = [c for c in league if (c.treatment, c.versus) == ("b", "a")]
+    assert b_vs_a.estimate == pytest.approx(hedges_j * (4.0 - 5.0) / sd, abs=1e-12)

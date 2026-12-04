@@ -116,7 +116,7 @@ def _differences(study: ContinuousStudy, measure: ContinuousMeasure) -> tuple[Co
     arms = study.arms
     if measure == "MD":
         return _pairs(study.study_id, arms, _mean_difference)
-    sd, _ = pooled_sd(arms)
+    sd, _ = pooled_sd([arm.sd for arm in arms], [arm.total for arm in arms])
     total = sum(arm.total for arm in arms)
 
     def cohens_d(arm: ContinuousArm, versus: ContinuousArm) -> tuple[float, float]:

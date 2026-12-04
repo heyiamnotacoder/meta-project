@@ -52,10 +52,6 @@ class BinaryNetwork:
     """Whether a higher or a lower odds ratio is better for patients."""
 
     @property
-    def measure(self) -> Literal["OR"]:
-        return "OR"
-
-    @property
     def treatments(self) -> tuple[str, ...]:
         """Every Treatment in the data, reference first, then sorted by id."""
         return _treatments(self.reference, self.studies)

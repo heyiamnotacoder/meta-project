@@ -1,5 +1,5 @@
 # Reference outputs of R netmeta for continuous Outcomes (#31): mean difference (MD) and
-# standardised mean difference (SMD, Hedges' g), computed once.
+# standardised mean difference (SMD: meta::pairwise's Cohen's d), computed once.
 # Regenerate from the repository root with:  Rscript tests/fixtures/netmeta/continuous.R
 # Needs R with netmeta 3.7-0 (and its meta) and jsonlite. R is never a runtime dependency.
 #
