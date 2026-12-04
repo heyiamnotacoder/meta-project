@@ -3,6 +3,7 @@
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field, replace
 from datetime import date
+from functools import cached_property
 from typing import Literal, get_args
 
 Effects = Literal["common", "random"]
@@ -104,8 +105,11 @@ class IncludedStudy:
     """Outcomes the study reports without usable data, keyed by Outcome id. Never also
     in `outcomes`."""
     registry_ids: tuple[str, ...] = ()
-    """Trial registry IDs (such as NCT numbers): one trial's patients are counted once."""
+    """Trial registry IDs (such as NCT numbers): one trial's patients are counted once, and a
+    new record sharing one with a journal publication is escalated (#17)."""
     report: StudyReport = "journal_publication"
+    pmid: str | None = None
+    """The journal publication's PMID, which the daily retraction check looks up."""
 
 
 RecordKind = Literal["journal_article", "preprint", "registry_result"]
@@ -220,11 +224,66 @@ def without_superseded_registry_results(
     )
 
 
+EscalationTrigger = Literal[
+    "uncertain_eligibility",
+    "shared_registry_id",
+    "retraction",
+    "expression_of_concern",
+]
+ESCALATION_TRIGGERS: tuple[EscalationTrigger, ...] = get_args(EscalationTrigger)
+HumanDecision = Literal["include", "exclude"]
+HUMAN_DECISIONS: tuple[HumanDecision, ...] = get_args(HumanDecision)
+
+
+@dataclass(frozen=True)
+class Resolution:
+    """The Maintainer's decision on an Escalation, as recorded from the issue tracker."""
+
+    decision: HumanDecision
+    """`include` keeps (or admits) the subject; `exclude` leaves it out of every Outcome."""
+    decided_by: str
+    decided_on: date
+    source: str
+    """Where the decision was made, such as the URL of the issue comment."""
+    recorded_on: date
+    """The run that recorded the decision, and from which it applies."""
+
+
+@dataclass(frozen=True)
+class Escalation:
+    """A dilemma the automation may not resolve on its own, raised to the Maintainer.
+
+    Its subject is held out of every Outcome until every Escalation on it is resolved.
+    """
+
+    trigger: EscalationTrigger
+    subject: str
+    """A Screening Ledger record id (`pubmed:123`) or an Included Study id, by trigger."""
+    subject_title: str
+    raised_on: date
+    evidence_seen: str
+    """What the automation saw that raised it, in a sentence or two."""
+    issue: int | None = None
+    """The issue-tracker number, once the issue is opened."""
+    resolution: Resolution | None = None
+
+    @property
+    def id(self) -> str:
+        """Stable across runs, so the same trigger on the same subject is raised once."""
+        subject = "".join(c if c.isalnum() or c in ".-" else "-" for c in self.subject)
+        return f"{self.trigger.replace('_', '-')}--{subject}"
+
+    @property
+    def is_open(self) -> bool:
+        return self.resolution is None
+
+
 @dataclass(frozen=True)
 class EvidenceState:
     definition: LivingMetaAnalysisDefinition
     studies: tuple[IncludedStudy, ...]
     screening_ledger: tuple[LedgerEntry, ...] = ()
+    escalations: tuple[Escalation, ...] = ()
 
     @property
     def searched_through(self) -> date | None:
@@ -274,3 +333,43 @@ class EvidenceState:
                 )
             included.append(study)
         return replace(self, studies=without_superseded_registry_results(included))
+
+    def pooled_studies(self, outcome_id: str) -> tuple[IncludedStudy, ...]:
+        """The Included Studies that enter this Outcome's estimates: those reporting it,
+        less any held by an open Escalation or excluded by the Maintainer."""
+        return tuple(
+            s
+            for s in self.studies_reporting(outcome_id)
+            if not self.is_held(s.id) and self.human_decision(s.id) != "exclude"
+        )
+
+    def is_held(self, subject: str) -> bool:
+        """True while any Escalation on this record or study is unresolved."""
+        return any(e.is_open for e in self._escalations_by_subject.get(subject, ()))
+
+    def human_decision(self, subject: str) -> HumanDecision | None:
+        """The Maintainer's decision once every Escalation on `subject` is resolved: `exclude`
+        if any resolution excluded it. None while held, or if it was never escalated."""
+        resolutions = [e.resolution for e in self._escalations_by_subject.get(subject, ())]
+        if not resolutions or None in resolutions:
+            return None
+        return "exclude" if any(r and r.decision == "exclude" for r in resolutions) else "include"
+
+    def decision_for(self, record_id: str) -> EligibilityDecision:
+        """A screened record's eligibility as it now stands: `uncertain` while held for the
+        Maintainer, then their decision, and otherwise the ledger's own decision. The record
+        must be in the Screening Ledger (`KeyError` otherwise)."""
+        if self.is_held(record_id):
+            return "uncertain"
+        return self.human_decision(record_id) or self._ledger_by_record[record_id].final_decision
+
+    @cached_property
+    def _escalations_by_subject(self) -> Mapping[str, tuple[Escalation, ...]]:
+        by_subject: dict[str, list[Escalation]] = {}
+        for escalation in self.escalations:
+            by_subject.setdefault(escalation.subject, []).append(escalation)
+        return {subject: tuple(found) for subject, found in by_subject.items()}
+
+    @cached_property
+    def _ledger_by_record(self) -> Mapping[str, LedgerEntry]:
+        return {entry.record.id: entry for entry in self.screening_ledger}

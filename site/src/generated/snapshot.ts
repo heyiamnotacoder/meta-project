@@ -184,7 +184,9 @@ export interface NotPooledStudy {
     | "unusable-design"
     | "fewer-than-two-arms"
     | "no-events-in-any-arm"
-    | "no-events-in-two-arms";
+    | "no-events-in-two-arms"
+    | "held-for-maintainer"
+    | "excluded-by-maintainer";
   reasonLabel: string;
   /**
    * One sentence on this study's case, when there is more to say than the reason.
@@ -250,7 +252,7 @@ export interface Prisma {
   excludedAtEligibility: number;
   exclusionReasons: ExclusionReason[];
   /**
-   * Eligibility uncertain, so the record is held for a human decision.
+   * Held for the Maintainer by an open Escalation (uncertain eligibility, or a registry ID shared with an Included Study).
    */
   awaitingHumanDecision: number;
   eligible: number;
@@ -267,7 +269,8 @@ export interface ExclusionReason {
     | "wrong_comparator"
     | "no_eligible_outcome"
     | "not_a_trial_report"
-    | "other";
+    | "other"
+    | "excluded_by_maintainer";
   label: string;
   count: number;
 }

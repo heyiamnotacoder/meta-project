@@ -3,9 +3,10 @@
 import json
 import urllib.request
 from collections.abc import Callable, Mapping
+from datetime import datetime
 from typing import Any
 
-from meta_project.issues._types import Issue, IssueRef
+from meta_project.issues._types import Issue, IssueComment, IssueRef
 
 LABEL = "ready-for-human"
 PAGE_SIZE = 100
@@ -17,8 +18,8 @@ Request = Callable[[str, str, Mapping[str, Any] | None], Any]
 
 
 class GitHubIssues:
-    """Opens `ready-for-human` issues in `repository` ("owner/name") with `token`
-    (in Actions, the workflow token with `issues: write`)."""
+    """Opens, reads and closes `ready-for-human` issues in `repository` ("owner/name")
+    with `token` (in Actions, the workflow token with `issues: write`)."""
 
     def __init__(self, repository: str, token: str, request: Request | None = None) -> None:
         self._api = f"https://api.github.com/repos/{repository}"
@@ -36,6 +37,37 @@ class GitHubIssues:
             {"title": issue.title, "body": body, "labels": [LABEL]},
         )
         return IssueRef(number=int(created["number"]), url=str(created["html_url"]))
+
+    def comments(self, number: int) -> list[IssueComment]:
+        found: list[IssueComment] = []
+        page = 1
+        while True:
+            listed = self._request(
+                "GET",
+                f"{self._api}/issues/{number}/comments?per_page={PAGE_SIZE}&page={page}",
+                None,
+            )
+            found += [
+                IssueComment(
+                    author=str(item["user"]["login"]),
+                    author_association=str(item["author_association"]),
+                    body=str(item["body"] or ""),
+                    created_on=datetime.fromisoformat(item["created_at"]).date(),
+                    url=str(item["html_url"]),
+                )
+                for item in listed
+            ]
+            if len(listed) < PAGE_SIZE:
+                return found
+            page += 1
+
+    def close(self, number: int, comment: str) -> None:
+        self._request("POST", f"{self._api}/issues/{number}/comments", {"body": _fit(comment)})
+        self._request(
+            "PATCH",
+            f"{self._api}/issues/{number}",
+            {"state": "closed", "state_reason": "completed"},
+        )
 
     def _open_with_title(self, title: str) -> IssueRef | None:
         page = 1

@@ -12,7 +12,7 @@ from pathlib import Path
 from test_daily_search import LMA, VERSION, FakeLlm, FakeSource, _record, _store
 
 from meta_project.evidence import EvidenceStore
-from meta_project.issues import Issue, IssueRef
+from meta_project.issues import Issue, IssueComment, IssueRef
 from meta_project.llm import (
     LlmReply,
     LlmRequest,
@@ -37,6 +37,12 @@ class FakeIssues:
     def open(self, issue: Issue) -> IssueRef:
         self.opened.append(issue)
         return IssueRef(number=len(self.opened), url=f"https://example.test/{len(self.opened)}")
+
+    def comments(self, number: int) -> list[IssueComment]:
+        return []
+
+    def close(self, number: int, comment: str) -> None:
+        raise AssertionError("these runs raise no Escalation, so nothing is closed")
 
 
 @dataclass
@@ -94,7 +100,12 @@ def test_reaching_the_cap_stops_the_whole_run_before_the_call_and_opens_one_issu
     issues = FakeIssues()
 
     report = run_daily_search(
-        store, DECEMBER_3RD.date(), sources={"pubmed": pubmed}, llm=llm, issues=issues
+        store,
+        DECEMBER_3RD.date(),
+        sources={"pubmed": pubmed},
+        llm=llm,
+        issues=issues,
+        notices=pubmed,
     )
 
     triage, eligibility = VERSION.triage_model, VERSION.eligibility_model
@@ -117,6 +128,7 @@ def test_a_failure_before_the_cap_stop_is_still_reported(tmp_path: Path) -> None
         sources={"pubmed": pubmed},
         llm=_capped(PricedLlm(), tmp_path, already_spent="49.90"),
         issues=issues,
+        notices=pubmed,
     )
 
     assert [issue.title for issue in issues.opened] == ["Daily run failed", CAP_ISSUE]
@@ -132,7 +144,12 @@ def test_a_failing_source_opens_one_issue_and_the_next_run_covers_the_missed_day
     issues = FakeIssues()
 
     failed_day = run_daily_search(
-        store, date(2026, 12, 2), sources={"pubmed": pubmed}, llm=FakeLlm(), issues=issues
+        store,
+        date(2026, 12, 2),
+        sources={"pubmed": pubmed},
+        llm=FakeLlm(),
+        issues=issues,
+        notices=pubmed,
     )
 
     assert len(issues.opened) == 1, "one issue for the run, not one per Living Meta-analysis"
@@ -142,7 +159,12 @@ def test_a_failing_source_opens_one_issue_and_the_next_run_covers_the_missed_day
     assert len(failed_day.issues) == 1
 
     next_day = run_daily_search(
-        store, date(2026, 12, 3), sources={"pubmed": pubmed}, llm=FakeLlm(), issues=issues
+        store,
+        date(2026, 12, 3),
+        sources={"pubmed": pubmed},
+        llm=FakeLlm(),
+        issues=issues,
+        notices=pubmed,
     )
 
     assert next_day.issues == ()
