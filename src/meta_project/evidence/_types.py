@@ -1,7 +1,7 @@
 """The evidence state of one Living Meta-analysis, as read from the evidence store."""
 
-from collections.abc import Mapping
-from dataclasses import dataclass
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, field, replace
 from datetime import date
 from typing import Literal, get_args
 
@@ -73,14 +73,47 @@ class ArmCount:
     total: int
 
 
+StudyReport = Literal["journal_publication", "registry_result"]
+"""Where an Included Study's data comes from. A Registry Result (results posted on
+ClinicalTrials.gov) is replaced by its journal publication once that appears (ADR-0007)."""
+STUDY_REPORTS: tuple[StudyReport, ...] = get_args(StudyReport)
+
+
+NoDataReason = Literal["data-not-extractable", "unusable-design"]
+"""Why an Outcome a study reports has no usable arm-level data."""
+
+
+@dataclass(frozen=True)
+class ReportedWithoutData:
+    """An Outcome the study reports but cannot contribute to: it is listed on the site
+    as included but not pooled, and left out of the pooled estimate."""
+
+    reason: NoDataReason
+    detail: str
+    """One sentence for the reader, such as "Only a p-value is reported."."""
+
+
 @dataclass(frozen=True)
 class IncludedStudy:
     id: str
     label: str
     outcomes: Mapping[str, tuple[ArmCount, ...]]
-    """Arm-level data for each Outcome the study reports, keyed by Outcome id."""
+    """Arm-level data for each Outcome the study reports, keyed by Outcome id. A study
+    enters these Outcomes and no others."""
+    reported_without_data: Mapping[str, ReportedWithoutData] = field(default_factory=dict)
+    """Outcomes the study reports without usable data, keyed by Outcome id. Never also
+    in `outcomes`."""
+    registry_ids: tuple[str, ...] = ()
+    """Trial registry IDs (such as NCT numbers): one trial's patients are counted once."""
+    report: StudyReport = "journal_publication"
 
 
+RecordKind = Literal["journal_article", "preprint", "registry_result"]
+"""What a screened record reports (ADR-0007). The same values as `search.RecordKind`."""
+RECORD_KINDS: tuple[RecordKind, ...] = get_args(RecordKind)
+ExclusionRule = Literal["preprint"]
+"""Fixed rules that exclude a record before any model sees it."""
+EXCLUSION_RULES: tuple[ExclusionRule, ...] = get_args(ExclusionRule)
 TriageDecision = Literal["pass", "exclude"]
 EligibilityDecision = Literal["include", "exclude", "uncertain"]
 TRIAGE_DECISIONS: tuple[TriageDecision, ...] = get_args(TriageDecision)
@@ -117,6 +150,15 @@ class ScreenedRecord:
     pmid: str | None
     doi: str | None
     registry_ids: tuple[str, ...]
+    kind: RecordKind = "journal_article"
+
+
+@dataclass(frozen=True)
+class RuleExclusion:
+    """A record excluded by a fixed rule, such as "preprints are never evidence"."""
+
+    rule: ExclusionRule
+    reason: str
 
 
 @dataclass(frozen=True)
@@ -148,13 +190,34 @@ class LedgerEntry:
     """The entry-date window of the search that found the record."""
     screened_on: date
     pipeline_version: str
-    triage: TriageJudgement
+    triage: TriageJudgement | None
+    """None when a fixed rule excluded the record before any model saw it."""
     eligibility: EligibilityJudgement | None
-    """None when triage excluded the record."""
+    """None when a rule or triage excluded the record."""
+    rule_exclusion: RuleExclusion | None = None
+
+    def __post_init__(self) -> None:
+        if (self.triage is None) == (self.rule_exclusion is None):
+            raise ValueError(f"{self.record.id}: either a rule or triage decides first")
+        passed = self.triage is not None and self.triage.decision == "pass"
+        if passed != (self.eligibility is not None):
+            raise ValueError(f"{self.record.id}: eligibility is judged when triage passes")
 
     @property
     def final_decision(self) -> EligibilityDecision:
         return "exclude" if self.eligibility is None else self.eligibility.decision
+
+
+def without_superseded_registry_results(
+    studies: Iterable[IncludedStudy],
+) -> tuple[IncludedStudy, ...]:
+    """`studies` less each Registry Result that shares a registry ID with a journal
+    publication among them: the publication replaces it, so its patients count once."""
+    studies = tuple(studies)
+    published = {i for s in studies if s.report == "journal_publication" for i in s.registry_ids}
+    return tuple(
+        s for s in studies if s.report != "registry_result" or not published & set(s.registry_ids)
+    )
 
 
 @dataclass(frozen=True)
@@ -172,4 +235,42 @@ class EvidenceState:
         return max((e.search_window.end for e in self.screening_ledger), default=None)
 
     def studies_reporting(self, outcome_id: str) -> tuple[IncludedStudy, ...]:
+        """The studies with data for `outcome_id`: the ones that enter its network."""
         return tuple(s for s in self.studies if outcome_id in s.outcomes)
+
+    def reported_without_data(
+        self, outcome_id: str
+    ) -> tuple[tuple[IncludedStudy, ReportedWithoutData], ...]:
+        """The studies that report `outcome_id` but have no usable data for it."""
+        return tuple(
+            (s, s.reported_without_data[outcome_id])
+            for s in self.studies
+            if outcome_id in s.reported_without_data
+        )
+
+    def with_studies(self, studies: Iterable[IncludedStudy]) -> "EvidenceState":
+        """The state after including `studies`, in order, so that no trial's patients are
+        ever counted twice (ADR-0007).
+
+        A journal publication sharing a registry ID with an included Registry Result
+        replaces it. Any other shared registry ID, or a study id already used, raises
+        `EvidenceError`: a Registry Result never replaces anything, and two reports of one
+        trial need a human (an Escalation, #17).
+        """
+        included = list(self.studies)
+        for study in studies:
+            if any(s.id == study.id for s in included):
+                raise EvidenceError(f"study {study.id} is already included")
+            overlapping = [s for s in included if set(s.registry_ids) & set(study.registry_ids)]
+            replaceable = study.report == "journal_publication" and all(
+                s.report == "registry_result" for s in overlapping
+            )
+            if overlapping and not replaceable:
+                shared = {i for s in overlapping for i in s.registry_ids} & set(study.registry_ids)
+                raise EvidenceError(
+                    f"study {study.id} shares registry ID {', '.join(sorted(shared))} with "
+                    f"Included Study {', '.join(s.id for s in overlapping)}; its patients "
+                    "would be counted twice"
+                )
+            included.append(study)
+        return replace(self, studies=without_superseded_registry_results(included))

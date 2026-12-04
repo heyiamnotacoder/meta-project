@@ -1,6 +1,6 @@
 """`reporting`: turns evidence and fits into what the site shows (ADR-0003)."""
 
-from meta_project.reporting._outcome import OutcomeAnalysis
+from meta_project.reporting._outcome import OutcomeAnalysis, UnpooledStudy
 from meta_project.reporting._review import (
     ConclusionFlip,
     EffectFlip,
@@ -30,6 +30,7 @@ __all__ = [
     "Snapshot",
     "SnapshotSchemaError",
     "TopRankFlip",
+    "UnpooledStudy",
     "UpdateReview",
     "build_snapshot",
     "review_update",

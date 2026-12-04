@@ -6,7 +6,8 @@ import { PrismaFlow } from "./PrismaFlow";
 const screening: Screening = {
   lastUpdated: "2026-11-28",
   prisma: {
-    recordsScreened: 7,
+    recordsScreened: 8,
+    excludedAsPreprints: 1,
     excludedAtTriage: 3,
     assessedForEligibility: 4,
     excludedAtEligibility: 2,
@@ -25,7 +26,8 @@ describe("PrismaFlow", () => {
 
     const flow = screen.getByRole("figure", { name: /PRISMA flow/ });
     expect(within(flow).getAllByRole("listitem").map((item) => item.textContent)).toEqual([
-      "Records screened: 7",
+      "Records screened: 8",
+      "Preprints (never evidence): 1",
       "Excluded on title and abstract: 3",
       "Assessed for eligibility: 4",
       "Excluded: 2",
