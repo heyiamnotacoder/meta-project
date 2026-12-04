@@ -1,0 +1,28 @@
+{
+  "_comment": "Made-up studies in the shape ClinicalTrials.gov API v2 returns for the requested fields. Not real trials.",
+  "totalCount": 2,
+  "nextPageToken": "PAGE-2",
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT90000002",
+          "briefTitle": "Alfadrug in Test Condition",
+          "officialTitle": "A Randomized, Double-blind, Placebo-controlled Trial of Alfadrug in Adults With Test Condition"
+        },
+        "statusModule": { "lastUpdatePostDateStruct": { "date": "2026-11-27", "type": "ACTUAL" } },
+        "descriptionModule": { "briefSummary": "This study tests alfadrug against placebo." },
+        "conditionsModule": { "conditions": ["Test Condition"] },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": ["PHASE3"],
+          "designInfo": { "allocation": "RANDOMIZED" }
+        },
+        "armsInterventionsModule": {
+          "interventions": [{ "name": "Alfadrug" }, { "name": "Placebo" }]
+        }
+      },
+      "hasResults": true
+    }
+  ]
+}

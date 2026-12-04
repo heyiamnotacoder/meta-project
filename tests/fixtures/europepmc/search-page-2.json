@@ -1,0 +1,16 @@
+{
+  "_comment": "The last page: with it every hit has been returned.",
+  "version": "6.9",
+  "hitCount": 3,
+  "nextCursorMark": "CURSOR-3",
+  "resultList": {
+    "result": [
+      {
+        "id": "AGR900005",
+        "source": "AGR",
+        "title": "Gammadrug in the test condition",
+        "firstIndexDate": "2026-12-01"
+      }
+    ]
+  }
+}

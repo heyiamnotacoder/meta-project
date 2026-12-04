@@ -1,0 +1,13 @@
+{
+  "_comment": "The last page has no nextPageToken. A study without results is never a Registry Result.",
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": { "nctId": "NCT90000006", "briefTitle": "Betadrug in Test Condition" },
+        "statusModule": { "lastUpdatePostDateStruct": { "date": "2026-11-28" } },
+        "designModule": { "studyType": "INTERVENTIONAL" }
+      },
+      "hasResults": false
+    }
+  ]
+}

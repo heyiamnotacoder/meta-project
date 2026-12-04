@@ -25,6 +25,7 @@ class ExclusionReasonJson(TypedDict):
 
 class PrismaJson(TypedDict):
     recordsScreened: int
+    excludedAsPreprints: int
     excludedAtTriage: int
     assessedForEligibility: int
     excludedAtEligibility: int
@@ -40,6 +41,8 @@ class ScreeningJson(TypedDict):
 
 def screening_summary(ledger: Sequence[LedgerEntry]) -> ScreeningJson:
     assessed = [e.eligibility for e in ledger if e.eligibility is not None]
+    preprints = sum(1 for e in ledger if e.rule_exclusion and e.rule_exclusion.rule == "preprint")
+    triaged = sum(1 for e in ledger if e.triage is not None)
     decisions = Counter(judgement.decision for judgement in assessed)
     reasons = Counter(j.exclusion_category for j in assessed if j.exclusion_category is not None)
     last = max((e.screened_on for e in ledger), default=None)
@@ -47,7 +50,8 @@ def screening_summary(ledger: Sequence[LedgerEntry]) -> ScreeningJson:
         "lastUpdated": None if last is None else last.isoformat(),
         "prisma": {
             "recordsScreened": len(ledger),
-            "excludedAtTriage": len(ledger) - len(assessed),
+            "excludedAsPreprints": preprints,
+            "excludedAtTriage": triaged - len(assessed),
             "assessedForEligibility": len(assessed),
             "excludedAtEligibility": decisions["exclude"],
             "exclusionReasons": [

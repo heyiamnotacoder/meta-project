@@ -9,7 +9,7 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 
-from test_daily_search import LMA, VERSION, FakeLlm, FakePubMed, _record, _store
+from test_daily_search import LMA, VERSION, FakeLlm, FakeSource, _record, _store
 
 from meta_project.evidence import EvidenceStore
 from meta_project.issues import Issue, IssueRef
@@ -51,7 +51,7 @@ class PricedLlm(FakeLlm):
 
 
 @dataclass
-class FlakyPubMed(FakePubMed):
+class FlakyPubMed(FakeSource):
     """Fails its first `failures` searches, as a source that is down would."""
 
     failures: int = 0
@@ -90,7 +90,7 @@ def test_reaching_the_cap_stops_the_whole_run_before_the_call_and_opens_one_issu
     # $0.50 left: record 1's Opus call (at most ~$0.33) fits, then costs $0.30. With $0.20
     # left, record 2's Opus call could go over the cap.
     llm = _capped(inner, tmp_path, already_spent="49.50")
-    pubmed = FakePubMed([_record("1", date(2026, 11, 20)), _record("2", date(2026, 11, 21))])
+    pubmed = FakeSource([_record("1", date(2026, 11, 20)), _record("2", date(2026, 11, 21))])
     issues = FakeIssues()
 
     report = run_daily_search(

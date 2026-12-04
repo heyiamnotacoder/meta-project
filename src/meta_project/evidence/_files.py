@@ -21,6 +21,7 @@ import yaml
 
 from meta_project.evidence._ledger import LEDGER_FILE, read_ledger
 from meta_project.evidence._types import (
+    STUDY_REPORTS,
     ArmCount,
     Direction,
     Effects,
@@ -32,7 +33,9 @@ from meta_project.evidence._types import (
     Outcome,
     ReportedWithoutData,
     SearchStrategy,
+    StudyReport,
     Treatment,
+    without_superseded_registry_results,
 )
 
 DEFINITION_FILE = "living-meta-analysis.yaml"
@@ -61,7 +64,9 @@ def _read_state(folder: Path, living_meta_analysis_id: str) -> EvidenceState:
     definition = _parse_definition(_read_yaml(folder / DEFINITION_FILE))
     if definition.id != living_meta_analysis_id:
         raise EvidenceError(f"{folder}: id {definition.id!r} does not match its folder")
-    studies = tuple(
+    # A Registry Result whose journal publication is also on file is replaced by it
+    # (ADR-0007), even if its file has not been removed yet.
+    studies = without_superseded_registry_results(
         _parse_study(_read_yaml(path), definition, path)
         for path in sorted((folder / STUDIES_DIR).glob("*.yaml"))
     )
@@ -153,8 +158,18 @@ def _parse_study(
         id=str(data["id"]),
         label=str(data["label"]),
         outcomes=outcomes,
+        registry_ids=_registry_ids(data.get("registry_ids", []), path),
+        report=cast(
+            StudyReport, _one_of(data.get("report", "journal_publication"), STUDY_REPORTS, "report")
+        ),
         reported_without_data=_parse_without_data(data, outcomes, outcome_ids, path),
     )
+
+
+def _registry_ids(value: object, path: Path) -> tuple[str, ...]:
+    if not isinstance(value, list):
+        raise EvidenceError(f"{path}: registry_ids must be a list")
+    return tuple(str(i) for i in value)
 
 
 def _parse_without_data(

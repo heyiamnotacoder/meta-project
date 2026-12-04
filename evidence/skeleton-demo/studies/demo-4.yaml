@@ -1,5 +1,9 @@
 id: DEMO-4
 label: Demo trial 4 (fictional)
+# Made up like the rest: a trial whose results are posted on a registry but not yet
+# published, so the site labels it as a Registry Result.
+report: registry_result
+registry_ids: [NCT99999904]
 outcomes:
   responder:
     - {treatment: alfadrug, events: 28, total: 105}
