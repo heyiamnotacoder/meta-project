@@ -16,8 +16,9 @@ from meta_project.llm import (
     SpendCappedClient,
     SpendLog,
 )
-from meta_project.pipeline._run import run_daily_search
+from meta_project.pipeline._run import run_daily_update
 from meta_project.pipeline._site import build_site_data
+from meta_project.retrieval import ClinicalTrialsGovResults, PubMedAbstracts, Retriever
 from meta_project.search import (
     ClinicalTrialsGovSource,
     EuropePmcSource,
@@ -41,19 +42,22 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     site.add_argument("--out", type=Path, required=True)
     commands.add_parser(
-        "daily-search",
-        help="Search and screen each Living Meta-analysis with a Search Strategy, one at a time.",
+        "daily-update",
+        help=(
+            "Search and screen each Living Meta-analysis with a Search Strategy, then include "
+            "its eligible records as a new dated version, one Living Meta-analysis at a time."
+        ),
     )
     args = parser.parse_args(argv)
 
     if args.command == "build-site":
         print(build_site_data(args.evidence, args.out))
-    elif not _daily_search_all(args.evidence, args.spend_log):
+    elif not _daily_update_all(args.evidence, args.spend_log):
         sys.exit(1)
 
 
-def _daily_search_all(evidence_root: Path, spend_log: Path) -> bool:
-    """Run the daily search with the real adapters. Returns whether it finished."""
+def _daily_update_all(evidence_root: Path, spend_log: Path) -> bool:
+    """Run the daily update with the real adapters. Returns whether it finished."""
     store = EvidenceStore(evidence_root)
     pubmed = PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None)
     sources: dict[str, SearchSource] = {
@@ -61,13 +65,15 @@ def _daily_search_all(evidence_root: Path, spend_log: Path) -> bool:
         "europepmc": EuropePmcSource(),
         "clinicaltrials.gov": ClinicalTrialsGovSource(),
     }
+    retriever = Retriever([ClinicalTrialsGovResults(), PubMedAbstracts(pubmed)])
     # Override the cap with LLM_MONTHLY_CAP_USD.
     cap = Decimal(os.environ.get("LLM_MONTHLY_CAP_USD") or DEFAULT_MONTHLY_CAP_USD)
     llm = SpendCappedClient(AnthropicClient(), SpendLog(spend_log), cap, _now)
-    report = run_daily_search(
+    report = run_daily_update(
         store,
         _now().date(),
         sources,
+        retriever,
         llm,
         _issue_tracker(),
         notices=pubmed,
@@ -75,6 +81,10 @@ def _daily_search_all(evidence_root: Path, spend_log: Path) -> bool:
     )
     for living_meta_analysis_id, screened in report.screened.items():
         print(f"{living_meta_analysis_id}: {screened} new record(s) screened")
+    for living_meta_analysis_id, version in report.published.items():
+        print(f"{living_meta_analysis_id}: published version {version}")
+    for record, why in report.waiting.items():
+        print(f"eligible record left waiting for the next run: {record} ({why})")
     for living_meta_analysis_id, trace in report.failures.items():
         print(f"{living_meta_analysis_id} failed:\n{trace}", file=sys.stderr)
     for issue in report.issues:

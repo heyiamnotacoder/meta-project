@@ -10,6 +10,7 @@ from meta_project.evidence import EvidenceStore
 from meta_project.issues import Issue, IssueRef, IssueTracker
 from meta_project.llm import LlmClient, SpendingCapReached
 from meta_project.pipeline._daily_run import daily_run
+from meta_project.retrieval import Retriever
 
 FAILURE_TITLE = "Daily run failed"
 
@@ -18,6 +19,11 @@ FAILURE_TITLE = "Daily run failed"
 class RunReport:
     screened: Mapping[str, int]
     """Records screened, for each Living Meta-analysis that finished."""
+    published: Mapping[str, str]
+    """The version each Living Meta-analysis published, if it included a study."""
+    waiting: Mapping[str, str]
+    """Eligible records left for the next run (no source text, a failing source, no usable
+    extraction, or a clash with an Included Study), with why."""
     failures: Mapping[str, str]
     """The traceback of each Living Meta-analysis that failed."""
     issues: tuple[IssueRef, ...]
@@ -25,10 +31,11 @@ class RunReport:
     finished."""
 
 
-def run_daily_search(
+def run_daily_update(
     store: EvidenceStore,
     today: date,
     sources: Mapping[str, search.SearchSource],
+    retriever: Retriever,
     llm: LlmClient,
     issues: IssueTracker,
     notices: search.NoticeSource,
@@ -36,21 +43,29 @@ def run_daily_search(
 ) -> RunReport:
     """Run each Living Meta-analysis's daily run in turn, one at a time (ADR-0003):
     the Maintainer's decisions on Escalations, the search and screening, the retraction
-    check, and an issue for each new Escalation (`daily_run`).
+    check, an issue for each new Escalation, then the inclusion of eligible records as a
+    new dated version (`daily_run`, ADR-0011).
 
     Any failure stops only that Living Meta-analysis, and the run goes on. Reaching the
     spending cap stops the whole run. Each kind of problem raises one issue: one listing
     every failure, and one for the cap. What a Living Meta-analysis screened before it
-    stopped is already in its ledger, so the next run picks up the missed days on its own
-    (ADR-0005, ADR-0006).
+    stopped is already in its ledger, and an update is written only once complete, so the
+    next run picks up the missed days and waiting records on its own (ADR-0005, 0006, 0011).
     """
     screened: dict[str, int] = {}
+    published: dict[str, str] = {}
+    waiting: dict[str, str] = {}
     failures: dict[str, str] = {}
     cap_stop: SpendingCapReached | None = None
     for living_meta_analysis_id in store.living_meta_analysis_ids():
         try:
-            run = daily_run(store, living_meta_analysis_id, today, sources, llm, issues, notices)
+            run = daily_run(
+                store, living_meta_analysis_id, today, sources, llm, issues, notices, retriever
+            )
             screened[living_meta_analysis_id] = run.screened
+            if run.version is not None:
+                published[living_meta_analysis_id] = run.version
+            waiting.update(run.waiting)
         except SpendingCapReached as stop:
             cap_stop = stop
             break
@@ -61,7 +76,7 @@ def run_daily_search(
         raised.append(issues.open(_failure_issue(today, failures, run_url)))
     if cap_stop is not None:
         raised.append(issues.open(_cap_issue(cap_stop, run_url)))
-    return RunReport(screened, failures, tuple(raised))
+    return RunReport(screened, published, waiting, failures, tuple(raised))
 
 
 def _cap_issue(stop: SpendingCapReached, run_url: str | None) -> Issue:

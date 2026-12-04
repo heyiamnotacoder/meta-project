@@ -4,15 +4,22 @@ This is the only module that reads or writes the evidence files.
 """
 
 import shutil
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
+from typing import Any
 
 from meta_project.evidence._escalations import (
     ESCALATIONS_DIR,
     add_escalations,
     update_escalation,
 )
-from meta_project.evidence._files import list_ids, read_definition, read_state
+from meta_project.evidence._files import (
+    list_ids,
+    read_definition,
+    read_state,
+    read_version,
+    write_update,
+)
 from meta_project.evidence._ledger import LEDGER_FILE, append_to_ledger
 from meta_project.evidence._types import (
     DUMMY_SOURCE,
@@ -22,6 +29,7 @@ from meta_project.evidence._types import (
     EXCLUSION_RULES,
     HUMAN_DECISIONS,
     RECORD_KINDS,
+    SOURCE_KINDS,
     STUDY_REPORTS,
     TRIAGE_DECISIONS,
     ArmCount,
@@ -32,8 +40,10 @@ from meta_project.evidence._types import (
     EscalationTrigger,
     EvidenceError,
     EvidenceState,
+    EvidenceUpdate,
     ExclusionCategory,
     ExclusionRule,
+    ExtractionProvenance,
     HumanDecision,
     IncludedStudy,
     LedgerEntry,
@@ -47,10 +57,12 @@ from meta_project.evidence._types import (
     RuleExclusion,
     ScreenedRecord,
     SearchStrategy,
+    SourceKind,
     StudyReport,
     Treatment,
     TriageDecision,
     TriageJudgement,
+    UpdateNote,
 )
 
 __all__ = [
@@ -61,6 +73,7 @@ __all__ = [
     "EXCLUSION_RULES",
     "HUMAN_DECISIONS",
     "RECORD_KINDS",
+    "SOURCE_KINDS",
     "STUDY_REPORTS",
     "TRIAGE_DECISIONS",
     "ArmCount",
@@ -72,8 +85,10 @@ __all__ = [
     "EvidenceError",
     "EvidenceState",
     "EvidenceStore",
+    "EvidenceUpdate",
     "ExclusionCategory",
     "ExclusionRule",
+    "ExtractionProvenance",
     "HumanDecision",
     "IncludedStudy",
     "LedgerEntry",
@@ -87,10 +102,12 @@ __all__ = [
     "RuleExclusion",
     "ScreenedRecord",
     "SearchStrategy",
+    "SourceKind",
     "StudyReport",
     "Treatment",
     "TriageDecision",
     "TriageJudgement",
+    "UpdateNote",
 ]
 
 
@@ -124,6 +141,15 @@ class EvidenceStore:
         So does a Dummy Study's record, unless this is a benchmark Living Meta-analysis."""
         self._refuse_dummy_studies(living_meta_analysis_id, (e.record.id for e in entries))
         append_to_ledger(self._root / living_meta_analysis_id / LEDGER_FILE, entries)
+
+    def record_update(self, living_meta_analysis_id: str, update: EvidenceUpdate) -> None:
+        """Write one update in a single call: its new Included Studies, its Update Note and
+        its frozen version (ADR-0011). Everything is checked before anything is written."""
+        write_update(self._root, living_meta_analysis_id, update)
+
+    def read_version(self, living_meta_analysis_id: str, version: str) -> Mapping[str, Any]:
+        """The frozen site snapshot of a published version, exactly as it was written."""
+        return read_version(self._root, living_meta_analysis_id, version)
 
     def add_escalations(
         self, living_meta_analysis_id: str, escalations: Sequence[Escalation]

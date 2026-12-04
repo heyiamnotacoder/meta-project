@@ -312,3 +312,16 @@ figcaption {
 .benchmark td:last-child {
   white-space: nowrap;
 }
+
+.version-banner {
+  border-left: 4px solid currentColor;
+  padding: 0.5rem 0.75rem;
+}
+
+.updates ol {
+  padding-left: 1.25rem;
+}
+
+.updates .facts {
+  font-size: 0.9em;
+}

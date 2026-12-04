@@ -1,0 +1,199 @@
+{
+ "protocolSection": {
+  "identificationModule": {
+   "nctId": "NCT02277743",
+   "orgStudyIdInfo": {
+    "id": "R668-AD-1334"
+   },
+   "organization": {
+    "fullName": "Regeneron Pharmaceuticals",
+    "class": "INDUSTRY"
+   },
+   "briefTitle": "Study of Dupilumab Monotherapy Administered to Adult Patients With Moderate-to-Severe Atopic Dermatitis",
+   "officialTitle": "A Phase 3 Confirmatory Study Investigating the Efficacy and Safety of Dupilumab Monotherapy Administered to Adult Patients With Moderate-to-Severe Atopic Dermatitis",
+   "acronym": "SOLO 1"
+  }
+ },
+ "resultsSection": {
+  "outcomeMeasuresModule": {
+   "outcomeMeasures": [
+    {
+     "type": "PRIMARY",
+     "title": "Percentage of Participants With Investigator's Global Assessment (IGA) Score of \"0\" or \"1\" and Reduction From Baseline of \u22652 Points at Week 16",
+     "description": "IGA is an assessment scale used to determine severity of AD and clinical response to treatment on a 5-point scale (0 = clear; 1 = almost clear; 2 = mild; 3 = moderate; 4 = severe) based on erythema and papulation/infiltration. Therapeutic response is an IGA score of 0 (clear) or 1 (almost clear). Participants with IGA score of \"0\" or \"1\" and a reduction from baseline of \u22652 points at Week 16 were reported. Values after first rescue treatment were set to missing and participants with missing IGA scores at Week 16 were considered as non-responders.",
+     "populationDescription": "Full analysis set included all randomized participants.",
+     "reportingStatus": "POSTED",
+     "paramType": "NUMBER",
+     "unitOfMeasure": "percentage of participants",
+     "timeFrame": "Week 16",
+     "groups": [
+      {
+       "id": "OG000",
+       "title": "Placebo",
+       "description": "Two subcutaneous injections of Placebo (for Dupilumab) as a loading dose on Day 1 followed by a single injection qw from Week 1 to Week 15."
+      },
+      {
+       "id": "OG001",
+       "title": "Dupilumab 300 mg q2w",
+       "description": "Two subcutaneous injections of Dupilumab 300 mg (for a total of 600 mg) as a loading dose on Day 1, followed by a placebo alternating with single 300 mg injection of Dupilumab qw from Week 1 to Week 15."
+      },
+      {
+       "id": "OG002",
+       "title": "Dupilumab 300 mg qw",
+       "description": "Two subcutaneous injections of Dupilumab 300 mg (for a total of 600 mg) as a loading dose on Day 1, followed by a single 300 mg injection of Dupilumab qw from Week 1 to Week 15."
+      }
+     ],
+     "denoms": [
+      {
+       "units": "Participants",
+       "counts": [
+        {
+         "groupId": "OG000",
+         "value": "224"
+        },
+        {
+         "groupId": "OG001",
+         "value": "224"
+        },
+        {
+         "groupId": "OG002",
+         "value": "223"
+        }
+       ]
+      }
+     ],
+     "classes": [
+      {
+       "categories": [
+        {
+         "measurements": [
+          {
+           "groupId": "OG000",
+           "value": "10.3"
+          },
+          {
+           "groupId": "OG001",
+           "value": "37.9"
+          },
+          {
+           "groupId": "OG002",
+           "value": "37.2"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "SECONDARY",
+     "title": "Percentage of Participants With Eczema Area and Severity Index-75 (EASI-75) (\u226575% Improvement From Baseline) at Week 16",
+     "description": "The EASI score was used to measure the severity and extent of AD and measured erythema, infiltration, excoriation and lichenification on 4 anatomic regions of the body: head, trunk, upper and lower extremities. The total EASI score ranges from 0 (minimum) to 72 (maximum) points, with the higher scores reflecting the worse severity of AD. EASI-75 responders were the participants who achieved \u226575% overall improvement in EASI score from baseline to Week 16. Values after first rescue treatment use were set to missing and participants with missing EASI score at Week 16 were considered as non-responders.",
+     "populationDescription": "Full analysis set (FAS) included all randomized participants.",
+     "reportingStatus": "POSTED",
+     "paramType": "NUMBER",
+     "unitOfMeasure": "percentage of participants",
+     "timeFrame": "Week 16",
+     "groups": [
+      {
+       "id": "OG000",
+       "title": "Placebo",
+       "description": "Two subcutaneous injections of Placebo (for Dupilumab) as a loading dose on Day 1 followed by a single injection qw from Week 1 to Week 15."
+      },
+      {
+       "id": "OG001",
+       "title": "Dupilumab 300 mg q2w",
+       "description": "Two subcutaneous injections of Dupilumab 300 mg (for a total of 600 mg) as a loading dose on Day 1, followed by a placebo alternating with single 300 mg injection of Dupilumab qw from Week 1 to Week 15."
+      },
+      {
+       "id": "OG002",
+       "title": "Dupilumab 300 mg qw",
+       "description": "Two subcutaneous injections of Dupilumab 300 mg (for a total of 600 mg) as a loading dose on Day 1, followed by a single 300 mg injection of Dupilumab qw from Week 1 to Week 15."
+      }
+     ],
+     "denoms": [
+      {
+       "units": "Participants",
+       "counts": [
+        {
+         "groupId": "OG000",
+         "value": "224"
+        },
+        {
+         "groupId": "OG001",
+         "value": "224"
+        },
+        {
+         "groupId": "OG002",
+         "value": "223"
+        }
+       ]
+      }
+     ],
+     "classes": [
+      {
+       "categories": [
+        {
+         "measurements": [
+          {
+           "groupId": "OG000",
+           "value": "14.7"
+          },
+          {
+           "groupId": "OG001",
+           "value": "51.3"
+          },
+          {
+           "groupId": "OG002",
+           "value": "52.5"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "adverseEventsModule": {
+   "frequencyThreshold": "5",
+   "timeFrame": "All Adverse Events (AEs) were collected from signature of the informed consent form up to the final visit (Week 28) regardless of seriousness or relationship to investigational product.",
+   "eventGroups": [
+    {
+     "id": "EG000",
+     "title": "Placebo",
+     "description": "Participants exposed to Placebo (for Dupilumab) for 16 weeks (mean exposure of 14 weeks)",
+     "deathsNumAffected": 0,
+     "deathsNumAtRisk": 222,
+     "seriousNumAffected": 12,
+     "seriousNumAtRisk": 222,
+     "otherNumAffected": 97,
+     "otherNumAtRisk": 222
+    },
+    {
+     "id": "EG001",
+     "title": "Dupilumab 300 mg q2w",
+     "description": "Participants exposed to Dupilumab 300 mg alternating with placebo qw for 16 weeks (mean exposure of 15 weeks).",
+     "deathsNumAffected": 0,
+     "deathsNumAtRisk": 229,
+     "seriousNumAffected": 7,
+     "seriousNumAtRisk": 229,
+     "otherNumAffected": 92,
+     "otherNumAtRisk": 229
+    },
+    {
+     "id": "EG002",
+     "title": "Dupilumab 300 mg qw",
+     "description": "Participants exposed to Dupilumab 300 mg qw for 16 weeks (mean exposure of 15 weeks).",
+     "deathsNumAffected": 0,
+     "deathsNumAtRisk": 218,
+     "seriousNumAffected": 2,
+     "seriousNumAtRisk": 218,
+     "otherNumAffected": 90,
+     "otherNumAtRisk": 218
+    }
+   ]
+  }
+ },
+ "hasResults": true
+}
