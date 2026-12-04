@@ -12,6 +12,7 @@ condition: Atopic eczema (atopic dermatitis)
 framework: frequentist
 model:
   effects: random
+  style: stata-reml  # the Seed ran Stata network/mvmeta (REML); Seed Reproduction needs the same
 eligibility_rule: >
   Randomised controlled trials (parallel-group, within-participant, crossover or
   cluster-randomised) in people of any age with a clinical diagnosis of atopic eczema,
