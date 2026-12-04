@@ -2,7 +2,7 @@ name: Daily update
 
 # Searches and screens every Living Meta-analysis that has a Search Strategy (#11),
 # includes its eligible records as a new dated version (#12), one at a time, and
-# commits each one that changed: one commit per update (ADR-0009), then the month's
+# commits each one that changed: one commit per update (ADR-0011), then the month's
 # LLM spend log. A day with nothing new commits nothing. A run that hits the spending
 # cap or fails opens one ready-for-human issue (ADR-0006). Pushes made with the workflow
 # token don't trigger other workflows, so after a commit this run starts CI on main

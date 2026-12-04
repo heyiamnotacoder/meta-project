@@ -1,9 +1,12 @@
 import type { SiteSnapshot } from "./generated/snapshot";
 import type { Route } from "./route";
 
+/** The routes that show Living Meta-analyses, as opposed to the Benchmark. */
+export type SnapshotRoute = Exclude<Route, { kind: "benchmark" }>;
+
 /** The site reads only the snapshots that `reporting` publishes next to it: the current
- * one, and one frozen file per dated version (ADR-0009). */
-export async function loadSnapshot(route: Route = { kind: "current" }): Promise<SiteSnapshot> {
+ * one, and one frozen file per dated version (ADR-0011). */
+export async function loadSnapshot(route: SnapshotRoute = { kind: "current" }): Promise<SiteSnapshot> {
   const path =
     route.kind === "current"
       ? "data/snapshot.json"

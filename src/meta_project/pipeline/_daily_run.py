@@ -1,7 +1,8 @@
 """One daily run of one Living Meta-analysis: the Maintainer's decisions first, then the
 search and screening, then the retraction check, then issues for any new Escalation, then
-the inclusion of every eligible record as one dated version (#12). A failing search skips the retraction check until the next run, which catches up: a
-notice, once published, stays linked to its article."""
+the inclusion of every eligible record as one dated version (ADR-0011). A failing search
+skips the retraction check until the next run, which catches up: a notice, once
+published, stays linked to its article."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass

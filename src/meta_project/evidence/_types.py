@@ -10,6 +10,13 @@ Effects = Literal["common", "random"]
 FrequentistStyle = Literal["netmeta", "stata-reml"]
 """The Seed's frequentist model: R `netmeta` or Stata `network`/`mvmeta` REML (ADR-0002)."""
 Direction = Literal["higher", "lower"]
+Purpose = Literal["live", "benchmark"]
+PURPOSES: tuple[Purpose, ...] = get_args(Purpose)
+
+DUMMY_SOURCE = "dummy"
+"""The search source of every Dummy Study's record. Only a Living Meta-analysis whose
+purpose is `benchmark` may hold one (spec #1: a Dummy Study never enters a Living
+Meta-analysis)."""
 
 
 class EvidenceError(ValueError):
@@ -60,6 +67,9 @@ class LivingMetaAnalysisDefinition:
     """None until the Living Meta-analysis is searched daily."""
     style: FrequentistStyle = "netmeta"
     """`model.style` in the definition file; `netmeta` unless it says otherwise."""
+    purpose: Purpose = "live"
+    """`benchmark` for the made-up Living Meta-analyses the Benchmark runs Dummy Studies
+    through. Every other Living Meta-analysis is `live`, and refuses Dummy Studies."""
 
     def treatment(self, treatment_id: str) -> Treatment:
         return next(t for t in self.treatments if t.id == treatment_id)
@@ -318,7 +328,7 @@ class UpdateNote:
 
 @dataclass(frozen=True)
 class EvidenceUpdate:
-    """Everything one update writes, all at once (ADR-0009)."""
+    """Everything one update writes, all at once (ADR-0011)."""
 
     studies: tuple[IncludedStudy, ...]
     note: UpdateNote
@@ -342,7 +352,9 @@ class EvidenceState:
         A Registry Result whose trial's journal publication is already included is not
         waiting: the publication replaced it (ADR-0007)."""
         included = {s.extraction.record for s in self.studies if s.extraction is not None}
-        published = {i for s in self.studies if s.report == "journal_publication" for i in s.registry_ids}
+        published = {
+            i for s in self.studies if s.report == "journal_publication" for i in s.registry_ids
+        }
         return tuple(
             entry
             for entry in self.screening_ledger

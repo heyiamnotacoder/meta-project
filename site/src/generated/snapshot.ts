@@ -297,7 +297,7 @@ export interface UpdateNote {
   pipelineVersion: string;
 }
 /**
- * Present only in a frozen, dated version (ADR-0009), never in the current snapshot.
+ * Present only in a frozen, dated version (ADR-0011), never in the current snapshot.
  *
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
  * via the `definition` "Version".

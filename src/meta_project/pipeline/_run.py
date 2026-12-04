@@ -44,13 +44,13 @@ def run_daily_update(
     """Run each Living Meta-analysis's daily run in turn, one at a time (ADR-0003):
     the Maintainer's decisions on Escalations, the search and screening, the retraction
     check, an issue for each new Escalation, then the inclusion of eligible records as a
-    new dated version (`daily_run`, ADR-0009).
+    new dated version (`daily_run`, ADR-0011).
 
     Any failure stops only that Living Meta-analysis, and the run goes on. Reaching the
     spending cap stops the whole run. Each kind of problem raises one issue: one listing
     every failure, and one for the cap. What a Living Meta-analysis screened before it
     stopped is already in its ledger, and an update is written only once complete, so the
-    next run picks up the missed days and waiting records on its own (ADR-0005, 0006, 0009).
+    next run picks up the missed days and waiting records on its own (ADR-0005, 0006, 0011).
     """
     screened: dict[str, int] = {}
     published: dict[str, str] = {}

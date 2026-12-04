@@ -26,7 +26,7 @@ def include_eligible(
 
     Everything is worked out before anything is written, and then written in one call,
     so a failure leaves the store as it was and the records waiting for the next run
-    (ADR-0010). A record with no source text, a source that fails, an extraction the
+    (ADR-0011). A record with no source text, a source that fails, an extraction the
     model won't give, or a study that clashes with one already included waits too; the
     others go ahead. Returns the published version (None if nothing was included) and
     the records left waiting, by record id, with why.

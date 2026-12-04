@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Commit each Living Meta-analysis folder under evidence/ that changed, one commit each,
 # then the month's LLM spend log (ADR-0006) if it changed.
-# A daily update writes only inside its own folder (ADR-0009), so each update, with its
+# A daily update writes only inside its own folder (ADR-0011), so each update, with its
 # new Screening Ledger lines, Included Studies, Update Note and frozen version, is exactly
 # one commit. Prints "committed=true" when it made any commit.
 #

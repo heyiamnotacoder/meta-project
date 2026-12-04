@@ -2,12 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/heyiamnotacoder/meta-project/schema/benchmark.schema.json",
   "title": "BenchmarkResults",
-  "description": "Benchmark results for each Pipeline Version, produced by `benchmark` (ADR-0008). The site's Benchmark section reads nothing else.",
+  "description": "Benchmark results for each Pipeline Version, produced by `benchmark` (ADR-0008, ADR-0010). The site's Benchmark page reads nothing else.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "schemaVersion",
-    "backTests"
+    "backTests",
+    "benchmarkRuns"
   ],
   "properties": {
     "schemaVersion": {
@@ -17,6 +18,12 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/BackTest"
+      }
+    },
+    "benchmarkRuns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/BenchmarkRun"
       }
     }
   },
@@ -262,6 +269,277 @@
         },
         "reason": {
           "type": "string"
+        }
+      }
+    },
+    "BenchmarkRun": {
+      "description": "One hand run (ticket #21): every Dummy Study through the daily pipeline with the Pipeline Version's models, and every NMA engine against its reference fixtures.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ranOn",
+        "pipelineVersion",
+        "codeVersion",
+        "dummyStudies",
+        "ruleCoverage",
+        "statistics"
+      ],
+      "properties": {
+        "ranOn": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "pipelineVersion": {
+          "$ref": "#/$defs/PipelineVersion"
+        },
+        "codeVersion": {
+          "description": "The git commit the run used, when known.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dummyStudies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DummyStudyResult"
+          }
+        },
+        "ruleCoverage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RuleCoverage"
+          }
+        },
+        "statistics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StatisticsSuite"
+          }
+        }
+      }
+    },
+    "DecisionRule": {
+      "enum": [
+        "uncertain-eligibility",
+        "outcome-definition-mismatch",
+        "shared-registry-id",
+        "retraction",
+        "multi-arm",
+        "crossover",
+        "cluster-rct",
+        "partial-reporting",
+        "data-not-extractable",
+        "new-treatment",
+        "not-connected",
+        "registry-result",
+        "preprint",
+        "conclusion-flip",
+        "new-inconsistency"
+      ]
+    },
+    "DummyStudyResult": {
+      "description": "One Dummy Study, scored against its known correct outcome.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "rule",
+        "summary",
+        "expected",
+        "observed",
+        "detail",
+        "passed"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rule": {
+          "$ref": "#/$defs/DecisionRule"
+        },
+        "summary": {
+          "description": "What makes this made-up study test its rule.",
+          "type": "string"
+        },
+        "expected": {
+          "description": "The known correct outcome.",
+          "type": "string"
+        },
+        "observed": {
+          "description": "What the pipeline did, in the same terms.",
+          "type": "string"
+        },
+        "detail": {
+          "description": "Why, as the pipeline recorded it (such as the model's reason).",
+          "type": "string"
+        },
+        "passed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "RuleCoverage": {
+      "description": "One decision rule from the spec and the Dummy Studies that test it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule",
+        "group",
+        "description",
+        "status",
+        "dummyStudies",
+        "awaiting"
+      ],
+      "properties": {
+        "rule": {
+          "$ref": "#/$defs/DecisionRule"
+        },
+        "group": {
+          "enum": [
+            "Escalation trigger",
+            "Design rule",
+            "Network growth",
+            "Evidence source",
+            "Update check"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "covered",
+            "awaiting"
+          ]
+        },
+        "dummyStudies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "awaiting": {
+          "description": "The ticket that builds this rule's stage, while it has no Dummy Study.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "StatisticsSuite": {
+      "description": "One reference program (such as R netmeta) and the engine that must match it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference",
+        "referenceVersion",
+        "engine",
+        "status",
+        "awaiting",
+        "passed",
+        "cases"
+      ],
+      "properties": {
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "referenceVersion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "engine": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "ran",
+            "pending"
+          ]
+        },
+        "awaiting": {
+          "description": "For a pending suite, the ticket that builds the engine.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StatisticsCase"
+          }
+        }
+      }
+    },
+    "StatisticsCase": {
+      "description": "One fixture fitted with one model.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "passed",
+        "checks"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StatisticsCheck"
+          }
+        }
+      }
+    },
+    "StatisticsCheck": {
+      "description": "One quantity compared with the reference.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "quantity",
+        "compared",
+        "maxDifference",
+        "tolerance",
+        "passed"
+      ],
+      "properties": {
+        "quantity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "compared": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxDifference": {
+          "description": "Largest difference from the reference; null when the two do not report the same values.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "passed": {
+          "type": "boolean"
         }
       }
     }

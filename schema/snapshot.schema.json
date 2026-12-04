@@ -39,7 +39,7 @@
       }
     },
     "Version": {
-      "description": "Present only in a frozen, dated version (ADR-0009), never in the current snapshot.",
+      "description": "Present only in a frozen, dated version (ADR-0011), never in the current snapshot.",
       "type": "object",
       "additionalProperties": false,
       "required": ["id", "date"],

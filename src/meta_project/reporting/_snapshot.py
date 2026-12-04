@@ -100,7 +100,7 @@ def build_snapshot(analyses: tuple[AnalysedLivingMetaAnalysis, ...]) -> Snapshot
 def build_version_snapshot(
     analysis: AnalysedLivingMetaAnalysis, version: str, published: date
 ) -> Snapshot:
-    """The frozen snapshot of one published version (ADR-0009), checked against the schema."""
+    """The frozen snapshot of one published version (ADR-0011), checked against the schema."""
     living_meta_analysis = _living_meta_analysis(analysis)
     living_meta_analysis["version"] = {"id": version, "date": published.isoformat()}
     snapshot: Snapshot = {"schemaVersion": 1, "livingMetaAnalyses": [living_meta_analysis]}
@@ -130,7 +130,7 @@ def write_version_snapshot(
     snapshot: Mapping[str, Any], living_meta_analysis_id: str, version: str, out_dir: Path
 ) -> Path:
     """Publish a frozen version as it was written, after checking it still matches the
-    schema (ADR-0009: a schema change must keep every published version valid)."""
+    schema (ADR-0011: a schema change must keep every published version valid)."""
     check_snapshot(snapshot)
     path = out_dir / VERSIONS_DIR / living_meta_analysis_id / f"{version}.json"
     path.parent.mkdir(parents=True, exist_ok=True)

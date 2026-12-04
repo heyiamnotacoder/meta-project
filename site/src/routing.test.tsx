@@ -55,6 +55,7 @@ describe("version-by-date routing", () => {
       version: "2026-12-03-2",
     });
     expect(parseRoute("")).toEqual({ kind: "current" });
+    expect(parseRoute("#benchmark")).toEqual({ kind: "benchmark" });
   });
 
   it("lists every update, newest first, each linking to its dated version", async () => {

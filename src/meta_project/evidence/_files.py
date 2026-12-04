@@ -6,17 +6,19 @@ Layout of one Living Meta-analysis:
     <root>/<id>/studies/<study>.yaml        one file per Included Study
     <root>/<id>/screening-ledger.jsonl      the Screening Ledger (ADR-0005)
     <root>/<id>/escalations/<escalation>.yaml  one file per Escalation (ADR-0009)
+    <root>/<id>/update-notes/<version>.yaml  one Update Note per published version (ADR-0011)
+    <root>/<id>/versions/<version>.json      the frozen site snapshot of that version
 
 A study file holds arm-level data under `outcomes`, and may list Outcomes it reports
 without usable data, each with one sentence for the reader:
 
     not_extractable: {<outcome>: <why>}     reported, but no numbers could be extracted
     unusable_design: {<outcome>: <why>}     e.g. a crossover trial without paired data
-    <root>/<id>/update-notes/<version>.yaml  one Update Note per published version (ADR-0009)
-    <root>/<id>/versions/<version>.json      the frozen site snapshot of that version
 """
 
 import json
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 from typing import Any, Literal, cast
@@ -26,6 +28,7 @@ import yaml
 from meta_project.evidence._escalations import ESCALATIONS_DIR, read_escalations
 from meta_project.evidence._ledger import LEDGER_FILE, read_ledger
 from meta_project.evidence._types import (
+    PURPOSES,
     SOURCE_KINDS,
     STUDY_REPORTS,
     ArmCount,
@@ -40,6 +43,7 @@ from meta_project.evidence._types import (
     LivingMetaAnalysisDefinition,
     NoDataReason,
     Outcome,
+    Purpose,
     ReportedWithoutData,
     SearchStrategy,
     SourceKind,
@@ -65,18 +69,35 @@ def list_ids(root: Path) -> tuple[str, ...]:
 
 def read_state(root: Path, living_meta_analysis_id: str) -> EvidenceState:
     folder = root / living_meta_analysis_id
-    try:
+    with _malformed_as_evidence_error(folder):
         return _read_state(folder, living_meta_analysis_id)
+
+
+def read_definition(root: Path, living_meta_analysis_id: str) -> LivingMetaAnalysisDefinition:
+    folder = root / living_meta_analysis_id
+    with _malformed_as_evidence_error(folder):
+        return _read_definition(folder, living_meta_analysis_id)
+
+
+@contextmanager
+def _malformed_as_evidence_error(folder: Path) -> Iterator[None]:
+    try:
+        yield
+    except EvidenceError:
+        raise
     except (KeyError, TypeError, ValueError) as error:
-        if isinstance(error, EvidenceError):
-            raise
         raise EvidenceError(f"{folder}: malformed evidence ({error!r})") from error
 
 
-def _read_state(folder: Path, living_meta_analysis_id: str) -> EvidenceState:
+def _read_definition(folder: Path, living_meta_analysis_id: str) -> LivingMetaAnalysisDefinition:
     definition = _parse_definition(_read_yaml(folder / DEFINITION_FILE))
     if definition.id != living_meta_analysis_id:
         raise EvidenceError(f"{folder}: id {definition.id!r} does not match its folder")
+    return definition
+
+
+def _read_state(folder: Path, living_meta_analysis_id: str) -> EvidenceState:
+    definition = _read_definition(folder, living_meta_analysis_id)
     # A Registry Result whose journal publication is also on file is replaced by it
     # (ADR-0007), even if its file has not been removed yet.
     studies = without_superseded_registry_results(
@@ -97,7 +118,7 @@ def _read_state(folder: Path, living_meta_analysis_id: str) -> EvidenceState:
 
 def write_update(root: Path, living_meta_analysis_id: str, update: EvidenceUpdate) -> None:
     """Write one update: its studies, Update Note and frozen version, after checking all of
-    them, so that a bad update writes nothing (ADR-0009)."""
+    them, so that a bad update writes nothing (ADR-0011)."""
     folder = root / living_meta_analysis_id
     before = read_state(root, living_meta_analysis_id)
     after = before.with_studies(update.studies)
@@ -204,6 +225,7 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         eligibility_rule=None if eligibility_rule is None else str(eligibility_rule).strip(),
         search=search,
         style=cast(FrequentistStyle, style),
+        purpose=cast(Purpose, _one_of(data.get("purpose", "live"), PURPOSES, "purpose")),
     )
 
 

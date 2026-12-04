@@ -20,4 +20,4 @@ Version files are frozen: written once by the update that made them and never re
 
 ## Consequences
 
-The snapshot schema must stay readable for every version already published: a new field is optional, or comes with a one-off migration that changes the shape of old version files but never their numbers. A test checks every committed version file against the current schema, so a breaking change fails CI. A version file holds one Living Meta-analysis in the same `SiteSnapshot` shape as the current snapshot, so the site renders both with the same components.
+The snapshot schema must stay readable for every version already published: a new field is optional, or comes with a one-off migration that changes the shape of old version files but never their numbers. Building the site checks every committed version file against the current schema, and the snapshot contract test builds the site from the real `evidence/` folder, so a breaking change fails CI. A version file holds one Living Meta-analysis in the same `SiteSnapshot` shape as the current snapshot, so the site renders both with the same components.

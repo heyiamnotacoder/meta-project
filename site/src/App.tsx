@@ -7,8 +7,8 @@ import { UpdateNotes } from "./components/UpdateNotes";
 import type { BenchmarkResults } from "./generated/benchmark";
 import type { LivingMetaAnalysis, SiteSnapshot } from "./generated/snapshot";
 import { loadBenchmark } from "./benchmark";
-import { CURRENT_HREF, parseRoute, type Route } from "./route";
-import { loadSnapshot } from "./snapshot";
+import { BENCHMARK_HREF, CURRENT_HREF, parseRoute, type Route } from "./route";
+import { loadSnapshot, type SnapshotRoute } from "./snapshot";
 
 type State =
   | { status: "loading" }
@@ -16,9 +16,32 @@ type State =
   | { status: "ready"; snapshot: SiteSnapshot };
 
 export function App() {
-  const [state, setState] = useState<State>({ status: "loading" });
   const route = useRoute();
-  const [benchmark, setBenchmark] = useState<BenchmarkResults | null>(null);
+  const onBenchmark = route.kind === "benchmark";
+
+  return (
+    <main>
+      <header>
+        <h1>Meta Project</h1>
+        <p className="lede">Living network meta-analyses, kept current automatically.</p>
+        <nav className="site-nav">
+          <a href={CURRENT_HREF} aria-current={onBenchmark ? undefined : "page"}>
+            Living Meta-analyses
+          </a>
+          <a href={BENCHMARK_HREF} aria-current={onBenchmark ? "page" : undefined}>
+            Benchmark
+          </a>
+        </nav>
+      </header>
+      {route.kind === "benchmark" ? <BenchmarkPage /> : <AnalysesPage route={route} />}
+    </main>
+  );
+}
+
+/** The current Living Meta-analyses, or one frozen dated version of one of them. */
+function AnalysesPage({ route }: { route: SnapshotRoute }) {
+  const [state, setState] = useState<State>({ status: "loading" });
+  const key = route.kind === "version" ? `${route.livingMetaAnalysis}/${route.version}` : "";
 
   useEffect(() => {
     let current = true;
@@ -30,26 +53,31 @@ export function App() {
     return () => {
       current = false;
     };
-  }, [route.kind, route.kind === "version" ? `${route.livingMetaAnalysis}/${route.version}` : ""]);
-
-  useEffect(() => {
-    // The Benchmark is optional: until a back-test has run there is nothing to show.
-    loadBenchmark().then(setBenchmark, () => setBenchmark(null));
-  }, []);
+    // `key` names the route; the route object itself is new on every render.
+  }, [route.kind, key]);
 
   return (
-    <main>
-      <header>
-        <h1>Meta Project</h1>
-        <p className="lede">Living network meta-analyses, kept current automatically.</p>
-      </header>
+    <>
       {state.status === "loading" && <p>Loading…</p>}
       {state.status === "error" && <p role="alert">{state.message}</p>}
       {state.status === "ready" &&
-        state.snapshot.livingMetaAnalyses.map((analysis) => <LivingMetaAnalysisSection key={analysis.id} analysis={analysis} />)}
-      {benchmark && benchmark.backTests.length > 0 && <BenchmarkSection results={benchmark} />}
-    </main>
+        state.snapshot.livingMetaAnalyses.map((analysis) => (
+          <LivingMetaAnalysisSection key={analysis.id} analysis={analysis} />
+        ))}
+    </>
   );
+}
+
+function BenchmarkPage() {
+  const [benchmark, setBenchmark] = useState<BenchmarkResults | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    loadBenchmark().then(setBenchmark, (failure: unknown) => setError(String(failure)));
+  }, []);
+
+  if (error) return <p role="alert">{error}</p>;
+  return benchmark ? <BenchmarkSection results={benchmark} /> : <p>Loading…</p>;
 }
 
 /** The route in the URL fragment, kept in step with the browser's back and forward. */

@@ -18,10 +18,10 @@ import jsonschema
 
 from meta_project import extraction, reporting, screening
 from meta_project.evidence import EvidenceStore, ScreenedRecord
-from meta_project.llm import LlmReply, LlmRequest
 from meta_project.issues import Issue, IssueComment, IssueRef
+from meta_project.llm import LlmReply, LlmRequest
 from meta_project.pipeline import build_site_data, daily_run
-from meta_project.retrieval import Retriever, SourceText
+from meta_project.retrieval import RetrievalError, Retriever, SourceText
 from meta_project.search import PublicationNotice, Record, SearchWindow
 
 REPO = Path(__file__).resolve().parent.parent
@@ -302,6 +302,38 @@ def test_old_versions_stay_reachable_by_date_after_a_new_update(tmp_path: Path) 
     abstract_study = next(s for s in store.load(LMA).studies if s.label == "ALFA-4")
     assert abstract_study.extraction is not None
     assert abstract_study.extraction.source_kind == "abstract", "no posted results: abstract"
+
+
+class FailingSource:
+    """A source that is down for one record."""
+
+    def __init__(self, record_id: str) -> None:
+        self.record_id = record_id
+
+    def find(self, record: ScreenedRecord) -> SourceText | None:
+        if record.id == self.record_id:
+            raise RetrievalError("ClinicalTrials.gov returned HTTP 503")
+        return None
+
+
+def test_a_record_whose_source_fails_waits_while_the_others_are_included(
+    tmp_path: Path,
+) -> None:
+    store = _store(tmp_path)
+    down = _record("701", date(2026, 11, 20), nct="NCT00000701")
+    fine = _record("702", date(2026, 11, 21))
+    llm = FakeLlm()
+    llm.script[(EXTRACTOR, fine.id)] = _extracted(
+        "ALFA-7", [("placebo", 10, 100), ("alfadrug", 25, 100)]
+    )
+    retriever = Retriever([FailingSource(down.id), FakeAbstracts()])
+
+    version = _update(store, date(2026, 12, 3), [down, fine], llm, retriever)
+
+    assert version == "2026-12-03"
+    state = store.load(LMA)
+    assert [s.label for s in state.studies if s.id not in SEED_STUDIES] == ["ALFA-7"]
+    assert [e.record.id for e in state.awaiting_inclusion] == [down.id]
 
 
 def test_update_note_prose_with_a_number_not_in_the_difference_is_never_published(
