@@ -3,6 +3,7 @@ import { BenchmarkSection } from "./components/BenchmarkSection";
 import { IncludedStudies } from "./components/IncludedStudies";
 import { OutcomeSection } from "./components/OutcomeSection";
 import { PrismaFlow } from "./components/PrismaFlow";
+import { RiskOfBias } from "./components/RiskOfBias";
 import type { BenchmarkResults } from "./generated/benchmark";
 import type { LivingMetaAnalysis, SiteSnapshot } from "./generated/snapshot";
 import { loadBenchmark } from "./benchmark";
@@ -52,6 +53,7 @@ function LivingMetaAnalysisSection({ analysis }: { analysis: LivingMetaAnalysis 
         <OutcomeSection key={outcome.id} outcome={outcome} headingId={`outcome-${analysis.id}-${outcome.id}`} />
       ))}
       <IncludedStudies studies={analysis.studies} />
+      <RiskOfBias studies={analysis.studies} />
       {analysis.screening && <PrismaFlow screening={analysis.screening} />}
     </section>
   );

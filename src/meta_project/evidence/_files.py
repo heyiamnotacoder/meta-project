@@ -12,6 +12,17 @@ without usable data, each with one sentence for the reader:
 
     not_extractable: {<outcome>: <why>}     reported, but no numbers could be extracted
     unusable_design: {<outcome>: <why>}     e.g. a crossover trial without paired data
+
+and its RoB 2 judgement once it has one (ADR-0009):
+
+    rob:
+      by: seed | pipeline                  the Seed's own judgement, or the pipeline's
+      overall: low | some-concerns | high
+      domains: {randomisation: ..., deviations_from_intervention: ..., missing_outcome_data: ...,
+                outcome_measurement: ..., selection_of_reported_result: ...}
+                                           all five, or left out if the Seed gave only overall
+      pipeline_version: <version>          by: pipeline only, with
+      assessed_on: <YYYY-MM-DD>
 """
 
 from datetime import date
@@ -23,6 +34,8 @@ import yaml
 from meta_project.evidence._escalations import ESCALATIONS_DIR, read_escalations
 from meta_project.evidence._ledger import LEDGER_FILE, read_ledger
 from meta_project.evidence._types import (
+    ROB_DOMAINS,
+    ROB_LEVELS,
     STUDY_REPORTS,
     ArmCount,
     Direction,
@@ -34,7 +47,10 @@ from meta_project.evidence._types import (
     LivingMetaAnalysisDefinition,
     NoDataReason,
     Outcome,
+    PipelineAssessment,
     ReportedWithoutData,
+    RobJudgement,
+    RobLevel,
     SearchStrategy,
     StudyReport,
     Treatment,
@@ -171,6 +187,7 @@ def _parse_study(
             StudyReport, _one_of(data.get("report", "journal_publication"), STUDY_REPORTS, "report")
         ),
         reported_without_data=_parse_without_data(data, outcomes, outcome_ids, path),
+        rob=_parse_rob(data["rob"], path) if data.get("rob") is not None else None,
     )
 
 
@@ -178,6 +195,32 @@ def _registry_ids(value: object, path: Path) -> tuple[str, ...]:
     if not isinstance(value, list):
         raise EvidenceError(f"{path}: registry_ids must be a list")
     return tuple(str(i) for i in value)
+
+
+def _parse_rob(data: dict[str, Any], path: Path) -> RobJudgement:
+    by = _one_of(data["by"], ("seed", "pipeline"), f"{path}: rob.by")
+    domains = data.get("domains")
+    if domains is not None and set(domains) != set(ROB_DOMAINS):
+        raise EvidenceError(f"{path}: rob.domains must give all of {ROB_DOMAINS}, or be left out")
+    assessed_by: Literal["seed"] | PipelineAssessment = "seed"
+    if by == "pipeline":
+        version, assessed_on = data.get("pipeline_version"), data.get("assessed_on")
+        if not version or not isinstance(assessed_on, date):
+            raise EvidenceError(
+                f"{path}: a pipeline RoB judgement needs pipeline_version and assessed_on"
+            )
+        assessed_by = PipelineAssessment(pipeline_version=str(version), assessed_on=assessed_on)
+    return RobJudgement(
+        overall=_rob_level(data["overall"], path, "overall"),
+        domains=None
+        if domains is None
+        else {d: _rob_level(domains[d], path, d) for d in ROB_DOMAINS},
+        assessed_by=assessed_by,
+    )
+
+
+def _rob_level(value: object, path: Path, field: str) -> RobLevel:
+    return cast(RobLevel, _one_of(value, ROB_LEVELS, f"{path}: rob {field}"))
 
 
 def _parse_without_data(

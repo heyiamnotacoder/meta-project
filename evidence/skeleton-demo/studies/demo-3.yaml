@@ -4,3 +4,7 @@ outcomes:
   responder:
     - {treatment: placebo, events: 8, total: 90}
     - {treatment: betadrug, events: 18, total: 92}
+rob:
+  by: seed
+  overall: high
+  domains: {randomisation: some-concerns, deviations_from_intervention: low, missing_outcome_data: high, outcome_measurement: low, selection_of_reported_result: some-concerns}

@@ -1,4 +1,5 @@
 import type { Model, Outcome } from "../generated/snapshot";
+import { CertaintyTable } from "./CertaintyTable";
 import { ForestPlot } from "./ForestPlot";
 import { LeagueTable } from "./LeagueTable";
 import { NetworkDiagram } from "./NetworkDiagram";
@@ -31,6 +32,7 @@ export function OutcomeSection({ outcome, headingId }: { outcome: Outcome; headi
             effectMeasure={outcome.effectMeasure}
             interval={outcome.interval}
           />
+          <CertaintyTable certainty={outcome.certainty} name={name} outcomeName={outcome.name} />
         </>
       )}
       <NotPooledStudies studies={outcome.notPooled} outcomeName={outcome.name} />

@@ -4,8 +4,8 @@ import type { IncludedStudy } from "../generated/snapshot";
 import { IncludedStudies } from "./IncludedStudies";
 
 const studies: IncludedStudy[] = [
-  { id: "SMITH-2026", label: "Smith 2026", report: "journal_publication", registryIds: ["NCT00000001"] },
-  { id: "NCT00000002", label: "Alfadrug phase 3 (posted results)", report: "registry_result", registryIds: ["NCT00000002"] },
+  { id: "SMITH-2026", label: "Smith 2026", report: "journal_publication", registryIds: ["NCT00000001"], rob: null },
+  { id: "NCT00000002", label: "Alfadrug phase 3 (posted results)", report: "registry_result", registryIds: ["NCT00000002"], rob: null },
 ];
 
 describe("IncludedStudies", () => {

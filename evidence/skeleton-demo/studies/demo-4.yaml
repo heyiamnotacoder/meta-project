@@ -8,3 +8,10 @@ outcomes:
   responder:
     - {treatment: alfadrug, events: 28, total: 105}
     - {treatment: betadrug, events: 22, total: 100}
+# As if the pipeline had included it and judged it.
+rob:
+  by: pipeline
+  overall: some-concerns
+  domains: {randomisation: low, deviations_from_intervention: low, missing_outcome_data: some-concerns, outcome_measurement: low, selection_of_reported_result: low}
+  pipeline_version: demo (made up)
+  assessed_on: 2026-12-04

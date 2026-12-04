@@ -4,3 +4,8 @@ outcomes:
   responder:
     - {treatment: placebo, events: 10, total: 100}
     - {treatment: alfadrug, events: 14, total: 100}
+# Made-up RoB 2 judgements, written as a Seed's would be.
+rob:
+  by: seed
+  overall: low
+  domains: {randomisation: low, deviations_from_intervention: low, missing_outcome_data: low, outcome_measurement: low, selection_of_reported_result: low}

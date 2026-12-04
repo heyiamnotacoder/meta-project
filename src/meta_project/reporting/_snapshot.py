@@ -15,6 +15,7 @@ from meta_project.evidence import (
     LivingMetaAnalysisDefinition,
     StudyReport,
 )
+from meta_project.reporting._certainty import RobJson, rob_json
 from meta_project.reporting._outcome import (
     OutcomeAnalysis,
     OutcomeJson,
@@ -40,6 +41,7 @@ class IncludedStudyJson(TypedDict):
     label: str
     report: StudyReport
     registryIds: list[str]
+    rob: RobJson | None
 
 
 class LivingMetaAnalysisJson(TypedDict):
@@ -118,6 +120,7 @@ def _living_meta_analysis(analysis: AnalysedLivingMetaAnalysis) -> LivingMetaAna
                 "label": study.label,
                 "report": study.report,
                 "registryIds": list(study.registry_ids),
+                "rob": None if study.rob is None else rob_json(study.rob),
             }
             for study in sorted(analysis.studies, key=lambda s: s.id)
         ],

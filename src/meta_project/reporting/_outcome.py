@@ -9,7 +9,9 @@ from dataclasses import dataclass
 from itertools import combinations
 from typing import Literal, TypedDict
 
+from meta_project.certainty import ComparisonCertainty
 from meta_project.evidence import NoDataReason, Outcome
+from meta_project.reporting._certainty import CertaintyJson, certainty_json
 from meta_project.stats import (
     BinaryNetwork,
     Effects,
@@ -114,6 +116,7 @@ class OutcomeJson(TypedDict):
     league: list[ComparisonJson]
     ranking: RankingJson | None
     notPooled: list[NotPooledJson]
+    certainty: list[CertaintyJson]
 
 
 @dataclass(frozen=True)
@@ -137,6 +140,8 @@ class OutcomeAnalysis:
     unpooled: tuple[UnpooledStudy, ...]
     """Every Included Study that reports the Outcome but is not in the estimates: the
     ones `stats` could not pool, then the ones without usable data."""
+    certainty: tuple[ComparisonCertainty, ...] = ()
+    """Each comparison of the fitted network once, rated by the certainty rules."""
 
 
 TreatmentLookup = Callable[[str], TreatmentJson]
@@ -182,6 +187,7 @@ def outcome_json(
             }
             for u in analysis.unpooled
         ],
+        "certainty": [certainty_json(c) for c in analysis.certainty],
     }
 
 

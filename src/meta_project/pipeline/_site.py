@@ -1,11 +1,12 @@
 """Build the site's data from the evidence store:
-evidence -> stats (one fit per Outcome) -> reporting (schema-checked snapshot).
+evidence -> stats (one fit per Outcome) -> certainty (each comparison's rating) ->
+reporting (schema-checked snapshot).
 """
 
 from collections.abc import Sequence
 from pathlib import Path
 
-from meta_project import stats
+from meta_project import certainty, stats
 from meta_project.evidence import EvidenceState, EvidenceStore, IncludedStudy, Outcome
 from meta_project.reporting import (
     AnalysedLivingMetaAnalysis,
@@ -46,9 +47,15 @@ def _analyse_outcome(
     pooled = state.pooled_studies(outcome.id)
     network = _network(state.definition.reference_treatment, outcome, pooled)
     fit: stats.NetworkFit | None
+    rated: tuple[certainty.ComparisonCertainty, ...] = ()
     try:
         fit = stats.fit(network, model)
         engine_not_pooled = fit.not_pooled
+        rated = certainty.rate_certainty(
+            fit,
+            stats.comparison_evidence(network, model.effects),
+            {s.id: s.rob.overall for s in pooled if s.rob is not None},
+        )
     except stats.NoConnectedEvidenceError as nothing_to_pool:
         # Shown without estimates until a trial links it to the reference (story 50).
         fit, engine_not_pooled = None, nothing_to_pool.not_pooled
@@ -56,6 +63,7 @@ def _analyse_outcome(
         outcome,
         network,
         fit,
+        certainty=rated,
         unpooled=(
             *(UnpooledStudy(n.study_id, n.reason) for n in engine_not_pooled),
             *(

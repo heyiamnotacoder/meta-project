@@ -94,6 +94,40 @@ class ReportedWithoutData:
     """One sentence for the reader, such as "Only a p-value is reported."."""
 
 
+RobLevel = Literal["low", "some-concerns", "high"]
+"""A RoB 2 judgement, overall or for one domain."""
+ROB_LEVELS: tuple[RobLevel, ...] = get_args(RobLevel)
+RobDomain = Literal[
+    "randomisation",
+    "deviations_from_intervention",
+    "missing_outcome_data",
+    "outcome_measurement",
+    "selection_of_reported_result",
+]
+"""The five RoB 2 domains, in the tool's order."""
+ROB_DOMAINS: tuple[RobDomain, ...] = get_args(RobDomain)
+
+
+@dataclass(frozen=True)
+class PipelineAssessment:
+    """Who made a RoB 2 judgement when the pipeline did: the Pipeline Version and the day."""
+
+    pipeline_version: str
+    assessed_on: date
+
+
+@dataclass(frozen=True)
+class RobJudgement:
+    """One Included Study's RoB 2 judgement (ADR-0009)."""
+
+    overall: RobLevel
+    domains: Mapping[RobDomain, RobLevel] | None
+    """All five domains, or None when the Seed published only the overall judgement."""
+    assessed_by: Literal["seed"] | PipelineAssessment
+    """`seed`: the Seed Meta-analysis's own judgement, kept as it is. Otherwise the
+    pipeline's, with the Pipeline Version that made it."""
+
+
 @dataclass(frozen=True)
 class IncludedStudy:
     id: str
@@ -110,6 +144,8 @@ class IncludedStudy:
     report: StudyReport = "journal_publication"
     pmid: str | None = None
     """The journal publication's PMID, which the daily retraction check looks up."""
+    rob: RobJudgement | None = None
+    """None until the study has been assessed."""
 
 
 RecordKind = Literal["journal_article", "preprint", "registry_result"]

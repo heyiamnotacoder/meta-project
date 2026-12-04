@@ -1,6 +1,12 @@
 /* Generated from schema/snapshot.schema.json by scripts/generate-types.mjs. Do not edit. */
 
 /**
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "RobLevel".
+ */
+export type RobLevel = "low" | "some-concerns" | "high";
+
+/**
  * Everything the site shows, produced by `reporting`. The site reads nothing else.
  */
 export interface SiteSnapshot {
@@ -61,6 +67,10 @@ export interface Outcome {
    * Included Studies that report this Outcome but add nothing to its estimates, with the reason.
    */
   notPooled: NotPooledStudy[];
+  /**
+   * Each comparison of the pooled network once (the later Treatment vs the earlier, reference first), rated by fixed CINeMA rules (ADR-0012). Empty while nothing is estimated.
+   */
+  certainty: ComparisonCertainty[];
 }
 /**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
@@ -205,6 +215,33 @@ export interface Study {
 }
 /**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "ComparisonCertainty".
+ */
+export interface ComparisonCertainty {
+  treatment: string;
+  versus: string;
+  /**
+   * Null when a study the estimate rests on has no RoB judgement yet.
+   */
+  level: "high" | "moderate" | "low" | "very-low" | null;
+  domains: {
+    withinStudyBias: DomainRating;
+    reportingBias: DomainRating;
+    imprecision: DomainRating;
+    heterogeneity: DomainRating;
+    incoherence: DomainRating;
+  };
+}
+/**
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "DomainRating".
+ */
+export interface DomainRating {
+  concern: "no-concerns" | "some-concerns" | "major-concerns" | "not-assessed";
+  reason: string;
+}
+/**
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
  * via the `definition` "IncludedStudy".
  */
 export interface IncludedStudy {
@@ -215,6 +252,37 @@ export interface IncludedStudy {
    */
   report: "journal_publication" | "registry_result";
   registryIds: string[];
+  /**
+   * The study's RoB 2 judgement, or null until it has been assessed.
+   */
+  rob: RobJudgement | null;
+}
+/**
+ * RoB 2. A Seed study keeps the Seed's own judgement; a study the pipeline included was judged by the Pipeline Version named.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "RobJudgement".
+ */
+export interface RobJudgement {
+  overall: RobLevel;
+  /**
+   * The five RoB 2 domains, or null when the Seed published only the overall judgement.
+   */
+  domains: RobDomains | null;
+  assessedBy: "seed" | "pipeline";
+  pipelineVersion: string | null;
+  assessedOn: string | null;
+}
+/**
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "RobDomains".
+ */
+export interface RobDomains {
+  randomisation: RobLevel;
+  deviationsFromIntervention: RobLevel;
+  missingOutcomeData: RobLevel;
+  outcomeMeasurement: RobLevel;
+  selectionOfReportedResult: RobLevel;
 }
 /**
  * The daily search so far, counted from the Screening Ledger. Present once the Living Meta-analysis is searched.
