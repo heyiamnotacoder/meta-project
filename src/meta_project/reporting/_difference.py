@@ -8,10 +8,10 @@ import math
 from dataclasses import dataclass
 
 from meta_project.evidence import IncludedStudy, SourceKind
-from meta_project.stats import NetworkFit
 from meta_project.reporting._outcome import OutcomeAnalysis
 from meta_project.reporting._review import UpdateReview, review_update
 from meta_project.reporting._snapshot import AnalysedLivingMetaAnalysis
+from meta_project.stats import NetworkFit
 
 
 @dataclass(frozen=True)

@@ -106,6 +106,36 @@ def from_notices(
     return _new(raised, state)
 
 
+def from_inconsistency(
+    entries: Sequence[LedgerEntry], evidence_seen: str, state: EvidenceState, today: date
+) -> tuple[Escalation, ...]:
+    """New significant inconsistency holds the whole update: one Escalation on each record
+    the update would have included, all answered by one decision (see `issues_for`)."""
+    raised = [
+        Escalation(
+            trigger="new_inconsistency",
+            subject=entry.record.id,
+            subject_title=entry.record.title,
+            raised_on=today,
+            evidence_seen=evidence_seen,
+        )
+        for entry in entries
+    ]
+    return _new(raised, state)
+
+
+def accepted_despite_inconsistency(state: EvidenceState, record_id: str) -> bool:
+    """The Maintainer included this record after its update was held for new inconsistency,
+    so the inconsistency it brings is not new to them."""
+    return any(
+        e.trigger == "new_inconsistency"
+        and e.subject == record_id
+        and e.resolution is not None
+        and e.resolution.decision == "include"
+        for e in state.escalations
+    )
+
+
 def _new(raised: Iterable[Escalation], state: EvidenceState) -> tuple[Escalation, ...]:
     """Each trigger is raised once per subject, ever: a resolved one is not raised again."""
     known = {e.id for e in state.escalations}

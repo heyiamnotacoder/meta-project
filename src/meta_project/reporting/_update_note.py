@@ -23,7 +23,10 @@ from meta_project.reporting._review import (
     ConclusionFlip,
     EffectFlip,
     EffectFlipRule,
+    NewGlobalInconsistency,
+    NewNodeSplitInconsistency,
     TopRankFlip,
+    UpdateReview,
 )
 from meta_project.stats import LogInterval
 
@@ -71,12 +74,55 @@ def update_note_facts(
     """The difference as plain sentences, the only source of the note's numbers."""
     names = {t.id: t.name for t in definition.treatments}
     outcomes = {o.id: o for o in definition.outcomes}
-    interval = "95% CI" if definition.framework == "frequentist" else "95% CrI"
+    interval = _interval_kind(definition)
     facts = [_added(study, outcomes) for study in difference.studies_added]
     facts += [_estimate(c, names, outcomes, interval) for c in difference.estimate_changes]
     facts += [_rank(c, names, outcomes) for c in difference.rank_changes]
-    facts += [_flip(f, names, outcomes, interval) for f in difference.review.conclusion_flips]
+    facts += conclusion_flip_facts(difference.review, definition)
     return tuple(facts)
+
+
+def conclusion_flip_facts(
+    review: UpdateReview, definition: LivingMetaAnalysisDefinition
+) -> tuple[str, ...]:
+    """Each Conclusion Flip as a plain sentence, for the Update Note and its issue."""
+    names = {t.id: t.name for t in definition.treatments}
+    outcomes = {o.id: o for o in definition.outcomes}
+    interval = _interval_kind(definition)
+    return tuple(_flip(f, names, outcomes, interval) for f in review.conclusion_flips)
+
+
+def inconsistency_facts(review: UpdateReview, definition: LivingMetaAnalysisDefinition) -> str:
+    """The new inconsistency that holds an update, in a sentence per finding."""
+    names = {t.id: t.name for t in definition.treatments}
+    outcomes = {o.id: o.name for o in definition.outcomes}
+    sentences = []
+    for found in review.new_inconsistency:
+        outcome = outcomes[found.outcome_id]
+        match found:
+            case NewNodeSplitInconsistency(node_split=split):
+                what = (
+                    f"{outcome}, {names[split.treatment]} vs {names[split.versus]}: direct and "
+                    f"indirect evidence now disagree (node-split p {_p(split.p_value)}"
+                )
+            case NewGlobalInconsistency(test=test):
+                what = (
+                    f"{outcome}: the trial designs now disagree beyond heterogeneity "
+                    f"(design-by-treatment test p {_p(test.p_value)}"
+                )
+            case unknown:
+                assert_never(unknown)
+        was = found.previous_p_value
+        sentences.append(what + (")." if was is None else f"; it was {was:.3f} before)."))
+    return " ".join(sentences)
+
+
+def _p(p_value: float) -> str:
+    return "< 0.001" if p_value < 0.001 else f"= {p_value:.3f}"
+
+
+def _interval_kind(definition: LivingMetaAnalysisDefinition) -> str:
+    return "95% CI" if definition.framework == "frequentist" else "95% CrI"
 
 
 def write_update_note(

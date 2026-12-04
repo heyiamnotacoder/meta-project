@@ -51,5 +51,9 @@ def daily_run(
         open_issues(store, living_meta_analysis_id, tracker)
     check_publication_notices(store, living_meta_analysis_id, notices, today)
     open_issues(store, living_meta_analysis_id, tracker)
-    version, waiting = include_eligible(store, living_meta_analysis_id, today, retriever, llm)
+    version, waiting = include_eligible(
+        store, living_meta_analysis_id, today, retriever, llm, tracker
+    )
+    # A held update's Escalation reaches the Maintainer today, not tomorrow.
+    open_issues(store, living_meta_analysis_id, tracker)
     return DailyRun(resolved=resolved, screened=screened, version=version, waiting=waiting)

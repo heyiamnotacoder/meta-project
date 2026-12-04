@@ -14,20 +14,24 @@ def record_decisions(
     store: EvidenceStore, living_meta_analysis_id: str, tracker: IssueTracker, today: date
 ) -> tuple[Escalation, ...]:
     """Record each decision the Maintainer has made on an open Escalation's issue, and close
-    the issue. Returns the Escalations resolved, which apply from this run on."""
-    resolved = []
+    the issue. Escalations that share an issue share its decision. Returns the Escalations
+    resolved, which apply from this run on."""
+    by_issue: dict[int, list[Escalation]] = {}
     for escalation in store.load(living_meta_analysis_id).escalations:
-        if not escalation.is_open or escalation.issue is None:
-            continue
-        resolution = escalations.read_decision(tracker.comments(escalation.issue), today)
+        if escalation.is_open and escalation.issue is not None:
+            by_issue.setdefault(escalation.issue, []).append(escalation)
+    resolved = []
+    for issue, waiting in by_issue.items():
+        resolution = escalations.read_decision(tracker.comments(issue), today)
         if resolution is None:
             continue
-        done = replace(escalation, resolution=resolution)
+        done = [replace(escalation, resolution=resolution) for escalation in waiting]
         # Closed first: if saving then fails, the next run reads the same decision from
         # the closed issue and tries again, instead of leaving the issue open for good.
-        tracker.close(escalation.issue, escalations.closing_comment(done))
-        store.update_escalation(living_meta_analysis_id, done)
-        resolved.append(done)
+        tracker.close(issue, escalations.closing_comment(done[0]))
+        for escalation in done:
+            store.update_escalation(living_meta_analysis_id, escalation)
+        resolved += done
     return tuple(resolved)
 
 
@@ -44,18 +48,19 @@ def check_publication_notices(
 
 
 def open_issues(store: EvidenceStore, living_meta_analysis_id: str, tracker: IssueTracker) -> int:
-    """Open one issue for each Escalation that has none yet. Returns the number opened.
+    """Open an issue for the Escalations that have none yet: one for each, except that the
+    Escalations of one held update share one. Returns the number of issues opened.
 
-    The Escalation is saved before its issue is opened, so a run that fails in between
-    opens the issue next time instead of losing the Escalation."""
+    The Escalations are saved before their issue is opened, so a run that fails in between
+    opens the issue next time instead of losing them."""
     state = store.load(living_meta_analysis_id)
+    unopened = [e for e in state.escalations if e.issue is None and e.is_open]
     opened = 0
-    for escalation in state.escalations:
-        if escalation.issue is not None or not escalation.is_open:
-            continue
-        opened_issue = tracker.open(escalations.issue_for(escalation, state))
-        store.update_escalation(
-            living_meta_analysis_id, replace(escalation, issue=opened_issue.number)
-        )
+    for issue, answered in escalations.issues_for(unopened, state):
+        opened_issue = tracker.open(issue)
+        for escalation in answered:
+            store.update_escalation(
+                living_meta_analysis_id, replace(escalation, issue=opened_issue.number)
+            )
         opened += 1
     return opened

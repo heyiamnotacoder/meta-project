@@ -222,7 +222,12 @@ def world(tmp_path: Path) -> World:
     (folder / "studies").mkdir(parents=True)
     (folder / "living-meta-analysis.yaml").write_text(DEFINITION, encoding="utf-8")
     for study_id, arms in SEED_STUDIES.items():
-        lines = [f"id: {study_id}", f"label: Seed trial {study_id[-1]}", "outcomes:", "  responder:"]
+        lines = [
+            f"id: {study_id}",
+            f"label: Seed trial {study_id[-1]}",
+            "outcomes:",
+            "  responder:",
+        ]
         lines += [f"    - {{treatment: {t}, events: {e}, total: {n}}}" for t, e, n in arms]
         (folder / "studies" / f"{study_id}.yaml").write_text("\n".join(lines) + "\n")
     return World(tmp_path)
