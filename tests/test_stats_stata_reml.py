@@ -75,7 +75,7 @@ def test_consistency_model_matches_stata(smoking: tuple[dict[str, Any], NetworkF
     assert {e.treatment for e in network_fit.effects} == set(expected["effects"])
     for effect in network_fit.effects:
         want = expected["effects"][effect.treatment]
-        assert effect.log_estimate == pytest.approx(want["log_or"], abs=STATA_PRINTED)
+        assert effect.estimate == pytest.approx(want["log_or"], abs=STATA_PRINTED)
         assert effect.standard_error == pytest.approx(want["se"], abs=STATA_PRINTED)
         assert effect.lower == pytest.approx(want["lower"], abs=STATA_PRINTED)
         assert effect.upper == pytest.approx(want["upper"], abs=STATA_PRINTED)
@@ -106,7 +106,7 @@ def test_node_splits_match_stata_sidesplit(smoking: tuple[dict[str, Any], Networ
             want, sign = expected[(split.versus, split.treatment)], -1.0
         pairs = [(split.direct, want["direct"]), (split.indirect, want["indirect"])]
         for interval, theirs in pairs:
-            _assert_log_close(sign * interval.log_estimate, theirs["log_or"], STATA_AUGMENTED)
+            _assert_log_close(sign * interval.estimate, theirs["log_or"], STATA_AUGMENTED)
             low, high = sorted((sign * interval.lower, sign * interval.upper))
             half_width = 1.959963984540054 * theirs["se"]
             _assert_log_close(low, theirs["log_or"] - half_width, STATA_AUGMENTED)
@@ -132,7 +132,7 @@ def test_league_table_matches_metafor_reml(migraine: tuple[dict[str, Any], Netwo
     assert set(league) == set(expected)
     for pair, comparison in league.items():
         want = expected[pair]
-        _assert_log_close(comparison.log_estimate, want["log_or"], 1e-6)
+        _assert_log_close(comparison.estimate, want["log_or"], 1e-6)
         _assert_log_close(comparison.lower, want["lower"], 1e-6)
         _assert_log_close(comparison.upper, want["upper"], 1e-6)
 
@@ -150,7 +150,7 @@ def test_common_effects_model_is_the_netmeta_one() -> None:
     assert stata.tau2 == fit(network, STATA_REML).tau2  # still reported, as netmeta does
     for ours, theirs in zip(stata.league, netmeta.league, strict=True):
         assert (ours.treatment, ours.versus) == (theirs.treatment, theirs.versus)
-        assert ours.log_estimate == pytest.approx(theirs.log_estimate, abs=1e-9)
+        assert ours.estimate == pytest.approx(theirs.estimate, abs=1e-9)
         assert ours.upper == pytest.approx(theirs.upper, abs=1e-9)
     # Cochran's Q, its df and I² describe the data, not the heterogeneity estimator.
     assert stata.diagnostics.q == pytest.approx(netmeta.diagnostics.q, abs=1e-9)

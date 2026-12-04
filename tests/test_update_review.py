@@ -30,7 +30,7 @@ from meta_project.stats import (
     FrequentistDiagnostics,
     FrequentistModel,
     GlobalInconsistencyTest,
-    LogInterval,
+    Interval,
     NetworkFit,
     NodeSplit,
     Ranking,
@@ -42,15 +42,15 @@ from meta_project.stats import (
 OUTCOME = "responder"
 PLACEBO = "placebo"
 
-Interval = tuple[float, float, float]
+Bounds = tuple[float, float, float]
 """(log estimate, lower, upper)."""
 
 
 def _fit(
-    vs_placebo: dict[str, Interval],
+    vs_placebo: dict[str, Bounds],
     *,
     ranking: tuple[str, ...] | None = None,
-    between_treatments: dict[tuple[str, str], Interval] | None = None,
+    between_treatments: dict[tuple[str, str], Bounds] | None = None,
     node_splits: dict[tuple[str, str], float] | None = None,
     global_p: float | None = None,
 ) -> NetworkFit:
@@ -70,7 +70,7 @@ def _fit(
         ).items()
     )
     splits = tuple(
-        NodeSplit(t, v, LogInterval(0.0, -1.0, 1.0), LogInterval(0.0, -1.0, 1.0), p)
+        NodeSplit(t, v, Interval(0.0, -1.0, 1.0), Interval(0.0, -1.0, 1.0), p)
         for (t, v), p in (node_splits or {}).items()
     )
     return NetworkFit(
@@ -96,7 +96,7 @@ def _fit(
 
 
 BENEFIT = (0.6, 0.2, 1.0)
-"""Interval entirely above the null (log OR 0)."""
+"""Bounds entirely above the null (log OR 0)."""
 UNCLEAR_BENEFIT = (0.3, -0.1, 0.7)
 """Same direction, but the interval spans the null."""
 UNCLEAR_HARM = (-0.1, -0.5, 0.3)
@@ -119,7 +119,7 @@ HARM = (-0.6, -1.0, -0.2)
     ],
 )
 def test_a_treatment_vs_placebo_change_across_the_null_is_a_conclusion_flip(
-    before: Interval, after: Interval, rules: set[str]
+    before: Bounds, after: Bounds, rules: set[str]
 ) -> None:
     old = _fit({"alfadrug": before, "betadrug": (0.4, 0.1, 0.7)})
     new = _fit({"alfadrug": after, "betadrug": (0.4, 0.1, 0.7)})
@@ -135,7 +135,7 @@ def test_a_treatment_vs_placebo_change_across_the_null_is_a_conclusion_flip(
     }
     [flip, *_] = _effect_flips(review)
     assert flip.outcome_id == OUTCOME
-    assert (flip.before.log_estimate, flip.after.log_estimate) == (before[0], after[0])
+    assert (flip.before.estimate, flip.after.estimate) == (before[0], after[0])
 
 
 def test_a_new_top_ranked_treatment_is_a_conclusion_flip() -> None:

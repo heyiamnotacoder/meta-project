@@ -15,7 +15,7 @@ from meta_project.stats._frequentist._graph import (
     fit_graph,
 )
 from meta_project.stats._frequentist._wald import wald_interval
-from meta_project.stats._types import GlobalInconsistencyTest, LogInterval, NodeSplit
+from meta_project.stats._types import GlobalInconsistencyTest, Interval, NodeSplit
 
 # netsplit's `tol.direct`: a proportion of direct evidence this close to 1 means there is
 # no indirect evidence to split off.
@@ -88,14 +88,14 @@ def _direct(model: GraphFit, treatment: str, versus: str) -> tuple[float, float]
             continue
         weight = 1 / (contrast.variance + model.tau2)
         total_weight += weight
-        weighted_sum += weight * sign * contrast.log_or
+        weighted_sum += weight * sign * contrast.estimate
     if total_weight == 0.0:
         return None
     return weighted_sum / total_weight, 1 / total_weight
 
 
-def _interval(estimate: float, variance: float) -> LogInterval:
-    return LogInterval(estimate, *wald_interval(estimate, variance))
+def _interval(estimate: float, variance: float) -> Interval:
+    return Interval(estimate, *wald_interval(estimate, variance))
 
 
 def _designs(contrasts: Sequence[Contrast]) -> list[list[Contrast]]:

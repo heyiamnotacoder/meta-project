@@ -7,7 +7,15 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from meta_project import stats
-from meta_project.evidence import EvidenceState, EvidenceStore, IncludedStudy, Outcome
+from meta_project.evidence import (
+    ArmCount,
+    ArmData,
+    ArmMean,
+    EvidenceState,
+    EvidenceStore,
+    IncludedStudy,
+    Outcome,
+)
 from meta_project.reporting import (
     AnalysedLivingMetaAnalysis,
     OutcomeAnalysis,
@@ -84,20 +92,42 @@ def _analyse_outcome(
     )
 
 
-def _network(
-    reference: str, outcome: Outcome, studies: Sequence[IncludedStudy]
-) -> stats.BinaryNetwork:
-    return stats.BinaryNetwork(
-        reference=reference,
-        better=outcome.better,
-        studies=tuple(
-            stats.BinaryStudy(
-                study_id=study.id,
-                arms=tuple(
-                    stats.BinaryArm(arm.treatment, arm.events, arm.total)
-                    for arm in study.outcomes[outcome.id]
+def _network(reference: str, outcome: Outcome, studies: Sequence[IncludedStudy]) -> stats.Network:
+    """The Outcome's arm-level data as `stats` takes it, on the Outcome's effect measure."""
+    match outcome.effect_measure:
+        case "OR":
+            return stats.BinaryNetwork(
+                reference=reference,
+                better=outcome.better,
+                studies=tuple(
+                    stats.BinaryStudy(s.id, _counts(s.outcomes[outcome.id])) for s in studies
                 ),
             )
-            for study in studies
-        ),
-    )
+        case "MD" | "SMD" as measure:
+            return stats.ContinuousNetwork(
+                reference=reference,
+                better=outcome.better,
+                measure=measure,
+                studies=tuple(
+                    stats.ContinuousStudy(s.id, _means(s.outcomes[outcome.id])) for s in studies
+                ),
+            )
+
+
+# `evidence` checks every arm against its Outcome's kind, so these never meet the other kind.
+
+
+def _counts(arms: ArmData) -> tuple[stats.BinaryArm, ...]:
+    out = []
+    for arm in arms:
+        assert isinstance(arm, ArmCount)
+        out.append(stats.BinaryArm(arm.treatment, arm.events, arm.total))
+    return tuple(out)
+
+
+def _means(arms: ArmData) -> tuple[stats.ContinuousArm, ...]:
+    out = []
+    for arm in arms:
+        assert isinstance(arm, ArmMean)
+        out.append(stats.ContinuousArm(arm.treatment, arm.mean, arm.sd, arm.total))
+    return tuple(out)

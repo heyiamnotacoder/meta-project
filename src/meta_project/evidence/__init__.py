@@ -23,6 +23,7 @@ from meta_project.evidence._files import (
 from meta_project.evidence._ledger import LEDGER_FILE, append_to_ledger
 from meta_project.evidence._types import (
     DUMMY_SOURCE,
+    EFFECT_MEASURES,
     ELIGIBILITY_DECISIONS,
     ESCALATION_TRIGGERS,
     EXCLUSION_CATEGORIES,
@@ -33,7 +34,10 @@ from meta_project.evidence._types import (
     STUDY_REPORTS,
     TRIAGE_DECISIONS,
     ArmCount,
+    ArmData,
+    ArmMean,
     DateRange,
+    EffectMeasure,
     EligibilityDecision,
     EligibilityJudgement,
     Escalation,
@@ -50,6 +54,7 @@ from meta_project.evidence._types import (
     LivingMetaAnalysisDefinition,
     NoDataReason,
     Outcome,
+    OutcomeKind,
     Purpose,
     RecordKind,
     ReportedWithoutData,
@@ -67,6 +72,7 @@ from meta_project.evidence._types import (
 
 __all__ = [
     "DUMMY_SOURCE",
+    "EFFECT_MEASURES",
     "ELIGIBILITY_DECISIONS",
     "ESCALATION_TRIGGERS",
     "EXCLUSION_CATEGORIES",
@@ -77,7 +83,10 @@ __all__ = [
     "STUDY_REPORTS",
     "TRIAGE_DECISIONS",
     "ArmCount",
+    "ArmData",
+    "ArmMean",
     "DateRange",
+    "EffectMeasure",
     "EligibilityDecision",
     "EligibilityJudgement",
     "Escalation",
@@ -95,6 +104,7 @@ __all__ = [
     "LivingMetaAnalysisDefinition",
     "NoDataReason",
     "Outcome",
+    "OutcomeKind",
     "Purpose",
     "RecordKind",
     "ReportedWithoutData",

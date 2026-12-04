@@ -8,7 +8,7 @@ from meta_project.stats._frequentist._wald import wald_interval
 from meta_project.stats._types import Comparison, RelativeEffect
 
 EffectFn = Callable[[str, str], tuple[float, float]]
-"""(treatment, versus) -> (network log estimate, its variance)."""
+"""(treatment, versus) -> (network estimate on the analysis scale, its variance)."""
 
 
 def relative_effects(effect: EffectFn, treatments: Sequence[str]) -> tuple[RelativeEffect, ...]:
@@ -21,7 +21,7 @@ def relative_effects(effect: EffectFn, treatments: Sequence[str]) -> tuple[Relat
         out.append(
             RelativeEffect(
                 treatment=treatment,
-                log_estimate=estimate,
+                estimate=estimate,
                 standard_error=math.sqrt(variance),
                 lower=lower,
                 upper=upper,
@@ -43,7 +43,7 @@ def league(effect: EffectFn, treatments: Sequence[str]) -> tuple[Comparison, ...
                 Comparison(
                     treatment=treatment,
                     versus=versus,
-                    log_estimate=estimate,
+                    estimate=estimate,
                     lower=lower,
                     upper=upper,
                 )

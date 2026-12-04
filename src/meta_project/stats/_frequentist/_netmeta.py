@@ -1,13 +1,14 @@
 """Frequentist NMA matching R `netmeta`: graph-theoretical, inverse variance (Rücker 2012).
 
-Binary Outcomes on the log odds ratio scale. A study with a zero cell gets 0.5 added to
-every cell; a study whose odds ratios cannot be estimated (no events) is not pooled.
-τ² is the generalised DerSimonian-Laird estimate. Rankings are P-scores; consistency is checked by
-node-splitting (back-calculation) and the design-by-treatment interaction test.
+Each pair of arms in a study is one contrast (`pairwise`): a log odds ratio, a mean
+difference or Hedges' g. For odds ratios, a study with a zero cell gets 0.5 added to every
+cell, and a study whose odds ratios cannot be estimated (no events) is not pooled.
+τ² is the generalised DerSimonian-Laird estimate. Rankings are P-scores; consistency is
+checked by node-splitting (back-calculation) and the design-by-treatment interaction test.
 """
 
 from meta_project.stats._frequentist._consistency import design_by_treatment_test, node_splits
-from meta_project.stats._frequentist._contrasts import no_events_rule, study_contrasts
+from meta_project.stats._frequentist._contrasts import pairwise
 from meta_project.stats._frequentist._graph import (
     degrees_of_freedom,
     dersimonian_laird_tau2,
@@ -15,21 +16,19 @@ from meta_project.stats._frequentist._graph import (
 )
 from meta_project.stats._frequentist._ranking import p_scores
 from meta_project.stats._frequentist._summary import i2, league, relative_effects
-from meta_project.stats._network import pooled_network
 from meta_project.stats._types import (
-    BinaryNetwork,
     Effects,
     FrequentistDiagnostics,
+    Network,
     NetworkFit,
 )
 
 __all__ = ["fit_netmeta"]
 
 
-def fit_netmeta(network: BinaryNetwork, effects: Effects) -> NetworkFit:
-    pooled = pooled_network(network, engine_rule=no_events_rule)
-    treatments = pooled.treatments
-    contrasts = tuple(c for study in pooled.studies for c in study_contrasts(study))
+def fit_netmeta(network: Network, effects: Effects) -> NetworkFit:
+    pooled = pairwise(network)
+    treatments, contrasts = pooled.treatments, pooled.contrasts
 
     common = fit_graph(contrasts, treatments, tau2=0.0)
     df = degrees_of_freedom(contrasts, len(treatments))

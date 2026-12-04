@@ -1,12 +1,29 @@
-"""Arm-level binary data to within-study log odds ratios, as R `netmeta::pairwise` does."""
+"""Arm-level data to within-study contrasts, as R `netmeta::pairwise` does: every pair of
+arms in a study becomes one contrast with its own variance.
+
+- OR: log odds ratio; 0.5 added to every cell of a study with a zero cell.
+- MD: difference in means, variance sd₁²/n₁ + sd₂²/n₂ (`meta::metacont`).
+- SMD: Cohen's d with the SD pooled over all of the study's arms and a variance that
+  uses the study's total sample size (`meta::pairwise` since netmeta 2.0; see `_smd`).
+"""
 
 import math
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from itertools import combinations
 
+from meta_project.stats._frequentist._smd import pooled_sd
+from meta_project.stats._network import PooledNetwork, pooled_network
 from meta_project.stats._types import (
     BinaryArm,
+    BinaryNetwork,
     BinaryStudy,
+    ContinuousArm,
+    ContinuousMeasure,
+    ContinuousNetwork,
+    ContinuousStudy,
+    Network,
+    NotPooled,
     NotPooledReason,
 )
 
@@ -16,13 +33,45 @@ CONTINUITY_CORRECTION = 0.5
 
 @dataclass(frozen=True)
 class Contrast:
-    """One within-study comparison: log OR of `treatment` vs `versus` and its variance."""
+    """One within-study comparison: `treatment` vs `versus` on the analysis scale, and its
+    variance."""
 
     study_id: str
     treatment: str
     versus: str
-    log_or: float
+    estimate: float
     variance: float
+
+
+@dataclass(frozen=True)
+class PairwiseNetwork:
+    """The poolable part of a network as pairwise contrasts, grouped by study."""
+
+    reference: str
+    treatments: tuple[str, ...]
+    """Reference first, then sorted by id."""
+    contrasts: tuple[Contrast, ...]
+    not_pooled: tuple[NotPooled, ...]
+
+
+def pairwise(network: Network) -> PairwiseNetwork:
+    """Every poolable study's pairwise contrasts on the network's effect measure."""
+    match network:
+        case BinaryNetwork():
+            return _pairwise(pooled_network(network, engine_rule=no_events_rule), _odds_ratios)
+        case ContinuousNetwork(measure=measure):
+            return _pairwise(pooled_network(network), lambda s: _differences(s, measure))
+
+
+def _pairwise[S: (BinaryStudy, ContinuousStudy)](
+    pooled: PooledNetwork[S], contrasts: Callable[[S], tuple[Contrast, ...]]
+) -> PairwiseNetwork:
+    return PairwiseNetwork(
+        reference=pooled.reference,
+        treatments=pooled.treatments,
+        contrasts=tuple(c for study in pooled.studies for c in contrasts(study)),
+        not_pooled=pooled.not_pooled,
+    )
 
 
 def no_events_rule(study: BinaryStudy) -> NotPooledReason | None:
@@ -52,22 +101,41 @@ def corrected_cells(study: BinaryStudy) -> list[tuple[float, float]]:
     return [(arm.events + increment, arm.total - arm.events + increment) for arm in study.arms]
 
 
-def study_contrasts(study: BinaryStudy) -> tuple[Contrast, ...]:
-    """Every pairwise comparison within `study`, with a continuity correction if needed.
+def _odds_ratios(study: BinaryStudy) -> tuple[Contrast, ...]:
+    """`study` must have passed `no_events_rule`."""
+    cells = dict(zip(study.arms, corrected_cells(study), strict=True))
 
-    `study` must have passed `no_events_rule`.
-    """
-    cells = corrected_cells(study)
-    contrasts = []
-    for i, j in combinations(range(len(study.arms)), 2):
-        (a, b), (c, d) = cells[i], cells[j]
-        contrasts.append(
-            Contrast(
-                study_id=study.study_id,
-                treatment=study.arms[i].treatment,
-                versus=study.arms[j].treatment,
-                log_or=math.log((a * d) / (b * c)),
-                variance=1 / a + 1 / b + 1 / c + 1 / d,
-            )
-        )
-    return tuple(contrasts)
+    def log_or(arm: BinaryArm, versus: BinaryArm) -> tuple[float, float]:
+        (a, b), (c, d) = cells[arm], cells[versus]
+        return math.log((a * d) / (b * c)), 1 / a + 1 / b + 1 / c + 1 / d
+
+    return _pairs(study.study_id, study.arms, log_or)
+
+
+def _differences(study: ContinuousStudy, measure: ContinuousMeasure) -> tuple[Contrast, ...]:
+    arms = study.arms
+    if measure == "MD":
+        return _pairs(study.study_id, arms, _mean_difference)
+    sd, _ = pooled_sd(arms)
+    total = sum(arm.total for arm in arms)
+
+    def cohens_d(arm: ContinuousArm, versus: ContinuousArm) -> tuple[float, float]:
+        d = (arm.mean - versus.mean) / sd
+        return d, 1 / arm.total + 1 / versus.total + d**2 / (2 * total)
+
+    return _pairs(study.study_id, arms, cohens_d)
+
+
+def _mean_difference(arm: ContinuousArm, versus: ContinuousArm) -> tuple[float, float]:
+    return arm.mean - versus.mean, arm.sd**2 / arm.total + versus.sd**2 / versus.total
+
+
+def _pairs[A: (BinaryArm, ContinuousArm)](
+    study_id: str, arms: Sequence[A], contrast: Callable[[A, A], tuple[float, float]]
+) -> tuple[Contrast, ...]:
+    """Every pair of arms, in order: (first, second), (first, third), ..."""
+    out = []
+    for arm, versus in combinations(arms, 2):
+        estimate, variance = contrast(arm, versus)
+        out.append(Contrast(study_id, arm.treatment, versus.treatment, estimate, variance))
+    return tuple(out)

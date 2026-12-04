@@ -25,7 +25,7 @@ from typing import Literal, assert_never
 from meta_project.stats import (
     FrequentistDiagnostics,
     GlobalInconsistencyTest,
-    LogInterval,
+    Interval,
     NetworkFit,
     NodeSplit,
 )
@@ -45,8 +45,8 @@ class EffectFlip:
     treatment: str
     versus: str
     """Placebo: the network's reference Treatment."""
-    before: LogInterval
-    after: LogInterval
+    before: Interval
+    after: Interval
 
 
 @dataclass(frozen=True)
@@ -133,26 +133,26 @@ def _conclusion_flips(outcome_id: str, old: NetworkFit, new: NetworkFit) -> list
     return flips
 
 
-def _vs(fit: NetworkFit, versus: str) -> dict[str, LogInterval]:
+def _vs(fit: NetworkFit, versus: str) -> dict[str, Interval]:
     """Each pooled Treatment vs `versus`, read from the league table so that it does not
     matter which Treatment the engine used as its reference."""
     return {
-        c.treatment: LogInterval(c.log_estimate, c.lower, c.upper)
+        c.treatment: Interval(c.estimate, c.lower, c.upper)
         for c in fit.league
         if c.versus == versus
     }
 
 
-def _effect_rules(before: LogInterval, after: LogInterval) -> list[EffectFlipRule]:
+def _effect_rules(before: Interval, after: Interval) -> list[EffectFlipRule]:
     rules: list[EffectFlipRule] = []
     if _side_of_null(before) != _side_of_null(after):
         rules.append("interval-crossed-null")
-    if before.log_estimate * after.log_estimate < 0:
+    if before.estimate * after.estimate < 0:
         rules.append("direction-reversed")
     return rules
 
 
-def _side_of_null(interval: LogInterval) -> Literal["above", "below", "spans"]:
+def _side_of_null(interval: Interval) -> Literal["above", "below", "spans"]:
     """Where the interval lies relative to the null (log ratio 0). Touching it spans it."""
     if interval.lower > 0:
         return "above"

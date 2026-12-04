@@ -3,7 +3,7 @@ prompt set: bump `PROMPT_SET` so every Included Study still names what extracted
 
 from typing import Any
 
-from meta_project.evidence import LivingMetaAnalysisDefinition, ScreenedRecord
+from meta_project.evidence import LivingMetaAnalysisDefinition, Outcome, ScreenedRecord
 from meta_project.llm import Effort
 from meta_project.retrieval import SourceText
 
@@ -38,11 +38,17 @@ arm in unmapped_arms.
 year" when it has none."""
 
 
+def extracted_outcomes(definition: LivingMetaAnalysisDefinition) -> tuple[Outcome, ...]:
+    """The Outcomes extraction asks for: the binary ones. Continuous Outcomes are not
+    extracted yet (#48), so a new study enters them only once added by hand."""
+    return tuple(o for o in definition.outcomes if o.kind == "binary")
+
+
 def system(definition: LivingMetaAnalysisDefinition) -> str:
     return SYSTEM.format(
         title=definition.title,
         treatments="\n".join(f"- {t.id}: {t.name}" for t in definition.treatments),
-        outcomes="\n".join(f"- {o.id}: {o.name}" for o in definition.outcomes),
+        outcomes="\n".join(f"- {o.id}: {o.name}" for o in extracted_outcomes(definition)),
         not_in_network=NOT_IN_NETWORK,
     )
 
@@ -65,7 +71,7 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
     outcome = {
         "type": "object",
         "properties": {
-            "outcome": {"type": "string", "enum": [o.id for o in definition.outcomes]},
+            "outcome": {"type": "string", "enum": [o.id for o in extracted_outcomes(definition)]},
             "arms": {"type": "array", "items": arm},
         },
         "required": ["outcome", "arms"],

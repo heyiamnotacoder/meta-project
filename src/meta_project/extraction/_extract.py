@@ -68,7 +68,7 @@ def extract(
         raise LlmError(f"{record.id}: the extraction has no list of outcomes")
     treatment_ids = {t.id for t in definition.treatments}
     outcomes: dict[str, tuple[ArmCount, ...]] = {}
-    for outcome in definition.outcomes:  # definition order, the first answer for each
+    for outcome in _prompts.extracted_outcomes(definition):  # the first answer for each
         raw = next((o for o in raw_outcomes if _get(o, "outcome") == outcome.id), None)
         arms = None if raw is None else _arm_counts(_get(raw, "arms"), treatment_ids)
         if arms is not None:

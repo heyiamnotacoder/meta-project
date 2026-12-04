@@ -17,6 +17,15 @@ DUMMY_SOURCE = "dummy"
 """The search source of every Dummy Study's record. Only a Living Meta-analysis whose
 purpose is `benchmark` may hold one (spec #1: a Dummy Study never enters a Living
 Meta-analysis)."""
+OutcomeKind = Literal["binary", "continuous"]
+EffectMeasure = Literal["OR", "MD", "SMD"]
+EFFECT_MEASURES: dict[OutcomeKind, tuple[EffectMeasure, ...]] = {
+    "binary": ("OR",),
+    "continuous": ("MD", "SMD"),
+}
+"""The effect measures each kind of Outcome can be analysed with: odds ratios for binary
+Outcomes; for continuous ones, the mean difference when every study uses one scale, or
+the standardised mean difference (Hedges' g) when they use different scales."""
 
 
 class EvidenceError(ValueError):
@@ -33,10 +42,18 @@ class Treatment:
 class Outcome:
     id: str
     name: str
-    kind: Literal["binary"]
-    effect_measure: Literal["OR"]
+    kind: OutcomeKind
+    """Binary Outcomes have `ArmCount` data, continuous ones `ArmMean` data."""
+    effect_measure: EffectMeasure
     better: Direction
     """Whether a higher or a lower effect measure is better for patients (for rankings)."""
+
+    def __post_init__(self) -> None:
+        if self.effect_measure not in EFFECT_MEASURES[self.kind]:
+            raise EvidenceError(
+                f"Outcome {self.id!r}: a {self.kind} Outcome's effect measure must be one of "
+                f"{EFFECT_MEASURES[self.kind]}, got {self.effect_measure!r}"
+            )
 
 
 @dataclass(frozen=True)
@@ -84,6 +101,22 @@ class ArmCount:
     total: int
 
 
+@dataclass(frozen=True)
+class ArmMean:
+    """Continuous arm-level data: the mean and standard deviation of `total` participants'
+    scores on one Treatment (at follow-up, or change from baseline, as the Outcome says)."""
+
+    treatment: str
+    mean: float
+    sd: float
+    total: int
+
+
+ArmData = tuple[ArmCount, ...] | tuple[ArmMean, ...]
+"""One study's arm-level data for one Outcome: counts for a binary Outcome, means for a
+continuous one."""
+
+
 StudyReport = Literal["journal_publication", "registry_result"]
 """Where an Included Study's data comes from. A Registry Result (results posted on
 ClinicalTrials.gov) is replaced by its journal publication once that appears (ADR-0007)."""
@@ -129,9 +162,9 @@ class ExtractionProvenance:
 class IncludedStudy:
     id: str
     label: str
-    outcomes: Mapping[str, tuple[ArmCount, ...]]
-    """Arm-level data for each Outcome the study reports, keyed by Outcome id. A study
-    enters these Outcomes and no others."""
+    outcomes: Mapping[str, ArmData]
+    """Arm-level data for each Outcome the study reports, keyed by Outcome id, of the
+    Outcome's kind. A study enters these Outcomes and no others."""
     reported_without_data: Mapping[str, ReportedWithoutData] = field(default_factory=dict)
     """Outcomes the study reports without usable data, keyed by Outcome id. Never also
     in `outcomes`."""

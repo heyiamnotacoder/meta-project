@@ -233,7 +233,7 @@ def _stata_checks(reference: Mapping[str, Any], fit: stats.NetworkFit) -> tuple[
     return (
         _compare(
             "effects vs reference (odds ratios)",
-            {(e.treatment,): (e.log_estimate, e.lower, e.upper) for e in fit.effects},
+            {(e.treatment,): (e.estimate, e.lower, e.upper) for e in fit.effects},
             {
                 (t,): (float(e["log_or"]), float(e["lower"]), float(e["upper"]))
                 for t, e in consistency["effects"].items()
@@ -265,7 +265,7 @@ def _interval_from_se(data: Mapping[str, Any]) -> dict[str, float]:
 
 def _league(expected: Iterable[Mapping[str, Any]], league: Iterable[stats.Comparison]) -> Check:
     """Each cell's estimate and bounds, on the ratio scale as the spec's tolerance states."""
-    ours: Values = {(c.treatment, c.versus): (c.log_estimate, c.lower, c.upper) for c in league}
+    ours: Values = {(c.treatment, c.versus): (c.estimate, c.lower, c.upper) for c in league}
     theirs: Values = {
         (c["treatment"], c["versus"]): (c["log_or"], c["lower"], c["upper"]) for c in expected
     }
@@ -297,9 +297,9 @@ def _interval(data: Mapping[str, Any]) -> tuple[float, float, float]:
     return float(data["log_or"]), float(data["lower"]), float(data["upper"])
 
 
-def _oriented(interval: stats.LogInterval, sign: float) -> tuple[float, float, float]:
+def _oriented(interval: stats.Interval, sign: float) -> tuple[float, float, float]:
     low, high = sorted((sign * interval.lower, sign * interval.upper))
-    return sign * interval.log_estimate, low, high
+    return sign * interval.estimate, low, high
 
 
 def _compare(

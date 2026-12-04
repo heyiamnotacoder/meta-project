@@ -4,11 +4,11 @@ It is the only source of an Update Note's facts, so the note can never state a n
 that isn't in the analysis.
 """
 
-import math
 from dataclasses import dataclass
 
 from meta_project.evidence import IncludedStudy, SourceKind
 from meta_project.reporting._outcome import OutcomeAnalysis
+from meta_project.reporting._scale import shown
 from meta_project.reporting._snapshot import AnalysedLivingMetaAnalysis
 
 
@@ -24,7 +24,7 @@ class AddedStudy:
 
 @dataclass(frozen=True)
 class Interval:
-    """An estimate and its 95% interval, on the ratio scale."""
+    """An estimate and its 95% interval, on the effect measure's own scale."""
 
     estimate: float
     lower: float
@@ -131,7 +131,10 @@ def _interval(analysis: OutcomeAnalysis, treatment: str) -> Interval | None:
     effect = next((e for e in analysis.fit.effects if e.treatment == treatment), None)
     if effect is None:
         return None
-    return Interval(math.exp(effect.log_estimate), math.exp(effect.lower), math.exp(effect.upper))
+    measure = analysis.outcome.effect_measure
+    return Interval(
+        shown(measure, effect.estimate), shown(measure, effect.lower), shown(measure, effect.upper)
+    )
 
 
 def _rank_changes(

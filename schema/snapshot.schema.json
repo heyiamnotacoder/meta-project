@@ -160,9 +160,25 @@
         "count": { "type": "integer", "minimum": 1 }
       }
     },
+    "PositiveBounds": {
+      "type": "object",
+      "properties": {
+        "estimate": { "exclusiveMinimum": 0 },
+        "lower": { "exclusiveMinimum": 0 },
+        "upper": { "exclusiveMinimum": 0 }
+      }
+    },
     "Outcome": {
       "type": "object",
       "additionalProperties": false,
+      "if": { "properties": { "effectMeasure": { "const": "OR" } } },
+      "then": {
+        "description": "Ratios are positive.",
+        "properties": {
+          "estimates": { "items": { "$ref": "#/$defs/PositiveBounds" } },
+          "league": { "items": { "$ref": "#/$defs/PositiveBounds" } }
+        }
+      },
       "required": [
         "id",
         "name",
@@ -180,7 +196,10 @@
       "properties": {
         "id": { "type": "string", "minLength": 1 },
         "name": { "type": "string", "minLength": 1 },
-        "effectMeasure": { "enum": ["OR"] },
+        "effectMeasure": {
+          "description": "OR: odds ratio, shown as a ratio (no effect at 1). MD: mean difference and SMD: standardised mean difference, shown as differences (no effect at 0).",
+          "enum": ["OR", "MD", "SMD"]
+        },
         "interval": {
           "description": "Kind of 95% interval: confidence (frequentist) or credible (Bayesian).",
           "enum": ["confidence", "credible"]
@@ -196,13 +215,13 @@
         },
         "reference": { "$ref": "#/$defs/Treatment" },
         "estimates": {
-          "description": "Each Treatment vs the reference, on the ratio scale. Empty while model is null.",
+          "description": "Each Treatment vs the reference, on the effect measure's own scale. Empty while model is null.",
           "type": "array",
           "items": { "$ref": "#/$defs/Estimate" }
         },
         "network": { "$ref": "#/$defs/Network" },
         "league": {
-          "description": "The league table: every ordered pair of pooled Treatments, on the ratio scale.",
+          "description": "The league table: every ordered pair of pooled Treatments, on the effect measure's own scale.",
           "type": "array",
           "items": { "$ref": "#/$defs/Comparison" }
         },
@@ -282,9 +301,9 @@
       "required": ["treatment", "estimate", "lower", "upper"],
       "properties": {
         "treatment": { "$ref": "#/$defs/Treatment" },
-        "estimate": { "type": "number", "exclusiveMinimum": 0 },
-        "lower": { "type": "number", "exclusiveMinimum": 0 },
-        "upper": { "type": "number", "exclusiveMinimum": 0 }
+        "estimate": { "type": "number" },
+        "lower": { "type": "number" },
+        "upper": { "type": "number" }
       }
     },
     "Network": {
@@ -341,9 +360,9 @@
       "properties": {
         "treatment": { "type": "string", "minLength": 1 },
         "versus": { "type": "string", "minLength": 1 },
-        "estimate": { "type": "number", "exclusiveMinimum": 0 },
-        "lower": { "type": "number", "exclusiveMinimum": 0 },
-        "upper": { "type": "number", "exclusiveMinimum": 0 }
+        "estimate": { "type": "number" },
+        "lower": { "type": "number" },
+        "upper": { "type": "number" }
       }
     },
     "Ranking": {
