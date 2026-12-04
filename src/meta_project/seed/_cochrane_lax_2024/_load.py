@@ -13,13 +13,16 @@ few published analysis files (`pairs_*.xlsx`) show it used, applied per Outcome:
    of the arm's denominator, rounded half up. Anything else leaves the arm out.
 4. A study's whole-population rows are used. Only when it reports nothing but subgroups
    (by age, by dosing schedule) are the subgroups summed.
-5. Arms on the same Treatment are combined. An arm shared by two comparisons is taken
-   once, from its first row.
+5. An arm shared by two comparisons is taken once, from its first row. Then the design
+   rules of `extraction` apply: arms outside the network are left out and arms on one
+   Treatment are combined (ADR-0006).
 6. When one comparison is reported at several short-term timepoints, the latest is used.
    When it is reported more than once at one timepoint (two adverse event rows of the
    same kind), the first row is used, unless `CHOSEN_ROWS` records otherwise.
 7. Within-participant (split-body) studies: events and denominators are divided by
-   1 + ICC, ICC 0.5, and rounded half up: the Seed's "variance-adjusted denominators".
+   1 + ICC, ICC 0.5, and rounded half up: the Seed's "variance-adjusted denominators"
+   (`extraction.WithinParticipantDesign`). Crossover studies are used as reported, as
+   the Seed's workbooks give them.
 8. RoB 2 is the Seed's, from the row used; an empty overall cell is filled by the Seed's
    own rule from the domains.
 
@@ -43,6 +46,18 @@ from meta_project.evidence import (
     RoB2Level,
     StudyDesign,
 )
+from meta_project.extraction import (
+    Adjustment,
+    ArmsOutsideNetwork,
+    CombinedArms,
+    DesignEffect,
+    FirstPeriodData,
+    ParallelDesign,
+    ReportedArm,
+    ReportedOutcome,
+    WithinParticipantDesign,
+    apply_design_rules,
+)
 from meta_project.seed._cochrane_lax_2024._cells import (
     ROB2_DOMAINS,
     ROB2_OVERALL,
@@ -52,7 +67,6 @@ from meta_project.seed._cochrane_lax_2024._cells import (
     node,
     rob2_level,
     rob2_overall,
-    round_half_up,
 )
 from meta_project.seed._cochrane_lax_2024._outcomes import (
     CHARACTERISTICS,
@@ -207,52 +221,58 @@ def _load_outcome(
         subgroups = ", ".join(b.head.text("Within-trial subgroup?") for b in blocks)
         notes.append(f"only subgroups reported ({subgroups}); summed")
 
-    totals: dict[str, tuple[int, int]] = {}
+    reported: list[ReportedArm] = []
+    taken: set[str] = set()
     for block in chosen:
-        in_block: dict[str, tuple[int, int]] = {}
-        for arm in block.arms:
-            read = _arm(arm, source, treatments, notes)
-            if read is None:
-                continue
-            treatment, events, total = read
-            if treatment in in_block:
-                notes.append(f"arms on {treatment} combined (row {arm.row.number})")
-            e, n = in_block.get(treatment, (0, 0))
-            in_block[treatment] = (e + events, n + total)
-        for treatment, (events, total) in in_block.items():
-            if not whole:
-                e, n = totals.get(treatment, (0, 0))
-                totals[treatment] = (e + events, n + total)
-            elif treatment not in totals:
-                totals[treatment] = (events, total)
+        arms = [a for a in (_arm(arm, source, treatments, notes) for arm in block.arms) if a]
+        if whole:  # rule 5: a shared arm is taken from its first comparison only
+            arms = [a for a in arms if _node(a) not in taken]
+            taken.update(_node(a) for a in arms)
+        reported.extend(arms)
 
     data_source = DataSource(
         file=f"{DATASET}/{source.path}",
         rows=tuple(sorted({r for b in chosen for r in b.rows})),
-        note=None,
     )
-    if len(totals) < 2:
-        reason = "; ".join(notes) or "fewer than two arms"
-        return SetAside(outcome_id, study, data_source, f"fewer than two Treatments: {reason}")
 
-    if design == "within-participant":
-        adjusted = {t: (_adjust(e), _adjust(n)) for t, (e, n) in totals.items()}
-        notes.append(
-            "within-participant: "
-            + ", ".join(
-                f"{e}/{n} -> {adjusted[t][0]}/{adjusted[t][1]}" for t, (e, n) in totals.items()
-            )
-            + f" (divided by 1 + ICC {WITHIN_PARTICIPANT_ICC})"
-        )
-        totals = adjusted
+    def set_aside(why: str) -> SetAside:
+        outside = [a.label for a in reported if a.treatment is None]
+        if outside:
+            notes.append(f"not Treatments of the NMA: {', '.join(outside)}")
+        return SetAside(outcome_id, study, data_source, f"{why}: {'; '.join(notes) or 'none'}")
 
-    arms = tuple(ArmCount(t, e, n) for t, (e, n) in totals.items())
+    if len({a.treatment for a in reported if a.treatment is not None}) < 2:
+        return set_aside("fewer than two Treatments")
+    applied = apply_design_rules(
+        _design_rule(design), {outcome_id: ReportedOutcome(arms=tuple(reported))}
+    )
+    if outcome_id in applied.unusable:
+        return set_aside(applied.unusable[outcome_id])
+    notes.extend(_describe(adjustment) for adjustment in applied.adjustments.get(outcome_id, ()))
     data_source = DataSource(data_source.file, data_source.rows, "; ".join(notes) or None)
-    return arms, data_source, _rob2(chosen[0].head)
+    return tuple(applied.outcomes[outcome_id]), data_source, _rob2(chosen[0].head)
 
 
-def _adjust(value: int) -> int:
-    return round_half_up(value / (1 + WITHIN_PARTICIPANT_ICC))
+def _node(arm: ReportedArm) -> str:
+    return arm.treatment or arm.label
+
+
+def _design_rule(design: StudyDesign | None) -> ParallelDesign | WithinParticipantDesign:
+    if design == "within-participant":
+        return WithinParticipantDesign(icc=WITHIN_PARTICIPANT_ICC)
+    return ParallelDesign()
+
+
+def _describe(adjustment: Adjustment) -> str:
+    match adjustment:
+        case ArmsOutsideNetwork(labels=labels):
+            return f"left out, not Treatments of the NMA: {', '.join(labels)}"
+        case CombinedArms():
+            return "arms on one Treatment combined"
+        case DesignEffect(value=value, icc=icc):
+            return f"events and participants divided by {value:g} (1 + ICC {icc:g}, split-body)"
+        case FirstPeriodData():
+            return "first-period data used"
 
 
 def _one_per_comparison(
@@ -288,17 +308,14 @@ def _one_per_comparison(
 
 def _arm(
     arm: _Arm, source: OutcomeSource, treatments: Mapping[str, str], notes: list[str]
-) -> tuple[str, int, int] | None:
+) -> ReportedArm | None:
     side, row = arm.side, arm.row
     try:
         name = node(row.text(f"{side} node"), row.text(f"{side} potency (CSR141)"))
     except Unusable as problem:
         notes.append(f"row {row.number}: {problem}")
         return None
-    treatment = treatments.get(name)
-    if treatment is None:
-        notes.append(f"{name!r} (row {row.number}) is not a Treatment of the NMA; left out")
-        return None
+    label = f"{name} (row {row.number})"
     try:
         total: Count | None = count(row.cells.get(f"{side} denominator"))
     except Unusable:
@@ -310,14 +327,14 @@ def _arm(
         if total is None:
             raise Unusable(f"no denominator: {row.text(f'{side} denominator')!r}")
     except Unusable as problem:
-        notes.append(f"{name!r} (row {row.number}) left out: {problem}")
+        notes.append(f"{label!r} left out: {problem}")
         return None
     if events.value > total.value:
-        notes.append(f"{name!r} (row {row.number}) left out: more events than participants")
+        notes.append(f"{label!r} left out: more events than participants")
         return None
     if events.note:
         notes.append(f"{name!r} events are {events.note}")
-    return treatment, events.value, total.value
+    return ReportedArm(label, treatments.get(name), events.value, total.value)
 
 
 def _rob2(head: Row) -> RoB2Judgement | None:

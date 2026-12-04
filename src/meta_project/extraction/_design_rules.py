@@ -76,7 +76,21 @@ class ClusterDesign:
             raise ValueError("icc must be between 0 and 1")
 
 
-StudyDesign = ParallelDesign | CrossoverDesign | ClusterDesign
+@dataclass(frozen=True)
+class WithinParticipantDesign:
+    """Split-body (e.g. left-right) trial: each participant's sides get different treatments,
+    and the counts are of sides. Each participant is a cluster of two sides, so the design
+    effect is 1 + ICC (Cochrane Lax 2024: "variance-adjusted denominators", ICC 0.5)."""
+
+    icc: float
+    """The assumed correlation between a participant's two sides."""
+
+    def __post_init__(self) -> None:
+        if not 0 <= self.icc <= 1:
+            raise ValueError("icc must be between 0 and 1")
+
+
+StudyDesign = ParallelDesign | CrossoverDesign | ClusterDesign | WithinParticipantDesign
 
 
 @dataclass(frozen=True)
@@ -193,6 +207,9 @@ def _apply_to_outcome(
                 icc_reported=icc is not None,
             )
             return _divide_by_design_effect(_combine_arms(reported.arms), effect)
+        case WithinParticipantDesign(icc=icc):
+            pair = DesignEffect(value=1 + icc, mean_cluster_size=2, icc=icc, icc_reported=False)
+            return _divide_by_design_effect(_combine_arms(reported.arms), pair)
         case _:
             assert_never(design)
 
@@ -226,9 +243,7 @@ def _divide_by_design_effect(
         for a in analysable.arms
     )
     if any(a.total == 0 for a in arms):
-        return _Unusable(
-            f"cluster trial's design effect {effect.value:.3g} leaves an arm with no participants"
-        )
+        return _Unusable(f"the design effect {effect.value:.3g} leaves an arm with no participants")
     return _Analysable(arms, (*analysable.adjustments, effect))
 
 
