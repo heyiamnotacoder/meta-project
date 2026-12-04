@@ -1,0 +1,9 @@
+id: vernon-1991
+label: Vernon 1991
+design: parallel
+outcomes: {}
+not_extractable:
+  application-site-reactions: 'Numbers could not be read: ''TCS potent (row 89)'' left out: no denominator:
+    ''''; ''TCS mild (row 89)'' left out: no denominator: ''''.'
+  skin-thinning: 'Numbers could not be read: ''TCS potent (row 90)'' left out: no denominator: ''''; ''TCS
+    mild (row 90)'' left out: no denominator: ''''.'

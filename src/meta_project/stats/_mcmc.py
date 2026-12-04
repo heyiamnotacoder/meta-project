@@ -30,7 +30,7 @@ class Posterior:
 
 
 def sample(
-    design: Design, effects: Effects, scale: float, seed: int, sampler: SamplerSettings
+    design: Design, effects: Effects, scale: float, random_seed: int, sampler: SamplerSettings
 ) -> Posterior:
     # Double precision, so results do not hinge on float32 rounding. JAX's precision is
     # process-wide, so it is switched on only when the Bayesian engine actually samples.
@@ -45,7 +45,7 @@ def sample(
         progress_bar=False,
     )
     mcmc.run(
-        jax.random.PRNGKey(seed),
+        jax.random.PRNGKey(random_seed),
         events=jnp.asarray(design.events),
         totals=jnp.asarray(design.totals),
         observed=jnp.asarray(design.observed),

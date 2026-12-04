@@ -10,6 +10,7 @@ dependencies = [
     "jsonschema>=4.23",
     "numpy>=2.1",
     "numpyro>=0.22",
+    "openpyxl>=3.1.5",
     "pyyaml>=6.0",
     "scipy>=1.14",
 ]
@@ -22,6 +23,7 @@ dev = [
     "ruff>=0.8",
     "scipy-stubs>=1.18.1.1",
     "types-jsonschema>=4.23",
+    "types-openpyxl>=3.1.5.20261122",
     "types-pyyaml>=6.0",
 ]
 
@@ -64,11 +66,12 @@ root_package = "meta_project"
 include_external_packages = true
 
 [[tool.importlinter.contracts]]
-name = "Pipeline modules are layered: benchmark -> pipeline -> reporting | screening | extraction | escalations -> retrieval -> the rest"
+name = "Pipeline modules are layered: benchmark -> pipeline -> seed -> reporting | screening | extraction | escalations -> retrieval -> the rest"
 type = "layers"
 layers = [
     "meta_project.benchmark",
     "meta_project.pipeline",
+    "meta_project.seed",
     "meta_project.reporting | meta_project.screening | meta_project.extraction | meta_project.escalations",
     "meta_project.retrieval",
     "meta_project.stats | meta_project.evidence | meta_project.search | meta_project.llm | meta_project.issues",
@@ -89,6 +92,7 @@ source_modules = [
     "meta_project.escalations",
     "meta_project.llm",
     "meta_project.issues",
+    "meta_project.seed",
 ]
 forbidden_modules = ["yaml"]
 # Going through `meta_project.evidence` is the allowed route.
@@ -108,7 +112,28 @@ source_modules = [
     "meta_project.extraction",
     "meta_project.escalations",
     "meta_project.issues",
+    "meta_project.seed",
     "meta_project.retrieval",
 ]
 forbidden_modules = ["anthropic"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Only the seed module reads spreadsheets"
+type = "forbidden"
+source_modules = [
+    "meta_project.benchmark",
+    "meta_project.pipeline",
+    "meta_project.reporting",
+    "meta_project.stats",
+    "meta_project.evidence",
+    "meta_project.search",
+    "meta_project.screening",
+    "meta_project.extraction",
+    "meta_project.llm",
+    "meta_project.issues",
+    "meta_project.escalations",
+    "meta_project.retrieval",
+]
+forbidden_modules = ["openpyxl"]
 allow_indirect_imports = true

@@ -1,0 +1,7 @@
+id: schuppli-1983
+label: Schuppli 1983
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: 'Numbers could not be read: ''TCS potent (row 243)'' left out: a percentage without a denominator:
+    ''100 (%)''; ''TCS potent (row 243)'' left out: a percentage without a denominator: ''86.4 (%)''.'

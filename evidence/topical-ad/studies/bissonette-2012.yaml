@@ -1,0 +1,31 @@
+id: bissonette-2012
+label: Bissonette 2012
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tapinarof-1pct
+    events: 26
+    total: 41
+  - treatment: placebo
+    events: 6
+    total: 38
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 317
+    - 318
+    - 319
+    note: '''tapinarof 0.5%'' events are 50% of 50; ''tapinarof 1%'' events are 63.4% of 41; ''placebo/vehicle''
+      events are 15.8% of 38; left out, not Treatments of the network: tapinarof 0.5% (row 317)'
+rob2:
+  iga-success:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low

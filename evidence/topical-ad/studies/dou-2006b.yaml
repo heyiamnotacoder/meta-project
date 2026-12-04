@@ -1,0 +1,7 @@
+id: dou-2006b
+label: Dou 2006b
+design: parallel
+outcomes: {}
+not_extractable:
+  patient-symptoms-binary: 'Numbers could not be read: ''tacrolimus 0.03% (row 313)'' left out: empty;
+    ''placebo/vehicle (row 313)'' left out: empty.'

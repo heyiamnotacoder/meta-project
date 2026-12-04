@@ -27,10 +27,14 @@ from meta_project.reporting import (
 
 
 def build_site_data(evidence_root: Path, out_dir: Path) -> Path:
-    """Analyse every Living Meta-analysis in the store and write the current snapshot, and
-    publish each version already frozen in the store unchanged."""
+    """Analyse every Living Meta-analysis ready to publish and write the current snapshot,
+    and publish each version already frozen in the store unchanged."""
     store = EvidenceStore(evidence_root)
-    states = tuple(store.load(i) for i in store.living_meta_analysis_ids())
+    states = tuple(
+        state
+        for state in (store.load(i) for i in store.living_meta_analysis_ids())
+        if state.definition.ready_to_publish
+    )
     for state in states:
         lma_id = state.definition.id
         for note in state.update_notes:
@@ -58,8 +62,8 @@ def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
 def _model(analysis: Analysis) -> stats.ModelSpec:
     """The Seed's statistical framework (ADR-0002) as a `stats` model specification."""
     match analysis:
-        case BayesianAnalysis(effects=effects, seed=seed):
-            return stats.BayesianModel(effects=effects, seed=seed)
+        case BayesianAnalysis(effects=effects, random_seed=random_seed):
+            return stats.BayesianModel(effects=effects, random_seed=random_seed)
         case FrequentistAnalysis(effects=effects, style=style):
             return stats.FrequentistModel(effects=effects, style=style)
 

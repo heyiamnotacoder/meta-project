@@ -1,0 +1,14 @@
+id: nct04773587-2021
+label: NCT04773587 2021
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: 'Numbers could not be read: ''roflumilast 0.15% (row 496)'' left out: a percentage without
+    a denominator: ''32.2 (%)''; ''placebo/vehicle (row 496)'' left out: a percentage without a denominator:
+    ''15.2 (%)''.'
+  clinician-signs-binary: 'Numbers could not be read: ''roflumilast 0.15% (row 462)'' left out: a percentage
+    without a denominator: ''43.2 (%)''; ''placebo/vehicle (row 462)'' left out: a percentage without
+    a denominator: ''22 (%)''.'
+  application-site-reactions: 'Numbers could not be read: ''roflumilast 0.15% (row 570)'' left out: a
+    percentage without a denominator: ''2.1 (%)''; ''placebo/vehicle (row 570)'' left out: a percentage
+    without a denominator: ''0.5 (%)''.'

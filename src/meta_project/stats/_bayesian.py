@@ -62,7 +62,7 @@ def fit_bayesian(network: BinaryNetwork, model: BayesianModel) -> NetworkFit:
         node_splits=tuple(s.result for s in splits),
         tau2=consistency.tau2,
         diagnostics=BayesianDiagnostics(
-            seed=model.seed,
+            random_seed=model.random_seed,
             sampler=model.sampler,
             om_scale=scale,
             convergence=consistency.convergence + tuple(c for s in splits for c in s.convergence),
@@ -173,7 +173,7 @@ def _converged_run(
     """
     settings = model.sampler
     while True:
-        posterior = sample(design, model.effects, scale, model.seed, settings)
+        posterior = sample(design, model.effects, scale, model.random_seed, settings)
         parameters = reported(posterior)
         if posterior.sd is not None:
             parameters["sd"] = posterior.sd

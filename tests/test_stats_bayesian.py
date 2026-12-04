@@ -28,7 +28,7 @@ SUCRA_TOLERANCE = 0.03
 # Node-split p-values are tail probabilities from two separate MCMC runs, so they get a
 # looser check: they must agree on whether the comparison is inconsistent.
 P_VALUE_TOLERANCE = 0.05
-SEED = 20261203
+RANDOM_SEED = 20261203
 
 
 def _load_reference() -> dict[str, Any]:
@@ -53,7 +53,7 @@ def _network(reference: dict[str, Any]) -> BinaryNetwork:
 def fitted(request: pytest.FixtureRequest) -> tuple[NetworkFit, dict[str, Any]]:
     reference = _load_reference()
     effects = request.param
-    network_fit = fit(_network(reference), BayesianModel(effects=effects, seed=SEED))
+    network_fit = fit(_network(reference), BayesianModel(effects=effects, random_seed=RANDOM_SEED))
     return network_fit, reference[effects]
 
 
@@ -151,7 +151,7 @@ def test_the_same_seed_gives_identical_output() -> None:
         ),
         better="higher",
     )
-    model = BayesianModel(effects="common", seed=7)
+    model = BayesianModel(effects="common", random_seed=7)
 
     assert fit(network, model) == fit(network, model)
 
@@ -165,7 +165,7 @@ def test_a_run_that_fails_to_converge_is_an_explicit_failure() -> None:
     too_short = SamplerSettings(chains=2, warmup=10, draws=20, max_draws=40)
 
     with pytest.raises(NotConvergedError) as failure:
-        fit(network, BayesianModel(effects="random", seed=SEED, sampler=too_short))
+        fit(network, BayesianModel(effects="random", random_seed=RANDOM_SEED, sampler=too_short))
 
     assert min(p.ess for p in failure.value.convergence) < 1000
     assert "effective sample size" in str(failure.value)

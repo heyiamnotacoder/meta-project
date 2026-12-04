@@ -79,11 +79,11 @@ class SamplerSettings:
 class BayesianModel:
     """Bayesian NMA matching R `gemtc`: binomial likelihood, logit link, gemtc's priors.
 
-    `seed` fixes the random numbers, so a re-run gives identical output (ADR-0002).
+    `random_seed` fixes the random numbers, so a re-run gives identical output (ADR-0002).
     """
 
     effects: Effects
-    seed: int
+    random_seed: int
     sampler: SamplerSettings = SamplerSettings()
 
 
@@ -202,7 +202,7 @@ class MonteCarloStandardErrors:
 
 @dataclass(frozen=True)
 class BayesianDiagnostics:
-    seed: int
+    random_seed: int
     sampler: SamplerSettings
     om_scale: float
     """gemtc's outcome-measure scale, which sets the vague priors."""

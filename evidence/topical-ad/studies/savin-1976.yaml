@@ -1,0 +1,27 @@
+id: savin-1976
+label: Savin 1976
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tcs-potent
+    events: 10
+    total: 11
+  - treatment: tcs-mild
+    events: 1
+    total: 11
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 242
+rob2:
+  iga-success:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

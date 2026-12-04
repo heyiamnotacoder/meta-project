@@ -1,6 +1,6 @@
 # The Bayesian engine samples gemtc's model with NumPyro NUTS, puts the vague prior on effects vs the reference, and extends short runs before failing
 
-ADR-0002 asks for a Bayesian engine with `gemtc`'s likelihood, link and priors, in our own Python. `stats._gemtc` writes gemtc's consistency and node-split models as arrays: binomial likelihood, logit link, multi-arm random effects with correlation 1/2, study baselines and effects `~ N(0, (15 · om.scale)²)`, `sd ~ U(0, om.scale)`, and `om.scale` computed as gemtc's `guess.scale`. `stats._mcmc` samples them with NumPyro's NUTS (4 chains, non-centred random effects, double precision, a fixed seed from the Living Meta-analysis definition).
+ADR-0002 asks for a Bayesian engine with `gemtc`'s likelihood, link and priors, in our own Python. `stats._gemtc` writes gemtc's consistency and node-split models as arrays: binomial likelihood, logit link, multi-arm random effects with correlation 1/2, study baselines and effects `~ N(0, (15 · om.scale)²)`, `sd ~ U(0, om.scale)`, and `om.scale` computed as gemtc's `guess.scale`. `stats._mcmc` samples them with NumPyro's NUTS (4 chains, non-centred random effects, double precision, a fixed `model.random_seed` from the Living Meta-analysis definition; named so it is never confused with the Seed Meta-analysis).
 
 Three choices differ from running gemtc by hand:
 

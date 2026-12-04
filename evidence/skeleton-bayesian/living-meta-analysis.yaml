@@ -7,7 +7,7 @@ condition: Demonstration condition (fictional)
 framework: bayesian
 model:
   effects: random
-  seed: 20261203
+  random_seed: 20261203
 reference_treatment: placebo
 treatments:
   - id: placebo
