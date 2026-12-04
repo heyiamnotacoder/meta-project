@@ -30,6 +30,7 @@ from meta_project.evidence._types import (
     EXCLUSION_RULES,
     HUMAN_DECISIONS,
     RECORD_KINDS,
+    ROB2_DOMAINS,
     SOURCE_KINDS,
     STUDY_REPORTS,
     TRIAGE_DECISIONS,
@@ -57,6 +58,7 @@ from meta_project.evidence._types import (
     ReportedWithoutData,
     Republish,
     Resolution,
+    RoB2Domain,
     RoB2Judgement,
     RoB2Level,
     RuleExclusion,
@@ -68,9 +70,11 @@ from meta_project.evidence._types import (
     StudyDesign,
     StudyReport,
     Treatment,
+    TreatmentAddition,
     TriageDecision,
     TriageJudgement,
     UpdateNote,
+    treatment_name_key,
 )
 
 __all__ = [
@@ -81,6 +85,7 @@ __all__ = [
     "EXCLUSION_RULES",
     "HUMAN_DECISIONS",
     "RECORD_KINDS",
+    "ROB2_DOMAINS",
     "SOURCE_KINDS",
     "STUDY_REPORTS",
     "TRIAGE_DECISIONS",
@@ -109,6 +114,7 @@ __all__ = [
     "ReportedWithoutData",
     "Republish",
     "Resolution",
+    "RoB2Domain",
     "RoB2Judgement",
     "RoB2Level",
     "RuleExclusion",
@@ -120,9 +126,11 @@ __all__ = [
     "StudyDesign",
     "StudyReport",
     "Treatment",
+    "TreatmentAddition",
     "TriageDecision",
     "TriageJudgement",
     "UpdateNote",
+    "treatment_name_key",
 ]
 
 
