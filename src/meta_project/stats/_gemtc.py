@@ -14,7 +14,7 @@ consistency and node-split models share one sampler.
 
 One deliberate difference: gemtc puts the N(0, (15 * om.scale)^2) prior on the edges of a
 spanning tree, we put it on each Treatment's effect vs the reference. With a prior this
-vague the posteriors agree within Monte Carlo error (checked by the Seam 2 fixture; ADR-0010).
+vague the posteriors agree within Monte Carlo error (checked by the Seam 2 fixture; ADR-0012).
 """
 
 import math

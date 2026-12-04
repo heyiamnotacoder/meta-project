@@ -1,0 +1,9 @@
+# A made-up Included Study: the 16-week report of the trial whose 52-week extension is a
+# Dummy Study (shared-registry-id-follow-up).
+id: LUMI-P3
+label: Lumirakimab phase 3, 16 weeks (fictional)
+registry_ids: [NCT99900201]
+outcomes:
+  easi-75:
+    - {treatment: placebo, events: 31, total: 171}
+    - {treatment: lumirakimab-250-q2w, events: 154, total: 341}

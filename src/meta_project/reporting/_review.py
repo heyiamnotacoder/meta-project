@@ -204,5 +204,5 @@ def _global_test(fit: NetworkFit) -> GlobalInconsistencyTest | None:
     if isinstance(diagnostics, FrequentistDiagnostics):
         return diagnostics.design_by_treatment
     if isinstance(diagnostics, BayesianDiagnostics):
-        return None  # gemtc has no global test; node-splits only (ADR-0010)
+        return None  # gemtc has no global test; node-splits only (ADR-0012)
     assert_never(diagnostics)

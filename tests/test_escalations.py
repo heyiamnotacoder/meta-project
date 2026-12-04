@@ -19,6 +19,7 @@ from meta_project.issues import Issue, IssueComment, IssueRef
 from meta_project.llm import LlmReply, LlmRequest
 from meta_project.pipeline import analyse, daily_run
 from meta_project.reporting import build_snapshot
+from meta_project.retrieval import Retriever
 from meta_project.search import NoticeKind, PublicationNotice, Record, SearchWindow
 
 LMA = "test-lma"
@@ -169,6 +170,7 @@ class World:
             llm=self.llm,
             tracker=self.tracker,
             notices=self.pubmed,
+            retriever=Retriever([]),
         )
 
     def pooled(self) -> int:

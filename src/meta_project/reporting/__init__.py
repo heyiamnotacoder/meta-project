@@ -1,5 +1,15 @@
-"""`reporting`: turns evidence and fits into what the site shows (ADR-0003)."""
+"""`reporting`: turns evidence and fits into what the site shows (ADR-0003): the site
+snapshots, the difference between two versions, and the Update Note."""
 
+from meta_project.reporting._difference import (
+    AddedStudy,
+    EstimateChange,
+    Interval,
+    RankChange,
+    VersionDifference,
+    difference,
+)
+from meta_project.reporting._numbers import numbers_in
 from meta_project.reporting._outcome import OutcomeAnalysis, UnpooledStudy
 from meta_project.reporting._review import (
     ConclusionFlip,
@@ -16,23 +26,44 @@ from meta_project.reporting._snapshot import (
     Snapshot,
     SnapshotSchemaError,
     build_snapshot,
+    build_version_snapshot,
     write_snapshot,
+    write_version_snapshot,
+)
+from meta_project.reporting._update_note import (
+    UPDATE_NOTE_VERSION,
+    UpdateNoteVersion,
+    update_note_facts,
+    write_update_note,
 )
 
 __all__ = [
+    "UPDATE_NOTE_VERSION",
+    "AddedStudy",
     "AnalysedLivingMetaAnalysis",
     "ConclusionFlip",
     "EffectFlip",
+    "EstimateChange",
+    "Interval",
     "NewGlobalInconsistency",
     "NewInconsistency",
     "NewNodeSplitInconsistency",
     "OutcomeAnalysis",
+    "RankChange",
     "Snapshot",
     "SnapshotSchemaError",
     "TopRankFlip",
     "UnpooledStudy",
+    "UpdateNoteVersion",
     "UpdateReview",
+    "VersionDifference",
     "build_snapshot",
+    "build_version_snapshot",
+    "difference",
+    "numbers_in",
     "review_update",
+    "update_note_facts",
     "write_snapshot",
+    "write_update_note",
+    "write_version_snapshot",
 ]

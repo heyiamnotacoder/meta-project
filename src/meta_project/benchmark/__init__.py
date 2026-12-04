@@ -1,9 +1,11 @@
 """`benchmark`: scores the automation against cases with known answers, run by hand for the
 paper and never as a CI gate (ADR-0003).
 
-So far: back-tests of screening against a Seed's own included and excluded studies (#22,
-ADR-0008). Extraction and RoB agreement, Dummy Studies (#21) and the statistics fixtures
-join it later.
+- Back-tests of screening against a Seed's own included and excluded studies (#22,
+  ADR-0008). Extraction and RoB agreement join them later.
+- Benchmark runs (#21, ADR-0010): every Dummy Study through Seam 1, scored against its
+  known outcome, with each decision rule's coverage, and every NMA engine scored against
+  its reference fixtures (Seam 2).
 """
 
 from meta_project.benchmark._back_test import BackTestResult, run_back_test
@@ -13,13 +15,33 @@ from meta_project.benchmark._back_test_set import (
     SeedStudy,
     load_back_test_set,
 )
+from meta_project.benchmark._catalogue import DUMMY_STUDIES
 from meta_project.benchmark._cli import main
+from meta_project.benchmark._dummy_studies import (
+    DummyStudy,
+    DummyStudyResult,
+    ExcludedByRule,
+    Expectation,
+    HeldForHuman,
+    Observation,
+    ScreenedAs,
+    run_dummy_studies,
+)
 from meta_project.benchmark._report import (
     BENCHMARK_FILE,
     BenchmarkSchemaError,
     build_benchmark_site_data,
     write_back_test_report,
+    write_benchmark_run_report,
 )
+from meta_project.benchmark._rules import (
+    DECISION_RULES,
+    RULES,
+    DecisionRule,
+    RuleCoverage,
+    rule_coverage,
+)
+from meta_project.benchmark._run import BenchmarkRun, run_benchmark
 from meta_project.benchmark._scoring import (
     Disagreement,
     Rate,
@@ -28,23 +50,54 @@ from meta_project.benchmark._scoring import (
     StageRates,
     score_screening,
 )
+from meta_project.benchmark._statistics import (
+    NetmetaSuite,
+    PendingSuite,
+    StataRemlSuite,
+    StatisticsSuite,
+    SuiteResult,
+    run_statistics,
+)
 
 __all__ = [
     "BENCHMARK_FILE",
+    "DECISION_RULES",
+    "DUMMY_STUDIES",
+    "RULES",
     "BackTestResult",
     "BackTestSet",
     "BenchmarkError",
+    "BenchmarkRun",
     "BenchmarkSchemaError",
+    "DecisionRule",
     "Disagreement",
+    "DummyStudy",
+    "DummyStudyResult",
+    "ExcludedByRule",
+    "Expectation",
+    "HeldForHuman",
+    "NetmetaSuite",
+    "Observation",
+    "PendingSuite",
     "Rate",
     "RecordVerdict",
+    "RuleCoverage",
+    "ScreenedAs",
     "ScreeningScore",
     "SeedStudy",
     "StageRates",
+    "StataRemlSuite",
+    "StatisticsSuite",
+    "SuiteResult",
     "build_benchmark_site_data",
     "load_back_test_set",
     "main",
+    "rule_coverage",
     "run_back_test",
+    "run_benchmark",
+    "run_dummy_studies",
+    "run_statistics",
     "score_screening",
     "write_back_test_report",
+    "write_benchmark_run_report",
 ]
