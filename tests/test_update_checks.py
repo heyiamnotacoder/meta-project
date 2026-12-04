@@ -179,6 +179,7 @@ class World:
         self.pubmed.records.append(record)
         self.llm.extractions[record.id] = {
             "study_label": label,
+            "design": {"kind": "parallel", "mean_cluster_size": None, "icc": None},
             "outcomes": [
                 {
                     "outcome": "responder",
@@ -192,6 +193,9 @@ class World:
                         }
                         for t, e, n in arms
                     ],
+                    "first_period_arms": None,
+                    "paired_estimate": False,
+                    "cluster_adjusted_estimate": False,
                 }
             ],
             "reported_without_numbers": [],
