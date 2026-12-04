@@ -12,14 +12,17 @@ from meta_project.evidence import LivingMetaAnalysisDefinition, Outcome, UpdateN
 from meta_project.llm import Effort, LlmClient, LlmError, LlmRequest
 from meta_project.reporting._difference import (
     AddedStudy,
+    AddedTreatment,
     EstimateChange,
     Interval,
+    PoolingChange,
     RankChange,
     VersionDifference,
 )
 from meta_project.reporting._numbers import states_only
+from meta_project.reporting._outcome import UNPOOLED_LABELS
 
-PROMPT_SET = "update-note-1"
+PROMPT_SET = "update-note-2"
 EFFORT: Effort = "medium"
 
 
@@ -40,8 +43,8 @@ CODE = "code"
 SYSTEM = """\
 You write the prose of an Update Note for a living network meta-analysis: {title}. \
 Readers are clinicians. Write two or three plain sentences that summarise the facts \
-below: which study was added, which Outcomes it entered, and how the estimates and \
-rankings moved.
+below: which study was added, which Outcomes it entered, any new Treatment, any study \
+that is not pooled or is now pooled, and how the estimates and rankings moved.
 
 State nothing that is not in the facts. Every number you write, in digits or in words \
 (including "one", "first" or "both"), must appear in the facts exactly as written there, \
@@ -64,7 +67,9 @@ def update_note_facts(
     names = {t.id: t.name for t in definition.treatments}
     outcomes = {o.id: o for o in definition.outcomes}
     interval = "95% CI" if definition.framework == "frequentist" else "95% CrI"
-    facts = [_added(study, outcomes) for study in difference.studies_added]
+    facts = [_new_treatment(t) for t in difference.treatments_added]
+    facts += [_added(study, outcomes) for study in difference.studies_added]
+    facts += [_pooling(c, outcomes) for c in difference.pooling_changes]
     facts += [_estimate(c, names, outcomes, interval) for c in difference.estimate_changes]
     facts += [_rank(c, names, outcomes) for c in difference.rank_changes]
     return tuple(facts)
@@ -139,6 +144,28 @@ def _added(study: AddedStudy, outcomes: dict[str, Outcome]) -> str:
         else "gave no usable data for any Outcome, so it entered none"
     )
     return f"Added {study.label}, from {source}; it {entered}."
+
+
+def _new_treatment(treatment: AddedTreatment) -> str:
+    return f"New Treatment: {treatment.name}, first studied in {treatment.first_study}."
+
+
+def _pooling(change: PoolingChange, outcomes: dict[str, Outcome]) -> str:
+    outcome = outcomes[change.outcome].name
+    match change.not_pooled:
+        case None:
+            return f"{outcome}: {change.study} is now pooled, as a new trial connects it."
+        case "data-not-extractable":
+            return (
+                f"{outcome}: {change.study} reported it, but its data could not be extracted, "
+                "so it is not pooled."
+            )
+        case reason:
+            label = UNPOOLED_LABELS[reason]
+            return (
+                f"{outcome}: {change.study} is included but not pooled: "
+                f"{label[0].lower()}{label[1:]}."
+            )
 
 
 def _estimate(

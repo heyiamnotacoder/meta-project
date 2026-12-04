@@ -24,9 +24,22 @@ class EvidenceError(ValueError):
 
 
 @dataclass(frozen=True)
+class TreatmentAddition:
+    """When the pipeline created a Treatment for an eligible drug new to the network."""
+
+    version: str
+    """The version that added it."""
+    study: str
+    """The Included Study whose arm it was created for."""
+
+
+@dataclass(frozen=True)
 class Treatment:
     id: str
     name: str
+    added: TreatmentAddition | None = None
+    """None for a Treatment of the definition (the Seed's); set for one the pipeline
+    created automatically, at the Seed's level of detail (spec #1, story 49)."""
 
 
 @dataclass(frozen=True)
@@ -334,6 +347,8 @@ class EvidenceUpdate:
     note: UpdateNote
     snapshot: Mapping[str, object]
     """The frozen site snapshot of the new version, already checked against the schema."""
+    treatments: tuple[Treatment, ...] = ()
+    """Treatments created by this update for drugs new to the network (ADR-0012)."""
 
 
 @dataclass(frozen=True)
@@ -398,6 +413,18 @@ class EvidenceState:
             for s in self.studies
             if outcome_id in s.reported_without_data
         )
+
+    def with_treatments(self, treatments: Iterable[Treatment]) -> "EvidenceState":
+        """The state after adding Treatments for drugs new to the network. An id or name
+        already in the network raises `EvidenceError`."""
+        current = list(self.definition.treatments)
+        for treatment in treatments:
+            if treatment.added is None:
+                raise EvidenceError(f"Treatment {treatment.id} was not added by an update")
+            if any(t.id == treatment.id or _same_name(t, treatment) for t in current):
+                raise EvidenceError(f"Treatment {treatment.id} ({treatment.name}) already exists")
+            current.append(treatment)
+        return replace(self, definition=replace(self.definition, treatments=tuple(current)))
 
     def with_studies(self, studies: Iterable[IncludedStudy]) -> "EvidenceState":
         """The state after including `studies`, in order, so that no trial's patients are
@@ -465,3 +492,7 @@ class EvidenceState:
     @cached_property
     def _ledger_by_record(self) -> Mapping[str, LedgerEntry]:
         return {entry.record.id: entry for entry in self.screening_ledger}
+
+
+def _same_name(a: Treatment, b: Treatment) -> bool:
+    return a.name.casefold() == b.name.casefold()

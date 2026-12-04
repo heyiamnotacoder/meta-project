@@ -3,6 +3,7 @@
 Layout of one Living Meta-analysis:
 
     <root>/<id>/living-meta-analysis.yaml   the definition
+    <root>/<id>/added-treatments.yaml       Treatments the pipeline created (ADR-0012)
     <root>/<id>/studies/<study>.yaml        one file per Included Study
     <root>/<id>/screening-ledger.jsonl      the Screening Ledger (ADR-0005)
     <root>/<id>/escalations/<escalation>.yaml  one file per Escalation (ADR-0009)
@@ -49,6 +50,7 @@ from meta_project.evidence._types import (
     SourceKind,
     StudyReport,
     Treatment,
+    TreatmentAddition,
     UpdateNote,
     without_superseded_registry_results,
 )
@@ -59,6 +61,7 @@ NO_DATA_KEYS: dict[str, NoDataReason] = {
     "not_extractable": "data-not-extractable",
     "unusable_design": "unusable-design",
 }
+ADDED_TREATMENTS_FILE = "added-treatments.yaml"
 NOTES_DIR = "update-notes"
 VERSIONS_DIR = "versions"
 
@@ -90,10 +93,36 @@ def _malformed_as_evidence_error(folder: Path) -> Iterator[None]:
 
 
 def _read_definition(folder: Path, living_meta_analysis_id: str) -> LivingMetaAnalysisDefinition:
+    """The definition, with the Treatments the pipeline added after the Seed's."""
     definition = _parse_definition(_read_yaml(folder / DEFINITION_FILE))
     if definition.id != living_meta_analysis_id:
         raise EvidenceError(f"{folder}: id {definition.id!r} does not match its folder")
-    return definition
+    added = _read_added_treatments(folder / ADDED_TREATMENTS_FILE)
+    return EvidenceState(definition, ()).with_treatments(added).definition
+
+
+def _read_added_treatments(path: Path) -> tuple[Treatment, ...]:
+    if not path.is_file():
+        return ()
+    data = _read_yaml(path)
+    return tuple(
+        Treatment(
+            id=str(t["id"]),
+            name=str(t["name"]),
+            added=TreatmentAddition(version=str(t["version"]), study=str(t["study"])),
+        )
+        for t in data["treatments"]
+    )
+
+
+def _serialise_added_treatments(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
+    return {
+        "treatments": [
+            {"id": t.id, "name": t.name, "version": t.added.version, "study": t.added.study}
+            for t in definition.treatments
+            if t.added is not None
+        ]
+    }
 
 
 def _read_state(folder: Path, living_meta_analysis_id: str) -> EvidenceState:
@@ -121,7 +150,7 @@ def write_update(root: Path, living_meta_analysis_id: str, update: EvidenceUpdat
     them, so that a bad update writes nothing (ADR-0011)."""
     folder = root / living_meta_analysis_id
     before = read_state(root, living_meta_analysis_id)
-    after = before.with_studies(update.studies)
+    after = before.with_treatments(update.treatments).with_studies(update.studies)
     version = update.note.version
     if version in {note.version for note in before.update_notes}:
         raise EvidenceError(f"{folder}: version {version} is already published")
@@ -134,10 +163,12 @@ def write_update(root: Path, living_meta_analysis_id: str, update: EvidenceUpdat
     for path, data in new_files.items():
         if path.exists():
             raise EvidenceError(f"{path}: a study file with this name already exists")
-        _parse_study(data, before.definition, path)
+        _parse_study(data, after.definition, path)
     kept_ids = {s.id for s in after.studies}
     removed = [path for path, data in _study_files(folder) if str(data["id"]) not in kept_ids]
 
+    if update.treatments:
+        _write_yaml(folder / ADDED_TREATMENTS_FILE, _serialise_added_treatments(after.definition))
     for path, data in new_files.items():
         _write_yaml(path, data)
     for path in removed:
