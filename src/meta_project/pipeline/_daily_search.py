@@ -45,7 +45,17 @@ def daily_search(
     strategy, rule = state.definition.search, state.definition.eligibility_rule
     if strategy is None or rule is None:
         return 0
-    already_screened = {entry.record.id for entry in state.screening_ledger}
+    already_screened = search.SeenRecords(
+        search.RecordIdentity(
+            key=e.record.id,
+            kind=e.record.kind,
+            pmid=e.record.pmid,
+            doi=e.record.doi,
+            registry_ids=e.record.registry_ids,
+            excluded=e.final_decision == "exclude",
+        )
+        for e in state.screening_ledger
+    )
     screened = 0
     for window in search.search_windows(strategy.seed_last_search, state.searched_through, today):
         if screened >= max_records:
@@ -63,6 +73,7 @@ def daily_search(
             # screened and paid for. The next search reaches a full window back from this
             # window's end, so it finds the records left unscreened here (ADR-0005).
             store.append_to_screening_ledger(living_meta_analysis_id, entries)
-        already_screened.update(record.id for record in records)
+        for record in records:
+            already_screened.add(record.identity)
         screened += len(entries)
     return screened

@@ -3,7 +3,7 @@
 Every engine sits behind `fit` and returns the same `NetworkFit`: estimates vs the
 reference, the league table, rankings, heterogeneity, consistency diagnostics and the
 studies that could not be pooled. The model specification's type picks the engine:
-`FrequentistModel` (`netmeta`-style) or `BayesianModel` (`gemtc`).
+`FrequentistModel` (`netmeta`-style or Stata-REML-style) or `BayesianModel` (`gemtc`).
 """
 
 from meta_project.stats._bayesian import fit_bayesian
@@ -20,6 +20,7 @@ from meta_project.stats._types import (
     Effects,
     FrequentistDiagnostics,
     FrequentistModel,
+    FrequentistStyle,
     GlobalInconsistencyTest,
     LogInterval,
     ModelSpec,
@@ -50,6 +51,7 @@ __all__ = [
     "Effects",
     "FrequentistDiagnostics",
     "FrequentistModel",
+    "FrequentistStyle",
     "GlobalInconsistencyTest",
     "LogInterval",
     "ModelSpec",

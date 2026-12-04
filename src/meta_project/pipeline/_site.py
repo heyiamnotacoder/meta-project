@@ -47,8 +47,8 @@ def _model(analysis: Analysis) -> stats.ModelSpec:
     match analysis:
         case BayesianAnalysis(effects=effects, seed=seed):
             return stats.BayesianModel(effects=effects, seed=seed)
-        case FrequentistAnalysis(effects=effects):
-            return stats.FrequentistModel(effects=effects)
+        case FrequentistAnalysis(effects=effects, style=style):
+            return stats.FrequentistModel(effects=effects, style=style)
 
 
 def _analyse_outcome(

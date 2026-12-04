@@ -1,8 +1,17 @@
 """Search hits and the source interface."""
 
+import re
 from dataclasses import dataclass
 from datetime import date
-from typing import Protocol
+from typing import Literal, Protocol, get_args
+
+RecordKind = Literal["journal_article", "preprint", "registry_result"]
+"""What a hit reports (ADR-0007). A `registry_result` is a ClinicalTrials.gov entry with
+posted results. Preprints are never evidence."""
+RECORD_KINDS: tuple[RecordKind, ...] = get_args(RecordKind)
+
+REGISTRY_ID = re.compile(r"\bNCT\d{8}\b")
+"""A ClinicalTrials.gov registry ID, as it appears in titles and abstracts."""
 
 
 class SourceError(RuntimeError):
@@ -11,10 +20,26 @@ class SourceError(RuntimeError):
 
 @dataclass(frozen=True)
 class SearchWindow:
-    """Inclusive range of entry dates (PubMed EDAT) to search."""
+    """Inclusive range of the dates a source searches on: PubMed's entry date (EDAT),
+    Europe PMC's first index date, or ClinicalTrials.gov's last update post date."""
 
     start: date
     end: date
+
+
+@dataclass(frozen=True)
+class RecordIdentity:
+    """The identifiers that tell whether two hits report the same thing (ADR-0007)."""
+
+    key: str
+    """`<source>:<native id>`, the key of the Screening Ledger."""
+    kind: RecordKind
+    pmid: str | None
+    doi: str | None
+    registry_ids: tuple[str, ...]
+    excluded: bool = False
+    """Screened and excluded. Its registry IDs may only be trials it cites, so it never
+    stands for a trial's Registry Result."""
 
 
 @dataclass(frozen=True)
@@ -27,17 +52,23 @@ class Record:
     title: str
     abstract: str
     entry_date: date
+    """The date the source searched on (see `SearchWindow`)."""
     pmid: str | None = None
     doi: str | None = None
     registry_ids: tuple[str, ...] = ()
+    kind: RecordKind = "journal_article"
 
     @property
     def id(self) -> str:
         """Stable id across runs, the key of the Screening Ledger: `<source>:<native id>`."""
         return f"{self.source}:{self.native_id}"
 
+    @property
+    def identity(self) -> RecordIdentity:
+        return RecordIdentity(self.id, self.kind, self.pmid, self.doi, self.registry_ids)
+
 
 class SearchSource(Protocol):
     def search(self, query: str, window: SearchWindow) -> list[Record]:
-        """Every record matching `query` whose entry date falls in `window`."""
+        """Every record matching `query` whose search date falls in `window`."""
         ...
