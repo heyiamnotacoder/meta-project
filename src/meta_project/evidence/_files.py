@@ -6,6 +6,8 @@ Layout of one Living Meta-analysis:
     <root>/<id>/studies/<study>.yaml        one file per Included Study
     <root>/<id>/screening-ledger.jsonl      the Screening Ledger (ADR-0005)
     <root>/<id>/escalations/<escalation>.yaml  one file per Escalation (ADR-0009)
+    <root>/<id>/update-notes/<version>.yaml  one Update Note per published version (ADR-0011)
+    <root>/<id>/versions/<version>.json      the frozen site snapshot of that version
 
 A study file holds arm-level data under `outcomes`, and may list Outcomes it reports
 without usable data, each with one sentence for the reader:
@@ -17,6 +19,7 @@ It may also record its `design`, where each Outcome's numbers came from (`source
 RoB 2 per Outcome (`rob2`).
 """
 
+import json
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import date
@@ -30,6 +33,7 @@ from meta_project.evidence._ledger import LEDGER_FILE, read_ledger
 from meta_project.evidence._types import (
     PURPOSES,
     ROB2_LEVELS,
+    SOURCE_KINDS,
     STUDY_DESIGNS,
     STUDY_REPORTS,
     ArmCount,
@@ -38,6 +42,8 @@ from meta_project.evidence._types import (
     Effects,
     EvidenceError,
     EvidenceState,
+    EvidenceUpdate,
+    ExtractionProvenance,
     FrequentistStyle,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
@@ -51,9 +57,11 @@ from meta_project.evidence._types import (
     SearchStrategy,
     SeedMetaAnalysis,
     SignOff,
+    SourceKind,
     StudyDesign,
     StudyReport,
     Treatment,
+    UpdateNote,
     without_superseded_registry_results,
 )
 
@@ -63,6 +71,8 @@ NO_DATA_KEYS: dict[str, NoDataReason] = {
     "not_extractable": "data-not-extractable",
     "unusable_design": "unusable-design",
 }
+NOTES_DIR = "update-notes"
+VERSIONS_DIR = "versions"
 
 
 def list_ids(root: Path) -> tuple[str, ...]:
@@ -103,15 +113,81 @@ def _read_state(folder: Path, living_meta_analysis_id: str) -> EvidenceState:
     # A Registry Result whose journal publication is also on file is replaced by it
     # (ADR-0007), even if its file has not been removed yet.
     studies = without_superseded_registry_results(
-        _parse_study(_read_yaml(path), definition, path)
-        for path in sorted((folder / STUDIES_DIR).glob("*.yaml"))
+        _parse_study(data, definition, path) for path, data in _study_files(folder)
+    )
+    notes = sorted(
+        (_parse_note(_read_yaml(path)) for path in (folder / NOTES_DIR).glob("*.yaml")),
+        key=lambda note: (note.date, _version_order(note.version)),
     )
     return EvidenceState(
         definition=definition,
         studies=studies,
         screening_ledger=read_ledger(folder / LEDGER_FILE),
+        update_notes=tuple(notes),
         escalations=read_escalations(folder / ESCALATIONS_DIR),
     )
+
+
+def write_update(root: Path, living_meta_analysis_id: str, update: EvidenceUpdate) -> None:
+    """Write one update: its studies, Update Note and frozen version, after checking all of
+    them, so that a bad update writes nothing (ADR-0011)."""
+    folder = root / living_meta_analysis_id
+    before = read_state(root, living_meta_analysis_id)
+    after = before.with_studies(update.studies)
+    version = update.note.version
+    if version in {note.version for note in before.update_notes}:
+        raise EvidenceError(f"{folder}: version {version} is already published")
+    new_ids = {s.id for s in after.studies} - {s.id for s in before.studies}
+    new_files = {
+        folder / STUDIES_DIR / f"{study.id}.yaml": _serialise_study(study)
+        for study in after.studies
+        if study.id in new_ids
+    }
+    for path, data in new_files.items():
+        if path.exists():
+            raise EvidenceError(f"{path}: a study file with this name already exists")
+        _parse_study(data, before.definition, path)
+    kept_ids = {s.id for s in after.studies}
+    removed = [path for path, data in _study_files(folder) if str(data["id"]) not in kept_ids]
+
+    for path, data in new_files.items():
+        _write_yaml(path, data)
+    for path in removed:
+        path.unlink()
+    _write_yaml(folder / NOTES_DIR / f"{version}.yaml", _serialise_note(update.note))
+    versions = folder / VERSIONS_DIR
+    versions.mkdir(exist_ok=True)
+    (versions / f"{version}.json").write_text(
+        json.dumps(update.snapshot, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+
+
+def read_version(root: Path, living_meta_analysis_id: str, version: str) -> dict[str, Any]:
+    path = root / living_meta_analysis_id / VERSIONS_DIR / f"{version}.json"
+    if not path.is_file():
+        raise EvidenceError(f"missing version file: {path}")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise EvidenceError(f"{path}: expected a JSON object")
+    return data
+
+
+def _study_files(folder: Path) -> list[tuple[Path, dict[str, Any]]]:
+    return [(path, _read_yaml(path)) for path in sorted((folder / STUDIES_DIR).glob("*.yaml"))]
+
+
+def _write_yaml(path: Path, data: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8"
+    )
+
+
+def _version_order(version: str) -> int:
+    """`2026-12-03` is the first update of the day, `2026-12-03-2` the second."""
+    suffix = version[len("YYYY-MM-DD") + 1 :]
+    return int(suffix) if suffix else 1
 
 
 def _read_yaml(path: Path) -> dict[str, Any]:
@@ -220,6 +296,7 @@ def _parse_study(
             if not 0 <= arm.events <= arm.total:
                 raise EvidenceError(f"{path}: events must be between 0 and total")
         outcomes[str(outcome_id)] = counts
+    provenance = data.get("extraction")
     pmid = data.get("pmid")
     design = data.get("design")
     sources = {
@@ -239,7 +316,7 @@ def _parse_study(
         id=str(data["id"]),
         label=str(data["label"]),
         outcomes=outcomes,
-        pmid=None if pmid is None else str(pmid),
+        pmid=_optional(pmid),
         registry_ids=_registry_ids(data.get("registry_ids", []), path),
         report=cast(
             StudyReport, _one_of(data.get("report", "journal_publication"), STUDY_REPORTS, "report")
@@ -250,6 +327,8 @@ def _parse_study(
         else cast(StudyDesign, _one_of(design, STUDY_DESIGNS, "design")),
         sources=sources,
         rob2=rob2,
+        doi=_optional(data.get("doi")),
+        extraction=None if provenance is None else _parse_provenance(provenance),
     )
 
 
@@ -288,24 +367,39 @@ def _parse_rob2(data: dict[str, Any]) -> RoB2Judgement:
     )
 
 
+def _parse_provenance(data: dict[str, Any]) -> ExtractionProvenance:
+    extracted_on = data["extracted_on"]
+    if not isinstance(extracted_on, date):
+        raise EvidenceError("extraction.extracted_on must be a date (YYYY-MM-DD)")
+    return ExtractionProvenance(
+        record=str(data["record"]),
+        source_kind=cast(SourceKind, _one_of(data["source_kind"], SOURCE_KINDS, "source_kind")),
+        source_ref=str(data["source_ref"]),
+        extracted_on=extracted_on,
+        pipeline_version=str(data["pipeline_version"]),
+        model=str(data["model"]),
+    )
+
+
 def write_study(root: Path, living_meta_analysis_id: str, study: IncludedStudy) -> Path:
     """Write one study file, replacing any file of the same study. The result is read back
     and checked against the definition, so a malformed study is never left behind."""
     folder = root / living_meta_analysis_id
     definition = _parse_definition(_read_yaml(folder / DEFINITION_FILE))
     path = folder / STUDIES_DIR / f"{study.id}.yaml"
-    text = yaml.safe_dump(_study_data(study), sort_keys=False, allow_unicode=True, width=100)
-    if _parse_study(yaml.safe_load(text), definition, path) != study:
+    data = _serialise_study(study)
+    if _parse_study(yaml.safe_load(yaml.safe_dump(data)), definition, path) != study:
         raise EvidenceError(f"{path}: study does not survive a round trip")
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8")
+    _write_yaml(path, data)
     return path
 
 
-def _study_data(study: IncludedStudy) -> dict[str, Any]:
+def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
     data: dict[str, Any] = {"id": study.id, "label": study.label}
-    if study.pmid is not None:
-        data["pmid"] = study.pmid
+    for key, value in (("pmid", study.pmid), ("doi", study.doi)):
+        if value is not None:
+            data[key] = value
     if study.registry_ids:
         data["registry_ids"] = list(study.registry_ids)
     if study.report != "journal_publication":
@@ -313,14 +407,13 @@ def _study_data(study: IncludedStudy) -> dict[str, Any]:
     if study.design is not None:
         data["design"] = study.design
     data["outcomes"] = {
-        o: [{"treatment": a.treatment, "events": a.events, "total": a.total} for a in arms]
-        for o, arms in study.outcomes.items()
+        outcome_id: [{"treatment": a.treatment, "events": a.events, "total": a.total} for a in arms]
+        for outcome_id, arms in study.outcomes.items()
     }
     for key, reason in NO_DATA_KEYS.items():
-        without = {
-            o: w.detail for o, w in study.reported_without_data.items() if w.reason == reason
-        }
-        if without:
+        if without := {
+            o: r.detail for o, r in study.reported_without_data.items() if r.reason == reason
+        }:
             data[key] = without
     if study.sources:
         data["sources"] = {
@@ -331,7 +424,45 @@ def _study_data(study: IncludedStudy) -> dict[str, Any]:
         data["rob2"] = {
             o: {"overall": j.overall, "domains": dict(j.domains)} for o, j in study.rob2.items()
         }
+    if (provenance := study.extraction) is not None:
+        data["extraction"] = {
+            "record": provenance.record,
+            "source_kind": provenance.source_kind,
+            "source_ref": provenance.source_ref,
+            "extracted_on": provenance.extracted_on,
+            "pipeline_version": provenance.pipeline_version,
+            "model": provenance.model,
+        }
     return data
+
+
+def _parse_note(data: dict[str, Any]) -> UpdateNote:
+    note_date = data["date"]
+    if not isinstance(note_date, date):
+        raise EvidenceError("an Update Note's date must be a date (YYYY-MM-DD)")
+    return UpdateNote(
+        version=str(data["version"]),
+        date=note_date,
+        facts=tuple(str(fact) for fact in data["facts"]),
+        prose=str(data["prose"]),
+        prose_by=str(data["prose_by"]),
+        pipeline_version=str(data["pipeline_version"]),
+    )
+
+
+def _serialise_note(note: UpdateNote) -> dict[str, Any]:
+    return {
+        "version": note.version,
+        "date": note.date,
+        "facts": list(note.facts),
+        "prose": note.prose,
+        "prose_by": note.prose_by,
+        "pipeline_version": note.pipeline_version,
+    }
+
+
+def _optional(value: object) -> str | None:
+    return None if value is None else str(value)
 
 
 def _one_of(value: object, allowed: tuple[str, ...], field: str) -> str:

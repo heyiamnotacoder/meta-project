@@ -1,6 +1,10 @@
-"""`extraction`: per-arm data for each Outcome a study reports (ADR-0003).
+"""`extraction`: per-arm data for each Outcome a new study reports (ADR-0003).
 
-Applies the design rules (multi-arm, crossover, cluster) before data reaches `evidence`.
+Opus reads the best available source text and maps the study's arms to the Living
+Meta-analysis's Treatments and Outcomes. The design rules (multi-arm, crossover,
+cluster) live here too, in `apply_design_rules`; `extract` does not apply them yet
+(#16 part 2 wires them in). Every Included Study it makes
+records the Pipeline Version (model plus prompt set) that extracted it.
 """
 
 from meta_project.extraction._design_rules import (
@@ -20,9 +24,16 @@ from meta_project.extraction._design_rules import (
     WithinParticipantDesign,
     apply_design_rules,
 )
+from meta_project.extraction._extract import (
+    PIPELINE_VERSION,
+    Extraction,
+    ExtractionVersion,
+    extract,
+)
 
 __all__ = [
     "DEFAULT_ICC",
+    "PIPELINE_VERSION",
     "Adjustment",
     "AppliedDesign",
     "ArmsOutsideNetwork",
@@ -30,6 +41,8 @@ __all__ = [
     "CombinedArms",
     "CrossoverDesign",
     "DesignEffect",
+    "Extraction",
+    "ExtractionVersion",
     "FirstPeriodData",
     "ParallelDesign",
     "ReportedArm",
@@ -37,4 +50,5 @@ __all__ = [
     "StudyDesign",
     "WithinParticipantDesign",
     "apply_design_rules",
+    "extract",
 ]

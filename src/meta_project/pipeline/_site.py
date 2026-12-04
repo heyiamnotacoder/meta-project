@@ -1,5 +1,6 @@
 """Build the site's data from the evidence store:
-evidence -> stats (one fit per Outcome) -> reporting (schema-checked snapshot).
+evidence -> stats (one fit per Outcome) -> reporting (schema-checked snapshot),
+plus every published version, frozen as it was (ADR-0011).
 """
 
 from collections.abc import Sequence
@@ -13,15 +14,26 @@ from meta_project.reporting import (
     UnpooledStudy,
     build_snapshot,
     write_snapshot,
+    write_version_snapshot,
 )
 
 
 def build_site_data(evidence_root: Path, out_dir: Path) -> Path:
-    """Analyse every Living Meta-analysis ready to publish and write the site snapshot."""
+    """Analyse every Living Meta-analysis ready to publish and write the current snapshot,
+    and publish each version already frozen in the store unchanged."""
     store = EvidenceStore(evidence_root)
-    states = (store.load(i) for i in store.living_meta_analysis_ids())
-    analyses = tuple(analyse(s) for s in states if s.definition.ready_to_publish)
-    return write_snapshot(build_snapshot(analyses), out_dir)
+    states = tuple(
+        state
+        for state in (store.load(i) for i in store.living_meta_analysis_ids())
+        if state.definition.ready_to_publish
+    )
+    for state in states:
+        lma_id = state.definition.id
+        for note in state.update_notes:
+            write_version_snapshot(
+                store.read_version(lma_id, note.version), lma_id, note.version, out_dir
+            )
+    return write_snapshot(build_snapshot(tuple(analyse(state) for state in states)), out_dir)
 
 
 def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
@@ -32,6 +44,7 @@ def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
         studies=state.studies,
         outcomes=tuple(_analyse_outcome(state, outcome, model) for outcome in definition.outcomes),
         screening_ledger=state.screening_ledger,
+        update_notes=state.update_notes,
         screening_decisions={
             entry.record.id: state.decision_for(entry.record.id) for entry in state.screening_ledger
         },

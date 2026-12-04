@@ -24,6 +24,7 @@ Values = Mapping[tuple[str, ...], tuple[float, ...]]
 TOLERANCE = 0.01
 """Spec #1, Seed Reproduction (frequentist): estimates and interval bounds within ±0.01 on
 the ratio scale. Used for every other netmeta quantity too, as the Seam 2 tests do."""
+Z_975 = 1.959963984540054
 I2_TOLERANCE = 0.02
 """Spec #1: I² within ±2 percentage points."""
 
@@ -123,6 +124,42 @@ class NetmetaSuite:
         )
 
 
+@dataclass(frozen=True)
+class StataRemlSuite:
+    """The frequentist engine's Stata-style multivariate REML model (the Cochrane Seed's)
+    against Stata's own published output on the smoking network (White 2015) and R
+    `metafor` REML on the migraine network, with the fixtures of `test_stats_stata_reml`."""
+
+    fixtures_dir: Path
+    """The `tests/fixtures` folder: `stata/` holds the references, `netmeta/` the migraine
+    arm-level data."""
+
+    def run(self) -> SuiteResult:
+        model = stats.FrequentistModel("random", style="stata-reml")
+        smoking = self._load("stata/smoking.json")
+        migraine = self._load("stata/migraine-reml.json")
+        smoking_fit = stats.fit(_network(smoking), model)
+        migraine_fit = stats.fit(_network(self._load("netmeta/migraine.json")), model)
+        return SuiteResult(
+            reference="Stata multivariate REML",
+            engine="Frequentist engine (Stata REML model)",
+            status="ran",
+            cases=(
+                CaseResult(
+                    "smoking (Stata network, White 2015)", _stata_checks(smoking, smoking_fit)
+                ),
+                CaseResult("migraine (R metafor REML)", _metafor_checks(migraine, migraine_fit)),
+            ),
+            reference_version="; ".join(str(r["source"]) for r in (smoking, migraine)),
+        )
+
+    def _load(self, path: str) -> dict[str, Any]:
+        reference: dict[str, Any] = json.loads(
+            (self.fixtures_dir / path).read_text(encoding="utf-8")
+        )
+        return reference
+
+
 def run_statistics(suites: Iterable[StatisticsSuite] | None = None) -> tuple[SuiteResult, ...]:
     return tuple(suite.run() for suite in (default_suites() if suites is None else suites))
 
@@ -133,10 +170,8 @@ def default_suites() -> tuple[StatisticsSuite, ...]:
     fixtures = REPO_ROOT / "tests" / "fixtures"
     return (
         NetmetaSuite(fixtures / "netmeta"),
+        StataRemlSuite(fixtures),
         PendingSuite("R gemtc", "Bayesian engine (gemtc-style)", awaiting="#8"),
-        PendingSuite(
-            "Stata multivariate REML", "Frequentist engine (Stata REML model)", awaiting="#7"
-        ),
     )
 
 
@@ -178,6 +213,54 @@ def _netmeta_checks(
             _absolute_difference,
         ),
     )
+
+
+def _stata_checks(reference: Mapping[str, Any], fit: stats.NetworkFit) -> tuple[Check, ...]:
+    """Stata's consistency model (effects vs the reference, τ), its global inconsistency
+    test and its side-splits. Stata gives each side's standard error, not its interval."""
+    consistency, inconsistency = reference["consistency"], reference["inconsistency"]
+    dbt = fit.diagnostics.design_by_treatment
+    splits = [
+        {
+            "treatment": s["treatment"],
+            "versus": s["versus"],
+            "direct": _interval_from_se(s["direct"]),
+            "indirect": _interval_from_se(s["indirect"]),
+            "p_value": s["p_value"],
+        }
+        for s in reference["sidesplit"]
+    ]
+    return (
+        _compare(
+            "effects vs reference (odds ratios)",
+            {(e.treatment,): (e.log_estimate, e.lower, e.upper) for e in fit.effects},
+            {
+                (t,): (float(e["log_or"]), float(e["lower"]), float(e["upper"]))
+                for t, e in consistency["effects"].items()
+            },
+            _ratio_difference,
+        ),
+        _scalar("τ", math.sqrt(fit.tau2), float(consistency["tau"]), TOLERANCE),
+        _compare(
+            "design-by-treatment test",
+            {} if dbt is None else {("Q and p-value",): (dbt.q, dbt.p_value)},
+            {("Q and p-value",): (float(inconsistency["chi2"]), float(inconsistency["p_value"]))},
+            _absolute_difference,
+        ),
+        _node_splits(splits, fit.node_splits),
+    )
+
+
+def _metafor_checks(reference: Mapping[str, Any], fit: stats.NetworkFit) -> tuple[Check, ...]:
+    return (
+        _league(reference["league"], fit.league),
+        _scalar("tau²", fit.tau2, float(reference["tau2"]), TOLERANCE),
+    )
+
+
+def _interval_from_se(data: Mapping[str, Any]) -> dict[str, float]:
+    log_or, half_width = float(data["log_or"]), Z_975 * float(data["se"])
+    return {"log_or": log_or, "lower": log_or - half_width, "upper": log_or + half_width}
 
 
 def _league(expected: Iterable[Mapping[str, Any]], league: Iterable[stats.Comparison]) -> Check:

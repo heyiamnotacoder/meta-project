@@ -7,7 +7,8 @@ nothing else: no I/O of its own beyond choosing the real adapters in the CLI.
 from meta_project.pipeline._cli import main
 from meta_project.pipeline._daily_run import DailyRun, daily_run
 from meta_project.pipeline._daily_search import ScreeningStore, daily_search
-from meta_project.pipeline._run import RunReport, run_daily_search
+from meta_project.pipeline._include import include_eligible
+from meta_project.pipeline._run import RunReport, run_daily_update
 from meta_project.pipeline._seed import load_seed_into, set_aside_report
 from meta_project.pipeline._site import analyse, build_site_data
 
@@ -19,8 +20,9 @@ __all__ = [
     "build_site_data",
     "daily_run",
     "daily_search",
+    "include_eligible",
     "load_seed_into",
     "main",
-    "run_daily_search",
+    "run_daily_update",
     "set_aside_report",
 ]

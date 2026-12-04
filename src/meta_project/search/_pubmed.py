@@ -48,7 +48,7 @@ class PubMedSource:
         pmids = self._search_ids(query, window)
         records: list[Record] = []
         for start in range(0, len(pmids), FETCH_BATCH):
-            records.extend(self._fetch_records(pmids[start : start + FETCH_BATCH]))
+            records.extend(self.fetch(pmids[start : start + FETCH_BATCH]))
         return records
 
     def publication_notices(self, pmids: Sequence[str]) -> list[PublicationNotice]:
@@ -83,7 +83,8 @@ class PubMedSource:
             )
         return ids
 
-    def _fetch_records(self, pmids: Sequence[str]) -> list[Record]:
+    def fetch(self, pmids: Sequence[str]) -> list[Record]:
+        """The records with these PMIDs (at most `FETCH_BATCH` at a time)."""
         return [parse_article(article) for article in self._fetch_articles(pmids)]
 
     def _fetch_articles(self, pmids: Sequence[str]) -> list[ElementTree.Element]:

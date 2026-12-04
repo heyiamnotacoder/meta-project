@@ -10,8 +10,8 @@ from meta_project.benchmark import NetmetaSuite, run_statistics
 NETMETA_FIXTURES = Path(__file__).parent / "fixtures" / "netmeta"
 
 
-def test_the_frequentist_engine_is_scored_against_every_netmeta_fixture() -> None:
-    [netmeta, *pending] = run_statistics()
+def test_each_engine_is_scored_against_every_reference_fixture() -> None:
+    netmeta, stata, gemtc = run_statistics()
 
     assert netmeta.status == "ran"
     assert {case.name for case in netmeta.cases} == {
@@ -22,12 +22,15 @@ def test_the_frequentist_engine_is_scored_against_every_netmeta_fixture() -> Non
     for case in netmeta.cases:
         quantities = {check.quantity for check in case.checks}
         assert {"league table (odds ratios)", "tau²", "I²", "P-scores", "node-splits"} <= quantities
-        assert case.passed, case
-    # Engines still being built are listed, naming the ticket that brings them.
-    assert {(s.reference, s.status, s.awaiting) for s in pending} == {
-        ("R gemtc", "pending", "#8"),
-        ("Stata multivariate REML", "pending", "#7"),
+    # Stata's own published output, and R metafor's REML on the larger migraine network.
+    assert (stata.reference, stata.status) == ("Stata multivariate REML", "ran")
+    assert {case.name for case in stata.cases} == {
+        "smoking (Stata network, White 2015)",
+        "migraine (R metafor REML)",
     }
+    assert netmeta.passed and stata.passed, (netmeta, stata)
+    # An engine still being built is listed, naming the ticket that brings it.
+    assert (gemtc.reference, gemtc.status, gemtc.awaiting) == ("R gemtc", "pending", "#8")
 
 
 def test_an_estimate_outside_tolerance_is_scored_as_a_failure(tmp_path: Path) -> None:
