@@ -2,10 +2,10 @@
 `schema/benchmark.schema.json` defines it under `BenchmarkRun`."""
 
 import math
-from typing import Literal, TypedDict
+from typing import TypedDict
 
 from meta_project.benchmark._dummy_studies import DummyStudyResult
-from meta_project.benchmark._rules import DecisionRule, RuleCoverage, RuleGroup
+from meta_project.benchmark._rules import CoverageStatus, DecisionRule, RuleCoverage, RuleGroup
 from meta_project.benchmark._run import BenchmarkRun
 from meta_project.benchmark._statistics import Check, SuiteResult, SuiteStatus
 from meta_project.benchmark._versions import PipelineVersionJson, pipeline_version_json
@@ -25,7 +25,7 @@ class RuleCoverageJson(TypedDict):
     rule: DecisionRule
     group: RuleGroup
     description: str
-    status: Literal["covered", "awaiting"]
+    status: CoverageStatus
     dummyStudies: list[str]
     awaiting: str | None
 
@@ -82,9 +82,9 @@ def _dummy_study(result: DummyStudyResult) -> DummyStudyJson:
         "rule": study.rule,
         "summary": study.summary,
         "expected": study.expected.expected,
-        "observed": result.observed,
-        "detail": result.detail,
-        "passed": result.passed,
+        "observed": result.observation.observed,
+        "detail": result.observation.detail,
+        "passed": result.observation.passed,
     }
 
 
@@ -95,7 +95,7 @@ def _coverage(coverage: RuleCoverage) -> RuleCoverageJson:
         "description": coverage.info.description,
         "status": coverage.status,
         "dummyStudies": list(coverage.dummy_studies),
-        "awaiting": coverage.awaiting or None,
+        "awaiting": coverage.awaiting,
     }
 
 

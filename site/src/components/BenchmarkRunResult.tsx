@@ -12,14 +12,14 @@ function formatDifference(check: StatisticsCheck): string {
 /** One hand run for one Pipeline Version: Dummy Studies, rule coverage, statistics (ADR-0009). */
 export function BenchmarkRunResult({ run }: { run: BenchmarkRun }) {
   const passed = run.dummyStudies.filter((s) => s.passed).length;
-  const covered = run.ruleCoverage.filter((r) => r.status === "covered").length;
+  const tested = run.ruleCoverage.filter((r) => r.status !== "awaiting").length;
   return (
     <article className="benchmark-run">
       <h3>Decision rules and statistics: {run.pipelineVersion.label}</h3>
       <p className="meta">
         Ran {run.ranOn}
         {run.codeVersion && <> · code {run.codeVersion}</>} · {passed} of {run.dummyStudies.length} Dummy
-        Studies handled correctly · {covered} of {run.ruleCoverage.length} decision rules covered
+        Studies handled correctly · {tested} of {run.ruleCoverage.length} decision rules tested
       </p>
 
       <h4>Dummy Studies</h4>
@@ -68,12 +68,16 @@ export function BenchmarkRunResult({ run }: { run: BenchmarkRun }) {
 }
 
 function RuleLine({ rule }: { rule: RuleCoverage }) {
+  const count = rule.dummyStudies.length;
+  const studies = `${count} Dummy ${count === 1 ? "Study" : "Studies"}`;
+  const coverage = {
+    covered: studies,
+    partial: `${studies} for the part built so far; the rest awaits ${rule.awaiting}`,
+    awaiting: `not yet testable, awaiting ${rule.awaiting}`,
+  }[rule.status];
   return (
     <>
-      <span className="rule-group">{rule.group}:</span> {rule.description} ·{" "}
-      {rule.status === "covered"
-        ? `${rule.dummyStudies.length} Dummy ${rule.dummyStudies.length === 1 ? "Study" : "Studies"}`
-        : `not yet testable, awaiting ${rule.awaiting}`}
+      <span className="rule-group">{rule.group}:</span> {rule.description} · {coverage}
     </>
   );
 }

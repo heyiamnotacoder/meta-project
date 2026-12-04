@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any, Literal, Protocol
 
 from meta_project import stats
+from meta_project.benchmark._paths import REPO_ROOT
 
 SuiteStatus = Literal["ran", "pending"]
 Values = Mapping[tuple[str, ...], tuple[float, ...]]
@@ -91,7 +92,9 @@ class PendingSuite:
 @dataclass(frozen=True)
 class NetmetaSuite:
     """The frequentist (netmeta-style) engine against R `netmeta` fixtures made by
-    `tests/fixtures/netmeta/full-nma.R`, with common and random effects."""
+    `tests/fixtures/netmeta/full-nma.R`, with common and random effects. (`skeleton.json`, an
+    early fixture with only the estimates vs placebo, is checked by the snapshot contract test
+    and is covered here by these fuller ones.)"""
 
     fixtures_dir: Path
     fixtures: tuple[str, ...] = ("migraine", "edge-cases")
@@ -126,7 +129,8 @@ def run_statistics(suites: Iterable[StatisticsSuite] | None = None) -> tuple[Sui
 
 def default_suites() -> tuple[StatisticsSuite, ...]:
     """Every reference the spec names (Seam 2), in the order the report lists them."""
-    fixtures = Path(__file__).resolve().parents[3] / "tests" / "fixtures"
+    # The reference outputs are the same files the Seam 2 tests check the engines against.
+    fixtures = REPO_ROOT / "tests" / "fixtures"
     return (
         NetmetaSuite(fixtures / "netmeta"),
         PendingSuite("R gemtc", "Bayesian engine (gemtc-style)", awaiting="#8"),
@@ -177,12 +181,12 @@ def _netmeta_checks(
 
 
 def _league(expected: Iterable[Mapping[str, Any]], league: Iterable[stats.Comparison]) -> Check:
-    """Each cell's estimate and bounds, on both the log and the ratio scale."""
+    """Each cell's estimate and bounds, on the ratio scale as the spec's tolerance states."""
     ours: Values = {(c.treatment, c.versus): (c.log_estimate, c.lower, c.upper) for c in league}
     theirs: Values = {
         (c["treatment"], c["versus"]): (c["log_or"], c["lower"], c["upper"]) for c in expected
     }
-    return _compare("league table", ours, theirs, _log_and_ratio_difference)
+    return _compare("league table (odds ratios)", ours, theirs, _ratio_difference)
 
 
 def _node_splits(expected: Iterable[Mapping[str, Any]], splits: Iterable[stats.NodeSplit]) -> Check:
@@ -240,5 +244,5 @@ def _absolute_difference(ours: float, theirs: float) -> float:
     return abs(ours - theirs)
 
 
-def _log_and_ratio_difference(ours: float, theirs: float) -> float:
-    return max(abs(ours - theirs), abs(math.exp(ours) - math.exp(theirs)))
+def _ratio_difference(ours: float, theirs: float) -> float:
+    return abs(math.exp(ours) - math.exp(theirs))

@@ -25,6 +25,7 @@ from typing import Protocol
 
 from meta_project import pipeline
 from meta_project.benchmark._back_test_set import BenchmarkError
+from meta_project.benchmark._paths import REPO_ROOT
 from meta_project.benchmark._rules import DecisionRule
 from meta_project.evidence import (
     DUMMY_SOURCE,
@@ -32,10 +33,10 @@ from meta_project.evidence import (
     EvidenceState,
     EvidenceStore,
 )
-from meta_project.llm import LlmClient
+from meta_project.llm import LlmClient, LlmError, LlmReply, LlmRequest
 from meta_project.search import Record, SearchWindow
 
-DUMMY_STUDY_EVIDENCE = Path(__file__).resolve().parents[3] / "benchmark" / "dummy-studies"
+DUMMY_STUDY_EVIDENCE = REPO_ROOT / "benchmark" / "dummy-studies"
 """Benchmark Living Meta-analyses that Dummy Studies start from, one folder each."""
 
 
@@ -97,9 +98,7 @@ class DummyStudy:
 @dataclass(frozen=True)
 class DummyStudyResult:
     study: DummyStudy
-    passed: bool
-    observed: str
-    detail: str
+    observation: Observation
 
 
 def run_dummy_studies(
@@ -114,13 +113,22 @@ def run_dummy_studies(
 
 def _run(templates: EvidenceStore, study: DummyStudy, llm: LlmClient) -> DummyStudyResult:
     lma = study.living_meta_analysis
+    watched = _Watched(llm)
     with TemporaryDirectory(prefix="meta-project-dummy-study-") as scratch:
         store = templates.copy(lma, Path(scratch))
         definition = store.load(lma).definition
-        if definition.purpose != "benchmark" or definition.search is None:
+        search = definition.search
+        if (
+            definition.purpose != "benchmark"
+            or search is None
+            or DUMMY_SOURCE not in search.queries
+        ):
             # Checked before any model is paid for; the evidence store would refuse anyway.
-            raise BenchmarkError(f"{lma} is not a searched benchmark Living Meta-analysis")
-        found_on = definition.search.seed_last_search + timedelta(days=1)
+            raise BenchmarkError(
+                f"{lma} is not a benchmark Living Meta-analysis searching the "
+                f"{DUMMY_SOURCE!r} source"
+            )
+        found_on = search.seed_last_search + timedelta(days=1)
         record = Record(
             source=DUMMY_SOURCE,
             native_id=study.id,
@@ -134,10 +142,29 @@ def _run(templates: EvidenceStore, study: DummyStudy, llm: LlmClient) -> DummySt
             lma,
             today=found_on + timedelta(days=1),
             sources={DUMMY_SOURCE: _Finds(record)},
-            llm=llm,
+            llm=watched,
         )
         observation = study.expected.observe(store.load(lma), record.id)
-    return DummyStudyResult(study, observation.passed, observation.observed, observation.detail)
+    if watched.failures:
+        # The pipeline falls back safely when a model gives no usable answer (screening holds
+        # the record), but that fallback is not the model handling the rule.
+        observation = Observation(False, "no usable model answer", "; ".join(watched.failures))
+    return DummyStudyResult(study, observation)
+
+
+class _Watched:
+    """Passes each call on, and notes every call the model gave no usable answer to."""
+
+    def __init__(self, llm: LlmClient) -> None:
+        self._llm = llm
+        self.failures: list[str] = []
+
+    def complete_json(self, request: LlmRequest) -> LlmReply:
+        try:
+            return self._llm.complete_json(request)
+        except LlmError as error:
+            self.failures.append(str(error))
+            raise
 
 
 @dataclass(frozen=True)

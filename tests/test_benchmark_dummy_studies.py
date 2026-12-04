@@ -23,7 +23,7 @@ from meta_project.benchmark import (
     run_dummy_studies,
     write_benchmark_run_report,
 )
-from meta_project.llm import LlmReply, LlmRequest
+from meta_project.llm import LlmRefusalError, LlmReply, LlmRequest
 
 REPO = Path(__file__).resolve().parent.parent
 VERSION = screening.PIPELINE_VERSION
@@ -31,11 +31,14 @@ VERSION = screening.PIPELINE_VERSION
 
 @dataclass
 class ScriptedLlm:
-    """Scripted eligibility answers keyed by record id. Triage always passes."""
+    """Scripted eligibility answers keyed by record id. Triage always passes. A `refuse`
+    answer is the model declining, which screening turns into `uncertain`."""
 
     eligibility: Mapping[str, str] = field(default_factory=dict)
 
     def complete_json(self, request: LlmRequest) -> LlmReply:
+        if self.eligibility.get(request.subject) == "refuse":
+            raise LlmRefusalError(f"declined {request.subject}")
         if request.model == VERSION.triage_model:
             data: Mapping[str, Any] = {"decision": "pass", "reason": "Could be an RCT."}
         else:
@@ -69,13 +72,18 @@ def _digest(root: Path) -> dict[str, str]:
 
 def test_each_dummy_study_runs_through_seam_1_and_is_scored_against_its_known_outcome() -> None:
     before = _digest(REPO / "evidence"), _digest(REPO / "benchmark")
-    llm = ScriptedLlm({"dummy:held": "uncertain", "dummy:let-through": "include"})
+    llm = ScriptedLlm(
+        {"dummy:held": "uncertain", "dummy:let-through": "include", "dummy:refused": "refuse"}
+    )
+    studies = (_study("held"), _study("let-through"), _study("refused"))
 
-    held, let_through = run_dummy_studies((_study("held"), _study("let-through")), llm)
+    held, let_through, refused = (r.observation for r in run_dummy_studies(studies, llm))
 
     assert (held.passed, held.observed) == (True, "uncertain")
     assert (let_through.passed, let_through.observed) == (False, "include")
     assert let_through.detail == "Scripted include."
+    # Screening holds a record the model won't judge, but that is no pass for the model.
+    assert (refused.passed, refused.observed) == (False, "no usable model answer")
     # Dummy Studies run in a scratch copy: nothing real, not even the template, changes.
     assert (_digest(REPO / "evidence"), _digest(REPO / "benchmark")) == before
 
@@ -88,9 +96,11 @@ def test_every_decision_rule_is_listed_with_its_dummy_studies_or_the_ticket_it_a
     for rule, c in coverage.items():
         studies = [s.id for s in DUMMY_STUDIES if s.rule == rule]
         assert c.dummy_studies == tuple(studies)
-        assert (c.status == "covered") == bool(studies)
-        assert c.status == "covered" or c.awaiting.startswith("#")
-    assert coverage["uncertain-eligibility"].status == "covered"
+        assert (c.status != "awaiting") == bool(studies)
+        assert c.status == "covered" or (c.awaiting or "").startswith("#")
+    # Screening's half is tested; holding the study and the Escalation issue come with #17.
+    uncertain = coverage["uncertain-eligibility"]
+    assert (uncertain.status, uncertain.awaiting) == ("partial", "#17")
 
 
 def test_the_report_names_its_pipeline_version_and_reaches_the_benchmark_page(
@@ -107,10 +117,12 @@ def test_the_report_names_its_pipeline_version_and_reaches_the_benchmark_page(
     assert report["pipelineVersion"]["label"] == VERSION.label
     assert report["pipelineVersion"]["eligibilityModel"] == VERSION.eligibility_model
     assert (report["ranOn"], report["codeVersion"]) == ("2026-12-03", "abc1234")
-    # Every catalogued Dummy Study is scored; the scripted model includes them all.
+    # Every catalogued Dummy Study is scored; the scripted model includes them all, so only
+    # those whose known outcome is `include` pass.
     assert len(report["dummyStudies"]) == len(DUMMY_STUDIES)
-    assert {s["rule"] for s in report["dummyStudies"]} == {"uncertain-eligibility"}
-    assert not any(s["passed"] for s in report["dummyStudies"])
+    assert {s["id"] for s in report["dummyStudies"] if s["passed"]} == {
+        s.id for s in DUMMY_STUDIES if s.expected.expected == "include"
+    }
     assert {r["rule"] for r in report["ruleCoverage"]} == set(DECISION_RULES)
     assert [s["reference"] for s in report["statistics"]] == [
         "R netmeta",

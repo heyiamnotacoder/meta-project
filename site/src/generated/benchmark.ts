@@ -182,10 +182,13 @@ export interface RuleCoverage {
   rule: DecisionRule;
   group: "Escalation trigger" | "Design rule" | "Network growth" | "Evidence source" | "Update check";
   description: string;
-  status: "covered" | "awaiting";
+  /**
+   * covered: every stage of the rule is tested; partial: a Dummy Study tests the stage built so far, and `awaiting` names the ticket that builds the rest; awaiting: no stage is testable yet.
+   */
+  status: "covered" | "partial" | "awaiting";
   dummyStudies: string[];
   /**
-   * The ticket that builds this rule's stage, while it has no Dummy Study.
+   * The ticket the rule still waits for; null once fully covered.
    */
   awaiting: string | null;
 }

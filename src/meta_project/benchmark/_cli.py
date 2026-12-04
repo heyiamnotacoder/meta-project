@@ -11,6 +11,7 @@ from pathlib import Path
 
 from meta_project.benchmark._back_test import run_back_test
 from meta_project.benchmark._back_test_set import load_back_test_set
+from meta_project.benchmark._paths import REPO_ROOT
 from meta_project.benchmark._report import (
     build_benchmark_site_data,
     write_back_test_report,
@@ -35,7 +36,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         "--spend-log",
         type=Path,
         default=Path("llm-spend"),
-        help="Folder of monthly LLM spend logs; a back-test counts against the same cap.",
+        help="Folder of monthly LLM spend logs; Benchmark runs count against the same cap.",
     )
     commands = parser.add_subparsers(dest="command", required=True)
     back_test = commands.add_parser(
@@ -59,36 +60,38 @@ def main(argv: Sequence[str] | None = None) -> None:
         print(build_benchmark_site_data(args.results, args.out))
         return
     if args.command == "run":
-        run = run_benchmark(AnthropicClient(), datetime.now(UTC).date(), _code_version())
+        run = run_benchmark(_capped_llm(args.spend_log), datetime.now(UTC).date(), _code_version())
         print(write_benchmark_run_report(run, args.results))
         return
     result = run_back_test(
         EvidenceStore(args.evidence),
         load_back_test_set(args.back_test_set),
         sources={"pubmed": PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None)},
-        llm=SpendCappedClient(
-            AnthropicClient(),
-            SpendLog(args.spend_log),
-            Decimal(os.environ.get("LLM_MONTHLY_CAP_USD") or DEFAULT_MONTHLY_CAP_USD),
-            lambda: datetime.now(UTC),
-        ),
+        llm=_capped_llm(args.spend_log),
         ran_on=datetime.now(UTC).date(),
     )
     print(write_back_test_report(result, args.results))
 
 
+def _capped_llm(spend_log: Path) -> SpendCappedClient:
+    return SpendCappedClient(
+        AnthropicClient(),
+        SpendLog(spend_log),
+        Decimal(os.environ.get("LLM_MONTHLY_CAP_USD") or DEFAULT_MONTHLY_CAP_USD),
+        lambda: datetime.now(UTC),
+    )
+
+
 def _code_version() -> str | None:
-    """The checked-out commit, marked `-dirty` when there are uncommitted changes."""
+    """The repository's checked-out commit, marked `-dirty` when anything is uncommitted."""
+
+    def git(*args: str) -> str:
+        return subprocess.run(
+            ["git", *args], cwd=REPO_ROOT, capture_output=True, text=True, check=True
+        ).stdout.strip()
+
     try:
-        commit = subprocess.run(
-            ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, check=True
-        ).stdout.strip()
-        dirty = subprocess.run(
-            ["git", "status", "--porcelain", "--untracked-files=no"],
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout.strip()
+        commit, dirty = git("rev-parse", "--short", "HEAD"), git("status", "--porcelain")
     except (OSError, subprocess.CalledProcessError):
         return None
     return f"{commit}-dirty" if dirty else commit

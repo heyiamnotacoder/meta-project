@@ -21,7 +21,7 @@ def test_the_frequentist_engine_is_scored_against_every_netmeta_fixture() -> Non
     }
     for case in netmeta.cases:
         quantities = {check.quantity for check in case.checks}
-        assert {"league table", "tau²", "I²", "P-scores", "node-splits"} <= quantities
+        assert {"league table (odds ratios)", "tau²", "I²", "P-scores", "node-splits"} <= quantities
         assert case.passed, case
     # Engines still being built are listed, naming the ticket that brings them.
     assert {(s.reference, s.status, s.awaiting) for s in pending} == {
@@ -40,7 +40,7 @@ def test_an_estimate_outside_tolerance_is_scored_as_a_failure(tmp_path: Path) ->
 
     by_name = {case.name: case for case in result.cases}
     random, common = by_name["edge-cases (random effects)"], by_name["edge-cases (common effects)"]
-    [league] = [c for c in random.checks if c.quantity == "league table"]
+    [league] = [c for c in random.checks if c.quantity == "league table (odds ratios)"]
     assert not league.passed
     assert league.max_difference > league.tolerance
     assert not random.passed

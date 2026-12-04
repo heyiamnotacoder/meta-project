@@ -11,6 +11,7 @@ from typing import Any, Literal, TypedDict
 import jsonschema
 
 from meta_project.benchmark._back_test import BackTestResult
+from meta_project.benchmark._paths import REPO_ROOT
 from meta_project.benchmark._run import BenchmarkRun
 from meta_project.benchmark._run_report import BenchmarkRunJson, benchmark_run_json
 from meta_project.benchmark._scoring import (
@@ -25,7 +26,7 @@ from meta_project.benchmark._versions import PipelineVersionJson, pipeline_versi
 from meta_project.screening import PipelineVersion
 
 # At the repository root, beside the snapshot schema: the site's types come from it too.
-SCHEMA_PATH = Path(__file__).resolve().parents[3] / "schema" / "benchmark.schema.json"
+SCHEMA_PATH = REPO_ROOT / "schema" / "benchmark.schema.json"
 BENCHMARK_FILE = "benchmark.json"
 
 

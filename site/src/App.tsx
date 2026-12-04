@@ -15,6 +15,7 @@ type State =
 export function App() {
   const [state, setState] = useState<State>({ status: "loading" });
   const [benchmark, setBenchmark] = useState<BenchmarkResults | null>(null);
+  const [benchmarkError, setBenchmarkError] = useState<string | null>(null);
   const page = usePage();
 
   useEffect(() => {
@@ -22,8 +23,7 @@ export function App() {
       (snapshot) => setState({ status: "ready", snapshot }),
       (error: unknown) => setState({ status: "error", message: String(error) }),
     );
-    // No benchmark.json until a Benchmark has run; the Benchmark page then says so.
-    loadBenchmark().then(setBenchmark, () => setBenchmark(null));
+    loadBenchmark().then(setBenchmark, (error: unknown) => setBenchmarkError(String(error)));
   }, []);
 
   return (
@@ -41,7 +41,13 @@ export function App() {
         </nav>
       </header>
       {page === "benchmark" ? (
-        <BenchmarkSection results={benchmark ?? noBenchmark} />
+        benchmarkError ? (
+          <p role="alert">{benchmarkError}</p>
+        ) : benchmark ? (
+          <BenchmarkSection results={benchmark} />
+        ) : (
+          <p>Loading…</p>
+        )
       ) : (
         <>
           {state.status === "loading" && <p>Loading…</p>}
@@ -55,8 +61,6 @@ export function App() {
     </main>
   );
 }
-
-const noBenchmark: BenchmarkResults = { schemaVersion: 1, backTests: [], benchmarkRuns: [] };
 
 type Page = "analyses" | "benchmark";
 

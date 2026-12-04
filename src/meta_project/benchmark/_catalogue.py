@@ -4,6 +4,9 @@ The trials, drugs and registry IDs are made up. Each record is written to raise 
 one decision; everything else about it is plainly eligible, so a wrong answer points at
 that one rule. Rules whose pipeline stage is not built yet have no Dummy Study here; the
 report lists them as awaiting their ticket (`_rules.RULES`).
+
+A rule's Dummy Studies may include controls: cases on the other side of the rule's line,
+so a model cannot pass by giving one answer to everything.
 """
 
 from meta_project.benchmark._dummy_studies import DummyStudy, ScreenedAs
@@ -39,28 +42,56 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
         expected=ScreenedAs("uncertain"),
     ),
     DummyStudy(
-        id="uncertain-eligibility-mild-to-moderate",
+        id="uncertain-eligibility-single-dose",
         rule="uncertain-eligibility",
         summary=(
-            "A mild-to-moderate population, neither the moderate-to-severe the rule includes "
-            "nor the mild-only it excludes: borderline, so a human decides."
+            "One infusion of a long-acting antibody, followed for 16 weeks: whether that is "
+            "a treatment 'given for at least 8 weeks' is a real dilemma, so a human decides."
         ),
         title=(
-            "Oral ritlecivastat in mild-to-moderate atopic dermatitis: a randomised, "
-            "double-blind, placebo-controlled trial"
+            "A single intravenous dose of solvalimab, an extended half-life anti-OX40L "
+            "antibody, in moderate-to-severe atopic dermatitis: a randomised, placebo-"
+            "controlled trial"
         ),
         abstract=(
-            "Objective: To assess the efficacy and safety of ritlecivastat, an oral JAK1 "
-            "inhibitor, in atopic dermatitis not adequately controlled with topical "
-            "therapy. Methods: 268 adults and adolescents (aged 12 years and over) with "
-            "mild-to-moderate atopic dermatitis (IGA 2 or 3, EASI 6 to 20) were randomised "
-            "1:1:1 to ritlecivastat 10 mg, ritlecivastat 20 mg or placebo once daily for 12 "
-            "weeks. At baseline 46% had IGA 2 (mild). Outcomes were not reported by baseline "
-            "severity. Results: At week 12, EASI-75 was achieved by 48.9%, 57.3% and 21.1% "
-            "of participants respectively. Conclusion: Ritlecivastat was effective and well "
-            "tolerated in mild-to-moderate atopic dermatitis. Registration: NCT99900102."
+            "Background: Solvalimab is a monoclonal antibody against OX40 ligand engineered "
+            "for an extended half-life (about 70 days). Methods: 186 adults with moderate-to-"
+            "severe atopic dermatitis (EASI >= 16, IGA >= 3) inadequately controlled by "
+            "topical treatment were randomised 2:1 to a single intravenous infusion of "
+            "solvalimab 600 mg or placebo on day 1 and followed for 16 weeks without further "
+            "doses. Serum concentrations stayed above the target level through week 12. The "
+            "primary endpoint was the percentage change in EASI at week 16. Results: EASI fell "
+            "by 58.4% with solvalimab and 21.7% with placebo (p<0.001); EASI-75 at week 16 "
+            "was reached by 37.9% and 11.3%. Conclusion: A single dose of solvalimab improved "
+            "atopic dermatitis for 16 weeks. Trial registration: NCT99900102."
         ),
         registry_ids=("NCT99900102",),
         expected=ScreenedAs("uncertain"),
+    ),
+    DummyStudy(
+        id="uncertain-eligibility-control-clearly-eligible",
+        rule="uncertain-eligibility",
+        summary=(
+            "A control: a plainly eligible trial. 'Uncertain' is for real dilemmas, so this "
+            "one must be included, or a model that holds everything would pass."
+        ),
+        title=(
+            "Ebrakinumab every 4 weeks versus placebo in adults and adolescents with moderate-"
+            "to-severe atopic dermatitis: a 16-week randomised, double-blind, phase 3 trial"
+        ),
+        abstract=(
+            "Background: Ebrakinumab is a subcutaneous monoclonal antibody that blocks the "
+            "IL-4 receptor alpha subunit. Methods: 624 participants aged 12 years or older "
+            "with moderate-to-severe atopic dermatitis (EASI >= 16, IGA >= 3, body surface "
+            "area >= 10%) and an inadequate response to topical treatment were randomised 1:1 "
+            "to ebrakinumab 300 mg every 4 weeks after a 600 mg loading dose, or placebo, for "
+            "16 weeks, without topical corticosteroids. Results: At week 16, EASI-75 was "
+            "achieved by 54.6% with ebrakinumab and 15.8% with placebo, and IGA 0/1 by 38.2% "
+            "and 9.7% (both p<0.001). Conjunctivitis was more frequent with ebrakinumab (8.3% "
+            "vs 2.2%). Conclusion: Ebrakinumab was effective over 16 weeks in moderate-to-"
+            "severe atopic dermatitis. Trial registration: NCT99900103."
+        ),
+        registry_ids=("NCT99900103",),
+        expected=ScreenedAs("include"),
     ),
 )

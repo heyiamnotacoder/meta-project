@@ -409,8 +409,10 @@
           "type": "string"
         },
         "status": {
+          "description": "covered: every stage of the rule is tested; partial: a Dummy Study tests the stage built so far, and `awaiting` names the ticket that builds the rest; awaiting: no stage is testable yet.",
           "enum": [
             "covered",
+            "partial",
             "awaiting"
           ]
         },
@@ -421,7 +423,7 @@
           }
         },
         "awaiting": {
-          "description": "The ticket that builds this rule's stage, while it has no Dummy Study.",
+          "description": "The ticket the rule still waits for; null once fully covered.",
           "type": [
             "string",
             "null"
