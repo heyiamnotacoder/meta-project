@@ -78,9 +78,16 @@ def _rate(
 def test_a_precise_consistent_comparison_from_low_risk_studies_is_high_certainty() -> None:
     rated = _rate()
 
-    assert {d.concern for d in rated.domains.values()} <= {"no-concerns", "not-assessed"}
+    domains = (
+        rated.within_study_bias,
+        rated.reporting_bias,
+        rated.imprecision,
+        rated.heterogeneity,
+        rated.incoherence,
+    )
+    assert {d.concern for d in domains} <= {"no-concerns", "not-assessed"}
     assert rated.level == "high"
-    assert all(d.reason for d in rated.domains.values())
+    assert all(d.reason for d in domains)
 
 
 @pytest.mark.parametrize(

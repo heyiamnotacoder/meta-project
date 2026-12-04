@@ -155,3 +155,23 @@ def test_a_malformed_rob_judgement_is_rejected(tmp_path: Path, rob: str) -> None
 
     with pytest.raises(EvidenceError):
         EvidenceStore(root).load(LMA)
+
+
+def test_a_study_without_events_still_counts_where_the_stata_reml_model_pools_it(
+    tmp_path: Path,
+) -> None:
+    # Stata-REML pools S4 (no events in either arm, 0.5 added to every cell); netmeta would
+    # leave it out. Its RoB must still count, so with S4 unassessed nothing it feeds is rated.
+    zero_events = ([("placebo", 0, 40), ("alfa", 0, 40)], "")
+    root = _write(tmp_path / "evidence", {**STUDIES, "S4": zero_events})
+    definition = root / LMA / "living-meta-analysis.yaml"
+    definition.write_text(
+        DEFINITION.replace("effects: random", "effects: random\n  style: stata-reml")
+    )
+
+    [outcome] = _snapshot(root)["outcomes"]
+
+    assert outcome["notPooled"] == []
+    rated = {(c["treatment"], c["versus"]): c["level"] for c in outcome["certainty"]}
+    assert set(rated) == {("alfa", "placebo"), ("beta", "placebo"), ("beta", "alfa")}
+    assert rated[("alfa", "placebo")] is None

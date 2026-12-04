@@ -12,13 +12,8 @@ from itertools import combinations
 
 import numpy as np
 
-from meta_project.stats._frequentist._contrasts import Contrast, no_events_rule, study_contrasts
-from meta_project.stats._frequentist._graph import (
-    degrees_of_freedom,
-    dersimonian_laird_tau2,
-    fit_graph,
-)
-from meta_project.stats._network import pooled_network
+from meta_project.stats._frequentist._contrasts import Contrast
+from meta_project.stats._frequentist._netmeta import netmeta_graph
 from meta_project.stats._types import (
     BinaryNetwork,
     ComparisonEvidence,
@@ -35,16 +30,13 @@ _NO_SHARE = 1e-10
 def comparison_evidence(network: BinaryNetwork, effects: Effects) -> tuple[ComparisonEvidence, ...]:
     """Each pair of pooled Treatments once, the later one (in reference-first order) vs the
     earlier: every study's share of its network estimate, and the studies that compare the
-    two directly. Raises like `fit` when nothing can be pooled."""
-    pooled = pooled_network(network, engine_rule=no_events_rule)
-    treatments = pooled.treatments
-    contrasts = tuple(c for study in pooled.studies for c in study_contrasts(study))
-    common = fit_graph(contrasts, treatments, tau2=0.0)
-    if effects == "common":
-        fitted = common
-    else:
-        tau2 = dersimonian_laird_tau2(common, degrees_of_freedom(contrasts, len(treatments)))
-        fitted = fit_graph(contrasts, treatments, tau2)
+    two directly. Raises like `fit` when nothing can be pooled.
+
+    `network` should hold only the studies the fit pooled. Every one of them gets a share,
+    even one `netmeta` itself would leave out for having no events (the Stata-REML style
+    pools those), using its continuity-corrected contrasts."""
+    graph = netmeta_graph(network, effects, study_rule=None)
+    treatments, contrasts, fitted = graph.pooled.treatments, graph.contrasts, graph.fitted
     # potentials = L⁺B'W · y, so each row holds one Treatment's coefficient on each contrast.
     coefficients = fitted.laplacian_pinv @ fitted.design.T * fitted.weights
     study_ids = [c.study_id for c in contrasts]

@@ -7,8 +7,7 @@ in two styles (`netmeta` or Stata-REML); when the Bayesian engine (#8) arrives, 
 specification picks the engine.
 """
 
-from meta_project.stats._frequentist import fit_frequentist
-from meta_project.stats._frequentist._contributions import comparison_evidence
+from meta_project.stats._frequentist import comparison_evidence, fit_frequentist
 from meta_project.stats._types import (
     BinaryArm,
     BinaryNetwork,

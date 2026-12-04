@@ -5,6 +5,7 @@ reporting (schema-checked snapshot), plus every published version, frozen as it 
 """
 
 from collections.abc import Sequence
+from dataclasses import replace
 from pathlib import Path
 
 from meta_project import certainty, stats
@@ -57,15 +58,9 @@ def _analyse_outcome(
     pooled = state.pooled_studies(outcome.id)
     network = _network(state.definition.reference_treatment, outcome, pooled)
     fit: stats.NetworkFit | None
-    rated: tuple[certainty.ComparisonCertainty, ...] = ()
     try:
         fit = stats.fit(network, model)
         engine_not_pooled = fit.not_pooled
-        rated = certainty.rate_certainty(
-            fit,
-            stats.comparison_evidence(network, model.effects),
-            {s.id: s.rob.overall for s in pooled if s.rob is not None},
-        )
     except stats.NoConnectedEvidenceError as nothing_to_pool:
         # Shown without estimates until a trial links it to the reference (story 50).
         fit, engine_not_pooled = None, nothing_to_pool.not_pooled
@@ -73,7 +68,7 @@ def _analyse_outcome(
         outcome,
         network,
         fit,
-        certainty=rated,
+        certainty=() if fit is None else _rate_certainty(network, fit, model, pooled),
         unpooled=(
             *(UnpooledStudy(n.study_id, n.reason) for n in engine_not_pooled),
             *(
@@ -89,6 +84,24 @@ def _analyse_outcome(
                 if study not in pooled
             ),
         ),
+    )
+
+
+def _rate_certainty(
+    network: stats.BinaryNetwork,
+    fit: stats.NetworkFit,
+    model: stats.ModelSpec,
+    studies: Sequence[IncludedStudy],
+) -> tuple[certainty.ComparisonCertainty, ...]:
+    """Rate every comparison of the fit from the studies it pooled and their RoB (ADR-0012)."""
+    left_out = {n.study_id for n in fit.not_pooled}
+    fitted = replace(
+        network, studies=tuple(s for s in network.studies if s.study_id not in left_out)
+    )
+    return certainty.rate_certainty(
+        fit,
+        stats.comparison_evidence(fitted, model.effects),
+        {s.id: s.rob.overall for s in studies if s.rob is not None},
     )
 
 

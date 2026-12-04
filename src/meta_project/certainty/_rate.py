@@ -46,6 +46,8 @@ _ROB_SCORE: dict[RobLevel, int] = {"low": -1, "some-concerns": 0, "high": 1}
 @dataclass(frozen=True)
 class DomainRating:
     concern: Concern
+    """`not-assessed` stops the overall rating for within-study bias (a study has no RoB
+    Judgement yet), but takes nothing off for reporting bias (too few studies to test)."""
     reason: str
     """One sentence for the reader on why."""
 
@@ -64,16 +66,6 @@ class ComparisonCertainty:
     incoherence: DomainRating
     level: CertaintyLevel | None
     """None when a contributing study has no RoB judgement yet, so it can't be rated."""
-
-    @property
-    def domains(self) -> dict[str, DomainRating]:
-        return {
-            "within_study_bias": self.within_study_bias,
-            "reporting_bias": self.reporting_bias,
-            "imprecision": self.imprecision,
-            "heterogeneity": self.heterogeneity,
-            "incoherence": self.incoherence,
-        }
 
 
 def rate_certainty(
@@ -186,7 +178,8 @@ def _imprecision(comparison: Comparison) -> DomainRating:
         return DomainRating("no-concerns", "The interval is all on one side of no effect.")
     if -delta <= lower and upper <= delta:
         return DomainRating(
-            "no-concerns", "The interval is inside the range of no important difference."
+            "no-concerns",
+            "The interval is inside the range of equivalence (odds ratio 0.8 to 1.25).",
         )
     beyond = lower < -delta if comparison.log_estimate >= 0 else upper > delta
     if beyond:
