@@ -33,6 +33,7 @@ const bayesian: Outcome = {
       { treatment: "placebo", score: 0.006 },
     ],
   },
+  notPooled: [],
 };
 
 describe("OutcomeSection", () => {
