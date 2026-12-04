@@ -146,17 +146,40 @@ def _retriever(posted: Mapping[str, str] | None = None) -> Retriever:
     return Retriever([FakeRegistryResults(posted or {}), FakeAbstracts()])
 
 
-def _extracted(label: str, responder: list[tuple[str, int, int]]) -> dict[str, Any]:
+def _arms(arms: list[tuple[str, int, int]]) -> list[dict[str, Any]]:
+    """Reported arms named after their Treatment, as the extraction model answers."""
+    return [{"arm": t, "treatment": t, "events": e, "total": n} for t, e, n in arms]
+
+
+def _outcome(
+    outcome: str,
+    arms: list[dict[str, Any]],
+    first_period: list[dict[str, Any]] | None = None,
+    paired_estimate: bool = False,
+    cluster_adjusted_estimate: bool = False,
+) -> dict[str, Any]:
+    return {
+        "outcome": outcome,
+        "arms": arms,
+        "first_period_arms": first_period,
+        "paired_estimate": paired_estimate,
+        "cluster_adjusted_estimate": cluster_adjusted_estimate,
+    }
+
+
+PARALLEL = {"kind": "parallel", "mean_cluster_size": None, "icc": None}
+
+
+def _extracted(
+    label: str,
+    responder: list[tuple[str, int, int]],
+    design: Mapping[str, Any] = PARALLEL,
+    outcomes: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
     return {
         "study_label": label,
-        "outcomes": [
-            {
-                "outcome": "responder",
-                "arms": [
-                    {"arm": t, "treatment": t, "events": e, "total": n} for t, e, n in responder
-                ],
-            }
-        ],
+        "design": dict(design),
+        "outcomes": outcomes or [_outcome("responder", _arms(responder))],
         "unmapped_arms": [],
     }
 
@@ -400,4 +423,86 @@ def test_an_update_is_one_commit(tmp_path: Path) -> None:
         f"evidence/{LMA}/studies/pubmed-801.yaml",
         f"evidence/{LMA}/update-notes/2026-12-03.yaml",
         f"evidence/{LMA}/versions/2026-12-03.json",
+    ]
+
+
+def test_design_rules_turn_reported_arms_into_data_that_counts_no_patient_twice(
+    tmp_path: Path,
+) -> None:
+    """#16: a multi-arm, a crossover and a cluster trial in one daily update."""
+    store = _store(tmp_path)
+    multi, crossover, cluster = (
+        _record(pmid, date(2026, 11, 20)) for pmid in ("901", "902", "903")
+    )
+    llm = FakeLlm()
+    # Two arms on one Treatment (the Seed pools with and without topicals), an arm on a
+    # drug outside the network, and one shared placebo arm, which is entered once, whole.
+    llm.script[(EXTRACTOR, multi.id)] = _extracted(
+        "MULTI-1",
+        [],
+        outcomes=[
+            _outcome(
+                "responder",
+                [
+                    {"arm": "Placebo", "treatment": "placebo", "events": 15, "total": 150},
+                    {"arm": "Alfadrug alone", "treatment": "alfadrug", "events": 30, "total": 100},
+                    {"arm": "Alfadrug + TCS", "treatment": "alfadrug", "events": 40, "total": 100},
+                    {"arm": "Betadrug", "treatment": "betadrug", "events": 35, "total": 100},
+                    {"arm": "Gammadrug", "treatment": "not_in_network", "events": 33, "total": 99},
+                ],
+            )
+        ],
+    )
+    # 60 patients took both drugs in turn: the all-period counts hold each one twice.
+    llm.script[(EXTRACTOR, crossover.id)] = _extracted(
+        "CROSS-1",
+        [],
+        design={"kind": "crossover", "mean_cluster_size": None, "icc": None},
+        outcomes=[
+            _outcome(
+                "responder",
+                _arms([("placebo", 12, 60), ("alfadrug", 30, 60)]),
+                first_period=_arms([("placebo", 5, 30), ("alfadrug", 14, 30)]),
+            ),
+            _outcome("sae", _arms([("placebo", 2, 60), ("alfadrug", 3, 60)]), paired_estimate=True),
+        ],
+    )
+    # Mean cluster size 21 and the default ICC 0.05: a design effect of 2.
+    llm.script[(EXTRACTOR, cluster.id)] = _extracted(
+        "CLUSTER-1",
+        [("placebo", 20, 200), ("betadrug", 41, 210)],
+        design={"kind": "cluster", "mean_cluster_size": 21, "icc": None},
+    )
+
+    _update(store, date(2026, 12, 3), [multi, crossover, cluster], llm, _retriever())
+
+    state = store.load(LMA)
+    new = {s.label: s for s in state.studies if s.id not in SEED_STUDIES}
+    assert set(new) == {"MULTI-1", "CROSS-1", "CLUSTER-1"}
+
+    def arms(label: str, outcome: str) -> list[tuple[str, int, int]]:
+        return [(a.treatment, a.events, a.total) for a in new[label].outcomes[outcome]]
+
+    assert arms("MULTI-1", "responder") == [
+        ("placebo", 15, 150),
+        ("alfadrug", 70, 200),
+        ("betadrug", 35, 100),
+    ]
+    assert arms("CROSS-1", "responder") == [("placebo", 5, 30), ("alfadrug", 14, 30)]
+    assert arms("CLUSTER-1", "responder") == [("placebo", 10, 100), ("betadrug", 21, 105)]
+
+    # The crossover's sae has only a paired estimate: included, listed, never pooled, and
+    # not an Escalation (NoIssues fails the test on any issue).
+    assert set(new["CROSS-1"].outcomes) == {"responder"}
+    unusable = new["CROSS-1"].reported_without_data["sae"]
+    assert unusable.reason == "unusable-design"
+    assert "paired" in unusable.detail
+    assert state.escalations == ()
+
+    out = tmp_path / "site"
+    build_site_data(tmp_path / "evidence", out)
+    [analysis] = json.loads((out / "snapshot.json").read_text())["livingMetaAnalyses"]
+    sae = next(o for o in analysis["outcomes"] if o["id"] == "sae")
+    assert [(e["study"]["label"], e["reason"]) for e in sae["notPooled"]] == [
+        ("CROSS-1", "unusable-design")
     ]

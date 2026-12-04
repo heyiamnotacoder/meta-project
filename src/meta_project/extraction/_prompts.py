@@ -7,9 +7,10 @@ from meta_project.evidence import LivingMetaAnalysisDefinition, ScreenedRecord
 from meta_project.llm import Effort
 from meta_project.retrieval import SourceText
 
-PROMPT_SET = "extraction-1"
+PROMPT_SET = "extraction-2"
 EFFORT: Effort = "high"
 NOT_IN_NETWORK = "not_in_network"
+DESIGN_KINDS = ("parallel", "crossover", "cluster")
 
 SYSTEM = """\
 You extract arm-level results of one randomised controlled trial for a living network \
@@ -27,13 +28,28 @@ Rules:
 - Report an Outcome only when the source gives, for at least two arms, both the number \
 of participants with the outcome and the number analysed (or a percentage and a \
 denominator you can turn into a count: round to the nearest whole participant). Leave \
-out every other Outcome.
+out every other Outcome, except one for which a crossover trial gives only a paired \
+estimate or a cluster trial only a cluster-adjusted estimate: report it with the counts \
+it has (possibly none) and its paired_estimate or cluster_adjusted_estimate set.
 - Use the primary timepoint of the Outcome as the trial defines it, and the analysis of \
 all randomised participants when the source gives more than one.
 - Map each arm to the Treatment it matches at the same level of detail (drug and dose). \
 Use "{not_in_network}" for an arm whose drug or dose is not in the list, and name that \
 arm in unmapped_arms.
-- `arm` is the arm's name as the source gives it.
+- `arm` is the arm's name as the source gives it. List every randomised arm, even two \
+that map to the same Treatment: they are combined later, by rule.
+- design: "parallel" when participants are randomised to one treatment each (any number \
+of arms); "crossover" when each participant receives the treatments in turn; "cluster" \
+when groups (wards, practices, schools) are randomised. For a cluster trial, give the \
+mean number of participants per cluster and the intra-cluster correlation (ICC) only if \
+the source states them, otherwise null. For other designs, both are null.
+- For a crossover trial, `arms` holds the data over all periods, and first_period_arms \
+the first period's data when the source reports it separately (otherwise null). Set \
+paired_estimate when the source reports a within-participant (paired) effect estimate \
+for the Outcome. For other designs, first_period_arms is null and paired_estimate false.
+- For a cluster trial, `arms` holds the counts as reported. Set cluster_adjusted_estimate \
+when the source reports an effect estimate for the Outcome adjusted for clustering; \
+otherwise, and for other designs, false.
 - study_label is the trial's acronym or name, as the source gives it, or "First author \
 year" when it has none."""
 
@@ -62,23 +78,45 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
         "required": ["arm", "treatment", "events", "total"],
         "additionalProperties": False,
     }
+    arms = {"type": "array", "items": arm}
     outcome = {
         "type": "object",
         "properties": {
             "outcome": {"type": "string", "enum": [o.id for o in definition.outcomes]},
-            "arms": {"type": "array", "items": arm},
+            "arms": arms,
+            "first_period_arms": {"anyOf": [arms, {"type": "null"}]},
+            "paired_estimate": {"type": "boolean"},
+            "cluster_adjusted_estimate": {"type": "boolean"},
         },
-        "required": ["outcome", "arms"],
+        "required": [
+            "outcome",
+            "arms",
+            "first_period_arms",
+            "paired_estimate",
+            "cluster_adjusted_estimate",
+        ],
+        "additionalProperties": False,
+    }
+    number_or_null = {"anyOf": [{"type": "number"}, {"type": "null"}]}
+    design = {
+        "type": "object",
+        "properties": {
+            "kind": {"type": "string", "enum": list(DESIGN_KINDS)},
+            "mean_cluster_size": number_or_null,
+            "icc": number_or_null,
+        },
+        "required": ["kind", "mean_cluster_size", "icc"],
         "additionalProperties": False,
     }
     return {
         "type": "object",
         "properties": {
             "study_label": {"type": "string"},
+            "design": design,
             "outcomes": {"type": "array", "items": outcome},
             "unmapped_arms": {"type": "array", "items": {"type": "string"}},
         },
-        "required": ["study_label", "outcomes", "unmapped_arms"],
+        "required": ["study_label", "design", "outcomes", "unmapped_arms"],
         "additionalProperties": False,
     }
 
