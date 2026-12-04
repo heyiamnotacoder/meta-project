@@ -1,0 +1,26 @@
+id: wolkerstorfer-1998
+label: Wolkerstorfer 1998
+design: parallel
+outcomes:
+  clinician-signs-binary:
+  - treatment: tcs-potent
+    events: 9
+    total: 12
+  - treatment: tcs-moderate
+    events: 7
+    total: 9
+sources:
+  clinician-signs-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_bin.xlsx
+    rows:
+    - 247
+rob2:
+  clinician-signs-binary:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

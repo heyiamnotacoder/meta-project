@@ -1,0 +1,26 @@
+id: hung-2007
+label: Hung 2007
+design: parallel
+outcomes:
+  withdrawals-adverse-events:
+  - treatment: tcs-potent
+    events: 0
+    total: 30
+  - treatment: tacrolimus-0-03pct
+    events: 2
+    total: 30
+sources:
+  withdrawals-adverse-events:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Withdrawals.xlsx
+    rows:
+    - 117
+rob2:
+  withdrawals-adverse-events:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: low
+      measurement_of_the_outcome: high
+      selection_of_the_reported_result: some-concerns

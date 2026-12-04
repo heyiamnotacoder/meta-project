@@ -1,0 +1,72 @@
+id: asada-1987
+label: Asada 1987
+design: within-participant
+outcomes:
+  iga-success:
+  - treatment: suprofen-1pct
+    events: 16
+    total: 61
+  - treatment: ufenamate-5pct
+    events: 15
+    total: 61
+  clinician-signs-binary:
+  - treatment: suprofen-1pct
+    events: 27
+    total: 61
+  - treatment: ufenamate-5pct
+    events: 23
+    total: 61
+  application-site-reactions:
+  - treatment: suprofen-1pct
+    events: 3
+    total: 62
+  - treatment: ufenamate-5pct
+    events: 2
+    total: 62
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 315
+    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+  clinician-signs-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_bin.xlsx
+    rows:
+    - 293
+    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 389
+    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-binary:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  application-site-reactions:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

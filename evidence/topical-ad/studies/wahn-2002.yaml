@@ -1,0 +1,26 @@
+id: wahn-2002
+label: Wahn 2002
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: pimecrolimus-1pct
+    events: 169
+    total: 474
+  - treatment: placebo
+    events: 54
+    total: 237
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 82
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

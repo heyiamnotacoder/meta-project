@@ -1,0 +1,56 @@
+id: sikder-2005
+label: Sikder 2005
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tacrolimus-0-03pct
+    events: 2
+    total: 15
+  - treatment: tcs-moderate
+    events: 10
+    total: 15
+  - treatment: tacrolimus-0-03pct-with-tcs-moderate
+    events: 14
+    total: 15
+  application-site-reactions:
+  - treatment: tacrolimus-0-03pct
+    events: 7
+    total: 15
+  - treatment: tcs-moderate
+    events: 1
+    total: 15
+  - treatment: tacrolimus-0-03pct-with-tcs-moderate
+    events: 2
+    total: 15
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 451
+    - 452
+    - 453
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 522
+    - 523
+    - 524
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: high
+      selection_of_the_reported_result: some-concerns
+  application-site-reactions:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: high
+      selection_of_the_reported_result: some-concerns

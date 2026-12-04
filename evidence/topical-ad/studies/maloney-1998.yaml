@@ -1,0 +1,66 @@
+id: maloney-1998
+label: Maloney 1998
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tcs-very-potent
+    events: 29
+    total: 37
+  - treatment: placebo
+    events: 8
+    total: 24
+  patient-symptoms-binary:
+  - treatment: tcs-very-potent
+    events: 29
+    total: 37
+  - treatment: placebo
+    events: 10
+    total: 24
+  application-site-reactions:
+  - treatment: tcs-very-potent
+    events: 1
+    total: 41
+  - treatment: placebo
+    events: 0
+    total: 40
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 156
+  patient-symptoms-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_bin.xlsx
+    rows:
+    - 145
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 191
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-binary:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  application-site-reactions:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

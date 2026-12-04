@@ -1,0 +1,50 @@
+id: emer-2011
+label: Emer 2011
+design: within-participant
+outcomes:
+  iga-success:
+  - treatment: pimecrolimus-1pct
+    events: 10
+    total: 13
+  - treatment: placebo
+    events: 10
+    total: 13
+  application-site-reactions:
+  - treatment: pimecrolimus-1pct
+    events: 0
+    total: 13
+  - treatment: placebo
+    events: 0
+    total: 13
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 23
+    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 24
+    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: high
+      selection_of_the_reported_result: some-concerns
+  application-site-reactions:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: high
+      selection_of_the_reported_result: some-concerns

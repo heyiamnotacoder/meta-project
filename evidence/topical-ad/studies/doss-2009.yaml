@@ -1,0 +1,66 @@
+id: doss-2009
+label: Doss 2009
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tacrolimus-0-1pct
+    events: 250
+    total: 283
+  - treatment: tcs-potent
+    events: 220
+    total: 279
+  patient-symptoms-binary:
+  - treatment: tacrolimus-0-1pct
+    events: 182
+    total: 283
+  - treatment: tcs-potent
+    events: 154
+    total: 279
+  application-site-reactions:
+  - treatment: tacrolimus-0-1pct
+    events: 46
+    total: 287
+  - treatment: tcs-potent
+    events: 8
+    total: 279
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 106
+  patient-symptoms-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_bin.xlsx
+    rows:
+    - 96
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 138
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-binary:
+    overall: high
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  application-site-reactions:
+    overall: high
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

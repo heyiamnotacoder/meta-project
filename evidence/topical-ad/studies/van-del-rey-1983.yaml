@@ -1,0 +1,46 @@
+id: van-del-rey-1983
+label: Van Del Rey 1983
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tcs-potent
+    events: 10
+    total: 13
+  - treatment: tcs-moderate
+    events: 11
+    total: 13
+  skin-thinning:
+  - treatment: tcs-potent
+    events: 0
+    total: 14
+  - treatment: tcs-moderate
+    events: 0
+    total: 15
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 260
+  skin-thinning:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 294
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  skin-thinning:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

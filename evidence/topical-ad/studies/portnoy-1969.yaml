@@ -1,0 +1,28 @@
+id: portnoy-1969
+label: Portnoy 1969
+design: within-participant
+outcomes:
+  iga-success:
+  - treatment: tcs-moderate
+    events: 12
+    total: 26
+  - treatment: tcs-mild
+    events: 5
+    total: 26
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 207
+    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: some-concerns
+      selection_of_the_reported_result: some-concerns

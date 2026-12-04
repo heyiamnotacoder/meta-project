@@ -1,0 +1,36 @@
+id: vives-2015
+label: Vives 2015
+design: within-participant
+outcomes:
+  iga-success:
+  - treatment: placebo
+    events: 5
+    total: 9
+  - treatment: ur-1505-1pct
+    events: 2
+    total: 6
+  - treatment: tacrolimus-0-1pct
+    events: 7
+    total: 8
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 463
+    - 464
+    - 465
+    - 466
+    - 467
+    note: 'left out, not Treatments of the NMA: UR-1505 0.5% (row 464), UR-1505 2% (row 466); events and
+      participants divided by 1.5 (1 + ICC 0.5, split-body)'
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

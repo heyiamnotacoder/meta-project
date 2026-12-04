@@ -1,0 +1,98 @@
+id: gooderham-2021
+label: Gooderham 2021
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: placebo
+    events: 14
+    total: 45
+  - treatment: roflumilast-0-15pct
+    events: 23
+    total: 44
+  clinician-signs-binary:
+  - treatment: placebo
+    events: 14
+    total: 45
+  - treatment: roflumilast-0-15pct
+    events: 23
+    total: 44
+  patient-symptoms-binary:
+  - treatment: placebo
+    events: 18
+    total: 42
+  - treatment: roflumilast-0-15pct
+    events: 17
+    total: 39
+  application-site-reactions:
+  - treatment: placebo
+    events: 1
+    total: 45
+  - treatment: roflumilast-0-15pct
+    events: 0
+    total: 45
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 346
+    - 347
+    - 348
+    note: 'left out, not Treatments of the NMA: roflumilast 0.05% (row 348)'
+  clinician-signs-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_bin.xlsx
+    rows:
+    - 324
+    - 325
+    - 326
+    note: 'left out, not Treatments of the NMA: roflumilast 0.05% (row 326)'
+  patient-symptoms-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_bin.xlsx
+    rows:
+    - 317
+    - 318
+    - 319
+    note: 'left out, not Treatments of the NMA: roflumilast 0.05% (row 319)'
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 424
+    - 425
+    - 426
+    note: 'left out, not Treatments of the NMA: roflumilast 0.05% (row 426)'
+rob2:
+  iga-success:
+    overall: some-concerns
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  clinician-signs-binary:
+    overall: some-concerns
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  patient-symptoms-binary:
+    overall: some-concerns
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  application-site-reactions:
+    overall: some-concerns
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low

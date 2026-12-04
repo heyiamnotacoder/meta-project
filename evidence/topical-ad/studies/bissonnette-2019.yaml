@@ -1,0 +1,73 @@
+id: bissonnette-2019
+label: Bissonnette 2019
+design: within-participant
+outcomes:
+  iga-success:
+  - treatment: crisaborole-2pct
+    events: 16
+    total: 26
+  - treatment: placebo
+    events: 5
+    total: 26
+  clinician-signs-binary:
+  - treatment: crisaborole-2pct
+    events: 11
+    total: 26
+  - treatment: placebo
+    events: 3
+    total: 26
+  application-site-reactions:
+  - treatment: crisaborole-2pct
+    events: 2
+    total: 26
+  - treatment: placebo
+    events: 3
+    total: 26
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 12
+    note: '''crisaborole 2%'' events are 62.5% of 39; ''placebo/vehicle'' events are 20% of 39; events
+      and participants divided by 1.5 (1 + ICC 0.5, split-body)'
+  clinician-signs-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_bin.xlsx
+    rows:
+    - 12
+    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 13
+    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+rob2:
+  iga-success:
+    overall: some-concerns
+    domains:
+      randomisation: low
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  clinician-signs-binary:
+    overall: some-concerns
+    domains:
+      randomisation: low
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  application-site-reactions:
+    overall: some-concerns
+    domains:
+      randomisation: low
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low

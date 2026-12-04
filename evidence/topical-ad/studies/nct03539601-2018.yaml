@@ -1,0 +1,127 @@
+id: nct03539601-2018
+label: NCT03539601 2018
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: placebo
+    events: 5
+    total: 59
+  - treatment: crisaborole-2pct
+    events: 11
+    total: 58
+  - treatment: tcs-potent
+    events: 33
+    total: 71
+  - treatment: pimecrolimus-1pct
+    events: 9
+    total: 47
+  clinician-signs-binary:
+  - treatment: placebo
+    events: 9
+    total: 59
+  - treatment: crisaborole-2pct
+    events: 17
+    total: 58
+  - treatment: tcs-potent
+    events: 40
+    total: 70
+  - treatment: pimecrolimus-1pct
+    events: 17
+    total: 47
+  patient-symptoms-binary:
+  - treatment: placebo
+    events: 10
+    total: 31
+  - treatment: crisaborole-2pct
+    events: 9
+    total: 32
+  - treatment: tcs-potent
+    events: 32
+    total: 42
+  - treatment: pimecrolimus-1pct
+    events: 9
+    total: 26
+  application-site-reactions:
+  - treatment: placebo
+    events: 1
+    total: 59
+  - treatment: crisaborole-2pct
+    events: 8
+    total: 58
+  - treatment: tcs-potent
+    events: 0
+    total: 71
+  - treatment: pimecrolimus-1pct
+    events: 2
+    total: 47
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 395
+    - 396
+    - 397
+    - 398
+    - 399
+    - 400
+    - 401
+    - 402
+    note: only subgroups reported (Aged < 18 years, Aged ≥ 18 years); summed; arms on one Treatment combined
+  clinician-signs-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_bin.xlsx
+    rows:
+    - 366
+    - 367
+    - 368
+    - 369
+  patient-symptoms-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_bin.xlsx
+    rows:
+    - 361
+    - 362
+    - 363
+    - 364
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 474
+    - 475
+    - 476
+    - 477
+rob2:
+  iga-success:
+    overall: low
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  clinician-signs-binary:
+    overall: low
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  patient-symptoms-binary:
+    overall: high
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  application-site-reactions:
+    overall: low
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low

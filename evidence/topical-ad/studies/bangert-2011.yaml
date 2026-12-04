@@ -1,0 +1,26 @@
+id: bangert-2011
+label: Bangert 2011
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: pimecrolimus-1pct
+    events: 18
+    total: 34
+  - treatment: placebo
+    events: 9
+    total: 32
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 6
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

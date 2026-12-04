@@ -1,0 +1,33 @@
+id: hanifin-2016
+label: Hanifin 2016
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: placebo
+    events: 4
+    total: 37
+  - treatment: difamilast-0-3pct
+    events: 7
+    total: 41
+  - treatment: difamilast-1pct
+    events: 7
+    total: 43
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 121
+    - 122
+    - 123
+    note: '''placebo/vehicle'' events are 10.8% of 37; ''difamilast 0.3%'' events are 17% of 41; ''difamilast
+      1%'' events are 16.2% of 43'
+rob2:
+  iga-success:
+    overall: some-concerns
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

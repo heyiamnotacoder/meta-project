@@ -1,0 +1,46 @@
+id: kim-2012
+label: Kim 2012
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: pimecrolimus-1pct
+    events: 7
+    total: 15
+  - treatment: tcs-mild
+    events: 3
+    total: 15
+  skin-thinning:
+  - treatment: pimecrolimus-1pct
+    events: 1
+    total: 15
+  - treatment: tcs-mild
+    events: 6
+    total: 15
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 134
+  skin-thinning:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 169
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  skin-thinning:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

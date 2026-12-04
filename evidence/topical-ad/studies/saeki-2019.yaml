@@ -1,0 +1,31 @@
+id: saeki-2019
+label: Saeki 2019
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: placebo
+    events: 15
+    total: 66
+  - treatment: difamilast-0-3pct
+    events: 22
+    total: 67
+  - treatment: difamilast-1pct
+    events: 34
+    total: 67
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 230
+    - 231
+    - 232
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low

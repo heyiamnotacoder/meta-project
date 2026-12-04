@@ -1,0 +1,26 @@
+id: handa-2022
+label: Handa 2022
+design: parallel
+outcomes:
+  clinician-signs-binary:
+  - treatment: tacrolimus-0-1pct
+    events: 17
+    total: 25
+  - treatment: tcs-potent
+    events: 21
+    total: 25
+sources:
+  clinician-signs-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_bin.xlsx
+    rows:
+    - 339
+rob2:
+  clinician-signs-binary:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

@@ -1,0 +1,114 @@
+id: paller-2019
+label: Paller 2019
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tapinarof-1pct
+    events: 40
+    total: 73
+  - treatment: placebo
+    events: 21
+    total: 53
+  clinician-signs-binary:
+  - treatment: tapinarof-1pct
+    events: 45
+    total: 73
+  - treatment: placebo
+    events: 21
+    total: 53
+  patient-symptoms-binary:
+  - treatment: tapinarof-1pct
+    events: 25
+    total: 47
+  - treatment: placebo
+    events: 8
+    total: 30
+  application-site-reactions:
+  - treatment: tapinarof-1pct
+    events: 1
+    total: 81
+  - treatment: placebo
+    events: 1
+    total: 82
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 426
+    - 427
+    - 428
+    - 429
+    - 430
+    - 431
+    note: 'only subgroups reported (Twice daily, Once daily); summed; left out, not Treatments of the
+      NMA: tapinarof 0.5% (row 427), tapinarof 0.5% (row 430); arms on one Treatment combined'
+  clinician-signs-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_bin.xlsx
+    rows:
+    - 390
+    - 391
+    - 392
+    - 393
+    - 394
+    - 395
+    note: 'only subgroups reported (twice daily, once daily); summed; left out, not Treatments of the
+      NMA: tapinarof 0.5% (row 391), tapinarof 0.5% (row 394); arms on one Treatment combined'
+  patient-symptoms-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_bin.xlsx
+    rows:
+    - 385
+    - 386
+    - 387
+    - 388
+    - 389
+    - 390
+    note: 'only subgroups reported (Twice daily, Once daily); summed; left out, not Treatments of the
+      NMA: tapinarof 0.5% (row 386), tapinarof 0.5% (row 389); arms on one Treatment combined'
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 495
+    - 496
+    - 497
+    - 498
+    - 499
+    - 500
+    note: 'only subgroups reported (Once daily, Twice daily); summed; left out, not Treatments of the
+      NMA: tapinarof 0.5% (row 496), tapinarof 0.5% (row 499); arms on one Treatment combined'
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-binary:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-binary:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  application-site-reactions:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

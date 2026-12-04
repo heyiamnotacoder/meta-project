@@ -1,0 +1,26 @@
+id: euctr2004-002688-25-gb-2005
+label: EUCTR2004-002688-25-GB 2005
+design: parallel
+outcomes:
+  application-site-reactions:
+  - treatment: pimecrolimus-1pct
+    events: 2
+    total: 44
+  - treatment: placebo
+    events: 0
+    total: 46
+sources:
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 423
+rob2:
+  application-site-reactions:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low

@@ -1,0 +1,28 @@
+id: woods-2011
+label: Woods 2011
+design: within-participant
+outcomes:
+  application-site-reactions:
+  - treatment: tcs-very-potent
+    events: 1
+    total: 17
+  - treatment: placebo
+    events: 0
+    total: 17
+sources:
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 297
+    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+rob2:
+  application-site-reactions:
+    overall: high
+    domains:
+      randomisation: low
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: high
+      selection_of_the_reported_result: low

@@ -1,0 +1,26 @@
+id: paller-2005a
+label: Paller 2005a
+design: parallel
+outcomes:
+  application-site-reactions:
+  - treatment: tacrolimus-0-03pct
+    events: 11
+    total: 208
+  - treatment: pimecrolimus-1pct
+    events: 20
+    total: 217
+sources:
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 237
+rob2:
+  application-site-reactions:
+    overall: some-concerns
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

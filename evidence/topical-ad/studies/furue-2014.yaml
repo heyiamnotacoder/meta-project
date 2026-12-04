@@ -1,0 +1,27 @@
+id: furue-2014
+label: Furue 2014
+design: parallel
+outcomes:
+  application-site-reactions:
+  - treatment: e6005-0-2pct
+    events: 8
+    total: 52
+  - treatment: placebo
+    events: 4
+    total: 26
+sources:
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 308
+    note: first of 2 rows used; rows 309 not used
+rob2:
+  application-site-reactions:
+    overall: some-concerns
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low

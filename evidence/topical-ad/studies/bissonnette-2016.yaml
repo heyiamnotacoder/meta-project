@@ -1,0 +1,46 @@
+id: bissonnette-2016
+label: Bissonnette 2016
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tofacitinib-2pct
+    events: 25
+    total: 35
+  - treatment: placebo
+    events: 7
+    total: 34
+  application-site-reactions:
+  - treatment: tofacitinib-2pct
+    events: 1
+    total: 35
+  - treatment: placebo
+    events: 0
+    total: 34
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 11
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 12
+rob2:
+  iga-success:
+    overall: some-concerns
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  application-site-reactions:
+    overall: low
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low

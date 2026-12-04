@@ -1,0 +1,47 @@
+id: nolting-1991
+label: Nolting 1991
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tcs-potent
+    events: 14
+    total: 33
+  - treatment: tcs-moderate
+    events: 16
+    total: 34
+  skin-thinning:
+  - treatment: tcs-potent
+    events: 2
+    total: 33
+  - treatment: tcs-moderate
+    events: 2
+    total: 34
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 199
+    note: '''TCS potent'' events are 43% of 33; ''TCS moderate'' events are 46% of 34'
+  skin-thinning:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 234
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  skin-thinning:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

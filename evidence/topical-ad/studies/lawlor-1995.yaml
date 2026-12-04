@@ -1,0 +1,26 @@
+id: lawlor-1995
+label: Lawlor 1995
+design: parallel
+outcomes:
+  skin-thinning:
+  - treatment: tcs-moderate
+    events: 0
+    total: 24
+  - treatment: placebo
+    events: 0
+    total: 27
+sources:
+  skin-thinning:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 47
+rob2:
+  skin-thinning:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

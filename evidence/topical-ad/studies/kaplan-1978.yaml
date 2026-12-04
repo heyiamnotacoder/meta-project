@@ -1,0 +1,26 @@
+id: kaplan-1978
+label: Kaplan 1978
+design: parallel
+outcomes:
+  withdrawals-adverse-events:
+  - treatment: tcs-mild
+    events: 1
+    total: 30
+  - treatment: tcs-potent
+    events: 0
+    total: 30
+sources:
+  withdrawals-adverse-events:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Withdrawals.xlsx
+    rows:
+    - 439
+rob2:
+  withdrawals-adverse-events:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

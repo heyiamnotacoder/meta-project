@@ -1,0 +1,26 @@
+id: nakagawa-2021
+label: Nakagawa 2021
+design: parallel
+outcomes:
+  clinician-signs-binary:
+  - treatment: delgocitinib-0-25pct
+    events: 26
+    total: 69
+  - treatment: placebo
+    events: 3
+    total: 68
+sources:
+  clinician-signs-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_bin.xlsx
+    rows:
+    - 49
+rob2:
+  clinician-signs-binary:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

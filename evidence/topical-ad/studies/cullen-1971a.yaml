@@ -1,0 +1,96 @@
+id: cullen-1971a
+label: Cullen 1971a
+design: within-participant
+outcomes:
+  iga-success:
+  - treatment: tcs-potent
+    events: 10
+    total: 15
+  - treatment: placebo
+    events: 1
+    total: 15
+  application-site-reactions:
+  - treatment: tcs-potent
+    events: 0
+    total: 15
+  - treatment: placebo
+    events: 0
+    total: 15
+  pigmentation-changes:
+  - treatment: tcs-potent
+    events: 0
+    total: 15
+  - treatment: placebo
+    events: 0
+    total: 15
+  skin-thinning:
+  - treatment: tcs-potent
+    events: 0
+    total: 15
+  - treatment: placebo
+    events: 0
+    total: 15
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 98
+    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 107
+    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+  pigmentation-changes:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 108
+    note: first of 2 rows used; rows 109 not used; events and participants divided by 1.5 (1 + ICC 0.5,
+      split-body)
+  skin-thinning:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 106
+    note: first of 2 rows used; rows 110 not used; events and participants divided by 1.5 (1 + ICC 0.5,
+      split-body)
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: low
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  application-site-reactions:
+    overall: high
+    domains:
+      randomisation: low
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  pigmentation-changes:
+    overall: high
+    domains:
+      randomisation: low
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  skin-thinning:
+    overall: high
+    domains:
+      randomisation: low
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

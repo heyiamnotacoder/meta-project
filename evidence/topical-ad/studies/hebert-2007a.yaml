@@ -1,0 +1,66 @@
+id: hebert-2007a
+label: Hebert 2007a
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tcs-moderate
+    events: 128
+    total: 289
+  - treatment: placebo
+    events: 13
+    total: 92
+  patient-symptoms-binary:
+  - treatment: tcs-moderate
+    events: 50
+    total: 425
+  - treatment: placebo
+    events: 65
+    total: 157
+  withdrawals-adverse-events:
+  - treatment: tcs-moderate
+    events: 1
+    total: 425
+  - treatment: placebo
+    events: 1
+    total: 157
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 31
+  patient-symptoms-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_bin.xlsx
+    rows:
+    - 31
+  withdrawals-adverse-events:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Withdrawals.xlsx
+    rows:
+    - 31
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-binary:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  withdrawals-adverse-events:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

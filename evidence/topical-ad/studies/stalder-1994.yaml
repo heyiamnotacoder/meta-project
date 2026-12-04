@@ -1,0 +1,27 @@
+id: stalder-1994
+label: Stalder 1994
+design: parallel
+outcomes:
+  clinician-signs-binary:
+  - treatment: tcs-moderate
+    events: 12
+    total: 18
+  - treatment: placebo
+    events: 3
+    total: 19
+sources:
+  clinician-signs-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_bin.xlsx
+    rows:
+    - 71
+    note: '''TCS moderate'' events are 66.7% of 18; ''placebo/vehicle'' events are 15.8% of 19'
+rob2:
+  clinician-signs-binary:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

@@ -1,0 +1,56 @@
+id: hamza-2018
+label: Hamza 2018
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: placebo
+    events: 15
+    total: 106
+  - treatment: ds107-1pct
+    events: 19
+    total: 110
+  - treatment: ds107-5pct
+    events: 25
+    total: 110
+  application-site-reactions:
+  - treatment: placebo
+    events: 1
+    total: 106
+  - treatment: ds107-1pct
+    events: 2
+    total: 110
+  - treatment: ds107-5pct
+    events: 4
+    total: 111
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 358
+    - 359
+    - 360
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 436
+    - 437
+    - 438
+rob2:
+  iga-success:
+    overall: some-concerns
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  application-site-reactions:
+    overall: some-concerns
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low

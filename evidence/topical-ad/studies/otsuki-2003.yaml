@@ -1,0 +1,56 @@
+id: otsuki-2003
+label: Otsuki 2003
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tacrolimus-0-03pct
+    events: 38
+    total: 63
+  - treatment: tacrolimus-0-1pct
+    events: 43
+    total: 69
+  - treatment: placebo
+    events: 8
+    total: 43
+  application-site-reactions:
+  - treatment: tacrolimus-0-03pct
+    events: 33
+    total: 73
+  - treatment: tacrolimus-0-1pct
+    events: 36
+    total: 70
+  - treatment: placebo
+    events: 10
+    total: 71
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 417
+    - 418
+    - 419
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 492
+    - 493
+    - 494
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  application-site-reactions:
+    overall: some-concerns
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

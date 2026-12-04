@@ -1,0 +1,52 @@
+id: nemoto-2016
+label: Nemoto 2016
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: e6005-0-2pct
+    events: 24
+    total: 32
+  - treatment: placebo
+    events: 9
+    total: 20
+  application-site-reactions:
+  - treatment: e6005-0-2pct
+    events: 0
+    total: 32
+  - treatment: placebo
+    events: 0
+    total: 20
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 406
+    - 407
+    - 408
+    note: '''E6005 0.05% (row 406)'' left out: not a count: ''not reported'''
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 481
+    - 482
+    - 483
+    note: 'left out, not Treatments of the NMA: E6005 0.05% (row 481)'
+rob2:
+  iga-success:
+    overall: some-concerns
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  application-site-reactions:
+    overall: some-concerns
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low

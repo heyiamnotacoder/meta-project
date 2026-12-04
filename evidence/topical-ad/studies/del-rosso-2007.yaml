@@ -1,0 +1,72 @@
+id: del-rosso-2007
+label: Del Rosso 2007
+design: within-participant
+outcomes:
+  iga-success:
+  - treatment: tcs-very-potent
+    events: 4
+    total: 5
+  - treatment: tacrolimus-0-1pct
+    events: 0
+    total: 5
+  application-site-reactions:
+  - treatment: tcs-very-potent
+    events: 1
+    total: 5
+  - treatment: tacrolimus-0-1pct
+    events: 1
+    total: 5
+  skin-thinning:
+  - treatment: tcs-very-potent
+    events: 0
+    total: 5
+  - treatment: tacrolimus-0-1pct
+    events: 0
+    total: 5
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 337
+    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 412
+    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+  skin-thinning:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 413
+    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  application-site-reactions:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  skin-thinning:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

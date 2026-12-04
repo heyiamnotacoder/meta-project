@@ -1,0 +1,47 @@
+id: paller-2005c
+label: Paller 2005c
+design: parallel
+outcomes:
+  application-site-reactions:
+  - treatment: tacrolimus-0-1pct
+    events: 41
+    total: 210
+  - treatment: pimecrolimus-1pct
+    events: 23
+    total: 203
+  withdrawals-adverse-events:
+  - treatment: tacrolimus-0-1pct
+    events: 2
+    total: 141
+  - treatment: pimecrolimus-1pct
+    events: 2
+    total: 140
+sources:
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 241
+  withdrawals-adverse-events:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Withdrawals.xlsx
+    rows:
+    - 190
+    note: only subgroups reported (moderate to severe eczema); summed
+rob2:
+  application-site-reactions:
+    overall: some-concerns
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  withdrawals-adverse-events:
+    overall: some-concerns
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

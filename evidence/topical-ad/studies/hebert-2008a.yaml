@@ -1,0 +1,67 @@
+id: hebert-2008a
+label: Hebert 2008a
+design: parallel
+outcomes:
+  application-site-reactions:
+  - treatment: tcs-mild
+    events: 14
+    total: 540
+  - treatment: placebo
+    events: 16
+    total: 228
+  pigmentation-changes:
+  - treatment: tcs-mild
+    events: 0
+    total: 540
+  - treatment: placebo
+    events: 0
+    total: 228
+  skin-thinning:
+  - treatment: tcs-mild
+    events: 0
+    total: 540
+  - treatment: placebo
+    events: 0
+    total: 228
+sources:
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 348
+    note: first of 2 rows used; rows 351 not used
+  pigmentation-changes:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 350
+  skin-thinning:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 349
+rob2:
+  application-site-reactions:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  pigmentation-changes:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  skin-thinning:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

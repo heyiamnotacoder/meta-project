@@ -1,0 +1,106 @@
+id: guttman-yassky-2019
+label: Guttman-Yassky 2019
+design: parallel
+outcomes:
+  clinician-signs-binary:
+  - treatment: sb414-2pct
+    events: 3
+    total: 17
+  - treatment: sb414-6pct
+    events: 4
+    total: 17
+  - treatment: placebo
+    events: 3
+    total: 14
+  patient-symptoms-binary:
+  - treatment: sb414-2pct
+    events: 10
+    total: 17
+  - treatment: sb414-6pct
+    events: 7
+    total: 17
+  - treatment: placebo
+    events: 4
+    total: 14
+  application-site-reactions:
+  - treatment: sb414-2pct
+    events: 0
+    total: 17
+  - treatment: sb414-6pct
+    events: 2
+    total: 17
+  - treatment: placebo
+    events: 2
+    total: 14
+  withdrawals-adverse-events:
+  - treatment: sb414-2pct
+    events: 0
+    total: 17
+  - treatment: sb414-6pct
+    events: 2
+    total: 17
+  - treatment: placebo
+    events: 1
+    total: 14
+sources:
+  clinician-signs-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_bin.xlsx
+    rows:
+    - 333
+    - 334
+    - 335
+  patient-symptoms-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_bin.xlsx
+    rows:
+    - 326
+    - 327
+    - 328
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 433
+    - 434
+    - 435
+  withdrawals-adverse-events:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Withdrawals.xlsx
+    rows:
+    - 327
+    - 328
+    - 329
+rob2:
+  clinician-signs-binary:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-binary:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  application-site-reactions:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  withdrawals-adverse-events:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

@@ -1,0 +1,26 @@
+id: hebert-2007b
+label: Hebert 2007b
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tcs-moderate
+    events: 38
+    total: 136
+  - treatment: placebo
+    events: 4
+    total: 65
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 32
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

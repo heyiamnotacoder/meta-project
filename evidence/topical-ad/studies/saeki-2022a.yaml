@@ -1,0 +1,56 @@
+id: saeki-2022a
+label: Saeki 2022a
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: difamilast-0-3pct
+    events: 37
+    total: 83
+  - treatment: difamilast-1pct
+    events: 40
+    total: 85
+  - treatment: placebo
+    events: 15
+    total: 83
+  clinician-signs-binary:
+  - treatment: difamilast-0-3pct
+    events: 36
+    total: 83
+  - treatment: difamilast-1pct
+    events: 49
+    total: 85
+  - treatment: placebo
+    events: 15
+    total: 83
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 446
+    - 447
+    - 448
+  clinician-signs-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_bin.xlsx
+    rows:
+    - 409
+    - 410
+    - 411
+rob2:
+  iga-success:
+    overall: some-concerns
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  clinician-signs-binary:
+    overall: some-concerns
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low

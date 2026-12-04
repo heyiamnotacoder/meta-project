@@ -1,0 +1,50 @@
+id: munro-1967
+label: Munro 1967
+design: within-participant
+outcomes:
+  clinician-signs-binary:
+  - treatment: tcs-potent
+    events: 25
+    total: 44
+  - treatment: tcs-moderate
+    events: 10
+    total: 44
+  patient-symptoms-binary:
+  - treatment: tcs-potent
+    events: 23
+    total: 44
+  - treatment: tcs-moderate
+    events: 8
+    total: 44
+sources:
+  clinician-signs-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_bin.xlsx
+    rows:
+    - 151
+    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+  patient-symptoms-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_bin.xlsx
+    rows:
+    - 150
+    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+rob2:
+  clinician-signs-binary:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-binary:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

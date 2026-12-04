@@ -1,0 +1,46 @@
+id: charney-1975
+label: Charney 1975
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tcs-potent
+    events: 11
+    total: 14
+  - treatment: placebo
+    events: 3
+    total: 14
+  patient-symptoms-binary:
+  - treatment: tcs-potent
+    events: 12
+    total: 14
+  - treatment: placebo
+    events: 5
+    total: 14
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 334
+  patient-symptoms-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_bin.xlsx
+    rows:
+    - 305
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-binary:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

@@ -1,0 +1,31 @@
+id: hanifin-2001b
+label: Hanifin 2001b
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: placebo
+    events: 6
+    total: 110
+  - treatment: tacrolimus-0-03pct
+    events: 28
+    total: 108
+  - treatment: tacrolimus-0-1pct
+    events: 42
+    total: 110
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 281
+    - 282
+    - 283
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

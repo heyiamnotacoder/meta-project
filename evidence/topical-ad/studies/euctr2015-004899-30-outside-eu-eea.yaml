@@ -1,0 +1,46 @@
+id: euctr2015-004899-30-outside-eu-eea
+label: EUCTR2015-004899-30-Outside-EU/EEA
+design: parallel
+outcomes:
+  patient-symptoms-binary:
+  - treatment: tcs-moderate
+    events: 76
+    total: 119
+  - treatment: placebo
+    events: 40
+    total: 119
+  application-site-reactions:
+  - treatment: tcs-moderate
+    events: 1
+    total: 119
+  - treatment: placebo
+    events: 0
+    total: 119
+sources:
+  patient-symptoms-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_bin.xlsx
+    rows:
+    - 443
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 557
+rob2:
+  patient-symptoms-binary:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  application-site-reactions:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

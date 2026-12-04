@@ -1,0 +1,47 @@
+id: rafanelli-1993
+label: Rafanelli 1993
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tcs-potent
+    events: 24
+    total: 30
+  - treatment: tcs-moderate
+    events: 13
+    total: 30
+  skin-thinning:
+  - treatment: tcs-potent
+    events: 0
+    total: 30
+  - treatment: tcs-moderate
+    events: 0
+    total: 30
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 65
+    note: '''TCS potent'' events are 80% of 30; ''TCS moderate'' events are 43.3% of 30'
+  skin-thinning:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 73
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  skin-thinning:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

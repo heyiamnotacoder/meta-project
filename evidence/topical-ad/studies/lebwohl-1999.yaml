@@ -1,0 +1,50 @@
+id: lebwohl-1999
+label: Lebwohl 1999
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tcs-potent
+    events: 22
+    total: 77
+  - treatment: tcs-moderate
+    events: 12
+    total: 86
+  application-site-reactions:
+  - treatment: tcs-potent
+    events: 4
+    total: 109
+  - treatment: tcs-moderate
+    events: 2
+    total: 110
+  skin-thinning:
+  - treatment: tcs-potent
+    events: 0
+    total: 109
+  - treatment: tcs-moderate
+    events: 0
+    total: 110
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 148
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 184
+  skin-thinning:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 183
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

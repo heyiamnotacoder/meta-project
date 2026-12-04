@@ -1,0 +1,46 @@
+id: eichenfield-2006b
+label: Eichenfield 2006b
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tcs-moderate
+    events: 73
+    total: 111
+  - treatment: placebo
+    events: 29
+    total: 107
+  patient-symptoms-binary:
+  - treatment: tcs-moderate
+    events: 53
+    total: 111
+  - treatment: placebo
+    events: 8
+    total: 107
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 22
+  patient-symptoms-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_bin.xlsx
+    rows:
+    - 22
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-binary:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

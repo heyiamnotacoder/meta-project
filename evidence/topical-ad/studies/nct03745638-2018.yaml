@@ -1,0 +1,80 @@
+id: nct03745638-2018
+label: NCT03745638 2018
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: ruxolitinib-1-5pct
+    events: 136
+    total: 253
+  - treatment: placebo
+    events: 19
+    total: 126
+  clinician-signs-binary:
+  - treatment: ruxolitinib-1-5pct
+    events: 157
+    total: 253
+  - treatment: placebo
+    events: 31
+    total: 126
+  patient-symptoms-binary:
+  - treatment: ruxolitinib-1-5pct
+    events: 84
+    total: 161
+  - treatment: placebo
+    events: 12
+    total: 78
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 493
+    - 494
+    - 495
+    note: '''ruxolitinib 1.5%'' events are 53.8% of 253; ''placebo/vehicle'' events are 15.1% of 126;
+      ''ruxolitinib 0.75%'' events are 50% of 252; left out, not Treatments of the NMA: ruxolitinib 0.75%
+      (row 495)'
+  clinician-signs-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_bin.xlsx
+    rows:
+    - 456
+    - 457
+    - 458
+    note: '''ruxolitinib 1.5%'' events are 62.1% of 253; ''placebo/vehicle'' events are 24.6% of 126;
+      ''ruxolitinib 0.75%'' events are 56% of 252; left out, not Treatments of the NMA: ruxolitinib 0.75%
+      (row 458)'
+  patient-symptoms-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_bin.xlsx
+    rows:
+    - 451
+    - 452
+    - 453
+    note: '''ruxolitinib 1.5%'' events are 52.2% of 161; ''placebo/vehicle'' events are 15.4% of 78; ''ruxolitinib
+      0.75%'' events are 40.4% of 156; left out, not Treatments of the NMA: ruxolitinib 0.75% (row 453)'
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  clinician-signs-binary:
+    overall: high
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  patient-symptoms-binary:
+    overall: high
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low

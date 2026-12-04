@@ -1,0 +1,28 @@
+id: udompataikul-2011
+label: Udompataikul 2011
+design: within-participant
+outcomes:
+  patient-symptoms-binary:
+  - treatment: tcs-mild
+    events: 15
+    total: 17
+  - treatment: placebo
+    events: 15
+    total: 17
+sources:
+  patient-symptoms-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_bin.xlsx
+    rows:
+    - 419
+    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+rob2:
+  patient-symptoms-binary:
+    overall: high
+    domains:
+      randomisation: low
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

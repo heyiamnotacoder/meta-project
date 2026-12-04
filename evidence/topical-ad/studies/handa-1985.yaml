@@ -1,0 +1,28 @@
+id: handa-1985
+label: Handa 1985
+design: within-participant
+outcomes:
+  iga-success:
+  - treatment: tcs-potent
+    events: 5
+    total: 5
+  - treatment: tcs-mild
+    events: 3
+    total: 5
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 120
+    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
