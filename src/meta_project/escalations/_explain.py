@@ -103,7 +103,7 @@ def issue_for(escalations: tuple[Escalation, ...], state: EvidenceState) -> Issu
     first = escalations[0]
     definition = state.definition
     text = TEXTS[first.trigger]
-    if len(escalations) == 1:
+    if first.trigger != "new_inconsistency":  # One subject; see `issues_for`.
         title = first.subject_title
         if len(title) > TITLE_LENGTH:
             title = title[: TITLE_LENGTH - 1].rstrip() + "…"
@@ -111,7 +111,9 @@ def issue_for(escalations: tuple[Escalation, ...], state: EvidenceState) -> Issu
         studies = [f"**Study:** {first.subject_title}", *_identifiers(first, state)]
         held = "the study is"
     else:
-        what = f"{len(escalations)} studies of the update of {first.raised_on.isoformat()}"
+        # No count in the title: if a run fails after opening the issue, the next run's
+        # issue for the rest has the same title, and the tracker adds to the open one.
+        what = f"the update of {first.raised_on.isoformat()} is held"
         studies = ["**Studies:**"]
         for escalation in escalations:
             studies += ["", escalation.subject_title, *_identifiers(escalation, state)]

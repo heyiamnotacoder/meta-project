@@ -44,9 +44,10 @@ def include_eligible(
     (None if nothing was included) and the records left waiting, by record id, with why.
 
     Two checks look at the update as a whole (#18). New significant inconsistency holds
-    it: nothing is written but one Escalation on each record it would have included, and
-    the next run opens their shared issue. A Conclusion Flip publishes, with its Update
-    Note marked as pending a human check, and opens an issue for that check.
+    it: nothing is written but one Escalation on each record it would have included, which
+    share one issue; a record the Maintainer already let in waits for the next run. A
+    Conclusion Flip publishes, with its Update Note marked as pending a human check, and
+    opens an issue for that check.
     """
     state = store.load(living_meta_analysis_id)
     if state.definition.search is None:
@@ -77,8 +78,13 @@ def include_eligible(
     definition = after_state.definition
     difference = reporting.difference(before, after, _accepted(state, extracted, new_treatments))
     if difference.review.held:
-        evidence_seen = reporting.inconsistency_facts(difference.review, definition)
-        held = [entry for entry, _ in extracted]
+        evidence_seen = reporting.describe_new_inconsistency(difference.review, definition)
+        held = []
+        for entry, _ in extracted:
+            if escalations.accepted_despite_inconsistency(state, entry.record.id):
+                waiting[entry.record.id] = "the rest of this update is held for new inconsistency"
+            else:
+                held.append(entry)
         store.add_escalations(
             living_meta_analysis_id,
             escalations.from_inconsistency(held, evidence_seen, state, today),

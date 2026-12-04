@@ -4,7 +4,6 @@ sentences of prose by Opus that may state only those facts (spec #1, story 65).
 Changing the prompt, schema or effort here is a new prompt set: bump `PROMPT_SET`.
 """
 
-import math
 from dataclasses import dataclass
 from datetime import date
 from typing import assert_never
@@ -33,7 +32,7 @@ from meta_project.reporting._review import (
 )
 from meta_project.stats import LogInterval
 
-PROMPT_SET = "update-note-2"
+PROMPT_SET = "update-note-3"
 EFFORT: Effort = "medium"
 
 
@@ -55,7 +54,8 @@ SYSTEM = """\
 You write the prose of an Update Note for a living network meta-analysis: {title}. \
 Readers are clinicians. Write two or three plain sentences that summarise the facts \
 below: which study was added, which Outcomes it entered, any new Treatment, any study \
-that is not pooled or is now pooled, and how the estimates and rankings moved.
+that is not pooled or is now pooled, and how the estimates and rankings moved. If the \
+facts name a Conclusion Flip, say that the update is pending a human check.
 
 State nothing that is not in the facts. Every number you write, in digits or in words \
 (including "one", "first" or "both"), must appear in the facts exactly as written there, \
@@ -97,8 +97,11 @@ def conclusion_flip_facts(
     return tuple(_flip(f, names, outcomes, interval) for f in review.conclusion_flips)
 
 
-def inconsistency_facts(review: UpdateReview, definition: LivingMetaAnalysisDefinition) -> str:
-    """The new inconsistency that holds an update, in a sentence per finding."""
+def describe_new_inconsistency(
+    review: UpdateReview, definition: LivingMetaAnalysisDefinition
+) -> str:
+    """What the automation saw when new inconsistency held an update: a sentence per finding,
+    for the Escalation's `evidence_seen`."""
     names = {t.id: t.name for t in definition.treatments}
     outcomes = {o.id: o.name for o in definition.outcomes}
     sentences = []
@@ -275,7 +278,7 @@ def _flip(
 
 
 def _ratio(log: LogInterval) -> Interval:
-    return Interval(math.exp(log.log_estimate), math.exp(log.lower), math.exp(log.upper))
+    return Interval.from_log(log.log_estimate, log.lower, log.upper)
 
 
 def _interval(value: Interval | None, kind: str) -> str:

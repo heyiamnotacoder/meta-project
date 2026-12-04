@@ -316,3 +316,19 @@ def test_inconsistency_the_maintainer_already_accepted_does_not_hold_the_update(
     assert review_update({OUTCOME: before}, {OUTCOME: after}).held
     review = review_update({OUTCOME: before}, {OUTCOME: after}, accepted={OUTCOME: accepted})
     assert not review.held
+
+
+def test_new_inconsistency_elsewhere_still_holds_despite_an_accepted_one() -> None:
+    effects = {"alfadrug": BENEFIT, "betadrug": BENEFIT, "gammadrug": BENEFIT}
+    before = _fit(effects)
+    accepted = _fit(effects, node_splits={("alfadrug", "betadrug"): 0.01})
+    after = _fit(
+        effects, node_splits={("alfadrug", "betadrug"): 0.01, ("gammadrug", PLACEBO): 0.02}
+    )
+
+    review = review_update({OUTCOME: before}, {OUTCOME: after}, accepted={OUTCOME: accepted})
+
+    assert review.held
+    [found] = review.new_inconsistency
+    assert isinstance(found, NewNodeSplitInconsistency)
+    assert {found.node_split.treatment, found.node_split.versus} == {"gammadrug", PLACEBO}

@@ -32,6 +32,10 @@ class Interval:
     lower: float
     upper: float
 
+    @classmethod
+    def from_log(cls, log_estimate: float, lower: float, upper: float) -> "Interval":
+        return cls(math.exp(log_estimate), math.exp(lower), math.exp(upper))
+
 
 @dataclass(frozen=True)
 class EstimateChange:
@@ -216,7 +220,7 @@ def _interval(analysis: OutcomeAnalysis, treatment: str) -> Interval | None:
     effect = next((e for e in analysis.fit.effects if e.treatment == treatment), None)
     if effect is None:
         return None
-    return Interval(math.exp(effect.log_estimate), math.exp(effect.lower), math.exp(effect.upper))
+    return Interval.from_log(effect.log_estimate, effect.lower, effect.upper)
 
 
 def _rank_changes(

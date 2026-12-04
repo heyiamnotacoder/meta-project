@@ -35,7 +35,7 @@ from meta_project.reporting._update_note import (
     UPDATE_NOTE_VERSION,
     UpdateNoteVersion,
     conclusion_flip_facts,
-    inconsistency_facts,
+    describe_new_inconsistency,
     update_note_facts,
     write_update_note,
 )
@@ -64,8 +64,8 @@ __all__ = [
     "build_snapshot",
     "build_version_snapshot",
     "conclusion_flip_facts",
+    "describe_new_inconsistency",
     "difference",
-    "inconsistency_facts",
     "numbers_in",
     "review_update",
     "update_note_facts",
