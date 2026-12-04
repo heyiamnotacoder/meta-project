@@ -39,6 +39,16 @@ def quantile_mcse(draws: NDArray[np.float64], probability: float) -> float:
     return float(high - low) / 2
 
 
+def interval_mcse(draws: NDArray[np.float64]) -> tuple[float, float, float]:
+    """Monte Carlo standard errors of `interval`'s median, lower and upper bounds."""
+    lower, median, upper = QUANTILES
+    return (
+        quantile_mcse(draws, median),
+        quantile_mcse(draws, lower),
+        quantile_mcse(draws, upper),
+    )
+
+
 def sucra(effects: NDArray[np.float64], better: Direction) -> NDArray[np.float64]:
     """SUCRA per Treatment from (draws, treatments) effects, as gemtc's `sucra`.
 

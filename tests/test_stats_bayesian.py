@@ -167,5 +167,5 @@ def test_a_run_that_fails_to_converge_is_an_explicit_failure() -> None:
     with pytest.raises(NotConvergedError) as failure:
         fit(network, BayesianModel(effects="random", seed=SEED, sampler=too_short))
 
-    assert failure.value.min_ess < 1000
+    assert min(p.ess for p in failure.value.convergence) < 1000
     assert "effective sample size" in str(failure.value)

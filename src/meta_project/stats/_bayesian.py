@@ -17,22 +17,24 @@ import numpy as np
 from numpy.typing import NDArray
 
 from meta_project.stats._gemtc import (
+    DIRECT,
     Design,
     consistency_design,
+    effect_parameter,
     node_split_design,
     om_scale,
     splittable_comparisons,
 )
 from meta_project.stats._mcmc import Posterior, convergence, sample
 from meta_project.stats._network import PooledNetwork, pooled_network
-from meta_project.stats._posterior import QUANTILES, interval, quantile_mcse, sucra, tail_p_value
+from meta_project.stats._posterior import interval, interval_mcse, sucra, tail_p_value
 from meta_project.stats._types import (
     BayesianDiagnostics,
     BayesianModel,
     BinaryNetwork,
     Comparison,
     Direction,
-    MonteCarloError,
+    MonteCarloStandardErrors,
     NetworkFit,
     NodeSplit,
     NotConvergedError,
@@ -78,7 +80,7 @@ class _Consistency:
     league: tuple[Comparison, ...]
     tau2: float
     convergence: tuple[ParameterConvergence, ...]
-    monte_carlo_error: tuple[MonteCarloError, ...]
+    monte_carlo_error: tuple[MonteCarloStandardErrors, ...]
 
 
 @dataclass(frozen=True)
@@ -94,7 +96,7 @@ def _fit_consistency(pooled: PooledNetwork, model: BayesianModel, scale: float) 
         model,
         scale,
         "the consistency model",
-        lambda p: {f"d[{t}]": p.theta[:, :, i] for i, t in enumerate(others)},
+        lambda p: {effect_parameter(t): p.theta[:, :, i] for i, t in enumerate(others)},
     )
     # (chains, draws, treatments), the reference's column all zeros.
     by_chain = np.concatenate([np.zeros((*posterior.theta.shape[:2], 1)), posterior.theta], axis=2)
@@ -117,7 +119,8 @@ def _fit_consistency(pooled: PooledNetwork, model: BayesianModel, scale: float) 
         tau2=0.0 if posterior.sd is None else float(np.median(posterior.sd)) ** 2,
         convergence=checks,
         monte_carlo_error=tuple(
-            _monte_carlo_error(t, by_chain[:, :, i + 1]) for i, t in enumerate(others)
+            MonteCarloStandardErrors(t, *interval_mcse(by_chain[:, :, i + 1]))
+            for i, t in enumerate(others)
         ),
     )
 
@@ -131,11 +134,11 @@ def _fit_node_split(
     def vs_reference(posterior: Posterior, treatment: str) -> NDArray[np.float64]:
         if treatment == pooled.reference:
             return np.zeros(posterior.theta.shape[:2])
-        return posterior.theta[:, :, column[f"d[{treatment}]"]]
+        return posterior.theta[:, :, column[effect_parameter(treatment)]]
 
     def direct_and_indirect(posterior: Posterior) -> dict[str, NDArray[np.float64]]:
         return {
-            "direct": posterior.theta[:, :, column["direct"]],
+            "direct": posterior.theta[:, :, column[DIRECT]],
             "indirect": vs_reference(posterior, t2) - vs_reference(posterior, t1),
         }
 
@@ -180,16 +183,6 @@ def _converged_run(
         if settings.draws >= settings.max_draws:
             raise NotConvergedError(label, checks)
         settings = replace(settings, draws=min(2 * settings.draws, settings.max_draws))
-
-
-def _monte_carlo_error(treatment: str, draws: NDArray[np.float64]) -> MonteCarloError:
-    lower, median, upper = QUANTILES
-    return MonteCarloError(
-        treatment=treatment,
-        estimate=quantile_mcse(draws, median),
-        lower=quantile_mcse(draws, lower),
-        upper=quantile_mcse(draws, upper),
-    )
 
 
 def _league(treatments: tuple[str, ...], draws: NDArray[np.float64]) -> tuple[Comparison, ...]:

@@ -20,9 +20,6 @@ from numpyro.infer import MCMC, NUTS
 from meta_project.stats._gemtc import Design, re_prior_sd
 from meta_project.stats._types import Effects, ParameterConvergence, SamplerSettings
 
-# Double precision, so results do not hinge on float32 rounding.
-numpyro.enable_x64()
-
 
 @dataclass(frozen=True)
 class Posterior:
@@ -35,6 +32,9 @@ class Posterior:
 def sample(
     design: Design, effects: Effects, scale: float, seed: int, sampler: SamplerSettings
 ) -> Posterior:
+    # Double precision, so results do not hinge on float32 rounding. JAX's precision is
+    # process-wide, so it is switched on only when the Bayesian engine actually samples.
+    numpyro.enable_x64()
     kernel = NUTS(_model)
     mcmc = MCMC(
         kernel,

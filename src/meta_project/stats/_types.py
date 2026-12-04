@@ -182,7 +182,7 @@ class ParameterConvergence:
 
 
 @dataclass(frozen=True)
-class MonteCarloError:
+class MonteCarloStandardErrors:
     """Monte Carlo standard errors of one Treatment's median and 95% CrI bounds vs reference."""
 
     treatment: str
@@ -199,15 +199,7 @@ class BayesianDiagnostics:
     """gemtc's outcome-measure scale, which sets the vague priors."""
     convergence: tuple[ParameterConvergence, ...]
     """Every reported parameter of the consistency model and of each node-split model."""
-    monte_carlo_error: tuple[MonteCarloError, ...]
-
-    @property
-    def max_rhat(self) -> float:
-        return max(p.rhat for p in self.convergence)
-
-    @property
-    def min_ess(self) -> float:
-        return min(p.ess for p in self.convergence)
+    monte_carlo_error: tuple[MonteCarloStandardErrors, ...]
 
 
 class NotConvergedError(RuntimeError):
@@ -224,10 +216,6 @@ class NotConvergedError(RuntimeError):
             f"> {MIN_ESS}): {failing}"
         )
         self.convergence = convergence
-
-    @property
-    def min_ess(self) -> float:
-        return min(p.ess for p in self.convergence)
 
 
 Diagnostics = FrequentistDiagnostics | BayesianDiagnostics

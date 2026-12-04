@@ -14,7 +14,7 @@ consistency and node-split models share one sampler.
 
 One deliberate difference: gemtc puts the N(0, (15 * om.scale)^2) prior on the edges of a
 spanning tree, we put it on each Treatment's effect vs the reference. With a prior this
-vague the posteriors agree within Monte Carlo error (checked by the Seam 2 fixture).
+vague the posteriors agree within Monte Carlo error (checked by the Seam 2 fixture; ADR-0007).
 """
 
 import math
@@ -56,7 +56,7 @@ def om_scale(network: PooledNetwork) -> float:
 
 def consistency_design(network: PooledNetwork) -> Design:
     """Parameters: each non-reference Treatment's log OR vs the reference."""
-    parameters = tuple(_effect_parameter(t) for t in network.treatments[1:])
+    parameters = tuple(effect_parameter(t) for t in network.treatments[1:])
     column = {t: i for i, t in enumerate(network.treatments[1:])}
 
     def coefficients(base: str, arm: str) -> NDArray[np.float64]:
@@ -84,6 +84,10 @@ def splittable_comparisons(network: PooledNetwork) -> tuple[tuple[str, str], ...
     )
 
 
+DIRECT = "direct"
+"""The name of the node-split model's direct-evidence parameter in `Design.parameters`."""
+
+
 def node_split_design(network: PooledNetwork, t1: str, t2: str) -> Design:
     """gemtc's node-split model for `t2` vs `t1`.
 
@@ -95,7 +99,7 @@ def node_split_design(network: PooledNetwork, t1: str, t2: str) -> Design:
     others = network.treatments[1:]
     column = {t: i for i, t in enumerate(others)}
     direct = len(others)
-    parameters = (*(_effect_parameter(t) for t in others), "direct")
+    parameters = (*(effect_parameter(t) for t in others), DIRECT)
 
     def coefficients(base: str, arm: str) -> NDArray[np.float64]:
         if {base, arm} == {t1, t2}:
@@ -112,7 +116,8 @@ def re_prior_sd(scale: float) -> float:
     return RE_PRIOR_SD_FACTOR * scale
 
 
-def _effect_parameter(treatment: str) -> str:
+def effect_parameter(treatment: str) -> str:
+    """The name of `treatment`'s log OR vs the reference in `Design.parameters`."""
     return f"d[{treatment}]"
 
 
