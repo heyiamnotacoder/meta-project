@@ -11,7 +11,7 @@ from meta_project.stats._types import (
 )
 
 CONTINUITY_CORRECTION = 0.5
-"""`pairwise(incr = 0.5)`: added to every cell of a study that has a zero cell."""
+"""Added to every cell of a study that has a zero cell."""
 
 
 @dataclass(frozen=True)
@@ -43,14 +43,21 @@ def _no_events(*arms: BinaryArm) -> bool:
     return all(arm.events == 0 for arm in arms) or all(arm.events == arm.total for arm in arms)
 
 
+def corrected_cells(study: BinaryStudy) -> list[tuple[float, float]]:
+    """(events, non-events) of each arm, with 0.5 added to every cell of a study that has a
+    zero cell in any arm (`netmeta::pairwise(incr = 0.5)`, Stata `network setup`'s
+    `zeroadd(0.5)`)."""
+    has_zero_cell = any(_no_events(arm) for arm in study.arms)
+    increment = CONTINUITY_CORRECTION if has_zero_cell else 0.0
+    return [(arm.events + increment, arm.total - arm.events + increment) for arm in study.arms]
+
+
 def study_contrasts(study: BinaryStudy) -> tuple[Contrast, ...]:
     """Every pairwise comparison within `study`, with a continuity correction if needed.
 
     `study` must have passed `no_events_rule`.
     """
-    has_zero_cell = any(_no_events(arm) for arm in study.arms)
-    increment = CONTINUITY_CORRECTION if has_zero_cell else 0.0
-    cells = [(arm.events + increment, arm.total - arm.events + increment) for arm in study.arms]
+    cells = corrected_cells(study)
     contrasts = []
     for i, j in combinations(range(len(study.arms)), 2):
         (a, b), (c, d) = cells[i], cells[j]

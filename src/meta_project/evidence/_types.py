@@ -6,6 +6,8 @@ from datetime import date
 from typing import Literal, get_args
 
 Effects = Literal["common", "random"]
+FrequentistStyle = Literal["netmeta", "stata-reml"]
+"""The Seed's frequentist model: R `netmeta` or Stata `network`/`mvmeta` REML (ADR-0002)."""
 Direction = Literal["higher", "lower"]
 
 
@@ -55,6 +57,8 @@ class LivingMetaAnalysisDefinition:
     """What a study must be to be included. Required once there is a Search Strategy."""
     search: SearchStrategy | None = None
     """None until the Living Meta-analysis is searched daily."""
+    style: FrequentistStyle = "netmeta"
+    """`model.style` in the definition file; `netmeta` unless it says otherwise."""
 
     def treatment(self, treatment_id: str) -> Treatment:
         return next(t for t in self.treatments if t.id == treatment_id)

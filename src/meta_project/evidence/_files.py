@@ -27,6 +27,7 @@ from meta_project.evidence._types import (
     Effects,
     EvidenceError,
     EvidenceState,
+    FrequentistStyle,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
     NoDataReason,
@@ -89,6 +90,7 @@ def _read_yaml(path: Path) -> dict[str, Any]:
 def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
     framework = _one_of(data["framework"], ("frequentist",), "framework")
     effects = _one_of(data["model"]["effects"], ("common", "random"), "model.effects")
+    style = _one_of(data["model"].get("style", "netmeta"), ("netmeta", "stata-reml"), "model.style")
     treatments = tuple(Treatment(id=str(t["id"]), name=str(t["name"])) for t in data["treatments"])
     outcomes = tuple(
         Outcome(
@@ -122,6 +124,7 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         outcomes=outcomes,
         eligibility_rule=None if eligibility_rule is None else str(eligibility_rule).strip(),
         search=search,
+        style=cast(FrequentistStyle, style),
     )
 
 
