@@ -213,3 +213,66 @@ def _escalated(
             if on_record or (decided_now and escalation.id not in resolved_before):
                 found.append(EscalatedStudy(study.label, escalation))
     return tuple(found)
+
+
+def _find(analysis: AnalysedLivingMetaAnalysis, outcome_id: str) -> OutcomeAnalysis | None:
+    return next((o for o in analysis.outcomes if o.outcome.id == outcome_id), None)
+
+
+def _estimate_changes(
+    outcome_id: str,
+    old: OutcomeAnalysis | None,
+    new: OutcomeAnalysis | None,
+    moved: tuple[IncludedStudy, ...],
+) -> list[EstimateChange]:
+    if new is None or new.fit is None:
+        return []
+    reference = new.fit.reference
+    treatments: list[str] = []
+    for study in moved:
+        for arm in study.outcomes.get(outcome_id, ()):
+            if arm.treatment != reference and arm.treatment not in treatments:
+                treatments.append(arm.treatment)
+    changes = [
+        EstimateChange(
+            outcome=outcome_id,
+            treatment=treatment,
+            versus=reference,
+            before=_interval(old, treatment)
+            if old and old.fit and old.fit.reference == reference
+            else None,
+            after=_interval(new, treatment),
+        )
+        for treatment in treatments
+    ]
+    # A Treatment with no estimate in either version (e.g. not yet connected) didn't move.
+    return [c for c in changes if c.before is not None or c.after is not None]
+
+
+def _interval(analysis: OutcomeAnalysis, treatment: str) -> Interval | None:
+    if analysis.fit is None:
+        return None
+    effect = next((e for e in analysis.fit.effects if e.treatment == treatment), None)
+    if effect is None:
+        return None
+    return Interval(math.exp(effect.log_estimate), math.exp(effect.lower), math.exp(effect.upper))
+
+
+def _rank_changes(
+    outcome_id: str, old: OutcomeAnalysis | None, new: OutcomeAnalysis | None
+) -> list[RankChange]:
+    if new is None or new.fit is None:
+        return []
+    before = _places(old)
+    after = _places(new)
+    return [
+        RankChange(outcome_id, treatment, new.fit.ranking.method, before.get(treatment), place)
+        for treatment, place in after.items()
+        if before.get(treatment) != place
+    ]
+
+
+def _places(analysis: OutcomeAnalysis | None) -> dict[str, int]:
+    if analysis is None or analysis.fit is None:
+        return {}
+    return {s.treatment: place for place, s in enumerate(analysis.fit.ranking.scores, start=1)}

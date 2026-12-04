@@ -22,6 +22,7 @@ from meta_project.retrieval import NoSourceTextError, RetrievalError, Retriever
 
 _WAITS = (NoSourceTextError, RetrievalError, search.SourceError, LlmError, EvidenceError)
 """Failures that leave one record waiting for the next run without stopping the others."""
+HELD = "held for the Maintainer: its data may not match an Outcome's definition"
 
 
 def include_eligible(
@@ -67,8 +68,7 @@ def include_eligible(
                 continue
             study = escalations.with_maintainer_decisions(found.study, state)
             added = tuple(
-                replace(t, added=TreatmentAddition(version, study.id))
-                for t in found.new_treatments
+                replace(t, added=TreatmentAddition(version, study.id)) for t in found.new_treatments
             )
             after_state = after_state.with_treatments(added).with_studies([study])
         except _WAITS as error:
@@ -98,6 +98,3 @@ def include_eligible(
     # so the next run extracts them and raises the same Escalations again.
     store.add_escalations(living_meta_analysis_id, held)
     return (version if changed else None), waiting
-
-
-HELD = "held for the Maintainer: its data may not match an Outcome's definition"

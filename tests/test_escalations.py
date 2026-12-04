@@ -110,19 +110,49 @@ class FakePubMed:
 
 def _arms(placebo: tuple[int, int], alfadrug: tuple[int, int]) -> list[dict[str, Any]]:
     return [
-        {"arm": "Placebo", "treatment": "placebo", "events": placebo[0], "total": placebo[1]},
-        {"arm": "Alfadrug", "treatment": "alfadrug", "events": alfadrug[0], "total": alfadrug[1]},
+        {
+            "arm": "Placebo",
+            "treatment": "placebo",
+            "new_treatment_name": "",
+            "events": e,
+            "total": n,
+        }
+        for e, n in (placebo,)
+    ] + [
+        {
+            "arm": "Alfadrug",
+            "treatment": "alfadrug",
+            "new_treatment_name": "",
+            "events": e,
+            "total": n,
+        }
+        for e, n in (alfadrug,)
     ]
 
 
 def _extraction(
     responder: list[dict[str, Any]] | None, mismatches: list[dict[str, Any]] | None = None
 ) -> dict[str, Any]:
+    outcomes = (
+        []
+        if responder is None
+        else [
+            {
+                "outcome": "responder",
+                "arms": responder,
+                "first_period_arms": None,
+                "paired_estimate": False,
+                "cluster_adjusted_estimate": False,
+            }
+        ]
+    )
     return {
         "study_label": "GAMMA-1",
-        "outcomes": [] if responder is None else [{"outcome": "responder", "arms": responder}],
-        "unmapped_arms": [],
+        "design": {"kind": "parallel", "mean_cluster_size": None, "icc": None},
+        "outcomes": outcomes,
         "outcome_mismatches": mismatches or [],
+        "reported_without_numbers": [],
+        "unmapped_arms": [],
     }
 
 
@@ -448,7 +478,7 @@ def test_an_outcome_definition_mismatch_holds_the_study_and_opens_one_issue(
     world.run(date(2026, 12, 2))
 
     [issue] = world.tracker.issues.values()
-    for stated in ("Outcome definition mismatch", "Response at week 4", "week 12 only", "8/90"):
+    for stated in ("Outcome definition mismatch", "Response at week 4", "week 4 only", "8/90"):
         assert stated in issue.body
     assert "/map sae" in issue.body or "`/map <Outcome id>`" in issue.body
     assert first.version is None and "pubmed:90000005" in first.waiting

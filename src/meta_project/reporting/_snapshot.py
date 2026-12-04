@@ -10,8 +10,8 @@ from typing import Any, Literal, NotRequired, TypedDict
 import jsonschema
 
 from meta_project.evidence import (
-    Escalation,
     EligibilityDecision,
+    Escalation,
     IncludedStudy,
     LedgerEntry,
     LivingMetaAnalysisDefinition,

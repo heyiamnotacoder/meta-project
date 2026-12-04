@@ -61,7 +61,7 @@ RULES: Mapping[DecisionRule, RuleInfo] = {
         "#17",
     ),
     "multi-arm": RuleInfo(
-        "Design rule", "Multi-arm arms are combined or the shared control is split", "#16"
+        "Design rule", "Multi-arm arms on one Treatment are combined, the control kept whole", "#16"
     ),
     "crossover": RuleInfo(
         "Design rule", "Crossover: paired, else first-period data, else unusable", "#16"
