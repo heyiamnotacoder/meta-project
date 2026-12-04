@@ -8,7 +8,7 @@ providers, the LLM client (scripted answers keyed by model and subject) and the 
 
 import json
 import subprocess
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -19,9 +19,10 @@ import jsonschema
 from meta_project import extraction, reporting, screening
 from meta_project.evidence import EvidenceStore, ScreenedRecord
 from meta_project.llm import LlmReply, LlmRequest
-from meta_project.pipeline import build_site_data, daily_update
+from meta_project.issues import Issue, IssueComment, IssueRef
+from meta_project.pipeline import build_site_data, daily_run
 from meta_project.retrieval import Retriever, SourceText
-from meta_project.search import Record, SearchWindow
+from meta_project.search import PublicationNotice, Record, SearchWindow
 
 REPO = Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((REPO / "schema" / "snapshot.schema.json").read_text())
@@ -103,6 +104,22 @@ class FakePubMed:
     def search(self, query: str, window: SearchWindow) -> list[Record]:
         return [r for r in self.records if window.start <= r.entry_date <= window.end]
 
+    def publication_notices(self, pmids: Sequence[str]) -> list[PublicationNotice]:
+        return []
+
+
+class NoIssues:
+    """No Escalation is expected here; one would fail the test."""
+
+    def open(self, issue: Issue) -> IssueRef:
+        raise AssertionError(f"unexpected issue: {issue.title}")
+
+    def comments(self, number: int) -> list[IssueComment]:
+        return []
+
+    def close(self, number: int, comment: str) -> None:
+        raise AssertionError("no issue to close")
+
 
 @dataclass
 class FakeRegistryResults:
@@ -176,8 +193,16 @@ NOTE_WRITER = reporting.UPDATE_NOTE_VERSION.model
 def _update(
     store: EvidenceStore, today: date, records: list[Record], llm: FakeLlm, retriever: Retriever
 ) -> str | None:
-    return daily_update(
-        store, LMA, today, sources={"pubmed": FakePubMed(records)}, retriever=retriever, llm=llm
+    pubmed = FakePubMed(records)
+    return daily_run(
+        store,
+        LMA,
+        today,
+        sources={"pubmed": pubmed},
+        llm=llm,
+        tracker=NoIssues(),
+        notices=pubmed,
+        retriever=retriever,
     ).version
 
 

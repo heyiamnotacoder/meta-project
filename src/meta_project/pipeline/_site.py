@@ -34,24 +34,27 @@ def build_site_data(evidence_root: Path, out_dir: Path) -> Path:
 
 def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
     definition = state.definition
-    model = stats.FrequentistModel(effects=definition.effects)
+    model = stats.FrequentistModel(effects=definition.effects, style=definition.style)
     return AnalysedLivingMetaAnalysis(
         definition=definition,
         studies=state.studies,
         outcomes=tuple(_analyse_outcome(state, outcome, model) for outcome in definition.outcomes),
         screening_ledger=state.screening_ledger,
         update_notes=state.update_notes,
+        screening_decisions={
+            entry.record.id: state.decision_for(entry.record.id) for entry in state.screening_ledger
+        },
     )
 
 
 def _analyse_outcome(
     state: EvidenceState, outcome: Outcome, model: stats.ModelSpec
 ) -> OutcomeAnalysis:
-    """Fit one Outcome's network. A study enters only the Outcomes it has data for. Studies
-    that report the Outcome but add nothing to its estimates are listed with the reason (#15)."""
-    network = _network(
-        state.definition.reference_treatment, outcome, state.studies_reporting(outcome.id)
-    )
+    """Fit one Outcome's network. A study enters only the Outcomes it has data for, and not
+    while an Escalation holds it or after the Maintainer excluded it (#17). Studies that
+    report the Outcome but add nothing to its estimates are listed with the reason (#15)."""
+    pooled = state.pooled_studies(outcome.id)
+    network = _network(state.definition.reference_treatment, outcome, pooled)
     fit: stats.NetworkFit | None
     try:
         fit = stats.fit(network, model)
@@ -68,6 +71,14 @@ def _analyse_outcome(
             *(
                 UnpooledStudy(study.id, without.reason, without.detail)
                 for study, without in state.reported_without_data(outcome.id)
+            ),
+            *(
+                UnpooledStudy(
+                    study.id,
+                    "held-for-maintainer" if state.is_held(study.id) else "excluded-by-maintainer",
+                )
+                for study in state.studies_reporting(outcome.id)
+                if study not in pooled
             ),
         ),
     )

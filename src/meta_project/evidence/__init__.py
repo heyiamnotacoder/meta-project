@@ -7,12 +7,19 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
+from meta_project.evidence._escalations import (
+    ESCALATIONS_DIR,
+    add_escalations,
+    update_escalation,
+)
 from meta_project.evidence._files import list_ids, read_state, read_version, write_update
 from meta_project.evidence._ledger import LEDGER_FILE, append_to_ledger
 from meta_project.evidence._types import (
     ELIGIBILITY_DECISIONS,
+    ESCALATION_TRIGGERS,
     EXCLUSION_CATEGORIES,
     EXCLUSION_RULES,
+    HUMAN_DECISIONS,
     RECORD_KINDS,
     SOURCE_KINDS,
     STUDY_REPORTS,
@@ -21,12 +28,15 @@ from meta_project.evidence._types import (
     DateRange,
     EligibilityDecision,
     EligibilityJudgement,
+    Escalation,
+    EscalationTrigger,
     EvidenceError,
     EvidenceState,
     EvidenceUpdate,
     ExclusionCategory,
     ExclusionRule,
     ExtractionProvenance,
+    HumanDecision,
     IncludedStudy,
     LedgerEntry,
     LivingMetaAnalysisDefinition,
@@ -34,6 +44,7 @@ from meta_project.evidence._types import (
     Outcome,
     RecordKind,
     ReportedWithoutData,
+    Resolution,
     RuleExclusion,
     ScreenedRecord,
     SearchStrategy,
@@ -47,8 +58,10 @@ from meta_project.evidence._types import (
 
 __all__ = [
     "ELIGIBILITY_DECISIONS",
+    "ESCALATION_TRIGGERS",
     "EXCLUSION_CATEGORIES",
     "EXCLUSION_RULES",
+    "HUMAN_DECISIONS",
     "RECORD_KINDS",
     "SOURCE_KINDS",
     "STUDY_REPORTS",
@@ -57,6 +70,8 @@ __all__ = [
     "DateRange",
     "EligibilityDecision",
     "EligibilityJudgement",
+    "Escalation",
+    "EscalationTrigger",
     "EvidenceError",
     "EvidenceState",
     "EvidenceStore",
@@ -64,6 +79,7 @@ __all__ = [
     "ExclusionCategory",
     "ExclusionRule",
     "ExtractionProvenance",
+    "HumanDecision",
     "IncludedStudy",
     "LedgerEntry",
     "LivingMetaAnalysisDefinition",
@@ -71,6 +87,7 @@ __all__ = [
     "Outcome",
     "RecordKind",
     "ReportedWithoutData",
+    "Resolution",
     "RuleExclusion",
     "ScreenedRecord",
     "SearchStrategy",
@@ -110,3 +127,14 @@ class EvidenceStore:
     def read_version(self, living_meta_analysis_id: str, version: str) -> Mapping[str, Any]:
         """The frozen site snapshot of a published version, exactly as it was written."""
         return read_version(self._root, living_meta_analysis_id, version)
+
+    def add_escalations(
+        self, living_meta_analysis_id: str, escalations: Sequence[Escalation]
+    ) -> None:
+        """Record newly raised Escalations; their subjects are held from now on. Raising
+        the same trigger on the same subject twice is an `EvidenceError`."""
+        add_escalations(self._root / living_meta_analysis_id / ESCALATIONS_DIR, tuple(escalations))
+
+    def update_escalation(self, living_meta_analysis_id: str, escalation: Escalation) -> None:
+        """Save a change to a raised Escalation: its issue number, or the Maintainer's decision."""
+        update_escalation(self._root / living_meta_analysis_id / ESCALATIONS_DIR, escalation)

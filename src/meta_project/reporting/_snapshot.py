@@ -2,7 +2,7 @@
 
 import json
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 from typing import Any, Literal, NotRequired, TypedDict
@@ -10,6 +10,7 @@ from typing import Any, Literal, NotRequired, TypedDict
 import jsonschema
 
 from meta_project.evidence import (
+    EligibilityDecision,
     IncludedStudy,
     LedgerEntry,
     LivingMetaAnalysisDefinition,
@@ -83,6 +84,9 @@ class AnalysedLivingMetaAnalysis:
     screening_ledger: tuple[LedgerEntry, ...] = ()
     update_notes: tuple[UpdateNote, ...] = ()
     """Oldest first."""
+    screening_decisions: Mapping[str, EligibilityDecision] = field(default_factory=dict)
+    """Each screened record's eligibility as it now stands, where an Escalation changed it
+    (`EvidenceState.decision_for`). Records not listed keep their ledger decision."""
 
 
 def build_snapshot(analyses: tuple[AnalysedLivingMetaAnalysis, ...]) -> Snapshot:
@@ -171,7 +175,9 @@ def _living_meta_analysis(analysis: AnalysedLivingMetaAnalysis) -> LivingMetaAna
     }
     # Shown once the Living Meta-analysis is searched, or has a ledger to show.
     if definition.search is not None or analysis.screening_ledger:
-        result["screening"] = screening_summary(analysis.screening_ledger)
+        result["screening"] = screening_summary(
+            analysis.screening_ledger, analysis.screening_decisions
+        )
     return result
 
 

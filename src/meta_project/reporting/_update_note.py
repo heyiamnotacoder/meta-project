@@ -6,6 +6,7 @@ Changing the prompt, schema or effort here is a new prompt set: bump `PROMPT_SET
 
 from dataclasses import dataclass
 from datetime import date
+from typing import assert_never
 
 from meta_project.evidence import LivingMetaAnalysisDefinition, Outcome, UpdateNote
 from meta_project.llm import Effort, LlmClient, LlmError, LlmRequest
@@ -122,11 +123,15 @@ def _code_prose(difference: VersionDifference) -> str:
 
 
 def _added(study: AddedStudy, outcomes: dict[str, Outcome]) -> str:
-    source = {
-        "registry_results": f"ClinicalTrials.gov posted results ({study.source_ref})",
-        "abstract": f"the PubMed abstract ({study.source_ref})",
-        None: "data entered by hand",
-    }[study.source_kind]
+    match study.source_kind:
+        case "registry_results":
+            source = f"ClinicalTrials.gov posted results ({study.source_ref})"
+        case "abstract":
+            source = f"the PubMed abstract ({study.source_ref})"
+        case None:
+            source = "data entered by hand"
+        case unknown:
+            assert_never(unknown)
     names = [outcomes[o].name for o in study.outcomes_entered]
     entered = (
         f"entered {_join(names)}"

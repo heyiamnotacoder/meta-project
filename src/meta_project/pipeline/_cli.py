@@ -9,7 +9,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from meta_project.evidence import EvidenceStore
-from meta_project.issues import GitHubIssues, Issue, IssueRef, IssueTracker
+from meta_project.issues import GitHubIssues, Issue, IssueComment, IssueRef, IssueTracker
 from meta_project.llm import (
     DEFAULT_MONTHLY_CAP_USD,
     AnthropicClient,
@@ -70,7 +70,14 @@ def _daily_update_all(evidence_root: Path, spend_log: Path) -> bool:
     cap = Decimal(os.environ.get("LLM_MONTHLY_CAP_USD") or DEFAULT_MONTHLY_CAP_USD)
     llm = SpendCappedClient(AnthropicClient(), SpendLog(spend_log), cap, _now)
     report = run_daily_update(
-        store, _now().date(), sources, retriever, llm, _issue_tracker(), _run_url()
+        store,
+        _now().date(),
+        sources,
+        retriever,
+        llm,
+        _issue_tracker(),
+        notices=pubmed,
+        run_url=_run_url(),
     )
     for living_meta_analysis_id, screened in report.screened.items():
         print(f"{living_meta_analysis_id}: {screened} new record(s) screened")
@@ -99,9 +106,18 @@ def _issue_tracker() -> IssueTracker:
 
 
 class _PrintedIssues:
+    """For a run by hand. Its evidence changes are not meant to be committed: an
+    Escalation raised here records issue 0, which no later run reopens."""
+
     def open(self, issue: Issue) -> IssueRef:
         print(f"## {issue.title}\n\n{issue.body}\n", file=sys.stderr)
         return IssueRef(number=0, url="(printed above; no issue tracker configured)")
+
+    def comments(self, number: int) -> list[IssueComment]:
+        return []
+
+    def close(self, number: int, comment: str) -> None:
+        print(f"## Closing issue {number}\n\n{comment}\n", file=sys.stderr)
 
 
 def _run_url() -> str | None:

@@ -1,0 +1,2149 @@
+{
+  "source": "R version 4.3.3 (2024-02-29), metafor 5.2.1: rma.mv REML, contrast-based, rho = 1/2; covariance allows for tau^2 uncertainty",
+  "reference": "placebo",
+  "tau2": 0.0717480754935242,
+  "league": [
+    {
+      "treatment": "placebo",
+      "versus": "acetylsalicylic acid",
+      "log_or": -0.967649128745916,
+      "lower": -1.39066607537916,
+      "upper": -0.544632182112672
+    },
+    {
+      "treatment": "placebo",
+      "versus": "almotriptan",
+      "log_or": -0.97127432858026,
+      "lower": -1.22719258239236,
+      "upper": -0.715356074768156
+    },
+    {
+      "treatment": "placebo",
+      "versus": "celecoxib",
+      "log_or": -0.608227035999339,
+      "lower": -1.04798049194625,
+      "upper": -0.168473580052423
+    },
+    {
+      "treatment": "placebo",
+      "versus": "diclofenac potassium",
+      "log_or": -1.11537832056196,
+      "lower": -1.6713519259056,
+      "upper": -0.559404715218325
+    },
+    {
+      "treatment": "placebo",
+      "versus": "eletriptan",
+      "log_or": -1.64785231987801,
+      "lower": -1.85030090917123,
+      "upper": -1.44540373058478
+    },
+    {
+      "treatment": "placebo",
+      "versus": "frovatriptan",
+      "log_or": -1.19989242477086,
+      "lower": -1.61247115284353,
+      "upper": -0.787313696698189
+    },
+    {
+      "treatment": "placebo",
+      "versus": "ibuprofen",
+      "log_or": -0.770972756072084,
+      "lower": -1.19254333515701,
+      "upper": -0.349402176987153
+    },
+    {
+      "treatment": "placebo",
+      "versus": "lasmiditan",
+      "log_or": -0.841811336208738,
+      "lower": -1.1348554524088,
+      "upper": -0.548767220008672
+    },
+    {
+      "treatment": "placebo",
+      "versus": "naproxen sodium",
+      "log_or": -0.881934901124948,
+      "lower": -1.21204001765553,
+      "upper": -0.551829784594362
+    },
+    {
+      "treatment": "placebo",
+      "versus": "naratriptan",
+      "log_or": -0.547284887328547,
+      "lower": -0.858541787570035,
+      "upper": -0.236027987087059
+    },
+    {
+      "treatment": "placebo",
+      "versus": "paracetamol",
+      "log_or": -0.710029717772103,
+      "lower": -1.1892626820438,
+      "upper": -0.230796753500406
+    },
+    {
+      "treatment": "placebo",
+      "versus": "phenazone",
+      "log_or": -0.880818087966432,
+      "lower": -1.75312841191307,
+      "upper": -0.00850776401979281
+    },
+    {
+      "treatment": "placebo",
+      "versus": "rimegepant",
+      "log_or": -0.67557021335687,
+      "lower": -0.956445997057726,
+      "upper": -0.394694429656014
+    },
+    {
+      "treatment": "placebo",
+      "versus": "rizatriptan",
+      "log_or": -1.44126158987908,
+      "lower": -1.62787223187452,
+      "upper": -1.25465094788365
+    },
+    {
+      "treatment": "placebo",
+      "versus": "sumatriptan",
+      "log_or": -1.26690663993563,
+      "lower": -1.38688829114384,
+      "upper": -1.14692498872742
+    },
+    {
+      "treatment": "placebo",
+      "versus": "ubrogepant",
+      "log_or": -0.68865374756246,
+      "lower": -1.08046741413742,
+      "upper": -0.296840080987501
+    },
+    {
+      "treatment": "placebo",
+      "versus": "zolmitriptan",
+      "log_or": -1.23006252521617,
+      "lower": -1.42872775693504,
+      "upper": -1.0313972934973
+    },
+    {
+      "treatment": "acetylsalicylic acid",
+      "versus": "placebo",
+      "log_or": 0.967649128745916,
+      "lower": 0.544632182112672,
+      "upper": 1.39066607537916
+    },
+    {
+      "treatment": "acetylsalicylic acid",
+      "versus": "almotriptan",
+      "log_or": -0.0036251998343434,
+      "lower": -0.495820711792659,
+      "upper": 0.488570312123972
+    },
+    {
+      "treatment": "acetylsalicylic acid",
+      "versus": "celecoxib",
+      "log_or": 0.359422092746578,
+      "lower": -0.2506650018405,
+      "upper": 0.969509187333656
+    },
+    {
+      "treatment": "acetylsalicylic acid",
+      "versus": "diclofenac potassium",
+      "log_or": -0.147729191816046,
+      "lower": -0.846295961179356,
+      "upper": 0.550837577547264
+    },
+    {
+      "treatment": "acetylsalicylic acid",
+      "versus": "eletriptan",
+      "log_or": -0.680203191132091,
+      "lower": -1.14699719465421,
+      "upper": -0.213409187609969
+    },
+    {
+      "treatment": "acetylsalicylic acid",
+      "versus": "frovatriptan",
+      "log_or": -0.232243296024944,
+      "lower": -0.821070166259695,
+      "upper": 0.356583574209807
+    },
+    {
+      "treatment": "acetylsalicylic acid",
+      "versus": "ibuprofen",
+      "log_or": 0.196676372673833,
+      "lower": -0.400323441133799,
+      "upper": 0.793676186481464
+    },
+    {
+      "treatment": "acetylsalicylic acid",
+      "versus": "lasmiditan",
+      "log_or": 0.125837792537179,
+      "lower": -0.388724934885277,
+      "upper": 0.640400519959635
+    },
+    {
+      "treatment": "acetylsalicylic acid",
+      "versus": "naproxen sodium",
+      "log_or": 0.0857142276209686,
+      "lower": -0.447596131154811,
+      "upper": 0.619024586396748
+    },
+    {
+      "treatment": "acetylsalicylic acid",
+      "versus": "naratriptan",
+      "log_or": 0.420364241417369,
+      "lower": -0.10297381513791,
+      "upper": 0.943702297972649
+    },
+    {
+      "treatment": "acetylsalicylic acid",
+      "versus": "paracetamol",
+      "log_or": 0.257619410973813,
+      "lower": -0.381409854565266,
+      "upper": 0.896648676512892
+    },
+    {
+      "treatment": "acetylsalicylic acid",
+      "versus": "phenazone",
+      "log_or": 0.0868310407794841,
+      "lower": -0.882637183765555,
+      "upper": 1.05629926532452
+    },
+    {
+      "treatment": "acetylsalicylic acid",
+      "versus": "rimegepant",
+      "log_or": 0.292078915389046,
+      "lower": -0.2151364108483,
+      "upper": 0.799294241626392
+    },
+    {
+      "treatment": "acetylsalicylic acid",
+      "versus": "rizatriptan",
+      "log_or": -0.473612461133165,
+      "lower": -0.934177813154729,
+      "upper": -0.0130471091116022
+    },
+    {
+      "treatment": "acetylsalicylic acid",
+      "versus": "sumatriptan",
+      "log_or": -0.299257511189714,
+      "lower": -0.731625159362532,
+      "upper": 0.133110136983104
+    },
+    {
+      "treatment": "acetylsalicylic acid",
+      "versus": "ubrogepant",
+      "log_or": 0.278995381183456,
+      "lower": -0.297463991640093,
+      "upper": 0.855454754007006
+    },
+    {
+      "treatment": "acetylsalicylic acid",
+      "versus": "zolmitriptan",
+      "log_or": -0.262413396470255,
+      "lower": -0.72765602243401,
+      "upper": 0.202829229493499
+    },
+    {
+      "treatment": "almotriptan",
+      "versus": "placebo",
+      "log_or": 0.97127432858026,
+      "lower": 0.715356074768156,
+      "upper": 1.22719258239236
+    },
+    {
+      "treatment": "almotriptan",
+      "versus": "acetylsalicylic acid",
+      "log_or": 0.0036251998343434,
+      "lower": -0.488570312123972,
+      "upper": 0.495820711792659
+    },
+    {
+      "treatment": "almotriptan",
+      "versus": "celecoxib",
+      "log_or": 0.363047292580921,
+      "lower": -0.145473554969045,
+      "upper": 0.871568140130888
+    },
+    {
+      "treatment": "almotriptan",
+      "versus": "diclofenac potassium",
+      "log_or": -0.144103991981703,
+      "lower": -0.756045331053941,
+      "upper": 0.467837347090535
+    },
+    {
+      "treatment": "almotriptan",
+      "versus": "eletriptan",
+      "log_or": -0.676577991297748,
+      "lower": -0.995759696962609,
+      "upper": -0.357396285632887
+    },
+    {
+      "treatment": "almotriptan",
+      "versus": "frovatriptan",
+      "log_or": -0.2286180961906,
+      "lower": -0.709957676688809,
+      "upper": 0.252721484307608
+    },
+    {
+      "treatment": "almotriptan",
+      "versus": "ibuprofen",
+      "log_or": 0.200301572508176,
+      "lower": -0.292253612516565,
+      "upper": 0.692856757532917
+    },
+    {
+      "treatment": "almotriptan",
+      "versus": "lasmiditan",
+      "log_or": 0.129462992371522,
+      "lower": -0.259466997764894,
+      "upper": 0.518392982507938
+    },
+    {
+      "treatment": "almotriptan",
+      "versus": "naproxen sodium",
+      "log_or": 0.089339427455312,
+      "lower": -0.321806428115759,
+      "upper": 0.500485283026383
+    },
+    {
+      "treatment": "almotriptan",
+      "versus": "naratriptan",
+      "log_or": 0.423989441251713,
+      "lower": 0.0253201083342238,
+      "upper": 0.822658774169202
+    },
+    {
+      "treatment": "almotriptan",
+      "versus": "paracetamol",
+      "log_or": 0.261244610808157,
+      "lower": -0.281534481004738,
+      "upper": 0.804023702621051
+    },
+    {
+      "treatment": "almotriptan",
+      "versus": "phenazone",
+      "log_or": 0.0904562406138275,
+      "lower": -0.818619913456009,
+      "upper": 0.999532394683664
+    },
+    {
+      "treatment": "almotriptan",
+      "versus": "rimegepant",
+      "log_or": 0.295704115223389,
+      "lower": -0.0830648286433953,
+      "upper": 0.674473059090174
+    },
+    {
+      "treatment": "almotriptan",
+      "versus": "rizatriptan",
+      "log_or": -0.469987261298822,
+      "lower": -0.780907175529137,
+      "upper": -0.159067347068508
+    },
+    {
+      "treatment": "almotriptan",
+      "versus": "sumatriptan",
+      "log_or": -0.29563231135537,
+      "lower": -0.560453694926685,
+      "upper": -0.0308109277840558
+    },
+    {
+      "treatment": "almotriptan",
+      "versus": "ubrogepant",
+      "log_or": 0.2826205810178,
+      "lower": -0.18497324713262,
+      "upper": 0.750214409168219
+    },
+    {
+      "treatment": "almotriptan",
+      "versus": "zolmitriptan",
+      "log_or": -0.258788196635912,
+      "lower": -0.554920725175729,
+      "upper": 0.0373443319039052
+    },
+    {
+      "treatment": "celecoxib",
+      "versus": "placebo",
+      "log_or": 0.608227035999339,
+      "lower": 0.168473580052423,
+      "upper": 1.04798049194625
+    },
+    {
+      "treatment": "celecoxib",
+      "versus": "acetylsalicylic acid",
+      "log_or": -0.359422092746578,
+      "lower": -0.969509187333656,
+      "upper": 0.2506650018405
+    },
+    {
+      "treatment": "celecoxib",
+      "versus": "almotriptan",
+      "log_or": -0.363047292580921,
+      "lower": -0.871568140130888,
+      "upper": 0.145473554969045
+    },
+    {
+      "treatment": "celecoxib",
+      "versus": "diclofenac potassium",
+      "log_or": -0.507151284562624,
+      "lower": -1.21575357507498,
+      "upper": 0.201451005949732
+    },
+    {
+      "treatment": "celecoxib",
+      "versus": "eletriptan",
+      "log_or": -1.03962528387867,
+      "lower": -1.52304205101782,
+      "upper": -0.556208516739519
+    },
+    {
+      "treatment": "celecoxib",
+      "versus": "frovatriptan",
+      "log_or": -0.591665388771522,
+      "lower": -1.19258570496604,
+      "upper": 0.00925492742299194
+    },
+    {
+      "treatment": "celecoxib",
+      "versus": "ibuprofen",
+      "log_or": -0.162745720072745,
+      "lower": -0.770488555561091,
+      "upper": 0.4449971154156
+    },
+    {
+      "treatment": "celecoxib",
+      "versus": "lasmiditan",
+      "log_or": -0.233584300209399,
+      "lower": -0.761751990280888,
+      "upper": 0.29458338986209
+    },
+    {
+      "treatment": "celecoxib",
+      "versus": "naproxen sodium",
+      "log_or": -0.273707865125609,
+      "lower": -0.822733573616604,
+      "upper": 0.275317843365385
+    },
+    {
+      "treatment": "celecoxib",
+      "versus": "naratriptan",
+      "log_or": 0.0609421486707914,
+      "lower": -0.477071858656699,
+      "upper": 0.598956155998282
+    },
+    {
+      "treatment": "celecoxib",
+      "versus": "paracetamol",
+      "log_or": -0.101802681772765,
+      "lower": -0.752195092901337,
+      "upper": 0.548589729355807
+    },
+    {
+      "treatment": "celecoxib",
+      "versus": "phenazone",
+      "log_or": -0.272591051967094,
+      "lower": -1.24947815049994,
+      "upper": 0.704296046565753
+    },
+    {
+      "treatment": "celecoxib",
+      "versus": "rimegepant",
+      "log_or": -0.0673431773575318,
+      "lower": -0.588695228151966,
+      "upper": 0.454008873436902
+    },
+    {
+      "treatment": "celecoxib",
+      "versus": "rizatriptan",
+      "log_or": -0.833034553879743,
+      "lower": -1.30971772752216,
+      "upper": -0.356351380237328
+    },
+    {
+      "treatment": "celecoxib",
+      "versus": "sumatriptan",
+      "log_or": -0.658679603936292,
+      "lower": -1.11418882985413,
+      "upper": -0.203170378018458
+    },
+    {
+      "treatment": "celecoxib",
+      "versus": "ubrogepant",
+      "log_or": -0.0804267115631215,
+      "lower": -0.668503789742825,
+      "upper": 0.507650366616582
+    },
+    {
+      "treatment": "celecoxib",
+      "versus": "zolmitriptan",
+      "log_or": -0.621835489216833,
+      "lower": -1.10369979633426,
+      "upper": -0.139971182099408
+    },
+    {
+      "treatment": "diclofenac potassium",
+      "versus": "placebo",
+      "log_or": 1.11537832056196,
+      "lower": 0.559404715218325,
+      "upper": 1.6713519259056
+    },
+    {
+      "treatment": "diclofenac potassium",
+      "versus": "acetylsalicylic acid",
+      "log_or": 0.147729191816046,
+      "lower": -0.550837577547264,
+      "upper": 0.846295961179356
+    },
+    {
+      "treatment": "diclofenac potassium",
+      "versus": "almotriptan",
+      "log_or": 0.144103991981703,
+      "lower": -0.467837347090535,
+      "upper": 0.756045331053941
+    },
+    {
+      "treatment": "diclofenac potassium",
+      "versus": "celecoxib",
+      "log_or": 0.507151284562624,
+      "lower": -0.201451005949732,
+      "upper": 1.21575357507498
+    },
+    {
+      "treatment": "diclofenac potassium",
+      "versus": "eletriptan",
+      "log_or": -0.532473999316045,
+      "lower": -1.12390059499131,
+      "upper": 0.0589525963592197
+    },
+    {
+      "treatment": "diclofenac potassium",
+      "versus": "frovatriptan",
+      "log_or": -0.0845141042088977,
+      "lower": -0.776030872894336,
+      "upper": 0.607002664476541
+    },
+    {
+      "treatment": "diclofenac potassium",
+      "versus": "ibuprofen",
+      "log_or": 0.344405564489879,
+      "lower": -0.352755704353899,
+      "upper": 1.04156683333366
+    },
+    {
+      "treatment": "diclofenac potassium",
+      "versus": "lasmiditan",
+      "log_or": 0.273566984353225,
+      "lower": -0.354801532341835,
+      "upper": 0.901935501048285
+    },
+    {
+      "treatment": "diclofenac potassium",
+      "versus": "naproxen sodium",
+      "log_or": 0.233443419437015,
+      "lower": -0.412820983200299,
+      "upper": 0.879707822074328
+    },
+    {
+      "treatment": "diclofenac potassium",
+      "versus": "naratriptan",
+      "log_or": 0.568093433233415,
+      "lower": -0.0687917895331772,
+      "upper": 1.20497865600001
+    },
+    {
+      "treatment": "diclofenac potassium",
+      "versus": "paracetamol",
+      "log_or": 0.405348602789859,
+      "lower": -0.328650100487988,
+      "upper": 1.13934730606771
+    },
+    {
+      "treatment": "diclofenac potassium",
+      "versus": "phenazone",
+      "log_or": 0.23456023259553,
+      "lower": -0.799863254724443,
+      "upper": 1.2689837199155
+    },
+    {
+      "treatment": "diclofenac potassium",
+      "versus": "rimegepant",
+      "log_or": 0.439808107205092,
+      "lower": -0.182916983623258,
+      "upper": 1.06253319803344
+    },
+    {
+      "treatment": "diclofenac potassium",
+      "versus": "rizatriptan",
+      "log_or": -0.325883269317119,
+      "lower": -0.911960234286868,
+      "upper": 0.260193695652629
+    },
+    {
+      "treatment": "diclofenac potassium",
+      "versus": "sumatriptan",
+      "log_or": -0.151528319373668,
+      "lower": -0.720185349784675,
+      "upper": 0.41712871103734
+    },
+    {
+      "treatment": "diclofenac potassium",
+      "versus": "ubrogepant",
+      "log_or": 0.426724572999502,
+      "lower": -0.253085237217471,
+      "upper": 1.10653438321648
+    },
+    {
+      "treatment": "diclofenac potassium",
+      "versus": "zolmitriptan",
+      "log_or": -0.114684204654209,
+      "lower": -0.704833735787228,
+      "upper": 0.47546532647881
+    },
+    {
+      "treatment": "eletriptan",
+      "versus": "placebo",
+      "log_or": 1.64785231987801,
+      "lower": 1.44540373058478,
+      "upper": 1.85030090917123
+    },
+    {
+      "treatment": "eletriptan",
+      "versus": "acetylsalicylic acid",
+      "log_or": 0.680203191132091,
+      "lower": 0.213409187609969,
+      "upper": 1.14699719465421
+    },
+    {
+      "treatment": "eletriptan",
+      "versus": "almotriptan",
+      "log_or": 0.676577991297748,
+      "lower": 0.357396285632887,
+      "upper": 0.995759696962609
+    },
+    {
+      "treatment": "eletriptan",
+      "versus": "celecoxib",
+      "log_or": 1.03962528387867,
+      "lower": 0.556208516739519,
+      "upper": 1.52304205101782
+    },
+    {
+      "treatment": "eletriptan",
+      "versus": "diclofenac potassium",
+      "log_or": 0.532473999316045,
+      "lower": -0.0589525963592197,
+      "upper": 1.12390059499131
+    },
+    {
+      "treatment": "eletriptan",
+      "versus": "frovatriptan",
+      "log_or": 0.447959895107148,
+      "lower": -0.00623156565804001,
+      "upper": 0.902151355872335
+    },
+    {
+      "treatment": "eletriptan",
+      "versus": "ibuprofen",
+      "log_or": 0.876879563805924,
+      "lower": 0.410763933954764,
+      "upper": 1.34299519365708
+    },
+    {
+      "treatment": "eletriptan",
+      "versus": "lasmiditan",
+      "log_or": 0.80604098366927,
+      "lower": 0.450209655759516,
+      "upper": 1.16187231157902
+    },
+    {
+      "treatment": "eletriptan",
+      "versus": "naproxen sodium",
+      "log_or": 0.76591741875306,
+      "lower": 0.385676410061161,
+      "upper": 1.14615842744496
+    },
+    {
+      "treatment": "eletriptan",
+      "versus": "naratriptan",
+      "log_or": 1.10056743254946,
+      "lower": 0.750291493868543,
+      "upper": 1.45084337123038
+    },
+    {
+      "treatment": "eletriptan",
+      "versus": "paracetamol",
+      "log_or": 0.937822602105904,
+      "lower": 0.418129551869253,
+      "upper": 1.45751565234256
+    },
+    {
+      "treatment": "eletriptan",
+      "versus": "phenazone",
+      "log_or": 0.767034231911575,
+      "lower": -0.128460454042029,
+      "upper": 1.66252891786518
+    },
+    {
+      "treatment": "eletriptan",
+      "versus": "rimegepant",
+      "log_or": 0.972282106521137,
+      "lower": 0.62759753284166,
+      "upper": 1.31696668020062
+    },
+    {
+      "treatment": "eletriptan",
+      "versus": "rizatriptan",
+      "log_or": 0.206590729998926,
+      "lower": -0.0611456667009257,
+      "upper": 0.474327126698777
+    },
+    {
+      "treatment": "eletriptan",
+      "versus": "sumatriptan",
+      "log_or": 0.380945679942378,
+      "lower": 0.165504897604371,
+      "upper": 0.596386462280384
+    },
+    {
+      "treatment": "eletriptan",
+      "versus": "ubrogepant",
+      "log_or": 0.959198572315548,
+      "lower": 0.519169520550907,
+      "upper": 1.39922762408019
+    },
+    {
+      "treatment": "eletriptan",
+      "versus": "zolmitriptan",
+      "log_or": 0.417789794661836,
+      "lower": 0.153773469524301,
+      "upper": 0.681806119799371
+    },
+    {
+      "treatment": "frovatriptan",
+      "versus": "placebo",
+      "log_or": 1.19989242477086,
+      "lower": 0.787313696698189,
+      "upper": 1.61247115284353
+    },
+    {
+      "treatment": "frovatriptan",
+      "versus": "acetylsalicylic acid",
+      "log_or": 0.232243296024944,
+      "lower": -0.356583574209807,
+      "upper": 0.821070166259695
+    },
+    {
+      "treatment": "frovatriptan",
+      "versus": "almotriptan",
+      "log_or": 0.2286180961906,
+      "lower": -0.252721484307608,
+      "upper": 0.709957676688809
+    },
+    {
+      "treatment": "frovatriptan",
+      "versus": "celecoxib",
+      "log_or": 0.591665388771522,
+      "lower": -0.00925492742299194,
+      "upper": 1.19258570496604
+    },
+    {
+      "treatment": "frovatriptan",
+      "versus": "diclofenac potassium",
+      "log_or": 0.0845141042088977,
+      "lower": -0.607002664476541,
+      "upper": 0.776030872894336
+    },
+    {
+      "treatment": "frovatriptan",
+      "versus": "eletriptan",
+      "log_or": -0.447959895107148,
+      "lower": -0.902151355872335,
+      "upper": 0.00623156565804001
+    },
+    {
+      "treatment": "frovatriptan",
+      "versus": "ibuprofen",
+      "log_or": 0.428919668698776,
+      "lower": -0.156411775038897,
+      "upper": 1.01425111243645
+    },
+    {
+      "treatment": "frovatriptan",
+      "versus": "lasmiditan",
+      "log_or": 0.358081088562123,
+      "lower": -0.147085956999774,
+      "upper": 0.863248134124019
+    },
+    {
+      "treatment": "frovatriptan",
+      "versus": "naproxen sodium",
+      "log_or": 0.317957523645912,
+      "lower": -0.203019668164738,
+      "upper": 0.838934715456563
+    },
+    {
+      "treatment": "frovatriptan",
+      "versus": "naratriptan",
+      "log_or": 0.652607537442313,
+      "lower": 0.140789552411106,
+      "upper": 1.16442552247352
+    },
+    {
+      "treatment": "frovatriptan",
+      "versus": "paracetamol",
+      "log_or": 0.489862706998757,
+      "lower": -0.142128008586395,
+      "upper": 1.12185342258391
+    },
+    {
+      "treatment": "frovatriptan",
+      "versus": "phenazone",
+      "log_or": 0.319074336804428,
+      "lower": -0.645884992974175,
+      "upper": 1.28403366658303
+    },
+    {
+      "treatment": "frovatriptan",
+      "versus": "rimegepant",
+      "log_or": 0.52432221141399,
+      "lower": 0.0273747685512155,
+      "upper": 1.02126965427676
+    },
+    {
+      "treatment": "frovatriptan",
+      "versus": "rizatriptan",
+      "log_or": -0.241369165108222,
+      "lower": -0.688407136981623,
+      "upper": 0.20566880676518
+    },
+    {
+      "treatment": "frovatriptan",
+      "versus": "sumatriptan",
+      "log_or": -0.0670142151647699,
+      "lower": -0.484548792316631,
+      "upper": 0.350520361987091
+    },
+    {
+      "treatment": "frovatriptan",
+      "versus": "ubrogepant",
+      "log_or": 0.5112386772084,
+      "lower": -0.0548864413728923,
+      "upper": 1.07736379578969
+    },
+    {
+      "treatment": "frovatriptan",
+      "versus": "zolmitriptan",
+      "log_or": -0.0301701004453114,
+      "lower": -0.482864145227182,
+      "upper": 0.42252394433656
+    },
+    {
+      "treatment": "ibuprofen",
+      "versus": "placebo",
+      "log_or": 0.770972756072084,
+      "lower": 0.349402176987153,
+      "upper": 1.19254333515701
+    },
+    {
+      "treatment": "ibuprofen",
+      "versus": "acetylsalicylic acid",
+      "log_or": -0.196676372673833,
+      "lower": -0.793676186481464,
+      "upper": 0.400323441133799
+    },
+    {
+      "treatment": "ibuprofen",
+      "versus": "almotriptan",
+      "log_or": -0.200301572508176,
+      "lower": -0.692856757532917,
+      "upper": 0.292253612516565
+    },
+    {
+      "treatment": "ibuprofen",
+      "versus": "celecoxib",
+      "log_or": 0.162745720072745,
+      "lower": -0.4449971154156,
+      "upper": 0.770488555561091
+    },
+    {
+      "treatment": "ibuprofen",
+      "versus": "diclofenac potassium",
+      "log_or": -0.344405564489879,
+      "lower": -1.04156683333366,
+      "upper": 0.352755704353899
+    },
+    {
+      "treatment": "ibuprofen",
+      "versus": "eletriptan",
+      "log_or": -0.876879563805924,
+      "lower": -1.34299519365708,
+      "upper": -0.410763933954764
+    },
+    {
+      "treatment": "ibuprofen",
+      "versus": "frovatriptan",
+      "log_or": -0.428919668698776,
+      "lower": -1.01425111243645,
+      "upper": 0.156411775038897
+    },
+    {
+      "treatment": "ibuprofen",
+      "versus": "lasmiditan",
+      "log_or": -0.0708385801366538,
+      "lower": -0.583638238198716,
+      "upper": 0.441961077925408
+    },
+    {
+      "treatment": "ibuprofen",
+      "versus": "naproxen sodium",
+      "log_or": -0.110962145052864,
+      "lower": -0.644555625706909,
+      "upper": 0.422631335601181
+    },
+    {
+      "treatment": "ibuprofen",
+      "versus": "naratriptan",
+      "log_or": 0.223687868743537,
+      "lower": -0.298696989813391,
+      "upper": 0.746072727300464
+    },
+    {
+      "treatment": "ibuprofen",
+      "versus": "paracetamol",
+      "log_or": 0.0609430382999805,
+      "lower": -0.577263019170969,
+      "upper": 0.69914909577093
+    },
+    {
+      "treatment": "ibuprofen",
+      "versus": "phenazone",
+      "log_or": -0.109845331894349,
+      "lower": -1.07868332373201,
+      "upper": 0.858992659943316
+    },
+    {
+      "treatment": "ibuprofen",
+      "versus": "rimegepant",
+      "log_or": 0.0954025427152134,
+      "lower": -0.410184572186589,
+      "upper": 0.600989657617015
+    },
+    {
+      "treatment": "ibuprofen",
+      "versus": "rizatriptan",
+      "log_or": -0.670288833806998,
+      "lower": -1.12904322443014,
+      "upper": -0.211534443183857
+    },
+    {
+      "treatment": "ibuprofen",
+      "versus": "sumatriptan",
+      "log_or": -0.495933883863546,
+      "lower": -0.933539576689564,
+      "upper": -0.0583281910375283
+    },
+    {
+      "treatment": "ibuprofen",
+      "versus": "ubrogepant",
+      "log_or": 0.0823190085096237,
+      "lower": -0.491235935508298,
+      "upper": 0.655873952527545
+    },
+    {
+      "treatment": "ibuprofen",
+      "versus": "zolmitriptan",
+      "log_or": -0.459089769144088,
+      "lower": -0.923618282534205,
+      "upper": 0.00543874424602925
+    },
+    {
+      "treatment": "lasmiditan",
+      "versus": "placebo",
+      "log_or": 0.841811336208738,
+      "lower": 0.548767220008672,
+      "upper": 1.1348554524088
+    },
+    {
+      "treatment": "lasmiditan",
+      "versus": "acetylsalicylic acid",
+      "log_or": -0.125837792537179,
+      "lower": -0.640400519959635,
+      "upper": 0.388724934885277
+    },
+    {
+      "treatment": "lasmiditan",
+      "versus": "almotriptan",
+      "log_or": -0.129462992371522,
+      "lower": -0.518392982507938,
+      "upper": 0.259466997764894
+    },
+    {
+      "treatment": "lasmiditan",
+      "versus": "celecoxib",
+      "log_or": 0.233584300209399,
+      "lower": -0.29458338986209,
+      "upper": 0.761751990280888
+    },
+    {
+      "treatment": "lasmiditan",
+      "versus": "diclofenac potassium",
+      "log_or": -0.273566984353225,
+      "lower": -0.901935501048285,
+      "upper": 0.354801532341835
+    },
+    {
+      "treatment": "lasmiditan",
+      "versus": "eletriptan",
+      "log_or": -0.80604098366927,
+      "lower": -1.16187231157902,
+      "upper": -0.450209655759516
+    },
+    {
+      "treatment": "lasmiditan",
+      "versus": "frovatriptan",
+      "log_or": -0.358081088562123,
+      "lower": -0.863248134124019,
+      "upper": 0.147085956999774
+    },
+    {
+      "treatment": "lasmiditan",
+      "versus": "ibuprofen",
+      "log_or": 0.0708385801366538,
+      "lower": -0.441961077925408,
+      "upper": 0.583638238198716
+    },
+    {
+      "treatment": "lasmiditan",
+      "versus": "naproxen sodium",
+      "log_or": -0.0401235649162103,
+      "lower": -0.48115745236982,
+      "upper": 0.4009103225374
+    },
+    {
+      "treatment": "lasmiditan",
+      "versus": "naratriptan",
+      "log_or": 0.29452644888019,
+      "lower": -0.1326328887517,
+      "upper": 0.72168578651208
+    },
+    {
+      "treatment": "lasmiditan",
+      "versus": "paracetamol",
+      "log_or": 0.131781618436634,
+      "lower": -0.429935135542028,
+      "upper": 0.693498372415297
+    },
+    {
+      "treatment": "lasmiditan",
+      "versus": "phenazone",
+      "log_or": -0.0390067517576947,
+      "lower": -0.959224201767873,
+      "upper": 0.881210698252483
+    },
+    {
+      "treatment": "lasmiditan",
+      "versus": "rimegepant",
+      "log_or": 0.166241122851867,
+      "lower": -0.239465274655545,
+      "upper": 0.57194752035928
+    },
+    {
+      "treatment": "lasmiditan",
+      "versus": "rizatriptan",
+      "log_or": -0.599450253670344,
+      "lower": -0.946357481910698,
+      "upper": -0.252543025429991
+    },
+    {
+      "treatment": "lasmiditan",
+      "versus": "sumatriptan",
+      "log_or": -0.425095303726893,
+      "lower": -0.741584999723779,
+      "upper": -0.108605607730006
+    },
+    {
+      "treatment": "lasmiditan",
+      "versus": "ubrogepant",
+      "log_or": 0.153157588646277,
+      "lower": -0.335726619717508,
+      "upper": 0.642041797010063
+    },
+    {
+      "treatment": "lasmiditan",
+      "versus": "zolmitriptan",
+      "log_or": -0.388251189007434,
+      "lower": -0.741953374266788,
+      "upper": -0.0345490037480801
+    },
+    {
+      "treatment": "naproxen sodium",
+      "versus": "placebo",
+      "log_or": 0.881934901124948,
+      "lower": 0.551829784594362,
+      "upper": 1.21204001765553
+    },
+    {
+      "treatment": "naproxen sodium",
+      "versus": "acetylsalicylic acid",
+      "log_or": -0.0857142276209686,
+      "lower": -0.619024586396748,
+      "upper": 0.447596131154811
+    },
+    {
+      "treatment": "naproxen sodium",
+      "versus": "almotriptan",
+      "log_or": -0.089339427455312,
+      "lower": -0.500485283026383,
+      "upper": 0.321806428115759
+    },
+    {
+      "treatment": "naproxen sodium",
+      "versus": "celecoxib",
+      "log_or": 0.273707865125609,
+      "lower": -0.275317843365385,
+      "upper": 0.822733573616604
+    },
+    {
+      "treatment": "naproxen sodium",
+      "versus": "diclofenac potassium",
+      "log_or": -0.233443419437015,
+      "lower": -0.879707822074328,
+      "upper": 0.412820983200299
+    },
+    {
+      "treatment": "naproxen sodium",
+      "versus": "eletriptan",
+      "log_or": -0.76591741875306,
+      "lower": -1.14615842744496,
+      "upper": -0.385676410061161
+    },
+    {
+      "treatment": "naproxen sodium",
+      "versus": "frovatriptan",
+      "log_or": -0.317957523645912,
+      "lower": -0.838934715456563,
+      "upper": 0.203019668164738
+    },
+    {
+      "treatment": "naproxen sodium",
+      "versus": "ibuprofen",
+      "log_or": 0.110962145052864,
+      "lower": -0.422631335601181,
+      "upper": 0.644555625706909
+    },
+    {
+      "treatment": "naproxen sodium",
+      "versus": "lasmiditan",
+      "log_or": 0.0401235649162103,
+      "lower": -0.4009103225374,
+      "upper": 0.48115745236982
+    },
+    {
+      "treatment": "naproxen sodium",
+      "versus": "naratriptan",
+      "log_or": 0.334650013796401,
+      "lower": -0.113229095240118,
+      "upper": 0.78252912283292
+    },
+    {
+      "treatment": "naproxen sodium",
+      "versus": "paracetamol",
+      "log_or": 0.171905183352845,
+      "lower": -0.40948156426055,
+      "upper": 0.753291930966239
+    },
+    {
+      "treatment": "naproxen sodium",
+      "versus": "phenazone",
+      "log_or": 0.00111681315851553,
+      "lower": -0.931564637940194,
+      "upper": 0.933798264257225
+    },
+    {
+      "treatment": "naproxen sodium",
+      "versus": "rimegepant",
+      "log_or": 0.206364687768077,
+      "lower": -0.225082379658444,
+      "upper": 0.637811755194599
+    },
+    {
+      "treatment": "naproxen sodium",
+      "versus": "rizatriptan",
+      "log_or": -0.559326688754134,
+      "lower": -0.932296901186931,
+      "upper": -0.186356476321338
+    },
+    {
+      "treatment": "naproxen sodium",
+      "versus": "sumatriptan",
+      "log_or": -0.384971738810682,
+      "lower": -0.713422902839331,
+      "upper": -0.0565205747820337
+    },
+    {
+      "treatment": "naproxen sodium",
+      "versus": "ubrogepant",
+      "log_or": 0.193281153562488,
+      "lower": -0.317883980925071,
+      "upper": 0.704446288050047
+    },
+    {
+      "treatment": "naproxen sodium",
+      "versus": "zolmitriptan",
+      "log_or": -0.348127624091224,
+      "lower": -0.726613047137327,
+      "upper": 0.0303577989548792
+    },
+    {
+      "treatment": "naratriptan",
+      "versus": "placebo",
+      "log_or": 0.547284887328547,
+      "lower": 0.236027987087059,
+      "upper": 0.858541787570035
+    },
+    {
+      "treatment": "naratriptan",
+      "versus": "acetylsalicylic acid",
+      "log_or": -0.420364241417369,
+      "lower": -0.943702297972649,
+      "upper": 0.10297381513791
+    },
+    {
+      "treatment": "naratriptan",
+      "versus": "almotriptan",
+      "log_or": -0.423989441251713,
+      "lower": -0.822658774169202,
+      "upper": -0.0253201083342238
+    },
+    {
+      "treatment": "naratriptan",
+      "versus": "celecoxib",
+      "log_or": -0.0609421486707914,
+      "lower": -0.598956155998282,
+      "upper": 0.477071858656699
+    },
+    {
+      "treatment": "naratriptan",
+      "versus": "diclofenac potassium",
+      "log_or": -0.568093433233415,
+      "lower": -1.20497865600001,
+      "upper": 0.0687917895331772
+    },
+    {
+      "treatment": "naratriptan",
+      "versus": "eletriptan",
+      "log_or": -1.10056743254946,
+      "lower": -1.45084337123038,
+      "upper": -0.750291493868543
+    },
+    {
+      "treatment": "naratriptan",
+      "versus": "frovatriptan",
+      "log_or": -0.652607537442313,
+      "lower": -1.16442552247352,
+      "upper": -0.140789552411106
+    },
+    {
+      "treatment": "naratriptan",
+      "versus": "ibuprofen",
+      "log_or": -0.223687868743537,
+      "lower": -0.746072727300464,
+      "upper": 0.298696989813391
+    },
+    {
+      "treatment": "naratriptan",
+      "versus": "lasmiditan",
+      "log_or": -0.29452644888019,
+      "lower": -0.72168578651208,
+      "upper": 0.1326328887517
+    },
+    {
+      "treatment": "naratriptan",
+      "versus": "naproxen sodium",
+      "log_or": -0.334650013796401,
+      "lower": -0.78252912283292,
+      "upper": 0.113229095240118
+    },
+    {
+      "treatment": "naratriptan",
+      "versus": "paracetamol",
+      "log_or": -0.162744830443556,
+      "lower": -0.732239291819002,
+      "upper": 0.40674963093189
+    },
+    {
+      "treatment": "naratriptan",
+      "versus": "phenazone",
+      "log_or": -0.333533200637885,
+      "lower": -1.25971145519389,
+      "upper": 0.592645053918116
+    },
+    {
+      "treatment": "naratriptan",
+      "versus": "rimegepant",
+      "log_or": -0.128285326028323,
+      "lower": -0.546219508723589,
+      "upper": 0.289648856666942
+    },
+    {
+      "treatment": "naratriptan",
+      "versus": "rizatriptan",
+      "log_or": -0.893976702550535,
+      "lower": -1.23642554003819,
+      "upper": -0.551527865062876
+    },
+    {
+      "treatment": "naratriptan",
+      "versus": "sumatriptan",
+      "log_or": -0.719621752607083,
+      "lower": -1.04018183243838,
+      "upper": -0.399061672775785
+    },
+    {
+      "treatment": "naratriptan",
+      "versus": "ubrogepant",
+      "log_or": -0.141368860233913,
+      "lower": -0.640723247861511,
+      "upper": 0.357985527393685
+    },
+    {
+      "treatment": "naratriptan",
+      "versus": "zolmitriptan",
+      "log_or": -0.682777637887624,
+      "lower": -1.04501607008273,
+      "upper": -0.320539205692514
+    },
+    {
+      "treatment": "paracetamol",
+      "versus": "placebo",
+      "log_or": 0.710029717772103,
+      "lower": 0.230796753500406,
+      "upper": 1.1892626820438
+    },
+    {
+      "treatment": "paracetamol",
+      "versus": "acetylsalicylic acid",
+      "log_or": -0.257619410973813,
+      "lower": -0.896648676512892,
+      "upper": 0.381409854565266
+    },
+    {
+      "treatment": "paracetamol",
+      "versus": "almotriptan",
+      "log_or": -0.261244610808157,
+      "lower": -0.804023702621051,
+      "upper": 0.281534481004738
+    },
+    {
+      "treatment": "paracetamol",
+      "versus": "celecoxib",
+      "log_or": 0.101802681772765,
+      "lower": -0.548589729355807,
+      "upper": 0.752195092901337
+    },
+    {
+      "treatment": "paracetamol",
+      "versus": "diclofenac potassium",
+      "log_or": -0.405348602789859,
+      "lower": -1.13934730606771,
+      "upper": 0.328650100487988
+    },
+    {
+      "treatment": "paracetamol",
+      "versus": "eletriptan",
+      "log_or": -0.937822602105904,
+      "lower": -1.45751565234256,
+      "upper": -0.418129551869253
+    },
+    {
+      "treatment": "paracetamol",
+      "versus": "frovatriptan",
+      "log_or": -0.489862706998757,
+      "lower": -1.12185342258391,
+      "upper": 0.142128008586395
+    },
+    {
+      "treatment": "paracetamol",
+      "versus": "ibuprofen",
+      "log_or": -0.0609430382999805,
+      "lower": -0.69914909577093,
+      "upper": 0.577263019170969
+    },
+    {
+      "treatment": "paracetamol",
+      "versus": "lasmiditan",
+      "log_or": -0.131781618436634,
+      "lower": -0.693498372415297,
+      "upper": 0.429935135542028
+    },
+    {
+      "treatment": "paracetamol",
+      "versus": "naproxen sodium",
+      "log_or": -0.171905183352845,
+      "lower": -0.753291930966239,
+      "upper": 0.40948156426055
+    },
+    {
+      "treatment": "paracetamol",
+      "versus": "naratriptan",
+      "log_or": 0.162744830443556,
+      "lower": -0.40674963093189,
+      "upper": 0.732239291819002
+    },
+    {
+      "treatment": "paracetamol",
+      "versus": "phenazone",
+      "log_or": -0.170788370194329,
+      "lower": -1.16607201584913,
+      "upper": 0.824495275460467
+    },
+    {
+      "treatment": "paracetamol",
+      "versus": "rimegepant",
+      "log_or": 0.0344595044152329,
+      "lower": -0.520921461052647,
+      "upper": 0.589840469883112
+    },
+    {
+      "treatment": "paracetamol",
+      "versus": "rizatriptan",
+      "log_or": -0.731231872106979,
+      "lower": -1.23456008686625,
+      "upper": -0.227903657347706
+    },
+    {
+      "treatment": "paracetamol",
+      "versus": "sumatriptan",
+      "log_or": -0.556876922163527,
+      "lower": -1.04977277554717,
+      "upper": -0.0639810687798796
+    },
+    {
+      "treatment": "paracetamol",
+      "versus": "ubrogepant",
+      "log_or": 0.0213759702096432,
+      "lower": -0.597602324808503,
+      "upper": 0.640354265227789
+    },
+    {
+      "treatment": "paracetamol",
+      "versus": "zolmitriptan",
+      "log_or": -0.520032807444068,
+      "lower": -1.03761619151621,
+      "upper": -0.00244942337192222
+    },
+    {
+      "treatment": "phenazone",
+      "versus": "placebo",
+      "log_or": 0.880818087966432,
+      "lower": 0.00850776401979281,
+      "upper": 1.75312841191307
+    },
+    {
+      "treatment": "phenazone",
+      "versus": "acetylsalicylic acid",
+      "log_or": -0.0868310407794841,
+      "lower": -1.05629926532452,
+      "upper": 0.882637183765555
+    },
+    {
+      "treatment": "phenazone",
+      "versus": "almotriptan",
+      "log_or": -0.0904562406138275,
+      "lower": -0.999532394683664,
+      "upper": 0.818619913456009
+    },
+    {
+      "treatment": "phenazone",
+      "versus": "celecoxib",
+      "log_or": 0.272591051967094,
+      "lower": -0.704296046565753,
+      "upper": 1.24947815049994
+    },
+    {
+      "treatment": "phenazone",
+      "versus": "diclofenac potassium",
+      "log_or": -0.23456023259553,
+      "lower": -1.2689837199155,
+      "upper": 0.799863254724443
+    },
+    {
+      "treatment": "phenazone",
+      "versus": "eletriptan",
+      "log_or": -0.767034231911575,
+      "lower": -1.66252891786518,
+      "upper": 0.128460454042029
+    },
+    {
+      "treatment": "phenazone",
+      "versus": "frovatriptan",
+      "log_or": -0.319074336804428,
+      "lower": -1.28403366658303,
+      "upper": 0.645884992974175
+    },
+    {
+      "treatment": "phenazone",
+      "versus": "ibuprofen",
+      "log_or": 0.109845331894349,
+      "lower": -0.858992659943316,
+      "upper": 1.07868332373201
+    },
+    {
+      "treatment": "phenazone",
+      "versus": "lasmiditan",
+      "log_or": 0.0390067517576947,
+      "lower": -0.881210698252483,
+      "upper": 0.959224201767873
+    },
+    {
+      "treatment": "phenazone",
+      "versus": "naproxen sodium",
+      "log_or": -0.00111681315851553,
+      "lower": -0.933798264257225,
+      "upper": 0.931564637940194
+    },
+    {
+      "treatment": "phenazone",
+      "versus": "naratriptan",
+      "log_or": 0.333533200637885,
+      "lower": -0.592645053918116,
+      "upper": 1.25971145519389
+    },
+    {
+      "treatment": "phenazone",
+      "versus": "paracetamol",
+      "log_or": 0.170788370194329,
+      "lower": -0.824495275460467,
+      "upper": 1.16607201584913
+    },
+    {
+      "treatment": "phenazone",
+      "versus": "rimegepant",
+      "log_or": 0.205247874609562,
+      "lower": -0.711167155348542,
+      "upper": 1.12166290456767
+    },
+    {
+      "treatment": "phenazone",
+      "versus": "rizatriptan",
+      "log_or": -0.56044350191265,
+      "lower": -1.45249105275901,
+      "upper": 0.33160404893371
+    },
+    {
+      "treatment": "phenazone",
+      "versus": "sumatriptan",
+      "log_or": -0.386088551969198,
+      "lower": -1.26661163394442,
+      "upper": 0.494434530006023
+    },
+    {
+      "treatment": "phenazone",
+      "versus": "ubrogepant",
+      "log_or": 0.192164340403972,
+      "lower": -0.764100921218436,
+      "upper": 1.14842960202638
+    },
+    {
+      "treatment": "phenazone",
+      "versus": "zolmitriptan",
+      "log_or": -0.349244437249739,
+      "lower": -1.24389139307033,
+      "upper": 0.545402518570855
+    },
+    {
+      "treatment": "rimegepant",
+      "versus": "placebo",
+      "log_or": 0.67557021335687,
+      "lower": 0.394694429656014,
+      "upper": 0.956445997057726
+    },
+    {
+      "treatment": "rimegepant",
+      "versus": "acetylsalicylic acid",
+      "log_or": -0.292078915389046,
+      "lower": -0.799294241626392,
+      "upper": 0.2151364108483
+    },
+    {
+      "treatment": "rimegepant",
+      "versus": "almotriptan",
+      "log_or": -0.295704115223389,
+      "lower": -0.674473059090174,
+      "upper": 0.0830648286433953
+    },
+    {
+      "treatment": "rimegepant",
+      "versus": "celecoxib",
+      "log_or": 0.0673431773575318,
+      "lower": -0.454008873436902,
+      "upper": 0.588695228151966
+    },
+    {
+      "treatment": "rimegepant",
+      "versus": "diclofenac potassium",
+      "log_or": -0.439808107205092,
+      "lower": -1.06253319803344,
+      "upper": 0.182916983623258
+    },
+    {
+      "treatment": "rimegepant",
+      "versus": "eletriptan",
+      "log_or": -0.972282106521137,
+      "lower": -1.31696668020062,
+      "upper": -0.62759753284166
+    },
+    {
+      "treatment": "rimegepant",
+      "versus": "frovatriptan",
+      "log_or": -0.52432221141399,
+      "lower": -1.02126965427676,
+      "upper": -0.0273747685512155
+    },
+    {
+      "treatment": "rimegepant",
+      "versus": "ibuprofen",
+      "log_or": -0.0954025427152134,
+      "lower": -0.600989657617015,
+      "upper": 0.410184572186589
+    },
+    {
+      "treatment": "rimegepant",
+      "versus": "lasmiditan",
+      "log_or": -0.166241122851867,
+      "lower": -0.57194752035928,
+      "upper": 0.239465274655545
+    },
+    {
+      "treatment": "rimegepant",
+      "versus": "naproxen sodium",
+      "log_or": -0.206364687768077,
+      "lower": -0.637811755194599,
+      "upper": 0.225082379658444
+    },
+    {
+      "treatment": "rimegepant",
+      "versus": "naratriptan",
+      "log_or": 0.128285326028323,
+      "lower": -0.289648856666942,
+      "upper": 0.546219508723589
+    },
+    {
+      "treatment": "rimegepant",
+      "versus": "paracetamol",
+      "log_or": -0.0344595044152329,
+      "lower": -0.589840469883112,
+      "upper": 0.520921461052647
+    },
+    {
+      "treatment": "rimegepant",
+      "versus": "phenazone",
+      "log_or": -0.205247874609562,
+      "lower": -1.12166290456767,
+      "upper": 0.711167155348542
+    },
+    {
+      "treatment": "rimegepant",
+      "versus": "rizatriptan",
+      "log_or": -0.765691376522212,
+      "lower": -1.10128950459984,
+      "upper": -0.430093248444581
+    },
+    {
+      "treatment": "rimegepant",
+      "versus": "sumatriptan",
+      "log_or": -0.59133642657876,
+      "lower": -0.892782227243236,
+      "upper": -0.289890625914283
+    },
+    {
+      "treatment": "rimegepant",
+      "versus": "ubrogepant",
+      "log_or": -0.0130835342055897,
+      "lower": -0.494544089665048,
+      "upper": 0.468377021253869
+    },
+    {
+      "treatment": "rimegepant",
+      "versus": "zolmitriptan",
+      "log_or": -0.554492311859301,
+      "lower": -0.89701979515098,
+      "upper": -0.211964828567623
+    },
+    {
+      "treatment": "rizatriptan",
+      "versus": "placebo",
+      "log_or": 1.44126158987908,
+      "lower": 1.25465094788365,
+      "upper": 1.62787223187452
+    },
+    {
+      "treatment": "rizatriptan",
+      "versus": "acetylsalicylic acid",
+      "log_or": 0.473612461133165,
+      "lower": 0.0130471091116022,
+      "upper": 0.934177813154729
+    },
+    {
+      "treatment": "rizatriptan",
+      "versus": "almotriptan",
+      "log_or": 0.469987261298822,
+      "lower": 0.159067347068508,
+      "upper": 0.780907175529137
+    },
+    {
+      "treatment": "rizatriptan",
+      "versus": "celecoxib",
+      "log_or": 0.833034553879743,
+      "lower": 0.356351380237328,
+      "upper": 1.30971772752216
+    },
+    {
+      "treatment": "rizatriptan",
+      "versus": "diclofenac potassium",
+      "log_or": 0.325883269317119,
+      "lower": -0.260193695652629,
+      "upper": 0.911960234286868
+    },
+    {
+      "treatment": "rizatriptan",
+      "versus": "eletriptan",
+      "log_or": -0.206590729998926,
+      "lower": -0.474327126698777,
+      "upper": 0.0611456667009257
+    },
+    {
+      "treatment": "rizatriptan",
+      "versus": "frovatriptan",
+      "log_or": 0.241369165108222,
+      "lower": -0.20566880676518,
+      "upper": 0.688407136981623
+    },
+    {
+      "treatment": "rizatriptan",
+      "versus": "ibuprofen",
+      "log_or": 0.670288833806998,
+      "lower": 0.211534443183857,
+      "upper": 1.12904322443014
+    },
+    {
+      "treatment": "rizatriptan",
+      "versus": "lasmiditan",
+      "log_or": 0.599450253670344,
+      "lower": 0.252543025429991,
+      "upper": 0.946357481910698
+    },
+    {
+      "treatment": "rizatriptan",
+      "versus": "naproxen sodium",
+      "log_or": 0.559326688754134,
+      "lower": 0.186356476321338,
+      "upper": 0.932296901186931
+    },
+    {
+      "treatment": "rizatriptan",
+      "versus": "naratriptan",
+      "log_or": 0.893976702550535,
+      "lower": 0.551527865062876,
+      "upper": 1.23642554003819
+    },
+    {
+      "treatment": "rizatriptan",
+      "versus": "paracetamol",
+      "log_or": 0.731231872106979,
+      "lower": 0.227903657347706,
+      "upper": 1.23456008686625
+    },
+    {
+      "treatment": "rizatriptan",
+      "versus": "phenazone",
+      "log_or": 0.56044350191265,
+      "lower": -0.33160404893371,
+      "upper": 1.45249105275901
+    },
+    {
+      "treatment": "rizatriptan",
+      "versus": "rimegepant",
+      "log_or": 0.765691376522212,
+      "lower": 0.430093248444581,
+      "upper": 1.10128950459984
+    },
+    {
+      "treatment": "rizatriptan",
+      "versus": "sumatriptan",
+      "log_or": 0.174354949943452,
+      "lower": -0.0307966122131604,
+      "upper": 0.379506512100064
+    },
+    {
+      "treatment": "rizatriptan",
+      "versus": "ubrogepant",
+      "log_or": 0.752607842316622,
+      "lower": 0.320091227598038,
+      "upper": 1.18512445703521
+    },
+    {
+      "treatment": "rizatriptan",
+      "versus": "zolmitriptan",
+      "log_or": 0.21119906466291,
+      "lower": -0.0457953367582313,
+      "upper": 0.468193466084052
+    },
+    {
+      "treatment": "sumatriptan",
+      "versus": "placebo",
+      "log_or": 1.26690663993563,
+      "lower": 1.14692498872742,
+      "upper": 1.38688829114384
+    },
+    {
+      "treatment": "sumatriptan",
+      "versus": "acetylsalicylic acid",
+      "log_or": 0.299257511189714,
+      "lower": -0.133110136983104,
+      "upper": 0.731625159362532
+    },
+    {
+      "treatment": "sumatriptan",
+      "versus": "almotriptan",
+      "log_or": 0.29563231135537,
+      "lower": 0.0308109277840558,
+      "upper": 0.560453694926685
+    },
+    {
+      "treatment": "sumatriptan",
+      "versus": "celecoxib",
+      "log_or": 0.658679603936292,
+      "lower": 0.203170378018458,
+      "upper": 1.11418882985413
+    },
+    {
+      "treatment": "sumatriptan",
+      "versus": "diclofenac potassium",
+      "log_or": 0.151528319373668,
+      "lower": -0.41712871103734,
+      "upper": 0.720185349784675
+    },
+    {
+      "treatment": "sumatriptan",
+      "versus": "eletriptan",
+      "log_or": -0.380945679942378,
+      "lower": -0.596386462280384,
+      "upper": -0.165504897604371
+    },
+    {
+      "treatment": "sumatriptan",
+      "versus": "frovatriptan",
+      "log_or": 0.0670142151647699,
+      "lower": -0.350520361987091,
+      "upper": 0.484548792316631
+    },
+    {
+      "treatment": "sumatriptan",
+      "versus": "ibuprofen",
+      "log_or": 0.495933883863546,
+      "lower": 0.0583281910375283,
+      "upper": 0.933539576689564
+    },
+    {
+      "treatment": "sumatriptan",
+      "versus": "lasmiditan",
+      "log_or": 0.425095303726893,
+      "lower": 0.108605607730006,
+      "upper": 0.741584999723779
+    },
+    {
+      "treatment": "sumatriptan",
+      "versus": "naproxen sodium",
+      "log_or": 0.384971738810682,
+      "lower": 0.0565205747820337,
+      "upper": 0.713422902839331
+    },
+    {
+      "treatment": "sumatriptan",
+      "versus": "naratriptan",
+      "log_or": 0.719621752607083,
+      "lower": 0.399061672775785,
+      "upper": 1.04018183243838
+    },
+    {
+      "treatment": "sumatriptan",
+      "versus": "paracetamol",
+      "log_or": 0.556876922163527,
+      "lower": 0.0639810687798796,
+      "upper": 1.04977277554717
+    },
+    {
+      "treatment": "sumatriptan",
+      "versus": "phenazone",
+      "log_or": 0.386088551969198,
+      "lower": -0.494434530006023,
+      "upper": 1.26661163394442
+    },
+    {
+      "treatment": "sumatriptan",
+      "versus": "rimegepant",
+      "log_or": 0.59133642657876,
+      "lower": 0.289890625914283,
+      "upper": 0.892782227243236
+    },
+    {
+      "treatment": "sumatriptan",
+      "versus": "rizatriptan",
+      "log_or": -0.174354949943452,
+      "lower": -0.379506512100064,
+      "upper": 0.0307966122131604
+    },
+    {
+      "treatment": "sumatriptan",
+      "versus": "ubrogepant",
+      "log_or": 0.57825289237317,
+      "lower": 0.168939642630749,
+      "upper": 0.987566142115591
+    },
+    {
+      "treatment": "sumatriptan",
+      "versus": "zolmitriptan",
+      "log_or": 0.0368441147194585,
+      "lower": -0.175793264418494,
+      "upper": 0.249481493857411
+    },
+    {
+      "treatment": "ubrogepant",
+      "versus": "placebo",
+      "log_or": 0.68865374756246,
+      "lower": 0.296840080987501,
+      "upper": 1.08046741413742
+    },
+    {
+      "treatment": "ubrogepant",
+      "versus": "acetylsalicylic acid",
+      "log_or": -0.278995381183456,
+      "lower": -0.855454754007006,
+      "upper": 0.297463991640093
+    },
+    {
+      "treatment": "ubrogepant",
+      "versus": "almotriptan",
+      "log_or": -0.2826205810178,
+      "lower": -0.750214409168219,
+      "upper": 0.18497324713262
+    },
+    {
+      "treatment": "ubrogepant",
+      "versus": "celecoxib",
+      "log_or": 0.0804267115631215,
+      "lower": -0.507650366616582,
+      "upper": 0.668503789742825
+    },
+    {
+      "treatment": "ubrogepant",
+      "versus": "diclofenac potassium",
+      "log_or": -0.426724572999502,
+      "lower": -1.10653438321648,
+      "upper": 0.253085237217471
+    },
+    {
+      "treatment": "ubrogepant",
+      "versus": "eletriptan",
+      "log_or": -0.959198572315548,
+      "lower": -1.39922762408019,
+      "upper": -0.519169520550907
+    },
+    {
+      "treatment": "ubrogepant",
+      "versus": "frovatriptan",
+      "log_or": -0.5112386772084,
+      "lower": -1.07736379578969,
+      "upper": 0.0548864413728923
+    },
+    {
+      "treatment": "ubrogepant",
+      "versus": "ibuprofen",
+      "log_or": -0.0823190085096237,
+      "lower": -0.655873952527545,
+      "upper": 0.491235935508298
+    },
+    {
+      "treatment": "ubrogepant",
+      "versus": "lasmiditan",
+      "log_or": -0.153157588646277,
+      "lower": -0.642041797010063,
+      "upper": 0.335726619717508
+    },
+    {
+      "treatment": "ubrogepant",
+      "versus": "naproxen sodium",
+      "log_or": -0.193281153562488,
+      "lower": -0.704446288050047,
+      "upper": 0.317883980925071
+    },
+    {
+      "treatment": "ubrogepant",
+      "versus": "naratriptan",
+      "log_or": 0.141368860233913,
+      "lower": -0.357985527393685,
+      "upper": 0.640723247861511
+    },
+    {
+      "treatment": "ubrogepant",
+      "versus": "paracetamol",
+      "log_or": -0.0213759702096432,
+      "lower": -0.640354265227789,
+      "upper": 0.597602324808503
+    },
+    {
+      "treatment": "ubrogepant",
+      "versus": "phenazone",
+      "log_or": -0.192164340403972,
+      "lower": -1.14842960202638,
+      "upper": 0.764100921218436
+    },
+    {
+      "treatment": "ubrogepant",
+      "versus": "rimegepant",
+      "log_or": 0.0130835342055897,
+      "lower": -0.468377021253869,
+      "upper": 0.494544089665048
+    },
+    {
+      "treatment": "ubrogepant",
+      "versus": "rizatriptan",
+      "log_or": -0.752607842316622,
+      "lower": -1.18512445703521,
+      "upper": -0.320091227598038
+    },
+    {
+      "treatment": "ubrogepant",
+      "versus": "sumatriptan",
+      "log_or": -0.57825289237317,
+      "lower": -0.987566142115591,
+      "upper": -0.168939642630749
+    },
+    {
+      "treatment": "ubrogepant",
+      "versus": "zolmitriptan",
+      "log_or": -0.541408777653712,
+      "lower": -0.979738162525742,
+      "upper": -0.103079392781681
+    },
+    {
+      "treatment": "zolmitriptan",
+      "versus": "placebo",
+      "log_or": 1.23006252521617,
+      "lower": 1.0313972934973,
+      "upper": 1.42872775693504
+    },
+    {
+      "treatment": "zolmitriptan",
+      "versus": "acetylsalicylic acid",
+      "log_or": 0.262413396470255,
+      "lower": -0.202829229493499,
+      "upper": 0.72765602243401
+    },
+    {
+      "treatment": "zolmitriptan",
+      "versus": "almotriptan",
+      "log_or": 0.258788196635912,
+      "lower": -0.0373443319039052,
+      "upper": 0.554920725175729
+    },
+    {
+      "treatment": "zolmitriptan",
+      "versus": "celecoxib",
+      "log_or": 0.621835489216833,
+      "lower": 0.139971182099408,
+      "upper": 1.10369979633426
+    },
+    {
+      "treatment": "zolmitriptan",
+      "versus": "diclofenac potassium",
+      "log_or": 0.114684204654209,
+      "lower": -0.47546532647881,
+      "upper": 0.704833735787228
+    },
+    {
+      "treatment": "zolmitriptan",
+      "versus": "eletriptan",
+      "log_or": -0.417789794661836,
+      "lower": -0.681806119799371,
+      "upper": -0.153773469524301
+    },
+    {
+      "treatment": "zolmitriptan",
+      "versus": "frovatriptan",
+      "log_or": 0.0301701004453114,
+      "lower": -0.42252394433656,
+      "upper": 0.482864145227182
+    },
+    {
+      "treatment": "zolmitriptan",
+      "versus": "ibuprofen",
+      "log_or": 0.459089769144088,
+      "lower": -0.00543874424602925,
+      "upper": 0.923618282534205
+    },
+    {
+      "treatment": "zolmitriptan",
+      "versus": "lasmiditan",
+      "log_or": 0.388251189007434,
+      "lower": 0.0345490037480801,
+      "upper": 0.741953374266788
+    },
+    {
+      "treatment": "zolmitriptan",
+      "versus": "naproxen sodium",
+      "log_or": 0.348127624091224,
+      "lower": -0.0303577989548792,
+      "upper": 0.726613047137327
+    },
+    {
+      "treatment": "zolmitriptan",
+      "versus": "naratriptan",
+      "log_or": 0.682777637887624,
+      "lower": 0.320539205692514,
+      "upper": 1.04501607008273
+    },
+    {
+      "treatment": "zolmitriptan",
+      "versus": "paracetamol",
+      "log_or": 0.520032807444068,
+      "lower": 0.00244942337192222,
+      "upper": 1.03761619151621
+    },
+    {
+      "treatment": "zolmitriptan",
+      "versus": "phenazone",
+      "log_or": 0.349244437249739,
+      "lower": -0.545402518570855,
+      "upper": 1.24389139307033
+    },
+    {
+      "treatment": "zolmitriptan",
+      "versus": "rimegepant",
+      "log_or": 0.554492311859301,
+      "lower": 0.211964828567623,
+      "upper": 0.89701979515098
+    },
+    {
+      "treatment": "zolmitriptan",
+      "versus": "rizatriptan",
+      "log_or": -0.21119906466291,
+      "lower": -0.468193466084052,
+      "upper": 0.0457953367582313
+    },
+    {
+      "treatment": "zolmitriptan",
+      "versus": "sumatriptan",
+      "log_or": -0.0368441147194585,
+      "lower": -0.249481493857411,
+      "upper": 0.175793264418494
+    },
+    {
+      "treatment": "zolmitriptan",
+      "versus": "ubrogepant",
+      "log_or": 0.541408777653712,
+      "lower": 0.103079392781681,
+      "upper": 0.979738162525742
+    }
+  ]
+}

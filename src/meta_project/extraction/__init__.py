@@ -1,8 +1,9 @@
 """`extraction`: per-arm data for each Outcome a new study reports (ADR-0003).
 
 Opus reads the best available source text and maps the study's arms to the Living
-Meta-analysis's Treatments and Outcomes; the design rules (multi-arm, crossover,
-cluster) are applied before data reaches `evidence`. Every Included Study it makes
+Meta-analysis's Treatments and Outcomes. The design rules (multi-arm, crossover,
+cluster) live here too, in `apply_design_rules`; `extract` does not apply them yet
+(#16 part 2 wires them in). Every Included Study it makes
 records the Pipeline Version (model plus prompt set) that extracted it.
 """
 

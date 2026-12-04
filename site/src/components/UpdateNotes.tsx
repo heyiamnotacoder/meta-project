@@ -21,7 +21,7 @@ export function UpdateNotes({ livingMetaAnalysis, updates }: { livingMetaAnalysi
                 ))}
               </ul>
               <p className="meta">
-                Facts written by code; prose by {note.proseBy === "code" ? "code" : note.proseBy}. Pipeline version{" "}
+                Facts written by code; prose by {note.proseBy}. Pipeline version{" "}
                 {note.pipelineVersion}.
               </p>
             </li>
