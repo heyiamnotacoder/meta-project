@@ -1,14 +1,19 @@
-"""Back-test reports: one JSON file per Living Meta-analysis and Pipeline Version, and the
-site's `benchmark.json` that collects them, both checked against the shared schema."""
+"""Benchmark reports and the site's `benchmark.json` that collects them, all checked against
+the shared schema: back-tests, one file per Living Meta-analysis and Pipeline Version, and
+Benchmark runs (Dummy Studies and statistics), one file per Pipeline Version."""
 
 import json
 import re
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Literal, TypedDict
+from typing import Any, Literal, TypedDict
 
 import jsonschema
 
 from meta_project.benchmark._back_test import BackTestResult
+from meta_project.benchmark._paths import REPO_ROOT
+from meta_project.benchmark._run import BenchmarkRun
+from meta_project.benchmark._run_report import BenchmarkRunJson, benchmark_run_json
 from meta_project.benchmark._scoring import (
     Disagreement,
     DisagreementKind,
@@ -17,9 +22,11 @@ from meta_project.benchmark._scoring import (
     Stage,
     StageRates,
 )
+from meta_project.benchmark._versions import PipelineVersionJson, pipeline_version_json
+from meta_project.screening import PipelineVersion
 
 # At the repository root, beside the snapshot schema: the site's types come from it too.
-SCHEMA_PATH = Path(__file__).resolve().parents[3] / "schema" / "benchmark.schema.json"
+SCHEMA_PATH = REPO_ROOT / "schema" / "benchmark.schema.json"
 BENCHMARK_FILE = "benchmark.json"
 
 
@@ -55,13 +62,6 @@ class DisagreementJson(TypedDict):
     records: list[RecordVerdictJson]
 
 
-class PipelineVersionJson(TypedDict):
-    label: str
-    promptSet: str
-    triageModel: str
-    eligibilityModel: str
-
-
 class LivingMetaAnalysisRefJson(TypedDict):
     id: str
     title: str
@@ -83,6 +83,7 @@ class BackTestJson(TypedDict):
 class BenchmarkJson(TypedDict):
     schemaVersion: Literal[1]
     backTests: list[BackTestJson]
+    benchmarkRuns: list[BenchmarkRunJson]
 
 
 class BenchmarkSchemaError(ValueError):
@@ -93,29 +94,49 @@ def write_back_test_report(result: BackTestResult, results_dir: Path) -> Path:
     """Write the report, replacing any earlier one for the same Living Meta-analysis and
     Pipeline Version (git keeps the old one)."""
     report = back_test_json(result)
-    _validate({"schemaVersion": 1, "backTests": [report]})
-    version = re.sub(r"[^a-z0-9]+", "-", result.pipeline_version.label.lower()).strip("-")
-    results_dir.mkdir(parents=True, exist_ok=True)
-    path = results_dir / f"back-test--{result.back_test.living_meta_analysis_id}--{version}.json"
+    _validate({"schemaVersion": 1, "backTests": [report], "benchmarkRuns": []})
+    name = (
+        f"back-test--{result.back_test.living_meta_analysis_id}--{_slug(result.pipeline_version)}"
+    )
+    return _write(report, results_dir / f"{name}.json")
+
+
+def write_benchmark_run_report(run: BenchmarkRun, results_dir: Path) -> Path:
+    """Write the Dummy Study and statistics report, replacing any earlier one for the same
+    Pipeline Version (git keeps the old one)."""
+    report = benchmark_run_json(run)
+    _validate({"schemaVersion": 1, "backTests": [], "benchmarkRuns": [report]})
+    return _write(report, results_dir / f"benchmark-run--{_slug(run.pipeline_version)}.json")
+
+
+def _slug(version: PipelineVersion) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", version.label.lower()).strip("-")
+
+
+def _write(report: Mapping[str, object], path: Path) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return path
 
 
 def build_benchmark_site_data(results_dir: Path, out_dir: Path) -> Path:
-    """Collect every back-test report into the site's `benchmark.json`."""
-    reports = [
-        json.loads(p.read_text(encoding="utf-8"))
-        for p in sorted(results_dir.glob("back-test--*.json"))
-    ]
+    """Collect every report into the site's `benchmark.json`."""
+    back_tests = _read_all(results_dir, "back-test--*.json")
     # By Living Meta-analysis, then newest run first.
-    reports.sort(key=lambda r: r["ranOn"], reverse=True)
-    reports.sort(key=lambda r: r["livingMetaAnalysis"]["id"])
-    data: BenchmarkJson = {"schemaVersion": 1, "backTests": reports}
+    back_tests.sort(key=lambda r: r["ranOn"], reverse=True)
+    back_tests.sort(key=lambda r: r["livingMetaAnalysis"]["id"])
+    runs = _read_all(results_dir, "benchmark-run--*.json")
+    runs.sort(key=lambda r: (r["ranOn"], r["pipelineVersion"]["label"]), reverse=True)
+    data: BenchmarkJson = {"schemaVersion": 1, "backTests": back_tests, "benchmarkRuns": runs}
     _validate(data)
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / BENCHMARK_FILE
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return path
+
+
+def _read_all(results_dir: Path, pattern: str) -> list[Any]:
+    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(results_dir.glob(pattern))]
 
 
 def back_test_json(result: BackTestResult) -> BackTestJson:
@@ -126,12 +147,7 @@ def back_test_json(result: BackTestResult) -> BackTestJson:
         "asOf": result.back_test.as_of.isoformat(),
         "through": result.back_test.through.isoformat(),
         "ranOn": result.ran_on.isoformat(),
-        "pipelineVersion": {
-            "label": version.label,
-            "promptSet": version.prompt_set,
-            "triageModel": version.triage_model,
-            "eligibilityModel": version.eligibility_model,
-        },
+        "pipelineVersion": pipeline_version_json(version),
         "recordsScreened": score.records_screened,
         "recordsHeldForHuman": score.records_held_for_human,
         "screening": {
