@@ -30,6 +30,7 @@ from meta_project.benchmark._rules import DecisionRule
 from meta_project.evidence import (
     DUMMY_SOURCE,
     EligibilityDecision,
+    EscalationTrigger,
     EvidenceState,
     EvidenceStore,
     ExclusionRule,
@@ -100,6 +101,31 @@ class ExcludedByRule:
             return Observation(False, f"{entry.final_decision} by the models", _reason(entry))
         observed = f"excluded by rule: {entry.rule_exclusion.rule}"
         return Observation(entry.rule_exclusion.rule == self.rule, observed, _reason(entry))
+
+
+@dataclass(frozen=True)
+class HeldForHuman:
+    """An Escalation with `trigger` is raised on the record, which is held from every
+    Outcome until the Maintainer decides."""
+
+    trigger: EscalationTrigger
+
+    @property
+    def expected(self) -> str:
+        return f"held: {self.trigger}"
+
+    def observe(self, state: EvidenceState, record_id: str) -> Observation:
+        raised = [e for e in state.escalations if e.subject == record_id and e.is_open]
+        held = next((e for e in raised if e.trigger == self.trigger), None)
+        if held is not None:
+            return Observation(True, f"held: {held.trigger}", held.evidence_seen)
+        if raised:
+            triggers = ", ".join(e.trigger for e in raised)
+            return Observation(False, f"held: {triggers}", raised[0].evidence_seen)
+        entry = _ledger_entry(state, record_id)
+        if entry is None:
+            return Observation(False, "not screened", "The record never reached screening.")
+        return Observation(False, f"not held ({entry.final_decision})", _reason(entry))
 
 
 def _ledger_entry(state: EvidenceState, record_id: str) -> LedgerEntry | None:

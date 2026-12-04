@@ -19,7 +19,7 @@ function formatRate({ agreed, total }: Rate): string {
   return `${agreed} of ${total} (${Math.round((100 * agreed) / total)}%)`;
 }
 
-/** Benchmark results for each Pipeline Version: decision rules and statistics (ADR-0009),
+/** Benchmark results for each Pipeline Version: decision rules and statistics (ADR-0010),
  * then back-tests (ADR-0008). */
 export function BenchmarkSection({ results }: { results: BenchmarkResults }) {
   const empty = results.benchmarkRuns.length === 0 && results.backTests.length === 0;

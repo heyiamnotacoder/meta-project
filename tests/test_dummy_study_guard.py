@@ -13,6 +13,7 @@ from meta_project.evidence import (
     DUMMY_SOURCE,
     DateRange,
     EligibilityJudgement,
+    Escalation,
     EvidenceError,
     EvidenceStore,
     LedgerEntry,
@@ -74,7 +75,21 @@ def test_a_dummy_record_is_refused_by_a_real_living_meta_analysis(tmp_path: Path
     with pytest.raises(EvidenceError, match="Dummy"):
         store.append_to_screening_ledger("real", [_entry("pubmed"), _entry(DUMMY_SOURCE)])
 
-    assert store.load("real").screening_ledger == ()
+    with pytest.raises(EvidenceError, match="Dummy"):
+        store.add_escalations("real", [_escalation(f"{DUMMY_SOURCE}:1")])
+
+    state = store.load("real")
+    assert (state.screening_ledger, state.escalations) == ((), ())
+
+
+def _escalation(subject: str) -> Escalation:
+    return Escalation(
+        trigger="uncertain_eligibility",
+        subject=subject,
+        subject_title="A trial",
+        raised_on=date(2026, 12, 1),
+        evidence_seen="The eligibility model could not decide.",
+    )
 
 
 def test_a_benchmark_living_meta_analysis_takes_dummy_records(tmp_path: Path) -> None:

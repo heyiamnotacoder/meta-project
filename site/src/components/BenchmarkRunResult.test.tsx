@@ -37,9 +37,9 @@ const run: BenchmarkRun = {
       rule: "uncertain-eligibility",
       group: "Escalation trigger",
       description: "Uncertain eligibility holds the study for a human",
-      status: "partial",
+      status: "covered",
       dummyStudies: ["uncertain-eligibility-mixed-eczema", "uncertain-eligibility-mild-to-moderate"],
-      awaiting: "#17",
+      awaiting: null,
     },
     {
       rule: "preprint",
@@ -85,7 +85,7 @@ describe("BenchmarkRunResult", () => {
     expect(screen.getByText(/1 of 2 Dummy Studies handled correctly · 1 of 2 decision rules tested/)).toBeTruthy();
     const failing = screen.getByText("uncertain-eligibility-mild-to-moderate").closest("tr");
     expect(failing?.textContent).toContain("✗ fail");
-    expect(screen.getByText(/2 Dummy Studies for the part built so far; the rest awaits #17/)).toBeTruthy();
+    expect(screen.getByText(/holds the study for a human · 2 Dummy Studies/)).toBeTruthy();
     expect(screen.getByText(/A preprint is never evidence · not yet testable, awaiting #13/)).toBeTruthy();
     expect(screen.getByText(/not benchmarked yet, the engine arrives with #8/)).toBeTruthy();
     expect(screen.getByText("< 0.0001")).toBeTruthy();

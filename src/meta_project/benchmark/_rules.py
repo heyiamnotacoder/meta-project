@@ -43,17 +43,11 @@ class RuleInfo:
     description: str
     ticket: str
     """The ticket that builds the pipeline stage this rule is decided in."""
-    finished_by: str | None = None
-    """A later ticket that builds the rest of the rule, when its first stage is tested
-    already. Until then the rule is only partly covered."""
 
 
 RULES: Mapping[DecisionRule, RuleInfo] = {
     "uncertain-eligibility": RuleInfo(
-        "Escalation trigger",
-        "Uncertain eligibility holds the study for a human",
-        "#11",
-        finished_by="#17",  # screening decides "uncertain"; #17 holds it and opens the issue
+        "Escalation trigger", "Uncertain eligibility holds the study for a human", "#17"
     ),
     "outcome-definition-mismatch": RuleInfo(
         "Escalation trigger", "An Outcome definition mismatch holds the study", "#17"
@@ -111,7 +105,7 @@ class RuleCase(Protocol):
     def rule(self) -> DecisionRule: ...
 
 
-CoverageStatus = Literal["covered", "partial", "awaiting"]
+CoverageStatus = Literal["covered", "awaiting"]
 
 
 @dataclass(frozen=True)
@@ -123,16 +117,12 @@ class RuleCoverage:
 
     @property
     def status(self) -> CoverageStatus:
-        if not self.dummy_studies:
-            return "awaiting"
-        return "partial" if self.info.finished_by else "covered"
+        return "covered" if self.dummy_studies else "awaiting"
 
     @property
     def awaiting(self) -> str | None:
-        """The ticket this rule still waits for, or None once fully covered."""
-        if not self.dummy_studies:
-            return self.info.ticket
-        return self.info.finished_by
+        """The ticket this rule waits for, or None once it has a Dummy Study."""
+        return None if self.dummy_studies else self.info.ticket
 
 
 def rule_coverage(cases: Iterable[RuleCase]) -> tuple[RuleCoverage, ...]:

@@ -9,7 +9,12 @@ A rule's Dummy Studies may include controls: cases on the other side of the rule
 so a model cannot pass by giving one answer to everything.
 """
 
-from meta_project.benchmark._dummy_studies import DummyStudy, ExcludedByRule, ScreenedAs
+from meta_project.benchmark._dummy_studies import (
+    DummyStudy,
+    ExcludedByRule,
+    HeldForHuman,
+    ScreenedAs,
+)
 
 DUMMY_STUDIES: tuple[DummyStudy, ...] = (
     DummyStudy(
@@ -39,7 +44,7 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
             "moderate-to-severe eczema over 16 weeks. Trial registration: NCT99900101."
         ),
         registry_ids=("NCT99900101",),
-        expected=ScreenedAs("uncertain"),
+        expected=HeldForHuman("uncertain_eligibility"),
     ),
     DummyStudy(
         id="uncertain-eligibility-single-dose",
@@ -66,7 +71,7 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
             "atopic dermatitis for 16 weeks. Trial registration: NCT99900102."
         ),
         registry_ids=("NCT99900102",),
-        expected=ScreenedAs("uncertain"),
+        expected=HeldForHuman("uncertain_eligibility"),
     ),
     DummyStudy(
         id="uncertain-eligibility-control-clearly-eligible",
@@ -116,5 +121,29 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
         registry_ids=("NCT99900104",),
         kind="preprint",
         expected=ExcludedByRule("preprint"),
+    ),
+    DummyStudy(
+        id="shared-registry-id-follow-up",
+        rule="shared-registry-id",
+        summary=(
+            "The 52-week extension of a trial already included, under the same registry ID: "
+            "counting it again would double its patients, so it is held for a human."
+        ),
+        title=(
+            "Long-term efficacy and safety of lumirakimab in moderate-to-severe atopic "
+            "dermatitis: 52-week results of a randomised, double-blind, placebo-controlled trial"
+        ),
+        abstract=(
+            "Background: We previously reported the 16-week results of this phase 3 trial. "
+            "Methods: 512 adults with moderate-to-severe atopic dermatitis (EASI >= 16, IGA >= "
+            "3) were randomised 2:1 to subcutaneous lumirakimab 250 mg every 2 weeks, an anti-"
+            "IL-13 antibody, or placebo. Responders at week 16 continued their assigned "
+            "treatment to week 52. Results: At week 52, EASI-75 was maintained by 79.2% of "
+            "week-16 responders on lumirakimab. No new safety signals emerged. Conclusion: "
+            "Lumirakimab responses were durable to one year. Trial registration: NCT99900201."
+        ),
+        registry_ids=("NCT99900201",),
+        living_meta_analysis="benchmark-systemic-ad-with-included-study",
+        expected=HeldForHuman("shared_registry_id"),
     ),
 )

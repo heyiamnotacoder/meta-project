@@ -22,7 +22,7 @@ export type DecisionRule =
   | "new-inconsistency";
 
 /**
- * Benchmark results for each Pipeline Version, produced by `benchmark` (ADR-0008, ADR-0009). The site's Benchmark page reads nothing else.
+ * Benchmark results for each Pipeline Version, produced by `benchmark` (ADR-0008, ADR-0010). The site's Benchmark page reads nothing else.
  */
 export interface BenchmarkResults {
   schemaVersion: 1;
@@ -182,13 +182,10 @@ export interface RuleCoverage {
   rule: DecisionRule;
   group: "Escalation trigger" | "Design rule" | "Network growth" | "Evidence source" | "Update check";
   description: string;
-  /**
-   * covered: every stage of the rule is tested; partial: a Dummy Study tests the stage built so far, and `awaiting` names the ticket that builds the rest; awaiting: no stage is testable yet.
-   */
-  status: "covered" | "partial" | "awaiting";
+  status: "covered" | "awaiting";
   dummyStudies: string[];
   /**
-   * The ticket the rule still waits for; null once fully covered.
+   * The ticket that builds this rule's stage, while it has no Dummy Study.
    */
   awaiting: string | null;
 }

@@ -9,10 +9,10 @@ function formatDifference(check: StatisticsCheck): string {
   return check.maxDifference < 0.0001 ? "< 0.0001" : check.maxDifference.toFixed(4);
 }
 
-/** One hand run for one Pipeline Version: Dummy Studies, rule coverage, statistics (ADR-0009). */
+/** One hand run for one Pipeline Version: Dummy Studies, rule coverage, statistics (ADR-0010). */
 export function BenchmarkRunResult({ run }: { run: BenchmarkRun }) {
   const passed = run.dummyStudies.filter((s) => s.passed).length;
-  const tested = run.ruleCoverage.filter((r) => r.status !== "awaiting").length;
+  const tested = run.ruleCoverage.filter((r) => r.status === "covered").length;
   return (
     <article className="benchmark-run">
       <h3>Decision rules and statistics: {run.pipelineVersion.label}</h3>
@@ -70,11 +70,7 @@ export function BenchmarkRunResult({ run }: { run: BenchmarkRun }) {
 function RuleLine({ rule }: { rule: RuleCoverage }) {
   const count = rule.dummyStudies.length;
   const studies = `${count} Dummy ${count === 1 ? "Study" : "Studies"}`;
-  const coverage = {
-    covered: studies,
-    partial: `${studies} for the part built so far; the rest awaits ${rule.awaiting}`,
-    awaiting: `not yet testable, awaiting ${rule.awaiting}`,
-  }[rule.status];
+  const coverage = rule.status === "covered" ? studies : `not yet testable, awaiting ${rule.awaiting}`;
   return (
     <>
       <span className="rule-group">{rule.group}:</span> {rule.description} · {coverage}

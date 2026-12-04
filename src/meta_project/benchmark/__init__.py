@@ -3,7 +3,7 @@ paper and never as a CI gate (ADR-0003).
 
 - Back-tests of screening against a Seed's own included and excluded studies (#22,
   ADR-0008). Extraction and RoB agreement join them later.
-- Benchmark runs (#21, ADR-0009): every Dummy Study through Seam 1, scored against its
+- Benchmark runs (#21, ADR-0010): every Dummy Study through Seam 1, scored against its
   known outcome, with each decision rule's coverage, and every NMA engine scored against
   its reference fixtures (Seam 2).
 """
@@ -22,6 +22,7 @@ from meta_project.benchmark._dummy_studies import (
     DummyStudyResult,
     ExcludedByRule,
     Expectation,
+    HeldForHuman,
     Observation,
     ScreenedAs,
     run_dummy_studies,
@@ -73,6 +74,7 @@ __all__ = [
     "DummyStudyResult",
     "ExcludedByRule",
     "Expectation",
+    "HeldForHuman",
     "NetmetaSuite",
     "Observation",
     "PendingSuite",
