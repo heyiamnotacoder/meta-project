@@ -1,0 +1,51 @@
+id: draelos-2005
+label: Draelos 2005
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: pimecrolimus-1pct
+    events: 1
+    total: 18
+  - treatment: tacrolimus-0-1pct
+    events: 2
+    total: 19
+  patient-symptoms-binary:
+  - treatment: pimecrolimus-1pct
+    events: 12
+    total: 18
+  - treatment: tacrolimus-0-1pct
+    events: 13
+    total: 19
+not_extractable:
+  application-site-reactions: 'Numbers could not be read: ''pimecrolimus 1% (row 140)'' left out: not
+    a whole count: 6.8; ''tacrolimus 0.1% (row 140)'' left out: not a whole count: 15.2.'
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 108
+  patient-symptoms-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_bin.xlsx
+    rows:
+    - 98
+rob2:
+  iga-success:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-binary:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

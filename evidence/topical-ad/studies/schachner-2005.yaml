@@ -1,0 +1,48 @@
+id: schachner-2005
+label: Schachner 2005
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tacrolimus-0-03pct
+    events: 80
+    total: 158
+  - treatment: placebo
+    events: 41
+    total: 159
+  application-site-reactions:
+  - treatment: tacrolimus-0-03pct
+    events: 30
+    total: 158
+  - treatment: placebo
+    events: 27
+    total: 159
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 307
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 382
+rob2:
+  iga-success:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  application-site-reactions:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

@@ -1,0 +1,13 @@
+id: nct05014568-2021
+label: NCT05014568 2021
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: 'Numbers could not be read: ''tapinarof 1% (row 498)'' left out: a percentage without a
+    denominator: ''45.4 (%)''; ''placebo/vehicle (row 498)'' left out: a percentage without a denominator:
+    ''13.9 (%)''.'
+  clinician-signs-binary: 'Numbers could not be read: ''tapinarof 1% (row 464)'' left out: a percentage
+    without a denominator: ''55.8 (%)''; ''placebo/vehicle (row 464)'' left out: a percentage without
+    a denominator: ''22.9 (%)''.'
+  patient-symptoms-binary: 'Numbers could not be read: ''tapinarof 1% (row 459)'' left out: a percentage
+    without a denominator: ''61.1 (%)''; ''placebo/vehicle (row 459)'' left out: empty.'

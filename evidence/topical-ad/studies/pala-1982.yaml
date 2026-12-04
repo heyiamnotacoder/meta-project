@@ -1,0 +1,7 @@
+id: pala-1982
+label: Pala 1982
+design: within-participant
+outcomes: {}
+not_extractable:
+  skin-thinning: 'Numbers could not be read: ''TCS potent (row 380)'' left out: empty; ''TCS potent (row
+    380)'' left out: empty.'

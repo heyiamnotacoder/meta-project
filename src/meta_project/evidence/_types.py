@@ -49,6 +49,35 @@ class SearchStrategy:
     """Query text keyed by source name, such as `pubmed`."""
 
 
+Republish = Literal["arm-level", "derived-estimates-only"]
+REPUBLISH: tuple[Republish, ...] = get_args(Republish)
+"""What the site may show from a Seed's data (docs/seed-dataset-audit.md, spec story 36)."""
+
+
+@dataclass(frozen=True)
+class SignOff:
+    """A Maintainer's sign-off: who checked, and when."""
+
+    by: str
+    on: date
+
+
+@dataclass(frozen=True)
+class SeedMetaAnalysis:
+    """The published meta-analysis a Living Meta-analysis was rebuilt from at launch."""
+
+    citation: str
+    doi: str
+    pmid: str
+    data: str
+    """Where the Seed's data was published (a URL)."""
+    last_search: date
+    republish: Republish
+    data_signed_off: SignOff | None = None
+    """Set once the Maintainer has checked the Seed data loaded into the evidence store.
+    Until then the Living Meta-analysis is not published."""
+
+
 @dataclass(frozen=True)
 class LivingMetaAnalysisDefinition:
     """A Living Meta-analysis's definition: what it covers and how it is analysed."""
@@ -70,6 +99,14 @@ class LivingMetaAnalysisDefinition:
     purpose: Purpose = "live"
     """`benchmark` for the made-up Living Meta-analyses the Benchmark runs Dummy Studies
     through. Every other Living Meta-analysis is `live`, and refuses Dummy Studies."""
+    seed: SeedMetaAnalysis | None = None
+    """None for a Living Meta-analysis without a Seed (the Skeleton)."""
+
+    @property
+    def ready_to_publish(self) -> bool:
+        """A Living Meta-analysis built from a Seed goes on the site only once the
+        Maintainer has signed off the Seed data loaded into the evidence store (#9)."""
+        return self.seed is None or self.seed.data_signed_off is not None
 
     def treatment(self, treatment_id: str) -> Treatment:
         return next(t for t in self.treatments if t.id == treatment_id)
@@ -104,38 +141,44 @@ class ReportedWithoutData:
     """One sentence for the reader, such as "Only a p-value is reported."."""
 
 
-RobLevel = Literal["low", "some-concerns", "high"]
-"""A RoB 2 judgement, overall or for one domain."""
-ROB_LEVELS: tuple[RobLevel, ...] = get_args(RobLevel)
-RobDomain = Literal[
+StudyDesign = Literal["parallel", "within-participant", "crossover", "cluster"]
+STUDY_DESIGNS: tuple[StudyDesign, ...] = get_args(StudyDesign)
+
+RoB2Level = Literal["low", "some-concerns", "high"]
+ROB2_LEVELS: tuple[RoB2Level, ...] = get_args(RoB2Level)
+RoB2Domain = Literal[
     "randomisation",
-    "deviations_from_intervention",
+    "period_and_carryover",
+    "deviations_from_intended_interventions",
     "missing_outcome_data",
-    "outcome_measurement",
-    "selection_of_reported_result",
+    "measurement_of_the_outcome",
+    "selection_of_the_reported_result",
 ]
-"""The five RoB 2 domains, in the tool's order."""
-ROB_DOMAINS: tuple[RobDomain, ...] = get_args(RobDomain)
+"""The RoB 2 domains in the tool's order. Period and carryover is for crossover trials only."""
+ROB2_DOMAINS: tuple[RoB2Domain, ...] = get_args(RoB2Domain)
 
 
 @dataclass(frozen=True)
-class PipelineAssessment:
-    """Who made a RoB 2 judgement when the pipeline did: the Pipeline Version and the day."""
+class DataSource:
+    """Where one Outcome's numbers in a study came from."""
 
-    pipeline_version: str
-    assessed_on: date
+    file: str
+    """Repository-relative path of the source, e.g. a Seed workbook in `seed-sources/`."""
+    rows: tuple[int, ...]
+    """Spreadsheet rows read (1-based, as the spreadsheet shows them)."""
+    note: str | None = None
+    """How the stored numbers were derived from the source, when not copied as they are."""
 
 
 @dataclass(frozen=True)
-class RobJudgement:
-    """One Included Study's RoB 2 judgement (ADR-0012)."""
+class RoB2Judgement:
+    """A RoB 2 judgement for one study result: overall, and per domain."""
 
-    overall: RobLevel
-    domains: Mapping[RobDomain, RobLevel] | None
-    """All five domains, or None when the Seed published only the overall judgement."""
-    assessed_by: Literal["seed"] | PipelineAssessment
-    """`seed`: the Seed Meta-analysis's own judgement, kept as it is. Otherwise the
-    pipeline's, with the Pipeline Version that made it."""
+    overall: RoB2Level
+    domains: Mapping[str, RoB2Level]
+    overall_derived: bool = False
+    """True when the source gave only the domains and `overall` was worked out from them by
+    the source's own rule, rather than given."""
 
 
 SourceKind = Literal["registry_results", "abstract"]
@@ -170,15 +213,19 @@ class IncludedStudy:
     """Outcomes the study reports without usable data, keyed by Outcome id. Never also
     in `outcomes`."""
     pmid: str | None = None
+    """The journal publication's PMID, which the daily retraction check looks up."""
     doi: str | None = None
     registry_ids: tuple[str, ...] = ()
     """Trial registry IDs (such as NCT numbers): one trial's patients are counted once, and a
     new record sharing one with a journal publication is escalated (#17)."""
     report: StudyReport = "journal_publication"
+    design: StudyDesign | None = None
+    sources: Mapping[str, DataSource] = field(default_factory=dict)
+    """Where each Outcome's arm-level data came from, keyed by Outcome id."""
+    rob2: Mapping[str, RoB2Judgement] = field(default_factory=dict)
+    """RoB 2 per Outcome, keyed by Outcome id. Seed studies carry the Seed's judgements."""
     extraction: ExtractionProvenance | None = None
     """None for studies entered by hand, such as a Seed's."""
-    rob: RobJudgement | None = None
-    """None until the study has been assessed."""
 
 
 RecordKind = Literal["journal_article", "preprint", "registry_result"]

@@ -1,0 +1,27 @@
+id: rahman-2008
+label: Rahman 2008
+design: parallel
+outcomes:
+  application-site-reactions:
+  - treatment: tacrolimus-0-03pct
+    events: 6
+    total: 30
+  - treatment: placebo
+    events: 0
+    total: 30
+sources:
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 244
+    note: '''tacrolimus 0.03%'' events are 20% of 30'
+rob2:
+  application-site-reactions:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: high
+      selection_of_the_reported_result: some-concerns

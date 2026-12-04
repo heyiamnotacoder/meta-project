@@ -1,59 +1,61 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import type { IncludedStudy } from "../generated/snapshot";
+import type { StudyRob } from "../generated/snapshot";
 import { RiskOfBias } from "./RiskOfBias";
 
-const study = (id: string, rob: IncludedStudy["rob"]): IncludedStudy => ({
-  id,
-  label: `Trial ${id}`,
-  report: "journal_publication",
-  registryIds: [],
-  rob,
-});
-
-const studies: IncludedStudy[] = [
-  study("S1", {
+const studies: StudyRob[] = [
+  {
+    study: { id: "S1", label: "Trial S1" },
     overall: "some-concerns",
-    domains: {
-      randomisation: "low",
-      deviationsFromIntervention: "some-concerns",
-      missingOutcomeData: "low",
-      outcomeMeasurement: "low",
-      selectionOfReportedResult: "low",
-    },
+    overallDerived: false,
+    domains: [
+      { domain: "randomisation", level: "low" },
+      { domain: "deviations_from_intended_interventions", level: "some-concerns" },
+      { domain: "missing_outcome_data", level: "low" },
+      { domain: "measurement_of_the_outcome", level: "low" },
+      { domain: "selection_of_the_reported_result", level: "low" },
+    ],
     assessedBy: "seed",
     pipelineVersion: null,
-    assessedOn: null,
-  }),
-  study("S2", {
+  },
+  {
+    study: { id: "S2", label: "Trial S2" },
     overall: "high",
-    domains: null,
+    overallDerived: true,
+    domains: [{ domain: "missing_outcome_data", level: "high" }],
     assessedBy: "pipeline",
-    pipelineVersion: "rob-v1 (claude-opus-5-5)",
-    assessedOn: "2026-12-04",
-  }),
-  study("S3", null),
+    pipelineVersion: "extraction-v1 (claude-opus-5-5)",
+  },
+  {
+    study: { id: "S3", label: "Trial S3" },
+    overall: null,
+    overallDerived: false,
+    domains: [],
+    assessedBy: "seed",
+    pipelineVersion: null,
+  },
 ];
 
 const rows = () =>
-  within(screen.getByRole("table", { name: /Risk of bias/ }))
+  within(screen.getByRole("table", { name: /Response: risk of bias/ }))
     .getAllByRole("row")
     .slice(1)
     .map((row) => within(row).getAllByRole("cell").map((cell) => cell.textContent));
 
 describe("RiskOfBias", () => {
-  it("shows each study's RoB 2 domains and overall judgement, and who judged it", () => {
-    render(<RiskOfBias studies={studies} />);
+  it("shows each study's RoB 2 domains and overall judgement for the Outcome, and who judged it", () => {
+    render(<RiskOfBias studies={studies} outcomeName="Response" />);
 
     expect(rows()).toEqual([
       ["Low", "Some concerns", "Low", "Low", "Low", "Some concerns", "Seed"],
-      ["–", "–", "–", "–", "–", "High", "Pipeline rob-v1 (claude-opus-5-5), 2026-12-04"],
+      ["–", "–", "High", "–", "–", "High*", "Pipeline extraction-v1 (claude-opus-5-5)"],
       ["Not yet assessed", "–"],
     ]);
   });
 
   it("shows nothing before any study has a judgement", () => {
-    const { container } = render(<RiskOfBias studies={[study("S3", null)]} />);
+    const [, , unassessed] = studies;
+    const { container } = render(<RiskOfBias studies={unassessed ? [unassessed] : []} outcomeName="Response" />);
 
     expect(container.innerHTML).toBe("");
   });

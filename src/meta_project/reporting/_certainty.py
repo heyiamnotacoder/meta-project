@@ -1,10 +1,17 @@
 """Each comparison's certainty rating and each study's RoB 2 judgement, as the site shows
-them (ADR-0012). The shapes mirror `schema/snapshot.schema.json`."""
+them for one Outcome (ADR-0012). The shapes mirror `schema/snapshot.schema.json`."""
 
+from dataclasses import dataclass
 from typing import Literal, TypedDict
 
 from meta_project.certainty import CertaintyLevel, ComparisonCertainty, Concern, DomainRating
-from meta_project.evidence import RobJudgement, RobLevel
+from meta_project.evidence import (
+    ROB2_DOMAINS,
+    RoB2Domain,
+    RoB2Judgement,
+    RoB2Level,
+)
+from meta_project.reporting._study_json import StudyJson
 
 
 class DomainRatingJson(TypedDict):
@@ -27,20 +34,19 @@ class CertaintyJson(TypedDict):
     domains: CertaintyDomainsJson
 
 
-class RobDomainsJson(TypedDict):
-    randomisation: RobLevel
-    deviationsFromIntervention: RobLevel
-    missingOutcomeData: RobLevel
-    outcomeMeasurement: RobLevel
-    selectionOfReportedResult: RobLevel
+class RobDomainJson(TypedDict):
+    domain: RoB2Domain
+    level: RoB2Level
 
 
-class RobJson(TypedDict):
-    overall: RobLevel
-    domains: RobDomainsJson | None
+class StudyRobJson(TypedDict):
+    study: StudyJson
+    overall: RoB2Level | None
+    """None until the study has been assessed for this Outcome."""
+    overallDerived: bool
+    domains: list[RobDomainJson]
     assessedBy: Literal["seed", "pipeline"]
     pipelineVersion: str | None
-    assessedOn: str | None
 
 
 def certainty_json(rated: ComparisonCertainty) -> CertaintyJson:
@@ -62,21 +68,30 @@ def _domain(rating: DomainRating) -> DomainRatingJson:
     return {"concern": rating.concern, "reason": rating.reason}
 
 
-def rob_json(rob: RobJudgement) -> RobJson:
-    by = rob.assessed_by
-    domains = rob.domains
+@dataclass(frozen=True)
+class StudyRob:
+    """One study's RoB 2 judgement for one Outcome, and who made it."""
+
+    study_id: str
+    judgement: RoB2Judgement | None
+    """None until the study has been assessed for this Outcome."""
+    pipeline_version: str | None
+    """The Pipeline Version that judged it, or None for a Seed study's own judgement."""
+
+
+def study_rob_json(rob: StudyRob, study: StudyJson) -> StudyRobJson:
+    judgement = rob.judgement
     return {
-        "overall": rob.overall,
-        "domains": None
-        if domains is None
-        else {
-            "randomisation": domains["randomisation"],
-            "deviationsFromIntervention": domains["deviations_from_intervention"],
-            "missingOutcomeData": domains["missing_outcome_data"],
-            "outcomeMeasurement": domains["outcome_measurement"],
-            "selectionOfReportedResult": domains["selection_of_reported_result"],
-        },
-        "assessedBy": "seed" if by == "seed" else "pipeline",
-        "pipelineVersion": None if by == "seed" else by.pipeline_version,
-        "assessedOn": None if by == "seed" else by.assessed_on.isoformat(),
+        "study": study,
+        "overall": None if judgement is None else judgement.overall,
+        "overallDerived": judgement is not None and judgement.overall_derived,
+        "domains": []
+        if judgement is None
+        else [
+            {"domain": d, "level": judgement.domains[d]}
+            for d in ROB2_DOMAINS
+            if d in judgement.domains
+        ],
+        "assessedBy": "seed" if rob.pipeline_version is None else "pipeline",
+        "pipelineVersion": rob.pipeline_version,
     }

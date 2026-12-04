@@ -17,15 +17,14 @@ from meta_project.evidence import (
     StudyReport,
     UpdateNote,
 )
-from meta_project.reporting._certainty import RobJson, rob_json
 from meta_project.reporting._outcome import (
     OutcomeAnalysis,
     OutcomeJson,
-    StudyJson,
     TreatmentJson,
     outcome_json,
 )
 from meta_project.reporting._prisma import ScreeningJson, screening_summary
+from meta_project.reporting._study_json import StudyJson
 
 # The schema lives at the repository root because the site's TypeScript types are
 # generated from the same file (spec #1, "Contracts"). The pipeline always runs from a
@@ -58,7 +57,6 @@ class IncludedStudyJson(TypedDict):
     label: str
     report: StudyReport
     registryIds: list[str]
-    rob: RobJson | None
 
 
 class LivingMetaAnalysisJson(TypedDict):
@@ -171,7 +169,6 @@ def _living_meta_analysis(analysis: AnalysedLivingMetaAnalysis) -> LivingMetaAna
                 "label": study.label,
                 "report": study.report,
                 "registryIds": list(study.registry_ids),
-                "rob": None if study.rob is None else rob_json(study.rob),
             }
             for study in sorted(analysis.studies, key=lambda s: s.id)
         ],

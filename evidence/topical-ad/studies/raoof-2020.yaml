@@ -1,0 +1,68 @@
+id: raoof-2020
+label: Raoof 2020
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: placebo
+    events: 5
+    total: 52
+  - treatment: tcs-potent
+    events: 9
+    total: 51
+  - treatment: ruxolitinib-1-5pct
+    events: 40
+    total: 102
+  clinician-signs-binary:
+  - treatment: placebo
+    events: 14
+    total: 52
+  - treatment: tcs-potent
+    events: 31
+    total: 51
+  - treatment: ruxolitinib-1-5pct
+    events: 74
+    total: 102
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 218
+    - 219
+    - 220
+    - 221
+    - 222
+    - 223
+    note: 'latest of several timepoints used (''Baseline to week 8''); left out, not Treatments of the
+      network: ruxolitinib 0.15% (row 220), ruxolitinib 0.5% (row 221); arms on one Treatment combined'
+  clinician-signs-binary:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_bin.xlsx
+    rows:
+    - 204
+    - 205
+    - 206
+    - 207
+    - 208
+    - 209
+    note: 'latest of several timepoints used (''Baseline to week 8''); left out, not Treatments of the
+      network: ruxolitinib 0.15% (row 206), ruxolitinib 0.5% (row 207); arms on one Treatment combined'
+rob2:
+  iga-success:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-binary:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

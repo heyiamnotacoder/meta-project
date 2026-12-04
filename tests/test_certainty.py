@@ -11,7 +11,7 @@ from collections.abc import Mapping
 import pytest
 
 from meta_project.certainty import ComparisonCertainty, Concern, rate_certainty
-from meta_project.evidence import RobLevel
+from meta_project.evidence import RoB2Level
 from meta_project.stats import (
     Comparison,
     ComparisonEvidence,
@@ -36,7 +36,7 @@ def _rate(
     interval: tuple[float, float, float] = CLEAR_BENEFIT,
     *,
     contributions: Mapping[str, float] | None = None,
-    rob: Mapping[str, RobLevel] | None = None,
+    rob: Mapping[str, RoB2Level] | None = None,
     direct: tuple[StudyEstimate, ...] = (),
     tau2: float = 0.0,
     node_split: tuple[LogInterval, LogInterval, float] | None = None,
@@ -99,7 +99,7 @@ def test_a_precise_consistent_comparison_from_low_risk_studies_is_high_certainty
     ],
 )
 def test_within_study_bias_weights_each_study_risk_of_bias_by_its_contribution(
-    rob: Mapping[str, RobLevel], concern: Concern
+    rob: Mapping[str, RoB2Level], concern: Concern
 ) -> None:
     # S1 carries 80% of the estimate: the score is 0.8 x RoB(S1) + 0.2 x RoB(S2).
     rated = _rate(contributions={"S1": 0.8, "S2": 0.2}, rob=rob)

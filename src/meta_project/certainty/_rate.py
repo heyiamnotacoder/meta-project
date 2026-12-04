@@ -12,7 +12,7 @@ from typing import Literal
 import numpy as np
 from scipy.stats import t as student_t
 
-from meta_project.evidence import RobLevel
+from meta_project.evidence import RoB2Level
 from meta_project.stats import (
     Comparison,
     ComparisonEvidence,
@@ -40,7 +40,7 @@ _DOWNGRADE: dict[Concern, int] = {
     "major-concerns": 2,
     "not-assessed": 0,
 }
-_ROB_SCORE: dict[RobLevel, int] = {"low": -1, "some-concerns": 0, "high": 1}
+_ROB_SCORE: dict[RoB2Level, int] = {"low": -1, "some-concerns": 0, "high": 1}
 
 
 @dataclass(frozen=True)
@@ -71,7 +71,7 @@ class ComparisonCertainty:
 def rate_certainty(
     fit: NetworkFit,
     evidence: Sequence[ComparisonEvidence],
-    rob: Mapping[str, RobLevel],
+    rob: Mapping[str, RoB2Level],
 ) -> tuple[ComparisonCertainty, ...]:
     """Rate each comparison in `evidence` (from `stats.comparison_evidence` on the network
     that `fit` was fitted to). `rob` holds each assessed study's overall RoB 2 judgement;
@@ -84,7 +84,7 @@ def _rate(
     fit: NetworkFit,
     comparison: Comparison,
     evidence: ComparisonEvidence,
-    rob: Mapping[str, RobLevel],
+    rob: Mapping[str, RoB2Level],
 ) -> ComparisonCertainty:
     within = _within_study_bias(evidence.contributions, rob)
     reporting = _reporting_bias(evidence.direct)
@@ -110,7 +110,7 @@ def _rate(
 
 
 def _within_study_bias(
-    contributions: Mapping[str, float], rob: Mapping[str, RobLevel]
+    contributions: Mapping[str, float], rob: Mapping[str, RoB2Level]
 ) -> DomainRating:
     """CINeMA's average RoB: the contribution-weighted mean of -1 (low), 0 (some concerns)
     and +1 (high), rounded to the nearest level."""
@@ -119,7 +119,7 @@ def _within_study_bias(
         return DomainRating(
             "not-assessed", f"Not rated until every study is assessed ({', '.join(unassessed)})."
         )
-    share: dict[RobLevel, float] = {"low": 0.0, "some-concerns": 0.0, "high": 0.0}
+    share: dict[RoB2Level, float] = {"low": 0.0, "some-concerns": 0.0, "high": 0.0}
     for study_id, weight in contributions.items():
         share[rob[study_id]] += weight
     score = sum(_ROB_SCORE[level] * weight for level, weight in share.items())

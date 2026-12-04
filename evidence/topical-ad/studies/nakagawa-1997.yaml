@@ -1,0 +1,8 @@
+id: nakagawa-1997
+label: Nakagawa 1997
+design: parallel
+outcomes: {}
+not_extractable:
+  application-site-reactions: 'Numbers could not be read: ''tacrolimus 0.03% (row 465)'' left out: not
+    a whole count: 0.362; ''tacrolimus 0.1% (row 466)'' left out: not a whole count: 0.367; ''placebo/vehicle
+    (row 467)'' left out: not a whole count: 0.099.'

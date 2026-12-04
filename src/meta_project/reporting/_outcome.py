@@ -11,7 +11,14 @@ from typing import Literal, TypedDict
 
 from meta_project.certainty import ComparisonCertainty
 from meta_project.evidence import NoDataReason, Outcome
-from meta_project.reporting._certainty import CertaintyJson, certainty_json
+from meta_project.reporting._certainty import (
+    CertaintyJson,
+    StudyRob,
+    StudyRobJson,
+    certainty_json,
+    study_rob_json,
+)
+from meta_project.reporting._study_json import StudyJson
 from meta_project.stats import (
     BinaryNetwork,
     Effects,
@@ -91,11 +98,6 @@ class RankingJson(TypedDict):
     scores: list[RankScoreJson]
 
 
-class StudyJson(TypedDict):
-    id: str
-    label: str
-
-
 class NotPooledJson(TypedDict):
     study: StudyJson
     reason: UnpooledReason
@@ -117,6 +119,7 @@ class OutcomeJson(TypedDict):
     ranking: RankingJson | None
     notPooled: list[NotPooledJson]
     certainty: list[CertaintyJson]
+    riskOfBias: list[StudyRobJson]
 
 
 @dataclass(frozen=True)
@@ -142,6 +145,8 @@ class OutcomeAnalysis:
     ones `stats` could not pool, then the ones without usable data."""
     certainty: tuple[ComparisonCertainty, ...] = ()
     """Each comparison of the fitted network once, rated by the certainty rules."""
+    risk_of_bias: tuple[StudyRob, ...] = ()
+    """RoB 2 of each study with data for the Outcome, in the network's order."""
 
 
 TreatmentLookup = Callable[[str], TreatmentJson]
@@ -188,6 +193,7 @@ def outcome_json(
             for u in analysis.unpooled
         ],
         "certainty": [certainty_json(c) for c in analysis.certainty],
+        "riskOfBias": [study_rob_json(r, study(r.study_id)) for r in analysis.risk_of_bias],
     }
 
 

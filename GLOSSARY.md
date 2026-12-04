@@ -52,7 +52,7 @@ An Included Study that reports an Outcome but adds nothing to its pooled estimat
 _Avoid_: excluded (it is still an Included Study), dropped
 
 **Design Rule**:
-A Cochrane Handbook rule that turns a multi-arm, crossover or cluster trial's reported arms into data that counts no patient twice: arms on one Treatment combined, a crossover trial's first-period data, a cluster trial divided by its design effect (ADR-0006).
+A Cochrane Handbook rule that turns a multi-arm, crossover, cluster or split-body trial's reported arms into data that counts no patient twice: arms on one Treatment combined, a crossover trial's first-period data, a cluster trial divided by its design effect, a split-body (within-participant) trial divided by the design effect of a pair, 1 + ICC (ADR-0006).
 _Avoid_: design adjustment, unit-of-analysis fix
 
 **Unusable Design**:
@@ -64,7 +64,7 @@ Trial results posted on a trial registry (e.g. ClinicalTrials.gov) before any jo
 _Avoid_: unpublished data, grey literature
 
 **RoB Judgement**:
-An Included Study's RoB 2 judgement: overall and for each of the five domains. A Seed study keeps the Seed's own judgement; a study the pipeline includes is judged by Opus, recording the Pipeline Version that judged it.
+An Included Study's RoB 2 judgement for one Outcome: overall and for each domain. A Seed study keeps the Seed's own judgements; a study the pipeline includes is judged by Opus when its data is extracted, under that extraction's Pipeline Version.
 _Avoid_: quality score, bias rating
 
 **Certainty**:

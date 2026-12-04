@@ -13,6 +13,8 @@ The daily pipeline is a thin GitHub Actions workflow. For one Living Meta-analys
 
 They reach the language models through one more module, `llm`, the only code that talks to the Anthropic API, so the spending cap and the test fakes each have one home. Likewise `issues` is the only code that talks to the issue tracker, where Escalations, run failures and Spending Cap stops reach a human (ADR-0006).
 
+One more module runs once per Living Meta-analysis, at launch rather than daily: `seed` loads the Seed Meta-analysis's published data tables into the evidence store through `evidence`. It is the only code that reads `seed-sources/` or spreadsheets (ADR-0012).
+
 The site (Vite + React + TypeScript) reads only those snapshots, plus the Benchmark results that `benchmark` collects (ADR-0008). `benchmark` sits outside the daily path and is run by hand; CI only gathers the reports it has already written, before each deploy.
 
 We chose this over one end-to-end LLM agent for three reasons. Every decision must be traceable to a pipeline version for the paper. The two stats engines must be swappable per Seed. And the evidence store (ADR-0001) must have exactly one module that writes to it.

@@ -1,0 +1,76 @@
+id: reitamo-2004
+label: Reitamo 2004
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tacrolimus-0-03pct
+    events: 134
+    total: 415
+  - treatment: tcs-mild
+    events: 28
+    total: 206
+  application-site-reactions:
+  - treatment: tacrolimus-0-03pct
+    events: 98
+    total: 417
+  - treatment: tcs-mild
+    events: 30
+    total: 207
+  withdrawals-adverse-events:
+  - treatment: tacrolimus-0-03pct
+    events: 5
+    total: 417
+  - treatment: tcs-mild
+    events: 1
+    total: 207
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 437
+    - 438
+    note: only subgroups reported (Once daily tacrolimus, Twice daily tacrolimus); summed; arms on one
+      Treatment combined
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 506
+    - 507
+    note: only subgroups reported (once daily TCI, twice daily TCI); summed; arms on one Treatment combined
+  withdrawals-adverse-events:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Withdrawals.xlsx
+    rows:
+    - 389
+    - 390
+    note: only subgroups reported (once daily TCI, twice daily TCI); summed; arms on one Treatment combined
+rob2:
+  iga-success:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  application-site-reactions:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  withdrawals-adverse-events:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

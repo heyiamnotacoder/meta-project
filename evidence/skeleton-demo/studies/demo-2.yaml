@@ -4,7 +4,7 @@ outcomes:
   responder:
     - {treatment: placebo, events: 12, total: 120}
     - {treatment: alfadrug, events: 48, total: 118}
-rob:
-  by: seed
-  overall: some-concerns
-  domains: {randomisation: low, deviations_from_intervention: some-concerns, missing_outcome_data: low, outcome_measurement: low, selection_of_reported_result: low}
+rob2:
+  responder:
+    overall: some-concerns
+    domains: {randomisation: low, deviations_from_intended_interventions: some-concerns, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}

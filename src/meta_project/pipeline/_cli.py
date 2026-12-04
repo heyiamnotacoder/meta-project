@@ -17,6 +17,7 @@ from meta_project.llm import (
     SpendLog,
 )
 from meta_project.pipeline._run import run_daily_update
+from meta_project.pipeline._seed import load_seed_into
 from meta_project.pipeline._site import build_site_data
 from meta_project.retrieval import ClinicalTrialsGovResults, PubMedAbstracts, Retriever
 from meta_project.search import (
@@ -48,10 +49,28 @@ def main(argv: Sequence[str] | None = None) -> None:
             "its eligible records as a new dated version, one Living Meta-analysis at a time."
         ),
     )
+    seed = commands.add_parser(
+        "seed-load",
+        help="Load a Seed's published data as Included Studies, for the Maintainer to sign off.",
+    )
+    seed.add_argument("living_meta_analysis_id")
+    seed.add_argument("--seed-sources", type=Path, default=Path("seed-sources"))
+    seed.add_argument(
+        "--report", type=Path, help="Write what was set aside here (Markdown) instead of stdout."
+    )
     args = parser.parse_args(argv)
 
     if args.command == "build-site":
         print(build_site_data(args.evidence, args.out))
+    elif args.command == "seed-load":
+        loaded = load_seed_into(
+            EvidenceStore(args.evidence), args.living_meta_analysis_id, args.seed_sources
+        )
+        report = loaded.report()
+        if args.report:
+            args.report.write_text(report, encoding="utf-8")
+        else:
+            print(report)
     elif not _daily_update_all(args.evidence, args.spend_log):
         sys.exit(1)
 

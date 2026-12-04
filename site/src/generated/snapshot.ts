@@ -76,6 +76,10 @@ export interface Outcome {
    * Each comparison of the pooled network once (the later Treatment vs the earlier, reference first), rated by fixed CINeMA rules (ADR-0012). Empty while nothing is estimated. Optional so that versions frozen before certainty was shown stay valid (ADR-0011); the pipeline always writes it.
    */
   certainty?: ComparisonCertainty[];
+  /**
+   * RoB 2 of each study with data for this Outcome. Optional so that versions frozen before RoB was shown stay valid (ADR-0011); the pipeline always writes it.
+   */
+  riskOfBias?: StudyRob[];
 }
 /**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
@@ -246,6 +250,38 @@ export interface DomainRating {
   reason: string;
 }
 /**
+ * One study's RoB 2 judgement for this Outcome. A Seed study keeps the Seed's own judgement; a study the pipeline included was judged by the Pipeline Version named.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "StudyRob".
+ */
+export interface StudyRob {
+  study: Study;
+  /**
+   * Null until the study has been assessed for this Outcome.
+   */
+  overall: "low" | "some-concerns" | "high" | null;
+  /**
+   * True when the source gave only the domains and the overall judgement was worked out from them by the source's own rule.
+   */
+  overallDerived: boolean;
+  /**
+   * In the tool's order. Period and carryover appears for crossover trials only.
+   */
+  domains: {
+    domain:
+      | "randomisation"
+      | "period_and_carryover"
+      | "deviations_from_intended_interventions"
+      | "missing_outcome_data"
+      | "measurement_of_the_outcome"
+      | "selection_of_the_reported_result";
+    level: RobLevel;
+  }[];
+  assessedBy: "seed" | "pipeline";
+  pipelineVersion: string | null;
+}
+/**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
  * via the `definition` "IncludedStudy".
  */
@@ -257,37 +293,6 @@ export interface IncludedStudy {
    */
   report: "journal_publication" | "registry_result";
   registryIds: string[];
-  /**
-   * The study's RoB 2 judgement, or null until it has been assessed. Optional so that versions frozen before RoB was shown stay valid (ADR-0011); the pipeline always writes it.
-   */
-  rob?: RobJudgement | null;
-}
-/**
- * RoB 2. A Seed study keeps the Seed's own judgement; a study the pipeline included was judged by the Pipeline Version named.
- *
- * This interface was referenced by `SiteSnapshot`'s JSON-Schema
- * via the `definition` "RobJudgement".
- */
-export interface RobJudgement {
-  overall: RobLevel;
-  /**
-   * The five RoB 2 domains, or null when the Seed published only the overall judgement.
-   */
-  domains: RobDomains | null;
-  assessedBy: "seed" | "pipeline";
-  pipelineVersion: string | null;
-  assessedOn: string | null;
-}
-/**
- * This interface was referenced by `SiteSnapshot`'s JSON-Schema
- * via the `definition` "RobDomains".
- */
-export interface RobDomains {
-  randomisation: RobLevel;
-  deviationsFromIntervention: RobLevel;
-  missingOutcomeData: RobLevel;
-  outcomeMeasurement: RobLevel;
-  selectionOfReportedResult: RobLevel;
 }
 /**
  * The daily search so far, counted from the Screening Ledger. Present once the Living Meta-analysis is searched.

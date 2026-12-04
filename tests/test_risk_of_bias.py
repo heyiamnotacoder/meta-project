@@ -1,10 +1,10 @@
-"""RoB 2 per Included Study and certainty per comparison, from the evidence store to the
-schema-checked site snapshot (#19, ADR-0012).
+"""RoB 2 per study and Outcome, and certainty per comparison, from the evidence store to
+the schema-checked site snapshot (#19, ADR-0012).
 
 A Seed study keeps the Seed's own judgement. A study the pipeline included carries the
-Pipeline Version that judged it. The certainty rules themselves are in `test_certainty`;
-here it is checked that every comparison the site shows has a rating built from the stored
-judgements.
+Pipeline Version that extracted and judged it. The certainty rules themselves are in
+`test_certainty`; here it is checked that every comparison the site shows has a rating built
+from the stored judgements.
 """
 
 import json
@@ -34,34 +34,45 @@ outcomes:
 """
 
 SEED_ROB = """\
-rob:
-  by: seed
-  overall: some-concerns
-  domains:
-    randomisation: low
-    deviations_from_intervention: some-concerns
-    missing_outcome_data: low
-    outcome_measurement: low
-    selection_of_reported_result: low
+rob2:
+  response:
+    overall: some-concerns
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
 """
 PIPELINE_ROB = """\
-rob:
-  by: pipeline
-  overall: high
-  domains:
-    randomisation: low
-    deviations_from_intervention: low
-    missing_outcome_data: high
-    outcome_measurement: low
-    selection_of_reported_result: some-concerns
-  pipeline_version: rob-2026-12-04 (claude-opus-5-5)
-  assessed_on: 2026-12-04
+rob2:
+  response:
+    overall: high
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+extraction:
+  record: pubmed:1
+  source_kind: abstract
+  source_ref: pubmed:1
+  extracted_on: 2026-12-04
+  pipeline_version: extraction-v1 (claude-opus-5-5)
+  model: claude-opus-5-5
 """
-ONLY_OVERALL = "rob: {by: seed, overall: low}\n"
+DERIVED_OVERALL = """\
+rob2:
+  response:
+    overall: low
+    overall_derived: true
+    domains: {randomisation: low}
+"""
 
 STUDIES = {
     "S1": ([("placebo", 10, 100), ("alfa", 25, 100)], SEED_ROB),
-    "S2": ([("placebo", 12, 90), ("beta", 20, 95)], ONLY_OVERALL),
+    "S2": ([("placebo", 12, 90), ("beta", 20, 95)], DERIVED_OVERALL),
     "S3": ([("alfa", 22, 80), ("beta", 18, 80)], PIPELINE_ROB),
 }
 
@@ -83,28 +94,34 @@ def _snapshot(evidence_root: Path) -> dict[str, Any]:
     return dict(analysis)
 
 
-def test_each_study_shows_its_rob_2_judgement_and_who_made_it(tmp_path: Path) -> None:
-    analysis = _snapshot(_write(tmp_path / "evidence", STUDIES))
+def _rob(outcome: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    return {r["study"]["id"]: r for r in outcome["riskOfBias"]}
 
-    studies = {s["id"]: s for s in analysis["studies"]}
-    assert studies["S1"]["label"] == "Trial S1"
-    assert studies["S1"]["rob"] == {
+
+def test_each_study_shows_its_rob_2_judgement_for_the_outcome_and_who_made_it(
+    tmp_path: Path,
+) -> None:
+    [outcome] = _snapshot(_write(tmp_path / "evidence", STUDIES))["outcomes"]
+
+    rob = _rob(outcome)
+    assert rob["S1"] == {
+        "study": {"id": "S1", "label": "Trial S1"},
         "overall": "some-concerns",
-        "domains": {
-            "randomisation": "low",
-            "deviationsFromIntervention": "some-concerns",
-            "missingOutcomeData": "low",
-            "outcomeMeasurement": "low",
-            "selectionOfReportedResult": "low",
-        },
+        "overallDerived": False,
+        "domains": [
+            {"domain": "randomisation", "level": "low"},
+            {"domain": "deviations_from_intended_interventions", "level": "some-concerns"},
+            {"domain": "missing_outcome_data", "level": "low"},
+            {"domain": "measurement_of_the_outcome", "level": "low"},
+            {"domain": "selection_of_the_reported_result", "level": "low"},
+        ],
         "assessedBy": "seed",
         "pipelineVersion": None,
-        "assessedOn": None,
     }
-    assert studies["S2"]["rob"]["domains"] is None
-    assert studies["S3"]["rob"]["assessedBy"] == "pipeline"
-    assert studies["S3"]["rob"]["pipelineVersion"] == "rob-2026-12-04 (claude-opus-5-5)"
-    assert studies["S3"]["rob"]["assessedOn"] == "2026-12-04"
+    assert rob["S2"]["overallDerived"] is True
+    # A study the pipeline included was judged by the Pipeline Version that extracted it.
+    assert rob["S3"]["assessedBy"] == "pipeline"
+    assert rob["S3"]["pipelineVersion"] == "extraction-v1 (claude-opus-5-5)"
 
 
 def test_every_comparison_has_a_certainty_rating_with_its_five_domains(tmp_path: Path) -> None:
@@ -132,8 +149,8 @@ def test_a_study_not_yet_assessed_leaves_the_comparisons_it_feeds_unrated(tmp_pa
 
     analysis = _snapshot(_write(tmp_path / "evidence", studies))
 
-    assert {s["id"]: s["rob"] for s in analysis["studies"]}["S3"] is None
     [outcome] = analysis["outcomes"]
+    assert _rob(outcome)["S3"]["overall"] is None
     # S3 (the alfa-beta trial) is in every comparison of this closed loop.
     assert {c["level"] for c in outcome["certainty"]} == {None}
 
@@ -141,16 +158,13 @@ def test_a_study_not_yet_assessed_leaves_the_comparisons_it_feeds_unrated(tmp_pa
 @pytest.mark.parametrize(
     "rob",
     [
-        pytest.param("rob: {by: pipeline, overall: low}\n", id="pipeline-without-version"),
-        pytest.param("rob: {by: seed, overall: unclear}\n", id="not-a-rob-2-level"),
-        pytest.param("rob: {by: someone, overall: low}\n", id="unknown-assessor"),
+        pytest.param("rob2: {response: {overall: unclear}}\n", id="not-a-rob-2-level"),
         pytest.param(
-            "rob: {by: seed, overall: low, domains: {randomisation: low}}\n",
-            id="some-domains-missing",
+            "rob2: {response: {overall: low, domains: {blinding: low}}}\n", id="not-a-rob-2-domain"
         ),
     ],
 )
-def test_a_malformed_rob_judgement_is_rejected(tmp_path: Path, rob: str) -> None:
+def test_a_malformed_rob_2_judgement_is_rejected(tmp_path: Path, rob: str) -> None:
     root = _write(tmp_path / "evidence", {**STUDIES, "S3": (STUDIES["S3"][0], rob)})
 
     with pytest.raises(EvidenceError):

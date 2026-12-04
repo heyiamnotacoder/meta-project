@@ -15,16 +15,8 @@ without usable data, each with one sentence for the reader:
     not_extractable: {<outcome>: <why>}     reported, but no numbers could be extracted
     unusable_design: {<outcome>: <why>}     e.g. a crossover trial without paired data
 
-and its RoB 2 judgement once it has one (ADR-0012):
-
-    rob:
-      by: seed | pipeline                  the Seed's own judgement, or the pipeline's
-      overall: low | some-concerns | high
-      domains: {randomisation: ..., deviations_from_intervention: ..., missing_outcome_data: ...,
-                outcome_measurement: ..., selection_of_reported_result: ...}
-                                           all five, or left out if the Seed gave only overall
-      pipeline_version: <version>          by: pipeline only, with
-      assessed_on: <YYYY-MM-DD>
+It may also record its `design`, where each Outcome's numbers came from (`sources`) and
+RoB 2 per Outcome (`rob2`).
 """
 
 import json
@@ -40,11 +32,14 @@ from meta_project.evidence._escalations import ESCALATIONS_DIR, read_escalations
 from meta_project.evidence._ledger import LEDGER_FILE, read_ledger
 from meta_project.evidence._types import (
     PURPOSES,
-    ROB_DOMAINS,
-    ROB_LEVELS,
+    REPUBLISH,
+    ROB2_DOMAINS,
+    ROB2_LEVELS,
     SOURCE_KINDS,
+    STUDY_DESIGNS,
     STUDY_REPORTS,
     ArmCount,
+    DataSource,
     Direction,
     Effects,
     EvidenceError,
@@ -56,13 +51,16 @@ from meta_project.evidence._types import (
     LivingMetaAnalysisDefinition,
     NoDataReason,
     Outcome,
-    PipelineAssessment,
     Purpose,
     ReportedWithoutData,
-    RobJudgement,
-    RobLevel,
+    Republish,
+    RoB2Judgement,
+    RoB2Level,
     SearchStrategy,
+    SeedMetaAnalysis,
+    SignOff,
     SourceKind,
+    StudyDesign,
     StudyReport,
     Treatment,
     UpdateNote,
@@ -225,6 +223,7 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         raise EvidenceError(f"reference treatment {reference!r} is not a Treatment")
     eligibility_rule = data.get("eligibility_rule")
     search = _parse_search(data["search"]) if "search" in data else None
+    seed = _parse_seed(data["seed"]) if "seed" in data else None
     if search is not None and not eligibility_rule:
         raise EvidenceError(
             "a Living Meta-analysis with a Search Strategy needs an eligibility_rule"
@@ -242,6 +241,7 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         search=search,
         style=cast(FrequentistStyle, style),
         purpose=cast(Purpose, _one_of(data.get("purpose", "live"), PURPOSES, "purpose")),
+        seed=seed,
     )
 
 
@@ -253,6 +253,30 @@ def _parse_search(data: dict[str, Any]) -> SearchStrategy:
     if not queries:
         raise EvidenceError("search.queries must name at least one source")
     return SearchStrategy(seed_last_search=seed_last_search, queries=queries)
+
+
+def _parse_seed(data: dict[str, Any]) -> SeedMetaAnalysis:
+    signed = data.get("data_signed_off")
+    return SeedMetaAnalysis(
+        citation=str(data["citation"]).strip(),
+        doi=str(data["doi"]),
+        pmid=str(data["pmid"]),
+        data=str(data["data"]),
+        last_search=_date(data["last_search"], "seed.last_search"),
+        republish=cast(
+            Republish,
+            _one_of(data["republish"], REPUBLISH, "seed.republish"),
+        ),
+        data_signed_off=None
+        if signed is None
+        else SignOff(by=str(signed["by"]), on=_date(signed["date"], "seed.data_signed_off.date")),
+    )
+
+
+def _date(value: object, field: str) -> date:
+    if not isinstance(value, date):
+        raise EvidenceError(f"{field} must be a date (YYYY-MM-DD)")
+    return value
 
 
 def _parse_study(
@@ -276,6 +300,20 @@ def _parse_study(
         outcomes[str(outcome_id)] = counts
     provenance = data.get("extraction")
     pmid = data.get("pmid")
+    design = data.get("design")
+    sources = {
+        str(o): DataSource(
+            file=str(src["file"]),
+            rows=tuple(int(r) for r in src["rows"]),
+            note=None if src.get("note") is None else str(src["note"]).strip(),
+        )
+        for o, src in (data.get("sources") or {}).items()
+    }
+    rob2 = {str(o): _parse_rob2(j) for o, j in (data.get("rob2") or {}).items()}
+    for key, by_outcome in (("sources", sources), ("rob2", rob2)):
+        unknown = set(by_outcome) - set(outcomes)
+        if unknown:
+            raise EvidenceError(f"{path}: {key} for Outcomes without data: {sorted(unknown)}")
     return IncludedStudy(
         id=str(data["id"]),
         label=str(data["label"]),
@@ -286,9 +324,13 @@ def _parse_study(
             StudyReport, _one_of(data.get("report", "journal_publication"), STUDY_REPORTS, "report")
         ),
         reported_without_data=_parse_without_data(data, outcomes, outcome_ids, path),
+        design=None
+        if design is None
+        else cast(StudyDesign, _one_of(design, STUDY_DESIGNS, "design")),
+        sources=sources,
+        rob2=rob2,
         doi=_optional(data.get("doi")),
         extraction=None if provenance is None else _parse_provenance(provenance),
-        rob=_parse_rob(data["rob"], path) if data.get("rob") is not None else None,
     )
 
 
@@ -296,32 +338,6 @@ def _registry_ids(value: object, path: Path) -> tuple[str, ...]:
     if not isinstance(value, list):
         raise EvidenceError(f"{path}: registry_ids must be a list")
     return tuple(str(i) for i in value)
-
-
-def _parse_rob(data: dict[str, Any], path: Path) -> RobJudgement:
-    by = _one_of(data["by"], ("seed", "pipeline"), f"{path}: rob.by")
-    domains = data.get("domains")
-    if domains is not None and set(domains) != set(ROB_DOMAINS):
-        raise EvidenceError(f"{path}: rob.domains must give all of {ROB_DOMAINS}, or be left out")
-    assessed_by: Literal["seed"] | PipelineAssessment = "seed"
-    if by == "pipeline":
-        version, assessed_on = data.get("pipeline_version"), data.get("assessed_on")
-        if not version or not isinstance(assessed_on, date):
-            raise EvidenceError(
-                f"{path}: a pipeline RoB judgement needs pipeline_version and assessed_on"
-            )
-        assessed_by = PipelineAssessment(pipeline_version=str(version), assessed_on=assessed_on)
-    return RobJudgement(
-        overall=_rob_level(data["overall"], path, "overall"),
-        domains=None
-        if domains is None
-        else {d: _rob_level(domains[d], path, d) for d in ROB_DOMAINS},
-        assessed_by=assessed_by,
-    )
-
-
-def _rob_level(value: object, path: Path, field: str) -> RobLevel:
-    return cast(RobLevel, _one_of(value, ROB_LEVELS, f"{path}: rob {field}"))
 
 
 def _parse_without_data(
@@ -343,6 +359,20 @@ def _parse_without_data(
     return without
 
 
+def _parse_rob2(data: dict[str, Any]) -> RoB2Judgement:
+    def level(value: object, field: str) -> RoB2Level:
+        return cast(RoB2Level, _one_of(value, ROB2_LEVELS, field))
+
+    return RoB2Judgement(
+        overall=level(data["overall"], "rob2.overall"),
+        domains={
+            _one_of(d, ROB2_DOMAINS, "rob2 domain"): level(v, f"rob2.{d}")
+            for d, v in (data.get("domains") or {}).items()
+        },
+        overall_derived=data.get("overall_derived") is True,
+    )
+
+
 def _parse_provenance(data: dict[str, Any]) -> ExtractionProvenance:
     extracted_on = data["extracted_on"]
     if not isinstance(extracted_on, date):
@@ -357,6 +387,20 @@ def _parse_provenance(data: dict[str, Any]) -> ExtractionProvenance:
     )
 
 
+def write_study(root: Path, living_meta_analysis_id: str, study: IncludedStudy) -> Path:
+    """Write one study file, replacing any file of the same study. The result is read back
+    and checked against the definition, so a malformed study is never left behind."""
+    folder = root / living_meta_analysis_id
+    definition = _parse_definition(_read_yaml(folder / DEFINITION_FILE))
+    path = folder / STUDIES_DIR / f"{study.id}.yaml"
+    data = _serialise_study(study)
+    if _parse_study(yaml.safe_load(yaml.safe_dump(data)), definition, path) != study:
+        raise EvidenceError(f"{path}: study does not survive a round trip")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _write_yaml(path, data)
+    return path
+
+
 def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
     data: dict[str, Any] = {"id": study.id, "label": study.label}
     for key, value in (("pmid", study.pmid), ("doi", study.doi)):
@@ -366,6 +410,8 @@ def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
         data["registry_ids"] = list(study.registry_ids)
     if study.report != "journal_publication":
         data["report"] = study.report
+    if study.design is not None:
+        data["design"] = study.design
     data["outcomes"] = {
         outcome_id: [{"treatment": a.treatment, "events": a.events, "total": a.total} for a in arms]
         for outcome_id, arms in study.outcomes.items()
@@ -375,6 +421,18 @@ def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
             o: r.detail for o, r in study.reported_without_data.items() if r.reason == reason
         }:
             data[key] = without
+    if study.sources:
+        data["sources"] = {
+            o: {"file": s.file, "rows": list(s.rows)} | ({"note": s.note} if s.note else {})
+            for o, s in study.sources.items()
+        }
+    if study.rob2:
+        data["rob2"] = {
+            o: {"overall": j.overall}
+            | ({"overall_derived": True} if j.overall_derived else {})
+            | {"domains": dict(j.domains)}
+            for o, j in study.rob2.items()
+        }
     if (provenance := study.extraction) is not None:
         data["extraction"] = {
             "record": provenance.record,

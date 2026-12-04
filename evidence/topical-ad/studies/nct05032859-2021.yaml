@@ -1,0 +1,13 @@
+id: nct05032859-2021
+label: NCT05032859 2021
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: 'Numbers could not be read: ''tapinarof 1% (row 499)'' left out: a percentage without a
+    denominator: ''46.4 (%)''; ''placebo/vehicle (row 499)'' left out: a percentage without a denominator:
+    ''18 (%)''.'
+  clinician-signs-binary: 'Numbers could not be read: ''tapinarof 1% (row 465)'' left out: a percentage
+    without a denominator: ''59.1 (%)''; ''placebo/vehicle (row 465)'' left out: empty.'
+  patient-symptoms-binary: 'Numbers could not be read: only subgroups reported (≥ 12 years old and baseline
+    PP-NRS score ≥ 4); summed; ''tapinarof 1% (row 460)'' left out: not a count: ''See narrative''; ''placebo/vehicle
+    (row 460)'' left out: empty.'

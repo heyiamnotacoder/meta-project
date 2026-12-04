@@ -13,6 +13,7 @@ from meta_project.evidence import EvidenceState, EvidenceStore, IncludedStudy, O
 from meta_project.reporting import (
     AnalysedLivingMetaAnalysis,
     OutcomeAnalysis,
+    StudyRob,
     UnpooledStudy,
     build_snapshot,
     write_snapshot,
@@ -21,10 +22,14 @@ from meta_project.reporting import (
 
 
 def build_site_data(evidence_root: Path, out_dir: Path) -> Path:
-    """Analyse every Living Meta-analysis in the store and write the current snapshot, and
-    publish each version already frozen in the store unchanged."""
+    """Analyse every Living Meta-analysis ready to publish and write the current snapshot,
+    and publish each version already frozen in the store unchanged."""
     store = EvidenceStore(evidence_root)
-    states = tuple(store.load(i) for i in store.living_meta_analysis_ids())
+    states = tuple(
+        state
+        for state in (store.load(i) for i in store.living_meta_analysis_ids())
+        if state.definition.ready_to_publish
+    )
     for state in states:
         lma_id = state.definition.id
         for note in state.update_notes:
@@ -68,7 +73,15 @@ def _analyse_outcome(
         outcome,
         network,
         fit,
-        certainty=() if fit is None else _rate_certainty(network, fit, model, pooled),
+        certainty=() if fit is None else _rate_certainty(network, fit, model, outcome, pooled),
+        risk_of_bias=tuple(
+            StudyRob(
+                study.id,
+                study.rob2.get(outcome.id),
+                None if study.extraction is None else study.extraction.pipeline_version,
+            )
+            for study in pooled
+        ),
         unpooled=(
             *(UnpooledStudy(n.study_id, n.reason) for n in engine_not_pooled),
             *(
@@ -91,6 +104,7 @@ def _rate_certainty(
     network: stats.BinaryNetwork,
     fit: stats.NetworkFit,
     model: stats.ModelSpec,
+    outcome: Outcome,
     studies: Sequence[IncludedStudy],
 ) -> tuple[certainty.ComparisonCertainty, ...]:
     """Rate every comparison of the fit from the studies it pooled and their RoB (ADR-0012)."""
@@ -101,7 +115,7 @@ def _rate_certainty(
     return certainty.rate_certainty(
         fit,
         stats.comparison_evidence(fitted, model.effects),
-        {s.id: s.rob.overall for s in studies if s.rob is not None},
+        {s.id: s.rob2[outcome.id].overall for s in studies if outcome.id in s.rob2},
     )
 
 
