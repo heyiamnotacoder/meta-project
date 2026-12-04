@@ -3,14 +3,13 @@ prompt set: bump `PROMPT_SET` so every Included Study still names what extracted
 
 from typing import Any
 
-from meta_project.evidence import LivingMetaAnalysisDefinition, ScreenedRecord
+from meta_project.evidence import STUDY_DESIGNS, LivingMetaAnalysisDefinition, ScreenedRecord
 from meta_project.llm import Effort
 from meta_project.retrieval import SourceText
 
 PROMPT_SET = "extraction-2"
 EFFORT: Effort = "high"
 NOT_IN_NETWORK = "not_in_network"
-DESIGN_KINDS = ("parallel", "crossover", "cluster")
 
 SYSTEM = """\
 You extract arm-level results of one randomised controlled trial for a living network \
@@ -39,10 +38,14 @@ arm in unmapped_arms.
 - `arm` is the arm's name as the source gives it. List every randomised arm, even two \
 that map to the same Treatment: they are combined later, by rule.
 - design: "parallel" when participants are randomised to one treatment each (any number \
-of arms); "crossover" when each participant receives the treatments in turn; "cluster" \
-when groups (wards, practices, schools) are randomised. For a cluster trial, give the \
-mean number of participants per cluster and the intra-cluster correlation (ICC) only if \
-the source states them, otherwise null. For other designs, both are null.
+of arms); "crossover" when each participant receives the treatments in turn; \
+"within-participant" when each participant's body sides (or eyes, or lesions) are \
+randomised to different treatments at the same time, a split-body trial, whose arms \
+count sides, not participants; "cluster" when groups (wards, practices, schools) are \
+randomised. For a cluster trial, give the mean number of participants per cluster (the \
+source's own, or participants divided by clusters when it gives both) and the \
+intra-cluster correlation (ICC) as a proportion between 0 and 1 (5% is 0.05) only if \
+the source states it; otherwise null. For other designs, both are null.
 - For a crossover trial, `arms` holds the data over all periods, and first_period_arms \
 the first period's data when the source reports it separately (otherwise null). Set \
 paired_estimate when the source reports a within-participant (paired) effect estimate \
@@ -101,7 +104,7 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
     design = {
         "type": "object",
         "properties": {
-            "kind": {"type": "string", "enum": list(DESIGN_KINDS)},
+            "kind": {"type": "string", "enum": list(STUDY_DESIGNS)},
             "mean_cluster_size": number_or_null,
             "icc": number_or_null,
         },

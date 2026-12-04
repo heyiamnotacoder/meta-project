@@ -15,6 +15,10 @@ from meta_project.evidence import ArmCount
 DEFAULT_ICC = 0.05
 """The intra-cluster correlation assumed when a cluster trial doesn't report its own."""
 
+DEFAULT_WITHIN_PARTICIPANT_ICC = 0.5
+"""The correlation assumed between a participant's two sides in a split-body trial, as in
+Cochrane Lax 2024, the Seed whose network has such trials."""
+
 
 @dataclass(frozen=True)
 class ReportedArm:
@@ -198,11 +202,26 @@ class _Analysable:
 def _apply_to_outcome(
     design: StudyDesign, reported: ReportedOutcome, default_icc: float
 ) -> _Analysable | _Unusable:
+    result = _apply_rule(design, reported, default_icc)
+    if isinstance(result, _Analysable) and not result.arms:
+        # No arm counts in the network, but an estimate: listed, not silently lost.
+        if reported.cluster_adjusted_estimate:
+            return _Unusable(
+                "The trial reports only a cluster-adjusted estimate, which can't be pooled yet."
+            )
+        if reported.paired_estimate:
+            return _Unusable("The trial reports only a paired estimate, which can't be pooled yet.")
+    return result
+
+
+def _apply_rule(
+    design: StudyDesign, reported: ReportedOutcome, default_icc: float
+) -> _Analysable | _Unusable:
     match design:
         case ParallelDesign():
             return _combine_arms(reported.arms)
         case CrossoverDesign():
-            if reported.first_period_arms is None:
+            if not reported.first_period_arms:
                 return _Unusable(
                     "Crossover trial reports only a paired estimate, which can't be "
                     "pooled yet, and no first-period data."

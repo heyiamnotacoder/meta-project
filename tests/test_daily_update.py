@@ -490,6 +490,15 @@ def test_design_rules_turn_reported_arms_into_data_that_counts_no_patient_twice(
     ]
     assert arms("CROSS-1", "responder") == [("placebo", 5, 30), ("alfadrug", 14, 30)]
     assert arms("CLUSTER-1", "responder") == [("placebo", 10, 100), ("betadrug", 21, 105)]
+    # No patient counted twice: each study analyses at most the participants it randomised.
+    randomised = {"MULTI-1": 550, "CROSS-1": 60, "CLUSTER-1": 410}
+    for label, participants in randomised.items():
+        assert sum(total for _, _, total in arms(label, "responder")) <= participants
+    # What a rule did is kept with the study, through the evidence store.
+    cluster_provenance = new["CLUSTER-1"].extraction
+    assert cluster_provenance is not None
+    assert "design effect 2 (assumed ICC 0.05)" in cluster_provenance.notes["responder"]
+    assert new["CLUSTER-1"].design == "cluster"
 
     # The crossover's sae has only a paired estimate: included, listed, never pooled, and
     # not an Escalation (NoIssues fails the test on any issue).

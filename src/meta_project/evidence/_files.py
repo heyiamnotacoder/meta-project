@@ -380,6 +380,7 @@ def _parse_provenance(data: dict[str, Any]) -> ExtractionProvenance:
         extracted_on=extracted_on,
         pipeline_version=str(data["pipeline_version"]),
         model=str(data["model"]),
+        notes={str(o): str(note) for o, note in (data.get("notes") or {}).items()},
     )
 
 
@@ -437,7 +438,7 @@ def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
             "extracted_on": provenance.extracted_on,
             "pipeline_version": provenance.pipeline_version,
             "model": provenance.model,
-        }
+        } | ({"notes": dict(provenance.notes)} if provenance.notes else {})
     return data
 
 

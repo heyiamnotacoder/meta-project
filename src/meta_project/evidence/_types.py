@@ -190,6 +190,9 @@ class ExtractionProvenance:
     pipeline_version: str
     model: str
     """The model that actually answered, as the API reported it."""
+    notes: Mapping[str, str] = field(default_factory=dict)
+    """How a design rule changed an Outcome's numbers from what the source reports, keyed
+    by Outcome id, such as the design effect and the ICC it assumed (ADR-0006)."""
 
 
 @dataclass(frozen=True)

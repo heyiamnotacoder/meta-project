@@ -6,21 +6,26 @@ from datetime import date
 from typing import Any
 
 from meta_project.evidence import (
+    STUDY_DESIGNS,
     ExtractionProvenance,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
     ReportedWithoutData,
     ScreenedRecord,
 )
+from meta_project.evidence import StudyDesign as DesignKind
 from meta_project.extraction import _prompts
 from meta_project.extraction._design_rules import (
+    DEFAULT_WITHIN_PARTICIPANT_ICC,
     ClusterDesign,
     CrossoverDesign,
     ParallelDesign,
     ReportedArm,
     ReportedOutcome,
     StudyDesign,
+    WithinParticipantDesign,
     apply_design_rules,
+    describe,
 )
 from meta_project.llm import LlmClient, LlmError, LlmRequest
 from meta_project.retrieval import SourceText
@@ -83,7 +88,8 @@ def extract(
         parsed = None if raw is None else _reported_outcome(raw, treatment_ids)
         if parsed is not None:
             reported[outcome.id] = parsed
-    applied = apply_design_rules(_design(data.get("design"), record.id), reported)
+    kind, design = _design(data.get("design"), record.id)
+    applied = apply_design_rules(design, reported)
     label = data.get("study_label")
     unmapped = data.get("unmapped_arms")
     return Extraction(
@@ -99,6 +105,7 @@ def extract(
             doi=record.doi,
             registry_ids=record.registry_ids,
             report="registry_result" if record.kind == "registry_result" else "journal_publication",
+            design=kind,
             extraction=ExtractionProvenance(
                 record=record.id,
                 source_kind=source.kind,
@@ -106,31 +113,40 @@ def extract(
                 extracted_on=today,
                 pipeline_version=version.label,
                 model=reply.model,
+                notes={
+                    outcome_id: _sentence("; ".join(describe(a) for a in adjustments))
+                    for outcome_id, adjustments in applied.adjustments.items()
+                },
             ),
         ),
         unmapped_arms=tuple(str(a) for a in unmapped) if isinstance(unmapped, list) else (),
     )
 
 
-def _design(raw: object, record_id: str) -> StudyDesign:
-    """The study's design, or `LlmError`: without it no design rule can be applied."""
+def _design(raw: object, record_id: str) -> tuple[DesignKind, StudyDesign]:
+    """The study's design, or `LlmError`: without it no design rule can be applied.
+
+    A cluster size or ICC outside its range (an ICC of 5 meant as 5%) counts as not
+    reported, so the rule falls back as it would for a trial that left it out."""
     kind = _get(raw, "kind")
-    try:
-        match kind:
-            case "parallel":
-                return ParallelDesign()
-            case "crossover":
-                return CrossoverDesign()
-            case "cluster":
-                return ClusterDesign(
-                    mean_cluster_size=_number(_get(raw, "mean_cluster_size")),
-                    icc=_number(_get(raw, "icc")),
-                )
-    except ValueError as error:
-        raise LlmError(
-            f"{record_id}: the extraction gives an impossible design ({error})"
-        ) from error
-    raise LlmError(f"{record_id}: the extraction gives no known design ({kind!r})")
+    match kind:
+        case "parallel":
+            return kind, ParallelDesign()
+        case "crossover":
+            return kind, CrossoverDesign()
+        case "within-participant":
+            return kind, WithinParticipantDesign(icc=DEFAULT_WITHIN_PARTICIPANT_ICC)
+        case "cluster":
+            size = _number(_get(raw, "mean_cluster_size"))
+            icc = _number(_get(raw, "icc"))
+            return kind, ClusterDesign(
+                mean_cluster_size=size if size is not None and size >= 1 else None,
+                icc=icc if icc is not None and 0 <= icc <= 1 else None,
+            )
+    raise LlmError(
+        f"{record_id}: the extraction gives no known design ({kind!r}, not one of "
+        f"{', '.join(STUDY_DESIGNS)})"
+    )
 
 
 def _reported_outcome(raw: object, treatment_ids: set[str]) -> ReportedOutcome | None:
@@ -158,20 +174,34 @@ def _reported_arms(raw_arms: object, treatment_ids: set[str]) -> tuple[ReportedA
     arms: list[ReportedArm] = []
     for raw in raw_arms:
         treatment, events, total = _get(raw, "treatment"), _get(raw, "events"), _get(raw, "total")
-        if not (isinstance(events, int) and isinstance(total, int)) or total == 0:
-            return None
+        in_network = treatment in treatment_ids
         try:
+            if not (isinstance(events, int) and isinstance(total, int)) or total == 0:
+                raise ValueError("counts are not whole numbers of participants")
             arms.append(
                 ReportedArm(
-                    label=str(_get(raw, "arm") or treatment),
-                    treatment=treatment if treatment in treatment_ids else None,
+                    label=_arm_label(raw, treatment),
+                    treatment=treatment if in_network else None,
                     events=events,
                     total=total,
                 )
             )
         except ValueError:
-            return None
+            if in_network:
+                return None
+            # An arm outside the network is never analysed: its numbers cost nothing.
     return tuple(arms)
+
+
+def _arm_label(raw: object, treatment: object) -> str:
+    for name in (_get(raw, "arm"), treatment):
+        if isinstance(name, str) and name.strip():
+            return name.strip()
+    return "unnamed arm"
+
+
+def _sentence(text: str) -> str:
+    return f"{text[:1].upper()}{text[1:]}."
 
 
 def _number(value: object) -> float | None:
