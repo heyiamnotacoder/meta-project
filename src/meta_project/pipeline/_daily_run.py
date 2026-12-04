@@ -1,7 +1,8 @@
 """One daily run of one Living Meta-analysis: the Maintainer's decisions first, then the
-search and screening, then the retraction check, then issues for any new Escalation.
-A failing search skips the retraction check until the next run, which catches up: a
-notice, once published, stays linked to its article."""
+search and screening, then the retraction check, then issues for any new Escalation, then
+the inclusion of every eligible record as one dated version (ADR-0011). A failing search
+skips the retraction check until the next run, which catches up: a notice, once
+published, stays linked to its article."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -13,6 +14,8 @@ from meta_project.issues import IssueTracker
 from meta_project.llm import LlmClient
 from meta_project.pipeline._daily_search import daily_search
 from meta_project.pipeline._escalate import check_publication_notices, open_issues, record_decisions
+from meta_project.pipeline._include import include_eligible
+from meta_project.retrieval import Retriever
 
 
 @dataclass(frozen=True)
@@ -23,6 +26,11 @@ class DailyRun:
     """Escalations the Maintainer resolved since the last run; they apply from this run.
     The Update Note reports them as resolved by a human (#12)."""
     screened: int
+    """Records the search found and screened today."""
+    version: str | None
+    """The version this run published, or None when no study was included."""
+    waiting: Mapping[str, str]
+    """Eligible records left waiting, by record id, with why: the next run tries again."""
 
 
 def daily_run(
@@ -33,6 +41,7 @@ def daily_run(
     llm: LlmClient,
     tracker: IssueTracker,
     notices: search.NoticeSource,
+    retriever: Retriever,
 ) -> DailyRun:
     resolved = record_decisions(store, living_meta_analysis_id, tracker, today)
     try:
@@ -42,4 +51,5 @@ def daily_run(
         open_issues(store, living_meta_analysis_id, tracker)
     check_publication_notices(store, living_meta_analysis_id, notices, today)
     open_issues(store, living_meta_analysis_id, tracker)
-    return DailyRun(resolved=resolved, screened=screened)
+    version, waiting = include_eligible(store, living_meta_analysis_id, today, retriever, llm)
+    return DailyRun(resolved=resolved, screened=screened, version=version, waiting=waiting)

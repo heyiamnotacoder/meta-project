@@ -21,13 +21,16 @@ from meta_project.llm import (
     SpendLog,
     Usage,
 )
-from meta_project.pipeline import run_daily_search
+from meta_project.pipeline import run_daily_update
+from meta_project.retrieval import Retriever
 from meta_project.search import Record, SearchWindow, SourceError
 
 SECOND_LMA = "test-lma-2"
 """Sorts after `LMA`, so it is run second."""
 DECEMBER_3RD = datetime(2026, 12, 3, 5, tzinfo=UTC)
 CAP_ISSUE = "LLM spending cap reached for 2026-12"
+NO_SOURCES = Retriever([])
+"""Eligible records wait for source text, so these runs only search and screen."""
 
 
 @dataclass
@@ -99,10 +102,11 @@ def test_reaching_the_cap_stops_the_whole_run_before_the_call_and_opens_one_issu
     pubmed = FakeSource([_record("1", date(2026, 11, 20)), _record("2", date(2026, 11, 21))])
     issues = FakeIssues()
 
-    report = run_daily_search(
+    report = run_daily_update(
         store,
         DECEMBER_3RD.date(),
         sources={"pubmed": pubmed},
+        retriever=NO_SOURCES,
         llm=llm,
         issues=issues,
         notices=pubmed,
@@ -122,10 +126,11 @@ def test_a_failure_before_the_cap_stop_is_still_reported(tmp_path: Path) -> None
     pubmed = FlakyPubMed([_record("1", date(2026, 11, 20))], failures=1)
     issues = FakeIssues()
 
-    run_daily_search(
+    run_daily_update(
         store,
         DECEMBER_3RD.date(),
         sources={"pubmed": pubmed},
+        retriever=NO_SOURCES,
         llm=_capped(PricedLlm(), tmp_path, already_spent="49.90"),
         issues=issues,
         notices=pubmed,
@@ -143,10 +148,11 @@ def test_a_failing_source_opens_one_issue_and_the_next_run_covers_the_missed_day
     pubmed = FlakyPubMed([missed], failures=2)
     issues = FakeIssues()
 
-    failed_day = run_daily_search(
+    failed_day = run_daily_update(
         store,
         date(2026, 12, 2),
         sources={"pubmed": pubmed},
+        retriever=NO_SOURCES,
         llm=FakeLlm(),
         issues=issues,
         notices=pubmed,
@@ -158,10 +164,11 @@ def test_a_failing_source_opens_one_issue_and_the_next_run_covers_the_missed_day
     assert "PubMed answered 503" in issues.opened[0].body
     assert len(failed_day.issues) == 1
 
-    next_day = run_daily_search(
+    next_day = run_daily_update(
         store,
         date(2026, 12, 3),
         sources={"pubmed": pubmed},
+        retriever=NO_SOURCES,
         llm=FakeLlm(),
         issues=issues,
         notices=pubmed,

@@ -32,7 +32,7 @@ export function OutcomeSection({ outcome, headingId }: { outcome: Outcome; headi
             effectMeasure={outcome.effectMeasure}
             interval={outcome.interval}
           />
-          <CertaintyTable certainty={outcome.certainty} name={name} outcomeName={outcome.name} />
+          <CertaintyTable certainty={outcome.certainty ?? []} name={name} outcomeName={outcome.name} />
         </>
       )}
       <NotPooledStudies studies={outcome.notPooled} outcomeName={outcome.name} />

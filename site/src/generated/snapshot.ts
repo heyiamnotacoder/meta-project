@@ -28,6 +28,11 @@ export interface LivingMetaAnalysis {
    */
   studies: IncludedStudy[];
   screening?: Screening;
+  /**
+   * Update Notes, newest first: one for each published version up to this one.
+   */
+  updates: UpdateNote[];
+  version?: Version;
 }
 /**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
@@ -68,9 +73,9 @@ export interface Outcome {
    */
   notPooled: NotPooledStudy[];
   /**
-   * Each comparison of the pooled network once (the later Treatment vs the earlier, reference first), rated by fixed CINeMA rules (ADR-0012). Empty while nothing is estimated.
+   * Each comparison of the pooled network once (the later Treatment vs the earlier, reference first), rated by fixed CINeMA rules (ADR-0012). Empty while nothing is estimated. Optional so that versions frozen before certainty was shown stay valid (ADR-0011); the pipeline always writes it.
    */
-  certainty: ComparisonCertainty[];
+  certainty?: ComparisonCertainty[];
 }
 /**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
@@ -253,9 +258,9 @@ export interface IncludedStudy {
   report: "journal_publication" | "registry_result";
   registryIds: string[];
   /**
-   * The study's RoB 2 judgement, or null until it has been assessed.
+   * The study's RoB 2 judgement, or null until it has been assessed. Optional so that versions frozen before RoB was shown stay valid (ADR-0011); the pipeline always writes it.
    */
-  rob: RobJudgement | null;
+  rob?: RobJudgement | null;
 }
 /**
  * RoB 2. A Seed study keeps the Seed's own judgement; a study the pipeline included was judged by the Pipeline Version named.
@@ -341,4 +346,34 @@ export interface ExclusionReason {
     | "excluded_by_maintainer";
   label: string;
   count: number;
+}
+/**
+ * What one update changed. The facts are written by code from the difference between versions; the prose may state only those facts.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "UpdateNote".
+ */
+export interface UpdateNote {
+  version: string;
+  date: string;
+  facts: string[];
+  prose: string;
+  /**
+   * The model that wrote the prose, or "code" when the model's prose was not used.
+   */
+  proseBy: string;
+  pipelineVersion: string;
+}
+/**
+ * Present only in a frozen, dated version (ADR-0011), never in the current snapshot.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "Version".
+ */
+export interface Version {
+  /**
+   * The version's id and the last part of its URL: its date, with -2, -3... for a later update the same day.
+   */
+  id: string;
+  date: string;
 }

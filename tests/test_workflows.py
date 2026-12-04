@@ -26,4 +26,4 @@ def test_every_workflow_that_can_push_waits_for_the_one_before_it() -> None:
                 "group": "evidence-store",
                 "cancel-in-progress": False,
             }, f"{path.name} can push but doesn't wait for other runs"
-    assert "daily-search.yml" in pushing
+    assert "daily-update.yml" in pushing

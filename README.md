@@ -7,12 +7,12 @@ A website of living network meta-analyses, kept current automatically. See issue
 | Path | What it is |
 | --- | --- |
 | `evidence/` | The evidence store (ADR-0001, ADR-0004). Only `meta_project.evidence` reads or writes it. |
-| `src/meta_project/` | Python pipeline modules (ADR-0003): `search`, `screening`, `evidence`, `stats`, `reporting`, `llm` (the only door to the models, and home of the spending cap), `issues` (raises `ready-for-human` GitHub Issues), and the `pipeline` orchestrator. |
+| `src/meta_project/` | Python pipeline modules (ADR-0003): `search`, `screening`, `retrieval`, `extraction`, `evidence`, `stats`, `reporting`, `llm` (the only door to the models, and home of the spending cap), `issues` (raises `ready-for-human` GitHub Issues), and the `pipeline` orchestrator. |
 | `llm-spend/` | Monthly LLM spend logs, one line per call, checked against the spending cap (ADR-0006). Written by the daily run. |
 | `schema/snapshot.schema.json` | The JSON contract between the pipeline and the site. |
 | `site/` | Vite + React + TypeScript static site. Its types are generated from the schema. |
 | `tests/` | Python tests at Seam 1 (a daily update with fake search, LLM and clock), Seam 2 (NMA engines vs R reference outputs) and Seam 3 (the snapshot contract). |
-| `.github/workflows/daily-search.yml` | The scheduled daily search and screening. One commit per Living Meta-analysis that changed, plus one for the spend log. |
+| `.github/workflows/daily-update.yml` | The scheduled daily update: search, screening, then inclusion as a dated version. One commit per Living Meta-analysis that changed (`scripts/commit-evidence.sh`), plus one for the spend log. |
 
 ## Develop
 
@@ -29,9 +29,11 @@ uv run meta-project --evidence evidence build-site --out site/public/data
 cd site && npm ci && npm run dev
 ```
 
-## Daily search
+## Daily update
 
-`uv run meta-project daily-search` searches and screens every Living Meta-analysis whose `living-meta-analysis.yaml` has a `search` block and an `eligibility_rule`, and appends what it screened to that folder's `screening-ledger.jsonl` (ADR-0005). The `search.queries` block holds one query per source: `pubmed` (E-utilities syntax), `europepmc` (Europe PMC search syntax) and `clinicaltrials.gov` (API v2 `query.term`, Essie syntax; only studies with posted results are searched). Duplicates across the three are dropped by DOI, PMID and registry ID, and preprints are rejected by rule (ADR-0007). The scheduled workflow runs it every day at 05:17 UTC. It needs the repository secret `ANTHROPIC_API_KEY` once a Living Meta-analysis has a Search Strategy; `NCBI_API_KEY` is optional and raises PubMed's rate limit. Until then the run finds nothing to search and commits nothing. The first search after a Seed is a long backlog; it is searched in 30-day windows, oldest first, at most 500 records a run, so it is worked through over several days.
+`uv run meta-project daily-update` searches and screens every Living Meta-analysis whose `living-meta-analysis.yaml` has a `search` block and an `eligibility_rule`, and appends what it screened to that folder's `screening-ledger.jsonl` (ADR-0005). The `search.queries` block holds one query per source: `pubmed` (E-utilities syntax), `europepmc` (Europe PMC search syntax) and `clinicaltrials.gov` (API v2 `query.term`, Essie syntax; only studies with posted results are searched). Duplicates across the three are dropped by DOI, PMID and registry ID, and preprints are rejected by rule (ADR-0007). The scheduled workflow runs it every day at 05:17 UTC. It needs the repository secret `ANTHROPIC_API_KEY` once a Living Meta-analysis has a Search Strategy; `NCBI_API_KEY` is optional and raises PubMed's rate limit. Until then the run finds nothing to search and commits nothing. The first search after a Seed is a long backlog; it is searched in 30-day windows, oldest first, at most 500 records a run, so it is worked through over several days.
+
+Then every eligible record not yet included is retrieved (ClinicalTrials.gov posted results first, then the PubMed abstract), Opus extracts its arm-level data for the Outcomes it reports, and each affected Outcome is re-fitted. The update gets an Update Note (facts from code; prose by Opus that may state only numbers in those facts) and a frozen, dated version, all written in one call into the Living Meta-analysis's folder, so each update is one commit (ADR-0011). Every version stays on the site at `#/<id>/<version>`. A record with no source text, a failing source, no usable extraction, or a clash with an Included Study waits for the next run.
 
 LLM calls are capped at $50 a month (ADR-0006); set the repository variable `LLM_MONTHLY_CAP_USD` to change it. A call that could take the month over the cap is never made: the run stops and opens one `ready-for-human` issue. Any other failure (a search source or the API down, a crash) also opens one issue, "Daily run failed", and the next successful run catches up on the missed days. An issue that is still open gets a comment instead of a duplicate. Run by hand without `GITHUB_REPOSITORY` and `GITHUB_TOKEN` set, those issues are printed instead. Runs never overlap: every workflow that pushes shares the `evidence-store` concurrency group.
 
