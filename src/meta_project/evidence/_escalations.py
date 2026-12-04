@@ -13,10 +13,12 @@ import yaml
 from meta_project.evidence._types import (
     ESCALATION_TRIGGERS,
     HUMAN_DECISIONS,
+    ArmCount,
     Escalation,
     EscalationTrigger,
     EvidenceError,
     HumanDecision,
+    OutcomeMismatch,
     Resolution,
 )
 
@@ -60,23 +62,39 @@ def _write(folder: Path, escalation: Escalation) -> None:
 
 def _serialise(escalation: Escalation) -> dict[str, Any]:
     resolution = escalation.resolution
-    return {
+    data: dict[str, Any] = {
         "trigger": escalation.trigger,
         "subject": escalation.subject,
         "subject_title": escalation.subject_title,
         "raised_on": escalation.raised_on.isoformat(),
         "evidence_seen": escalation.evidence_seen,
-        "issue": escalation.issue,
-        "resolution": None
+    }
+    if escalation.mismatches:
+        data["mismatches"] = [
+            {
+                "outcome": m.outcome,
+                "reported_as": m.reported_as,
+                "why": m.why,
+                "arms": [
+                    {"treatment": a.treatment, "events": a.events, "total": a.total} for a in m.arms
+                ],
+            }
+            for m in escalation.mismatches
+        ]
+    data["issue"] = escalation.issue
+    data["resolution"] = (
+        None
         if resolution is None
         else {
             "decision": resolution.decision,
+            **({} if resolution.target is None else {"target": resolution.target}),
             "decided_by": resolution.decided_by,
             "decided_on": resolution.decided_on.isoformat(),
             "source": resolution.source,
             "recorded_on": resolution.recorded_on.isoformat(),
-        },
-    }
+        }
+    )
+    return data
 
 
 def _parse(data: dict[str, Any]) -> Escalation:
@@ -88,15 +106,29 @@ def _parse(data: dict[str, Any]) -> Escalation:
         subject_title=str(data["subject_title"]),
         raised_on=_date(data["raised_on"]),
         evidence_seen=str(data["evidence_seen"]),
+        mismatches=tuple(_mismatch(m) for m in data.get("mismatches") or ()),
         issue=None if issue is None else int(issue),
         resolution=None
         if resolution is None
         else Resolution(
             decision=cast(HumanDecision, _one_of(resolution["decision"], HUMAN_DECISIONS)),
+            target=None if resolution.get("target") is None else str(resolution["target"]),
             decided_by=str(resolution["decided_by"]),
             decided_on=_date(resolution["decided_on"]),
             source=str(resolution["source"]),
             recorded_on=_date(resolution["recorded_on"]),
+        ),
+    )
+
+
+def _mismatch(data: dict[str, Any]) -> OutcomeMismatch:
+    return OutcomeMismatch(
+        outcome=str(data["outcome"]),
+        reported_as=str(data["reported_as"]),
+        why=str(data["why"]),
+        arms=tuple(
+            ArmCount(treatment=str(a["treatment"]), events=int(a["events"]), total=int(a["total"]))
+            for a in data["arms"]
         ),
     )
 

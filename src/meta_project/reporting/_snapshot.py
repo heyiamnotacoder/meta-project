@@ -10,6 +10,7 @@ from typing import Any, Literal, NotRequired, TypedDict
 import jsonschema
 
 from meta_project.evidence import (
+    Escalation,
     EligibilityDecision,
     IncludedStudy,
     LedgerEntry,
@@ -87,6 +88,8 @@ class AnalysedLivingMetaAnalysis:
     screening_decisions: Mapping[str, EligibilityDecision] = field(default_factory=dict)
     """Each screened record's eligibility as it now stands, where an Escalation changed it
     (`EvidenceState.decision_for`). Records not listed keep their ledger decision."""
+    escalations: tuple[Escalation, ...] = ()
+    """Every Escalation raised, open or resolved, so an Update Note can say who decided."""
 
 
 def build_snapshot(analyses: tuple[AnalysedLivingMetaAnalysis, ...]) -> Snapshot:

@@ -6,7 +6,7 @@ how to answer, so the Maintainer can decide without redoing the investigation.
 
 from dataclasses import dataclass
 
-from meta_project.escalations._decide import COMMANDS
+from meta_project.escalations._decide import COMMANDS, can_map
 from meta_project.evidence import Escalation, EscalationTrigger, EvidenceState, HumanDecision
 from meta_project.issues import Issue
 
@@ -21,7 +21,7 @@ class TriggerText:
     question: str
     """The decision needed."""
     meanings: dict[HumanDecision, str]
-    """What each decision does to the subject."""
+    """What each decision the trigger takes does to the subject."""
 
 
 KEEP_OR_DROP: dict[HumanDecision, str] = {
@@ -59,6 +59,20 @@ TEXTS: dict[EscalationTrigger, TriggerText] = {
         question="Should this study stay in the analysis despite the expression of concern?",
         meanings=KEEP_OR_DROP,
     ),
+    "outcome_mismatch": TriggerText(
+        label="Outcome definition mismatch",
+        question=(
+            "Does this data belong in the Outcome it was found for, in another Outcome, or in none?"
+        ),
+        meanings={
+            "include": "it matches the Outcome it was found for; it is pooled there",
+            "map": "it belongs in the Outcome you name instead; it is pooled there",
+            "exclude": (
+                "it matches no Outcome; it is left out, and the study enters only the "
+                "Outcomes it reports as defined"
+            ),
+        },
+    ),
 }
 
 
@@ -88,7 +102,7 @@ def issue_for(escalation: Escalation, state: EvidenceState) -> Issue:
         "**To decide,** comment with one of these on a line of its own "
         "(add a note on other lines if you like):",
         "",
-        *(f"- `{command}`: {text.meanings[decision]}" for command, decision in COMMANDS.items()),
+        *_commands(escalation, state),
         "",
         "The next daily run records your decision, applies it and closes this issue.",
         "",
@@ -98,6 +112,20 @@ def issue_for(escalation: Escalation, state: EvidenceState) -> Issue:
         title=f"Escalation ({definition.id}): {text.label}: {title} [{escalation.subject}]",
         body="\n".join(lines),
     )
+
+
+def _commands(escalation: Escalation, state: EvidenceState) -> list[str]:
+    meanings = TEXTS[escalation.trigger].meanings
+    lines = []
+    for command, decision in COMMANDS.items():
+        if decision not in meanings or (decision == "map" and not can_map(escalation)):
+            continue
+        if decision == "map":
+            outcomes = ", ".join(f"`{o.id}` ({o.name})" for o in state.definition.outcomes)
+            lines.append(f"- `{command} <Outcome id>`: {meanings[decision]}; one of {outcomes}")
+        else:
+            lines.append(f"- `{command}`: {meanings[decision]}")
+    return lines
 
 
 def _identifiers(escalation: Escalation, state: EvidenceState) -> list[str]:

@@ -7,7 +7,7 @@ from meta_project.evidence import LivingMetaAnalysisDefinition, ScreenedRecord
 from meta_project.llm import Effort
 from meta_project.retrieval import SourceText
 
-PROMPT_SET = "extraction-2"
+PROMPT_SET = "extraction-3"
 EFFORT: Effort = "high"
 NOT_IN_NETWORK = "not_in_network"
 NEW_TREATMENT = "new_treatment"
@@ -37,6 +37,11 @@ sentence saying what the source gives instead. Leave out Outcomes the source doe
 report at all.
 - Use the primary timepoint of the Outcome as the trial defines it, and the analysis of \
 all randomised participants when the source gives more than one.
+- When the source's measure differs from the Outcome's definition above (for example \
+another threshold, scale, timepoint or event), put its numbers in outcome_mismatches \
+instead of outcomes, under the Outcome it is closest to, with what the source reports in \
+reported_as and one sentence on the difference in why. A person decides where they go. \
+Never give the same Outcome in both lists.
 - Map each arm to the Treatment it matches at the same level of detail as the list (for \
 example drug and dose). Leave new_treatment_name empty for those arms.
 - An arm whose drug meets the eligibility rule but is not in the list is a new \
@@ -95,15 +100,33 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
         "required": ["outcome", "why"],
         "additionalProperties": False,
     }
+    mismatch = {
+        "type": "object",
+        "properties": {
+            "outcome": {"type": "string", "enum": [o.id for o in definition.outcomes]},
+            "reported_as": {"type": "string"},
+            "why": {"type": "string"},
+            "arms": {"type": "array", "items": arm},
+        },
+        "required": ["outcome", "reported_as", "why", "arms"],
+        "additionalProperties": False,
+    }
     return {
         "type": "object",
         "properties": {
             "study_label": {"type": "string"},
             "outcomes": {"type": "array", "items": outcome},
+            "outcome_mismatches": {"type": "array", "items": mismatch},
             "reported_without_numbers": {"type": "array", "items": without_numbers},
             "unmapped_arms": {"type": "array", "items": {"type": "string"}},
         },
-        "required": ["study_label", "outcomes", "reported_without_numbers", "unmapped_arms"],
+        "required": [
+            "study_label",
+            "outcomes",
+            "outcome_mismatches",
+            "reported_without_numbers",
+            "unmapped_arms",
+        ],
         "additionalProperties": False,
     }
 

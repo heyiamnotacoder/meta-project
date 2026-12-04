@@ -12,6 +12,7 @@ from meta_project.evidence import (
     ExtractionProvenance,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
+    OutcomeMismatch,
     ReportedWithoutData,
     ScreenedRecord,
     Treatment,
@@ -45,6 +46,9 @@ class Extraction:
     use. The caller adds them to the network with the study (ADR-0012)."""
     unmapped_arms: tuple[str, ...]
     """Arms on drugs that don't meet the eligibility rule, as the source names them."""
+    mismatches: tuple[OutcomeMismatch, ...] = ()
+    """Data the source may define differently from the Outcome it is closest to. It is
+    not in `study`: only the Maintainer can say where it goes (an Escalation, #17)."""
 
 
 def extract(
@@ -60,8 +64,9 @@ def extract(
     reports without usable numbers are recorded as "reported, data not extractable". An
     arm on an eligible drug new to the network gets a new Treatment, named by the model at
     the network's level of detail; one whose name matches a Treatment already there maps
-    to it. Raises `LlmError` when the model declines or gives no usable answer, so nothing
-    is included from it.
+    to it. Data the model flags as defined differently from its Outcome is kept apart, on
+    the Network's own Treatments only. Raises `LlmError` when the model declines or gives
+    no usable answer, so nothing is included from it.
     """
     version = PIPELINE_VERSION
     reply = llm.complete_json(
@@ -114,7 +119,34 @@ def extract(
         ),
         new_treatments=treatments.used_new(outcomes),
         unmapped_arms=tuple(str(a) for a in unmapped) if isinstance(unmapped, list) else (),
+        mismatches=_mismatches(data.get("outcome_mismatches"), definition, outcomes),
     )
+
+
+def _mismatches(
+    raw: object,
+    definition: LivingMetaAnalysisDefinition,
+    with_data: Mapping[str, tuple[ArmCount, ...]],
+) -> tuple[OutcomeMismatch, ...]:
+    """The analysable flagged data, one per Outcome, on Treatments already in the network.
+
+    An Outcome that already has data as defined keeps it, and its flag is dropped."""
+    outcome_ids = {o.id for o in definition.outcomes}
+    existing = {t.id for t in definition.treatments}
+    found: dict[str, OutcomeMismatch] = {}
+    for item in raw if isinstance(raw, list) else ():
+        outcome, reported_as, why = (_get(item, k) for k in ("outcome", "reported_as", "why"))
+        if outcome not in outcome_ids or outcome in with_data or outcome in found:
+            continue
+        raw_arms = _get(item, "arms")
+        in_network = [a for a in raw_arms if _get(a, "treatment") in existing] if isinstance(
+            raw_arms, list
+        ) else []
+        arms = _arm_counts(in_network, _TreatmentMap(definition.treatments))
+        if arms is None or not isinstance(reported_as, str) or not isinstance(why, str):
+            continue
+        found[str(outcome)] = OutcomeMismatch(str(outcome), reported_as.strip(), why.strip(), arms)
+    return tuple(found.values())
 
 
 class _TreatmentMap:

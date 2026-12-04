@@ -9,6 +9,7 @@ from meta_project.evidence import (
     EvidenceState,
     IncludedStudy,
     LedgerEntry,
+    OutcomeMismatch,
     ScreenedRecord,
 )
 from meta_project.search import NoticeKind, PublicationNotice
@@ -104,6 +105,36 @@ def from_notices(
         for (study_id, kind), kind_notices in found.items()
     ]
     return _new(raised, state)
+
+
+def from_extraction(
+    record: ScreenedRecord,
+    mismatches: Sequence[OutcomeMismatch],
+    state: EvidenceState,
+    today: date,
+) -> tuple[Escalation, ...]:
+    """An Outcome definition mismatch: extraction found data that the source may define
+    differently from the Outcome it is closest to. Raised once per record, so a record
+    the Maintainer has decided on goes ahead with their decision instead."""
+    if not mismatches:
+        return ()
+    definition = state.definition
+    names = {t.id: t.name for t in definition.treatments}
+    outcomes = {o.id: o.name for o in definition.outcomes}
+    seen = " ".join(
+        f"{outcomes[m.outcome]} (`{m.outcome}`): the source reports {m.reported_as}. {m.why} "
+        f"Arms: {', '.join(f'{names[a.treatment]} {a.events}/{a.total}' for a in m.arms)}."
+        for m in mismatches
+    )
+    raised = Escalation(
+        trigger="outcome_mismatch",
+        subject=record.id,
+        subject_title=record.title,
+        raised_on=today,
+        evidence_seen=f"Extraction found data that may not match an Outcome's definition. {seen}",
+        mismatches=tuple(mismatches),
+    )
+    return _new([raised], state)
 
 
 def _new(raised: Iterable[Escalation], state: EvidenceState) -> tuple[Escalation, ...]:

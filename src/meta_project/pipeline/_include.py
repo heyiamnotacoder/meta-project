@@ -1,13 +1,15 @@
 """The inclusion step of a daily run: every eligible record not yet included goes
-evidence -> retrieval -> extraction -> stats (re-fit) -> reporting (difference, Update
-Note, frozen version) -> evidence, written in one call."""
+evidence -> retrieval -> extraction (-> escalations) -> stats (re-fit) -> reporting
+(difference, Update Note, frozen version) -> evidence, written in one call."""
 
 from dataclasses import replace
 from datetime import date
 
-from meta_project import extraction, reporting, search
+from meta_project import escalations, extraction, reporting, search
 from meta_project.evidence import (
+    Escalation,
     EvidenceError,
+    EvidenceState,
     EvidenceStore,
     EvidenceUpdate,
     IncludedStudy,
@@ -28,16 +30,22 @@ def include_eligible(
     today: date,
     retriever: Retriever,
     llm: LlmClient,
+    since: EvidenceState,
 ) -> tuple[str | None, dict[str, str]]:
-    """Include every eligible record that isn't an Included Study yet, as one update.
+    """Include every eligible record that isn't an Included Study yet, and publish what
+    changed since the evidence stood as `since` (the start of the run) as one update.
 
     Everything is worked out before anything is written, and then written in one call,
     so a failure leaves the store as it was and the records waiting for the next run
     (ADR-0011). A record with no source text, a source that fails, an extraction the
     model won't give, or a study that clashes with one already included waits too; the
     others go ahead. An eligible drug new to the network becomes a new Treatment in the
-    same update, and later records of this run map to it. Returns the published version
-    (None if nothing was included) and the records left waiting, by record id, with why.
+    same update, and later records of this run map to it. A record whose data may not
+    match an Outcome's definition is held for the Maintainer, and one they have decided
+    on enters with their decision (#17). A version is published when a study is added or
+    a study's pooling changed, such as one held or excluded by an Escalation. Returns the
+    published version (None if there is none) and the records left waiting, by record
+    id, with why.
     """
     state = store.load(living_meta_analysis_id)
     if state.definition.search is None:
@@ -46,36 +54,50 @@ def include_eligible(
     after_state = state
     extracted: list[IncludedStudy] = []
     new_treatments: list[Treatment] = []
+    held: list[Escalation] = []
     waiting: dict[str, str] = {}
     for entry in state.awaiting_inclusion:
         try:
             source = retriever.retrieve(entry.record)
             found = extraction.extract(entry.record, source, after_state.definition, llm, today)
+            raised = escalations.from_extraction(entry.record, found.mismatches, after_state, today)
+            if raised:
+                held += raised
+                waiting[entry.record.id] = HELD
+                continue
+            study = escalations.with_maintainer_decisions(found.study, state)
             added = tuple(
-                replace(t, added=TreatmentAddition(version, found.study.id))
+                replace(t, added=TreatmentAddition(version, study.id))
                 for t in found.new_treatments
             )
-            after_state = after_state.with_treatments(added).with_studies([found.study])
+            after_state = after_state.with_treatments(added).with_studies([study])
         except _WAITS as error:
             waiting[entry.record.id] = str(error)
         else:
-            extracted.append(found.study)
+            extracted.append(study)
             new_treatments += added
-    if not extracted:
-        return None, waiting
+    after_state = replace(after_state, escalations=(*after_state.escalations, *held))
 
-    before, after = analyse(state), analyse(after_state)
+    before, after = analyse(since), analyse(after_state)
     difference = reporting.difference(before, after)
-    note = reporting.write_update_note(difference, after_state.definition, version, today, llm)
-    published = replace(after, update_notes=(*after.update_notes, note))
-    snapshot = reporting.build_version_snapshot(published, version, today)
-    store.record_update(
-        living_meta_analysis_id,
-        EvidenceUpdate(
-            studies=tuple(extracted),
-            note=note,
-            snapshot=snapshot,
-            treatments=tuple(new_treatments),
-        ),
-    )
-    return version, waiting
+    changed = bool(difference.studies_added or difference.pooling_changes)
+    if changed:
+        note = reporting.write_update_note(difference, after_state.definition, version, today, llm)
+        published = replace(after, update_notes=(*after.update_notes, note))
+        snapshot = reporting.build_version_snapshot(published, version, today)
+        store.record_update(
+            living_meta_analysis_id,
+            EvidenceUpdate(
+                studies=tuple(extracted),
+                note=note,
+                snapshot=snapshot,
+                treatments=tuple(new_treatments),
+            ),
+        )
+    # After the update: if saving these fails, the records are neither held nor included,
+    # so the next run extracts them and raises the same Escalations again.
+    store.add_escalations(living_meta_analysis_id, held)
+    return (version if changed else None), waiting
+
+
+HELD = "held for the Maintainer: its data may not match an Outcome's definition"

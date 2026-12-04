@@ -7,7 +7,7 @@ that isn't in the analysis.
 import math
 from dataclasses import dataclass
 
-from meta_project.evidence import IncludedStudy, SourceKind
+from meta_project.evidence import Escalation, IncludedStudy, SourceKind
 from meta_project.reporting._outcome import OutcomeAnalysis, UnpooledReason
 from meta_project.reporting._snapshot import AnalysedLivingMetaAnalysis
 
@@ -74,11 +74,24 @@ class PoolingChange:
 
 
 @dataclass(frozen=True)
+class EscalatedStudy:
+    """An Escalation behind a study this version adds, or whose pooling it changes: an
+    open one holds the study, a resolved one is the Maintainer's decision (#17)."""
+
+    study: str
+    """The study's label."""
+    escalation: Escalation
+
+
+@dataclass(frozen=True)
 class VersionDifference:
     treatments_added: tuple[AddedTreatment, ...]
     studies_added: tuple[AddedStudy, ...]
     pooling_changes: tuple[PoolingChange, ...]
     """Included Studies newly listed as not pooled, or newly pooled, Outcome by Outcome."""
+    escalated: tuple[EscalatedStudy, ...]
+    """The Escalations behind the studies added or held, excluded or returned by the
+    Maintainer, in study order."""
     estimate_changes: tuple[EstimateChange, ...]
     """Each Treatment of a new or newly pooled study vs the reference, in every Outcome
     that study entered, where either version has an estimate."""
@@ -101,7 +114,8 @@ def difference(
         old, new = _find(before, outcome_id), _find(after, outcome_id)
         changes = _pooling_changes(old, new, labels)
         newly_pooled = {c.study_id for c in changes if c.not_pooled is None}
-        moved = (*added, *(s for s in after.studies if s.id in newly_pooled))
+        left = _pooled(old) - _pooled(new)
+        moved = (*added, *(s for s in after.studies if s.id in newly_pooled | left))
         pooling += changes
         if any(outcome_id in study.outcomes for study in moved):
             estimates += _estimate_changes(outcome_id, old, new, moved)
@@ -110,6 +124,7 @@ def difference(
         treatments_added=_treatments_added(before, after, labels),
         studies_added=tuple(_added(study, outcome_order) for study in added),
         pooling_changes=tuple(pooling),
+        escalated=_escalated(before, after, added, pooling),
         estimate_changes=tuple(estimates),
         rank_changes=tuple(ranks),
     )
@@ -160,64 +175,41 @@ def _added(study: IncludedStudy, outcome_order: list[str]) -> AddedStudy:
     )
 
 
-def _find(analysis: AnalysedLivingMetaAnalysis, outcome_id: str) -> OutcomeAnalysis | None:
-    return next((o for o in analysis.outcomes if o.outcome.id == outcome_id), None)
+def _pooled(analysis: OutcomeAnalysis | None) -> set[str]:
+    return set() if analysis is None else {s.study_id for s in analysis.network.studies}
 
 
-def _estimate_changes(
-    outcome_id: str,
-    old: OutcomeAnalysis | None,
-    new: OutcomeAnalysis | None,
-    moved: tuple[IncludedStudy, ...],
-) -> list[EstimateChange]:
-    if new is None or new.fit is None:
-        return []
-    reference = new.fit.reference
-    treatments: list[str] = []
-    for study in moved:
-        for arm in study.outcomes.get(outcome_id, ()):
-            if arm.treatment != reference and arm.treatment not in treatments:
-                treatments.append(arm.treatment)
-    changes = [
-        EstimateChange(
-            outcome=outcome_id,
-            treatment=treatment,
-            versus=reference,
-            before=_interval(old, treatment)
-            if old and old.fit and old.fit.reference == reference
-            else None,
-            after=_interval(new, treatment),
-        )
-        for treatment in treatments
-    ]
-    # A Treatment with no estimate in either version (e.g. not yet connected) didn't move.
-    return [c for c in changes if c.before is not None or c.after is not None]
+_BY_MAINTAINER: frozenset[UnpooledReason | None] = frozenset(
+    {"held-for-maintainer", "excluded-by-maintainer"}
+)
 
 
-def _interval(analysis: OutcomeAnalysis, treatment: str) -> Interval | None:
-    if analysis.fit is None:
-        return None
-    effect = next((e for e in analysis.fit.effects if e.treatment == treatment), None)
-    if effect is None:
-        return None
-    return Interval(math.exp(effect.log_estimate), math.exp(effect.lower), math.exp(effect.upper))
-
-
-def _rank_changes(
-    outcome_id: str, old: OutcomeAnalysis | None, new: OutcomeAnalysis | None
-) -> list[RankChange]:
-    if new is None or new.fit is None:
-        return []
-    before = _places(old)
-    after = _places(new)
-    return [
-        RankChange(outcome_id, treatment, new.fit.ranking.method, before.get(treatment), place)
-        for treatment, place in after.items()
-        if before.get(treatment) != place
-    ]
-
-
-def _places(analysis: OutcomeAnalysis | None) -> dict[str, int]:
-    if analysis is None or analysis.fit is None:
-        return {}
-    return {s.treatment: place for place, s in enumerate(analysis.fit.ranking.scores, start=1)}
+def _escalated(
+    before: AnalysedLivingMetaAnalysis,
+    after: AnalysedLivingMetaAnalysis,
+    added: tuple[IncludedStudy, ...],
+    pooling: list[PoolingChange],
+) -> tuple[EscalatedStudy, ...]:
+    """Every Escalation on an added study's record; and, on a study that an Escalation now
+    holds or that the Maintainer excluded or returned, the open ones and those resolved
+    since `before`."""
+    was_held_or_excluded = {
+        u.study_id for o in before.outcomes for u in o.unpooled if u.reason in _BY_MAINTAINER
+    }
+    by_maintainer = {
+        c.study_id
+        for c in pooling
+        if c.not_pooled in _BY_MAINTAINER
+        or (c.not_pooled is None and c.study_id in was_held_or_excluded)
+    }
+    resolved_before = {e.id for e in before.escalations if not e.is_open}
+    added_ids = {s.id for s in added}
+    found: list[EscalatedStudy] = []
+    for study in after.studies:
+        record = None if study.extraction is None else study.extraction.record
+        for escalation in after.escalations:
+            on_record = study.id in added_ids and escalation.subject == record
+            decided_now = escalation.subject == study.id and study.id in by_maintainer
+            if on_record or (decided_now and escalation.id not in resolved_before):
+                found.append(EscalatedStudy(study.label, escalation))
+    return tuple(found)
