@@ -239,3 +239,33 @@ figcaption {
     margin-left: 32px;
   }
 }
+.benchmark table {
+  border-collapse: collapse;
+  margin: 12px 0;
+  width: 100%;
+}
+.benchmark th,
+.benchmark td {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 8px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.disagreements p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+.disagreements li {
+  margin: 8px 0;
+}
+.not-pooled h4 {
+  margin: 16px 0 4px;
+}
+.not-pooled ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+}
+.not-pooled-study {
+  color: var(--fg);
+}

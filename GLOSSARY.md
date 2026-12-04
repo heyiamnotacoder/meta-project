@@ -47,6 +47,18 @@ _Avoid_: model version, prompt version (alone)
 A trial that meets a Living Meta-analysis's eligibility rule. It contributes to every Outcome it reports data for, and to no others.
 _Avoid_: added study, new RCT (once included)
 
+**Included but not pooled**:
+An Included Study that reports an Outcome but adds nothing to its pooled estimate, listed on the site with the reason: reported but data not extractable, an unusable design, or not connected to the network (it joins once a linking trial arrives).
+_Avoid_: excluded (it is still an Included Study), dropped
+
+**Design Rule**:
+A Cochrane Handbook rule that turns a multi-arm, crossover or cluster trial's reported arms into data that counts no patient twice: arms on one Treatment combined, a crossover trial's first-period data, a cluster trial divided by its design effect (ADR-0006).
+_Avoid_: design adjustment, unit-of-analysis fix
+
+**Unusable Design**:
+An Outcome of an Included Study that no Design Rule can turn into usable data, such as a crossover trial with neither paired nor first-period data. It is Included but not pooled, listed with its reason, and it is not an Escalation.
+_Avoid_: invalid design, excluded design
+
 **Registry Result**:
 Trial results posted on a trial registry (e.g. ClinicalTrials.gov) before any journal publication. It counts as evidence and is replaced by the journal publication, matched on registry ID, once that appears. Preprints are never evidence.
 _Avoid_: unpublished data, grey literature
@@ -77,6 +89,14 @@ _Avoid_: budget, quota
 **Benchmark**:
 A fixed set of cases with known correct answers that the automation is scored against: real studies from back-tests, synthetic Dummy Studies, and reference statistical results.
 _Avoid_: test set, eval
+
+**Back-test**:
+A Benchmark run that applies the pipeline blind to a past window (from an as-of date to the Seed's last search) and scores its screening against the Seed's own included and excluded studies.
+_Avoid_: retrospective test, replay
+
+**Back-test Set**:
+The reference standard of a Back-test: the Seed's studies whose reports appeared in the window, with their identifiers, the Seed's decision on each and its reason for each exclusion. The window runs from the **as-of date** to the Seed's last search.
+_Avoid_: gold standard, labels
 
 **Dummy Study**:
 A synthetic trial record written to test one specific decision, such as an Escalation trigger or a design rule. It never enters a Living Meta-analysis.

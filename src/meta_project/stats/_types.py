@@ -233,6 +233,18 @@ class NotPooled:
     reason: NotPooledReason
 
 
+class NoConnectedEvidenceError(UnsupportedNetworkError):
+    """No poolable study includes the reference Treatment, so nothing can be estimated yet.
+
+    Not a data error: an Outcome's first trials may all compare active drugs. Every study
+    is listed in `not_pooled` with its reason, so the Outcome can still be reported.
+    """
+
+    def __init__(self, message: str, not_pooled: tuple[NotPooled, ...]) -> None:
+        super().__init__(message)
+        self.not_pooled = not_pooled
+
+
 @dataclass(frozen=True)
 class NetworkFit:
     reference: str

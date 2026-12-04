@@ -1,0 +1,106 @@
+"""A back-test set: the Seed's own verdict on the studies of one past window (ADR-0008)."""
+
+import json
+from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
+from typing import Any, Literal, cast
+
+from meta_project.benchmark._identifiers import identifier_keys
+
+SeedDecision = Literal["include", "exclude"]
+
+
+class BenchmarkError(ValueError):
+    """A Benchmark input is malformed, or a back-test cannot run as asked."""
+
+
+@dataclass(frozen=True)
+class SeedStudy:
+    """One study the Seed judged, with every identifier its reports are known by."""
+
+    label: str
+    seed_decision: SeedDecision
+    seed_reason: str | None
+    """The Seed's reason for an exclusion; None for an included study."""
+    pmids: tuple[str, ...] = ()
+    dois: tuple[str, ...] = ()
+    registry_ids: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class BackTestSet:
+    living_meta_analysis_id: str
+    seed: str
+    """The Seed Meta-analysis whose verdicts are the reference standard, as cited."""
+    as_of: date
+    """The pipeline runs blind from this date..."""
+    through: date
+    """...to this one, the Seed's last search."""
+    studies: tuple[SeedStudy, ...]
+    """The Seed's studies whose reports entered PubMed between `as_of` and `through`."""
+
+
+def load_back_test_set(path: Path) -> BackTestSet:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        back_test = BackTestSet(
+            living_meta_analysis_id=str(data["livingMetaAnalysis"]),
+            seed=str(data["seed"]),
+            as_of=date.fromisoformat(data["asOf"]),
+            through=date.fromisoformat(data["through"]),
+            studies=tuple(_study(s) for s in data["studies"]),
+        )
+    except (KeyError, TypeError, ValueError) as error:
+        if isinstance(error, BenchmarkError):
+            raise BenchmarkError(f"{path}: {error}") from error
+        raise BenchmarkError(f"{path}: malformed back-test set ({error!r})") from error
+    if back_test.as_of >= back_test.through:
+        raise BenchmarkError(f"{path}: asOf must be before through")
+    _check_identifiers_are_unique(back_test, path)
+    return back_test
+
+
+def _study(data: dict[str, Any]) -> SeedStudy:
+    label = str(data["label"])
+    decision = data["seedDecision"]
+    if decision not in ("include", "exclude"):
+        raise BenchmarkError(f"{label}: seedDecision must be include or exclude")
+    reason = data.get("seedReason")
+    if decision == "exclude" and not reason:
+        raise BenchmarkError(f"{label}: an excluded study needs the Seed's reason (seedReason)")
+    if decision == "include" and reason is not None:
+        raise BenchmarkError(f"{label}: the Seed gives no reason (seedReason) for an inclusion")
+    study = SeedStudy(
+        label=label,
+        seed_decision=cast(SeedDecision, decision),
+        seed_reason=None if reason is None else str(reason),
+        pmids=tuple(str(i) for i in data.get("pmids", ())),
+        dois=tuple(str(i) for i in data.get("dois", ())),
+        registry_ids=tuple(str(i) for i in data.get("registryIds", ())),
+    )
+    if not (study.pmids or study.dois or study.registry_ids):
+        raise BenchmarkError(f"{label}: a study needs at least one identifier")
+    return study
+
+
+def study_identifiers(study: SeedStudy) -> frozenset[str]:
+    """The study's identifiers, normalised so a search hit's can be compared with them."""
+    return frozenset(identifier_keys(study.pmids, study.dois, study.registry_ids))
+
+
+def _check_identifiers_are_unique(back_test: BackTestSet, path: Path) -> None:
+    """Labels name studies in the report, and identifiers tie search hits to them, so each
+    must point to one study only."""
+    labels = [s.label for s in back_test.studies]
+    if duplicates := sorted({label for label in labels if labels.count(label) > 1}):
+        raise BenchmarkError(f"{path}: study labels must be unique: {', '.join(duplicates)}")
+    owner: dict[str, str] = {}
+    for study in back_test.studies:
+        for identifier in study_identifiers(study):
+            if identifier in owner:
+                raise BenchmarkError(
+                    f"{path}: {identifier} belongs to both {owner[identifier]!r} "
+                    f"and {study.label!r}"
+                )
+            owner[identifier] = study.label

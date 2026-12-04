@@ -18,6 +18,7 @@ from meta_project.evidence import (
 from meta_project.reporting import (
     AnalysedLivingMetaAnalysis,
     OutcomeAnalysis,
+    UnpooledStudy,
     build_snapshot,
     write_snapshot,
 )
@@ -33,14 +34,10 @@ def build_site_data(evidence_root: Path, out_dir: Path) -> Path:
 def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
     definition = state.definition
     model = _model(definition.analysis)
-    outcomes = []
-    for outcome in definition.outcomes:
-        studies = state.studies_reporting(outcome.id)
-        network = _network(definition.reference_treatment, outcome, studies)
-        outcomes.append(OutcomeAnalysis(outcome, network, stats.fit(network, model)))
     return AnalysedLivingMetaAnalysis(
         definition=definition,
-        outcomes=tuple(outcomes),
+        studies=state.studies,
+        outcomes=tuple(_analyse_outcome(state, outcome, model) for outcome in definition.outcomes),
         screening_ledger=state.screening_ledger,
     )
 
@@ -52,6 +49,35 @@ def _model(analysis: Analysis) -> stats.ModelSpec:
             return stats.BayesianModel(effects=effects, seed=seed)
         case FrequentistAnalysis(effects=effects):
             return stats.FrequentistModel(effects=effects)
+
+
+def _analyse_outcome(
+    state: EvidenceState, outcome: Outcome, model: stats.ModelSpec
+) -> OutcomeAnalysis:
+    """Fit one Outcome's network. A study enters only the Outcomes it has data for. Studies
+    that report the Outcome but add nothing to its estimates are listed with the reason (#15)."""
+    network = _network(
+        state.definition.reference_treatment, outcome, state.studies_reporting(outcome.id)
+    )
+    fit: stats.NetworkFit | None
+    try:
+        fit = stats.fit(network, model)
+        engine_not_pooled = fit.not_pooled
+    except stats.NoConnectedEvidenceError as nothing_to_pool:
+        # Shown without estimates until a trial links it to the reference (story 50).
+        fit, engine_not_pooled = None, nothing_to_pool.not_pooled
+    return OutcomeAnalysis(
+        outcome,
+        network,
+        fit,
+        unpooled=(
+            *(UnpooledStudy(n.study_id, n.reason) for n in engine_not_pooled),
+            *(
+                UnpooledStudy(study.id, without.reason, without.detail)
+                for study, without in state.reported_without_data(outcome.id)
+            ),
+        ),
+    )
 
 
 def _network(

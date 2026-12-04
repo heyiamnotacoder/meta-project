@@ -5,6 +5,12 @@ Layout of one Living Meta-analysis:
     <root>/<id>/living-meta-analysis.yaml   the definition
     <root>/<id>/studies/<study>.yaml        one file per Included Study
     <root>/<id>/screening-ledger.jsonl      the Screening Ledger (ADR-0005)
+
+A study file holds arm-level data under `outcomes`, and may list Outcomes it reports
+without usable data, each with one sentence for the reader:
+
+    not_extractable: {<outcome>: <why>}     reported, but no numbers could be extracted
+    unusable_design: {<outcome>: <why>}     e.g. a crossover trial without paired data
 """
 
 from datetime import date
@@ -25,13 +31,19 @@ from meta_project.evidence._types import (
     FrequentistAnalysis,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
+    NoDataReason,
     Outcome,
+    ReportedWithoutData,
     SearchStrategy,
     Treatment,
 )
 
 DEFINITION_FILE = "living-meta-analysis.yaml"
 STUDIES_DIR = "studies"
+NO_DATA_KEYS: dict[str, NoDataReason] = {
+    "not_extractable": "data-not-extractable",
+    "unusable_design": "unusable-design",
+}
 
 
 def list_ids(root: Path) -> tuple[str, ...]:
@@ -139,7 +151,7 @@ def _parse_study(
     treatment_ids = {t.id for t in definition.treatments}
     outcome_ids = {o.id for o in definition.outcomes}
     outcomes: dict[str, tuple[ArmCount, ...]] = {}
-    for outcome_id, arms in data["outcomes"].items():
+    for outcome_id, arms in (data.get("outcomes") or {}).items():
         if outcome_id not in outcome_ids:
             raise EvidenceError(f"{path}: unknown Outcome {outcome_id!r}")
         counts = tuple(
@@ -152,7 +164,31 @@ def _parse_study(
             if not 0 <= arm.events <= arm.total:
                 raise EvidenceError(f"{path}: events must be between 0 and total")
         outcomes[str(outcome_id)] = counts
-    return IncludedStudy(id=str(data["id"]), label=str(data["label"]), outcomes=outcomes)
+    return IncludedStudy(
+        id=str(data["id"]),
+        label=str(data["label"]),
+        outcomes=outcomes,
+        reported_without_data=_parse_without_data(data, outcomes, outcome_ids, path),
+    )
+
+
+def _parse_without_data(
+    data: dict[str, Any],
+    with_data: dict[str, tuple[ArmCount, ...]],
+    outcome_ids: set[str],
+    path: Path,
+) -> dict[str, ReportedWithoutData]:
+    without: dict[str, ReportedWithoutData] = {}
+    for key, reason in NO_DATA_KEYS.items():
+        for outcome_id, detail in (data.get(key) or {}).items():
+            if outcome_id not in outcome_ids:
+                raise EvidenceError(f"{path}: unknown Outcome {outcome_id!r} in {key}")
+            if outcome_id in with_data or outcome_id in without:
+                raise EvidenceError(f"{path}: Outcome {outcome_id!r} is recorded twice")
+            if not isinstance(detail, str) or not detail.strip():
+                raise EvidenceError(f"{path}: {key}.{outcome_id} needs a sentence for the reader")
+            without[str(outcome_id)] = ReportedWithoutData(reason, detail.strip())
+    return without
 
 
 def _one_of(value: object, allowed: tuple[str, ...], field: str) -> str:
