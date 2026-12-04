@@ -70,9 +70,11 @@ from meta_project.evidence._types import (
     StudyDesign,
     StudyReport,
     Treatment,
+    TreatmentAddition,
     TriageDecision,
     TriageJudgement,
     UpdateNote,
+    treatment_name_key,
 )
 
 __all__ = [
@@ -124,9 +126,11 @@ __all__ = [
     "StudyDesign",
     "StudyReport",
     "Treatment",
+    "TreatmentAddition",
     "TriageDecision",
     "TriageJudgement",
     "UpdateNote",
+    "treatment_name_key",
 ]
 
 
