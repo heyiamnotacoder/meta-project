@@ -17,9 +17,10 @@ from meta_project.reporting import (
 
 
 def build_site_data(evidence_root: Path, out_dir: Path) -> Path:
-    """Analyse every Living Meta-analysis in the store and write the site snapshot."""
+    """Analyse every Living Meta-analysis ready to publish and write the site snapshot."""
     store = EvidenceStore(evidence_root)
-    analyses = tuple(analyse(store.load(i)) for i in store.living_meta_analysis_ids())
+    states = (store.load(i) for i in store.living_meta_analysis_ids())
+    analyses = tuple(analyse(s) for s in states if s.definition.ready_to_publish)
     return write_snapshot(build_snapshot(analyses), out_dir)
 
 
