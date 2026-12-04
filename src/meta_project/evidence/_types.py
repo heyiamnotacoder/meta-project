@@ -25,7 +25,7 @@ EFFECT_MEASURES: dict[OutcomeKind, tuple[EffectMeasure, ...]] = {
 }
 """The effect measures each kind of Outcome can be analysed with: odds ratios for binary
 Outcomes; for continuous ones, the mean difference when every study uses one scale, or
-the standardised mean difference (Hedges' g) when they use different scales."""
+the standardised mean difference when they use different scales (ADR-0012)."""
 
 
 class EvidenceError(ValueError):

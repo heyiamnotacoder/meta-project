@@ -80,7 +80,8 @@ class ContinuousStudy:
 
 ContinuousMeasure = Literal["MD", "SMD"]
 """Mean difference (one scale across the network) or standardised mean difference
-(Hedges' g, for Outcomes measured on different scales)."""
+(for Outcomes measured on different scales; each style computes it as its Seed's
+software does, ADR-0012)."""
 
 
 @dataclass(frozen=True)

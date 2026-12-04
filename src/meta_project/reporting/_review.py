@@ -38,7 +38,7 @@ EffectFlipRule = Literal["interval-crossed-null", "direction-reversed"]
 
 @dataclass(frozen=True)
 class EffectFlip:
-    """A Treatment-vs-placebo effect whose conclusion changed. On the log scale."""
+    """A Treatment-vs-placebo effect whose conclusion changed, on the analysis scale."""
 
     outcome_id: str
     rule: EffectFlipRule

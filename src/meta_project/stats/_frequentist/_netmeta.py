@@ -1,7 +1,7 @@
 """Frequentist NMA matching R `netmeta`: graph-theoretical, inverse variance (Rücker 2012).
 
 Each pair of arms in a study is one contrast (`pairwise`): a log odds ratio, a mean
-difference or Hedges' g. For odds ratios, a study with a zero cell gets 0.5 added to every
+difference or Cohen's d. For odds ratios, a study with a zero cell gets 0.5 added to every
 cell, and a study whose odds ratios cannot be estimated (no events) is not pooled.
 τ² is the generalised DerSimonian-Laird estimate. Rankings are P-scores; consistency is
 checked by node-splitting (back-calculation) and the design-by-treatment interaction test.

@@ -15,7 +15,7 @@ A network meta-analysis of many treatments for one condition, kept current by a 
 _Avoid_: meta project (for a single topic), living review, topic
 
 **Outcome**:
-One endpoint inside a Living Meta-analysis, with its own treatment network and pooled estimates.
+One endpoint inside a Living Meta-analysis, with its own treatment network and pooled estimates. Binary (events per arm, pooled as odds ratios) or continuous (mean, SD and n per arm, pooled as a mean difference, or a standardised mean difference when trials use different scales) (ADR-0012).
 _Avoid_: endpoint (in prose), result
 
 **Treatment**:

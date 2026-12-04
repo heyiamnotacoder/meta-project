@@ -51,4 +51,4 @@ Each screening decision records the pipeline version (`meta_project.screening.PI
 
 After changing `schema/snapshot.schema.json`, run `npm run generate:types` in `site/` and commit the result. The site build fails while the generated types are out of date.
 
-The `netmeta` reference outputs in `tests/fixtures/netmeta/` are regenerated from the repository root with `Rscript tests/fixtures/netmeta/full-nma.R` (BMJ 2024 migraine network and small edge cases) and `Rscript tests/fixtures/netmeta/skeleton.R`. They need R with `netmeta` 3.7-0 and `jsonlite`; R is never a runtime or CI dependency.
+The `netmeta` reference outputs in `tests/fixtures/netmeta/` are regenerated from the repository root with `Rscript tests/fixtures/netmeta/full-nma.R` (BMJ 2024 migraine network and small edge cases) and `Rscript tests/fixtures/netmeta/skeleton.R`. `Rscript tests/fixtures/netmeta/continuous.R` writes the continuous (MD and SMD) fixtures, and after it `Rscript tests/fixtures/stata/stowe-reml.R` the Stata-style REML ones. They need R with `netmeta` 3.7-0, `metafor`, `numDeriv` and `jsonlite`; R is never a runtime or CI dependency.
