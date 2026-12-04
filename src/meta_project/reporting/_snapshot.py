@@ -13,6 +13,7 @@ from meta_project.evidence import (
     IncludedStudy,
     LedgerEntry,
     LivingMetaAnalysisDefinition,
+    StudyReport,
 )
 from meta_project.reporting._outcome import (
     OutcomeAnalysis,
@@ -34,12 +35,20 @@ class SnapshotSchemaError(ValueError):
     """A snapshot does not match the shared JSON Schema, so it is not published."""
 
 
+class IncludedStudyJson(TypedDict):
+    id: str
+    label: str
+    report: StudyReport
+    registryIds: list[str]
+
+
 class LivingMetaAnalysisJson(TypedDict):
     id: str
     title: str
     condition: str
     framework: Literal["frequentist", "bayesian"]
     outcomes: list[OutcomeJson]
+    studies: list[IncludedStudyJson]
     screening: NotRequired[ScreeningJson]
 
 
@@ -102,6 +111,15 @@ def _living_meta_analysis(analysis: AnalysedLivingMetaAnalysis) -> LivingMetaAna
         "outcomes": [
             outcome_json(o, definition.effects, interval, treatment, study)
             for o in analysis.outcomes
+        ],
+        "studies": [
+            {
+                "id": study.id,
+                "label": study.label,
+                "report": study.report,
+                "registryIds": list(study.registry_ids),
+            }
+            for study in sorted(analysis.studies, key=lambda s: s.id)
         ],
     }
     # Shown once the Living Meta-analysis is searched, or has a ledger to show.

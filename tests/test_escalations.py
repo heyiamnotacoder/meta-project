@@ -355,3 +355,17 @@ def test_an_issue_that_failed_to_close_is_closed_by_the_next_run(world: World) -
 
     assert world.tracker.issues[1].closed_with is not None
     assert world.pooled() == 1
+
+
+def test_the_journal_article_of_an_included_registry_result_is_not_escalated(
+    world: World, tmp_path: Path
+) -> None:
+    registry_result = _study("ALPHA-3", "", "NCT80000009", 30).replace('pmid: ""\n', "")
+    (tmp_path / LMA / "studies" / "ALPHA-3.yaml").write_text(
+        registry_result + "report: registry_result\n", encoding="utf-8"
+    )
+    world.pubmed.records.append(_record("90000004", registry_ids=("NCT80000009",)))
+
+    world.run(date(2026, 12, 1))
+
+    assert world.tracker.issues == {}, "it replaces the Registry Result (ADR-0007)"

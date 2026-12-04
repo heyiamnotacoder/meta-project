@@ -34,6 +34,7 @@ class ExclusionReasonJson(TypedDict):
 
 class PrismaJson(TypedDict):
     recordsScreened: int
+    excludedAsPreprints: int
     excludedAtTriage: int
     assessedForEligibility: int
     excludedAtEligibility: int
@@ -55,6 +56,8 @@ def screening_summary(
     the Maintainer's decision replaces the model's. A record missing from `decisions` keeps
     its ledger decision."""
     assessed = [e for e in ledger if e.eligibility is not None]
+    preprints = sum(1 for e in ledger if e.rule_exclusion and e.rule_exclusion.rule == "preprint")
+    triaged = sum(1 for e in ledger if e.triage is not None)
     now: Counter[EligibilityDecision] = Counter()
     reasons: Counter[ReportedExclusion] = Counter()
     for entry in assessed:
@@ -68,7 +71,8 @@ def screening_summary(
         "lastUpdated": None if last is None else last.isoformat(),
         "prisma": {
             "recordsScreened": len(ledger),
-            "excludedAtTriage": len(ledger) - len(assessed),
+            "excludedAsPreprints": preprints,
+            "excludedAtTriage": triaged - len(assessed),
             "assessedForEligibility": len(assessed),
             "excludedAtEligibility": now["exclude"],
             "exclusionReasons": [

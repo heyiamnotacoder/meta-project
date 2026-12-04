@@ -1,19 +1,17 @@
 """PubMed adapter over NCBI E-utilities: `esearch` by entry date, then `efetch` the records."""
 
 import json
-import re
-import time
-import urllib.error
-import urllib.parse
-import urllib.request
 import xml.etree.ElementTree as ElementTree
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from datetime import date
 
+from meta_project.search._http import Fetch, Throttle, http_post
 from meta_project.search._types import (
+    REGISTRY_ID,
     NoticeKind,
     PublicationNotice,
     Record,
+    RecordKind,
     SearchWindow,
     SourceError,
 )
@@ -22,16 +20,12 @@ EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 MAX_RESULTS = 10_000
 """E-utilities returns at most this many ids per search; a bigger window must be split."""
 FETCH_BATCH = 200
-REGISTRY_ID = re.compile(r"\bNCT\d{8}\b")
 NOTICE_KINDS: Mapping[str, NoticeKind] = {
     "RetractionIn": "retraction",
     "PartialRetractionIn": "retraction",
     "ExpressionOfConcernIn": "expression_of_concern",
 }
 """PubMed's `CommentsCorrections` link types that point from an article to a notice on it."""
-
-Fetch = Callable[[str, Mapping[str, str]], bytes]
-"""POST form `params` to `url` and return the response body."""
 
 
 class PubMedSource:
@@ -43,13 +37,12 @@ class PubMedSource:
         api_key: str | None = None,
         min_interval: float | None = None,
     ) -> None:
-        self._fetch = fetch or _http_post
+        self._fetch = fetch or http_post
         self._api_key = api_key
         # NCBI allows 3 requests a second without an API key and 10 with one.
-        self._min_interval = (
+        self._throttle = Throttle(
             min_interval if min_interval is not None else (0.11 if api_key else 0.34)
         )
-        self._last_request = 0.0
 
     def search(self, query: str, window: SearchWindow) -> list[Record]:
         pmids = self._search_ids(query, window)
@@ -102,10 +95,7 @@ class PubMedSource:
         return list(root.iter("PubmedArticle"))
 
     def _call(self, endpoint: str, params: Mapping[str, str]) -> bytes:
-        wait = self._last_request + self._min_interval - time.monotonic()
-        if wait > 0:
-            time.sleep(wait)
-        self._last_request = time.monotonic()
+        self._throttle.wait()
         full = {**params, "tool": "meta-project"}
         if self._api_key:
             full["api_key"] = self._api_key
@@ -144,6 +134,7 @@ def parse_article(article: ElementTree.Element) -> Record:
             None,
         ),
         registry_ids=tuple(sorted({*banks, *REGISTRY_ID.findall(abstract)})),
+        kind=_kind(article),
     )
 
 
@@ -167,6 +158,11 @@ def parse_notices(article: ElementTree.Element) -> list[PublicationNotice]:
     return notices
 
 
+def _kind(article: ElementTree.Element) -> RecordKind:
+    types = article.iterfind("MedlineCitation/Article/PublicationTypeList/PublicationType")
+    return "preprint" if any(_text(t) == "Preprint" for t in types) else "journal_article"
+
+
 def _entry_date(article: ElementTree.Element, pmid: str) -> date:
     for status in article.iterfind("PubmedData/History/PubMedPubDate"):
         if status.get("PubStatus") == "entrez":
@@ -181,20 +177,3 @@ def _entry_date(article: ElementTree.Element, pmid: str) -> date:
 def _text(element: ElementTree.Element | None) -> str:
     """All text inside `element`, including inline markup such as <i>, whitespace collapsed."""
     return " ".join("".join(element.itertext()).split()) if element is not None else ""
-
-
-def _http_post(url: str, params: Mapping[str, str], attempts: int = 4) -> bytes:
-    data = urllib.parse.urlencode(params).encode()
-    for attempt in range(attempts):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, data=data), timeout=60) as r:
-                body: bytes = r.read()
-                return body
-        except urllib.error.HTTPError as error:
-            if error.code not in (429, 500, 502, 503, 504) or attempt == attempts - 1:
-                raise SourceError(f"{url} answered HTTP {error.code}") from error
-        except urllib.error.URLError as error:
-            if attempt == attempts - 1:
-                raise SourceError(f"{url} unreachable: {error.reason}") from error
-        time.sleep(2**attempt)
-    raise AssertionError("unreachable")

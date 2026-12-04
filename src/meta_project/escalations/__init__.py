@@ -1,4 +1,4 @@
-"""`escalations`: the rules for raising, explaining and resolving Escalations (#17, ADR-0007).
+"""`escalations`: the rules for raising, explaining and resolving Escalations (#17, ADR-0009).
 
 Pure functions only. The pipeline feeds them the evidence state, newly screened records,
 publication notices and issue comments, and saves what they return through `evidence`.

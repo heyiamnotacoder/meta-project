@@ -10,13 +10,20 @@ from pathlib import Path
 
 from meta_project.evidence import EvidenceStore
 from meta_project.issues import GitHubIssues, Issue, IssueComment, IssueRef, IssueTracker
-from meta_project.llm import AnthropicClient, SpendCappedClient, SpendLog
+from meta_project.llm import (
+    DEFAULT_MONTHLY_CAP_USD,
+    AnthropicClient,
+    SpendCappedClient,
+    SpendLog,
+)
 from meta_project.pipeline._run import run_daily_search
 from meta_project.pipeline._site import build_site_data
-from meta_project.search import PubMedSource
-
-DEFAULT_MONTHLY_CAP_USD = "50"
-"""Spec #1: the monthly LLM spending cap starts at $50. Override with LLM_MONTHLY_CAP_USD."""
+from meta_project.search import (
+    ClinicalTrialsGovSource,
+    EuropePmcSource,
+    PubMedSource,
+    SearchSource,
+)
 
 
 def main(argv: Sequence[str] | None = None) -> None:
@@ -48,7 +55,13 @@ def main(argv: Sequence[str] | None = None) -> None:
 def _daily_search_all(evidence_root: Path, spend_log: Path) -> bool:
     """Run the daily search with the real adapters. Returns whether it finished."""
     store = EvidenceStore(evidence_root)
-    sources = {"pubmed": PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None)}
+    pubmed = PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None)
+    sources: dict[str, SearchSource] = {
+        "pubmed": pubmed,
+        "europepmc": EuropePmcSource(),
+        "clinicaltrials.gov": ClinicalTrialsGovSource(),
+    }
+    # Override the cap with LLM_MONTHLY_CAP_USD.
     cap = Decimal(os.environ.get("LLM_MONTHLY_CAP_USD") or DEFAULT_MONTHLY_CAP_USD)
     llm = SpendCappedClient(AnthropicClient(), SpendLog(spend_log), cap, _now)
     report = run_daily_search(
@@ -57,7 +70,7 @@ def _daily_search_all(evidence_root: Path, spend_log: Path) -> bool:
         sources,
         llm,
         _issue_tracker(),
-        notices=sources["pubmed"],
+        notices=pubmed,
         run_url=_run_url(),
     )
     for living_meta_analysis_id, screened in report.screened.items():

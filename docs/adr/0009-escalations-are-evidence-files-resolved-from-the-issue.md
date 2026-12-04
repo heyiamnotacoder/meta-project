@@ -18,6 +18,6 @@ Only comments from people with a role in the repository (owner, member, collabor
 
 ## Consequences
 
-Record-trigger Escalations are keyed by the Screening Ledger record, and an Included Study made from that record links back to it (#12's `extraction.record`), so a decision made on the record carries over. Mapping a held study to a given Outcome or Treatment, the third kind of decision the spec allows, arrives with the Outcome definition mismatch trigger in extraction (#12, #15). Only Included Studies with a PMID can be checked for retractions.
+A journal article sharing a registry ID with an included Registry Result is not escalated: it replaces the Registry Result (ADR-0007). Record-trigger Escalations are keyed by the Screening Ledger record, and an Included Study made from that record links back to it (#12's `extraction.record`), so a decision made on the record carries over. Mapping a held study to a given Outcome or Treatment, the third kind of decision the spec allows, arrives with the Outcome definition mismatch trigger in extraction (#12, #15). Only Included Studies with a PMID can be checked for retractions.
 
 The daily workflow needs `issues: write`, which ADR-0006 already gave it. Triggers raised outside screening and the retraction check (an Outcome definition mismatch from extraction, new inconsistency from the re-fit) use the same files and the same rule; each holds its own subjects. A Maintainer who changes their mind after the issue is closed edits the resolution in the Escalation file by hand; the git history keeps both.

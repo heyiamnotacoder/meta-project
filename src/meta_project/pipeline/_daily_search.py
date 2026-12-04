@@ -1,11 +1,12 @@
 """One day's search and screening of one Living Meta-analysis:
 evidence -> search -> screening -> evidence (the Screening Ledger)."""
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import date
+from typing import Protocol
 
 from meta_project import escalations, screening, search
-from meta_project.evidence import DateRange, EvidenceStore, LedgerEntry
+from meta_project.evidence import DateRange, Escalation, EvidenceState, LedgerEntry
 from meta_project.llm import LlmClient
 
 MAX_RECORDS_PER_RUN = 500
@@ -13,8 +14,23 @@ MAX_RECORDS_PER_RUN = 500
 single run grows long or costly. Each window is saved before the next is searched."""
 
 
+class ScreeningStore(Protocol):
+    """What the daily search needs from a store: the real `EvidenceStore`, or the Benchmark's
+    blind in-memory copy (ADR-0008)."""
+
+    def load(self, living_meta_analysis_id: str) -> EvidenceState: ...
+
+    def append_to_screening_ledger(
+        self, living_meta_analysis_id: str, entries: Sequence[LedgerEntry]
+    ) -> None: ...
+
+    def add_escalations(
+        self, living_meta_analysis_id: str, escalations: Sequence[Escalation]
+    ) -> None: ...
+
+
 def daily_search(
-    store: EvidenceStore,
+    store: ScreeningStore,
     living_meta_analysis_id: str,
     today: date,
     sources: Mapping[str, search.SearchSource],
@@ -34,7 +50,17 @@ def daily_search(
     strategy, rule = state.definition.search, state.definition.eligibility_rule
     if strategy is None or rule is None:
         return 0
-    already_screened = {entry.record.id for entry in state.screening_ledger}
+    already_screened = search.SeenRecords(
+        search.RecordIdentity(
+            key=e.record.id,
+            kind=e.record.kind,
+            pmid=e.record.pmid,
+            doi=e.record.doi,
+            registry_ids=e.record.registry_ids,
+            excluded=e.final_decision == "exclude",
+        )
+        for e in state.screening_ledger
+    )
     screened = 0
     for window in search.search_windows(strategy.seed_last_search, state.searched_through, today):
         if screened >= max_records:
@@ -58,6 +84,7 @@ def daily_search(
                 living_meta_analysis_id, escalations.from_screening(entries, state, today)
             )
             store.append_to_screening_ledger(living_meta_analysis_id, entries)
-        already_screened.update(record.id for record in records)
+        for record in records:
+            already_screened.add(record.identity)
         screened += len(entries)
     return screened

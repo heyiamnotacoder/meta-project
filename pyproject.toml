@@ -25,6 +25,7 @@ dev = [
 
 [project.scripts]
 meta-project = "meta_project.pipeline:main"
+meta-project-benchmark = "meta_project.benchmark:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -56,11 +57,12 @@ root_package = "meta_project"
 include_external_packages = true
 
 [[tool.importlinter.contracts]]
-name = "Pipeline modules are layered: pipeline -> reporting | screening | escalations -> the rest"
+name = "Pipeline modules are layered: benchmark -> pipeline -> reporting | screening | extraction | escalations -> the rest"
 type = "layers"
 layers = [
+    "meta_project.benchmark",
     "meta_project.pipeline",
-    "meta_project.reporting | meta_project.screening | meta_project.escalations",
+    "meta_project.reporting | meta_project.screening | meta_project.extraction | meta_project.escalations",
     "meta_project.stats | meta_project.evidence | meta_project.search | meta_project.llm | meta_project.issues",
 ]
 
@@ -68,11 +70,13 @@ layers = [
 name = "Only the evidence module reads or writes evidence files"
 type = "forbidden"
 source_modules = [
+    "meta_project.benchmark",
     "meta_project.pipeline",
     "meta_project.reporting",
     "meta_project.stats",
     "meta_project.search",
     "meta_project.screening",
+    "meta_project.extraction",
     "meta_project.escalations",
     "meta_project.llm",
     "meta_project.issues",
@@ -85,12 +89,14 @@ allow_indirect_imports = true
 name = "Only the llm module talks to the Anthropic API"
 type = "forbidden"
 source_modules = [
+    "meta_project.benchmark",
     "meta_project.pipeline",
     "meta_project.reporting",
     "meta_project.stats",
     "meta_project.evidence",
     "meta_project.search",
     "meta_project.screening",
+    "meta_project.extraction",
     "meta_project.escalations",
     "meta_project.issues",
 ]

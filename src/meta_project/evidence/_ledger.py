@@ -9,13 +9,18 @@ from typing import Any, cast
 from meta_project.evidence._types import (
     ELIGIBILITY_DECISIONS,
     EXCLUSION_CATEGORIES,
+    EXCLUSION_RULES,
+    RECORD_KINDS,
     TRIAGE_DECISIONS,
     DateRange,
     EligibilityDecision,
     EligibilityJudgement,
     EvidenceError,
     ExclusionCategory,
+    ExclusionRule,
     LedgerEntry,
+    RecordKind,
+    RuleExclusion,
     ScreenedRecord,
     TriageDecision,
     TriageJudgement,
@@ -61,9 +66,11 @@ def _check_unique(entries: Iterable[LedgerEntry], path: Path) -> None:
 
 def _serialise(entry: LedgerEntry) -> dict[str, Any]:
     record, triage, eligibility = entry.record, entry.triage, entry.eligibility
+    rule = entry.rule_exclusion
     return {
         "record": record.id,
         "source": record.source,
+        "kind": record.kind,
         "title": record.title,
         "entry_date": record.entry_date.isoformat(),
         "pmid": record.pmid,
@@ -75,7 +82,10 @@ def _serialise(entry: LedgerEntry) -> dict[str, Any]:
         },
         "screened_on": entry.screened_on.isoformat(),
         "pipeline_version": entry.pipeline_version,
-        "triage": {"decision": triage.decision, "reason": triage.reason, "model": triage.model},
+        "rule_exclusion": None if rule is None else {"rule": rule.rule, "reason": rule.reason},
+        "triage": None
+        if triage is None
+        else {"decision": triage.decision, "reason": triage.reason, "model": triage.model},
         "eligibility": None
         if eligibility is None
         else {
@@ -88,11 +98,15 @@ def _serialise(entry: LedgerEntry) -> dict[str, Any]:
 
 
 def _parse(data: dict[str, Any]) -> LedgerEntry:
+    """One ledger line. Lines written before ADR-0007 have no `kind` or `rule_exclusion`:
+    they are journal articles that the models screened."""
     triage, eligibility = data["triage"], data["eligibility"]
+    rule = data.get("rule_exclusion")
     return LedgerEntry(
         record=ScreenedRecord(
             id=str(data["record"]),
             source=str(data["source"]),
+            kind=cast(RecordKind, _one_of(data.get("kind", "journal_article"), RECORD_KINDS)),
             title=str(data["title"]),
             entry_date=date.fromisoformat(data["entry_date"]),
             pmid=_optional(data["pmid"]),
@@ -105,12 +119,20 @@ def _parse(data: dict[str, Any]) -> LedgerEntry:
         ),
         screened_on=date.fromisoformat(data["screened_on"]),
         pipeline_version=str(data["pipeline_version"]),
-        triage=TriageJudgement(
+        triage=None
+        if triage is None
+        else TriageJudgement(
             decision=cast(TriageDecision, _one_of(triage["decision"], TRIAGE_DECISIONS)),
             reason=str(triage["reason"]),
             model=str(triage["model"]),
         ),
         eligibility=None if eligibility is None else _parse_eligibility(eligibility),
+        rule_exclusion=None
+        if rule is None
+        else RuleExclusion(
+            rule=cast(ExclusionRule, _one_of(rule["rule"], EXCLUSION_RULES)),
+            reason=str(rule["reason"]),
+        ),
     )
 
 

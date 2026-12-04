@@ -3,7 +3,14 @@
 from collections.abc import Iterable, Sequence
 from datetime import date
 
-from meta_project.evidence import Escalation, EscalationTrigger, EvidenceState, LedgerEntry
+from meta_project.evidence import (
+    Escalation,
+    EscalationTrigger,
+    EvidenceState,
+    IncludedStudy,
+    LedgerEntry,
+    ScreenedRecord,
+)
 from meta_project.search import NoticeKind, PublicationNotice
 
 NOTICE_TRIGGERS: dict[NoticeKind, EscalationTrigger] = {
@@ -43,7 +50,7 @@ def from_screening(
         overlaps = [
             (study, sorted(set(record.registry_ids) & set(study.registry_ids)))
             for study in state.studies
-            if state.human_decision(study.id) != "exclude"
+            if state.human_decision(study.id) != "exclude" and not _replaces(record, study)
         ]
         shared = [
             f"{', '.join(ids)} with {study.id} ({study.label})" for study, ids in overlaps if ids
@@ -63,6 +70,12 @@ def from_screening(
                 )
             )
     return _new(raised, state)
+
+
+def _replaces(record: ScreenedRecord, study: IncludedStudy) -> bool:
+    """A journal article of a trial included from its Registry Result replaces it (ADR-0007);
+    that is no dilemma."""
+    return record.kind == "journal_article" and study.report == "registry_result"
 
 
 def from_notices(
