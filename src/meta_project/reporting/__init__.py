@@ -1,6 +1,7 @@
 """`reporting`: turns evidence and fits into what the site shows (ADR-0003): the site
 snapshots, the difference between two versions, and the Update Note."""
 
+from meta_project.reporting._certainty import StudyRob
 from meta_project.reporting._difference import (
     AddedStudy,
     EstimateChange,
@@ -54,6 +55,7 @@ __all__ = [
     "RankChange",
     "Snapshot",
     "SnapshotSchemaError",
+    "StudyRob",
     "TopRankFlip",
     "UnpooledStudy",
     "UpdateNoteVersion",

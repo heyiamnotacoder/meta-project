@@ -1,0 +1,8 @@
+id: siegfried-2006
+label: Siegfried 2006
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: 'Numbers could not be read: ''pimecrolimus 1% (row 449)'' left out: a percentage without
+    a denominator: ''19 (%)''; ''placebo/vehicle (row 449)'' left out: a percentage without a denominator:
+    ''8 (%)''.'

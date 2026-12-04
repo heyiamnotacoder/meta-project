@@ -4,8 +4,9 @@ The outputs are engine-neutral: the frequentist and Bayesian engines both fill a
 `NetworkFit`. Only `diagnostics` differs by engine.
 """
 
+from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Literal
+from typing import Literal, assert_never
 
 Effects = Literal["common", "random"]
 """Common (fixed) effect or random effects model."""
@@ -185,3 +186,33 @@ class NetworkFit:
     tau2: float
     diagnostics: Diagnostics
     not_pooled: tuple[NotPooled, ...]
+
+
+@dataclass(frozen=True)
+class StudyEstimate:
+    """One study's own estimate of a comparison, on the log scale."""
+
+    study_id: str
+    log_estimate: float
+    standard_error: float
+
+
+@dataclass(frozen=True)
+class ComparisonEvidence:
+    """What one network estimate (`treatment` vs `versus`) rests on (ADR-0012)."""
+
+    treatment: str
+    versus: str
+    contributions: Mapping[str, float]
+    """Each contributing study's share of the estimate, by study id. The shares sum to 1."""
+    direct: tuple[StudyEstimate, ...]
+    """The studies that compare the two Treatments directly, as `treatment` vs `versus`."""
+
+
+def global_inconsistency_test(fit: NetworkFit) -> GlobalInconsistencyTest | None:
+    """The engine's global inconsistency test, if it has one. A new engine's diagnostics
+    must be added here (the type checker enforces it)."""
+    diagnostics = fit.diagnostics
+    if isinstance(diagnostics, FrequentistDiagnostics):
+        return diagnostics.design_by_treatment
+    assert_never(diagnostics)

@@ -1,0 +1,8 @@
+id: bissonnette-2010
+label: Bissonnette 2010
+design: parallel
+outcomes: {}
+not_extractable:
+  withdrawals-adverse-events: 'Numbers could not be read: ''tapinarof 1% (row 82)'' left out: no denominator:
+    ''''; ''tapinarof 0.5% (row 83)'' left out: no denominator: ''''; ''placebo/vehicle (row 84)'' left
+    out: no denominator: ''''.'

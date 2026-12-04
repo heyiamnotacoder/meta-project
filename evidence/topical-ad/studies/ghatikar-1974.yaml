@@ -1,0 +1,8 @@
+id: ghatikar-1974
+label: Ghatikar 1974
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: 'Numbers could not be read: ''TCS potent (row 29)'' left out: a percentage without a denominator:
+    ''71.62 (%)''; ''placebo/vehicle (row 29)'' left out: a percentage without a denominator: ''27.02
+    (%)''.'

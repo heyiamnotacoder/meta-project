@@ -1,0 +1,8 @@
+id: mowla-2021
+label: Mowla 2021
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-binary: 'Numbers could not be read: ''tacrolimus 0.01% (row 149)'' left out: a percentage
+    without a denominator: ''86 (%)''; ''TCS moderate (row 149)'' left out: a percentage without a denominator:
+    ''57 (%)''.'

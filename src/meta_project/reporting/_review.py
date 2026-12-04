@@ -20,14 +20,14 @@ has one, so both engines are reviewed alike.
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Literal, assert_never
+from typing import Literal
 
 from meta_project.stats import (
-    FrequentistDiagnostics,
     GlobalInconsistencyTest,
     LogInterval,
     NetworkFit,
     NodeSplit,
+    global_inconsistency_test,
 )
 
 SIGNIFICANCE = 0.05
@@ -182,7 +182,7 @@ def _new_inconsistency(
         if _significant(split.p_value) and not any(_significant(p) for p in earlier):
             was = None if old is None else _split_p_value(old, split)
             found.append(NewNodeSplitInconsistency(outcome_id, split, previous_p_value=was))
-    test = _global_test(new)
+    test = global_inconsistency_test(new)
     earlier_global = [_global_p_value(fit) for fit in known]
     if (
         test is not None
@@ -201,7 +201,7 @@ def _split_p_value(fit: NetworkFit, split: NodeSplit) -> float | None:
 
 
 def _global_p_value(fit: NetworkFit) -> float | None:
-    test = _global_test(fit)
+    test = global_inconsistency_test(fit)
     return None if test is None else test.p_value
 
 
@@ -212,12 +212,3 @@ def _pair(split: NodeSplit) -> frozenset[str]:
 
 def _significant(p_value: float | None) -> bool:
     return p_value is not None and p_value < SIGNIFICANCE
-
-
-def _global_test(fit: NetworkFit) -> GlobalInconsistencyTest | None:
-    """The engine's global inconsistency test, if it has one. A new engine's diagnostics
-    must be added here (the type checker enforces it)."""
-    diagnostics = fit.diagnostics
-    if isinstance(diagnostics, FrequentistDiagnostics):
-        return diagnostics.design_by_treatment
-    assert_never(diagnostics)

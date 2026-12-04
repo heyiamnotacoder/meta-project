@@ -280,6 +280,33 @@ figcaption {
 .not-pooled-study {
   color: var(--fg);
 }
+.rob-low,
+.concern-no-concerns,
+.certainty-high {
+  background: color-mix(in srgb, #2e8b57 22%, transparent);
+}
+.rob-some-concerns,
+.concern-some-concerns,
+.certainty-moderate {
+  background: color-mix(in srgb, #d4a017 26%, transparent);
+}
+.rob-high,
+.concern-major-concerns,
+.certainty-low,
+.certainty-very-low {
+  background: color-mix(in srgb, #c0392b 24%, transparent);
+}
+.certainty-very-low {
+  font-weight: 600;
+}
+.rob-none,
+.concern-not-assessed {
+  color: var(--muted);
+}
+.certainty span[title] {
+  cursor: help;
+  text-decoration: underline dotted;
+}
 .site-nav {
   display: flex;
   gap: 16px;

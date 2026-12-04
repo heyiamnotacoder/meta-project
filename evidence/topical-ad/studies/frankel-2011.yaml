@@ -1,0 +1,72 @@
+id: frankel-2011
+label: Frankel 2011
+design: within-participant
+outcomes:
+  iga-success:
+  - treatment: pimecrolimus-1pct
+    events: 13
+    total: 19
+  - treatment: placebo
+    events: 15
+    total: 19
+  application-site-reactions:
+  - treatment: pimecrolimus-1pct
+    events: 0
+    total: 19
+  - treatment: placebo
+    events: 0
+    total: 19
+  skin-thinning:
+  - treatment: pimecrolimus-1pct
+    events: 0
+    total: 19
+  - treatment: placebo
+    events: 0
+    total: 19
+sources:
+  iga-success:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_IGA_bin.xlsx
+    rows:
+    - 26
+    note: events and participants divided by the design effect 1.5 (assumed ICC 0.5)
+  application-site-reactions:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 28
+    note: events and participants divided by the design effect 1.5 (assumed ICC 0.5)
+  skin-thinning:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Local AE.xlsx
+    rows:
+    - 27
+    note: events and participants divided by the design effect 1.5 (assumed ICC 0.5)
+rob2:
+  iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  application-site-reactions:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  skin-thinning:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

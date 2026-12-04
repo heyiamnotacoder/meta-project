@@ -1,0 +1,7 @@
+id: euctr2009-012028-98-de-2009
+label: EUCTR2009-012028-98-DE 2009
+design: within-participant
+outcomes: {}
+not_extractable:
+  application-site-reactions: 'Numbers could not be read: ''TCS potent (row 25)'' left out: empty; ''placebo/vehicle
+    (row 25)'' left out: empty.'

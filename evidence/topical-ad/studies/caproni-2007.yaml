@@ -1,0 +1,7 @@
+id: caproni-2007
+label: Caproni 2007
+design: parallel
+outcomes: {}
+not_extractable:
+  application-site-reactions: 'Numbers could not be read: ''tacrolimus 0.1% (row 16)'' left out: not a
+    count: ''See narrative.''; ''TCS potent (row 16)'' left out: empty.'

@@ -88,6 +88,48 @@
         "registryIds": { "type": "array", "items": { "type": "string", "minLength": 1 } }
       }
     },
+    "RobLevel": { "enum": ["low", "some-concerns", "high"] },
+    "StudyRob": {
+      "description": "One study's RoB 2 judgement for this Outcome. A Seed study keeps the Seed's own judgement; a study the pipeline included was judged by the Pipeline Version named.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["study", "overall", "overallDerived", "domains", "assessedBy", "pipelineVersion"],
+      "properties": {
+        "study": { "$ref": "#/$defs/Study" },
+        "overall": {
+          "description": "Null until the study has been assessed for this Outcome.",
+          "enum": ["low", "some-concerns", "high", null]
+        },
+        "overallDerived": {
+          "description": "True when the source gave only the domains and the overall judgement was worked out from them by the source's own rule.",
+          "type": "boolean"
+        },
+        "domains": {
+          "description": "In the tool's order. Period and carryover appears for crossover trials only.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["domain", "level"],
+            "properties": {
+              "domain": {
+                "enum": [
+                  "randomisation",
+                  "period_and_carryover",
+                  "deviations_from_intended_interventions",
+                  "missing_outcome_data",
+                  "measurement_of_the_outcome",
+                  "selection_of_the_reported_result"
+                ]
+              },
+              "level": { "$ref": "#/$defs/RobLevel" }
+            }
+          }
+        },
+        "assessedBy": { "enum": ["seed", "pipeline"] },
+        "pipelineVersion": { "type": ["string", "null"], "minLength": 1 }
+      }
+    },
     "Screening": {
       "description": "The daily search so far, counted from the Screening Ledger. Present once the Living Meta-analysis is searched.",
       "type": "object",
@@ -218,7 +260,51 @@
           "description": "Included Studies that report this Outcome but add nothing to its estimates, with the reason.",
           "type": "array",
           "items": { "$ref": "#/$defs/NotPooledStudy" }
+        },
+        "certainty": {
+          "description": "Each comparison of the pooled network once (the later Treatment vs the earlier, reference first), rated by fixed CINeMA rules (ADR-0012). Empty while nothing is estimated. Optional so that versions frozen before certainty was shown stay valid (ADR-0011); the pipeline always writes it.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/ComparisonCertainty" }
+        },
+        "riskOfBias": {
+          "description": "RoB 2 of each study with data for this Outcome. Optional so that versions frozen before RoB was shown stay valid (ADR-0011); the pipeline always writes it.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/StudyRob" }
         }
+      }
+    },
+    "ComparisonCertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["treatment", "versus", "level", "domains"],
+      "properties": {
+        "treatment": { "type": "string", "minLength": 1 },
+        "versus": { "type": "string", "minLength": 1 },
+        "level": {
+          "description": "Null when a study the estimate rests on has no RoB judgement yet.",
+          "enum": ["high", "moderate", "low", "very-low", null]
+        },
+        "domains": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["withinStudyBias", "reportingBias", "imprecision", "heterogeneity", "incoherence"],
+          "properties": {
+            "withinStudyBias": { "$ref": "#/$defs/DomainRating" },
+            "reportingBias": { "$ref": "#/$defs/DomainRating" },
+            "imprecision": { "$ref": "#/$defs/DomainRating" },
+            "heterogeneity": { "$ref": "#/$defs/DomainRating" },
+            "incoherence": { "$ref": "#/$defs/DomainRating" }
+          }
+        }
+      }
+    },
+    "DomainRating": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["concern", "reason"],
+      "properties": {
+        "concern": { "enum": ["no-concerns", "some-concerns", "major-concerns", "not-assessed"] },
+        "reason": { "type": "string", "minLength": 1 }
       }
     },
     "NotPooledStudy": {
