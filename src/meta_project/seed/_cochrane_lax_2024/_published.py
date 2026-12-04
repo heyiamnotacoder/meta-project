@@ -60,6 +60,13 @@ def _canonical(name: str) -> str:
 
 
 def _printed(values: tuple[str, ...]) -> tuple[str, str, str]:
-    """Stata prints ".26"; kept as "0.26", with its precision."""
-    lead = tuple(f"0{v}" if v.startswith(".") else v for v in values)
-    return lead[0], lead[1], lead[2]
+    """Stata prints ".26"; kept as "0.26", with its precision. A float written out in full
+    (".9400000000000001") was printed as two decimals."""
+    tidy = tuple(_tidy(v) for v in values)
+    return tidy[0], tidy[1], tidy[2]
+
+
+def _tidy(value: str) -> str:
+    if len(value.partition(".")[2]) > 4:
+        value = f"{float(value):.2f}"
+    return f"0{value}" if value.startswith(".") else value
