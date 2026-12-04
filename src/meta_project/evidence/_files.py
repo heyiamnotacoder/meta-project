@@ -111,7 +111,7 @@ def _read_definition(folder: Path, living_meta_analysis_id: str) -> LivingMetaAn
     if definition.id != living_meta_analysis_id:
         raise EvidenceError(f"{folder}: id {definition.id!r} does not match its folder")
     added = _read_added_treatments(folder / ADDED_TREATMENTS_FILE)
-    return EvidenceState(definition, ()).with_treatments(added).definition
+    return definition.with_treatments(added)
 
 
 def _read_added_treatments(path: Path) -> tuple[Treatment, ...]:

@@ -1,5 +1,6 @@
 """The evidence state of one Living Meta-analysis, as read from the evidence store."""
 
+import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field, replace
 from datetime import date
@@ -40,6 +41,15 @@ class Treatment:
     added: TreatmentAddition | None = None
     """None for a Treatment of the definition (the Seed's); set for one the pipeline
     created automatically, at the Seed's level of detail (spec #1, story 49)."""
+
+    @property
+    def name_key(self) -> str:
+        """The name with case, spaces and punctuation ignored: "Drug 5mg" is "drug 5 mg"."""
+        return treatment_name_key(self.name)
+
+
+def treatment_name_key(name: str) -> str:
+    return re.sub(r"[\W_]+", "", name.casefold())
 
 
 @dataclass(frozen=True)
@@ -123,6 +133,18 @@ class LivingMetaAnalysisDefinition:
 
     def treatment(self, treatment_id: str) -> Treatment:
         return next(t for t in self.treatments if t.id == treatment_id)
+
+    def with_treatments(self, treatments: Iterable[Treatment]) -> "LivingMetaAnalysisDefinition":
+        """The definition with Treatments the pipeline added for drugs new to the network.
+        An id or name already in the network raises `EvidenceError`."""
+        current = list(self.treatments)
+        for treatment in treatments:
+            if treatment.added is None:
+                raise EvidenceError(f"Treatment {treatment.id} was not added by an update")
+            if any(t.id == treatment.id or t.name_key == treatment.name_key for t in current):
+                raise EvidenceError(f"Treatment {treatment.id} ({treatment.name}) already exists")
+            current.append(treatment)
+        return replace(self, treatments=tuple(current))
 
 
 @dataclass(frozen=True)
@@ -488,16 +510,8 @@ class EvidenceState:
         )
 
     def with_treatments(self, treatments: Iterable[Treatment]) -> "EvidenceState":
-        """The state after adding Treatments for drugs new to the network. An id or name
-        already in the network raises `EvidenceError`."""
-        current = list(self.definition.treatments)
-        for treatment in treatments:
-            if treatment.added is None:
-                raise EvidenceError(f"Treatment {treatment.id} was not added by an update")
-            if any(t.id == treatment.id or _same_name(t, treatment) for t in current):
-                raise EvidenceError(f"Treatment {treatment.id} ({treatment.name}) already exists")
-            current.append(treatment)
-        return replace(self, definition=replace(self.definition, treatments=tuple(current)))
+        """The state after adding Treatments for drugs new to the network (ADR-0012)."""
+        return replace(self, definition=self.definition.with_treatments(treatments))
 
     def with_studies(self, studies: Iterable[IncludedStudy]) -> "EvidenceState":
         """The state after including `studies`, in order, so that no trial's patients are
@@ -565,7 +579,3 @@ class EvidenceState:
     @cached_property
     def _ledger_by_record(self) -> Mapping[str, LedgerEntry]:
         return {entry.record.id: entry for entry in self.screening_ledger}
-
-
-def _same_name(a: Treatment, b: Treatment) -> bool:
-    return a.name.casefold() == b.name.casefold()

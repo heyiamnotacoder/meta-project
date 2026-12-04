@@ -7,7 +7,7 @@ that isn't in the analysis.
 import math
 from dataclasses import dataclass
 
-from meta_project.evidence import IncludedStudy, SourceKind, Treatment
+from meta_project.evidence import IncludedStudy, SourceKind
 from meta_project.reporting._outcome import OutcomeAnalysis, UnpooledReason
 from meta_project.reporting._snapshot import AnalysedLivingMetaAnalysis
 
@@ -58,8 +58,8 @@ class AddedTreatment:
     """A Treatment the update created for an eligible drug new to the network."""
 
     name: str
-    first_study: str
-    """The label of the study it was created for."""
+    study_label: str
+    """The study it was created for."""
 
 
 @dataclass(frozen=True)
@@ -68,8 +68,7 @@ class PoolingChange:
 
     outcome: str
     study_id: str
-    study: str
-    """The study's label."""
+    study_label: str
     not_pooled: UnpooledReason | None
     """Why it is not pooled now, or None when it is pooled now and wasn't before."""
 
@@ -123,16 +122,10 @@ def _treatments_added(
 ) -> tuple[AddedTreatment, ...]:
     old = {t.id for t in before.definition.treatments}
     return tuple(
-        AddedTreatment(t.name, _first_study(t, labels))
+        AddedTreatment(t.name, labels.get(t.added.study, t.added.study))
         for t in after.definition.treatments
-        if t.id not in old
+        if t.id not in old and t.added is not None
     )
-
-
-def _first_study(treatment: Treatment, labels: dict[str, str]) -> str:
-    if treatment.added is None:
-        return "the definition"
-    return labels.get(treatment.added.study, treatment.added.study)
 
 
 def _pooling_changes(

@@ -15,6 +15,7 @@ from meta_project.evidence import (
     ReportedWithoutData,
     ScreenedRecord,
     Treatment,
+    treatment_name_key,
 )
 from meta_project.extraction import _prompts
 from meta_project.llm import LlmClient, LlmError, LlmRequest
@@ -79,10 +80,13 @@ def extract(
         raise LlmError(f"{record.id}: the extraction has no list of outcomes")
     treatments = _TreatmentMap(definition.treatments)
     outcomes: dict[str, tuple[ArmCount, ...]] = {}
+    unusable: dict[str, ReportedWithoutData] = {}
     for outcome in definition.outcomes:  # definition order, the first answer for each
         raw = next((o for o in raw_outcomes if _get(o, "outcome") == outcome.id), None)
         arms = None if raw is None else _arm_counts(_get(raw, "arms"), treatments)
-        if arms is not None:
+        if isinstance(arms, ReportedWithoutData):
+            unusable[outcome.id] = arms
+        elif arms is not None:
             outcomes[outcome.id] = arms
     label = data.get("study_label")
     unmapped = data.get("unmapped_arms")
@@ -91,9 +95,10 @@ def extract(
             id=record.id.replace(":", "-"),
             label=label.strip() if isinstance(label, str) and label.strip() else record.title,
             outcomes=outcomes,
-            reported_without_data=_without_numbers(
-                data.get("reported_without_numbers"), definition, outcomes
-            ),
+            reported_without_data={
+                **_without_numbers(data.get("reported_without_numbers"), definition, outcomes),
+                **unusable,
+            },
             pmid=record.pmid,
             doi=record.doi,
             registry_ids=record.registry_ids,
@@ -117,7 +122,7 @@ class _TreatmentMap:
 
     def __init__(self, existing: Sequence[Treatment]) -> None:
         self._ids = {t.id for t in existing}
-        self._by_name = {t.name.casefold(): t.id for t in existing}
+        self._by_name = {t.name_key: t.id for t in existing}
         self._new: dict[str, Treatment] = {}
 
     def resolve(self, treatment: object, new_name: object) -> str | None:
@@ -129,12 +134,12 @@ class _TreatmentMap:
         name = " ".join(new_name.split())
         if not name:
             return None
-        if (known := self._by_name.get(name.casefold())) is not None:
+        if (known := self._by_name.get(treatment_name_key(name))) is not None:
             return known
         new = Treatment(id=self._free_id(name), name=name)
         self._new[new.id] = new
         self._ids.add(new.id)
-        self._by_name[name.casefold()] = new.id
+        self._by_name[new.name_key] = new.id
         return new.id
 
     def used_new(self, outcomes: Mapping[str, tuple[ArmCount, ...]]) -> tuple[Treatment, ...]:
@@ -170,11 +175,14 @@ def _without_numbers(
 _NO_DETAIL = "The source reports it without numbers that can be used."
 
 
-def _arm_counts(raw_arms: object, treatments: _TreatmentMap) -> tuple[ArmCount, ...] | None:
-    """The analysable arms of one Outcome, or None when it cannot enter the network.
+def _arm_counts(
+    raw_arms: object, treatments: _TreatmentMap
+) -> tuple[ArmCount, ...] | ReportedWithoutData | None:
+    """The analysable arms of one Outcome; "data not extractable" when the numbers given
+    can't be used; None when fewer than two arms are in the network (no comparison).
 
     Arms outside the network are dropped. Two arms on the same Treatment, or a count that
-    is impossible, leave the Outcome out rather than guessing; the design rules (#16)
+    is impossible, make the data unusable rather than guessing; the design rules (#16)
     will combine arms properly.
     """
     if not isinstance(raw_arms, Sequence):
@@ -186,11 +194,16 @@ def _arm_counts(raw_arms: object, treatments: _TreatmentMap) -> tuple[ArmCount, 
         if treatment is None:
             continue
         if not (isinstance(events, int) and isinstance(total, int) and 0 <= events <= total):
-            return None
+            return _UNUSABLE_NUMBERS
         if total == 0 or any(arm.treatment == treatment for arm in arms):
-            return None
+            return _UNUSABLE_NUMBERS
         arms.append(ArmCount(treatment=str(treatment), events=events, total=total))
     return tuple(arms) if len(arms) >= 2 else None
+
+
+_UNUSABLE_NUMBERS = ReportedWithoutData(
+    "data-not-extractable", "The numbers reported for its arms are incomplete or inconsistent."
+)
 
 
 def _get(value: object, key: str) -> Any:

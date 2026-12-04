@@ -20,7 +20,7 @@ from meta_project.reporting._difference import (
     VersionDifference,
 )
 from meta_project.reporting._numbers import states_only
-from meta_project.reporting._outcome import UNPOOLED_LABELS
+from meta_project.reporting._outcome import UnpooledReason
 
 PROMPT_SET = "update-note-2"
 EFFORT: Effort = "medium"
@@ -147,25 +147,26 @@ def _added(study: AddedStudy, outcomes: dict[str, Outcome]) -> str:
 
 
 def _new_treatment(treatment: AddedTreatment) -> str:
-    return f"New Treatment: {treatment.name}, first studied in {treatment.first_study}."
+    return f"New Treatment: {treatment.name}, created for {treatment.study_label}."
+
+
+NOT_POOLED_FACTS: dict[UnpooledReason, str] = {
+    "data-not-extractable": "reported it, but its data could not be extracted, so it is not pooled",
+    "unusable-design": "is included but not pooled: its design makes the data unusable",
+    "not-connected": "is included but not pooled: not connected to the network",
+    "fewer-than-two-arms": "is included but not pooled: too few arms with data",
+    "no-events-in-any-arm": "is included but not pooled: no events (or only events) in any arm",
+    "no-events-in-two-arms": "is included but not pooled: arms without events can't be compared",
+}
+"""How a fact states each reason. Without number words, so that the prose guard (which
+reads "two" or "first" as numbers) is not loosened by every note that lists one."""
 
 
 def _pooling(change: PoolingChange, outcomes: dict[str, Outcome]) -> str:
     outcome = outcomes[change.outcome].name
-    match change.not_pooled:
-        case None:
-            return f"{outcome}: {change.study} is now pooled, as a new trial connects it."
-        case "data-not-extractable":
-            return (
-                f"{outcome}: {change.study} reported it, but its data could not be extracted, "
-                "so it is not pooled."
-            )
-        case reason:
-            label = UNPOOLED_LABELS[reason]
-            return (
-                f"{outcome}: {change.study} is included but not pooled: "
-                f"{label[0].lower()}{label[1:]}."
-            )
+    if change.not_pooled is None:
+        return f"{outcome}: {change.study_label} is now pooled."
+    return f"{outcome}: {change.study_label} {NOT_POOLED_FACTS[change.not_pooled]}."
 
 
 def _estimate(

@@ -150,12 +150,17 @@ def _extracted(
     label: str,
     responder: list[tuple[str, int, int]],
     reported_without_numbers: Mapping[str, str] | None = None,
+    sae: list[tuple[str, int, int]] | None = None,
 ) -> dict[str, Any]:
     """A scripted extraction. An arm whose treatment starts with `new:` is a drug not yet in
     the network, named after the colon at the network's level of detail."""
     return {
         "study_label": label,
-        "outcomes": [{"outcome": "responder", "arms": [_arm(*arm) for arm in responder]}],
+        "outcomes": [
+            {"outcome": outcome, "arms": [_arm(*arm) for arm in arms]}
+            for outcome, arms in (("responder", responder), ("sae", sae))
+            if arms is not None
+        ],
         "reported_without_numbers": [
             {"outcome": o, "why": why} for o, why in (reported_without_numbers or {}).items()
         ],
@@ -460,7 +465,7 @@ def test_a_new_drug_becomes_a_new_treatment_and_is_announced(tmp_path: Path) -> 
         "GAMMA-1", [("placebo", 10, 100), ("new:Gammadrug 5 mg", 35, 100)]
     )
     llm.script[(EXTRACTOR, second.id)] = _extracted(
-        "GAMMA-2", [("placebo", 12, 110), ("new:Gammadrug 5 mg", 40, 110)]
+        "GAMMA-2", [("placebo", 12, 110), ("new:gammadrug 5MG", 40, 110)]
     )
 
     _update(store, date(2026, 12, 3), [first], llm, _retriever())
@@ -473,10 +478,11 @@ def test_a_new_drug_becomes_a_new_treatment_and_is_announced(tmp_path: Path) -> 
     [study] = [s for s in state.studies if s.id not in SEED_STUDIES]
     assert [a.treatment for a in study.outcomes["responder"]] == ["placebo", gamma.id]
     [note] = state.update_notes
-    assert "New Treatment: Gammadrug 5 mg, first studied in GAMMA-1." in note.facts
+    assert "New Treatment: Gammadrug 5 mg, created for GAMMA-1." in note.facts
     assert any(f.startswith("Treatment response, Gammadrug 5 mg vs Placebo") for f in note.facts)
 
-    # The next trial of the same drug maps to the Treatment it created: none is added.
+    # The next trial of the same drug maps to the Treatment it created, even when the model
+    # spells it differently: none is added.
     _update(store, date(2026, 12, 21), [first, second], llm, _retriever())
 
     state = store.load(LMA)
@@ -499,7 +505,9 @@ def test_a_trial_that_does_not_connect_is_announced_and_a_linking_trial_brings_i
     linking = _record("922", date(2026, 12, 20))
     llm = FakeLlm()
     llm.script[(EXTRACTOR, island.id)] = _extracted(
-        "HEAD-1", [("new:Gammadrug 5 mg", 30, 90), ("new:Deltadrug 1 mg", 25, 90)]
+        "HEAD-1",
+        [("new:Gammadrug 5 mg", 30, 90), ("new:Deltadrug 1 mg", 25, 90)],
+        sae=[("new:Gammadrug 5 mg", 95, 90), ("new:Deltadrug 1 mg", 4, 90)],  # impossible
     )
     llm.script[(EXTRACTOR, linking.id)] = _extracted(
         "LINK-1", [("placebo", 9, 100), ("new:Gammadrug 5 mg", 33, 100)]
@@ -511,13 +519,17 @@ def test_a_trial_that_does_not_connect_is_announced_and_a_linking_trial_brings_i
     assert (
         "Treatment response: HEAD-1 is included but not pooled: not connected to the network."
     ) in note.facts
-    assert "New Treatment: Deltadrug 1 mg, first studied in HEAD-1." in note.facts
+    assert "New Treatment: Deltadrug 1 mg, created for HEAD-1." in note.facts
     assert not any("no estimate before, no estimate after" in f for f in note.facts)
+    assert (
+        "Serious adverse events: HEAD-1 reported it, but its data could not be extracted, "
+        "so it is not pooled."
+    ) in note.facts, "numbers the code can't use are listed, not dropped silently"
 
     _update(store, date(2026, 12, 21), [island, linking], llm, _retriever())
 
     newest = store.load(LMA).update_notes[-1]
-    assert "Treatment response: HEAD-1 is now pooled, as a new trial connects it." in newest.facts
+    assert "Treatment response: HEAD-1 is now pooled." in newest.facts
     assert any(
         f.startswith("Treatment response, Deltadrug 1 mg vs Placebo: OR no estimate before")
         for f in newest.facts
