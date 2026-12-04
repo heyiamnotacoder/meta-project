@@ -32,6 +32,7 @@ from meta_project.evidence._escalations import ESCALATIONS_DIR, read_escalations
 from meta_project.evidence._ledger import LEDGER_FILE, read_ledger
 from meta_project.evidence._types import (
     PURPOSES,
+    REPUBLISH,
     ROB2_LEVELS,
     SOURCE_KINDS,
     STUDY_DESIGNS,
@@ -263,7 +264,7 @@ def _parse_seed(data: dict[str, Any]) -> SeedMetaAnalysis:
         last_search=_date(data["last_search"], "seed.last_search"),
         republish=cast(
             Republish,
-            _one_of(data["republish"], ("arm-level", "derived-estimates-only"), "seed.republish"),
+            _one_of(data["republish"], REPUBLISH, "seed.republish"),
         ),
         data_signed_off=None
         if signed is None
@@ -364,6 +365,7 @@ def _parse_rob2(data: dict[str, Any]) -> RoB2Judgement:
     return RoB2Judgement(
         overall=level(data["overall"], "rob2.overall"),
         domains={str(d): level(v, f"rob2.{d}") for d, v in (data.get("domains") or {}).items()},
+        overall_derived=data.get("overall_derived") is True,
     )
 
 
@@ -422,7 +424,10 @@ def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
         }
     if study.rob2:
         data["rob2"] = {
-            o: {"overall": j.overall, "domains": dict(j.domains)} for o, j in study.rob2.items()
+            o: {"overall": j.overall}
+            | ({"overall_derived": True} if j.overall_derived else {})
+            | {"domains": dict(j.domains)}
+            for o, j in study.rob2.items()
         }
     if (provenance := study.extraction) is not None:
         data["extraction"] = {

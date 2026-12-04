@@ -9,6 +9,13 @@ outcomes:
   - treatment: placebo
     events: 5
     total: 131
+not_extractable:
+  iga-success: 'Numbers could not be read: ''crisaborole 2% (row 60)'' left out: a percentage without
+    a denominator: ''41.4 (%)''; ''placebo/vehicle (row 60)'' left out: a percentage without a denominator:
+    ''28.5 (%)''.'
+  clinician-signs-binary: 'Numbers could not be read: ''crisaborole 2% (row 58)'' left out: a percentage
+    without a denominator: ''46.4 (%)''; ''placebo/vehicle (row 58)'' left out: a percentage without a
+    denominator: ''27.6 (%)''.'
 sources:
   application-site-reactions:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

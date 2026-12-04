@@ -68,11 +68,21 @@ def test_multi_arm_and_subgroup_rows_become_one_set_of_arms_per_study() -> None:
     assert arms("NCT03745651 2018", "iga-success")["ruxolitinib-1-5pct"] == (117, 228)
 
 
-def test_data_the_seed_could_not_analyse_is_set_aside_with_a_reason() -> None:
+def test_data_that_cannot_be_read_is_recorded_as_reported_without_data() -> None:
     [barba] = [
-        s for s in seed().set_aside if s.study == "Barba 2003" and s.outcome == "iga-success"
+        s for s in seed().set_aside if s.study_label == "Barba 2003" and s.outcome == "iga-success"
     ]
     assert "percentage without a denominator" in barba.reason
+    without = study("Barba 2003").reported_without_data["iga-success"]
+    assert without.reason == "data-not-extractable"
+    assert "percentage without a denominator" in without.detail
+
+
+def test_doses_match_the_seeds_nodes_as_numbers_and_every_study_has_its_design() -> None:
+    # NCT01037881 reports "LEO29102 0.10%"; the Seed's node is "LEO29102 0.1%".
+    assert "leo29102-0-1pct" in arms("NCT01037881 2009", "iga-success")
+    # "Barba-Rubio 1976 BC" in the Characteristics workbook.
+    assert all(s.design is not None for s in seed().studies)
 
 
 @pytest.mark.parametrize(
@@ -88,10 +98,13 @@ def test_networks_have_as_many_trials_as_the_seeds_analysis(outcome: str, trials
     assert len(reporting) == trials
 
 
-def test_seed_risk_of_bias_is_carried_over() -> None:
-    judgement = study("Kapp 2002").rob2.get("iga-success")
-    assert judgement is None or judgement.overall in ("low", "some-concerns", "high")
-    assert any(s.rob2 for s in seed().studies)
+def test_seed_risk_of_bias_is_carried_over_and_a_derived_overall_says_so() -> None:
+    # Kapp 2002, IGA: the Seed's own overall judgement and domains.
+    kapp = study("Kapp 2002").rob2["iga-success"]
+    assert (kapp.overall, kapp.overall_derived) == ("high", False)
+    assert kapp.domains["missing_outcome_data"] == "high"
+    # Barba-Rubio 1976: domains only, so the overall is worked out from them.
+    assert study("Barba-Rubio 1976").rob2["iga-success"].overall_derived
 
 
 def test_every_loaded_arm_is_a_treatment_of_the_definition() -> None:
@@ -117,6 +130,23 @@ def test_seed_load_writes_every_study_and_refuses_to_leave_stale_files(tmp_path:
     )
     with pytest.raises(EvidenceError, match="not-in-the-seed"):
         load_seed_into(store, TOPICAL, REPO / "seed-sources")
+
+
+def test_seed_load_never_changes_data_that_was_signed_off(tmp_path: Path) -> None:
+    shutil.copytree(REPO / "evidence" / TOPICAL, tmp_path / TOPICAL)
+    definition = tmp_path / TOPICAL / "living-meta-analysis.yaml"
+    definition.write_text(
+        definition.read_text().replace(
+            "  republish: derived-estimates-only\n",
+            "  republish: derived-estimates-only\n  data_signed_off: {by: M, date: 2026-12-04}\n",
+        )
+    )
+    asada = tmp_path / TOPICAL / "studies" / "asada-1987.yaml"
+    asada.write_text(asada.read_text().replace("events: 27", "events: 26"))
+
+    with pytest.raises(EvidenceError, match="signed off"):
+        load_seed_into(EvidenceStore(tmp_path), TOPICAL, REPO / "seed-sources")
+    assert "events: 26" in asada.read_text()
 
 
 def _studies(folder: str, names: list[str]) -> list[str]:

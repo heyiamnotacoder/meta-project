@@ -21,10 +21,11 @@ sources:
     - 328
     - 329
     - 330
-    note: 'left out, not Treatments of the NMA: tapinarof 0.5% (row 328)'
+    note: 'left out, not Treatments of the network: tapinarof 0.5% (row 328)'
 rob2:
   iga-success:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       deviations_from_intended_interventions: low

@@ -82,6 +82,7 @@ def test_a_seed_study_round_trips_with_its_design_sources_and_risk_of_bias(
 
 def test_the_definition_names_its_seed_and_whether_the_seed_data_was_signed_off(
     store: EvidenceStore,
+    tmp_path: Path,
 ) -> None:
     seed = store.load("topical-demo").definition.seed
 
@@ -91,7 +92,7 @@ def test_the_definition_names_its_seed_and_whether_the_seed_data_was_signed_off(
     assert seed.data_signed_off is None
 
     signed = DEFINITION + "  data_signed_off: {by: Dhruvik, date: 2026-12-04}\n"
-    (store.root / "topical-demo" / "living-meta-analysis.yaml").write_text(signed)
+    (tmp_path / "topical-demo" / "living-meta-analysis.yaml").write_text(signed)
     seed = store.load("topical-demo").definition.seed
     assert seed is not None
     assert seed.data_signed_off == SignOff(by="Dhruvik", on=date(2026, 12, 4))
@@ -99,8 +100,9 @@ def test_the_definition_names_its_seed_and_whether_the_seed_data_was_signed_off(
 
 def test_a_source_for_an_outcome_the_study_has_no_data_for_is_rejected(
     store: EvidenceStore,
+    tmp_path: Path,
 ) -> None:
-    (store.root / "topical-demo" / "studies" / "x.yaml").write_text(
+    (tmp_path / "topical-demo" / "studies" / "x.yaml").write_text(
         "id: x\nlabel: X\noutcomes: {}\nsources:\n  iga: {file: a.xlsx, rows: [2]}\n"
     )
 
@@ -111,10 +113,10 @@ def test_a_source_for_an_outcome_the_study_has_no_data_for_is_rejected(
 def test_a_seeded_living_meta_analysis_is_not_published_before_its_seed_data_is_signed_off(
     store: EvidenceStore, tmp_path: Path
 ) -> None:
-    shutil.copytree(REPO / "evidence" / "skeleton-demo", store.root / "skeleton-demo")
+    shutil.copytree(REPO / "evidence" / "skeleton-demo", tmp_path / "skeleton-demo")
     out = tmp_path / "site"
 
-    build_site_data(store.root, out)
+    build_site_data(tmp_path, out)
 
     published = json.loads((out / "snapshot.json").read_text())["livingMetaAnalyses"]
     assert [a["id"] for a in published] == ["skeleton-demo"]

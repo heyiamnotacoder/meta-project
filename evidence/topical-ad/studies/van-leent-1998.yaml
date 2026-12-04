@@ -15,11 +15,12 @@ sources:
       outcome/20230724_Clinician_signs_bin.xlsx
     rows:
     - 74
-    note: first of 2 rows used; rows 75 not used; events and participants divided by 1.5 (1 + ICC 0.5,
-      split-body)
+    note: first of 2 rows used; rows 75 not used; events and participants divided by the design effect
+      1.5 (assumed ICC 0.5)
 rob2:
   clinician-signs-binary:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       period_and_carryover: some-concerns

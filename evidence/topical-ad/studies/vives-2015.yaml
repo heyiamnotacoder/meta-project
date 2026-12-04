@@ -12,6 +12,12 @@ outcomes:
   - treatment: tacrolimus-0-1pct
     events: 7
     total: 8
+not_extractable:
+  patient-symptoms-binary: 'Numbers could not be read: ''placebo/vehicle (row 421)'' left out: a percentage
+    without a denominator: ''36 (%)''; ''UR-1505 0.5% (row 422)'' left out: a percentage without a denominator:
+    ''50 (%)''; ''UR-1505 1% (row 423)'' left out: a percentage without a denominator: ''22 (%)''; ''UR-1505
+    2% (row 424)'' left out: a percentage without a denominator: ''44 (%)''; ''tacrolimus 0.1% (row 425)''
+    left out: a percentage without a denominator: ''93 (%)''.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -22,11 +28,12 @@ sources:
     - 465
     - 466
     - 467
-    note: 'left out, not Treatments of the NMA: UR-1505 0.5% (row 464), UR-1505 2% (row 466); events and
-      participants divided by 1.5 (1 + ICC 0.5, split-body)'
+    note: 'left out, not Treatments of the network: UR-1505 0.5% (row 464), UR-1505 2% (row 466); events
+      and participants divided by the design effect 1.5 (assumed ICC 0.5)'
 rob2:
   iga-success:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       period_and_carryover: some-concerns

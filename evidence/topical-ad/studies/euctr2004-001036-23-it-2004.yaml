@@ -42,6 +42,7 @@ sources:
 rob2:
   iga-success:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       deviations_from_intended_interventions: low
@@ -50,6 +51,7 @@ rob2:
       selection_of_the_reported_result: low
   clinician-signs-binary:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       deviations_from_intended_interventions: low
@@ -58,6 +60,7 @@ rob2:
       selection_of_the_reported_result: low
   patient-symptoms-binary:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       deviations_from_intended_interventions: low

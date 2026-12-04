@@ -52,7 +52,7 @@ sources:
     - 168
     - 169
     - 170
-    note: 'left out, not Treatments of the NMA: delgocitinib 1% (row 168), delgocitinib 3% (row 169)'
+    note: 'left out, not Treatments of the network: delgocitinib 1% (row 168), delgocitinib 3% (row 169)'
   clinician-signs-binary:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Clinician_signs_bin.xlsx
@@ -63,7 +63,7 @@ sources:
     - 156
     - 157
     - 158
-    note: 'left out, not Treatments of the NMA: delgocitinib 1% (row 156), delgocitinib 3% (row 157)'
+    note: 'left out, not Treatments of the network: delgocitinib 1% (row 156), delgocitinib 3% (row 157)'
   withdrawals-adverse-events:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Withdrawals.xlsx
@@ -74,10 +74,11 @@ sources:
     - 154
     - 155
     - 156
-    note: 'left out, not Treatments of the NMA: delgocitinib 1% (row 154), delgocitinib 3% (row 155)'
+    note: 'left out, not Treatments of the network: delgocitinib 1% (row 154), delgocitinib 3% (row 155)'
 rob2:
   iga-success:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       deviations_from_intended_interventions: low
@@ -86,6 +87,7 @@ rob2:
       selection_of_the_reported_result: some-concerns
   clinician-signs-binary:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       deviations_from_intended_interventions: low
@@ -94,6 +96,7 @@ rob2:
       selection_of_the_reported_result: some-concerns
   withdrawals-adverse-events:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       deviations_from_intended_interventions: low

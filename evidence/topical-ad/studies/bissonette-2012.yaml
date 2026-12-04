@@ -18,10 +18,11 @@ sources:
     - 318
     - 319
     note: '''tapinarof 0.5%'' events are 50% of 50; ''tapinarof 1%'' events are 63.4% of 41; ''placebo/vehicle''
-      events are 15.8% of 38; left out, not Treatments of the NMA: tapinarof 0.5% (row 317)'
+      events are 15.8% of 38; left out, not Treatments of the network: tapinarof 0.5% (row 317)'
 rob2:
   iga-success:
     overall: high
+    overall_derived: true
     domains:
       randomisation: low
       deviations_from_intended_interventions: some-concerns

@@ -19,10 +19,11 @@ sources:
     rows:
     - 253
     - 254
-    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+    note: events and participants divided by the design effect 1.5 (assumed ICC 0.5)
 rob2:
   clinician-signs-binary:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       period_and_carryover: some-concerns

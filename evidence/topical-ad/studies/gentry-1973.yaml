@@ -18,6 +18,7 @@ sources:
 rob2:
   iga-success:
     overall: high
+    overall_derived: true
     domains:
       randomisation: low
       deviations_from_intended_interventions: high

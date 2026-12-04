@@ -17,7 +17,7 @@ from meta_project.llm import (
     SpendLog,
 )
 from meta_project.pipeline._run import run_daily_update
-from meta_project.pipeline._seed import load_seed_into, set_aside_report
+from meta_project.pipeline._seed import load_seed_into
 from meta_project.pipeline._site import build_site_data
 from meta_project.retrieval import ClinicalTrialsGovResults, PubMedAbstracts, Retriever
 from meta_project.search import (
@@ -66,7 +66,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         loaded = load_seed_into(
             EvidenceStore(args.evidence), args.living_meta_analysis_id, args.seed_sources
         )
-        report = set_aside_report(loaded)
+        report = loaded.report()
         if args.report:
             args.report.write_text(report, encoding="utf-8")
         else:

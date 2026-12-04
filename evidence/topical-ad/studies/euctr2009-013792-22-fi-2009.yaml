@@ -1,0 +1,12 @@
+id: euctr2009-013792-22-fi-2009
+label: EUCTR2009-013792-22-FI 2009
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: 'Numbers could not be read: ''LEO29102 0.03% (row 473)'' left out: a percentage without
+    a denominator: ''8.3 (%)''; ''LEO29102 0.1% (row 474)'' left out: a percentage without a denominator:
+    ''20 (%)''; ''LEO29102 0.3% (row 475)'' left out: a percentage without a denominator: ''36 (%)'';
+    ''LEO29102 1% (row 476)'' left out: a percentage without a denominator: ''34.5 (%)''; ''LEO29102 2.5%
+    (row 477)'' left out: a percentage without a denominator: ''43.3 (%)''; ''placebo/vehicle (row 478)''
+    left out: a percentage without a denominator: ''24 (%)''; ''pimecrolimus 1% (row 479)'' left out:
+    a percentage without a denominator: ''48 (%)''.'

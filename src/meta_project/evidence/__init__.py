@@ -132,10 +132,6 @@ class EvidenceStore:
     def __init__(self, root: Path) -> None:
         self._root = root
 
-    @property
-    def root(self) -> Path:
-        return self._root
-
     def living_meta_analysis_ids(self) -> tuple[str, ...]:
         return list_ids(self._root)
 

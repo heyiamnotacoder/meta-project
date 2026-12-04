@@ -15,7 +15,7 @@ sources:
       outcome/20230724_IGA_bin.xlsx
     rows:
     - 157
-    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+    note: events and participants divided by the design effect 1.5 (assumed ICC 0.5)
 rob2:
   iga-success:
     overall: high

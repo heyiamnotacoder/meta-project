@@ -32,8 +32,8 @@ sources:
     - 494
     - 495
     note: '''ruxolitinib 1.5%'' events are 53.8% of 253; ''placebo/vehicle'' events are 15.1% of 126;
-      ''ruxolitinib 0.75%'' events are 50% of 252; left out, not Treatments of the NMA: ruxolitinib 0.75%
-      (row 495)'
+      ''ruxolitinib 0.75%'' events are 50% of 252; left out, not Treatments of the network: ruxolitinib
+      0.75% (row 495)'
   clinician-signs-binary:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Clinician_signs_bin.xlsx
@@ -42,8 +42,8 @@ sources:
     - 457
     - 458
     note: '''ruxolitinib 1.5%'' events are 62.1% of 253; ''placebo/vehicle'' events are 24.6% of 126;
-      ''ruxolitinib 0.75%'' events are 56% of 252; left out, not Treatments of the NMA: ruxolitinib 0.75%
-      (row 458)'
+      ''ruxolitinib 0.75%'' events are 56% of 252; left out, not Treatments of the network: ruxolitinib
+      0.75% (row 458)'
   patient-symptoms-binary:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Patient_symptoms_bin.xlsx
@@ -52,10 +52,12 @@ sources:
     - 452
     - 453
     note: '''ruxolitinib 1.5%'' events are 52.2% of 161; ''placebo/vehicle'' events are 15.4% of 78; ''ruxolitinib
-      0.75%'' events are 40.4% of 156; left out, not Treatments of the NMA: ruxolitinib 0.75% (row 453)'
+      0.75%'' events are 40.4% of 156; left out, not Treatments of the network: ruxolitinib 0.75% (row
+      453)'
 rob2:
   iga-success:
     overall: high
+    overall_derived: true
     domains:
       randomisation: low
       deviations_from_intended_interventions: some-concerns
@@ -64,6 +66,7 @@ rob2:
       selection_of_the_reported_result: low
   clinician-signs-binary:
     overall: high
+    overall_derived: true
     domains:
       randomisation: low
       deviations_from_intended_interventions: some-concerns
@@ -72,6 +75,7 @@ rob2:
       selection_of_the_reported_result: low
   patient-symptoms-binary:
     overall: high
+    overall_derived: true
     domains:
       randomisation: low
       deviations_from_intended_interventions: some-concerns

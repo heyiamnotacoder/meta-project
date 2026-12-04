@@ -18,11 +18,12 @@ sources:
     - 256
     - 257
     - 258
-    note: 'left out, not Treatments of the NMA: TCS unclassified (row 255), TCS unclassified (row 256);
-      events and participants divided by 1.5 (1 + ICC 0.5, split-body)'
+    note: 'left out, not Treatments of the network: TCS unclassified (row 255), TCS unclassified (row
+      256); events and participants divided by the design effect 1.5 (assumed ICC 0.5)'
 rob2:
   clinician-signs-binary:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       period_and_carryover: some-concerns

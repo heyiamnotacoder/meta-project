@@ -7,8 +7,8 @@ few published analysis files (`pairs_*.xlsx`) show it used, applied per Outcome:
 
 1. Short-term rows only (the Seed's NMAs are all short-term).
 2. Each arm's node is the Seed's own; steroids take theirs from the CSR141 potency.
-   Arms whose node is not a Treatment of the NMA (unlicensed doses, for example) are
-   left out.
+   Doses are compared as numbers ("0.10%" is "0.1%"). Arms whose node is not a Treatment
+   of the NMA (unlicensed doses, "TCS unclassified") are left out.
 3. Counts: whole numbers as they are; "73 (69%)" is 73; a bare percentage is that share
    of the arm's denominator, rounded half up. Anything else leaves the arm out.
 4. A study's whole-population rows are used. Only when it reports nothing but subgroups
@@ -18,16 +18,19 @@ few published analysis files (`pairs_*.xlsx`) show it used, applied per Outcome:
    Treatment are combined (ADR-0006).
 6. When one comparison is reported at several short-term timepoints, the latest is used.
    When it is reported more than once at one timepoint (two adverse event rows of the
-   same kind), the first row is used, unless `CHOSEN_ROWS` records otherwise.
+   same kind), the first row is used.
 7. Within-participant (split-body) studies: events and denominators are divided by
    1 + ICC, ICC 0.5, and rounded half up: the Seed's "variance-adjusted denominators"
    (`extraction.WithinParticipantDesign`). Crossover studies are used as reported, as
    the Seed's workbooks give them.
-8. RoB 2 is the Seed's, from the row used; an empty overall cell is filled by the Seed's
-   own rule from the domains.
+8. RoB 2 is the Seed's, from the row used. An empty overall cell is filled by the Seed's
+   stated rule from the domains and marked `overall_derived`.
 
 What is not loaded is returned in `SeedLoad.set_aside`, with the reason, for the
-Maintainer's check.
+Maintainer's check. An Outcome whose numbers could not be read, or that the design rules
+make unusable, is also recorded in the study file as reported without data (ADR-0006), so
+the page lists it. One whose only other arms are on drugs outside the network is not: the
+study adds nothing to that network, as in the Seed's own analysis.
 """
 
 import re
@@ -42,21 +45,19 @@ from meta_project.evidence import (
     EvidenceError,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
+    NoDataReason,
+    ReportedWithoutData,
     RoB2Judgement,
     RoB2Level,
     StudyDesign,
 )
 from meta_project.extraction import (
-    Adjustment,
-    ArmsOutsideNetwork,
-    CombinedArms,
-    DesignEffect,
-    FirstPeriodData,
     ParallelDesign,
     ReportedArm,
     ReportedOutcome,
     WithinParticipantDesign,
     apply_design_rules,
+    describe,
 )
 from meta_project.seed._cochrane_lax_2024._cells import (
     ROB2_DOMAINS,
@@ -74,32 +75,43 @@ from meta_project.seed._cochrane_lax_2024._outcomes import (
     OutcomeSource,
 )
 from meta_project.seed._types import SeedLoad, SetAside
-from meta_project.seed._workbook import Row, read_rows
+from meta_project.seed._workbook import Cell, Row, read_rows
 
-DATASET = "seed-sources/cochrane-lax-2024"
-"""Where the Seed's files are, relative to the repository root (ADR-0004)."""
+DATASET = "cochrane-lax-2024"
+"""The Seed's folder in `seed-sources/` (ADR-0004)."""
 
 WITHIN_PARTICIPANT_ICC = 0.5
 """The Seed's assumed intraclass correlation for split-body studies (Lax 2024, Methods)."""
 
-CHOSEN_ROWS: Mapping[tuple[str, str], tuple[int, str]] = {}
-"""(Outcome id, study label) -> (spreadsheet row of the head row to use, why), where the
-Seed used another row than rule 6 picks."""
+DESIGN_LABELS = {"Barba-Rubio 1976": "Barba-Rubio 1976 BC"}
+"""Studies whose label in the Characteristics workbook differs from the outcome workbooks."""
 
 Side = Literal["Intervention", "Comparator"]
 
 
 @dataclass(frozen=True)
 class _Arm:
+    """One side of a workbook row: its columns are "<side> node", "<side> denominator"..."""
+
     row: Row
     side: Side
+
+    def text(self, column: str) -> str:
+        return self.row.text(f"{self.side} {column}")
+
+    def cell(self, column: str) -> Cell:
+        return self.row.cells.get(f"{self.side} {column}")
+
+    @property
+    def node_key(self) -> str:
+        return f"{self.side}:{self.text('node')}:{self.text('potency (CSR141)')}"
 
 
 @dataclass
 class _Block:
     """One head row and the arms under it: one comparison, or one multi-arm table."""
 
-    study: str
+    study_label: str
     head: Row
     arms: list[_Arm] = field(default_factory=list)
 
@@ -108,42 +120,77 @@ class _Block:
         return tuple(sorted({self.head.number, *(a.row.number for a in self.arms)}))
 
 
-def load_cochrane_lax_2024(sources: Path, definition: LivingMetaAnalysisDefinition) -> SeedLoad:
-    """Read `sources` (the `seed-sources/cochrane-lax-2024` folder) for every Outcome of
-    `definition`, whose Treatment names must be the Seed's node names."""
+@dataclass(frozen=True)
+class _Loaded:
+    """One Outcome of one study, ready for its study file."""
+
+    arms: tuple[ArmCount, ...]
+    source: DataSource
+    rob2: RoB2Judgement | None
+
+
+@dataclass
+class _Study:
+    outcomes: dict[str, _Loaded] = field(default_factory=dict)
+    without_data: dict[str, ReportedWithoutData] = field(default_factory=dict)
+
+
+def load_cochrane_lax_2024(
+    seed_sources: Path, definition: LivingMetaAnalysisDefinition
+) -> SeedLoad:
+    """Read the Seed's workbooks under `seed_sources` for every Outcome of `definition`,
+    whose Treatment names must be the Seed's node names."""
     missing = [o.id for o in definition.outcomes if o.id not in OUTCOMES]
     if missing:
         raise EvidenceError(f"no Seed workbook for Outcomes {missing}")
-    treatments = {t.name: t.id for t in definition.treatments}
-    designs = _designs(read_rows(sources / CHARACTERISTICS))
+    folder = seed_sources / DATASET
+    treatments = {_dose_as_number(t.name): t.id for t in definition.treatments}
+    designs = _designs(read_rows(folder / CHARACTERISTICS))
 
-    by_study: dict[str, dict[str, tuple[tuple[ArmCount, ...], DataSource, RoB2Judgement | None]]]
-    by_study = {}
+    studies: dict[str, _Study] = {}
     set_aside: list[SetAside] = []
     for outcome in definition.outcomes:
         source = OUTCOMES[outcome.id]
-        blocks = _blocks(read_rows(sources / source.path))
-        for study, study_blocks in _by_study(b for b in blocks if _wanted(b, source)).items():
+        blocks = _blocks(read_rows(folder / source.path))
+        for label, study_blocks in _by_study(b for b in blocks if _wanted(b, source)).items():
             loaded = _load_outcome(
-                outcome.id, study, study_blocks, source, treatments, designs.get(study)
+                outcome.id, label, study_blocks, source, treatments, _design(designs, label)
             )
-            if isinstance(loaded, SetAside):
-                set_aside.append(loaded)
-            else:
-                by_study.setdefault(study, {})[outcome.id] = loaded
+            if isinstance(loaded, _Loaded):
+                studies.setdefault(label, _Study()).outcomes[outcome.id] = loaded
+                continue
+            set_aside.append(loaded)
+            if loaded.recorded_as is not None:
+                without = ReportedWithoutData(loaded.recorded_as, loaded.reason)
+                studies.setdefault(label, _Study()).without_data[outcome.id] = without
 
-    studies = tuple(
-        IncludedStudy(
-            id=_study_id(label),
-            label=label,
-            outcomes={o: arms for o, (arms, _, _) in outcomes.items()},
-            design=designs.get(label),
-            sources={o: src for o, (_, src, _) in outcomes.items()},
-            rob2={o: rob for o, (_, _, rob) in outcomes.items() if rob is not None},
-        )
-        for label, outcomes in sorted(by_study.items())
+    return SeedLoad(
+        studies=tuple(
+            IncludedStudy(
+                id=_study_id(label),
+                label=label,
+                outcomes={o: loaded.arms for o, loaded in study.outcomes.items()},
+                reported_without_data=study.without_data,
+                design=_design(designs, label),
+                sources={o: loaded.source for o, loaded in study.outcomes.items()},
+                rob2={o: x.rob2 for o, x in study.outcomes.items() if x.rob2 is not None},
+            )
+            for label, study in sorted(studies.items())
+        ),
+        set_aside=tuple(set_aside),
     )
-    return SeedLoad(studies=studies, set_aside=tuple(set_aside))
+
+
+def _design(designs: Mapping[str, StudyDesign], label: str) -> StudyDesign | None:
+    return designs.get(DESIGN_LABELS.get(label, label))
+
+
+_DECIMAL = re.compile(r"(\d+\.\d*?)0+(?=\D|$)")
+
+
+def _dose_as_number(name: str) -> str:
+    """ "LEO29102 0.10%" and "LEO29102 0.1%" are one node; so are "2.0%" and "2%"."""
+    return _DECIMAL.sub(lambda m: m.group(1).rstrip("."), name)
 
 
 def _label(text: str) -> str:
@@ -196,7 +243,7 @@ def _wanted(block: _Block, source: OutcomeSource) -> bool:
 def _by_study(blocks: Iterable[_Block]) -> dict[str, list[_Block]]:
     by_study: dict[str, list[_Block]] = {}
     for block in blocks:
-        by_study.setdefault(block.study, []).append(block)
+        by_study.setdefault(block.study_label, []).append(block)
     return by_study
 
 
@@ -206,51 +253,67 @@ def _whole_population(block: _Block) -> bool:
 
 def _load_outcome(
     outcome_id: str,
-    study: str,
+    study_label: str,
     blocks: Sequence[_Block],
     source: OutcomeSource,
     treatments: Mapping[str, str],
     design: StudyDesign | None,
-) -> tuple[tuple[ArmCount, ...], DataSource, RoB2Judgement | None] | SetAside:
+) -> _Loaded | SetAside:
     notes: list[str] = []
     whole = [b for b in blocks if _whole_population(b)]
     if whole:
-        chosen = _one_per_comparison(outcome_id, study, whole, notes)
+        chosen = _one_per_comparison(whole, notes)
     else:
         chosen = list(blocks)
         subgroups = ", ".join(b.head.text("Within-trial subgroup?") for b in blocks)
         notes.append(f"only subgroups reported ({subgroups}); summed")
 
     reported: list[ReportedArm] = []
+    unreadable = False
     taken: set[str] = set()
     for block in chosen:
-        arms = [a for a in (_arm(arm, source, treatments, notes) for arm in block.arms) if a]
+        arms = []
+        for arm in block.arms:
+            read = _arm(arm, source, treatments, notes)
+            if isinstance(read, ReportedArm):
+                arms.append(read)
+            else:
+                notes.append(read)
+                unreadable = True
         if whole:  # rule 5: a shared arm is taken from its first comparison only
             arms = [a for a in arms if _node(a) not in taken]
             taken.update(_node(a) for a in arms)
         reported.extend(arms)
 
     data_source = DataSource(
-        file=f"{DATASET}/{source.path}",
+        file=f"seed-sources/{DATASET}/{source.path}",
         rows=tuple(sorted({r for b in chosen for r in b.rows})),
     )
 
-    def set_aside(why: str) -> SetAside:
+    def set_aside(why: str, recorded_as: NoDataReason | None) -> SetAside:
         outside = [a.label for a in reported if a.treatment is None]
         if outside:
             notes.append(f"not Treatments of the NMA: {', '.join(outside)}")
-        return SetAside(outcome_id, study, data_source, f"{why}: {'; '.join(notes) or 'none'}")
+        reason = f"{why}: {'; '.join(notes)}." if notes else f"{why}."
+        return SetAside(outcome_id, study_label, data_source, reason, recorded_as)
 
     if len({a.treatment for a in reported if a.treatment is not None}) < 2:
-        return set_aside("fewer than two Treatments")
+        if unreadable:
+            return set_aside("Numbers could not be read", "data-not-extractable")
+        return set_aside("Fewer than two Treatments of the network", None)
+    if design == "crossover":
+        notes.append("crossover trial: counts used as the Seed's workbook gives them")
     applied = apply_design_rules(
         _design_rule(design), {outcome_id: ReportedOutcome(arms=tuple(reported))}
     )
     if outcome_id in applied.unusable:
-        return set_aside(applied.unusable[outcome_id])
-    notes.extend(_describe(adjustment) for adjustment in applied.adjustments.get(outcome_id, ()))
-    data_source = DataSource(data_source.file, data_source.rows, "; ".join(notes) or None)
-    return tuple(applied.outcomes[outcome_id]), data_source, _rob2(chosen[0].head)
+        return set_aside(applied.unusable[outcome_id].capitalize(), "unusable-design")
+    notes.extend(describe(adjustment) for adjustment in applied.adjustments.get(outcome_id, ()))
+    return _Loaded(
+        arms=tuple(applied.outcomes[outcome_id]),
+        source=DataSource(data_source.file, data_source.rows, "; ".join(notes) or None),
+        rob2=_rob2(chosen[0].head),
+    )
 
 
 def _node(arm: ReportedArm) -> str:
@@ -258,38 +321,18 @@ def _node(arm: ReportedArm) -> str:
 
 
 def _design_rule(design: StudyDesign | None) -> ParallelDesign | WithinParticipantDesign:
+    """The Seed analysed crossover trials as reported, so they are not `CrossoverDesign`
+    here (ADR-0012)."""
     if design == "within-participant":
         return WithinParticipantDesign(icc=WITHIN_PARTICIPANT_ICC)
     return ParallelDesign()
 
 
-def _describe(adjustment: Adjustment) -> str:
-    match adjustment:
-        case ArmsOutsideNetwork(labels=labels):
-            return f"left out, not Treatments of the NMA: {', '.join(labels)}"
-        case CombinedArms():
-            return "arms on one Treatment combined"
-        case DesignEffect(value=value, icc=icc):
-            return f"events and participants divided by {value:g} (1 + ICC {icc:g}, split-body)"
-        case FirstPeriodData():
-            return "first-period data used"
-
-
-def _one_per_comparison(
-    outcome_id: str, study: str, blocks: Sequence[_Block], notes: list[str]
-) -> list[_Block]:
+def _one_per_comparison(blocks: Sequence[_Block], notes: list[str]) -> list[_Block]:
     """Rule 6: one block for each set of arms (comparison)."""
-    if (choice := CHOSEN_ROWS.get((outcome_id, study))) is not None:
-        row, why = choice
-        notes.append(f"row {row} used: {why}")
-        return [b for b in blocks if b.head.number == row]
     groups: dict[frozenset[str], list[_Block]] = {}
     for block in blocks:
-        key = frozenset(
-            f"{a.side}:{a.row.text(f'{a.side} node')}:{a.row.text(f'{a.side} potency (CSR141)')}"
-            for a in block.arms
-        )
-        groups.setdefault(key, []).append(block)
+        groups.setdefault(frozenset(a.node_key for a in block.arms), []).append(block)
     chosen = []
     for group in groups.values():
         if len(group) == 1:
@@ -307,34 +350,30 @@ def _one_per_comparison(
 
 
 def _arm(
-    arm: _Arm, source: OutcomeSource, treatments: Mapping[str, str], notes: list[str]
-) -> ReportedArm | None:
-    side, row = arm.side, arm.row
+    arm: _Arm, source: OutcomeSource, treatments: Mapping[str, str], derived: list[str]
+) -> ReportedArm | str:
+    """The arm, or why its node or numbers could not be read. How a count was derived is
+    added to `derived`."""
     try:
-        name = node(row.text(f"{side} node"), row.text(f"{side} potency (CSR141)"))
+        name = node(arm.text("node"), arm.text("potency (CSR141)"))
     except Unusable as problem:
-        notes.append(f"row {row.number}: {problem}")
-        return None
-    label = f"{name} (row {row.number})"
+        return f"row {arm.row.number}: {problem}"
+    label = f"{name} (row {arm.row.number})"
     try:
-        total: Count | None = count(row.cells.get(f"{side} denominator"))
+        total: Count | None = count(arm.cell("denominator"))
     except Unusable:
         total = None
     try:
-        events = count(
-            row.cells.get(f"{side} {source.count}"), None if total is None else total.value
-        )
+        events = count(arm.cell(source.count), None if total is None else total.value)
         if total is None:
-            raise Unusable(f"no denominator: {row.text(f'{side} denominator')!r}")
+            raise Unusable(f"no denominator: {arm.text('denominator')!r}")
     except Unusable as problem:
-        notes.append(f"{label!r} left out: {problem}")
-        return None
+        return f"{label!r} left out: {problem}"
     if events.value > total.value:
-        notes.append(f"{label!r} left out: more events than participants")
-        return None
+        return f"{label!r} left out: more events than participants"
     if events.note:
-        notes.append(f"{name!r} events are {events.note}")
-    return ReportedArm(label, treatments.get(name), events.value, total.value)
+        derived.append(f"{name!r} events are {events.note}")
+    return ReportedArm(label, treatments.get(_dose_as_number(name)), events.value, total.value)
 
 
 def _rob2(head: Row) -> RoB2Judgement | None:
@@ -346,5 +385,5 @@ def _rob2(head: Row) -> RoB2Judgement | None:
     if overall is None:
         if not domains:
             return None
-        overall = rob2_overall(domains)
+        return RoB2Judgement(rob2_overall(domains), domains, overall_derived=True)
     return RoB2Judgement(overall=overall, domains=domains)

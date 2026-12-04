@@ -50,6 +50,7 @@ class SearchStrategy:
 
 
 Republish = Literal["arm-level", "derived-estimates-only"]
+REPUBLISH: tuple[Republish, ...] = get_args(Republish)
 """What the site may show from a Seed's data (docs/seed-dataset-audit.md, spec story 36)."""
 
 
@@ -165,6 +166,9 @@ class RoB2Judgement:
 
     overall: RoB2Level
     domains: Mapping[str, RoB2Level]
+    overall_derived: bool = False
+    """True when the source gave only the domains and `overall` was worked out from them by
+    the source's own rule, rather than given."""
 
 
 SourceKind = Literal["registry_results", "abstract"]

@@ -23,6 +23,9 @@ outcomes:
   - treatment: tcs-mild
     events: 0
     total: 56
+not_extractable:
+  application-site-reactions: 'Numbers could not be read: ''TCS moderate (row 40)'' left out: not a count:
+    ''not reported''; ''TCS mild (row 40)'' left out: not a count: ''not reported''.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -43,6 +46,7 @@ sources:
 rob2:
   iga-success:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       deviations_from_intended_interventions: some-concerns
@@ -51,6 +55,7 @@ rob2:
       selection_of_the_reported_result: some-concerns
   patient-symptoms-binary:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       deviations_from_intended_interventions: some-concerns
@@ -59,6 +64,7 @@ rob2:
       selection_of_the_reported_result: some-concerns
   skin-thinning:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       deviations_from_intended_interventions: some-concerns

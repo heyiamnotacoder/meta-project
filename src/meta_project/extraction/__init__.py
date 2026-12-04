@@ -23,6 +23,7 @@ from meta_project.extraction._design_rules import (
     StudyDesign,
     WithinParticipantDesign,
     apply_design_rules,
+    describe,
 )
 from meta_project.extraction._extract import (
     PIPELINE_VERSION,
@@ -50,5 +51,6 @@ __all__ = [
     "StudyDesign",
     "WithinParticipantDesign",
     "apply_design_rules",
+    "describe",
     "extract",
 ]

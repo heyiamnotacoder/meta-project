@@ -9,6 +9,13 @@ outcomes:
   - treatment: placebo
     events: 1
     total: 98
+not_extractable:
+  iga-success: 'Numbers could not be read: ''pimecrolimus 1% (row 39)'' left out: a percentage without
+    a denominator: ''53 (%)''; ''placebo/vehicle (row 39)'' left out: a percentage without a denominator:
+    ''20 (%)''.'
+  patient-symptoms-binary: 'Numbers could not be read: ''pimecrolimus 1% (row 38)'' left out: a percentage
+    without a denominator: ''63 (%)''; ''placebo/vehicle (row 38)'' left out: a percentage without a denominator:
+    ''36 (%)''.'
 sources:
   application-site-reactions:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

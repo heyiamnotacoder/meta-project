@@ -52,7 +52,7 @@ An Included Study that reports an Outcome but adds nothing to its pooled estimat
 _Avoid_: excluded (it is still an Included Study), dropped
 
 **Design Rule**:
-A Cochrane Handbook rule that turns a multi-arm, crossover or cluster trial's reported arms into data that counts no patient twice: arms on one Treatment combined, a crossover trial's first-period data, a cluster trial divided by its design effect (ADR-0006).
+A Cochrane Handbook rule that turns a multi-arm, crossover, cluster or split-body trial's reported arms into data that counts no patient twice: arms on one Treatment combined, a crossover trial's first-period data, a cluster trial divided by its design effect, a split-body (within-participant) trial divided by the design effect of a pair, 1 + ICC (ADR-0006).
 _Avoid_: design adjustment, unit-of-analysis fix
 
 **Unusable Design**:

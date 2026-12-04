@@ -29,19 +29,19 @@ sources:
       outcome/20230724_IGA_bin.xlsx
     rows:
     - 26
-    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+    note: events and participants divided by the design effect 1.5 (assumed ICC 0.5)
   application-site-reactions:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Local AE.xlsx
     rows:
     - 28
-    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+    note: events and participants divided by the design effect 1.5 (assumed ICC 0.5)
   skin-thinning:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Local AE.xlsx
     rows:
     - 27
-    note: events and participants divided by 1.5 (1 + ICC 0.5, split-body)
+    note: events and participants divided by the design effect 1.5 (assumed ICC 0.5)
 rob2:
   iga-success:
     overall: high

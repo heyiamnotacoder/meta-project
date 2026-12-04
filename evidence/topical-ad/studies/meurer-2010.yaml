@@ -55,6 +55,7 @@ sources:
 rob2:
   iga-success:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       deviations_from_intended_interventions: low
@@ -63,6 +64,7 @@ rob2:
       selection_of_the_reported_result: some-concerns
   patient-symptoms-binary:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       deviations_from_intended_interventions: low
@@ -71,6 +73,7 @@ rob2:
       selection_of_the_reported_result: some-concerns
   application-site-reactions:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       deviations_from_intended_interventions: low
@@ -79,6 +82,7 @@ rob2:
       selection_of_the_reported_result: some-concerns
   skin-thinning:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       deviations_from_intended_interventions: low

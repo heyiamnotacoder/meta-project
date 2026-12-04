@@ -33,8 +33,8 @@ sources:
     - 348
     - 349
     - 350
-    note: 'left out, not Treatments of the NMA: pimecrolimus 0.05% (row 345), pimecrolimus 0.2% (row 346),
-      pimecrolimus 0.6% (row 347)'
+    note: 'left out, not Treatments of the network: pimecrolimus 0.05% (row 345), pimecrolimus 0.2% (row
+      346), pimecrolimus 0.6% (row 347)'
   application-site-reactions:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Local AE.xlsx
@@ -45,11 +45,12 @@ sources:
     - 455
     - 456
     - 457
-    note: 'left out, not Treatments of the NMA: pimecrolimus 0.05% (row 452), pimecrolimus 0.2% (row 453),
-      pimecrolimus 0.6% (row 454)'
+    note: 'left out, not Treatments of the network: pimecrolimus 0.05% (row 452), pimecrolimus 0.2% (row
+      453), pimecrolimus 0.6% (row 454)'
 rob2:
   patient-symptoms-binary:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       deviations_from_intended_interventions: low
@@ -58,6 +59,7 @@ rob2:
       selection_of_the_reported_result: some-concerns
   application-site-reactions:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       deviations_from_intended_interventions: low

@@ -127,6 +127,25 @@ Adjustment = ArmsOutsideNetwork | CombinedArms | FirstPeriodData | DesignEffect
 """What a design rule changed, in order, for the Update Note to state."""
 
 
+def describe(adjustment: Adjustment) -> str:
+    """One sentence on what a design rule changed, for a study's provenance or Update Note."""
+    match adjustment:
+        case ArmsOutsideNetwork(labels=labels):
+            return f"left out, not Treatments of the network: {', '.join(labels)}"
+        case CombinedArms():
+            return "arms on one Treatment combined"
+        case FirstPeriodData():
+            return "first-period data used"
+        case DesignEffect(value=value, icc=icc, icc_reported=reported):
+            icc_source = "reported" if reported else "assumed"
+            return (
+                f"events and participants divided by the design effect {value:.3g} "
+                f"({icc_source} ICC {icc:g})"
+            )
+        case _:
+            assert_never(adjustment)
+
+
 @dataclass(frozen=True)
 class AppliedDesign:
     """One study after the design rules, ready for the evidence store."""

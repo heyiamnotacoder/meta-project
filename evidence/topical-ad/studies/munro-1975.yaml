@@ -19,10 +19,11 @@ sources:
     - 164
     note: only subgroups reported (0.01 (% clobetasone butyrate), 0.025 (% clobetasone butyrate), 0.05
       (% clobetasone butyrate)); summed; arms on one Treatment combined; events and participants divided
-      by 1.5 (1 + ICC 0.5, split-body)
+      by the design effect 1.5 (assumed ICC 0.5)
 rob2:
   iga-success:
     overall: high
+    overall_derived: true
     domains:
       randomisation: some-concerns
       period_and_carryover: some-concerns
