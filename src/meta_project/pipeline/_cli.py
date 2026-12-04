@@ -9,7 +9,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from meta_project.evidence import EvidenceStore
-from meta_project.issues import GitHubIssues, Issue, IssueRef, IssueTracker
+from meta_project.issues import GitHubIssues, Issue, IssueComment, IssueRef, IssueTracker
 from meta_project.llm import (
     DEFAULT_MONTHLY_CAP_USD,
     AnthropicClient,
@@ -55,15 +55,24 @@ def main(argv: Sequence[str] | None = None) -> None:
 def _daily_search_all(evidence_root: Path, spend_log: Path) -> bool:
     """Run the daily search with the real adapters. Returns whether it finished."""
     store = EvidenceStore(evidence_root)
+    pubmed = PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None)
     sources: dict[str, SearchSource] = {
-        "pubmed": PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None),
+        "pubmed": pubmed,
         "europepmc": EuropePmcSource(),
         "clinicaltrials.gov": ClinicalTrialsGovSource(),
     }
     # Override the cap with LLM_MONTHLY_CAP_USD.
     cap = Decimal(os.environ.get("LLM_MONTHLY_CAP_USD") or DEFAULT_MONTHLY_CAP_USD)
     llm = SpendCappedClient(AnthropicClient(), SpendLog(spend_log), cap, _now)
-    report = run_daily_search(store, _now().date(), sources, llm, _issue_tracker(), _run_url())
+    report = run_daily_search(
+        store,
+        _now().date(),
+        sources,
+        llm,
+        _issue_tracker(),
+        notices=pubmed,
+        run_url=_run_url(),
+    )
     for living_meta_analysis_id, screened in report.screened.items():
         print(f"{living_meta_analysis_id}: {screened} new record(s) screened")
     for living_meta_analysis_id, trace in report.failures.items():
@@ -87,9 +96,18 @@ def _issue_tracker() -> IssueTracker:
 
 
 class _PrintedIssues:
+    """For a run by hand. Its evidence changes are not meant to be committed: an
+    Escalation raised here records issue 0, which no later run reopens."""
+
     def open(self, issue: Issue) -> IssueRef:
         print(f"## {issue.title}\n\n{issue.body}\n", file=sys.stderr)
         return IssueRef(number=0, url="(printed above; no issue tracker configured)")
+
+    def comments(self, number: int) -> list[IssueComment]:
+        return []
+
+    def close(self, number: int, comment: str) -> None:
+        print(f"## Closing issue {number}\n\n{comment}\n", file=sys.stderr)
 
 
 def _run_url() -> str | None:

@@ -5,7 +5,7 @@ Every external boundary is an in-memory fake: the search sources, the LLM client
 """
 
 import hashlib
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
@@ -17,7 +17,7 @@ from meta_project import evidence, screening, search
 from meta_project.evidence import EvidenceStore
 from meta_project.llm import LlmReply, LlmRequest
 from meta_project.pipeline import daily_search
-from meta_project.search import Record, SearchWindow
+from meta_project.search import PublicationNotice, Record, SearchWindow
 
 LMA = "test-lma"
 SEED_LAST_SEARCH = date(2025, 11, 30)
@@ -79,6 +79,9 @@ class FakeSource:
     def search(self, query: str, window: SearchWindow) -> list[Record]:
         self.windows.append(window)
         return [r for r in self.records if window.start <= r.entry_date <= window.end]
+
+    def publication_notices(self, pmids: Sequence[str]) -> list[PublicationNotice]:
+        return []
 
 
 @dataclass

@@ -64,12 +64,12 @@ root_package = "meta_project"
 include_external_packages = true
 
 [[tool.importlinter.contracts]]
-name = "Pipeline modules are layered: benchmark -> pipeline -> reporting | screening | extraction -> the rest"
+name = "Pipeline modules are layered: benchmark -> pipeline -> reporting | screening | extraction | escalations -> the rest"
 type = "layers"
 layers = [
     "meta_project.benchmark",
     "meta_project.pipeline",
-    "meta_project.reporting | meta_project.screening | meta_project.extraction",
+    "meta_project.reporting | meta_project.screening | meta_project.extraction | meta_project.escalations",
     "meta_project.stats | meta_project.evidence | meta_project.search | meta_project.llm | meta_project.issues",
 ]
 
@@ -84,6 +84,7 @@ source_modules = [
     "meta_project.search",
     "meta_project.screening",
     "meta_project.extraction",
+    "meta_project.escalations",
     "meta_project.llm",
     "meta_project.issues",
 ]
@@ -103,6 +104,7 @@ source_modules = [
     "meta_project.search",
     "meta_project.screening",
     "meta_project.extraction",
+    "meta_project.escalations",
     "meta_project.issues",
 ]
 forbidden_modules = ["anthropic"]

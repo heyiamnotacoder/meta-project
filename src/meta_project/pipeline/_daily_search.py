@@ -5,8 +5,8 @@ from collections.abc import Mapping, Sequence
 from datetime import date
 from typing import Protocol
 
-from meta_project import screening, search
-from meta_project.evidence import DateRange, EvidenceState, LedgerEntry
+from meta_project import escalations, screening, search
+from meta_project.evidence import DateRange, Escalation, EvidenceState, LedgerEntry
 from meta_project.llm import LlmClient
 
 MAX_RECORDS_PER_RUN = 500
@@ -24,6 +24,10 @@ class ScreeningStore(Protocol):
         self, living_meta_analysis_id: str, entries: Sequence[LedgerEntry]
     ) -> None: ...
 
+    def add_escalations(
+        self, living_meta_analysis_id: str, escalations: Sequence[Escalation]
+    ) -> None: ...
+
 
 def daily_search(
     store: ScreeningStore,
@@ -37,9 +41,10 @@ def daily_search(
 
     Windows are searched oldest first, and each window's records are added to the ledger
     before the next window is searched, so a failed run keeps what it finished, down to
-    the last record it screened. Returns
-    the number of records screened. A day with nothing new writes nothing, and so does a
-    Living Meta-analysis that has no Search Strategy yet.
+    the last record it screened. Returns the number of records screened. A record that
+    needs the Maintainer is recorded as an Escalation alongside its ledger entry (#17). A
+    day with nothing new writes nothing, and so does a Living Meta-analysis that has no
+    Search Strategy yet.
     """
     state = store.load(living_meta_analysis_id)
     strategy, rule = state.definition.search, state.definition.eligibility_rule
@@ -72,6 +77,12 @@ def daily_search(
             # Even if the run stops partway (a failure, or the spending cap), keep what was
             # screened and paid for. The next search reaches a full window back from this
             # window's end, so it finds the records left unscreened here (ADR-0005).
+            # Uncertain or possibly duplicate records are held from now on (#17). The hold
+            # is saved first: if the ledger write then fails, the record is screened again
+            # and its Escalation, already raised, is not raised twice.
+            store.add_escalations(
+                living_meta_analysis_id, escalations.from_screening(entries, state, today)
+            )
             store.append_to_screening_ledger(living_meta_analysis_id, entries)
         for record in records:
             already_screened.add(record.identity)
