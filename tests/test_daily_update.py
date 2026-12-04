@@ -146,6 +146,19 @@ def _retriever(posted: Mapping[str, str] | None = None) -> Retriever:
     return Retriever([FakeRegistryResults(posted or {}), FakeAbstracts()])
 
 
+OPEN_LABEL = "Open label, and the analysis excluded participants who switched arms."
+ROB2_ANSWER = {
+    "overall": "some-concerns",
+    "domains": {
+        "randomisation": {"level": "low", "support": "Central computer randomisation."},
+        "deviations_from_intended_interventions": {"level": "some-concerns", "support": OPEN_LABEL},
+        "missing_outcome_data": {"level": "low", "support": "98% of participants analysed."},
+        "measurement_of_the_outcome": {"level": "low", "support": "Blinded outcome assessors."},
+        "selection_of_the_reported_result": {"level": "low", "support": "As registered."},
+    },
+}
+
+
 def _extracted(label: str, responder: list[tuple[str, int, int]]) -> dict[str, Any]:
     return {
         "study_label": label,
@@ -155,6 +168,7 @@ def _extracted(label: str, responder: list[tuple[str, int, int]]) -> dict[str, A
                 "arms": [
                     {"arm": t, "treatment": t, "events": e, "total": n} for t, e, n in responder
                 ],
+                "rob2": ROB2_ANSWER,
             }
         ],
         "unmapped_arms": [],
@@ -248,6 +262,13 @@ def test_an_eligible_record_is_included_refitted_and_published_as_a_dated_versio
     assert "Posted results of NCT00000501" in llm.prompts[(EXTRACTOR, record.id)]
     assert state.awaiting_inclusion == ()
 
+    # Its RoB 2 judgement, from the same extraction call, for the Outcome it entered.
+    judgement = study.rob2["responder"]
+    assert (judgement.overall, judgement.overall_derived) == ("some-concerns", False)
+    assert judgement.domains["deviations_from_intended_interventions"] == "some-concerns"
+    assert judgement.support["deviations_from_intended_interventions"] == OPEN_LABEL
+    assert set(study.rob2) == {"responder"}
+
     # The Update Note: facts from code, prose from the model, both naming this version.
     [note] = state.update_notes
     assert (note.version, note.date) == ("2026-12-03", date(2026, 12, 3))
@@ -268,6 +289,12 @@ def test_an_eligible_record_is_included_refitted_and_published_as_a_dated_versio
     outcomes = {o["id"]: o for o in analysis["outcomes"]}
     assert outcomes["responder"]["studyCount"] == 4
     assert outcomes["sae"]["studyCount"] == 3
+    # The site names the Pipeline Version that judged the new study's risk of bias.
+    rob = {r["study"]["id"]: r for r in outcomes["responder"]["riskOfBias"]}
+    assert rob[study.id]["assessedBy"] == "pipeline"
+    assert rob[study.id]["pipelineVersion"] == extraction.PIPELINE_VERSION.label
+    domains = {d["domain"]: d for d in rob[study.id]["domains"]}
+    assert domains["deviations_from_intended_interventions"]["support"] == OPEN_LABEL
     assert [u["version"] for u in analysis["updates"]] == ["2026-12-03"]
 
 

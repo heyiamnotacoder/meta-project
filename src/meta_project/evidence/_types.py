@@ -179,6 +179,9 @@ class RoB2Judgement:
     overall_derived: bool = False
     """True when the source gave only the domains and `overall` was worked out from them by
     the source's own rule, rather than given."""
+    support: Mapping[str, str] = field(default_factory=dict)
+    """The reason for each domain's judgement, keyed by domain, where the judge gave one
+    (the pipeline always does)."""
 
 
 SourceKind = Literal["registry_results", "abstract"]

@@ -363,13 +363,18 @@ def _parse_rob2(data: dict[str, Any]) -> RoB2Judgement:
     def level(value: object, field: str) -> RoB2Level:
         return cast(RoB2Level, _one_of(value, ROB2_LEVELS, field))
 
+    domains = {
+        _one_of(d, ROB2_DOMAINS, "rob2 domain"): level(v, f"rob2.{d}")
+        for d, v in (data.get("domains") or {}).items()
+    }
+    support = {str(d): str(text).strip() for d, text in (data.get("support") or {}).items()}
+    if unjudged := sorted(set(support) - set(domains)):
+        raise EvidenceError(f"rob2 support for domains without a judgement: {unjudged}")
     return RoB2Judgement(
         overall=level(data["overall"], "rob2.overall"),
-        domains={
-            _one_of(d, ROB2_DOMAINS, "rob2 domain"): level(v, f"rob2.{d}")
-            for d, v in (data.get("domains") or {}).items()
-        },
+        domains=domains,
         overall_derived=data.get("overall_derived") is True,
+        support=support,
     )
 
 
@@ -431,6 +436,7 @@ def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
             o: {"overall": j.overall}
             | ({"overall_derived": True} if j.overall_derived else {})
             | {"domains": dict(j.domains)}
+            | ({"support": dict(j.support)} if j.support else {})
             for o, j in study.rob2.items()
         }
     if (provenance := study.extraction) is not None:

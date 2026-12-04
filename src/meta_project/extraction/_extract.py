@@ -3,13 +3,16 @@
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
-from typing import Any
+from typing import Any, cast
 
 from meta_project.evidence import (
+    ROB2_LEVELS,
     ArmCount,
     ExtractionProvenance,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
+    RoB2Judgement,
+    RoB2Level,
     ScreenedRecord,
 )
 from meta_project.extraction import _prompts
@@ -68,11 +71,14 @@ def extract(
         raise LlmError(f"{record.id}: the extraction has no list of outcomes")
     treatment_ids = {t.id for t in definition.treatments}
     outcomes: dict[str, tuple[ArmCount, ...]] = {}
+    rob2: dict[str, RoB2Judgement] = {}
     for outcome in definition.outcomes:  # definition order, the first answer for each
         raw = next((o for o in raw_outcomes if _get(o, "outcome") == outcome.id), None)
         arms = None if raw is None else _arm_counts(_get(raw, "arms"), treatment_ids)
         if arms is not None:
             outcomes[outcome.id] = arms
+            if (judgement := _rob2(_get(raw, "rob2"))) is not None:
+                rob2[outcome.id] = judgement
     label = data.get("study_label")
     unmapped = data.get("unmapped_arms")
     return Extraction(
@@ -84,6 +90,7 @@ def extract(
             doi=record.doi,
             registry_ids=record.registry_ids,
             report="registry_result" if record.kind == "registry_result" else "journal_publication",
+            rob2=rob2,
             extraction=ExtractionProvenance(
                 record=record.id,
                 source_kind=source.kind,
@@ -117,6 +124,25 @@ def _arm_counts(raw_arms: object, treatment_ids: set[str]) -> tuple[ArmCount, ..
             return None
         arms.append(ArmCount(treatment=str(treatment), events=events, total=total))
     return tuple(arms) if len(arms) >= 2 else None
+
+
+def _rob2(raw: object) -> RoB2Judgement | None:
+    """The RoB 2 judgement of one Outcome, or None when any part of it is unusable: the
+    Outcome then counts as not yet assessed, which leaves its certainty unrated rather than
+    resting on a partial judgement."""
+    overall, raw_domains = _get(raw, "overall"), _get(raw, "domains")
+    domains: dict[str, RoB2Level] = {}
+    support: dict[str, str] = {}
+    for domain in _prompts.ROB2_DOMAIN_ORDER:
+        answer = _get(raw_domains, domain)
+        level, reason = _get(answer, "level"), _get(answer, "support")
+        if level not in ROB2_LEVELS or not isinstance(reason, str) or not reason.strip():
+            return None
+        domains[domain] = cast(RoB2Level, level)
+        support[domain] = reason.strip()
+    if overall not in ROB2_LEVELS:
+        return None
+    return RoB2Judgement(overall=cast(RoB2Level, overall), domains=domains, support=support)
 
 
 def _get(value: object, key: str) -> Any:
