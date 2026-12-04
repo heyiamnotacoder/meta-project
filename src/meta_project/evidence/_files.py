@@ -13,7 +13,7 @@ without usable data, each with one sentence for the reader:
     not_extractable: {<outcome>: <why>}     reported, but no numbers could be extracted
     unusable_design: {<outcome>: <why>}     e.g. a crossover trial without paired data
 
-and its RoB 2 judgement once it has one (ADR-0009):
+and its RoB 2 judgement once it has one (ADR-0012):
 
     rob:
       by: seed | pipeline                  the Seed's own judgement, or the pipeline's
@@ -25,6 +25,8 @@ and its RoB 2 judgement once it has one (ADR-0009):
       assessed_on: <YYYY-MM-DD>
 """
 
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 from typing import Any, Literal, cast
@@ -34,6 +36,7 @@ import yaml
 from meta_project.evidence._escalations import ESCALATIONS_DIR, read_escalations
 from meta_project.evidence._ledger import LEDGER_FILE, read_ledger
 from meta_project.evidence._types import (
+    PURPOSES,
     ROB_DOMAINS,
     ROB_LEVELS,
     STUDY_REPORTS,
@@ -48,6 +51,7 @@ from meta_project.evidence._types import (
     NoDataReason,
     Outcome,
     PipelineAssessment,
+    Purpose,
     ReportedWithoutData,
     RobJudgement,
     RobLevel,
@@ -71,18 +75,35 @@ def list_ids(root: Path) -> tuple[str, ...]:
 
 def read_state(root: Path, living_meta_analysis_id: str) -> EvidenceState:
     folder = root / living_meta_analysis_id
-    try:
+    with _malformed_as_evidence_error(folder):
         return _read_state(folder, living_meta_analysis_id)
+
+
+def read_definition(root: Path, living_meta_analysis_id: str) -> LivingMetaAnalysisDefinition:
+    folder = root / living_meta_analysis_id
+    with _malformed_as_evidence_error(folder):
+        return _read_definition(folder, living_meta_analysis_id)
+
+
+@contextmanager
+def _malformed_as_evidence_error(folder: Path) -> Iterator[None]:
+    try:
+        yield
+    except EvidenceError:
+        raise
     except (KeyError, TypeError, ValueError) as error:
-        if isinstance(error, EvidenceError):
-            raise
         raise EvidenceError(f"{folder}: malformed evidence ({error!r})") from error
 
 
-def _read_state(folder: Path, living_meta_analysis_id: str) -> EvidenceState:
+def _read_definition(folder: Path, living_meta_analysis_id: str) -> LivingMetaAnalysisDefinition:
     definition = _parse_definition(_read_yaml(folder / DEFINITION_FILE))
     if definition.id != living_meta_analysis_id:
         raise EvidenceError(f"{folder}: id {definition.id!r} does not match its folder")
+    return definition
+
+
+def _read_state(folder: Path, living_meta_analysis_id: str) -> EvidenceState:
+    definition = _read_definition(folder, living_meta_analysis_id)
     # A Registry Result whose journal publication is also on file is replaced by it
     # (ADR-0007), even if its file has not been removed yet.
     studies = without_superseded_registry_results(
@@ -144,6 +165,7 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         eligibility_rule=None if eligibility_rule is None else str(eligibility_rule).strip(),
         search=search,
         style=cast(FrequentistStyle, style),
+        purpose=cast(Purpose, _one_of(data.get("purpose", "live"), PURPOSES, "purpose")),
     )
 
 

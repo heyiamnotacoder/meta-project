@@ -307,3 +307,35 @@ figcaption {
   cursor: help;
   text-decoration: underline dotted;
 }
+.site-nav {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+}
+.site-nav a {
+  color: var(--accent);
+}
+.site-nav a[aria-current="page"] {
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+.benchmark-note {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-weight: normal;
+  font-size: 0.9em;
+}
+.rule-coverage .rule-group {
+  color: var(--muted);
+}
+.benchmark-run h4 {
+  margin: 20px 0 4px;
+}
+.benchmark details,
+.benchmark-run {
+  overflow-x: auto;
+}
+.benchmark td:last-child {
+  white-space: nowrap;
+}
