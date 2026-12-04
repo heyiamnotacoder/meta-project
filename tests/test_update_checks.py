@@ -183,10 +183,18 @@ class World:
                 {
                     "outcome": "responder",
                     "arms": [
-                        {"arm": t, "treatment": t, "events": e, "total": n} for t, e, n in arms
+                        {
+                            "arm": t,
+                            "treatment": t,
+                            "new_treatment_name": "",
+                            "events": e,
+                            "total": n,
+                        }
+                        for t, e, n in arms
                     ],
                 }
             ],
+            "reported_without_numbers": [],
             "unmapped_arms": [],
         }
         return record.id

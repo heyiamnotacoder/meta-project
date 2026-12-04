@@ -13,12 +13,15 @@ from meta_project.evidence import LivingMetaAnalysisDefinition, Outcome, UpdateN
 from meta_project.llm import Effort, LlmClient, LlmError, LlmRequest
 from meta_project.reporting._difference import (
     AddedStudy,
+    AddedTreatment,
     EstimateChange,
     Interval,
+    PoolingChange,
     RankChange,
     VersionDifference,
 )
 from meta_project.reporting._numbers import states_only
+from meta_project.reporting._outcome import UnpooledReason
 from meta_project.reporting._review import (
     ConclusionFlip,
     EffectFlip,
@@ -30,7 +33,7 @@ from meta_project.reporting._review import (
 )
 from meta_project.stats import LogInterval
 
-PROMPT_SET = "update-note-1"
+PROMPT_SET = "update-note-2"
 EFFORT: Effort = "medium"
 
 
@@ -51,8 +54,8 @@ CODE = "code"
 SYSTEM = """\
 You write the prose of an Update Note for a living network meta-analysis: {title}. \
 Readers are clinicians. Write two or three plain sentences that summarise the facts \
-below: which study was added, which Outcomes it entered, and how the estimates and \
-rankings moved.
+below: which study was added, which Outcomes it entered, any new Treatment, any study \
+that is not pooled or is now pooled, and how the estimates and rankings moved.
 
 State nothing that is not in the facts. Every number you write, in digits or in words \
 (including "one", "first" or "both"), must appear in the facts exactly as written there, \
@@ -75,7 +78,9 @@ def update_note_facts(
     names = {t.id: t.name for t in definition.treatments}
     outcomes = {o.id: o for o in definition.outcomes}
     interval = _interval_kind(definition)
-    facts = [_added(study, outcomes) for study in difference.studies_added]
+    facts = [_new_treatment(t) for t in difference.treatments_added]
+    facts += [_added(study, outcomes) for study in difference.studies_added]
+    facts += [_pooling(c, outcomes) for c in difference.pooling_changes]
     facts += [_estimate(c, names, outcomes, interval) for c in difference.estimate_changes]
     facts += [_rank(c, names, outcomes) for c in difference.rank_changes]
     facts += conclusion_flip_facts(difference.review, definition)
@@ -195,6 +200,29 @@ def _added(study: AddedStudy, outcomes: dict[str, Outcome]) -> str:
         else "gave no usable data for any Outcome, so it entered none"
     )
     return f"Added {study.label}, from {source}; it {entered}."
+
+
+def _new_treatment(treatment: AddedTreatment) -> str:
+    return f"New Treatment: {treatment.name}, created for {treatment.study_label}."
+
+
+NOT_POOLED_FACTS: dict[UnpooledReason, str] = {
+    "data-not-extractable": "reported it, but its data could not be extracted, so it is not pooled",
+    "unusable-design": "is included but not pooled: its design makes the data unusable",
+    "not-connected": "is included but not pooled: not connected to the network",
+    "fewer-than-two-arms": "is included but not pooled: too few arms with data",
+    "no-events-in-any-arm": "is included but not pooled: no events (or only events) in any arm",
+    "no-events-in-two-arms": "is included but not pooled: arms without events can't be compared",
+}
+"""How a fact states each reason. Without number words, so that the prose guard (which
+reads "two" or "first" as numbers) is not loosened by every note that lists one."""
+
+
+def _pooling(change: PoolingChange, outcomes: dict[str, Outcome]) -> str:
+    outcome = outcomes[change.outcome].name
+    if change.not_pooled is None:
+        return f"{outcome}: {change.study_label} is now pooled."
+    return f"{outcome}: {change.study_label} {NOT_POOLED_FACTS[change.not_pooled]}."
 
 
 def _estimate(
