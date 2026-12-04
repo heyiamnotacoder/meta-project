@@ -93,6 +93,7 @@ def test_the_site_shows_the_smd_on_the_difference_scale(tmp_path: Path) -> None:
     ]
     assert all(e["estimate"] < 0 for e in itch["estimates"])  # both lower itch than placebo
     assert itch["ranking"]["scores"][0]["treatment"] == "alfa"
+    assert itch["certainty"] == []  # its rules are set on the OR scale (#51)
 
 
 BAD_STUDIES: dict[str, tuple[str, str]] = {
