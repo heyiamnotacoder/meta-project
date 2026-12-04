@@ -12,6 +12,9 @@ without usable data, each with one sentence for the reader:
 
     not_extractable: {<outcome>: <why>}     reported, but no numbers could be extracted
     unusable_design: {<outcome>: <why>}     e.g. a crossover trial without paired data
+
+It may also record its `design`, where each Outcome's numbers came from (`sources`) and
+RoB 2 per Outcome (`rob2`).
 """
 
 from datetime import date
@@ -23,8 +26,11 @@ import yaml
 from meta_project.evidence._escalations import ESCALATIONS_DIR, read_escalations
 from meta_project.evidence._ledger import LEDGER_FILE, read_ledger
 from meta_project.evidence._types import (
+    ROB2_LEVELS,
+    STUDY_DESIGNS,
     STUDY_REPORTS,
     ArmCount,
+    DataSource,
     Direction,
     Effects,
     EvidenceError,
@@ -35,7 +41,13 @@ from meta_project.evidence._types import (
     NoDataReason,
     Outcome,
     ReportedWithoutData,
+    Republish,
+    RoB2Judgement,
+    RoB2Level,
     SearchStrategy,
+    SeedMetaAnalysis,
+    SignOff,
+    StudyDesign,
     StudyReport,
     Treatment,
     without_superseded_registry_results,
@@ -112,6 +124,7 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         raise EvidenceError(f"reference treatment {reference!r} is not a Treatment")
     eligibility_rule = data.get("eligibility_rule")
     search = _parse_search(data["search"]) if "search" in data else None
+    seed = _parse_seed(data["seed"]) if "seed" in data else None
     if search is not None and not eligibility_rule:
         raise EvidenceError(
             "a Living Meta-analysis with a Search Strategy needs an eligibility_rule"
@@ -128,6 +141,7 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         eligibility_rule=None if eligibility_rule is None else str(eligibility_rule).strip(),
         search=search,
         style=cast(FrequentistStyle, style),
+        seed=seed,
     )
 
 
@@ -139,6 +153,30 @@ def _parse_search(data: dict[str, Any]) -> SearchStrategy:
     if not queries:
         raise EvidenceError("search.queries must name at least one source")
     return SearchStrategy(seed_last_search=seed_last_search, queries=queries)
+
+
+def _parse_seed(data: dict[str, Any]) -> SeedMetaAnalysis:
+    signed = data.get("data_signed_off")
+    return SeedMetaAnalysis(
+        citation=str(data["citation"]).strip(),
+        doi=str(data["doi"]),
+        pmid=str(data["pmid"]),
+        data=str(data["data"]),
+        last_search=_date(data["last_search"], "seed.last_search"),
+        republish=cast(
+            Republish,
+            _one_of(data["republish"], ("arm-level", "derived-estimates-only"), "seed.republish"),
+        ),
+        data_signed_off=None
+        if signed is None
+        else SignOff(by=str(signed["by"]), on=_date(signed["date"], "seed.data_signed_off.date")),
+    )
+
+
+def _date(value: object, field: str) -> date:
+    if not isinstance(value, date):
+        raise EvidenceError(f"{field} must be a date (YYYY-MM-DD)")
+    return value
 
 
 def _parse_study(
@@ -161,6 +199,20 @@ def _parse_study(
                 raise EvidenceError(f"{path}: events must be between 0 and total")
         outcomes[str(outcome_id)] = counts
     pmid = data.get("pmid")
+    design = data.get("design")
+    sources = {
+        str(o): DataSource(
+            file=str(src["file"]),
+            rows=tuple(int(r) for r in src["rows"]),
+            note=None if src.get("note") is None else str(src["note"]).strip(),
+        )
+        for o, src in (data.get("sources") or {}).items()
+    }
+    rob2 = {str(o): _parse_rob2(j) for o, j in (data.get("rob2") or {}).items()}
+    for key, by_outcome in (("sources", sources), ("rob2", rob2)):
+        unknown = set(by_outcome) - set(outcomes)
+        if unknown:
+            raise EvidenceError(f"{path}: {key} for Outcomes without data: {sorted(unknown)}")
     return IncludedStudy(
         id=str(data["id"]),
         label=str(data["label"]),
@@ -171,6 +223,11 @@ def _parse_study(
             StudyReport, _one_of(data.get("report", "journal_publication"), STUDY_REPORTS, "report")
         ),
         reported_without_data=_parse_without_data(data, outcomes, outcome_ids, path),
+        design=None
+        if design is None
+        else cast(StudyDesign, _one_of(design, STUDY_DESIGNS, "design")),
+        sources=sources,
+        rob2=rob2,
     )
 
 
@@ -197,6 +254,62 @@ def _parse_without_data(
                 raise EvidenceError(f"{path}: {key}.{outcome_id} needs a sentence for the reader")
             without[str(outcome_id)] = ReportedWithoutData(reason, detail.strip())
     return without
+
+
+def _parse_rob2(data: dict[str, Any]) -> RoB2Judgement:
+    def level(value: object, field: str) -> RoB2Level:
+        return cast(RoB2Level, _one_of(value, ROB2_LEVELS, field))
+
+    return RoB2Judgement(
+        overall=level(data["overall"], "rob2.overall"),
+        domains={str(d): level(v, f"rob2.{d}") for d, v in (data.get("domains") or {}).items()},
+    )
+
+
+def write_study(root: Path, living_meta_analysis_id: str, study: IncludedStudy) -> Path:
+    """Write one study file, replacing any file of the same study. The result is read back
+    and checked against the definition, so a malformed study is never left behind."""
+    folder = root / living_meta_analysis_id
+    definition = _parse_definition(_read_yaml(folder / DEFINITION_FILE))
+    path = folder / STUDIES_DIR / f"{study.id}.yaml"
+    text = yaml.safe_dump(_study_data(study), sort_keys=False, allow_unicode=True, width=100)
+    if _parse_study(yaml.safe_load(text), definition, path) != study:
+        raise EvidenceError(f"{path}: study does not survive a round trip")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+def _study_data(study: IncludedStudy) -> dict[str, Any]:
+    data: dict[str, Any] = {"id": study.id, "label": study.label}
+    if study.pmid is not None:
+        data["pmid"] = study.pmid
+    if study.registry_ids:
+        data["registry_ids"] = list(study.registry_ids)
+    if study.report != "journal_publication":
+        data["report"] = study.report
+    if study.design is not None:
+        data["design"] = study.design
+    data["outcomes"] = {
+        o: [{"treatment": a.treatment, "events": a.events, "total": a.total} for a in arms]
+        for o, arms in study.outcomes.items()
+    }
+    for key, reason in NO_DATA_KEYS.items():
+        without = {
+            o: w.detail for o, w in study.reported_without_data.items() if w.reason == reason
+        }
+        if without:
+            data[key] = without
+    if study.sources:
+        data["sources"] = {
+            o: {"file": s.file, "rows": list(s.rows)} | ({"note": s.note} if s.note else {})
+            for o, s in study.sources.items()
+        }
+    if study.rob2:
+        data["rob2"] = {
+            o: {"overall": j.overall, "domains": dict(j.domains)} for o, j in study.rob2.items()
+        }
+    return data
 
 
 def _one_of(value: object, allowed: tuple[str, ...], field: str) -> str:
