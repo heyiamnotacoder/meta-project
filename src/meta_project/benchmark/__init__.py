@@ -53,6 +53,7 @@ from meta_project.benchmark._scoring import (
 from meta_project.benchmark._statistics import (
     NetmetaSuite,
     PendingSuite,
+    StataRemlSuite,
     StatisticsSuite,
     SuiteResult,
     run_statistics,
@@ -85,6 +86,7 @@ __all__ = [
     "ScreeningScore",
     "SeedStudy",
     "StageRates",
+    "StataRemlSuite",
     "StatisticsSuite",
     "SuiteResult",
     "build_benchmark_site_data",
