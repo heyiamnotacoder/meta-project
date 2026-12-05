@@ -1,0 +1,6 @@
+id: BDEMO-5
+label: Bayesian demo trial 5 (fictional)
+outcomes:
+  responder:
+    - {treatment: gammadrug, events: 30, total: 100}
+    - {treatment: deltadrug, events: 27, total: 100}

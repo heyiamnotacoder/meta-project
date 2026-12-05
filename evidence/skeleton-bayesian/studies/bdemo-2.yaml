@@ -1,0 +1,6 @@
+id: BDEMO-2
+label: Bayesian demo trial 2 (fictional)
+outcomes:
+  responder:
+    - {treatment: placebo, events: 0, total: 60}
+    - {treatment: gammadrug, events: 9, total: 60}
