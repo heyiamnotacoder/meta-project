@@ -14,6 +14,7 @@ from meta_project.evidence import (
     EvidenceError,
     EvidenceStore,
     IncludedStudy,
+    RoB1Judgement,
     RoB2Judgement,
     SignOff,
 )
@@ -78,6 +79,33 @@ def test_a_seed_study_round_trips_with_its_design_sources_and_risk_of_bias(
     store.write_study("topical-demo", study)
 
     assert store.load("topical-demo").studies == (study,)
+
+
+def test_a_seeds_study_level_rob_1_judgement_round_trips(store: EvidenceStore) -> None:
+    study = IncludedStudy(
+        id="hanifin-1993",
+        label="Hanifin USA 1993",
+        outcomes={"iga": (ArmCount("tcs-moderate", 10, 40), ArmCount("placebo", 4, 38))},
+        rob1=RoB1Judgement(
+            domains={"random_sequence_generation": "low", "incomplete_outcome_data": "high"},
+            support={"incomplete_outcome_data": "No intention to treat."},
+        ),
+    )
+
+    store.write_study("topical-demo", study)
+
+    assert store.load("topical-demo").studies == (study,)
+
+
+def test_a_rob_1_domain_the_tool_does_not_have_is_rejected(
+    store: EvidenceStore, tmp_path: Path
+) -> None:
+    (tmp_path / "topical-demo" / "studies" / "x.yaml").write_text(
+        "id: x\nlabel: X\noutcomes: {}\nrob1:\n  domains: {randomisation: low}\n"
+    )
+
+    with pytest.raises(EvidenceError, match="randomisation"):
+        store.load("topical-demo")
 
 
 def test_the_definition_names_its_seed_and_whether_the_seed_data_was_signed_off(

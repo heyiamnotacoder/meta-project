@@ -1,0 +1,187 @@
+id: nct03533751-etokimab
+label: NCT03533751 (Etokimab)
+registry_ids:
+- NCT03533751
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: placebo
+    events: 21
+    total: 60
+  - treatment: etokimab-20mg-q4w
+    events: 19
+    total: 61
+  - treatment: etokimab-300mg-150mg-q8w
+    events: 27
+    total: 59
+  - treatment: etokimab-300mg-150mg-q4w
+    events: 21
+    total: 60
+  - treatment: etokimab-600mg-300mg-q4w
+    events: 18
+    total: 60
+  easi-75:
+  - treatment: placebo
+    events: 10
+    total: 60
+  - treatment: etokimab-20mg-q4w
+    events: 10
+    total: 61
+  - treatment: etokimab-300mg-150mg-q8w
+    events: 14
+    total: 59
+  - treatment: etokimab-300mg-150mg-q4w
+    events: 12
+    total: 60
+  - treatment: etokimab-600mg-300mg-q4w
+    events: 11
+    total: 60
+  easi-90:
+  - treatment: placebo
+    events: 3
+    total: 60
+  - treatment: etokimab-20mg-q4w
+    events: 5
+    total: 61
+  - treatment: etokimab-300mg-150mg-q8w
+    events: 7
+    total: 59
+  - treatment: etokimab-300mg-150mg-q4w
+    events: 7
+    total: 60
+  - treatment: etokimab-600mg-300mg-q4w
+    events: 2
+    total: 60
+  iga-success:
+  - treatment: placebo
+    events: 8
+    total: 60
+  - treatment: etokimab-20mg-q4w
+    events: 7
+    total: 61
+  - treatment: etokimab-300mg-150mg-q8w
+    events: 8
+    total: 59
+  - treatment: etokimab-300mg-150mg-q4w
+    events: 10
+    total: 60
+  - treatment: etokimab-600mg-300mg-q4w
+    events: 9
+    total: 60
+  serious-adverse-events:
+  - treatment: placebo
+    events: 1
+    total: 60
+  - treatment: etokimab-20mg-q4w
+    events: 2
+    total: 61
+  - treatment: etokimab-300mg-150mg-q8w
+    events: 3
+    total: 59
+  - treatment: etokimab-300mg-150mg-q4w
+    events: 3
+    total: 60
+  - treatment: etokimab-600mg-300mg-q4w
+    events: 3
+    total: 60
+  withdrawals-adverse-events:
+  - treatment: placebo
+    events: 4
+    total: 60
+  - treatment: etokimab-20mg-q4w
+    events: 7
+    total: 61
+  - treatment: etokimab-300mg-150mg-q8w
+    events: 2
+    total: 59
+  - treatment: etokimab-300mg-150mg-q4w
+    events: 4
+    total: 60
+  - treatment: etokimab-600mg-300mg-q4w
+    events: 5
+    total: 60
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1971
+    - 1972
+    - 1973
+    - 1974
+    - 1975
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1976
+    - 1977
+    - 1978
+    - 1979
+    - 1980
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1981
+    - 1982
+    - 1983
+    - 1984
+    - 1985
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1986
+    - 1987
+    - 1988
+    - 1989
+    - 1990
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1996
+    - 1997
+    - 1998
+    - 1999
+    - 2000
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2001
+    - 2002
+    - 2003
+    - 2004
+    - 2005
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: unclear
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Protocol: "This is a randomized, double blind, placebo-controlled study
+      with limited access to the randomization code. All subjects will be centrally assigned to randomized
+      study treatment using an Interactive Web Response System (IXRS). As subjects become eligible they
+      will be assigned sequential randomization numbers which will be used to assign the allocated treatment
+      based on a randomization schedule."'
+    allocation_concealment: 'Protocol: "This is a randomized, double blind, placebo-controlled study with
+      limited access to the randomization code. All subjects will be centrally assigned to randomized
+      study treatment using an Interactive Web Response System (IXRS). As subjects become eligible they
+      will be assigned sequential randomization numbers which will be used to assign the allocated treatment
+      based on a randomization schedule."'
+    blinding_of_participants_and_personnel: 'Protocol: "Etokimab and placebo will be identical in physical
+      appearance. The Sponsor, Investigator, site staff, and subjects will be blinded to treatment assignment
+      and only the unblinded pharmacist or designee (examples include a state/country approved physician,
+      registered nurse, etc.) will be aware of treatment assignment (etokimab or placebo).'
+    blinding_of_outcome_assessment: 'Protocol: "The Sponsor, Investigator, site staff, and subjects will
+      be blinded to treatment assignment and only the unblinded pharmacist or designee (examples include
+      a state/country approved physician, registered nurse, etc.) will be aware of treatment assignment
+      (etokimab or placebo).'
+    incomplete_outcome_data: Moderate dropout
+    selective_reporting: Prespecific outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 87
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 199'

@@ -1,0 +1,65 @@
+id: danto-2023-pf-06817024-nct02743871
+label: Danto 2023 (PF-06817024; NCT02743871)
+registry_ids:
+- NCT02743871
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - treatment: pf06817024-600mg-300mg-q4w
+    events: 3
+    total: 20
+  - treatment: placebo
+    events: 1
+    total: 8
+  withdrawals-adverse-events:
+  - treatment: pf06817024-600mg-300mg-q4w
+    events: 0
+    total: 20
+  - treatment: placebo
+    events: 0
+    total: 8
+sources:
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1137
+    - 1138
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1139
+    - 1140
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: high
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Protocol: "Pfizer will provide a randomization schedule to the investigator
+      and, in accordance with the randomization numbers, the subject will receive the study treatment
+      regimen assigned to the corresponding randomization number."'
+    allocation_concealment: 'Protocol: "To minimize the potential for bias, treatment randomization information
+      will be kept confidential by Pfizer unblinded personnel and will not be released to the blinded
+      investigator or blinded investigator site personnel until the study database has been locked or
+      the investigator requests unblinding for safety reasons"'
+    blinding_of_participants_and_personnel: 'Protocol: "Only the investigator site(s) staff and blinded
+      study monitor, if assigned, will be blinded to study treatment."'
+    blinding_of_outcome_assessment: 'Protocol: "Blood specimens will be obtained from all subjects for
+      pharmacokinetic analysis to maintain the study blind at the investigator site. Only the investigator
+      site(s) staff and blinded study monitor, if assigned, will be blinded to study treatment. Other
+      Pfizer personnel will be unblinded to subject treatments in order to permit real-time interpretation
+      of the safety and pharmacokinetic data; and provide information necessary to potentially alter the
+      dose escalation sequence. The blinded study monitor, if assigned, will remain blinded to treatment
+      until all monitoring for the study has been completed."'
+    incomplete_outcome_data: Very high drop out rate in a very small study
+    selective_reporting: Prespecific outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 76
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 177'

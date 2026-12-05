@@ -22,8 +22,9 @@ It may list Outcomes it reports without usable data, each with one sentence for 
     not_extractable: {<outcome>: <why>}     reported, but no numbers could be extracted
     unusable_design: {<outcome>: <why>}     e.g. a crossover trial without paired data
 
-It may also record its `design`, where each Outcome's numbers came from (`sources`) and
-RoB 2 per Outcome (`rob2`).
+It may also record its `design`, where each Outcome's numbers came from (`sources`),
+RoB 2 per Outcome (`rob2`) and, for a Seed that used the original tool, the study's RoB 1
+judgement (`rob1`).
 """
 
 import json
@@ -42,6 +43,8 @@ from meta_project.evidence._types import (
     EFFECT_MEASURES,
     PURPOSES,
     REPUBLISH,
+    ROB1_DOMAINS,
+    ROB1_LEVELS,
     ROB2_DOMAINS,
     ROB2_LEVELS,
     SOURCE_KINDS,
@@ -73,6 +76,8 @@ from meta_project.evidence._types import (
     ReportedWithoutData,
     ReproducedEstimate,
     Republish,
+    RoB1Judgement,
+    RoB1Level,
     RoB2Judgement,
     RoB2Level,
     SearchStrategy,
@@ -502,14 +507,7 @@ def _parse_study(
     provenance = data.get("extraction")
     pmid = data.get("pmid")
     design = data.get("design")
-    sources = {
-        str(o): DataSource(
-            file=str(src["file"]),
-            rows=tuple(int(r) for r in src["rows"]),
-            note=None if src.get("note") is None else str(src["note"]).strip(),
-        )
-        for o, src in (data.get("sources") or {}).items()
-    }
+    sources = {str(o): _parse_source(src) for o, src in (data.get("sources") or {}).items()}
     rob2 = {str(o): _parse_rob2(j) for o, j in (data.get("rob2") or {}).items()}
     for key, by_outcome in (("sources", sources), ("rob2", rob2)):
         unknown = set(by_outcome) - set(outcomes)
@@ -530,6 +528,7 @@ def _parse_study(
         else cast(StudyDesign, _one_of(design, STUDY_DESIGNS, "design")),
         sources=sources,
         rob2=rob2,
+        rob1=None if data.get("rob1") is None else _parse_rob1(data["rob1"]),
         doi=_optional(data.get("doi")),
         extraction=None if provenance is None else _parse_provenance(provenance),
     )
@@ -596,6 +595,20 @@ def _parse_without_data(
     return without
 
 
+def _parse_source(data: dict[str, Any]) -> DataSource:
+    return DataSource(
+        file=str(data["file"]),
+        rows=tuple(int(r) for r in data["rows"]),
+        note=None if data.get("note") is None else str(data["note"]).strip(),
+    )
+
+
+def _serialise_source(source: DataSource) -> dict[str, Any]:
+    return {"file": source.file, "rows": list(source.rows)} | (
+        {"note": source.note} if source.note else {}
+    )
+
+
 def _parse_rob2(data: dict[str, Any]) -> RoB2Judgement:
     def level(value: object, field: str) -> RoB2Level:
         return cast(RoB2Level, _one_of(value, ROB2_LEVELS, field))
@@ -604,22 +617,42 @@ def _parse_rob2(data: dict[str, Any]) -> RoB2Judgement:
         _one_of(d, ROB2_DOMAINS, "rob2 domain"): level(v, f"rob2.{d}")
         for d, v in (data.get("domains") or {}).items()
     }
-    support = {
-        str(d): _support(text, f"rob2.support.{d}")
-        for d, text in (data.get("support") or {}).items()
-    }
-    if unjudged := sorted(set(support) - set(domains)):
-        raise EvidenceError(f"rob2 support for domains without a judgement: {unjudged}")
     overall_support = data.get("overall_support")
     return RoB2Judgement(
         overall=level(data["overall"], "rob2.overall"),
         domains=domains,
         overall_derived=data.get("overall_derived") is True,
-        support=support,
+        support=_domain_support(data, domains, "rob2"),
         overall_support=None
         if overall_support is None
         else _support(overall_support, "rob2.overall_support"),
     )
+
+
+def _parse_rob1(data: dict[str, Any]) -> RoB1Judgement:
+    domains = {
+        _one_of(d, ROB1_DOMAINS, "rob1 domain"): cast(
+            RoB1Level, _one_of(v, ROB1_LEVELS, f"rob1.{d}")
+        )
+        for d, v in (data.get("domains") or {}).items()
+    }
+    source = data.get("source")
+    return RoB1Judgement(
+        domains=domains,
+        support=_domain_support(data, domains, "rob1"),
+        source=None if source is None else _parse_source(source),
+    )
+
+
+def _domain_support(data: dict[str, Any], domains: dict[str, Any], key: str) -> dict[str, str]:
+    """A judgement's reasons per domain; every one must be for a judged domain."""
+    support = {
+        str(d): _support(text, f"{key}.support.{d}")
+        for d, text in (data.get("support") or {}).items()
+    }
+    if unjudged := sorted(set(support) - set(domains)):
+        raise EvidenceError(f"{key} support for domains without a judgement: {unjudged}")
+    return support
 
 
 def _support(text: object, field: str) -> str:
@@ -678,10 +711,7 @@ def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
         }:
             data[key] = without
     if study.sources:
-        data["sources"] = {
-            o: {"file": s.file, "rows": list(s.rows)} | ({"note": s.note} if s.note else {})
-            for o, s in study.sources.items()
-        }
+        data["sources"] = {o: _serialise_source(s) for o, s in study.sources.items()}
     if study.rob2:
         data["rob2"] = {
             o: {"overall": j.overall}
@@ -691,6 +721,13 @@ def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
             | ({"overall_support": j.overall_support} if j.overall_support else {})
             for o, j in study.rob2.items()
         }
+    if study.rob1 is not None:
+        rob1 = study.rob1
+        data["rob1"] = (
+            {"domains": dict(rob1.domains)}
+            | ({"support": dict(rob1.support)} if rob1.support else {})
+            | ({"source": _serialise_source(rob1.source)} if rob1.source else {})
+        )
     if (provenance := study.extraction) is not None:
         data["extraction"] = {
             "record": provenance.record,

@@ -1,0 +1,110 @@
+id: guttman-yassky-usa-2019-dupilumab
+label: Guttman-Yassky USA 2019 Dupilumab
+pmid: '30194992'
+registry_ids:
+- NCT01979016
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: dupilumab-400mg-200mg-q1w
+    events: 21
+    total: 27
+  - treatment: placebo
+    events: 6
+    total: 27
+  easi-75:
+  - treatment: dupilumab-400mg-200mg-q1w
+    events: 18
+    total: 27
+  - treatment: placebo
+    events: 4
+    total: 27
+  easi-90:
+  - treatment: dupilumab-400mg-200mg-q1w
+    events: 9
+    total: 27
+  - treatment: placebo
+    events: 0
+    total: 27
+  iga-success:
+  - treatment: dupilumab-400mg-200mg-q1w
+    events: 10
+    total: 27
+  - treatment: placebo
+    events: 0
+    total: 27
+  serious-adverse-events:
+  - treatment: dupilumab-400mg-200mg-q1w
+    events: 0
+    total: 27
+  - treatment: placebo
+    events: 3
+    total: 27
+  withdrawals-adverse-events:
+  - treatment: dupilumab-400mg-200mg-q1w
+    events: 3
+    total: 27
+  - treatment: placebo
+    events: 4
+    total: 27
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1269
+    - 1270
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1271
+    - 1272
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1273
+    - 1274
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1275
+    - 1276
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 170
+    - 175
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 171
+    - 176
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: unclear
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "A central randomization scheme was used and provided by an interactive
+      response technology system to the designated study pharmacist or qualified designee.", "Patients
+      were randomized 1:1..." Comment: sufficiently described in publication and supplementary tables'
+    allocation_concealment: 'Quote: "A central randomization scheme was used and provided by an interactive
+      response technology system to the designated study pharmacist or qualified designee." Comment: sufficiently
+      described in publication and supplementary tables'
+    blinding_of_participants_and_personnel: 'double-blind, " Drug kits were coded, masking the treatment
+      assigned." Comment: sufficiently described in publication and supplementary tables'
+    blinding_of_outcome_assessment: 'double-blind, " Drug kits were coded, masking the treatment assigned."
+      Comment: sufficiently described in publication and supplementary tables; Quadruple masking (Participant,
+      Care provider, Investigator, Outcomes Assessor) described in trial registration'
+    incomplete_outcome_data: Missing values for primary and secondary continuous variables were imputed
+      using the last observation carried forward method while data were set to missing after rescue medication.
+    selective_reporting: all outcomes reported in publication and online supplementary tables
+    other_bias: no reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 17
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 89'

@@ -1,0 +1,73 @@
+id: schram-holland-2011
+label: Schram Holland 2011
+pmid: '21514637'
+registry_ids:
+- NTR1916
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: azathioprine-15-25-od
+    events: 15
+    total: 22
+  - treatment: methotrexate-10-225mg-q1w
+    events: 15
+    total: 20
+  serious-adverse-events:
+  - treatment: azathioprine-15-25-od
+    events: 0
+    total: 22
+  - treatment: methotrexate-10-225mg-q1w
+    events: 0
+    total: 20
+  withdrawals-adverse-events:
+  - treatment: azathioprine-15-25-od
+    events: 2
+    total: 22
+  - treatment: methotrexate-10-225mg-q1w
+    events: 1
+    total: 20
+sources:
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1368
+    - 1369
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 357
+    - 363
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 360
+    - 366
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: high
+    blinding_of_outcome_assessment: unclear
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "Randomization was performed in a 1:1 ratio by using a computerized
+      program (TENALEA Clinical Trial Data Management System) with the (nondeterministic) minimization
+      method described by Pocock and Simon.24 Patient factors (strata) did not influence the allocation
+      scheme" Comment: sufficiently described in publication'
+    allocation_concealment: 'Quote: "Concealment of allocation was achieved by using a computerized program"
+      Comment: sufficiently described in publication'
+    blinding_of_participants_and_personnel: 'Quote: "Patients and safety assessors were not blinded" Comment:
+      patients were not blinded'
+    blinding_of_outcome_assessment: 'Quote: "Clinical outcome measurements were assessed by trained efficacy
+      assessors, who were blinded for allocation" Comment: sufficiently described in publication, assessor
+      blinded Unblinded safety assessment'
+    incomplete_outcome_data: 10% drop outs, intention-to-treat
+    selective_reporting: All outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 35
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 37, 38'

@@ -1,0 +1,187 @@
+id: gooderham-canada-2019-nct02780167-abrocitinib-pf-04965842
+label: Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)
+pmid: '31577341'
+registry_ids:
+- NCT02780167
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: abrocitinib-10mg-od
+    events: 12
+    total: 46
+  - treatment: abrocitinib-100mg-od
+    events: 30
+    total: 54
+  - treatment: abrocitinib-200mg-od
+    events: 38
+    total: 48
+  - treatment: abrocitinib-30mg-od
+    events: 15
+    total: 45
+  - treatment: placebo
+    events: 14
+    total: 52
+  easi-75:
+  - treatment: abrocitinib-10mg-od
+    events: 8
+    total: 46
+  - treatment: abrocitinib-100mg-od
+    events: 22
+    total: 54
+  - treatment: abrocitinib-200mg-od
+    events: 31
+    total: 48
+  - treatment: abrocitinib-30mg-od
+    events: 6
+    total: 45
+  - treatment: placebo
+    events: 8
+    total: 52
+  easi-90:
+  - treatment: abrocitinib-10mg-od
+    events: 5
+    total: 46
+  - treatment: abrocitinib-100mg-od
+    events: 14
+    total: 54
+  - treatment: abrocitinib-200mg-od
+    events: 21
+    total: 48
+  - treatment: abrocitinib-30mg-od
+    events: 0
+    total: 45
+  - treatment: placebo
+    events: 5
+    total: 52
+  iga-success:
+  - treatment: abrocitinib-10mg-od
+    events: 5
+    total: 46
+  - treatment: abrocitinib-100mg-od
+    events: 16
+    total: 54
+  - treatment: abrocitinib-200mg-od
+    events: 21
+    total: 48
+  - treatment: abrocitinib-30mg-od
+    events: 4
+    total: 45
+  - treatment: placebo
+    events: 3
+    total: 52
+  serious-adverse-events:
+  - treatment: abrocitinib-100mg-od
+    events: 3
+    total: 56
+  - treatment: abrocitinib-10mg-od
+    events: 2
+    total: 49
+  - treatment: abrocitinib-200mg-od
+    events: 2
+    total: 55
+  - treatment: abrocitinib-30mg-od
+    events: 0
+    total: 51
+  - treatment: placebo
+    events: 2
+    total: 56
+  withdrawals-adverse-events:
+  - treatment: abrocitinib-100mg-od
+    events: 12
+    total: 56
+  - treatment: abrocitinib-10mg-od
+    events: 8
+    total: 49
+  - treatment: abrocitinib-200mg-od
+    events: 8
+    total: 55
+  - treatment: abrocitinib-30mg-od
+    events: 8
+    total: 51
+  - treatment: placebo
+    events: 9
+    total: 56
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1231
+    - 1232
+    - 1233
+    - 1234
+    - 1235
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1236
+    - 1237
+    - 1238
+    - 1239
+    - 1240
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1241
+    - 1242
+    - 1243
+    - 1244
+    - 1245
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1246
+    - 1247
+    - 1248
+    - 1249
+    - 1250
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 102
+    - 108
+    - 114
+    - 120
+    - 126
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 103
+    - 109
+    - 115
+    - 121
+    - 127
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: high
+    selective_reporting: unclear
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "Patients were randomly assigned (1:1:1:1:1) to receive oral abrocitinib(200,100,30,or10mg)
+      once daily or placebo once daily for 12 weeks. Randomization was via an interactive response technology
+      system."'
+    allocation_concealment: 'Quote: "Patients were randomly assigned (1:1:1:1:1) to receive oral abrocitinib(200,100,30,or10mg)
+      once daily or placebo once daily for 12 weeks. Randomization was via an interactive response technology
+      system."'
+    blinding_of_participants_and_personnel: 'Quote: "Blinded abrocitinib and placebo tablets were delivered
+      to the study sites in blister packs. Patients, investigators, and sponsors were blinded to study
+      treatment."'
+    blinding_of_outcome_assessment: 'Quote: "Blinded abrocitinib and placebo tablets were delivered to
+      the study sites in blister packs. Patients, investigators, and sponsors were blinded to study treatment."'
+    incomplete_outcome_data: 'Quote: "Efficacy was assessed in the full analysis set, which was a modified
+      intention-to-treat population that included all patients who received 1 dose or more of the study
+      drug except for 4 patients from 1 site. Patients from this site were excluded before unmasking the
+      database because of major protocol deviations, which included multiple monitoring findings that
+      revealed lack of principal investigator oversight and study execution issues." Comment: 267 were
+      patients randomized; but only 245 were patients analyzed for efficacy end points'
+    selective_reporting: proportion of patiens achieving SCORAD50 and SCOARD75 not reported (described
+      in trial protocol as secondary outcome, page 35)
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 12
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 105, 106'

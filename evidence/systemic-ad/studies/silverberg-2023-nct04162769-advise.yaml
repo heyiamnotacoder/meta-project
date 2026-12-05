@@ -1,0 +1,151 @@
+id: silverberg-2023-nct04162769-advise
+label: Silverberg 2023 NCT04162769 (ADVISE)
+pmid: '36695074'
+registry_ids:
+- NCT04162769
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: etrasimod-1mg-od
+    events: 29
+    total: 47
+  - treatment: etrasimod-2mg-od
+    events: 31
+    total: 47
+  - treatment: placebo
+    events: 24
+    total: 46
+  easi-75:
+  - treatment: etrasimod-1mg-od
+    events: 13
+    total: 47
+  - treatment: etrasimod-2mg-od
+    events: 18
+    total: 47
+  - treatment: placebo
+    events: 12
+    total: 46
+  easi-90:
+  - treatment: etrasimod-1mg-od
+    events: 9
+    total: 47
+  - treatment: etrasimod-2mg-od
+    events: 7
+    total: 47
+  - treatment: placebo
+    events: 5
+    total: 46
+  iga-success:
+  - treatment: etrasimod-1mg-od
+    events: 7
+    total: 47
+  - treatment: etrasimod-2mg-od
+    events: 14
+    total: 47
+  - treatment: placebo
+    events: 6
+    total: 46
+  serious-adverse-events:
+  - treatment: etrasimod-1mg-od
+    events: 0
+    total: 47
+  - treatment: etrasimod-2mg-od
+    events: 0
+    total: 47
+  - treatment: placebo
+    events: 0
+    total: 46
+  withdrawals-adverse-events:
+  - treatment: etrasimod-1mg-od
+    events: 2
+    total: 47
+  - treatment: etrasimod-2mg-od
+    events: 5
+    total: 47
+  - treatment: placebo
+    events: 0
+    total: 46
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1687
+    - 1688
+    - 1689
+    note: 'Etrasimod_1mg_OD events rounded as the Seed''s code does: 28.999 -> 29; Etrasimod_2mg_OD events
+      rounded as the Seed''s code does: 31.02 -> 31; Placebo events rounded as the Seed''s code does:
+      24.012 -> 24'
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1681
+    - 1682
+    - 1683
+    note: 'Etrasimod_1mg_OD events rounded as the Seed''s code does: 13.019 -> 13; Etrasimod_2mg_OD events
+      rounded as the Seed''s code does: 18.001 -> 18; Placebo events rounded as the Seed''s code does:
+      12.006 -> 12'
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1690
+    - 1691
+    - 1692
+    note: 'Etrasimod_1mg_OD events rounded as the Seed''s code does: 8.977 -> 9; Etrasimod_2mg_OD events
+      rounded as the Seed''s code does: 7.003 -> 7; Placebo events rounded as the Seed''s code does: 5.014
+      -> 5'
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1684
+    - 1685
+    - 1686
+    note: 'Etrasimod_1mg_OD events rounded as the Seed''s code does: 7.003 -> 7; Etrasimod_2mg_OD events
+      rounded as the Seed''s code does: 14.006 -> 14; Placebo events rounded as the Seed''s code does:
+      5.98 -> 6'
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1693
+    - 1694
+    - 1695
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1696
+    - 1697
+    - 1698
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: unclear
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Protocol: "For the Double-Blind Treatment Period, subjects will be centrally
+      assigned to randomized study treatment using an Interactive Web Response System (IWRS). Details
+      of the randomization methodology are provided in the statistical analysis plan (SAP)."'
+    allocation_concealment: Randomization will be performed through the IWRS
+    blinding_of_participants_and_personnel: 'Protocol: "This study includes a Double-Blind Treatment Period
+      with limited access to the randomization code. The investigational drug and placebo tablets are
+      identical in physical appearance. The treatment each subject receives will not be disclosed to the
+      investigator, study site staff, subject, Sponsor personnel involved with the conduct of the study
+      (with the exception of the clinical supply staff and designated safety staff), or study vendors.
+      The IWRS will hold treatment codes for study treatment."'
+    blinding_of_outcome_assessment: 'Protocol: "The treatment each subject receives will not be disclosed
+      to the investigator, study site staff, subject, Sponsor personnel involved with the conduct of the
+      study (with the exception of the clinical supply staff and designated safety staff), or study vendors.
+      The IWRS will hold treatment codes for study treatment"'
+    incomplete_outcome_data: '~25% dropout; similar between arms; protocol: " All missing EASI scores
+      at scheduled visits up to week 12 will be imputed using a multiple imputation (MI) technique with
+      a fully conditional specification method and predictive mean matching for EASI scores. For analysis
+      of dichotomous endpoints at week 12, all subjects in the FAS will be included in the analyses."'
+    selective_reporting: Prespecific outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 78
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 181'

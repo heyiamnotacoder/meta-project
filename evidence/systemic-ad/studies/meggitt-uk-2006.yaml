@@ -1,0 +1,58 @@
+id: meggitt-uk-2006
+label: Meggitt UK 2006
+pmid: '16530578'
+registry_ids:
+- ISRCTN58943280
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - treatment: azathioprine-tpmt
+    events: 4
+    total: 41
+  - treatment: placebo
+    events: 0
+    total: 20
+  withdrawals-adverse-events:
+  - treatment: azathioprine-tpmt
+    events: 6
+    total: 41
+  - treatment: placebo
+    events: 1
+    total: 20
+sources:
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 260
+    - 267
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 263
+    - 268
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: unclear
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: unclear
+    incomplete_outcome_data: unclear
+    selective_reporting: unclear
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "Treatment allocation was done with minimization (minim computer
+      program, version 1.5) by an independent clinician..." Comment: sufficiently described in publication'
+    allocation_concealment: Insufficient information
+    blinding_of_participants_and_personnel: 'Quote: "Neither investigator nor patient knew which treatment
+      had been allocated..." Comment: sufficiently described in publication Azathioprine and placebo were
+      formulated as suspensions that looked and tasted alike'
+    blinding_of_outcome_assessment: Insufficient information available from publication or online supplements
+    incomplete_outcome_data: Unclear how missing data for SASSAD were handled
+    selective_reporting: Not all outcomes, that were listed in the methods section, have been reported
+      protocol not cited
+    other_bias: No reason for other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 27
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 31, 32'

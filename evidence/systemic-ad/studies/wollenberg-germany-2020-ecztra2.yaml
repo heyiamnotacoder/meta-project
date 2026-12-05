@@ -1,0 +1,111 @@
+id: wollenberg-germany-2020-ecztra2
+label: Wollenberg Germany 2020 (ECZTRA2)
+pmid: '33000465'
+registry_ids:
+- NCT03160885
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: placebo
+    events: 41
+    total: 201
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 295
+    total: 591
+  easi-75:
+  - treatment: placebo
+    events: 23
+    total: 201
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 196
+    total: 591
+  easi-90:
+  - treatment: placebo
+    events: 11
+    total: 201
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 108
+    total: 591
+  iga-success:
+  - treatment: placebo
+    events: 22
+    total: 201
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 131
+    total: 591
+  serious-adverse-events:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 10
+    total: 592
+  - treatment: placebo
+    events: 5
+    total: 200
+  withdrawals-adverse-events:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 9
+    total: 592
+  - treatment: placebo
+    events: 3
+    total: 200
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1552
+    - 1553
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1554
+    - 1555
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1556
+    - 1557
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1558
+    - 1559
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 637
+    - 639
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 638
+    - 640
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: '"Randomization was performed using a computer-generated randomisation
+      schedule stratified by region and baseline disease severity"'
+    allocation_concealment: '"Randomization was performed using a computer-generated randomisation schedule
+      stratified by region and baseline disease severity"'
+    blinding_of_participants_and_personnel: '"tralokinumab and placebo were visually distinct from each
+      other. Neither the subject nor any of the investigators or staff involved in the treatment or clinical
+      evaluation and monitoring of the subjects were aware of the treatment received." "Treatment allocation
+      was blinded to patients and investigators."'
+    blinding_of_outcome_assessment: '"tralokinumab and placebo were visually distinct from each other.
+      Neither the subject nor any of the investigators or staff involved in the treatment or clinical
+      evaluation and monitoring of the subjects were aware of the treatment received." "Treatment allocation
+      was blinded to patients and investigators."'
+    incomplete_outcome_data: Few dropouts. Multiple sensitivity analyses handling missing data in different
+      ways
+    selective_reporting: Prespecified outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 51
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 131'

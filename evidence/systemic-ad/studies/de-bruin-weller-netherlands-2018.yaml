@@ -1,0 +1,139 @@
+id: de-bruin-weller-netherlands-2018
+label: de Bruin-Weller Netherlands 2018
+pmid: '29193016'
+registry_ids:
+- NCT02755649
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 91
+    total: 107
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 94
+    total: 110
+  - treatment: placebo
+    events: 47
+    total: 108
+  easi-75:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 67
+    total: 107
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 65
+    total: 110
+  - treatment: placebo
+    events: 32
+    total: 108
+  easi-90:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 49
+    total: 107
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 41
+    total: 110
+  - treatment: placebo
+    events: 13
+    total: 108
+  iga-success:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 43
+    total: 107
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 43
+    total: 110
+  - treatment: placebo
+    events: 15
+    total: 108
+  serious-adverse-events:
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 2
+    total: 110
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 2
+    total: 107
+  - treatment: placebo
+    events: 2
+    total: 108
+  withdrawals-adverse-events:
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 2
+    total: 110
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 0
+    total: 107
+  - treatment: placebo
+    events: 1
+    total: 108
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1219
+    - 1220
+    - 1221
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1222
+    - 1223
+    - 1224
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1225
+    - 1226
+    - 1227
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1228
+    - 1229
+    - 1230
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 88
+    - 89
+    - 90
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 91
+    - 92
+    - 93
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "At baseline, patients were randomized (1:1:1)…, using a central
+      interactive voice-/web-response randomization system…."Comment: sufficiently described in publication'
+    allocation_concealment: 'Quote: "...using a central interactive voice-/web-response randomization
+      system...","Except for the statistician who provided the randomization sequence, the IDMC statistician
+      and IDMC members, the study remained blinded to all individuals…" Comment: sufficiently described
+      in publication'
+    blinding_of_participants_and_personnel: 'Quote: "The blinded study drug…was provided in coded kits
+      with a medication numbering system. Except for the statistician who provided the randomization sequence,
+      the IDMC statistician and IDMC members, the study remained blinded to all individuals…" Comment:
+      sufficiently described in publication'
+    blinding_of_outcome_assessment: 'Quote: "Except for the statistician who provided the randomization
+      sequence, the IDMC statistician and IDMC members, the study remained blinded to all individuals…"
+      Comment: sufficiently described in publication The blinded study drug (dupilumab or placebo) was
+      provided in coded kits with a medication numbering system'
+    incomplete_outcome_data: 'Quote: "Efficacy assessment were based on the full-analysis set, which included
+      all randomized patients, based on the treatment allocated as randomized (intention-to-treat)." and
+      "Most patients completed the study treatment (98.2%, 100% and 95,4% in the....groups" Continuous
+      end points were analysed using multiple imputation with ANCOVA'
+    selective_reporting: all outcomes reported
+    other_bias: no reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 10
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 71, 72'

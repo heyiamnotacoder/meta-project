@@ -1,0 +1,7560 @@
+{
+  "iga": [
+    {
+      "study": "Beck USA 2014",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 4,
+      "sampleSize": 54
+    },
+    {
+      "study": "Beck USA 2014",
+      "treatment": "Dupilumab_300mg_q1w",
+      "outcome": "IGA",
+      "responders": 22,
+      "sampleSize": 55
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 16,
+      "sampleSize": 124
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "IGA",
+      "responders": 80,
+      "sampleSize": 230
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "IGA",
+      "responders": 105,
+      "sampleSize": 221
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "IGA",
+      "responders": 90,
+      "sampleSize": 232
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 9,
+      "sampleSize": 93
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "IGA",
+      "responders": 12,
+      "sampleSize": 93
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "IGA",
+      "responders": 28,
+      "sampleSize": 185
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "IGA",
+      "responders": 20,
+      "sampleSize": 92
+    },
+    {
+      "study": "Bissonnette 2023 (Spesolimab)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 0,
+      "sampleSize": 18
+    },
+    {
+      "study": "Bissonnette 2023 (Spesolimab)",
+      "treatment": "Spesolimab_600mg_q4w",
+      "outcome": "IGA",
+      "responders": 3,
+      "sampleSize": 33
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 39,
+      "sampleSize": 315
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "IGA",
+      "responders": 125,
+      "sampleSize": 319
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "IGA",
+      "responders": 41,
+      "sampleSize": 106
+    },
+    {
+      "study": "Blauvelt USA 2018",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 10,
+      "sampleSize": 97
+    },
+    {
+      "study": "Blauvelt USA 2018",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "IGA",
+      "responders": 43,
+      "sampleSize": 97
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 3,
+      "sampleSize": 52
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "IGA",
+      "responders": 16,
+      "sampleSize": 54
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_10mg_OD",
+      "outcome": "IGA",
+      "responders": 5,
+      "sampleSize": 46
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "IGA",
+      "responders": 21,
+      "sampleSize": 48
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_30mg_OD",
+      "outcome": "IGA",
+      "responders": 4,
+      "sampleSize": 45
+    },
+    {
+      "study": "Gutermuth Belgium 2021 (ECZTRA7)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 36,
+      "sampleSize": 137
+    },
+    {
+      "study": "Gutermuth Belgium 2021 (ECZTRA7)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "IGA",
+      "responders": 56,
+      "sampleSize": 138
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 1,
+      "sampleSize": 57
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_150mg_Q4W",
+      "outcome": "IGA",
+      "responders": 10,
+      "sampleSize": 52
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_300mg_Q2W",
+      "outcome": "IGA",
+      "responders": 16,
+      "sampleSize": 52
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_600mg_Q2W",
+      "outcome": "IGA",
+      "responders": 10,
+      "sampleSize": 54
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_600mg_Q4W",
+      "outcome": "IGA",
+      "responders": 8,
+      "sampleSize": 52
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 24,
+      "sampleSize": 281
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "IGA",
+      "responders": 135,
+      "sampleSize": 281
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "IGA",
+      "responders": 177,
+      "sampleSize": 285
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 13,
+      "sampleSize": 278
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "IGA",
+      "responders": 107,
+      "sampleSize": 276
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "IGA",
+      "responders": 147,
+      "sampleSize": 282
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 4,
+      "sampleSize": 49
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "IGA",
+      "responders": 8,
+      "sampleSize": 37
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "IGA",
+      "responders": 8,
+      "sampleSize": 38
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Fezakinumab",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 1,
+      "sampleSize": 20
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Fezakinumab",
+      "treatment": "Fezakinumab_600mg_300mg_q2w",
+      "outcome": "IGA",
+      "responders": 6,
+      "sampleSize": 40
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Dupilumab",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 0,
+      "sampleSize": 27
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Dupilumab",
+      "treatment": "Dupilumab_400mg_200mg_q1w",
+      "outcome": "IGA",
+      "responders": 10,
+      "sampleSize": 27
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 GBR 830",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 1,
+      "sampleSize": 8
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 GBR 830",
+      "treatment": "GBR_830",
+      "outcome": "IGA",
+      "responders": 6,
+      "sampleSize": 26
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 1,
+      "sampleSize": 41
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "IGA",
+      "responders": 13,
+      "sampleSize": 42
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "IGA",
+      "responders": 21,
+      "sampleSize": 42
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_75mg_OD",
+      "outcome": "IGA",
+      "responders": 6,
+      "sampleSize": 42
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 8,
+      "sampleSize": 52
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_250mg_125mg_q4w",
+      "outcome": "IGA",
+      "responders": 19,
+      "sampleSize": 73
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "IGA",
+      "responders": 33,
+      "sampleSize": 75
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q4w",
+      "outcome": "IGA",
+      "responders": 27,
+      "sampleSize": 80
+    },
+    {
+      "study": "Kabashima Japan 2020",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 4,
+      "sampleSize": 72
+    },
+    {
+      "study": "Kabashima Japan 2020",
+      "treatment": "Nemolizumab_60mg_q4w",
+      "outcome": "IGA",
+      "responders": 8,
+      "sampleSize": 143
+    },
+    {
+      "study": "Katoh 2022 (Rising Up)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 6,
+      "sampleSize": 90
+    },
+    {
+      "study": "Katoh 2022 (Rising Up)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "IGA",
+      "responders": 37,
+      "sampleSize": 91
+    },
+    {
+      "study": "Katoh 2022 (Rising Up)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "IGA",
+      "responders": 43,
+      "sampleSize": 91
+    },
+    {
+      "study": "Merola USA 2021 (ECZTRA5)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 21,
+      "sampleSize": 108
+    },
+    {
+      "study": "Merola USA 2021 (ECZTRA5)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "IGA",
+      "responders": 33,
+      "sampleSize": 106
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 8,
+      "sampleSize": 42
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "ASN002_40mg_OD",
+      "outcome": "IGA",
+      "responders": 13,
+      "sampleSize": 49
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "ASN002_60mg_OD",
+      "outcome": "IGA",
+      "responders": 14,
+      "sampleSize": 47
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "ASN002_80mg_OD",
+      "outcome": "IGA",
+      "responders": 10,
+      "sampleSize": 43
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 8,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_20mg_q4w",
+      "outcome": "IGA",
+      "responders": 7,
+      "sampleSize": 61
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_300mg_150mg_q4w",
+      "outcome": "IGA",
+      "responders": 10,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_300mg_150mg_q8w",
+      "outcome": "IGA",
+      "responders": 8,
+      "sampleSize": 59
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_600mg_300mg_q4w",
+      "outcome": "IGA",
+      "responders": 9,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 4,
+      "sampleSize": 80
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "ISB830_300mg_Q2W",
+      "outcome": "IGA",
+      "responders": 10,
+      "sampleSize": 76
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "ISB830_300mg_Q4W",
+      "outcome": "IGA",
+      "responders": 8,
+      "sampleSize": 78
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "ISB830_75mg_Q4W",
+      "outcome": "IGA",
+      "responders": 5,
+      "sampleSize": 77
+    },
+    {
+      "study": "NCT03568162 - 2",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 4,
+      "sampleSize": 74
+    },
+    {
+      "study": "NCT03568162 - 2",
+      "treatment": "ISB830_600mg_q2w",
+      "outcome": "IGA",
+      "responders": 9,
+      "sampleSize": 75
+    },
+    {
+      "study": "NCT03747575 (astegolimab)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 2,
+      "sampleSize": 32
+    },
+    {
+      "study": "NCT03747575 (astegolimab)",
+      "treatment": "Astegolimab_245mg_490mg_q4w",
+      "outcome": "IGA",
+      "responders": 5,
+      "sampleSize": 33
+    },
+    {
+      "study": "NCT03817190",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 15,
+      "sampleSize": 102
+    },
+    {
+      "study": "NCT03817190",
+      "treatment": "DS107_2g_OD",
+      "outcome": "IGA",
+      "responders": 14,
+      "sampleSize": 99
+    },
+    {
+      "study": "NCT03915496 (JADE MOA)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 0,
+      "sampleSize": 16
+    },
+    {
+      "study": "NCT03915496 (JADE MOA)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "IGA",
+      "responders": 4,
+      "sampleSize": 16
+    },
+    {
+      "study": "NCT03915496 (JADE MOA)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "IGA",
+      "responders": 8,
+      "sampleSize": 14
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 7,
+      "sampleSize": 29
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Bermekimab_800mg_400mg_q2w",
+      "outcome": "IGA",
+      "responders": 10,
+      "sampleSize": 29
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Bermekimab_800mg_400mg_qw",
+      "outcome": "IGA",
+      "responders": 10,
+      "sampleSize": 29
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 1,
+      "sampleSize": 56
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose1_q4w",
+      "outcome": "IGA",
+      "responders": 1,
+      "sampleSize": 19
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose2_q4w",
+      "outcome": "IGA",
+      "responders": 0,
+      "sampleSize": 18
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose3_q4w",
+      "outcome": "IGA",
+      "responders": 5,
+      "sampleSize": 55
+    },
+    {
+      "study": "NCT04444752 (CBP-201)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 5,
+      "sampleSize": 56
+    },
+    {
+      "study": "NCT04444752 (CBP-201)",
+      "treatment": "CBP201_150mg_Q2W",
+      "outcome": "IGA",
+      "responders": 9,
+      "sampleSize": 57
+    },
+    {
+      "study": "NCT04444752 (CBP-201)",
+      "treatment": "CBP201_300mg_Q2W",
+      "outcome": "IGA",
+      "responders": 16,
+      "sampleSize": 57
+    },
+    {
+      "study": "NCT04444752 (CBP-201)",
+      "treatment": "CBP201_300mg_Q4W",
+      "outcome": "IGA",
+      "responders": 11,
+      "sampleSize": 56
+    },
+    {
+      "study": "NCT04587453 (ECZTRA 8)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 14,
+      "sampleSize": 53
+    },
+    {
+      "study": "NCT04587453 (ECZTRA 8)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "IGA",
+      "responders": 17,
+      "sampleSize": 53
+    },
+    {
+      "study": "NCT04626297 (ADopt-VA)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 23,
+      "sampleSize": 122
+    },
+    {
+      "study": "NCT04626297 (ADopt-VA)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "IGA",
+      "responders": 51,
+      "sampleSize": 125
+    },
+    {
+      "study": "NCT04760314 (ADhere-J)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 5,
+      "sampleSize": 82
+    },
+    {
+      "study": "NCT04760314 (ADhere-J)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "IGA",
+      "responders": 41,
+      "sampleSize": 123
+    },
+    {
+      "study": "NCT04760314 (ADhere-J)",
+      "treatment": "Lebrikizumab_500mg_250mg_q4w",
+      "outcome": "IGA",
+      "responders": 24,
+      "sampleSize": 81
+    },
+    {
+      "study": "Reich 2022 NCT04345367 (JADE DARE)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "IGA",
+      "responders": 153,
+      "sampleSize": 360
+    },
+    {
+      "study": "Reich 2022 NCT04345367 (JADE DARE)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "IGA",
+      "responders": 198,
+      "sampleSize": 358
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 16,
+      "sampleSize": 109
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "IGA",
+      "responders": 26,
+      "sampleSize": 109
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "IGA",
+      "responders": 34,
+      "sampleSize": 111
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 33,
+      "sampleSize": 304
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "IGA",
+      "responders": 119,
+      "sampleSize": 300
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "IGA",
+      "responders": 174,
+      "sampleSize": 297
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 3,
+      "sampleSize": 26
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_01mg_q4w",
+      "outcome": "IGA",
+      "responders": 5,
+      "sampleSize": 33
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_05mg_q4w",
+      "outcome": "IGA",
+      "responders": 13,
+      "sampleSize": 35
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_2mg_q4w",
+      "outcome": "IGA",
+      "responders": 8,
+      "sampleSize": 32
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 7,
+      "sampleSize": 27
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Ustekinumab_45mg_2x",
+      "outcome": "IGA",
+      "responders": 7,
+      "sampleSize": 24
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Ustekinumab_90mg_2x",
+      "outcome": "IGA",
+      "responders": 7,
+      "sampleSize": 28
+    },
+    {
+      "study": "Schram Holland 2011",
+      "treatment": "Azathioprine_15_25_OD",
+      "outcome": "IGA",
+      "responders": 15,
+      "sampleSize": 22
+    },
+    {
+      "study": "Schram Holland 2011",
+      "treatment": "Methotrexate_10_225mg_q1w",
+      "outcome": "IGA",
+      "responders": 15,
+      "sampleSize": 20
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 18,
+      "sampleSize": 141
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "IGA",
+      "responders": 122,
+      "sampleSize": 283
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 6,
+      "sampleSize": 46
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_1mg_OD",
+      "outcome": "IGA",
+      "responders": 7,
+      "sampleSize": 47
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_2mg_OD",
+      "outcome": "IGA",
+      "responders": 14,
+      "sampleSize": 47
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 16,
+      "sampleSize": 146
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "IGA",
+      "responders": 93,
+      "sampleSize": 281
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 7,
+      "sampleSize": 44
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_20mg_10mg_q4w",
+      "outcome": "IGA",
+      "responders": 9,
+      "sampleSize": 46
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_60mg_30mg_q4w",
+      "outcome": "IGA",
+      "responders": 19,
+      "sampleSize": 47
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_90mg_90mg_q4w",
+      "outcome": "IGA",
+      "responders": 15,
+      "sampleSize": 45
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 33,
+      "sampleSize": 126
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "IGA",
+      "responders": 98,
+      "sampleSize": 252
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 7,
+      "sampleSize": 77
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "IGA",
+      "responders": 44,
+      "sampleSize": 155
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "IGA",
+      "responders": 59,
+      "sampleSize": 155
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 12,
+      "sampleSize": 249
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "IGA",
+      "responders": 15,
+      "sampleSize": 127
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "IGA",
+      "responders": 14,
+      "sampleSize": 123
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "IGA",
+      "responders": 21,
+      "sampleSize": 125
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 25,
+      "sampleSize": 244
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "IGA",
+      "responders": 21,
+      "sampleSize": 125
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "IGA",
+      "responders": 21,
+      "sampleSize": 123
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "IGA",
+      "responders": 28,
+      "sampleSize": 123
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 8,
+      "sampleSize": 147
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "IGA",
+      "responders": 19,
+      "sampleSize": 147
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "IGA",
+      "responders": 35,
+      "sampleSize": 146
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 15,
+      "sampleSize": 66
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "IGA",
+      "responders": 60,
+      "sampleSize": 145
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 23,
+      "sampleSize": 224
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "IGA",
+      "responders": 83,
+      "sampleSize": 223
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "IGA",
+      "responders": 85,
+      "sampleSize": 224
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 20,
+      "sampleSize": 236
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "IGA",
+      "responders": 87,
+      "sampleSize": 239
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "IGA",
+      "responders": 84,
+      "sampleSize": 233
+    },
+    {
+      "study": "Simpson USA 2018 Apremilast",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 4,
+      "sampleSize": 64
+    },
+    {
+      "study": "Simpson USA 2018 Apremilast",
+      "treatment": "Apremilast_30mg_BID",
+      "outcome": "IGA",
+      "responders": 2,
+      "sampleSize": 58
+    },
+    {
+      "study": "Simpson USA 2018 Apremilast",
+      "treatment": "Apremilast_40mg_BID",
+      "outcome": "IGA",
+      "responders": 9,
+      "sampleSize": 63
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 10,
+      "sampleSize": 53
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_125mg_1x",
+      "outcome": "IGA",
+      "responders": 11,
+      "sampleSize": 52
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_125mg_q4w",
+      "outcome": "IGA",
+      "responders": 17,
+      "sampleSize": 51
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_250mg_1x",
+      "outcome": "IGA",
+      "responders": 15,
+      "sampleSize": 53
+    },
+    {
+      "study": "Simpson USA 2019 Tezepelumab",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 11,
+      "sampleSize": 55
+    },
+    {
+      "study": "Simpson USA 2019 Tezepelumab",
+      "treatment": "Tezepelumab_280mg_q2w",
+      "outcome": "IGA",
+      "responders": 7,
+      "sampleSize": 56
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 6,
+      "sampleSize": 76
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "IGA",
+      "responders": 37,
+      "sampleSize": 156
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "IGA",
+      "responders": 67,
+      "sampleSize": 153
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 1,
+      "sampleSize": 61
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_100mg_q4w",
+      "outcome": "IGA",
+      "responders": 8,
+      "sampleSize": 65
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_200mg_q2w",
+      "outcome": "IGA",
+      "responders": 17,
+      "sampleSize": 61
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "IGA",
+      "responders": 21,
+      "sampleSize": 63
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "IGA",
+      "responders": 19,
+      "sampleSize": 64
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q4w",
+      "outcome": "IGA",
+      "responders": 14,
+      "sampleSize": 65
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 2,
+      "sampleSize": 34
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Risankizumab_150mg_wk_0_4",
+      "outcome": "IGA",
+      "responders": 10,
+      "sampleSize": 69
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Risankizumab_300mg_wk_0_4",
+      "outcome": "IGA",
+      "responders": 4,
+      "sampleSize": 69
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 2,
+      "sampleSize": 24
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_200mg_100mg_q4w",
+      "outcome": "IGA",
+      "responders": 12,
+      "sampleSize": 27
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_500mg_250mg_q4w",
+      "outcome": "IGA",
+      "responders": 10,
+      "sampleSize": 27
+    },
+    {
+      "study": "Werfel Germany 2018",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 3,
+      "sampleSize": 33
+    },
+    {
+      "study": "Werfel Germany 2018",
+      "treatment": "ZPL3893787_30mg_OD",
+      "outcome": "IGA",
+      "responders": 12,
+      "sampleSize": 65
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 14,
+      "sampleSize": 197
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "IGA",
+      "responders": 95,
+      "sampleSize": 601
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 22,
+      "sampleSize": 201
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "IGA",
+      "responders": 131,
+      "sampleSize": 591
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 6,
+      "sampleSize": 51
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_150mg_q2w",
+      "outcome": "IGA",
+      "responders": 10,
+      "sampleSize": 51
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_300mg_q2w",
+      "outcome": "IGA",
+      "responders": 13,
+      "sampleSize": 52
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_45mg_q2w",
+      "outcome": "IGA",
+      "responders": 6,
+      "sampleSize": 50
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 12,
+      "sampleSize": 40
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "CM310_300mg_150mg_q2w",
+      "outcome": "IGA",
+      "responders": 30,
+      "sampleSize": 40
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "CM310_600mg_300mg_q2w",
+      "outcome": "IGA",
+      "responders": 22,
+      "sampleSize": 40
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 4,
+      "sampleSize": 83
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "IGA",
+      "responders": 22,
+      "sampleSize": 82
+    },
+    {
+      "study": "Zhao China 2021 (SHR0302)",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 2,
+      "sampleSize": 35
+    },
+    {
+      "study": "Zhao China 2021 (SHR0302)",
+      "treatment": "SHR0302_4mg_OD",
+      "outcome": "IGA",
+      "responders": 9,
+      "sampleSize": 35
+    },
+    {
+      "study": "Zhao China 2021 (SHR0302)",
+      "treatment": "SHR0302_8mg_OD",
+      "outcome": "IGA",
+      "responders": 19,
+      "sampleSize": 35
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Placebo",
+      "outcome": "IGA",
+      "responders": 15,
+      "sampleSize": 108
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "IGA",
+      "responders": 43,
+      "sampleSize": 110
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "IGA",
+      "responders": 43,
+      "sampleSize": 107
+    }
+  ],
+  "easi50": [
+    {
+      "study": "Beck USA 2014",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 19,
+      "sampleSize": 54
+    },
+    {
+      "study": "Beck USA 2014",
+      "treatment": "Dupilumab_300mg_q1w",
+      "outcome": "EASI50",
+      "responders": 47,
+      "sampleSize": 55
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 68,
+      "sampleSize": 129
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "EASI50",
+      "responders": 177,
+      "sampleSize": 235
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI50",
+      "responders": 189,
+      "sampleSize": 219
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI50",
+      "responders": 195,
+      "sampleSize": 241
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 33,
+      "sampleSize": 93
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "EASI50",
+      "responders": 42,
+      "sampleSize": 93
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI50",
+      "responders": 95,
+      "sampleSize": 185
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI50",
+      "responders": 48,
+      "sampleSize": 92
+    },
+    {
+      "study": "Bissonnette 2023 (Spesolimab)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 1,
+      "sampleSize": 18
+    },
+    {
+      "study": "Bissonnette 2023 (Spesolimab)",
+      "treatment": "Spesolimab_600mg_q4w",
+      "outcome": "EASI50",
+      "responders": 10,
+      "sampleSize": 33
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 118,
+      "sampleSize": 315
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI50",
+      "responders": 249,
+      "sampleSize": 319
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI50",
+      "responders": 85,
+      "sampleSize": 106
+    },
+    {
+      "study": "Blauvelt USA 2018",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 31,
+      "sampleSize": 97
+    },
+    {
+      "study": "Blauvelt USA 2018",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI50",
+      "responders": 70,
+      "sampleSize": 97
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 14,
+      "sampleSize": 52
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "EASI50",
+      "responders": 30,
+      "sampleSize": 54
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_10mg_OD",
+      "outcome": "EASI50",
+      "responders": 12,
+      "sampleSize": 46
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI50",
+      "responders": 38,
+      "sampleSize": 48
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_30mg_OD",
+      "outcome": "EASI50",
+      "responders": 15,
+      "sampleSize": 45
+    },
+    {
+      "study": "Goujon France 2017",
+      "treatment": "Cyclosporine_25mg_OD",
+      "outcome": "EASI50",
+      "responders": 27,
+      "sampleSize": 34
+    },
+    {
+      "study": "Goujon France 2017",
+      "treatment": "Methotrexate_15mg_q1w",
+      "outcome": "EASI50",
+      "responders": 18,
+      "sampleSize": 27
+    },
+    {
+      "study": "Gutermuth Belgium 2021 (ECZTRA7)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 95,
+      "sampleSize": 137
+    },
+    {
+      "study": "Gutermuth Belgium 2021 (ECZTRA7)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI50",
+      "responders": 110,
+      "sampleSize": 138
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 17,
+      "sampleSize": 57
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_150mg_Q4W",
+      "outcome": "EASI50",
+      "responders": 30,
+      "sampleSize": 52
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_300mg_Q2W",
+      "outcome": "EASI50",
+      "responders": 36,
+      "sampleSize": 52
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_600mg_Q2W",
+      "outcome": "EASI50",
+      "responders": 35,
+      "sampleSize": 54
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_600mg_Q4W",
+      "outcome": "EASI50",
+      "responders": 31,
+      "sampleSize": 52
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 18,
+      "sampleSize": 49
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI50",
+      "responders": 21,
+      "sampleSize": 37
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI50",
+      "responders": 23,
+      "sampleSize": 38
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Dupilumab",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 6,
+      "sampleSize": 27
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Dupilumab",
+      "treatment": "Dupilumab_400mg_200mg_q1w",
+      "outcome": "EASI50",
+      "responders": 21,
+      "sampleSize": 27
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 GBR 830",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 3,
+      "sampleSize": 8
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 GBR 830",
+      "treatment": "GBR_830",
+      "outcome": "EASI50",
+      "responders": 20,
+      "sampleSize": 26
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 9,
+      "sampleSize": 41
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "EASI50",
+      "responders": 30,
+      "sampleSize": 42
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "EASI50",
+      "responders": 35,
+      "sampleSize": 42
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_75mg_OD",
+      "outcome": "EASI50",
+      "responders": 21,
+      "sampleSize": 42
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 24,
+      "sampleSize": 52
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_250mg_125mg_q4w",
+      "outcome": "EASI50",
+      "responders": 48,
+      "sampleSize": 73
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI50",
+      "responders": 61,
+      "sampleSize": 75
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q4w",
+      "outcome": "EASI50",
+      "responders": 62,
+      "sampleSize": 80
+    },
+    {
+      "study": "Kabashima Japan 2020",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 29,
+      "sampleSize": 72
+    },
+    {
+      "study": "Kabashima Japan 2020",
+      "treatment": "Nemolizumab_60mg_q4w",
+      "outcome": "EASI50",
+      "responders": 74,
+      "sampleSize": 143
+    },
+    {
+      "study": "Katoh 2022 (Rising Up)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 26,
+      "sampleSize": 90
+    },
+    {
+      "study": "Katoh 2022 (Rising Up)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "EASI50",
+      "responders": 77,
+      "sampleSize": 91
+    },
+    {
+      "study": "Katoh 2022 (Rising Up)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "EASI50",
+      "responders": 79,
+      "sampleSize": 91
+    },
+    {
+      "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 28,
+      "sampleSize": 48
+    },
+    {
+      "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI50",
+      "responders": 97,
+      "sampleSize": 109
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 21,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_20mg_q4w",
+      "outcome": "EASI50",
+      "responders": 19,
+      "sampleSize": 61
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_300mg_150mg_q4w",
+      "outcome": "EASI50",
+      "responders": 21,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_300mg_150mg_q8w",
+      "outcome": "EASI50",
+      "responders": 27,
+      "sampleSize": 59
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_600mg_300mg_q4w",
+      "outcome": "EASI50",
+      "responders": 18,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 22,
+      "sampleSize": 80
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "ISB830_300mg_Q2W",
+      "outcome": "EASI50",
+      "responders": 37,
+      "sampleSize": 76
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "ISB830_300mg_Q4W",
+      "outcome": "EASI50",
+      "responders": 27,
+      "sampleSize": 78
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "ISB830_75mg_Q4W",
+      "outcome": "EASI50",
+      "responders": 21,
+      "sampleSize": 77
+    },
+    {
+      "study": "NCT03568162 - 2",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 25,
+      "sampleSize": 74
+    },
+    {
+      "study": "NCT03568162 - 2",
+      "treatment": "ISB830_600mg_q2w",
+      "outcome": "EASI50",
+      "responders": 33,
+      "sampleSize": 75
+    },
+    {
+      "study": "NCT03817190",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 44,
+      "sampleSize": 102
+    },
+    {
+      "study": "NCT03817190",
+      "treatment": "DS107_2g_OD",
+      "outcome": "EASI50",
+      "responders": 45,
+      "sampleSize": 99
+    },
+    {
+      "study": "NCT03915496 (JADE MOA)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 3,
+      "sampleSize": 16
+    },
+    {
+      "study": "NCT03915496 (JADE MOA)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "EASI50",
+      "responders": 11,
+      "sampleSize": 16
+    },
+    {
+      "study": "NCT03915496 (JADE MOA)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI50",
+      "responders": 13,
+      "sampleSize": 14
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 12,
+      "sampleSize": 56
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose1_q4w",
+      "outcome": "EASI50",
+      "responders": 5,
+      "sampleSize": 19
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose2_q4w",
+      "outcome": "EASI50",
+      "responders": 5,
+      "sampleSize": 18
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose3_q4w",
+      "outcome": "EASI50",
+      "responders": 16,
+      "sampleSize": 55
+    },
+    {
+      "study": "NCT04587453 (ECZTRA 8)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 42,
+      "sampleSize": 53
+    },
+    {
+      "study": "NCT04587453 (ECZTRA 8)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI50",
+      "responders": 45,
+      "sampleSize": 53
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 45,
+      "sampleSize": 109
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI50",
+      "responders": 70,
+      "sampleSize": 109
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI50",
+      "responders": 78,
+      "sampleSize": 111
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 16,
+      "sampleSize": 43
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_01mg_q4w",
+      "outcome": "EASI50",
+      "responders": 20,
+      "sampleSize": 45
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_05mg_q4w",
+      "outcome": "EASI50",
+      "responders": 24,
+      "sampleSize": 46
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_2mg_q4w",
+      "outcome": "EASI50",
+      "responders": 21,
+      "sampleSize": 46
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 11,
+      "sampleSize": 27
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Ustekinumab_45mg_2x",
+      "outcome": "EASI50",
+      "responders": 9,
+      "sampleSize": 24
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Ustekinumab_90mg_2x",
+      "outcome": "EASI50",
+      "responders": 10,
+      "sampleSize": 28
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 42,
+      "sampleSize": 141
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI50",
+      "responders": 194,
+      "sampleSize": 283
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 24,
+      "sampleSize": 46
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_1mg_OD",
+      "outcome": "EASI50",
+      "responders": 29,
+      "sampleSize": 47
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_2mg_OD",
+      "outcome": "EASI50",
+      "responders": 31,
+      "sampleSize": 47
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 43,
+      "sampleSize": 146
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI50",
+      "responders": 185,
+      "sampleSize": 281
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 21,
+      "sampleSize": 44
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_20mg_10mg_q4w",
+      "outcome": "EASI50",
+      "responders": 30,
+      "sampleSize": 46
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_60mg_30mg_q4w",
+      "outcome": "EASI50",
+      "responders": 34,
+      "sampleSize": 47
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_90mg_90mg_q4w",
+      "outcome": "EASI50",
+      "responders": 32,
+      "sampleSize": 45
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 73,
+      "sampleSize": 126
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI50",
+      "responders": 200,
+      "sampleSize": 252
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 15,
+      "sampleSize": 77
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "EASI50",
+      "responders": 106,
+      "sampleSize": 155
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI50",
+      "responders": 123,
+      "sampleSize": 154
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 38,
+      "sampleSize": 249
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "EASI50",
+      "responders": 33,
+      "sampleSize": 127
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI50",
+      "responders": 37,
+      "sampleSize": 123
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI50",
+      "responders": 52,
+      "sampleSize": 125
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 30,
+      "sampleSize": 244
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "EASI50",
+      "responders": 23,
+      "sampleSize": 125
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI50",
+      "responders": 34,
+      "sampleSize": 123
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI50",
+      "responders": 36,
+      "sampleSize": 123
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 19,
+      "sampleSize": 147
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "EASI50",
+      "responders": 29,
+      "sampleSize": 147
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI50",
+      "responders": 51,
+      "sampleSize": 146
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 37,
+      "sampleSize": 66
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI50",
+      "responders": 116,
+      "sampleSize": 145
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 55,
+      "sampleSize": 224
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI50",
+      "responders": 136,
+      "sampleSize": 223
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI50",
+      "responders": 154,
+      "sampleSize": 224
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 52,
+      "sampleSize": 236
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI50",
+      "responders": 146,
+      "sampleSize": 239
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI50",
+      "responders": 152,
+      "sampleSize": 233
+    },
+    {
+      "study": "Simpson USA 2018 Apremilast",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 21,
+      "sampleSize": 64
+    },
+    {
+      "study": "Simpson USA 2018 Apremilast",
+      "treatment": "Apremilast_30mg_BID",
+      "outcome": "EASI50",
+      "responders": 18,
+      "sampleSize": 58
+    },
+    {
+      "study": "Simpson USA 2018 Apremilast",
+      "treatment": "Apremilast_40mg_BID",
+      "outcome": "EASI50",
+      "responders": 27,
+      "sampleSize": 63
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 33,
+      "sampleSize": 53
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_125mg_1x",
+      "outcome": "EASI50",
+      "responders": 36,
+      "sampleSize": 52
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_125mg_q4w",
+      "outcome": "EASI50",
+      "responders": 42,
+      "sampleSize": 51
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_250mg_1x",
+      "outcome": "EASI50",
+      "responders": 37,
+      "sampleSize": 53
+    },
+    {
+      "study": "Simpson USA 2019 Tezepelumab",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 36,
+      "sampleSize": 55
+    },
+    {
+      "study": "Simpson USA 2019 Tezepelumab",
+      "treatment": "Tezepelumab_280mg_q2w",
+      "outcome": "EASI50",
+      "responders": 27,
+      "sampleSize": 56
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 17,
+      "sampleSize": 76
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "EASI50",
+      "responders": 90,
+      "sampleSize": 156
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI50",
+      "responders": 116,
+      "sampleSize": 153
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 18,
+      "sampleSize": 61
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_100mg_q4w",
+      "outcome": "EASI50",
+      "responders": 29,
+      "sampleSize": 65
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_200mg_q2w",
+      "outcome": "EASI50",
+      "responders": 38,
+      "sampleSize": 61
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI50",
+      "responders": 52,
+      "sampleSize": 63
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI50",
+      "responders": 50,
+      "sampleSize": 64
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q4w",
+      "outcome": "EASI50",
+      "responders": 46,
+      "sampleSize": 65
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 10,
+      "sampleSize": 34
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Risankizumab_150mg_wk_0_4",
+      "outcome": "EASI50",
+      "responders": 29,
+      "sampleSize": 69
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Risankizumab_300mg_wk_0_4",
+      "outcome": "EASI50",
+      "responders": 24,
+      "sampleSize": 69
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 10,
+      "sampleSize": 24
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_200mg_100mg_q4w",
+      "outcome": "EASI50",
+      "responders": 18,
+      "sampleSize": 27
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_500mg_250mg_q4w",
+      "outcome": "EASI50",
+      "responders": 19,
+      "sampleSize": 27
+    },
+    {
+      "study": "Werfel Germany 2018",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 13,
+      "sampleSize": 33
+    },
+    {
+      "study": "Werfel Germany 2018",
+      "treatment": "ZPL3893787_30mg_OD",
+      "outcome": "EASI50",
+      "responders": 34,
+      "sampleSize": 65
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 42,
+      "sampleSize": 197
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI50",
+      "responders": 250,
+      "sampleSize": 601
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 41,
+      "sampleSize": 201
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI50",
+      "responders": 295,
+      "sampleSize": 591
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 26,
+      "sampleSize": 51
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_150mg_q2w",
+      "outcome": "EASI50",
+      "responders": 34,
+      "sampleSize": 51
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_300mg_q2w",
+      "outcome": "EASI50",
+      "responders": 38,
+      "sampleSize": 52
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_45mg_q2w",
+      "outcome": "EASI50",
+      "responders": 27,
+      "sampleSize": 50
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 21,
+      "sampleSize": 40
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "CM310_300mg_150mg_q2w",
+      "outcome": "EASI50",
+      "responders": 32,
+      "sampleSize": 40
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "CM310_600mg_300mg_q2w",
+      "outcome": "EASI50",
+      "responders": 34,
+      "sampleSize": 40
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 24,
+      "sampleSize": 83
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI50",
+      "responders": 58,
+      "sampleSize": 82
+    },
+    {
+      "study": "Zhao China 2021 (SHR0302)",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 15,
+      "sampleSize": 35
+    },
+    {
+      "study": "Zhao China 2021 (SHR0302)",
+      "treatment": "SHR0302_4mg_OD",
+      "outcome": "EASI50",
+      "responders": 24,
+      "sampleSize": 35
+    },
+    {
+      "study": "Zhao China 2021 (SHR0302)",
+      "treatment": "SHR0302_8mg_OD",
+      "outcome": "EASI50",
+      "responders": 29,
+      "sampleSize": 35
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Placebo",
+      "outcome": "EASI50",
+      "responders": 47,
+      "sampleSize": 108
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI50",
+      "responders": 94,
+      "sampleSize": 110
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI50",
+      "responders": 91,
+      "sampleSize": 107
+    }
+  ],
+  "easi75": [
+    {
+      "study": "Beck USA 2014",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 8,
+      "sampleSize": 54
+    },
+    {
+      "study": "Beck USA 2014",
+      "treatment": "Dupilumab_300mg_q1w",
+      "outcome": "EASI75",
+      "responders": 34,
+      "sampleSize": 55
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 38,
+      "sampleSize": 124
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "EASI75",
+      "responders": 138,
+      "sampleSize": 229
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI75",
+      "responders": 157,
+      "sampleSize": 221
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI75",
+      "responders": 152,
+      "sampleSize": 232
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 16,
+      "sampleSize": 93
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "EASI75",
+      "responders": 21,
+      "sampleSize": 93
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI75",
+      "responders": 51,
+      "sampleSize": 185
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI75",
+      "responders": 29,
+      "sampleSize": 92
+    },
+    {
+      "study": "Bissonnette 2023 (Spesolimab)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 1,
+      "sampleSize": 18
+    },
+    {
+      "study": "Bissonnette 2023 (Spesolimab)",
+      "treatment": "Spesolimab_600mg_q4w",
+      "outcome": "EASI75",
+      "responders": 5,
+      "sampleSize": 33
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 73,
+      "sampleSize": 315
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI75",
+      "responders": 204,
+      "sampleSize": 319
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI75",
+      "responders": 73,
+      "sampleSize": 106
+    },
+    {
+      "study": "Blauvelt USA 2018",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 19,
+      "sampleSize": 97
+    },
+    {
+      "study": "Blauvelt USA 2018",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI75",
+      "responders": 52,
+      "sampleSize": 97
+    },
+    {
+      "study": "Blauvelt USA 2021 (Heads Up)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI75",
+      "responders": 210,
+      "sampleSize": 344
+    },
+    {
+      "study": "Blauvelt USA 2021 (Heads Up)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "EASI75",
+      "responders": 247,
+      "sampleSize": 348
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 8,
+      "sampleSize": 52
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "EASI75",
+      "responders": 22,
+      "sampleSize": 54
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_10mg_OD",
+      "outcome": "EASI75",
+      "responders": 8,
+      "sampleSize": 46
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI75",
+      "responders": 31,
+      "sampleSize": 48
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_30mg_OD",
+      "outcome": "EASI75",
+      "responders": 6,
+      "sampleSize": 45
+    },
+    {
+      "study": "Gutermuth Belgium 2021 (ECZTRA7)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 69,
+      "sampleSize": 137
+    },
+    {
+      "study": "Gutermuth Belgium 2021 (ECZTRA7)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI75",
+      "responders": 89,
+      "sampleSize": 138
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 6,
+      "sampleSize": 57
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_150mg_Q4W",
+      "outcome": "EASI75",
+      "responders": 23,
+      "sampleSize": 52
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_300mg_Q2W",
+      "outcome": "EASI75",
+      "responders": 28,
+      "sampleSize": 52
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_600mg_Q2W",
+      "outcome": "EASI75",
+      "responders": 21,
+      "sampleSize": 54
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_600mg_Q4W",
+      "outcome": "EASI75",
+      "responders": 21,
+      "sampleSize": 52
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 46,
+      "sampleSize": 281
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "EASI75",
+      "responders": 196,
+      "sampleSize": 281
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "EASI75",
+      "responders": 227,
+      "sampleSize": 285
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 37,
+      "sampleSize": 278
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "EASI75",
+      "responders": 166,
+      "sampleSize": 276
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "EASI75",
+      "responders": 206,
+      "sampleSize": 282
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 10,
+      "sampleSize": 49
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI75",
+      "responders": 11,
+      "sampleSize": 37
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI75",
+      "responders": 13,
+      "sampleSize": 38
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Dupilumab",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 4,
+      "sampleSize": 27
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Dupilumab",
+      "treatment": "Dupilumab_400mg_200mg_q1w",
+      "outcome": "EASI75",
+      "responders": 18,
+      "sampleSize": 27
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 GBR 830",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 2,
+      "sampleSize": 8
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 GBR 830",
+      "treatment": "GBR_830",
+      "outcome": "EASI75",
+      "responders": 11,
+      "sampleSize": 26
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 4,
+      "sampleSize": 41
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "EASI75",
+      "responders": 22,
+      "sampleSize": 42
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "EASI75",
+      "responders": 29,
+      "sampleSize": 42
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_75mg_OD",
+      "outcome": "EASI75",
+      "responders": 12,
+      "sampleSize": 42
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 13,
+      "sampleSize": 52
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_250mg_125mg_q4w",
+      "outcome": "EASI75",
+      "responders": 32,
+      "sampleSize": 73
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI75",
+      "responders": 45,
+      "sampleSize": 75
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q4w",
+      "outcome": "EASI75",
+      "responders": 45,
+      "sampleSize": 80
+    },
+    {
+      "study": "Kabashima Japan 2020",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 13,
+      "sampleSize": 72
+    },
+    {
+      "study": "Kabashima Japan 2020",
+      "treatment": "Nemolizumab_60mg_q4w",
+      "outcome": "EASI75",
+      "responders": 37,
+      "sampleSize": 143
+    },
+    {
+      "study": "Katoh 2022 (Rising Up)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 17,
+      "sampleSize": 90
+    },
+    {
+      "study": "Katoh 2022 (Rising Up)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "EASI75",
+      "responders": 59,
+      "sampleSize": 91
+    },
+    {
+      "study": "Katoh 2022 (Rising Up)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "EASI75",
+      "responders": 68,
+      "sampleSize": 91
+    },
+    {
+      "study": "Merola USA 2021 (ECZTRA5)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 39,
+      "sampleSize": 108
+    },
+    {
+      "study": "Merola USA 2021 (ECZTRA5)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI75",
+      "responders": 52,
+      "sampleSize": 106
+    },
+    {
+      "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 14,
+      "sampleSize": 48
+    },
+    {
+      "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI75",
+      "responders": 66,
+      "sampleSize": 109
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 23,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "ASN002_40mg_OD",
+      "outcome": "EASI75",
+      "responders": 30,
+      "sampleSize": 61
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "ASN002_60mg_OD",
+      "outcome": "EASI75",
+      "responders": 29,
+      "sampleSize": 59
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "ASN002_80mg_OD",
+      "outcome": "EASI75",
+      "responders": 31,
+      "sampleSize": 63
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 10,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_20mg_q4w",
+      "outcome": "EASI75",
+      "responders": 10,
+      "sampleSize": 61
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_300mg_150mg_q4w",
+      "outcome": "EASI75",
+      "responders": 12,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_300mg_150mg_q8w",
+      "outcome": "EASI75",
+      "responders": 14,
+      "sampleSize": 59
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_600mg_300mg_q4w",
+      "outcome": "EASI75",
+      "responders": 11,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 9,
+      "sampleSize": 80
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "ISB830_300mg_Q2W",
+      "outcome": "EASI75",
+      "responders": 18,
+      "sampleSize": 76
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "ISB830_300mg_Q4W",
+      "outcome": "EASI75",
+      "responders": 16,
+      "sampleSize": 78
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "ISB830_75mg_Q4W",
+      "outcome": "EASI75",
+      "responders": 9,
+      "sampleSize": 77
+    },
+    {
+      "study": "NCT03568162 - 2",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 14,
+      "sampleSize": 74
+    },
+    {
+      "study": "NCT03568162 - 2",
+      "treatment": "ISB830_600mg_q2w",
+      "outcome": "EASI75",
+      "responders": 19,
+      "sampleSize": 75
+    },
+    {
+      "study": "NCT03747575 (astegolimab)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 6,
+      "sampleSize": 32
+    },
+    {
+      "study": "NCT03747575 (astegolimab)",
+      "treatment": "Astegolimab_245mg_490mg_q4w",
+      "outcome": "EASI75",
+      "responders": 9,
+      "sampleSize": 33
+    },
+    {
+      "study": "NCT03817190",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 30,
+      "sampleSize": 102
+    },
+    {
+      "study": "NCT03817190",
+      "treatment": "DS107_2g_OD",
+      "outcome": "EASI75",
+      "responders": 27,
+      "sampleSize": 99
+    },
+    {
+      "study": "NCT03915496 (JADE MOA)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 0,
+      "sampleSize": 16
+    },
+    {
+      "study": "NCT03915496 (JADE MOA)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "EASI75",
+      "responders": 7,
+      "sampleSize": 16
+    },
+    {
+      "study": "NCT03915496 (JADE MOA)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI75",
+      "responders": 11,
+      "sampleSize": 14
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 4,
+      "sampleSize": 29
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Bermekimab_800mg_400mg_q2w",
+      "outcome": "EASI75",
+      "responders": 7,
+      "sampleSize": 29
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Bermekimab_800mg_400mg_qw",
+      "outcome": "EASI75",
+      "responders": 10,
+      "sampleSize": 29
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 4,
+      "sampleSize": 56
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose1_q4w",
+      "outcome": "EASI75",
+      "responders": 2,
+      "sampleSize": 19
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose2_q4w",
+      "outcome": "EASI75",
+      "responders": 1,
+      "sampleSize": 18
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose3_q4w",
+      "outcome": "EASI75",
+      "responders": 10,
+      "sampleSize": 55
+    },
+    {
+      "study": "NCT04587453 (ECZTRA 8)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 30,
+      "sampleSize": 53
+    },
+    {
+      "study": "NCT04587453 (ECZTRA 8)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI75",
+      "responders": 38,
+      "sampleSize": 53
+    },
+    {
+      "study": "NCT04626297 (ADopt-VA)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 40,
+      "sampleSize": 122
+    },
+    {
+      "study": "NCT04626297 (ADopt-VA)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI75",
+      "responders": 72,
+      "sampleSize": 125
+    },
+    {
+      "study": "NCT04760314 (ADhere-J)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 11,
+      "sampleSize": 82
+    },
+    {
+      "study": "NCT04760314 (ADhere-J)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI75",
+      "responders": 63,
+      "sampleSize": 123
+    },
+    {
+      "study": "NCT04760314 (ADhere-J)",
+      "treatment": "Lebrikizumab_500mg_250mg_q4w",
+      "outcome": "EASI75",
+      "responders": 38,
+      "sampleSize": 81
+    },
+    {
+      "study": "Reich 2022 NCT04345367 (JADE DARE)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI75",
+      "responders": 244,
+      "sampleSize": 360
+    },
+    {
+      "study": "Reich 2022 NCT04345367 (JADE DARE)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI75",
+      "responders": 276,
+      "sampleSize": 357
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 25,
+      "sampleSize": 109
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI75",
+      "responders": 47,
+      "sampleSize": 109
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI75",
+      "responders": 53,
+      "sampleSize": 111
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 80,
+      "sampleSize": 304
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "EASI75",
+      "responders": 194,
+      "sampleSize": 300
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "EASI75",
+      "responders": 229,
+      "sampleSize": 297
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 8,
+      "sampleSize": 43
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_01mg_q4w",
+      "outcome": "EASI75",
+      "responders": 15,
+      "sampleSize": 45
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_05mg_q4w",
+      "outcome": "EASI75",
+      "responders": 17,
+      "sampleSize": 46
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_2mg_q4w",
+      "outcome": "EASI75",
+      "responders": 10,
+      "sampleSize": 46
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 4,
+      "sampleSize": 27
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Ustekinumab_45mg_2x",
+      "outcome": "EASI75",
+      "responders": 2,
+      "sampleSize": 24
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Ustekinumab_90mg_2x",
+      "outcome": "EASI75",
+      "responders": 5,
+      "sampleSize": 28
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 23,
+      "sampleSize": 141
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI75",
+      "responders": 166,
+      "sampleSize": 283
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 12,
+      "sampleSize": 46
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_1mg_OD",
+      "outcome": "EASI75",
+      "responders": 13,
+      "sampleSize": 47
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_2mg_OD",
+      "outcome": "EASI75",
+      "responders": 18,
+      "sampleSize": 47
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 27,
+      "sampleSize": 146
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI75",
+      "responders": 143,
+      "sampleSize": 281
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 11,
+      "sampleSize": 44
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_20mg_10mg_q4w",
+      "outcome": "EASI75",
+      "responders": 18,
+      "sampleSize": 46
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_60mg_30mg_q4w",
+      "outcome": "EASI75",
+      "responders": 28,
+      "sampleSize": 47
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_90mg_90mg_q4w",
+      "outcome": "EASI75",
+      "responders": 21,
+      "sampleSize": 45
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 45,
+      "sampleSize": 126
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI75",
+      "responders": 141,
+      "sampleSize": 252
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 8,
+      "sampleSize": 77
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "EASI75",
+      "responders": 69,
+      "sampleSize": 155
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI75",
+      "responders": 94,
+      "sampleSize": 154
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 12,
+      "sampleSize": 249
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "EASI75",
+      "responders": 22,
+      "sampleSize": 127
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI75",
+      "responders": 23,
+      "sampleSize": 123
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI75",
+      "responders": 31,
+      "sampleSize": 125
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 49,
+      "sampleSize": 244
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "EASI75",
+      "responders": 36,
+      "sampleSize": 125
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI75",
+      "responders": 40,
+      "sampleSize": 123
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI75",
+      "responders": 45,
+      "sampleSize": 123
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 12,
+      "sampleSize": 147
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "EASI75",
+      "responders": 19,
+      "sampleSize": 147
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI75",
+      "responders": 43,
+      "sampleSize": 146
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 28,
+      "sampleSize": 66
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI75",
+      "responders": 101,
+      "sampleSize": 145
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 33,
+      "sampleSize": 224
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI75",
+      "responders": 117,
+      "sampleSize": 223
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI75",
+      "responders": 115,
+      "sampleSize": 224
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 28,
+      "sampleSize": 236
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI75",
+      "responders": 115,
+      "sampleSize": 239
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI75",
+      "responders": 103,
+      "sampleSize": 233
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 18,
+      "sampleSize": 53
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_125mg_1x",
+      "outcome": "EASI75",
+      "responders": 20,
+      "sampleSize": 52
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_125mg_q4w",
+      "outcome": "EASI75",
+      "responders": 28,
+      "sampleSize": 51
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_250mg_1x",
+      "outcome": "EASI75",
+      "responders": 26,
+      "sampleSize": 53
+    },
+    {
+      "study": "Simpson USA 2019 Tezepelumab",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 13,
+      "sampleSize": 55
+    },
+    {
+      "study": "Simpson USA 2019 Tezepelumab",
+      "treatment": "Tezepelumab_280mg_q2w",
+      "outcome": "EASI75",
+      "responders": 11,
+      "sampleSize": 56
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 9,
+      "sampleSize": 76
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "EASI75",
+      "responders": 62,
+      "sampleSize": 156
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI75",
+      "responders": 96,
+      "sampleSize": 153
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 7,
+      "sampleSize": 61
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_100mg_q4w",
+      "outcome": "EASI75",
+      "responders": 19,
+      "sampleSize": 65
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_200mg_q2w",
+      "outcome": "EASI75",
+      "responders": 34,
+      "sampleSize": 61
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI75",
+      "responders": 38,
+      "sampleSize": 63
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI75",
+      "responders": 34,
+      "sampleSize": 64
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q4w",
+      "outcome": "EASI75",
+      "responders": 32,
+      "sampleSize": 65
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 4,
+      "sampleSize": 34
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Risankizumab_150mg_wk_0_4",
+      "outcome": "EASI75",
+      "responders": 17,
+      "sampleSize": 69
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Risankizumab_300mg_wk_0_4",
+      "outcome": "EASI75",
+      "responders": 15,
+      "sampleSize": 69
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 6,
+      "sampleSize": 24
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_200mg_100mg_q4w",
+      "outcome": "EASI75",
+      "responders": 16,
+      "sampleSize": 27
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_500mg_250mg_q4w",
+      "outcome": "EASI75",
+      "responders": 14,
+      "sampleSize": 27
+    },
+    {
+      "study": "Werfel Germany 2018",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 5,
+      "sampleSize": 33
+    },
+    {
+      "study": "Werfel Germany 2018",
+      "treatment": "ZPL3893787_30mg_OD",
+      "outcome": "EASI75",
+      "responders": 21,
+      "sampleSize": 65
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 25,
+      "sampleSize": 197
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI75",
+      "responders": 150,
+      "sampleSize": 601
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 23,
+      "sampleSize": 201
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI75",
+      "responders": 196,
+      "sampleSize": 591
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 8,
+      "sampleSize": 40
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "CM310_300mg_150mg_q2w",
+      "outcome": "EASI75",
+      "responders": 26,
+      "sampleSize": 40
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "CM310_600mg_300mg_q2w",
+      "outcome": "EASI75",
+      "responders": 28,
+      "sampleSize": 40
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 12,
+      "sampleSize": 83
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI75",
+      "responders": 47,
+      "sampleSize": 82
+    },
+    {
+      "study": "Zhao China 2021 (SHR0302)",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 8,
+      "sampleSize": 35
+    },
+    {
+      "study": "Zhao China 2021 (SHR0302)",
+      "treatment": "SHR0302_4mg_OD",
+      "outcome": "EASI75",
+      "responders": 18,
+      "sampleSize": 35
+    },
+    {
+      "study": "Zhao China 2021 (SHR0302)",
+      "treatment": "SHR0302_8mg_OD",
+      "outcome": "EASI75",
+      "responders": 26,
+      "sampleSize": 35
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Placebo",
+      "outcome": "EASI75",
+      "responders": 32,
+      "sampleSize": 108
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI75",
+      "responders": 65,
+      "sampleSize": 110
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI75",
+      "responders": 67,
+      "sampleSize": 107
+    }
+  ],
+  "easi90": [
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 13,
+      "sampleSize": 129
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "EASI90",
+      "responders": 86,
+      "sampleSize": 235
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI90",
+      "responders": 101,
+      "sampleSize": 219
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI90",
+      "responders": 84,
+      "sampleSize": 241
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 6,
+      "sampleSize": 93
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "EASI90",
+      "responders": 8,
+      "sampleSize": 93
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI90",
+      "responders": 19,
+      "sampleSize": 185
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI90",
+      "responders": 13,
+      "sampleSize": 92
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 35,
+      "sampleSize": 315
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI90",
+      "responders": 138,
+      "sampleSize": 319
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI90",
+      "responders": 42,
+      "sampleSize": 106
+    },
+    {
+      "study": "Blauvelt USA 2021 (Heads Up)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI90",
+      "responders": 133,
+      "sampleSize": 344
+    },
+    {
+      "study": "Blauvelt USA 2021 (Heads Up)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "EASI90",
+      "responders": 211,
+      "sampleSize": 348
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 5,
+      "sampleSize": 52
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "EASI90",
+      "responders": 14,
+      "sampleSize": 54
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_10mg_OD",
+      "outcome": "EASI90",
+      "responders": 5,
+      "sampleSize": 46
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI90",
+      "responders": 21,
+      "sampleSize": 48
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_30mg_OD",
+      "outcome": "EASI90",
+      "responders": 0,
+      "sampleSize": 45
+    },
+    {
+      "study": "Gutermuth Belgium 2021 (ECZTRA7)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 40,
+      "sampleSize": 137
+    },
+    {
+      "study": "Gutermuth Belgium 2021 (ECZTRA7)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI90",
+      "responders": 57,
+      "sampleSize": 138
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 2,
+      "sampleSize": 57
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_150mg_Q4W",
+      "outcome": "EASI90",
+      "responders": 10,
+      "sampleSize": 52
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_300mg_Q2W",
+      "outcome": "EASI90",
+      "responders": 19,
+      "sampleSize": 52
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_600mg_Q2W",
+      "outcome": "EASI90",
+      "responders": 10,
+      "sampleSize": 54
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_600mg_Q4W",
+      "outcome": "EASI90",
+      "responders": 6,
+      "sampleSize": 52
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 23,
+      "sampleSize": 281
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "EASI90",
+      "responders": 149,
+      "sampleSize": 281
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "EASI90",
+      "responders": 187,
+      "sampleSize": 285
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 15,
+      "sampleSize": 278
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "EASI90",
+      "responders": 117,
+      "sampleSize": 276
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "EASI90",
+      "responders": 165,
+      "sampleSize": 282
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 3,
+      "sampleSize": 49
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI90",
+      "responders": 7,
+      "sampleSize": 37
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI90",
+      "responders": 8,
+      "sampleSize": 38
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Dupilumab",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 0,
+      "sampleSize": 27
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Dupilumab",
+      "treatment": "Dupilumab_400mg_200mg_q1w",
+      "outcome": "EASI90",
+      "responders": 9,
+      "sampleSize": 27
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 1,
+      "sampleSize": 41
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "EASI90",
+      "responders": 11,
+      "sampleSize": 42
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "EASI90",
+      "responders": 21,
+      "sampleSize": 42
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_75mg_OD",
+      "outcome": "EASI90",
+      "responders": 6,
+      "sampleSize": 42
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 6,
+      "sampleSize": 52
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_250mg_125mg_q4w",
+      "outcome": "EASI90",
+      "responders": 19,
+      "sampleSize": 73
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI90",
+      "responders": 33,
+      "sampleSize": 75
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q4w",
+      "outcome": "EASI90",
+      "responders": 29,
+      "sampleSize": 80
+    },
+    {
+      "study": "Kabashima Japan 2020",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 3,
+      "sampleSize": 72
+    },
+    {
+      "study": "Kabashima Japan 2020",
+      "treatment": "Nemolizumab_60mg_q4w",
+      "outcome": "EASI90",
+      "responders": 10,
+      "sampleSize": 143
+    },
+    {
+      "study": "Katoh 2022 (Rising Up)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 6,
+      "sampleSize": 90
+    },
+    {
+      "study": "Katoh 2022 (Rising Up)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "EASI90",
+      "responders": 38,
+      "sampleSize": 91
+    },
+    {
+      "study": "Katoh 2022 (Rising Up)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "EASI90",
+      "responders": 44,
+      "sampleSize": 91
+    },
+    {
+      "study": "Merola USA 2021 (ECZTRA5)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 21,
+      "sampleSize": 108
+    },
+    {
+      "study": "Merola USA 2021 (ECZTRA5)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI90",
+      "responders": 33,
+      "sampleSize": 106
+    },
+    {
+      "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 7,
+      "sampleSize": 48
+    },
+    {
+      "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI90",
+      "responders": 44,
+      "sampleSize": 109
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 3,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_20mg_q4w",
+      "outcome": "EASI90",
+      "responders": 5,
+      "sampleSize": 61
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_300mg_150mg_q4w",
+      "outcome": "EASI90",
+      "responders": 7,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_300mg_150mg_q8w",
+      "outcome": "EASI90",
+      "responders": 7,
+      "sampleSize": 59
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_600mg_300mg_q4w",
+      "outcome": "EASI90",
+      "responders": 2,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03915496 (JADE MOA)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 0,
+      "sampleSize": 16
+    },
+    {
+      "study": "NCT03915496 (JADE MOA)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "EASI90",
+      "responders": 6,
+      "sampleSize": 16
+    },
+    {
+      "study": "NCT03915496 (JADE MOA)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI90",
+      "responders": 7,
+      "sampleSize": 14
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 0,
+      "sampleSize": 29
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Bermekimab_800mg_400mg_q2w",
+      "outcome": "EASI90",
+      "responders": 3,
+      "sampleSize": 29
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Bermekimab_800mg_400mg_qw",
+      "outcome": "EASI90",
+      "responders": 3,
+      "sampleSize": 29
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 0,
+      "sampleSize": 56
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose1_q4w",
+      "outcome": "EASI90",
+      "responders": 0,
+      "sampleSize": 19
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose2_q4w",
+      "outcome": "EASI90",
+      "responders": 1,
+      "sampleSize": 18
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose3_q4w",
+      "outcome": "EASI90",
+      "responders": 3,
+      "sampleSize": 55
+    },
+    {
+      "study": "NCT04587453 (ECZTRA 8)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 16,
+      "sampleSize": 53
+    },
+    {
+      "study": "NCT04587453 (ECZTRA 8)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI90",
+      "responders": 24,
+      "sampleSize": 53
+    },
+    {
+      "study": "NCT04626297 (ADopt-VA)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 23,
+      "sampleSize": 122
+    },
+    {
+      "study": "NCT04626297 (ADopt-VA)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI90",
+      "responders": 49,
+      "sampleSize": 125
+    },
+    {
+      "study": "NCT04760314 (ADhere-J)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 8,
+      "sampleSize": 82
+    },
+    {
+      "study": "NCT04760314 (ADhere-J)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI90",
+      "responders": 42,
+      "sampleSize": 123
+    },
+    {
+      "study": "NCT04760314 (ADhere-J)",
+      "treatment": "Lebrikizumab_500mg_250mg_q4w",
+      "outcome": "EASI90",
+      "responders": 23,
+      "sampleSize": 81
+    },
+    {
+      "study": "Reich 2022 NCT04345367 (JADE DARE)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI90",
+      "responders": 151,
+      "sampleSize": 360
+    },
+    {
+      "study": "Reich 2022 NCT04345367 (JADE DARE)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI90",
+      "responders": 194,
+      "sampleSize": 357
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 15,
+      "sampleSize": 109
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI90",
+      "responders": 18,
+      "sampleSize": 109
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI90",
+      "responders": 27,
+      "sampleSize": 111
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 40,
+      "sampleSize": 304
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "EASI90",
+      "responders": 128,
+      "sampleSize": 300
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "EASI90",
+      "responders": 187,
+      "sampleSize": 297
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 13,
+      "sampleSize": 141
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI90",
+      "responders": 108,
+      "sampleSize": 283
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 5,
+      "sampleSize": 46
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_1mg_OD",
+      "outcome": "EASI90",
+      "responders": 9,
+      "sampleSize": 47
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_2mg_OD",
+      "outcome": "EASI90",
+      "responders": 7,
+      "sampleSize": 47
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 14,
+      "sampleSize": 146
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI90",
+      "responders": 85,
+      "sampleSize": 281
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 5,
+      "sampleSize": 44
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_20mg_10mg_q4w",
+      "outcome": "EASI90",
+      "responders": 10,
+      "sampleSize": 46
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_60mg_30mg_q4w",
+      "outcome": "EASI90",
+      "responders": 19,
+      "sampleSize": 47
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_90mg_90mg_q4w",
+      "outcome": "EASI90",
+      "responders": 12,
+      "sampleSize": 45
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 27,
+      "sampleSize": 126
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI90",
+      "responders": 83,
+      "sampleSize": 252
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 3,
+      "sampleSize": 77
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "EASI90",
+      "responders": 37,
+      "sampleSize": 155
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI90",
+      "responders": 58,
+      "sampleSize": 154
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 12,
+      "sampleSize": 249
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "EASI90",
+      "responders": 11,
+      "sampleSize": 127
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI90",
+      "responders": 13,
+      "sampleSize": 123
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI90",
+      "responders": 20,
+      "sampleSize": 125
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 17,
+      "sampleSize": 244
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "EASI90",
+      "responders": 15,
+      "sampleSize": 125
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI90",
+      "responders": 17,
+      "sampleSize": 123
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI90",
+      "responders": 25,
+      "sampleSize": 123
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 5,
+      "sampleSize": 147
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "EASI90",
+      "responders": 11,
+      "sampleSize": 147
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI90",
+      "responders": 30,
+      "sampleSize": 146
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 14,
+      "sampleSize": 66
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI90",
+      "responders": 60,
+      "sampleSize": 145
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 17,
+      "sampleSize": 224
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI90",
+      "responders": 74,
+      "sampleSize": 223
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI90",
+      "responders": 80,
+      "sampleSize": 224
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 17,
+      "sampleSize": 236
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI90",
+      "responders": 73,
+      "sampleSize": 239
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI90",
+      "responders": 70,
+      "sampleSize": 233
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 4,
+      "sampleSize": 76
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "EASI90",
+      "responders": 29,
+      "sampleSize": 156
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI90",
+      "responders": 59,
+      "sampleSize": 153
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 2,
+      "sampleSize": 61
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_100mg_q4w",
+      "outcome": "EASI90",
+      "responders": 10,
+      "sampleSize": 65
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_200mg_q2w",
+      "outcome": "EASI90",
+      "responders": 19,
+      "sampleSize": 61
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI90",
+      "responders": 23,
+      "sampleSize": 63
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI90",
+      "responders": 19,
+      "sampleSize": 64
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q4w",
+      "outcome": "EASI90",
+      "responders": 19,
+      "sampleSize": 65
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 1,
+      "sampleSize": 34
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Risankizumab_150mg_wk_0_4",
+      "outcome": "EASI90",
+      "responders": 10,
+      "sampleSize": 69
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Risankizumab_300mg_wk_0_4",
+      "outcome": "EASI90",
+      "responders": 6,
+      "sampleSize": 69
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 3,
+      "sampleSize": 24
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_200mg_100mg_q4w",
+      "outcome": "EASI90",
+      "responders": 9,
+      "sampleSize": 27
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_500mg_250mg_q4w",
+      "outcome": "EASI90",
+      "responders": 8,
+      "sampleSize": 27
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 8,
+      "sampleSize": 197
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI90",
+      "responders": 87,
+      "sampleSize": 601
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 11,
+      "sampleSize": 201
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI90",
+      "responders": 108,
+      "sampleSize": 591
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 4,
+      "sampleSize": 40
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "CM310_300mg_150mg_q2w",
+      "outcome": "EASI90",
+      "responders": 19,
+      "sampleSize": 40
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "CM310_600mg_300mg_q2w",
+      "outcome": "EASI90",
+      "responders": 16,
+      "sampleSize": 40
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 5,
+      "sampleSize": 83
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI90",
+      "responders": 33,
+      "sampleSize": 82
+    },
+    {
+      "study": "Zhao China 2021 (SHR0302)",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 3,
+      "sampleSize": 35
+    },
+    {
+      "study": "Zhao China 2021 (SHR0302)",
+      "treatment": "SHR0302_4mg_OD",
+      "outcome": "EASI90",
+      "responders": 11,
+      "sampleSize": 35
+    },
+    {
+      "study": "Zhao China 2021 (SHR0302)",
+      "treatment": "SHR0302_8mg_OD",
+      "outcome": "EASI90",
+      "responders": 16,
+      "sampleSize": 35
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Placebo",
+      "outcome": "EASI90",
+      "responders": 13,
+      "sampleSize": 108
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI90",
+      "responders": 41,
+      "sampleSize": 110
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI90",
+      "responders": 49,
+      "sampleSize": 107
+    }
+  ],
+  "sae": [
+    {
+      "study": "Beck USA 2014",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 7,
+      "sampleSize": 54
+    },
+    {
+      "study": "Beck USA 2014",
+      "treatment": "Dupilumab_300mg_q1w",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 55
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 5,
+      "sampleSize": 131
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "SAE",
+      "responders": 6,
+      "sampleSize": 238
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 226
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 242
+    },
+    {
+      "study": "Bissonnette 2023 (Spesolimab)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 18
+    },
+    {
+      "study": "Bissonnette 2023 (Spesolimab)",
+      "treatment": "Spesolimab_600mg_q4w",
+      "outcome": "SAE",
+      "responders": 3,
+      "sampleSize": 33
+    },
+    {
+      "study": "Blauvelt USA 2018",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 97
+    },
+    {
+      "study": "Blauvelt USA 2018",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "SAE",
+      "responders": 3,
+      "sampleSize": 97
+    },
+    {
+      "study": "Blauvelt USA 2021 (Heads Up)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "SAE",
+      "responders": 4,
+      "sampleSize": 344
+    },
+    {
+      "study": "Blauvelt USA 2021 (Heads Up)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "SAE",
+      "responders": 10,
+      "sampleSize": 348
+    },
+    {
+      "study": "Czech Germany 2000",
+      "treatment": "Cyclosporine_150mg_OD",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 53
+    },
+    {
+      "study": "Czech Germany 2000",
+      "treatment": "Cyclosporine_300mg_OD",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 53
+    },
+    {
+      "study": "Danto 2023 (PF-06817024; NCT02743871)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 8
+    },
+    {
+      "study": "Danto 2023 (PF-06817024; NCT02743871)",
+      "treatment": "PF06817024_600mg_300mg_q4w",
+      "outcome": "SAE",
+      "responders": 3,
+      "sampleSize": 20
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 56
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "SAE",
+      "responders": 3,
+      "sampleSize": 56
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_10mg_OD",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 49
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 55
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_30mg_OD",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 51
+    },
+    {
+      "study": "Granlund Finland 2001",
+      "treatment": "UVAB_Phototherapy",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 36
+    },
+    {
+      "study": "Granlund Finland 2001",
+      "treatment": "Cyclosporine_4mg_OD",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 36
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 8,
+      "sampleSize": 281
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "SAE",
+      "responders": 6,
+      "sampleSize": 281
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "SAE",
+      "responders": 8,
+      "sampleSize": 285
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 8,
+      "sampleSize": 278
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "SAE",
+      "responders": 5,
+      "sampleSize": 276
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "SAE",
+      "responders": 7,
+      "sampleSize": 282
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 5,
+      "sampleSize": 49
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 37
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "SAE",
+      "responders": 5,
+      "sampleSize": 38
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Fezakinumab",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 20
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Fezakinumab",
+      "treatment": "Fezakinumab_600mg_300mg_q2w",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 40
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Dupilumab",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 3,
+      "sampleSize": 27
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Dupilumab",
+      "treatment": "Dupilumab_400mg_200mg_q1w",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 27
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 GBR 830",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 16
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 GBR 830",
+      "treatment": "GBR_830",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 46
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 40
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 42
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 42
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_75mg_OD",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 42
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 52
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_250mg_125mg_q4w",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 73
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 75
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q4w",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 80
+    },
+    {
+      "study": "Jang Korea 2000",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 10
+    },
+    {
+      "study": "Jang Korea 2000",
+      "treatment": "INF_Y_05_106_3xw",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 20
+    },
+    {
+      "study": "Jang Korea 2000",
+      "treatment": "INF_Y_15_106_3xw",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 21
+    },
+    {
+      "study": "Kabashima Japan 2020",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 72
+    },
+    {
+      "study": "Kabashima Japan 2020",
+      "treatment": "Nemolizumab_60mg_q4w",
+      "outcome": "SAE",
+      "responders": 3,
+      "sampleSize": 143
+    },
+    {
+      "study": "Katoh 2022 (Rising Up)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 90
+    },
+    {
+      "study": "Katoh 2022 (Rising Up)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 91
+    },
+    {
+      "study": "Katoh 2022 (Rising Up)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 91
+    },
+    {
+      "study": "Khattri USA 2017",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 16
+    },
+    {
+      "study": "Khattri USA 2017",
+      "treatment": "Ustekinumab_45_90mg_3x",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 16
+    },
+    {
+      "study": "Meggitt UK 2006",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 20
+    },
+    {
+      "study": "Meggitt UK 2006",
+      "treatment": "Azathioprine_TPMT",
+      "outcome": "SAE",
+      "responders": 4,
+      "sampleSize": 41
+    },
+    {
+      "study": "Merola USA 2021 (ECZTRA5)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 107
+    },
+    {
+      "study": "Merola USA 2021 (ECZTRA5)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 107
+    },
+    {
+      "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 61
+    },
+    {
+      "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 127
+    },
+    {
+      "study": "NCT01785602; Fevipiprant (QAW039)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 4,
+      "sampleSize": 27
+    },
+    {
+      "study": "NCT01785602; Fevipiprant (QAW039)",
+      "treatment": "Fevipiprant_450mg_OD",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 76
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "ASN002_40mg_OD",
+      "outcome": "SAE",
+      "responders": 4,
+      "sampleSize": 61
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "ASN002_60mg_OD",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 59
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "ASN002_80mg_OD",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 63
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_20mg_q4w",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 61
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_300mg_150mg_q4w",
+      "outcome": "SAE",
+      "responders": 3,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_300mg_150mg_q8w",
+      "outcome": "SAE",
+      "responders": 3,
+      "sampleSize": 59
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_600mg_300mg_q4w",
+      "outcome": "SAE",
+      "responders": 3,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03747575 (astegolimab)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 31
+    },
+    {
+      "study": "NCT03747575 (astegolimab)",
+      "treatment": "Astegolimab_245mg_490mg_q4w",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 34
+    },
+    {
+      "study": "NCT03817190",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 5,
+      "sampleSize": 110
+    },
+    {
+      "study": "NCT03817190",
+      "treatment": "DS107_2g_OD",
+      "outcome": "SAE",
+      "responders": 5,
+      "sampleSize": 109
+    },
+    {
+      "study": "NCT03915496 (JADE MOA)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 16
+    },
+    {
+      "study": "NCT03915496 (JADE MOA)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 16
+    },
+    {
+      "study": "NCT03915496 (JADE MOA)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 14
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 29
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Bermekimab_800mg_400mg_q2w",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 29
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Bermekimab_800mg_400mg_qw",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 29
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 56
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose1_q4w",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 19
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose2_q4w",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 18
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose3_q4w",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 55
+    },
+    {
+      "study": "NCT04444752 (CBP-201)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 56
+    },
+    {
+      "study": "NCT04444752 (CBP-201)",
+      "treatment": "CBP201_150mg_Q2W",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 57
+    },
+    {
+      "study": "NCT04444752 (CBP-201)",
+      "treatment": "CBP201_300mg_Q2W",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 57
+    },
+    {
+      "study": "NCT04444752 (CBP-201)",
+      "treatment": "CBP201_300mg_Q4W",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 56
+    },
+    {
+      "study": "NCT04587453 (ECZTRA 8)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 53
+    },
+    {
+      "study": "NCT04587453 (ECZTRA 8)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 53
+    },
+    {
+      "study": "NCT04626297 (ADopt-VA)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 127
+    },
+    {
+      "study": "NCT04626297 (ADopt-VA)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 127
+    },
+    {
+      "study": "NCT04760314 (ADhere-J)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 82
+    },
+    {
+      "study": "NCT04760314 (ADhere-J)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 123
+    },
+    {
+      "study": "NCT04760314 (ADhere-J)",
+      "treatment": "Lebrikizumab_500mg_250mg_q4w",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 81
+    },
+    {
+      "study": "NCT04922021 (LEO 138559)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 29
+    },
+    {
+      "study": "NCT04922021 (LEO 138559)",
+      "treatment": "LEO138559_450mg_Q2w",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 29
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 4,
+      "sampleSize": 108
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 109
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "SAE",
+      "responders": 4,
+      "sampleSize": 111
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 9,
+      "sampleSize": 303
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "SAE",
+      "responders": 7,
+      "sampleSize": 300
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "SAE",
+      "responders": 4,
+      "sampleSize": 297
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 53
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_01mg_q4w",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 53
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_05mg_q4w",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 54
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_2mg_q4w",
+      "outcome": "SAE",
+      "responders": 3,
+      "sampleSize": 52
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_2mg_q8w",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 52
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 27
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Ustekinumab_45mg_2x",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 24
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Ustekinumab_90mg_2x",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 28
+    },
+    {
+      "study": "Schram Holland 2011",
+      "treatment": "Azathioprine_15_25_OD",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 22
+    },
+    {
+      "study": "Schram Holland 2011",
+      "treatment": "Methotrexate_10_225mg_q1w",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 20
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 141
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "SAE",
+      "responders": 6,
+      "sampleSize": 282
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 46
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_1mg_OD",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 47
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_2mg_OD",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 47
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 4,
+      "sampleSize": 149
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 295
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 4,
+      "sampleSize": 126
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 252
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 78
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "SAE",
+      "responders": 5,
+      "sampleSize": 158
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 155
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 6,
+      "sampleSize": 249
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 127
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 123
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 125
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 9,
+      "sampleSize": 244
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "SAE",
+      "responders": 9,
+      "sampleSize": 124
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "SAE",
+      "responders": 3,
+      "sampleSize": 123
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 123
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 3,
+      "sampleSize": 146
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 147
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 145
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 66
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 145
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 11,
+      "sampleSize": 222
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 218
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "SAE",
+      "responders": 7,
+      "sampleSize": 229
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 13,
+      "sampleSize": 234
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "SAE",
+      "responders": 8,
+      "sampleSize": 237
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "SAE",
+      "responders": 4,
+      "sampleSize": 236
+    },
+    {
+      "study": "Simpson USA 2018 Apremilast",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 64
+    },
+    {
+      "study": "Simpson USA 2018 Apremilast",
+      "treatment": "Apremilast_30mg_BID",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 58
+    },
+    {
+      "study": "Simpson USA 2018 Apremilast",
+      "treatment": "Apremilast_40mg_BID",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 63
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 53
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_125mg_1x",
+      "outcome": "SAE",
+      "responders": 3,
+      "sampleSize": 54
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_125mg_q4w",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 50
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_250mg_1x",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 52
+    },
+    {
+      "study": "Simpson USA 2019 Tezepelumab",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 3,
+      "sampleSize": 55
+    },
+    {
+      "study": "Simpson USA 2019 Tezepelumab",
+      "treatment": "Tezepelumab_280mg_q2w",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 56
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 3,
+      "sampleSize": 77
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "SAE",
+      "responders": 5,
+      "sampleSize": 156
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "SAE",
+      "responders": 5,
+      "sampleSize": 154
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 4,
+      "sampleSize": 61
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_100mg_q4w",
+      "outcome": "SAE",
+      "responders": 7,
+      "sampleSize": 65
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_200mg_q2w",
+      "outcome": "SAE",
+      "responders": 3,
+      "sampleSize": 61
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 63
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 64
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q4w",
+      "outcome": "SAE",
+      "responders": 3,
+      "sampleSize": 65
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 3,
+      "sampleSize": 34
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Risankizumab_150mg_wk_0_4",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 69
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Risankizumab_300mg_wk_0_4",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 69
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 29
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_200mg_100mg_q4w",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 29
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_500mg_250mg_q4w",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 30
+    },
+    {
+      "study": "Werfel Germany 2018",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 33
+    },
+    {
+      "study": "Werfel Germany 2018",
+      "treatment": "ZPL3893787_30mg_OD",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 65
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 8,
+      "sampleSize": 196
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "SAE",
+      "responders": 23,
+      "sampleSize": 602
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 5,
+      "sampleSize": 200
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "SAE",
+      "responders": 10,
+      "sampleSize": 592
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 51
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_150mg_q2w",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 51
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_300mg_q2w",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 52
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_45mg_q2w",
+      "outcome": "SAE",
+      "responders": 3,
+      "sampleSize": 50
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 40
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "CM310_300mg_150mg_q2w",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 40
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "CM310_600mg_300mg_q2w",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 40
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 4,
+      "sampleSize": 83
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 82
+    },
+    {
+      "study": "Zhao China 2021 (SHR0302)",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 0,
+      "sampleSize": 35
+    },
+    {
+      "study": "Zhao China 2021 (SHR0302)",
+      "treatment": "SHR0302_4mg_OD",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 35
+    },
+    {
+      "study": "Zhao China 2021 (SHR0302)",
+      "treatment": "SHR0302_8mg_OD",
+      "outcome": "SAE",
+      "responders": 1,
+      "sampleSize": 35
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Placebo",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 108
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 110
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "SAE",
+      "responders": 2,
+      "sampleSize": 107
+    }
+  ],
+  "wdr": [
+    {
+      "study": "Beck USA 2014",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 54
+    },
+    {
+      "study": "Beck USA 2014",
+      "treatment": "Dupilumab_300mg_q1w",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 55
+    },
+    {
+      "study": "Berth Jones UK 2002",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 18
+    },
+    {
+      "study": "Berth Jones UK 2002",
+      "treatment": "Azathioprine_25_OD",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 19
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 5,
+      "sampleSize": 131
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "WD",
+      "responders": 5,
+      "sampleSize": 238
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "WD",
+      "responders": 8,
+      "sampleSize": 226
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "WD",
+      "responders": 6,
+      "sampleSize": 242
+    },
+    {
+      "study": "Bissonnette 2023 (Spesolimab)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 18
+    },
+    {
+      "study": "Bissonnette 2023 (Spesolimab)",
+      "treatment": "Spesolimab_600mg_q4w",
+      "outcome": "WD",
+      "responders": 5,
+      "sampleSize": 33
+    },
+    {
+      "study": "Blauvelt USA 2018",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 97
+    },
+    {
+      "study": "Blauvelt USA 2018",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "WD",
+      "responders": 5,
+      "sampleSize": 97
+    },
+    {
+      "study": "Blauvelt USA 2021 (Heads Up)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 344
+    },
+    {
+      "study": "Blauvelt USA 2021 (Heads Up)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "WD",
+      "responders": 7,
+      "sampleSize": 348
+    },
+    {
+      "study": "Czech Germany 2000",
+      "treatment": "Cyclosporine_150mg_OD",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 53
+    },
+    {
+      "study": "Czech Germany 2000",
+      "treatment": "Cyclosporine_300mg_OD",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 53
+    },
+    {
+      "study": "Danto 2023 (PF-06817024; NCT02743871)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 8
+    },
+    {
+      "study": "Danto 2023 (PF-06817024; NCT02743871)",
+      "treatment": "PF06817024_600mg_300mg_q4w",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 20
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 9,
+      "sampleSize": 56
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "WD",
+      "responders": 12,
+      "sampleSize": 56
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_10mg_OD",
+      "outcome": "WD",
+      "responders": 8,
+      "sampleSize": 49
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "WD",
+      "responders": 8,
+      "sampleSize": 55
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_30mg_OD",
+      "outcome": "WD",
+      "responders": 8,
+      "sampleSize": 51
+    },
+    {
+      "study": "Granlund Finland 2001",
+      "treatment": "UVAB_Phototherapy",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 36
+    },
+    {
+      "study": "Granlund Finland 2001",
+      "treatment": "Cyclosporine_4mg_OD",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 36
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 12,
+      "sampleSize": 281
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 281
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "WD",
+      "responders": 11,
+      "sampleSize": 285
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 12,
+      "sampleSize": 278
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "WD",
+      "responders": 11,
+      "sampleSize": 276
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "WD",
+      "responders": 7,
+      "sampleSize": 282
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 5,
+      "sampleSize": 49
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 37
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "WD",
+      "responders": 5,
+      "sampleSize": 38
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Fezakinumab",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 20
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Fezakinumab",
+      "treatment": "Fezakinumab_600mg_300mg_q2w",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 40
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Dupilumab",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 27
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Dupilumab",
+      "treatment": "Dupilumab_400mg_200mg_q1w",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 27
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 GBR 830",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 16
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 GBR 830",
+      "treatment": "GBR_830",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 46
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 40
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 42
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 42
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_75mg_OD",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 42
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 52
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_250mg_125mg_q4w",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 73
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 75
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q4w",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 80
+    },
+    {
+      "study": "Hanifin USA 1993",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 43
+    },
+    {
+      "study": "Hanifin USA 1993",
+      "treatment": "INF_Y_50_OD",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 40
+    },
+    {
+      "study": "Jang Korea 2000",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 10
+    },
+    {
+      "study": "Jang Korea 2000",
+      "treatment": "INF_Y_05_106_3xw",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 20
+    },
+    {
+      "study": "Jang Korea 2000",
+      "treatment": "INF_Y_15_106_3xw",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 21
+    },
+    {
+      "study": "Kabashima Japan 2020",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 72
+    },
+    {
+      "study": "Kabashima Japan 2020",
+      "treatment": "Nemolizumab_60mg_q4w",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 143
+    },
+    {
+      "study": "Katoh 2022 (Rising Up)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 90
+    },
+    {
+      "study": "Katoh 2022 (Rising Up)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 91
+    },
+    {
+      "study": "Katoh 2022 (Rising Up)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 91
+    },
+    {
+      "study": "Khattri USA 2017",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 16
+    },
+    {
+      "study": "Khattri USA 2017",
+      "treatment": "Ustekinumab_45_90mg_3x",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 16
+    },
+    {
+      "study": "Meggitt UK 2006",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 20
+    },
+    {
+      "study": "Meggitt UK 2006",
+      "treatment": "Azathioprine_TPMT",
+      "outcome": "WD",
+      "responders": 6,
+      "sampleSize": 41
+    },
+    {
+      "study": "Merola USA 2021 (ECZTRA5)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 107
+    },
+    {
+      "study": "Merola USA 2021 (ECZTRA5)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 107
+    },
+    {
+      "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 61
+    },
+    {
+      "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 127
+    },
+    {
+      "study": "Munro UK 1994",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 10
+    },
+    {
+      "study": "Munro UK 1994",
+      "treatment": "Cyclosporine_5mg_OD",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 9
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_20mg_q4w",
+      "outcome": "WD",
+      "responders": 7,
+      "sampleSize": 61
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_300mg_150mg_q4w",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_300mg_150mg_q8w",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 59
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_600mg_300mg_q4w",
+      "outcome": "WD",
+      "responders": 5,
+      "sampleSize": 60
+    },
+    {
+      "study": "NCT03747575 (astegolimab)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 32
+    },
+    {
+      "study": "NCT03747575 (astegolimab)",
+      "treatment": "Astegolimab_245mg_490mg_q4w",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 33
+    },
+    {
+      "study": "NCT03817190",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 10,
+      "sampleSize": 110
+    },
+    {
+      "study": "NCT03817190",
+      "treatment": "DS107_2g_OD",
+      "outcome": "WD",
+      "responders": 17,
+      "sampleSize": 109
+    },
+    {
+      "study": "NCT03915496 (JADE MOA)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 16
+    },
+    {
+      "study": "NCT03915496 (JADE MOA)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 16
+    },
+    {
+      "study": "NCT03915496 (JADE MOA)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 14
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 29
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Bermekimab_800mg_400mg_q2w",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 29
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Bermekimab_800mg_400mg_qw",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 29
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 56
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose1_q4w",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 19
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose2_q4w",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 18
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose3_q4w",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 55
+    },
+    {
+      "study": "NCT04444752 (CBP-201)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 56
+    },
+    {
+      "study": "NCT04444752 (CBP-201)",
+      "treatment": "CBP201_150mg_Q2W",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 57
+    },
+    {
+      "study": "NCT04444752 (CBP-201)",
+      "treatment": "CBP201_300mg_Q2W",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 57
+    },
+    {
+      "study": "NCT04444752 (CBP-201)",
+      "treatment": "CBP201_300mg_Q4W",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 56
+    },
+    {
+      "study": "NCT04626297 (ADopt-VA)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 5,
+      "sampleSize": 127
+    },
+    {
+      "study": "NCT04626297 (ADopt-VA)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 127
+    },
+    {
+      "study": "NCT04760314 (ADhere-J)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 82
+    },
+    {
+      "study": "NCT04760314 (ADhere-J)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 123
+    },
+    {
+      "study": "NCT04760314 (ADhere-J)",
+      "treatment": "Lebrikizumab_500mg_250mg_q4w",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 81
+    },
+    {
+      "study": "NCT04922021 (LEO 138559)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 29
+    },
+    {
+      "study": "NCT04922021 (LEO 138559)",
+      "treatment": "LEO138559_450mg_Q2w",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 29
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 108
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 109
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "WD",
+      "responders": 5,
+      "sampleSize": 111
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 7,
+      "sampleSize": 303
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 300
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 297
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 53
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_01mg_q4w",
+      "outcome": "WD",
+      "responders": 5,
+      "sampleSize": 53
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_05mg_q4w",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 54
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_2mg_q4w",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 52
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_2mg_q8w",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 52
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 27
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Ustekinumab_45mg_2x",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 24
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Ustekinumab_90mg_2x",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 28
+    },
+    {
+      "study": "Schram Holland 2011",
+      "treatment": "Azathioprine_15_25_OD",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 22
+    },
+    {
+      "study": "Schram Holland 2011",
+      "treatment": "Methotrexate_10_225mg_q1w",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 20
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 141
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 282
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 46
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_1mg_OD",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 47
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_2mg_OD",
+      "outcome": "WD",
+      "responders": 5,
+      "sampleSize": 47
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 149
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "WD",
+      "responders": 6,
+      "sampleSize": 295
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 126
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "WD",
+      "responders": 6,
+      "sampleSize": 252
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 8,
+      "sampleSize": 78
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "WD",
+      "responders": 5,
+      "sampleSize": 158
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "WD",
+      "responders": 5,
+      "sampleSize": 155
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 249
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 127
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 123
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 125
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 244
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "WD",
+      "responders": 7,
+      "sampleSize": 124
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 123
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 123
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 146
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 147
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 145
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 66
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 145
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 222
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 218
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 229
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 5,
+      "sampleSize": 234
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 237
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 236
+    },
+    {
+      "study": "Simpson USA 2018 Apremilast",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 64
+    },
+    {
+      "study": "Simpson USA 2018 Apremilast",
+      "treatment": "Apremilast_30mg_BID",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 58
+    },
+    {
+      "study": "Simpson USA 2018 Apremilast",
+      "treatment": "Apremilast_40mg_BID",
+      "outcome": "WD",
+      "responders": 6,
+      "sampleSize": 63
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 53
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_125mg_1x",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 54
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_125mg_q4w",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 50
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_250mg_1x",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 52
+    },
+    {
+      "study": "Simpson USA 2019 Tezepelumab",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 55
+    },
+    {
+      "study": "Simpson USA 2019 Tezepelumab",
+      "treatment": "Tezepelumab_280mg_q2w",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 56
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 7,
+      "sampleSize": 77
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "WD",
+      "responders": 9,
+      "sampleSize": 156
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "WD",
+      "responders": 9,
+      "sampleSize": 154
+    },
+    {
+      "study": "Sowden UK 1991",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 16
+    },
+    {
+      "study": "Sowden UK 1991",
+      "treatment": "Cyclosporine_5mg_OD",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 17
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 61
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_100mg_q4w",
+      "outcome": "WD",
+      "responders": 10,
+      "sampleSize": 65
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_200mg_q2w",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 61
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 63
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 64
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q4w",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 65
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 34
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Risankizumab_150mg_wk_0_4",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 69
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Risankizumab_300mg_wk_0_4",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 69
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 29
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_200mg_100mg_q4w",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 29
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_500mg_250mg_q4w",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 30
+    },
+    {
+      "study": "Werfel Germany 2018",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 33
+    },
+    {
+      "study": "Werfel Germany 2018",
+      "treatment": "ZPL3893787_30mg_OD",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 65
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 8,
+      "sampleSize": 196
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "WD",
+      "responders": 20,
+      "sampleSize": 602
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 200
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "WD",
+      "responders": 9,
+      "sampleSize": 592
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 5,
+      "sampleSize": 51
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_150mg_q2w",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 51
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_300mg_q2w",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 52
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_45mg_q2w",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 50
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 40
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "CM310_300mg_150mg_q2w",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 40
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "CM310_600mg_300mg_q2w",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 40
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 83
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "WD",
+      "responders": 4,
+      "sampleSize": 82
+    },
+    {
+      "study": "Zhao China 2021 (SHR0302)",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 35
+    },
+    {
+      "study": "Zhao China 2021 (SHR0302)",
+      "treatment": "SHR0302_4mg_OD",
+      "outcome": "WD",
+      "responders": 3,
+      "sampleSize": 35
+    },
+    {
+      "study": "Zhao China 2021 (SHR0302)",
+      "treatment": "SHR0302_8mg_OD",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 35
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Placebo",
+      "outcome": "WD",
+      "responders": 1,
+      "sampleSize": 108
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "WD",
+      "responders": 2,
+      "sampleSize": 110
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "WD",
+      "responders": 0,
+      "sampleSize": 107
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+id: simpson-usa-2018-apremilast
+label: Simpson USA 2018 Apremilast
+pmid: '30528828'
+registry_ids:
+- NCT02087943
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: apremilast-30mg-bid
+    events: 18
+    total: 58
+  - treatment: apremilast-40mg-bid
+    events: 27
+    total: 63
+  - treatment: placebo
+    events: 21
+    total: 64
+  iga-success:
+  - treatment: apremilast-30mg-bid
+    events: 2
+    total: 58
+  - treatment: apremilast-40mg-bid
+    events: 9
+    total: 63
+  - treatment: placebo
+    events: 4
+    total: 64
+  serious-adverse-events:
+  - treatment: apremilast-30mg-bid
+    events: 1
+    total: 58
+  - treatment: apremilast-40mg-bid
+    events: 2
+    total: 63
+  - treatment: placebo
+    events: 0
+    total: 64
+  withdrawals-adverse-events:
+  - treatment: apremilast-30mg-bid
+    events: 2
+    total: 58
+  - treatment: apremilast-40mg-bid
+    events: 6
+    total: 63
+  - treatment: placebo
+    events: 1
+    total: 64
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1466
+    - 1467
+    - 1468
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1469
+    - 1470
+    - 1471
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 489
+    - 493
+    - 496
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 490
+    - 494
+    - 497
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: unclear
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "Eligible patients were randomly assigned (1:1:1) to receive placebo,
+      apremilast 30mg twice daily, or apremilast 40mg twice daily for 12 weeks (placebo-controlled period)…with
+      an interactive web-response or interactive voice-response system." and "At week 12, patients initially
+      randomly assigned to receive placebo were reassigned randomly (1:1) to double-blind treatment with
+      apremilast 30mg twice daily or 40mg twice daily through week 24..." Comment: sufficiently described
+      in publication Permuted block method'
+    allocation_concealment: 'Quote: "Eligible patients were randomly assigned (1:1:1) to receive placebo,
+      apremilast 30mg twice daily, or apremilast 40mg twice daily for 12 weeks (placebo-controlled period)…with
+      an interactive web-response or interactive voice-response system." Comment: sufficiently described
+      in publication Permuted block method'
+    blinding_of_participants_and_personnel: 'Quote: "To maintain double-blind conditions for patients
+      and clinical study personnel throughout the 24-week trial, assigned treatments were dispensed only
+      by authorized personnel at each study side in coded, identically appearing blister cards containing
+      the assigned treatment and dose." Comment: sufficiently described in publication'
+    blinding_of_outcome_assessment: 'Comment: Triple masking (Participant, Investigator, Outcomes Assessor)
+      described in trial registration To maintain double-blind conditions for patients and clinical study
+      personnel throughout the 24-week trial, assigned treatments were dispensed only by authorized personnel
+      at each study site in coded, identically appearing blister cards containing the assigned treatment/dose'
+    incomplete_outcome_data: 'Quote: "Efficacy data were assessed in the intention-to-treat population,
+      which included all randomized patients who received at least one dose of study medication according
+      to the group to which they were randomly assigned.." and "…missing values imputed using last-observation-carried-forward
+      methodology." Comments:sufficiently described'
+    selective_reporting: 'Itch NRS not reported (listed in protocol) but itch VAS is Comment: Pruritus
+      Numerical rating scale at Week 12 is reported, but in study registration Week 4 should be reported'
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 42
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 94, 95'
