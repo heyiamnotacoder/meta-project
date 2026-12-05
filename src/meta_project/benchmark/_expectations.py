@@ -73,6 +73,10 @@ class DummyStudyRun:
 
     def not_included(self) -> Observation:
         """The observation when the record never became an Included Study."""
+        held = [e for e in self.state.escalations if e.subject == self.record_id and e.is_open]
+        if held:
+            triggers = ", ".join(e.trigger for e in held)
+            return Observation(False, f"not included (held: {triggers})", held[0].evidence_seen)
         if self.record_id in self.waiting:
             return Observation(False, "not included (waiting)", self.waiting[self.record_id])
         entry = self.ledger_entry
@@ -133,8 +137,8 @@ class ExcludedByRule:
 
 @dataclass(frozen=True)
 class HeldForHuman:
-    """An Escalation with `trigger` is raised on the record, which is held from every
-    Outcome until the Maintainer decides."""
+    """An Escalation with `trigger` is raised on the record (or the Included Study made from
+    it), which is held from every Outcome until the Maintainer decides."""
 
     trigger: EscalationTrigger
 
@@ -143,7 +147,9 @@ class HeldForHuman:
         return f"held: {self.trigger}"
 
     def observe(self, run: DummyStudyRun) -> Observation:
-        raised = [e for e in run.state.escalations if e.subject == run.record_id and e.is_open]
+        study = run.included_study
+        subjects = {run.record_id} | (set() if study is None else {study.id})
+        raised = [e for e in run.state.escalations if e.subject in subjects and e.is_open]
         held = next((e for e in raised if e.trigger == self.trigger), None)
         if held is not None:
             return Observation(True, f"held: {held.trigger}", held.evidence_seen)
@@ -300,6 +306,32 @@ class Replaces:
         if any(s.id == self.replaced for s in run.state.studies):
             return Observation(False, f"included beside {self.replaced}", _data_text(study))
         return Observation(True, f"included, replacing {self.replaced}", _data_text(study))
+
+
+@dataclass(frozen=True)
+class FlaggedConclusionFlip:
+    """The record is included in a published version whose Update Note is marked pending a
+    human check, with a Conclusion Flip fact that names `about` (such as the Outcome and
+    comparison that flipped)."""
+
+    about: str
+
+    @property
+    def expected(self) -> str:
+        return f"published, marked: Conclusion Flip ({self.about})"
+
+    def observe(self, run: DummyStudyRun) -> Observation:
+        study = run.included_study
+        if study is None:
+            return run.not_included()
+        note = run.state.update_notes[-1]
+        flips = [f for f in note.facts if f.startswith("Conclusion Flip")]
+        detail = " ".join(flips) or " ".join(note.facts)
+        if not note.pending_human_check:
+            return Observation(False, "published, not marked", detail)
+        if not any(self.about in f for f in flips):
+            return Observation(False, "published, marked for another Conclusion Flip", detail)
+        return Observation(True, self.expected, detail)
 
 
 @dataclass(frozen=True)

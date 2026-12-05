@@ -5,7 +5,12 @@
 # Study files under studies/ were loaded from the Seed's OSF workbooks by
 # `meta-project seed-load topical-ad`; the Seed's data may not be republished
 # (docs/seed-dataset-audit.md), so the site shows only derived estimates and citations.
-# No `search` block yet: daily updates start at go-live (#23).
+# Daily updates start only once it is live (ADR-0016, docs/go-live.md): the Maintainer has
+# signed off the Seed data (`seed.data_signed_off`) and the PROSPERO number is recorded here
+# as `prospero: CRD...`. The Search Strategy is the one registered on PROSPERO
+# (docs/prospero/search-strategy.md); each source's adapter adds the date window itself. The
+# ClinicalTrials.gov query searches `ConditionSearch`, the area `query.cond` searches, so it
+# finds what the registered `query.cond` does (532 = 532 trials, 2023-06-29 to 2026-12-05).
 id: topical-ad
 title: Topical anti-inflammatory treatments for atopic eczema
 condition: Atopic eczema (atopic dermatitis)
@@ -24,6 +29,21 @@ eligibility_rule: >
   infected eczema and other forms of eczema, unless atopic eczema data are reported
   separately; systemic treatments; historical treatments no longer used; preprints.
 reference_treatment: placebo
+search:
+  seed_last_search: 2023-06-29  # the Seed's last search: the first window starts here
+  queries:
+    pubmed: >-
+      ("Dermatitis, Atopic"[mh] OR "Eczema"[mh] OR eczema*[tiab] OR "atopic dermatitis"[tiab]
+      OR neurodermatitis[tiab]) AND (randomized controlled trial[pt] OR controlled clinical
+      trial[pt] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab] OR randomly[tiab] OR
+      trial[tiab] OR groups[tiab] OR drug therapy[sh]) NOT (animals[mh] NOT humans[mh]) NOT
+      preprint[pt]
+    europepmc: >-
+      (TITLE_ABS:("atopic dermatitis" OR "atopic eczema" OR eczema OR neurodermatitis)) AND
+      (TITLE_ABS:(randomized OR randomised OR randomly OR placebo OR trial)) AND NOT SRC:PPR
+    clinicaltrials.gov: >-
+      AREA[ConditionSearch](atopic dermatitis OR eczema) AND AREA[StudyType]INTERVENTIONAL
+      AND AREA[DesignAllocation]RANDOMIZED
 seed:
   citation: >
     Lax SJ, Van Vogt E, Candy B, Steele L, Reynolds C, Stuart B, Parker R, Axon E,
