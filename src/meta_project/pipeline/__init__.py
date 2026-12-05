@@ -11,9 +11,12 @@ from meta_project.pipeline._include import include_eligible
 from meta_project.pipeline._run import RunReport, run_daily_update
 from meta_project.pipeline._seed import load_seed_into, reproduce_seed
 from meta_project.pipeline._site import analyse, build_site_data
+from meta_project.pipeline._version import PIPELINE_VERSION, PipelineVersion
 
 __all__ = [
+    "PIPELINE_VERSION",
     "DailyRun",
+    "PipelineVersion",
     "RunReport",
     "ScreeningStore",
     "analyse",

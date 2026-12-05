@@ -21,7 +21,7 @@ from meta_project.search import PublicationNotice, Record, SearchWindow
 
 LMA = "test-lma"
 SEED_LAST_SEARCH = date(2025, 11, 30)
-VERSION = screening.PIPELINE_VERSION
+VERSION = screening.SCREENING_VERSION
 
 DEFINITION = f"""\
 id: {LMA}

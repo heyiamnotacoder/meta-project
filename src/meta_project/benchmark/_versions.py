@@ -2,20 +2,24 @@
 
 from typing import TypedDict
 
-from meta_project.screening import PipelineVersion
+from meta_project.pipeline import PipelineVersion
 
 
 class PipelineVersionJson(TypedDict):
     label: str
-    promptSet: str
+    screeningPromptSet: str
     triageModel: str
     eligibilityModel: str
+    extractionPromptSet: str
+    extractionModel: str
 
 
 def pipeline_version_json(version: PipelineVersion) -> PipelineVersionJson:
     return {
         "label": version.label,
-        "promptSet": version.prompt_set,
-        "triageModel": version.triage_model,
-        "eligibilityModel": version.eligibility_model,
+        "screeningPromptSet": version.screening.prompt_set,
+        "triageModel": version.screening.triage_model,
+        "eligibilityModel": version.screening.eligibility_model,
+        "extractionPromptSet": version.extraction.prompt_set,
+        "extractionModel": version.extraction.model,
     }

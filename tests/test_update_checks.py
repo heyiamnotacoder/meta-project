@@ -100,13 +100,13 @@ class FakeLlm:
     extracted: list[str] = field(default_factory=list)
 
     def complete_json(self, request: LlmRequest) -> LlmReply:
-        if request.model == screening.PIPELINE_VERSION.triage_model:
+        if request.model == screening.SCREENING_VERSION.triage_model:
             return LlmReply({"decision": "pass", "reason": "Could be an RCT."}, request.model)
         scripted = self.extractions.get(request.subject)
         if scripted is not None and set(scripted) == set(request.output_schema["required"]):
             self.extracted.append(request.subject)
             return LlmReply(scripted, request.model)
-        if request.model == extraction.PIPELINE_VERSION.model and "decision" in set(
+        if request.model == extraction.EXTRACTION_VERSION.model and "decision" in set(
             request.output_schema["required"]
         ):
             return LlmReply(

@@ -79,6 +79,26 @@ class ScreeningScore:
 
 
 def score_screening(ledger: Sequence[LedgerEntry], back_test: BackTestSet) -> ScreeningScore:
+    by_study, others = match_records(ledger, back_test)
+    included_studies = [s for s in back_test.studies if s.seed_decision == "include"]
+    return ScreeningScore(
+        records_screened=len(ledger),
+        records_held_for_human=sum(e.final_decision == "uncertain" for e in ledger),
+        sensitivity=_sensitivity(included_studies, by_study),
+        specificity=_specificity([entry for entry, _ in others]),
+        disagreements=(
+            *_missed_studies(included_studies, by_study),
+            *_kept_others(others),
+        ),
+    )
+
+
+def match_records(
+    ledger: Sequence[LedgerEntry], back_test: BackTestSet
+) -> tuple[dict[str, list[LedgerEntry]], list[tuple[LedgerEntry, SeedStudy | None]]]:
+    """Each Seed-included study's records, by its label, in ledger order; and every other
+    record, with the Seed-excluded study it belongs to, if any. A record matches a study when
+    any identifier matches."""
     owners = {
         identifier: study for study in back_test.studies for identifier in study_identifiers(study)
     }
@@ -91,18 +111,7 @@ def score_screening(ledger: Sequence[LedgerEntry], back_test: BackTestSet) -> Sc
             by_study.setdefault(included.label, []).append(entry)
         else:
             others.append((entry, matches[0] if matches else None))
-
-    included_studies = [s for s in back_test.studies if s.seed_decision == "include"]
-    return ScreeningScore(
-        records_screened=len(ledger),
-        records_held_for_human=sum(e.final_decision == "uncertain" for e in ledger),
-        sensitivity=_sensitivity(included_studies, by_study),
-        specificity=_specificity([entry for entry, _ in others]),
-        disagreements=(
-            *_missed_studies(included_studies, by_study),
-            *_kept_others(others),
-        ),
-    )
+    return by_study, others
 
 
 def _sensitivity(
