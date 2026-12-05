@@ -14,7 +14,7 @@ from meta_project.seed._fetch import (
     http_download,
     require_seed_sources,
 )
-from meta_project.seed._load import fetch_seed, load_seed
+from meta_project.seed._load import fetch_seed, load_seed, missing_seed_sources
 from meta_project.seed._reproduce import matches, reproduce
 from meta_project.seed._types import SeedLoad, SetAside
 
@@ -28,6 +28,7 @@ __all__ = [
     "http_download",
     "load_seed",
     "matches",
+    "missing_seed_sources",
     "reproduce",
     "require_seed_sources",
 ]

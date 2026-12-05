@@ -14,6 +14,7 @@ from meta_project.seed._cochrane_lax_2024 import (
 from meta_project.seed._fetch import (
     Download,
     RemoteCopy,
+    SeedSourcesError,
     fetch_seed_sources,
     require_seed_sources,
 )
@@ -34,8 +35,8 @@ class SeedDataset:
     """Set when the folder's files may not be redistributed: they are fetched from the
     publisher instead of committed (ADR-0017)."""
 
-    def path(self, seed_sources: Path) -> Path:
-        """The folder, with every file the loaders read present."""
+    def checked_folder(self, seed_sources: Path) -> Path:
+        """The folder. Raises `SeedSourcesError` if fetched files are missing."""
         folder = seed_sources / self.folder
         if self.remote is not None:
             require_seed_sources(folder, self.remote)
@@ -67,7 +68,18 @@ def dataset(definition: LivingMetaAnalysisDefinition) -> SeedDataset:
 def load_seed(definition: LivingMetaAnalysisDefinition, seed_sources: Path) -> SeedLoad:
     """Load the Seed's data for `definition`. `seed_sources` is the `seed-sources/` folder."""
     found = dataset(definition)
-    return found.load(found.path(seed_sources), definition)
+    return found.load(found.checked_folder(seed_sources), definition)
+
+
+def missing_seed_sources(seed_sources: Path) -> tuple[str, ...]:
+    """The folders of every Seed whose fetched files are not all present (ADR-0017)."""
+    missing = []
+    for found in DATASETS.values():
+        try:
+            found.checked_folder(seed_sources)
+        except SeedSourcesError:
+            missing.append(found.folder)
+    return tuple(missing)
 
 
 def fetch_seed(

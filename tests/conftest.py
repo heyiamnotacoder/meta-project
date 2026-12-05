@@ -5,17 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from meta_project.seed import RemoteCopy, SeedSourcesError, require_seed_sources
+from meta_project.seed import missing_seed_sources
 
-COCHRANE = Path(__file__).resolve().parent.parent / "seed-sources" / "cochrane-lax-2024"
-
-
-def _workbooks_missing() -> bool:
-    try:
-        require_seed_sources(COCHRANE, RemoteCopy("osf-file-manifest.jsonl", "osf/"))
-    except SeedSourcesError:
-        return True
-    return False
+SEED_SOURCES = Path(__file__).resolve().parent.parent / "seed-sources"
 
 
 def pytest_configure(config: pytest.Config) -> None:
@@ -26,7 +18,7 @@ def pytest_configure(config: pytest.Config) -> None:
 
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
     marked = [item for item in items if item.get_closest_marker("seed_workbooks")]
-    if marked and _workbooks_missing():
+    if marked and missing_seed_sources(SEED_SOURCES):
         skip = pytest.mark.skip(
             reason="OSF workbooks not fetched: run `uv run meta-project seed-fetch topical-ad`"
         )

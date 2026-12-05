@@ -9,7 +9,7 @@ They are removed from the tree and git-ignored at the same paths, so nothing tha
 
 The eczematherapies.com files are read by no code: the systemic Seed is the JAMA 2024 supplement (CC BY), which stays committed. The Maintainer keeps a private copy outside the repository for the back-test comparison it was kept for.
 
-The OSF workbooks are read by Seed loading, Seed Reproduction and their tests. OSF serves them publicly, and `osf-file-manifest.jsonl` (committed) lists each file's download URL. `meta-project seed-fetch topical-ad` downloads the missing ones into `seed-sources/cochrane-lax-2024/osf/` and accepts a file only if its SHA-256 matches `SHA256SUMS`, so a fetched copy is the file we audited or nothing. Downloading a public file for our own analysis is not redistribution. `seed` reads them only through `SeedDataset.path`, which names the command to run when they are missing. Tests that read them carry the `seed_workbooks` marker and are skipped when they are absent; CI fetches them first, with a cache keyed on `SHA256SUMS`.
+The OSF workbooks are read by Seed loading, Seed Reproduction and their tests. OSF serves them publicly, and `osf-file-manifest.jsonl` (committed) lists each file's download URL. `meta-project seed-fetch topical-ad` downloads the missing ones into `seed-sources/cochrane-lax-2024/osf/` and accepts a file only if its SHA-256 matches `SHA256SUMS`, so a fetched copy is the file we audited or nothing. Downloading a public file for our own analysis is not redistribution. `seed` reads them only through `SeedDataset.checked_folder`, which names the command to run when they are missing. Tests that read them carry the `seed_workbooks` marker and are skipped when they are absent; CI fetches them first, with a cache keyed on `SHA256SUMS`.
 
 ## Considered Options
 
@@ -19,7 +19,7 @@ The OSF workbooks are read by Seed loading, Seed Reproduction and their tests. O
 
 ## Consequences
 
-If OSF replaces or removes a workbook, `seed-fetch` refuses the changed file and the Seed tests skip. The Maintainer's private copy (outside the repository) then restores the exact bytes: copy it into the same path and the hashes check.
+If OSF replaces or removes a workbook, `seed-fetch` refuses the changed file. Locally the Seed tests then skip; in CI the fetch step fails once its cache is gone, which is deliberate, so a silent skip cannot hide it. The Maintainer's private copy (outside the repository) restores the exact bytes: copy it into the same path and the hashes check.
 
 The files remain in the git history from before this change, so they are still publicly reachable there. Removing them from the history means rewriting it (`git filter-repo`) and force-pushing every branch, which is the Maintainer's decision, not this change's.
 
