@@ -1,4 +1,11 @@
-import type { BackTest, BenchmarkResults, Disagreement, Rate, RecordVerdict } from "../generated/benchmark";
+import type {
+  BackTest,
+  BenchmarkResults,
+  Disagreement,
+  Rate,
+  RecordVerdict,
+} from "../generated/benchmark";
+import { BackTestAgreement } from "./BackTestAgreement";
 import { BenchmarkRunResult } from "./BenchmarkRunResult";
 
 const stages = [
@@ -22,22 +29,27 @@ function formatRate({ agreed, total }: Rate): string {
 /** Benchmark results for each Pipeline Version: decision rules and statistics (ADR-0010),
  * then back-tests (ADR-0008). */
 export function BenchmarkSection({ results }: { results: BenchmarkResults }) {
-  const empty = results.benchmarkRuns.length === 0 && results.backTests.length === 0;
+  const empty =
+    results.benchmarkRuns.length === 0 && results.backTests.length === 0;
   return (
     <section aria-labelledby="benchmark" className="benchmark">
       <h2 id="benchmark">Benchmark</h2>
       <p className="meta">
-        How accurate the automation is, for each Pipeline Version (the models and prompts that made
-        its decisions): made-up Dummy Studies that each test one decision rule, the statistics
-        engines checked against established software, and back-tests of screening against each
-        Seed's own decisions.
+        How accurate the automation is, for each Pipeline Version (the models
+        and prompts that made its decisions): made-up Dummy Studies that each
+        test one decision rule, the statistics engines checked against
+        established software, and back-tests of screening, extraction and risk
+        of bias against each Seed's own decisions and data.
       </p>
       {empty && <p>No Benchmark has been run yet.</p>}
       {results.benchmarkRuns.map((run) => (
         <BenchmarkRunResult key={run.pipelineVersion.label} run={run} />
       ))}
       {results.backTests.map((backTest) => (
-        <BackTestResult key={`${backTest.livingMetaAnalysis.id}-${backTest.pipelineVersion.label}`} backTest={backTest} />
+        <BackTestResult
+          key={`${backTest.livingMetaAnalysis.id}-${backTest.pipelineVersion.label}`}
+          backTest={backTest}
+        />
       ))}
     </section>
   );
@@ -51,12 +63,14 @@ function BackTestResult({ backTest }: { backTest: BackTest }) {
         {backTest.livingMetaAnalysis.title}: back-test against {backTest.seed}
       </h3>
       <p className="meta">
-        Blind from {backTest.asOf} to {backTest.through} · {backTest.recordsScreened} records screened,{" "}
-        {backTest.recordsHeldForHuman} held for a human (counted as kept) · ran {backTest.ranOn}
+        Blind from {backTest.asOf} to {backTest.through} ·{" "}
+        {backTest.recordsScreened} records screened,{" "}
+        {backTest.recordsHeldForHuman} held for a human (counted as kept) · ran{" "}
+        {backTest.ranOn}
         <br />
         Pipeline version: {backTest.pipelineVersion.label}
       </p>
-      <table>
+      <table aria-label="Screening agreement">
         <thead>
           <tr>
             <th scope="col">Stage</th>
@@ -75,7 +89,9 @@ function BackTestResult({ backTest }: { backTest: BackTest }) {
         </tbody>
       </table>
       <details>
-        <summary>{backTest.disagreements.length} disagreements with the Seed</summary>
+        <summary>
+          {backTest.disagreements.length} disagreements with the Seed
+        </summary>
         <ul className="disagreements">
           {backTest.disagreements.map((d) => (
             <li key={`${d.kind}-${d.study}-${d.records[0]?.id}`}>
@@ -84,6 +100,7 @@ function BackTestResult({ backTest }: { backTest: BackTest }) {
           ))}
         </ul>
       </details>
+      <BackTestAgreement extraction={backTest.extraction} rob={backTest.rob} />
     </article>
   );
 }
@@ -97,7 +114,9 @@ function DisagreementText({ disagreement: d }: { disagreement: Disagreement }) {
   return (
     <>
       <strong>{heading}</strong>
-      {d.seedReason && <span className="seed-reason"> · Seed's reason: {d.seedReason}</span>}
+      {d.seedReason && (
+        <span className="seed-reason"> · Seed's reason: {d.seedReason}</span>
+      )}
       {d.records.length === 0 ? (
         <p>The search did not find it.</p>
       ) : (

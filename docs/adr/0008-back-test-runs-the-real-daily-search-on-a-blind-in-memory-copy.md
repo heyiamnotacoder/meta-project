@@ -13,6 +13,18 @@ A back-test (ticket #22) asks: had the pipeline been running before the Seed was
 
 Specificity is only as good as the back-test set's identifiers. A secondary report of an included study whose PMID or DOI is missing from the set counts as a record the Seed did not include, so each included study should list every report the Seed cites for it.
 
+**Extraction and RoB agreement.** Each Seed-included study the pipeline kept, and whose Seed data is loaded in the evidence store (the back-test set names it as `evidenceStudy`), is then extracted blind: the real `retrieval` and `extraction.extract` read the first of its records that eligibility included, against the blind definition, as the daily run's inclusion step would. A record held for a human is not extracted, because the daily run waits for the Maintainer too. The result is compared with the Seed's own data for the study:
+
+- **An Outcome agrees** when every arm has the same Treatment, events and total. Agreement is counted on the Seed's Outcomes with data, and on the Seed's arms in them. Data the pipeline extracted for an Outcome the Seed has none for is listed, not counted.
+- **RoB 2 agreement** is counted on every Outcome both judged, overall and per domain, with Cohen's kappa (`score_rob_agreement`, ADR-0012).
+- **Every difference is listed** with the pipeline's own note (why it held the data for the Maintainer or couldn't extract it, or how a design rule changed the numbers, or its RoB 2 support), and a study the pipeline found no source text or answer for is listed as not extracted.
+
+Differences are expected where the Seed and the pipeline apply different rules (the topical Seed's split-body ICC and percentage rounding, ADR-0012; the pipeline's design rules, ADR-0006), or where only an abstract is available; the list is there so each can be traced. This step calls `extraction` and `retrieval` directly rather than `include_eligible`, which would also re-fit the network and write an Update Note: neither is scored, and the Update Note costs a model call.
+
+**The Pipeline Version** a back-test reports is the whole of it, screening and extraction together (`pipeline.PIPELINE_VERSION`), so a change to either prompt set gives a new report.
+
+**Before a Search Strategy exists.** A Living Meta-analysis gets its Search Strategy at go-live (#23), and its back-test should come first. So the back-test set may give its own `queries`, used only when the definition has none; when it has one, the set may not, so a back-test never runs a search the daily run wouldn't. The report records the queries it ran.
+
 **Where results go.** Each run writes one report per Living Meta-analysis and Pipeline Version under `benchmark/results/`, checked against `schema/benchmark.schema.json`. The site's Benchmark section reads `benchmark.json`, which collects those reports; the site types come from the same schema.
 
 ## Considered Options
@@ -23,6 +35,5 @@ Specificity is only as good as the back-test set's identifiers. A secondary repo
 
 ## Consequences
 
-- Extraction and RoB agreement (the rest of #22) join this report once extraction (#12), RoB 2 (#19) and the topical Seed's loaded data (#9) exist. They will run on the same blind copy.
 - The blind copy holds no Included Studies, because studies don't yet carry a publication date. Once they do, it should keep the Seed's studies published before the as-of date, so duplicate checks behave as they would have.
 - Limitations to state in the paper: the models may have seen the Seed in training; records are searched as PubMed holds them today, not as they looked on their entry date; the back-test set covers only PubMed-indexed reports.

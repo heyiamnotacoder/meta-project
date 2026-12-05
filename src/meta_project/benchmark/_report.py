@@ -11,7 +11,13 @@ from typing import Any, Literal, TypedDict
 import jsonschema
 
 from meta_project.benchmark._back_test import BackTestResult
+from meta_project.benchmark._extraction_agreement import (
+    ExtractionAgreementScore,
+    OutcomeComparison,
+    OutcomeVerdict,
+)
 from meta_project.benchmark._paths import REPO_ROOT
+from meta_project.benchmark._rob_agreement import Agreement, RobAgreementScore
 from meta_project.benchmark._run import BenchmarkRun
 from meta_project.benchmark._run_report import BenchmarkRunJson, benchmark_run_json
 from meta_project.benchmark._scoring import (
@@ -23,7 +29,7 @@ from meta_project.benchmark._scoring import (
     StageRates,
 )
 from meta_project.benchmark._versions import PipelineVersionJson, pipeline_version_json
-from meta_project.screening import PipelineVersion
+from meta_project.pipeline import PipelineVersion
 
 # At the repository root, beside the snapshot schema: the site's types come from it too.
 SCHEMA_PATH = REPO_ROOT / "schema" / "benchmark.schema.json"
@@ -62,6 +68,62 @@ class DisagreementJson(TypedDict):
     records: list[RecordVerdictJson]
 
 
+class ArmJson(TypedDict):
+    treatment: str
+    events: int
+    total: int
+
+
+class NotExtractedJson(TypedDict):
+    study: str
+    record: str
+    reason: str
+
+
+class ExtractionDisagreementJson(TypedDict):
+    study: str
+    record: str
+    outcome: str
+    verdict: OutcomeVerdict
+    seed: list[ArmJson]
+    pipeline: list[ArmJson]
+    note: str | None
+    seedNote: str | None
+
+
+class ExtractionAgreementJson(TypedDict):
+    studies: int
+    outcomes: RateJson
+    arms: RateJson
+    notExtracted: list[NotExtractedJson]
+    disagreements: list[ExtractionDisagreementJson]
+
+
+class AgreementJson(TypedDict):
+    agreed: int
+    total: int
+    kappa: float | None
+
+
+class DomainAgreementJson(AgreementJson):
+    domain: str
+
+
+class RobDisagreementJson(TypedDict):
+    study: str
+    outcome: str
+    domain: str
+    seed: str
+    pipeline: str
+    support: str | None
+
+
+class RobAgreementJson(TypedDict):
+    overall: AgreementJson
+    domains: list[DomainAgreementJson]
+    disagreements: list[RobDisagreementJson]
+
+
 class LivingMetaAnalysisRefJson(TypedDict):
     id: str
     title: str
@@ -74,10 +136,13 @@ class BackTestJson(TypedDict):
     through: str
     ranOn: str
     pipelineVersion: PipelineVersionJson
+    searchQueries: dict[str, str]
     recordsScreened: int
     recordsHeldForHuman: int
     screening: ScreeningScoreJson
     disagreements: list[DisagreementJson]
+    extraction: ExtractionAgreementJson
+    rob: RobAgreementJson
 
 
 class BenchmarkJson(TypedDict):
@@ -148,6 +213,7 @@ def back_test_json(result: BackTestResult) -> BackTestJson:
         "through": result.back_test.through.isoformat(),
         "ranOn": result.ran_on.isoformat(),
         "pipelineVersion": pipeline_version_json(version),
+        "searchQueries": dict(result.queries),
         "recordsScreened": score.records_screened,
         "recordsHeldForHuman": score.records_held_for_human,
         "screening": {
@@ -155,7 +221,61 @@ def back_test_json(result: BackTestResult) -> BackTestJson:
             "specificity": _stage_rates(score.specificity),
         },
         "disagreements": [_disagreement(d) for d in score.disagreements],
+        "extraction": _extraction(result.extraction, result),
+        "rob": _rob(result.rob),
     }
+
+
+def _extraction(score: ExtractionAgreementScore, result: BackTestResult) -> ExtractionAgreementJson:
+    return {
+        "studies": score.studies,
+        "outcomes": _rate(score.outcomes),
+        "arms": _rate(score.arms),
+        "notExtracted": [
+            {"study": n.study, "record": n.record, "reason": n.reason} for n in result.not_extracted
+        ],
+        "disagreements": [_outcome_comparison(c) for c in score.disagreements],
+    }
+
+
+def _outcome_comparison(c: OutcomeComparison) -> ExtractionDisagreementJson:
+    return {
+        "study": c.study,
+        "record": c.record,
+        "outcome": c.outcome,
+        "verdict": c.verdict,
+        "seed": [{"treatment": a.treatment, "events": a.events, "total": a.total} for a in c.seed],
+        "pipeline": [
+            {"treatment": a.treatment, "events": a.events, "total": a.total} for a in c.pipeline
+        ],
+        "note": c.note,
+        "seedNote": c.seed_note,
+    }
+
+
+def _rob(score: RobAgreementScore) -> RobAgreementJson:
+    return {
+        "overall": _agreement(score.overall),
+        "domains": [
+            {"domain": domain, **_agreement(agreement)}
+            for domain, agreement in score.domains.items()
+        ],
+        "disagreements": [
+            {
+                "study": d.study,
+                "outcome": d.outcome,
+                "domain": d.domain,
+                "seed": d.seed,
+                "pipeline": d.pipeline,
+                "support": d.support,
+            }
+            for d in score.disagreements
+        ],
+    }
+
+
+def _agreement(agreement: Agreement) -> AgreementJson:
+    return {"agreed": agreement.agreed, "total": agreement.total, "kappa": agreement.kappa}
 
 
 def _stage_rates(rates: StageRates) -> StageRatesJson:

@@ -6,13 +6,14 @@ evidence-store YAML. The back-test must never touch that store (ADR-0008).
 
 import hashlib
 import json
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
 import jsonschema
 import pytest
 
-from meta_project import screening
+from meta_project import extraction, pipeline, screening
 from meta_project.benchmark import (
     BENCHMARK_FILE,
     BackTestSet,
@@ -23,8 +24,9 @@ from meta_project.benchmark import (
     run_back_test,
     write_back_test_report,
 )
-from meta_project.evidence import EvidenceStore
+from meta_project.evidence import EvidenceStore, ScreenedRecord
 from meta_project.llm import LlmReply, LlmRequest
+from meta_project.retrieval import Retriever, SourceText
 from meta_project.search import Record, SearchWindow
 
 LMA = "test-lma"
@@ -43,6 +45,8 @@ reference_treatment: placebo
 treatments:
   - id: placebo
     name: Placebo
+  - id: alfa
+    name: Alfadrug
 outcomes:
   - id: responder
     name: Treatment response
@@ -50,17 +54,51 @@ outcomes:
     effect_measure: OR
     better: higher
 eligibility_rule: Randomised trials of any topical drug in people with the condition.
+"""
+SEARCH = f"""\
 search:
   seed_last_search: {SEED_LAST_SEARCH.isoformat()}
   queries:
     pubmed: test condition AND randomized[tiab]
 """
+# The Seed's own data for "Found 2022", as Seed loading writes it (#9).
+SEED_STUDY = """\
+id: found-2022
+label: Found 2022
+design: parallel
+outcomes:
+  responder:
+  - {treatment: alfa, events: 30, total: 100}
+  - {treatment: placebo, events: 10, total: 100}
+rob2:
+  responder:
+    overall: some-concerns
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+"""
+ROB2 = {
+    "overall": "high",
+    "overall_support": "Half the participants left.",
+    "domains": {
+        "randomisation": {"level": "low", "support": "Computer list."},
+        "deviations_from_intended_interventions": {"level": "low", "support": "Blinded."},
+        "missing_outcome_data": {"level": "high", "support": "Half the participants left."},
+        "measurement_of_the_outcome": {"level": "low", "support": "Blinded assessors."},
+        "selection_of_the_reported_result": {"level": "low", "support": "As registered."},
+    },
+}
 
 
-def _store(tmp_path: Path) -> EvidenceStore:
+def _store(tmp_path: Path, searched: bool = True) -> EvidenceStore:
     folder = tmp_path / "evidence" / LMA
-    folder.mkdir(parents=True)
-    (folder / "living-meta-analysis.yaml").write_text(DEFINITION, encoding="utf-8")
+    (folder / "studies").mkdir(parents=True)
+    definition = DEFINITION + (SEARCH if searched else "")
+    (folder / "living-meta-analysis.yaml").write_text(definition, encoding="utf-8")
+    (folder / "studies" / "found-2022.yaml").write_text(SEED_STUDY, encoding="utf-8")
     return EvidenceStore(tmp_path / "evidence")
 
 
@@ -86,16 +124,51 @@ class FakePubMed:
 
 
 class FakeLlm:
-    """Passes every record at triage and includes it, except PMID 3, which it excludes."""
+    """Passes every record at triage and includes it, except PMID 3, which it excludes.
+    Extracts 31 of 100 responders on Alfadrug (the Seed has 30), and judges RoB 2 high."""
 
     def complete_json(self, request: LlmRequest) -> LlmReply:
         if request.model == screening.PIPELINE_VERSION.triage_model:
             return LlmReply({"decision": "pass", "reason": "Could be eligible."}, request.model)
+        if request.system.startswith("You extract"):
+            return LlmReply(_extraction_reply(), request.model)
         if request.subject == "pubmed:3":
             data = {"decision": "exclude", "exclusion_category": "other", "reason": "Pilot only."}
         else:
             data = {"decision": "include", "exclusion_category": "none", "reason": "Eligible."}
         return LlmReply(data, request.model)
+
+
+def _extraction_reply() -> dict[str, object]:
+    as_reported = {"first_period_arms": None, "paired_estimate": False}
+    as_reported |= {"cluster_adjusted_estimate": False}
+    arms = [
+        {"arm": "Alfadrug", "treatment": "alfa", "events": 31, "total": 100},
+        {"arm": "Vehicle", "treatment": "placebo", "events": 10, "total": 100},
+    ]
+    return {
+        "study_label": "Found 2022",
+        "design": {"kind": "parallel", "mean_cluster_size": None, "icc": None},
+        "outcomes": [{"outcome": "responder", "arms": arms, "rob2": ROB2} | as_reported],
+        "reported_without_numbers": [],
+        "unmapped_arms": [],
+    }
+
+
+class FakeAbstracts:
+    """Has the abstract of every record except those in `missing`."""
+
+    def __init__(self, missing: frozenset[str]) -> None:
+        self.missing = missing
+
+    def find(self, record: ScreenedRecord) -> SourceText | None:
+        if record.id in self.missing:
+            return None
+        return SourceText("abstract", record.id, f"Abstract of {record.title}.")
+
+
+def _retriever(missing: frozenset[str] = frozenset()) -> Retriever:
+    return Retriever([FakeAbstracts(missing)])
 
 
 BACK_TEST = BackTestSet(
@@ -104,7 +177,7 @@ BACK_TEST = BackTestSet(
     as_of=AS_OF,
     through=SEED_LAST_SEARCH,
     studies=(
-        SeedStudy("Found 2022", "include", None, pmids=("2",)),
+        SeedStudy("Found 2022", "include", None, pmids=("2",), evidence_study="found-2022"),
         SeedStudy("Lost 2023", "include", None, pmids=("3",)),
     ),
 )
@@ -133,7 +206,7 @@ def test_back_test_searches_only_the_blind_window_and_never_writes_the_real_stor
     )
 
     result = run_back_test(
-        store, BACK_TEST, {"pubmed": pubmed}, FakeLlm(), ran_on=date(2026, 12, 3)
+        store, BACK_TEST, {"pubmed": pubmed}, FakeLlm(), _retriever(), ran_on=date(2026, 12, 3)
     )
 
     assert [e.record.id for e in result.ledger] == ["pubmed:2", "pubmed:3"]
@@ -150,7 +223,9 @@ def test_reports_are_kept_per_pipeline_version_and_collected_for_the_site(
     results_dir = tmp_path / "benchmark" / "results"
     pubmed = FakePubMed([_record("2", AS_OF), _record("3", SEED_LAST_SEARCH)])
     for ran_on in (date(2026, 12, 3), date(2026, 12, 4)):
-        result = run_back_test(store, BACK_TEST, {"pubmed": pubmed}, FakeLlm(), ran_on=ran_on)
+        result = run_back_test(
+            store, BACK_TEST, {"pubmed": pubmed}, FakeLlm(), _retriever(), ran_on=ran_on
+        )
         write_back_test_report(result, results_dir)
 
     site_file = build_benchmark_site_data(results_dir, tmp_path / "site")
@@ -162,7 +237,10 @@ def test_reports_are_kept_per_pipeline_version_and_collected_for_the_site(
     [report] = data["backTests"]
     assert report["ranOn"] == "2026-12-04"
     assert report["livingMetaAnalysis"] == {"id": LMA, "title": "Test Living Meta-analysis"}
-    assert report["pipelineVersion"]["label"] == screening.PIPELINE_VERSION.label
+    assert report["pipelineVersion"]["label"] == pipeline.PIPELINE_VERSION.label
+    assert (
+        report["pipelineVersion"]["extractionPromptSet"] == extraction.PIPELINE_VERSION.prompt_set
+    )
     assert report["screening"]["sensitivity"]["overall"] == {"agreed": 1, "total": 2}
     assert [d["study"] for d in report["disagreements"]] == ["Lost 2023"]
     assert report["disagreements"][0]["records"] == [
@@ -192,3 +270,78 @@ def test_a_back_test_set_must_give_the_seeds_reason_for_each_exclusion(tmp_path:
 
     with pytest.raises(BenchmarkError, match="reason"):
         load_back_test_set(path)
+
+
+def test_each_kept_seed_study_is_extracted_blind_and_scored_against_the_seeds_data(
+    tmp_path: Path,
+) -> None:
+    store = _store(tmp_path)
+    before = _digest(tmp_path / "evidence")
+    pubmed = FakePubMed([_record("2", AS_OF), _record("3", SEED_LAST_SEARCH)])
+
+    result = run_back_test(
+        store, BACK_TEST, {"pubmed": pubmed}, FakeLlm(), _retriever(), date(2026, 12, 5)
+    )
+
+    assert result.extraction.studies == 1
+    assert (result.extraction.outcomes.agreed, result.extraction.outcomes.total) == (0, 1)
+    assert (result.extraction.arms.agreed, result.extraction.arms.total) == (1, 2)
+    [different] = result.extraction.disagreements
+    assert (different.study, different.record, different.verdict) == (
+        "Found 2022",
+        "pubmed:2",
+        "different_numbers",
+    )
+    assert (result.rob.overall.agreed, result.rob.overall.total) == (0, 1)
+    overall = next(d for d in result.rob.disagreements if d.domain == "overall")
+    assert (overall.seed, overall.pipeline, overall.support) == (
+        "some-concerns",
+        "high",
+        "Half the participants left.",
+    )
+    assert _digest(tmp_path / "evidence") == before
+
+
+def test_a_kept_seed_study_with_no_source_text_is_listed_as_not_extracted(
+    tmp_path: Path,
+) -> None:
+    store = _store(tmp_path)
+    pubmed = FakePubMed([_record("2", AS_OF)])
+
+    result = run_back_test(
+        store,
+        BACK_TEST,
+        {"pubmed": pubmed},
+        FakeLlm(),
+        _retriever(missing=frozenset({"pubmed:2"})),
+        date(2026, 12, 5),
+    )
+
+    assert result.extraction.studies == 0
+    [missing] = result.not_extracted
+    assert (missing.study, missing.record) == ("Found 2022", "pubmed:2")
+    assert "no source text" in missing.reason
+
+
+def test_a_living_meta_analysis_not_yet_searched_daily_is_back_tested_with_the_sets_queries(
+    tmp_path: Path,
+) -> None:
+    store = _store(tmp_path, searched=False)
+    pubmed = FakePubMed([_record("2", AS_OF)])
+    back_test = replace(BACK_TEST, queries={"pubmed": "the set's own query"})
+
+    result = run_back_test(
+        store, back_test, {"pubmed": pubmed}, FakeLlm(), _retriever(), date(2026, 12, 5)
+    )
+
+    assert result.queries == {"pubmed": "the set's own query"}
+    assert [e.record.id for e in result.ledger] == ["pubmed:2"]
+    with pytest.raises(BenchmarkError, match="Search Strategy"):
+        run_back_test(
+            _store(tmp_path / "searched"),
+            back_test,
+            {"pubmed": pubmed},
+            FakeLlm(),
+            _retriever(),
+            date(2026, 12, 5),
+        )
