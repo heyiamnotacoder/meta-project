@@ -23,6 +23,9 @@ class AddedStudy:
     """Outcome ids, in the definition's order."""
     source_kind: SourceKind | None
     source_ref: str | None
+    data_notes: tuple[tuple[str, str], ...] = ()
+    """(Outcome id, sentence) for each Outcome entered whose numbers differ from what the
+    source reports: a design rule's adjustment or a derived SD (ADR-0006, ADR-0016)."""
 
 
 @dataclass(frozen=True)
@@ -198,6 +201,13 @@ def _added(study: IncludedStudy, outcome_order: list[str]) -> AddedStudy:
         outcomes_entered=tuple(o for o in outcome_order if o in study.outcomes),
         source_kind=None if provenance is None else provenance.source_kind,
         source_ref=None if provenance is None else provenance.source_ref,
+        data_notes=()
+        if provenance is None
+        else tuple(
+            (o, provenance.notes[o])
+            for o in outcome_order
+            if o in study.outcomes and o in provenance.notes
+        ),
     )
 
 
