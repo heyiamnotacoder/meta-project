@@ -1,0 +1,7 @@
+id: BDEMO-4
+label: Bayesian demo trial 4 (fictional, three arms)
+outcomes:
+  responder:
+    - {treatment: placebo, events: 10, total: 90}
+    - {treatment: gammadrug, events: 26, total: 92}
+    - {treatment: deltadrug, events: 22, total: 91}

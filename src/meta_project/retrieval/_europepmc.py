@@ -1,4 +1,4 @@
-"""Open-access full text found through Europe PMC (ADR-0013).
+"""Open-access full text found through Europe PMC (ADR-0014).
 
 One lookup per record says whether the article is in PubMed Central's open-access
 collection (its JATS XML is then served by Europe PMC's API) and lists the PDFs that

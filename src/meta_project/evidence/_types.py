@@ -63,6 +63,35 @@ class Outcome:
 
 
 @dataclass(frozen=True)
+class FrequentistAnalysis:
+    """Analysed like a frequentist Seed, `netmeta`-style or Stata-REML-style."""
+
+    effects: Effects
+    style: FrequentistStyle = "netmeta"
+    """`model.style` in the definition file; `netmeta` unless it says otherwise."""
+
+    @property
+    def framework(self) -> Literal["frequentist"]:
+        return "frequentist"
+
+
+@dataclass(frozen=True)
+class BayesianAnalysis:
+    """Analysed like a Bayesian Seed (`gemtc`), with a fixed random seed (ADR-0002)."""
+
+    effects: Effects
+    random_seed: int
+
+    @property
+    def framework(self) -> Literal["bayesian"]:
+        return "bayesian"
+
+
+Analysis = FrequentistAnalysis | BayesianAnalysis
+"""The statistical framework and model a Living Meta-analysis copies from its Seed."""
+
+
+@dataclass(frozen=True)
 class SearchStrategy:
     """The saved database queries of one Living Meta-analysis, one per searched source."""
 
@@ -108,8 +137,7 @@ class LivingMetaAnalysisDefinition:
     id: str
     title: str
     condition: str
-    framework: Literal["frequentist"]
-    effects: Effects
+    analysis: Analysis
     reference_treatment: str
     treatments: tuple[Treatment, ...]
     outcomes: tuple[Outcome, ...]
@@ -117,8 +145,6 @@ class LivingMetaAnalysisDefinition:
     """What a study must be to be included. Required once there is a Search Strategy."""
     search: SearchStrategy | None = None
     """None until the Living Meta-analysis is searched daily."""
-    style: FrequentistStyle = "netmeta"
-    """`model.style` in the definition file; `netmeta` unless it says otherwise."""
     purpose: Purpose = "live"
     """`benchmark` for the made-up Living Meta-analyses the Benchmark runs Dummy Studies
     through. Every other Living Meta-analysis is `live`, and refuses Dummy Studies."""
@@ -130,6 +156,14 @@ class LivingMetaAnalysisDefinition:
         """A Living Meta-analysis built from a Seed goes on the site only once the
         Maintainer has signed off the Seed data loaded into the evidence store (#9)."""
         return self.seed is None or self.seed.data_signed_off is not None
+
+    @property
+    def framework(self) -> Literal["frequentist", "bayesian"]:
+        return self.analysis.framework
+
+    @property
+    def effects(self) -> Effects:
+        return self.analysis.effects
 
     def treatment(self, treatment_id: str) -> Treatment:
         return next(t for t in self.treatments if t.id == treatment_id)
@@ -236,6 +270,9 @@ class ExtractionProvenance:
     pipeline_version: str
     model: str
     """The model that actually answered, as the API reported it."""
+    notes: Mapping[str, str] = field(default_factory=dict)
+    """How a design rule changed an Outcome's numbers from what the source reports, keyed
+    by Outcome id, such as the design effect and the ICC it assumed (ADR-0006)."""
 
 
 @dataclass(frozen=True)
@@ -262,6 +299,11 @@ class IncludedStudy:
     """RoB 2 per Outcome, keyed by Outcome id. Seed studies carry the Seed's judgements."""
     extraction: ExtractionProvenance | None = None
     """None for studies entered by hand, such as a Seed's."""
+
+    @property
+    def record(self) -> str | None:
+        """The Screening Ledger record it was extracted from; None if entered by hand."""
+        return None if self.extraction is None else self.extraction.record
 
 
 RecordKind = Literal["journal_article", "preprint", "registry_result"]
@@ -381,10 +423,26 @@ EscalationTrigger = Literal[
     "shared_registry_id",
     "retraction",
     "expression_of_concern",
+    "outcome_mismatch",
 ]
 ESCALATION_TRIGGERS: tuple[EscalationTrigger, ...] = get_args(EscalationTrigger)
-HumanDecision = Literal["include", "exclude"]
+HumanDecision = Literal["include", "exclude", "map"]
 HUMAN_DECISIONS: tuple[HumanDecision, ...] = get_args(HumanDecision)
+
+
+@dataclass(frozen=True)
+class OutcomeMismatch:
+    """Arm-level data extraction found for an Outcome that the source may define
+    differently (another timepoint, threshold or measure), so it is not pooled unless the
+    Maintainer says where it belongs."""
+
+    outcome: str
+    """The Outcome it is closest to."""
+    reported_as: str
+    """What the source reports, in its own words."""
+    why: str
+    """Why it may not match the Outcome's definition."""
+    arms: tuple[ArmCount, ...]
 
 
 @dataclass(frozen=True)
@@ -392,13 +450,22 @@ class Resolution:
     """The Maintainer's decision on an Escalation, as recorded from the issue tracker."""
 
     decision: HumanDecision
-    """`include` keeps (or admits) the subject; `exclude` leaves it out of every Outcome."""
+    """`include` keeps (or admits) the subject; `exclude` leaves it out of every Outcome.
+    On an Outcome definition mismatch they apply to the mismatched data only: `include`
+    pools it in the Outcome it was found for, `map` in the `target` Outcome, and
+    `exclude` leaves it out while the study enters the Outcomes it reports cleanly."""
     decided_by: str
     decided_on: date
     source: str
     """Where the decision was made, such as the URL of the issue comment."""
     recorded_on: date
     """The run that recorded the decision, and from which it applies."""
+    target: str | None = None
+    """The Outcome id that a `map` decision names, and None for any other decision."""
+
+    def __post_init__(self) -> None:
+        if (self.decision == "map") != (self.target is not None):
+            raise ValueError("a target is given with a map decision, and only with one")
 
 
 @dataclass(frozen=True)
@@ -418,6 +485,25 @@ class Escalation:
     issue: int | None = None
     """The issue-tracker number, once the issue is opened."""
     resolution: Resolution | None = None
+    mismatches: tuple[OutcomeMismatch, ...] = ()
+    """On an Outcome definition mismatch, the data the Maintainer decides about, kept so
+    their decision applies to exactly the numbers they saw."""
+    map_targets: tuple[str, ...] = ()
+    """On an Outcome definition mismatch of one Outcome's data, the Outcomes a `map`
+    decision may name: those the study reports nothing for as defined, so a map never
+    overwrites good data."""
+
+    def __post_init__(self) -> None:
+        if bool(self.mismatches) != (self.trigger == "outcome_mismatch"):
+            raise ValueError("an Outcome definition mismatch, and only one, names its data")
+        if self.map_targets and len(self.mismatches) != 1:
+            raise ValueError("only the data of a single Outcome can be mapped elsewhere")
+
+    @property
+    def decides_inclusion(self) -> bool:
+        """Whether its decision includes or excludes the subject. An Outcome definition
+        mismatch decides only where the mismatched data goes."""
+        return self.trigger != "outcome_mismatch"
 
     @property
     def id(self) -> str:
@@ -534,13 +620,18 @@ class EvidenceState:
         A journal publication sharing a registry ID with an included Registry Result
         replaces it. Any other shared registry ID, or a study id already used, raises
         `EvidenceError`: a Registry Result never replaces anything, and two reports of one
-        trial need a human (an Escalation, #17).
+        trial need a human (an Escalation, #17), unless the Maintainer has already decided
+        that the study is a separate trial.
         """
         included = list(self.studies)
         for study in studies:
             if any(s.id == study.id for s in included):
                 raise EvidenceError(f"study {study.id} is already included")
-            overlapping = [s for s in included if set(s.registry_ids) & set(study.registry_ids)]
+            overlapping = [
+                s
+                for s in included
+                if set(s.registry_ids) & set(study.registry_ids) and not self._separate_trial(study)
+            ]
             replaceable = study.report == "journal_publication" and all(
                 s.report == "registry_result" for s in overlapping
             )
@@ -567,13 +658,44 @@ class EvidenceState:
         """True while any Escalation on this record or study is unresolved."""
         return any(e.is_open for e in self._escalations_by_subject.get(subject, ()))
 
-    def human_decision(self, subject: str) -> HumanDecision | None:
+    def human_decision(self, subject: str) -> Literal["include", "exclude"] | None:
         """The Maintainer's decision once every Escalation on `subject` is resolved: `exclude`
-        if any resolution excluded it. None while held, or if it was never escalated."""
-        resolutions = [e.resolution for e in self._escalations_by_subject.get(subject, ())]
-        if not resolutions or None in resolutions:
+        if any resolution excluded it. None while held, or if it was never escalated.
+        An Outcome definition mismatch decides where data goes, not this."""
+        escalations = self._escalations_by_subject.get(subject, ())
+        if not escalations or any(e.is_open for e in escalations):
             return None
-        return "exclude" if any(r and r.decision == "exclude" for r in resolutions) else "include"
+        excluded = any(
+            e.decides_inclusion and e.resolution and e.resolution.decision == "exclude"
+            for e in escalations
+        )
+        return "exclude" if excluded else "include"
+
+    @property
+    def as_last_published(self) -> "EvidenceState":
+        """The evidence as the last published version saw it: its studies, with each
+        Escalation as it stood that day (none raised or decided later). Studies only enter
+        by a published update, so the studies are unchanged. Comparing with this, rather
+        than with the start of a run, a hold or decision saved by a run that then failed is
+        still published by the next one. Dates are days, so a decision recorded by a second
+        run on the day of a version waits for the version of a later change."""
+        if not self.update_notes:
+            return replace(self, escalations=())
+        published = self.update_notes[-1].date
+        return replace(
+            self,
+            escalations=tuple(
+                e
+                if e.resolution is None or e.resolution.recorded_on <= published
+                else replace(e, resolution=None)
+                for e in self.escalations
+                if e.raised_on <= published
+            ),
+        )
+
+    def resolved_escalations(self, subject: str) -> tuple[Escalation, ...]:
+        """The Escalations on `subject` the Maintainer has decided, oldest first."""
+        return tuple(e for e in self._escalations_by_subject.get(subject, ()) if not e.is_open)
 
     def decision_for(self, record_id: str) -> EligibilityDecision:
         """A screened record's eligibility as it now stands: `uncertain` while held for the
@@ -582,6 +704,15 @@ class EvidenceState:
         if self.is_held(record_id):
             return "uncertain"
         return self.human_decision(record_id) or self._ledger_by_record[record_id].final_decision
+
+    def _separate_trial(self, study: IncludedStudy) -> bool:
+        """The Maintainer decided that `study`'s record is a separate trial from the
+        Included Study it shares a registry ID with."""
+        return any(
+            e.trigger == "shared_registry_id" and e.resolution.decision == "include"
+            for e in self.resolved_escalations(study.record or "")
+            if e.resolution is not None
+        )
 
     @cached_property
     def _escalations_by_subject(self) -> Mapping[str, tuple[Escalation, ...]]:

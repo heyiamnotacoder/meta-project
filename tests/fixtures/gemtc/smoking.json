@@ -1,0 +1,592 @@
+{
+  "source": "R 4.3.3, gemtc 1.1.2, JAGS 4.3.2",
+  "settings": {
+    "n_chain": 4,
+    "n_adapt": 5000,
+    "n_iter": 100000,
+    "preferred_direction": "higher"
+  },
+  "arms": [
+    {
+      "study": "01",
+      "treatment": "A",
+      "events": 9,
+      "total": 140
+    },
+    {
+      "study": "01",
+      "treatment": "C",
+      "events": 23,
+      "total": 140
+    },
+    {
+      "study": "01",
+      "treatment": "D",
+      "events": 10,
+      "total": 138
+    },
+    {
+      "study": "02",
+      "treatment": "B",
+      "events": 11,
+      "total": 78
+    },
+    {
+      "study": "02",
+      "treatment": "C",
+      "events": 12,
+      "total": 85
+    },
+    {
+      "study": "02",
+      "treatment": "D",
+      "events": 29,
+      "total": 170
+    },
+    {
+      "study": "03",
+      "treatment": "A",
+      "events": 79,
+      "total": 702
+    },
+    {
+      "study": "03",
+      "treatment": "B",
+      "events": 77,
+      "total": 694
+    },
+    {
+      "study": "04",
+      "treatment": "A",
+      "events": 18,
+      "total": 671
+    },
+    {
+      "study": "04",
+      "treatment": "B",
+      "events": 21,
+      "total": 535
+    },
+    {
+      "study": "05",
+      "treatment": "A",
+      "events": 8,
+      "total": 116
+    },
+    {
+      "study": "05",
+      "treatment": "B",
+      "events": 19,
+      "total": 146
+    },
+    {
+      "study": "06",
+      "treatment": "A",
+      "events": 75,
+      "total": 731
+    },
+    {
+      "study": "06",
+      "treatment": "C",
+      "events": 363,
+      "total": 714
+    },
+    {
+      "study": "07",
+      "treatment": "A",
+      "events": 2,
+      "total": 106
+    },
+    {
+      "study": "07",
+      "treatment": "C",
+      "events": 9,
+      "total": 205
+    },
+    {
+      "study": "08",
+      "treatment": "A",
+      "events": 58,
+      "total": 549
+    },
+    {
+      "study": "08",
+      "treatment": "C",
+      "events": 237,
+      "total": 1561
+    },
+    {
+      "study": "09",
+      "treatment": "A",
+      "events": 0,
+      "total": 33
+    },
+    {
+      "study": "09",
+      "treatment": "C",
+      "events": 9,
+      "total": 48
+    },
+    {
+      "study": "10",
+      "treatment": "A",
+      "events": 3,
+      "total": 100
+    },
+    {
+      "study": "10",
+      "treatment": "C",
+      "events": 31,
+      "total": 98
+    },
+    {
+      "study": "11",
+      "treatment": "A",
+      "events": 1,
+      "total": 31
+    },
+    {
+      "study": "11",
+      "treatment": "C",
+      "events": 26,
+      "total": 95
+    },
+    {
+      "study": "12",
+      "treatment": "A",
+      "events": 6,
+      "total": 39
+    },
+    {
+      "study": "12",
+      "treatment": "C",
+      "events": 17,
+      "total": 77
+    },
+    {
+      "study": "13",
+      "treatment": "A",
+      "events": 95,
+      "total": 1107
+    },
+    {
+      "study": "13",
+      "treatment": "C",
+      "events": 134,
+      "total": 1031
+    },
+    {
+      "study": "14",
+      "treatment": "A",
+      "events": 15,
+      "total": 187
+    },
+    {
+      "study": "14",
+      "treatment": "C",
+      "events": 35,
+      "total": 504
+    },
+    {
+      "study": "15",
+      "treatment": "A",
+      "events": 78,
+      "total": 584
+    },
+    {
+      "study": "15",
+      "treatment": "C",
+      "events": 73,
+      "total": 675
+    },
+    {
+      "study": "16",
+      "treatment": "A",
+      "events": 69,
+      "total": 1177
+    },
+    {
+      "study": "16",
+      "treatment": "C",
+      "events": 54,
+      "total": 888
+    },
+    {
+      "study": "17",
+      "treatment": "A",
+      "events": 64,
+      "total": 642
+    },
+    {
+      "study": "17",
+      "treatment": "C",
+      "events": 107,
+      "total": 761
+    },
+    {
+      "study": "18",
+      "treatment": "A",
+      "events": 5,
+      "total": 62
+    },
+    {
+      "study": "18",
+      "treatment": "C",
+      "events": 8,
+      "total": 90
+    },
+    {
+      "study": "19",
+      "treatment": "A",
+      "events": 20,
+      "total": 234
+    },
+    {
+      "study": "19",
+      "treatment": "C",
+      "events": 34,
+      "total": 237
+    },
+    {
+      "study": "20",
+      "treatment": "A",
+      "events": 0,
+      "total": 20
+    },
+    {
+      "study": "20",
+      "treatment": "D",
+      "events": 9,
+      "total": 20
+    },
+    {
+      "study": "21",
+      "treatment": "B",
+      "events": 20,
+      "total": 49
+    },
+    {
+      "study": "21",
+      "treatment": "C",
+      "events": 16,
+      "total": 43
+    },
+    {
+      "study": "22",
+      "treatment": "B",
+      "events": 7,
+      "total": 66
+    },
+    {
+      "study": "22",
+      "treatment": "D",
+      "events": 32,
+      "total": 127
+    },
+    {
+      "study": "23",
+      "treatment": "C",
+      "events": 12,
+      "total": 76
+    },
+    {
+      "study": "23",
+      "treatment": "D",
+      "events": 20,
+      "total": 74
+    },
+    {
+      "study": "24",
+      "treatment": "C",
+      "events": 9,
+      "total": 55
+    },
+    {
+      "study": "24",
+      "treatment": "D",
+      "events": 3,
+      "total": 26
+    }
+  ],
+  "reference": "A",
+  "common": {
+    "om_scale": 3.5225168299416,
+    "effects": [
+      {
+        "treatment": "B",
+        "median": 0.225002795804012,
+        "lower": -0.021720615131757,
+        "upper": 0.470912778102344,
+        "sd": 0.125727373034499
+      },
+      {
+        "treatment": "C",
+        "median": 0.75323739143804,
+        "lower": 0.639554571161761,
+        "upper": 0.867779921478103,
+        "sd": 0.058167691606412
+      },
+      {
+        "treatment": "D",
+        "median": 0.832667530481177,
+        "lower": 0.489858977351866,
+        "upper": 1.17672215106538,
+        "sd": 0.175232297784423
+      }
+    ],
+    "sucra": [
+      {
+        "treatment": "A",
+        "score": 0.0123725
+      },
+      {
+        "treatment": "B",
+        "score": 0.321228333333333
+      },
+      {
+        "treatment": "C",
+        "score": 0.774034166666667
+      },
+      {
+        "treatment": "D",
+        "score": 0.892365
+      }
+    ],
+    "node_splits": [
+      {
+        "t1": "A",
+        "t2": "B",
+        "direct": {
+          "median": 0.142920511320679,
+          "lower": -0.135774831195488,
+          "upper": 0.424369823058482
+        },
+        "indirect": {
+          "median": 0.512941741227151,
+          "lower": -0.0054090710678586,
+          "upper": 1.02082916632501
+        },
+        "p_value": 0.218605
+      },
+      {
+        "t1": "A",
+        "t2": "C",
+        "direct": {
+          "median": 0.765919531415028,
+          "lower": 0.649754315976979,
+          "upper": 0.883316305217986
+        },
+        "indirect": {
+          "median": 0.423811123354301,
+          "lower": -0.170781365183056,
+          "upper": 1.02647065520926
+        },
+        "p_value": 0.269275
+      },
+      {
+        "t1": "A",
+        "t2": "D",
+        "direct": {
+          "median": 0.881610946747779,
+          "lower": 0.0569012505859852,
+          "upper": 1.78659281869809
+        },
+        "indirect": {
+          "median": 1.00813844542032,
+          "lower": 0.593949353330716,
+          "upper": 1.42823150676978
+        },
+        "p_value": 0.79724
+      },
+      {
+        "t1": "B",
+        "t2": "C",
+        "direct": {
+          "median": -0.0795237859569348,
+          "lower": -0.693955399917737,
+          "upper": 0.534344300781888
+        },
+        "indirect": {
+          "median": 0.665067351601445,
+          "lower": 0.377553176320871,
+          "upper": 0.952473849370579
+        },
+        "p_value": 0.031525
+      },
+      {
+        "t1": "B",
+        "t2": "D",
+        "direct": {
+          "median": 0.615608233864998,
+          "lower": 0.063183647598853,
+          "upper": 1.21867983230158
+        },
+        "indirect": {
+          "median": 0.537611323931673,
+          "lower": 0.0060808421189786,
+          "upper": 1.06472610341534
+        },
+        "p_value": 0.83891
+      },
+      {
+        "t1": "C",
+        "t2": "D",
+        "direct": {
+          "median": -0.0597087186540001,
+          "lower": -0.465752745556968,
+          "upper": 0.34942154670974
+        },
+        "indirect": {
+          "median": 1.00437105100432,
+          "lower": 0.157367024204957,
+          "upper": 1.99055250499284
+        },
+        "p_value": 0.02608
+      }
+    ],
+    "psrf": [1.0002105059355, 1.00011640639146, 1.00009843774195]
+  },
+  "random": {
+    "om_scale": 3.5225168299416,
+    "effects": [
+      {
+        "treatment": "B",
+        "median": 0.485375429137588,
+        "lower": -0.292061075902101,
+        "upper": 1.31164631082335,
+        "sd": 0.404571552790243
+      },
+      {
+        "treatment": "C",
+        "median": 0.831138238418594,
+        "lower": 0.38559825282052,
+        "upper": 1.33600164104348,
+        "sd": 0.240134337900989
+      },
+      {
+        "treatment": "D",
+        "median": 1.08873912569154,
+        "lower": 0.25893101047741,
+        "upper": 2.00641600708406,
+        "sd": 0.44178363586559
+      }
+    ],
+    "sucra": [
+      {
+        "treatment": "A",
+        "score": 0.037015
+      },
+      {
+        "treatment": "B",
+        "score": 0.3963925
+      },
+      {
+        "treatment": "C",
+        "score": 0.688844166666667
+      },
+      {
+        "treatment": "D",
+        "score": 0.877748333333333
+      }
+    ],
+    "node_splits": [
+      {
+        "t1": "A",
+        "t2": "B",
+        "direct": {
+          "median": 0.342801337298223,
+          "lower": -0.748890788074036,
+          "upper": 1.44584983994818
+        },
+        "indirect": {
+          "median": 0.692450631379081,
+          "lower": -0.52598881327048,
+          "upper": 1.99756194203721
+        },
+        "p_value": 0.66409
+      },
+      {
+        "t1": "A",
+        "t2": "C",
+        "direct": {
+          "median": 0.820316876278572,
+          "lower": 0.341637172999971,
+          "upper": 1.35500510322622
+        },
+        "indirect": {
+          "median": 1.04559268511048,
+          "lower": -0.368857266104523,
+          "upper": 2.63545419271848
+        },
+        "p_value": 0.76572
+      },
+      {
+        "t1": "A",
+        "t2": "D",
+        "direct": {
+          "median": 1.40748769092263,
+          "lower": -0.143982600498259,
+          "upper": 3.21153760034745
+        },
+        "indirect": {
+          "median": 1.08001319590623,
+          "lower": -0.00552429997539117,
+          "upper": 2.19364645633051
+        },
+        "p_value": 0.73027
+      },
+      {
+        "t1": "B",
+        "t2": "C",
+        "direct": {
+          "median": -0.0763530376983175,
+          "lower": -1.51840171462625,
+          "upper": 1.36718192979412
+        },
+        "indirect": {
+          "median": 0.60892173024748,
+          "lower": -0.472922192528994,
+          "upper": 1.72970325983
+        },
+        "p_value": 0.430435
+      },
+      {
+        "t1": "B",
+        "t2": "D",
+        "direct": {
+          "median": 0.656133163216832,
+          "lower": -0.780494034063821,
+          "upper": 2.10269688161463
+        },
+        "indirect": {
+          "median": 0.564187940955386,
+          "lower": -0.873538340411297,
+          "upper": 2.09884408002323
+        },
+        "p_value": 0.92639
+      },
+      {
+        "t1": "C",
+        "t2": "D",
+        "direct": {
+          "median": -0.0924297588782788,
+          "lower": -1.11943399185381,
+          "upper": 0.91662081925547
+        },
+        "indirect": {
+          "median": 1.73001731582715,
+          "lower": -0.056619256470119,
+          "upper": 3.79947523405066
+        },
+        "p_value": 0.07893
+      }
+    ],
+    "psrf": [1.00000492426509, 1.00000921491664, 1.00003834746826, 1.00014195992641],
+    "sd": {
+      "median": 0.820768293543665,
+      "lower": 0.54926667237203,
+      "upper": 1.28069427343773,
+      "sd": 0.187944604208687
+    }
+  }
+}

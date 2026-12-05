@@ -1,4 +1,4 @@
-"""`retrieval`: the best available text to extract a study's data from (ADR-0003, ADR-0013).
+"""`retrieval`: the best available text to extract a study's data from (ADR-0003, ADR-0014).
 
 Providers are tried in order and the first that has text for a record wins:
 ClinicalTrials.gov posted results, PubMed Central's open-access XML, an open-access PDF

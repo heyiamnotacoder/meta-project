@@ -146,26 +146,56 @@ def _retriever(posted: Mapping[str, str] | None = None) -> Retriever:
     return Retriever([FakeRegistryResults(posted or {}), FakeAbstracts()])
 
 
+PARALLEL = {"kind": "parallel", "mean_cluster_size": None, "icc": None}
+
+
 def _extracted(
     label: str,
     responder: list[tuple[str, int, int]],
     reported_without_numbers: Mapping[str, str] | None = None,
     sae: list[tuple[str, int, int]] | None = None,
+    design: Mapping[str, Any] = PARALLEL,
+    outcomes: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """A scripted extraction. An arm whose treatment starts with `new:` is a drug not yet in
-    the network, named after the colon at the network's level of detail."""
+    the network, named after the colon at the network's level of detail. `outcomes`, built
+    with `_outcome`, replaces the responder and sae arms."""
     return {
         "study_label": label,
-        "outcomes": [
-            {"outcome": outcome, "arms": [_arm(*arm) for arm in arms]}
+        "design": dict(design),
+        "outcomes": outcomes
+        if outcomes is not None
+        else [
+            _outcome(outcome, [_arm(*arm) for arm in arms])
             for outcome, arms in (("responder", responder), ("sae", sae))
             if arms is not None
         ],
         "reported_without_numbers": [
             {"outcome": o, "why": why} for o, why in (reported_without_numbers or {}).items()
         ],
+        "outcome_mismatches": [],
         "unmapped_arms": [],
     }
+
+
+def _outcome(
+    outcome: str,
+    arms: list[dict[str, Any]],
+    first_period: list[dict[str, Any]] | None = None,
+    paired_estimate: bool = False,
+    cluster_adjusted_estimate: bool = False,
+) -> dict[str, Any]:
+    return {
+        "outcome": outcome,
+        "arms": arms,
+        "first_period_arms": first_period,
+        "paired_estimate": paired_estimate,
+        "cluster_adjusted_estimate": cluster_adjusted_estimate,
+    }
+
+
+def _arms(arms: list[tuple[str, int, int]]) -> list[dict[str, Any]]:
+    return [_arm(*arm) for arm in arms]
 
 
 def _arm(treatment: str, events: int, total: int) -> dict[str, Any]:
@@ -542,3 +572,94 @@ def test_a_trial_that_does_not_connect_is_announced_and_a_linking_trial_brings_i
     responder = next(o for o in current["outcomes"] if o["id"] == "responder")
     assert responder["notPooled"] == []
     assert responder["studyCount"] == 5
+
+
+def test_design_rules_turn_reported_arms_into_data_that_counts_no_patient_twice(
+    tmp_path: Path,
+) -> None:
+    """#16: a multi-arm, a crossover and a cluster trial in one daily update."""
+    store = _store(tmp_path)
+    multi, crossover, cluster = (
+        _record(pmid, date(2026, 11, 20)) for pmid in ("901", "902", "903")
+    )
+    llm = FakeLlm()
+    # Two arms on one Treatment (the Seed pools with and without topicals), an arm on a
+    # drug outside the network, and one shared placebo arm, which is entered once, whole.
+    llm.script[(EXTRACTOR, multi.id)] = _extracted(
+        "MULTI-1",
+        [],
+        outcomes=[
+            _outcome(
+                "responder",
+                [
+                    _arm("placebo", 15, 150),
+                    {**_arm("alfadrug", 30, 100), "arm": "Alfadrug alone"},
+                    {**_arm("alfadrug", 40, 100), "arm": "Alfadrug + TCS"},
+                    _arm("betadrug", 35, 100),
+                    {**_arm("not_in_network", 33, 99), "arm": "Gammadrug"},
+                ],
+            )
+        ],
+    )
+    # 60 patients took both drugs in turn: the all-period counts hold each one twice.
+    llm.script[(EXTRACTOR, crossover.id)] = _extracted(
+        "CROSS-1",
+        [],
+        design={"kind": "crossover", "mean_cluster_size": None, "icc": None},
+        outcomes=[
+            _outcome(
+                "responder",
+                _arms([("placebo", 12, 60), ("alfadrug", 30, 60)]),
+                first_period=_arms([("placebo", 5, 30), ("alfadrug", 14, 30)]),
+            ),
+            _outcome("sae", _arms([("placebo", 2, 60), ("alfadrug", 3, 60)]), paired_estimate=True),
+        ],
+    )
+    # Mean cluster size 21 and the default ICC 0.05: a design effect of 2.
+    llm.script[(EXTRACTOR, cluster.id)] = _extracted(
+        "CLUSTER-1",
+        [("placebo", 20, 200), ("betadrug", 41, 210)],
+        design={"kind": "cluster", "mean_cluster_size": 21, "icc": None},
+    )
+
+    _update(store, date(2026, 12, 3), [multi, crossover, cluster], llm, _retriever())
+
+    state = store.load(LMA)
+    new = {s.label: s for s in state.studies if s.id not in SEED_STUDIES}
+    assert set(new) == {"MULTI-1", "CROSS-1", "CLUSTER-1"}
+
+    def arms(label: str, outcome: str) -> list[tuple[str, int, int]]:
+        return [(a.treatment, a.events, a.total) for a in new[label].outcomes[outcome]]
+
+    assert arms("MULTI-1", "responder") == [
+        ("placebo", 15, 150),
+        ("alfadrug", 70, 200),
+        ("betadrug", 35, 100),
+    ]
+    assert arms("CROSS-1", "responder") == [("placebo", 5, 30), ("alfadrug", 14, 30)]
+    assert arms("CLUSTER-1", "responder") == [("placebo", 10, 100), ("betadrug", 21, 105)]
+    # No patient counted twice: each study analyses at most the participants it randomised.
+    randomised = {"MULTI-1": 550, "CROSS-1": 60, "CLUSTER-1": 410}
+    for label, participants in randomised.items():
+        assert sum(total for _, _, total in arms(label, "responder")) <= participants
+    # What a rule did is kept with the study, through the evidence store.
+    cluster_provenance = new["CLUSTER-1"].extraction
+    assert cluster_provenance is not None
+    assert "design effect 2 (assumed ICC 0.05)" in cluster_provenance.notes["responder"]
+    assert new["CLUSTER-1"].design == "cluster"
+
+    # The crossover's sae has only a paired estimate: included, listed, never pooled, and
+    # not an Escalation (NoIssues fails the test on any issue).
+    assert set(new["CROSS-1"].outcomes) == {"responder"}
+    unusable = new["CROSS-1"].reported_without_data["sae"]
+    assert unusable.reason == "unusable-design"
+    assert "paired" in unusable.detail
+    assert state.escalations == ()
+
+    out = tmp_path / "site"
+    build_site_data(tmp_path / "evidence", out)
+    [analysis] = json.loads((out / "snapshot.json").read_text())["livingMetaAnalyses"]
+    sae = next(o for o in analysis["outcomes"] if o["id"] == "sae")
+    assert [(e["study"]["label"], e["reason"]) for e in sae["notPooled"]] == [
+        ("CROSS-1", "unusable-design")
+    ]

@@ -18,7 +18,7 @@ A website of living network meta-analyses, kept current automatically. See issue
 
 ```sh
 # Python (needs uv)
-uv sync                  # add --extra pdf for Docling (open-access PDFs, ADR-0013)
+uv sync                  # add --extra pdf for Docling (open-access PDFs, ADR-0014)
 uv run pytest            # tests
 uv run mypy              # type check
 uv run lint-imports      # module boundaries
@@ -52,3 +52,7 @@ Each screening decision records the pipeline version (`meta_project.screening.PI
 After changing `schema/snapshot.schema.json`, run `npm run generate:types` in `site/` and commit the result. The site build fails while the generated types are out of date.
 
 The `netmeta` reference outputs in `tests/fixtures/netmeta/` are regenerated from the repository root with `Rscript tests/fixtures/netmeta/full-nma.R` (BMJ 2024 migraine network and small edge cases) and `Rscript tests/fixtures/netmeta/skeleton.R`. They need R with `netmeta` 3.7-0 and `jsonlite`; R is never a runtime or CI dependency.
+
+The `gemtc` reference outputs in `tests/fixtures/gemtc/` are regenerated with `Rscript tests/fixtures/gemtc/smoking.R` (gemtc's smoking cessation network, long chains so gemtc's own Monte Carlo error is negligible). They need R with `gemtc` 1.1-2, JAGS and `jsonlite`.
+
+The Bayesian engine (`stats`, `BayesianModel`) samples gemtc's model with NumPyro's NUTS sampler. A Bayesian Living Meta-analysis sets `framework: bayesian` and a fixed `model.random_seed` in its `living-meta-analysis.yaml`, so every re-run gives identical output. A run whose R-hat or effective sample size misses the spec's thresholds is repeated with more draws, and fails with `NotConvergedError` if it still falls short; it never produces estimates.

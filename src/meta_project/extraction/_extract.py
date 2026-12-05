@@ -1,23 +1,39 @@
 """One eligible record's source text -> one Included Study, with its provenance, and a new
-Treatment for each eligible drug not yet in the network."""
+Treatment for each eligible drug not yet in the network. The design rules (ADR-0006) turn
+the arms the study reports into the arms it is analysed with."""
 
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
 from typing import Any
 
 from meta_project.evidence import (
+    STUDY_DESIGNS,
     ArmCount,
     ExtractionProvenance,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
+    OutcomeMismatch,
     ReportedWithoutData,
     ScreenedRecord,
     Treatment,
     treatment_name_key,
 )
+from meta_project.evidence import StudyDesign as DesignKind
 from meta_project.extraction import _prompts
+from meta_project.extraction._design_rules import (
+    DEFAULT_WITHIN_PARTICIPANT_ICC,
+    ClusterDesign,
+    CrossoverDesign,
+    ParallelDesign,
+    ReportedArm,
+    ReportedOutcome,
+    StudyDesign,
+    WithinParticipantDesign,
+    apply_design_rules,
+    describe,
+)
 from meta_project.llm import LlmClient, LlmError, LlmRequest
 from meta_project.retrieval import SourceText
 
@@ -45,6 +61,9 @@ class Extraction:
     use. The caller adds them to the network with the study (ADR-0012)."""
     unmapped_arms: tuple[str, ...]
     """Arms on drugs that don't meet the eligibility rule, as the source names them."""
+    mismatches: tuple[OutcomeMismatch, ...] = ()
+    """Data the source may define differently from the Outcome it is closest to. It is
+    not in `study`: only the Maintainer can say where it goes (an Escalation, #17)."""
 
 
 def extract(
@@ -54,14 +73,16 @@ def extract(
     llm: LlmClient,
     today: date,
 ) -> Extraction:
-    """Extract `record`'s arm-level data from `source`.
+    """Extract `record`'s arm-level data from `source`, then apply the design rules.
 
-    The study enters only the Outcomes with at least two usable arms. Outcomes the source
+    The study enters only the Outcomes with at least two analysable arms; one its design
+    makes unusable is recorded as reported without data, with the reason. Outcomes the source
     reports without usable numbers are recorded as "reported, data not extractable". An
     arm on an eligible drug new to the network gets a new Treatment, named by the model at
     the network's level of detail; one whose name matches a Treatment already there maps
-    to it. Raises `LlmError` when the model declines or gives no usable answer, so nothing
-    is included from it.
+    to it. Data the model flags as defined differently from its Outcome is kept apart, on
+    the Network's own Treatments only. Raises `LlmError` when the model declines or gives
+    no usable answer, so nothing is included from it.
     """
     version = PIPELINE_VERSION
     reply = llm.complete_json(
@@ -78,16 +99,22 @@ def extract(
     raw_outcomes = data.get("outcomes")
     if not isinstance(raw_outcomes, list):
         raise LlmError(f"{record.id}: the extraction has no list of outcomes")
+    kind, design = _design(data.get("design"), record.id)
     treatments = _TreatmentMap(definition.treatments)
-    outcomes: dict[str, tuple[ArmCount, ...]] = {}
+    reported: dict[str, ReportedOutcome] = {}
     unusable: dict[str, ReportedWithoutData] = {}
     for outcome in definition.outcomes:  # definition order, the first answer for each
         raw = next((o for o in raw_outcomes if _get(o, "outcome") == outcome.id), None)
-        arms = None if raw is None else _arm_counts(_get(raw, "arms"), treatments)
-        if isinstance(arms, ReportedWithoutData):
-            unusable[outcome.id] = arms
-        elif arms is not None:
-            outcomes[outcome.id] = arms
+        parsed = None if raw is None else _reported_outcome(raw, treatments)
+        if isinstance(parsed, ReportedWithoutData):
+            unusable[outcome.id] = parsed
+        elif parsed is not None:
+            reported[outcome.id] = parsed
+    applied = apply_design_rules(design, reported)
+    outcomes = {o: arms for o, arms in applied.outcomes.items() if len(arms) >= 2}
+    unusable |= {
+        o: ReportedWithoutData("unusable-design", reason) for o, reason in applied.unusable.items()
+    }
     label = data.get("study_label")
     unmapped = data.get("unmapped_arms")
     return Extraction(
@@ -103,6 +130,7 @@ def extract(
             doi=record.doi,
             registry_ids=record.registry_ids,
             report="registry_result" if record.kind == "registry_result" else "journal_publication",
+            design=kind,
             extraction=ExtractionProvenance(
                 record=record.id,
                 source_kind=source.kind,
@@ -110,11 +138,61 @@ def extract(
                 extracted_on=today,
                 pipeline_version=version.label,
                 model=reply.model,
+                notes={
+                    o: _sentence("; ".join(describe(a) for a in adjustments))
+                    for o, adjustments in applied.adjustments.items()
+                    if o in outcomes
+                },
             ),
         ),
         new_treatments=treatments.used_new(outcomes),
         unmapped_arms=tuple(str(a) for a in unmapped) if isinstance(unmapped, list) else (),
+        mismatches=_mismatches(
+            data.get("outcome_mismatches"), definition, design, {*outcomes, *unusable}
+        ),
     )
+
+
+def _mismatches(
+    raw: object,
+    definition: LivingMetaAnalysisDefinition,
+    design: StudyDesign,
+    reported: Collection[str],
+) -> tuple[OutcomeMismatch, ...]:
+    """The flagged data, one per Outcome, on Treatments already in the network and after
+    the design rules, as it would be pooled. An Outcome the source already reports as
+    defined keeps that, and its flag is dropped; so is flagged data that could not be
+    pooled anyway."""
+    outcome_ids = {o.id for o in definition.outcomes}
+    existing = {t.id for t in definition.treatments}
+    found: dict[str, OutcomeMismatch] = {}
+    for item in raw if isinstance(raw, list) else ():
+        outcome, reported_as, why = (_get(item, k) for k in ("outcome", "reported_as", "why"))
+        if outcome not in outcome_ids or outcome in reported or outcome in found:
+            continue
+        if not (isinstance(reported_as, str) and isinstance(why, str)):
+            continue
+        raw_arms = _get(item, "arms")
+        in_network = (
+            [a for a in raw_arms if _get(a, "treatment") in existing]
+            if isinstance(raw_arms, list)
+            else []
+        )
+        arms = _reported_arms(in_network, _TreatmentMap(definition.treatments))
+        if arms is None or isinstance(arms, ReportedWithoutData):
+            continue
+        flagged = ReportedOutcome(
+            arms=arms,
+            first_period_arms=None,
+            paired_estimate=False,
+            cluster_adjusted_estimate=False,
+        )
+        pooled = apply_design_rules(design, {str(outcome): flagged}).outcomes.get(str(outcome), ())
+        if len(pooled) >= 2:
+            found[str(outcome)] = OutcomeMismatch(
+                str(outcome), reported_as.strip(), why.strip(), pooled
+            )
+    return tuple(found.values())
 
 
 class _TreatmentMap:
@@ -175,30 +253,89 @@ def _without_numbers(
 _NO_DETAIL = "The source reports it without numbers that can be used."
 
 
-def _arm_counts(
-    raw_arms: object, treatments: _TreatmentMap
-) -> tuple[ArmCount, ...] | ReportedWithoutData | None:
-    """The analysable arms of one Outcome; "data not extractable" when the numbers given
-    can't be used; None when fewer than two arms are in the network (no comparison).
+def _design(raw: object, record_id: str) -> tuple[DesignKind, StudyDesign]:
+    """The study's design, or `LlmError`: without it no design rule can be applied.
 
-    Arms outside the network are dropped. Two arms on the same Treatment, or a count that
-    is impossible, make the data unusable rather than guessing; the design rules (#16)
-    will combine arms properly.
-    """
-    if not isinstance(raw_arms, Sequence):
+    A cluster size or ICC outside its range (an ICC of 5 meant as 5%) counts as not
+    reported, so the rule falls back as it would for a trial that left it out."""
+    kind = _get(raw, "kind")
+    match kind:
+        case "parallel":
+            return kind, ParallelDesign()
+        case "crossover":
+            return kind, CrossoverDesign()
+        case "within-participant":
+            return kind, WithinParticipantDesign(icc=DEFAULT_WITHIN_PARTICIPANT_ICC)
+        case "cluster":
+            size = _number(_get(raw, "mean_cluster_size"))
+            icc = _number(_get(raw, "icc"))
+            return kind, ClusterDesign(
+                mean_cluster_size=size if size is not None and size >= 1 else None,
+                icc=icc if icc is not None and 0 <= icc <= 1 else None,
+            )
+    raise LlmError(
+        f"{record_id}: the extraction gives no known design ({kind!r}, not one of "
+        f"{', '.join(STUDY_DESIGNS)})"
+    )
+
+
+def _reported_outcome(
+    raw: object, treatments: _TreatmentMap
+) -> ReportedOutcome | ReportedWithoutData | None:
+    """One Outcome as the source reports it; "data not extractable" when its numbers
+    can't be used; None when it has no list of arms."""
+    arms = _reported_arms(_get(raw, "arms"), treatments)
+    if arms is None or isinstance(arms, ReportedWithoutData):
+        return arms
+    first_period = _get(raw, "first_period_arms")
+    first_period_arms = None if first_period is None else _reported_arms(first_period, treatments)
+    if isinstance(first_period_arms, ReportedWithoutData):
+        return first_period_arms
+    return ReportedOutcome(
+        arms=arms,
+        first_period_arms=first_period_arms,
+        paired_estimate=_get(raw, "paired_estimate") is True,
+        cluster_adjusted_estimate=_get(raw, "cluster_adjusted_estimate") is True,
+    )
+
+
+def _reported_arms(
+    raw_arms: object, treatments: _TreatmentMap
+) -> tuple[ReportedArm, ...] | ReportedWithoutData | None:
+    """Every arm as reported, in the network or not (the design rules combine and drop
+    them); "data not extractable" when a count in the network is impossible, rather than
+    guessing. An arm outside the network is never analysed, so its counts cost nothing."""
+    if not isinstance(raw_arms, Sequence) or isinstance(raw_arms, str):
         return None
-    arms: list[ArmCount] = []
+    arms: list[ReportedArm] = []
     for raw in raw_arms:
         treatment = treatments.resolve(_get(raw, "treatment"), _get(raw, "new_treatment_name"))
         events, total = _get(raw, "events"), _get(raw, "total")
-        if treatment is None:
-            continue
-        if not (isinstance(events, int) and isinstance(total, int) and 0 <= events <= total):
-            return _UNUSABLE_NUMBERS
-        if total == 0 or any(arm.treatment == treatment for arm in arms):
-            return _UNUSABLE_NUMBERS
-        arms.append(ArmCount(treatment=str(treatment), events=events, total=total))
-    return tuple(arms) if len(arms) >= 2 else None
+        try:
+            if not (isinstance(events, int) and isinstance(total, int)) or total <= 0:
+                raise ValueError("counts are not whole numbers of participants")
+            arms.append(
+                ReportedArm(_arm_label(raw, treatment), treatment, events=events, total=total)
+            )
+        except ValueError:
+            if treatment is not None:
+                return _UNUSABLE_NUMBERS
+    return tuple(arms)
+
+
+def _arm_label(raw: object, treatment: str | None) -> str:
+    for name in (_get(raw, "arm"), treatment):
+        if isinstance(name, str) and name.strip():
+            return name.strip()
+    return "unnamed arm"
+
+
+def _number(value: object) -> float | None:
+    return float(value) if isinstance(value, int | float) and not isinstance(value, bool) else None
+
+
+def _sentence(text: str) -> str:
+    return f"{text[:1].upper()}{text[1:]}."
 
 
 _UNUSABLE_NUMBERS = ReportedWithoutData(
