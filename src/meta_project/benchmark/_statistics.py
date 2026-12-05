@@ -4,14 +4,13 @@ A suite is one reference program (R `netmeta`, R `gemtc`, Stata REML) and the en
 must match it. Each fixture is fitted with our engine, every quantity the reference
 reports is compared, and the largest difference is scored against the spec's tolerance.
 An engine still being built is a `PendingSuite` naming its ticket, so the report shows
-the gap instead of hiding it; the ticket swaps in a real suite. (All three engines exist
-now; `PendingSuite` stays for the next reference the spec adds.)
+the gap instead of hiding it; the ticket swaps in a real suite.
 """
 
 import json
 import math
 from collections.abc import Callable, Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal, Protocol
 
@@ -36,11 +35,13 @@ SUCRA_TOLERANCE = 0.03
 NODE_SPLIT_MEDIAN_TOLERANCE = 2 * BAYESIAN_TOLERANCE
 NODE_SPLIT_BOUND_TOLERANCE = 3 * BAYESIAN_TOLERANCE
 NODE_SPLIT_P_TOLERANCE = 0.05
-"""Node-split posteriors are wider than the network's and their p-values are tail
-probabilities of separate MCMC runs, so they get the looser checks of `test_stats_bayesian`
-(the spec sets no tolerance for them)."""
-GEMTC_SEED = 20261203
-"""The sampler seed, as in `test_stats_bayesian`, so a run is reproducible."""
+"""Node-split posteriors come from separate, wider models than the network's, and their
+p-values are tail probabilities of separate MCMC runs, so they get the looser checks of
+`test_stats_bayesian`. What decides an Escalation, whether p < 0.05, must agree exactly."""
+INCONSISTENCY_P = 0.05
+"""Spec #1: node-splitting p < 0.05 holds the update."""
+GEMTC_RANDOM_SEED = 20261203
+"""The sampler's `random_seed`, as in `test_stats_bayesian`, so a run is reproducible."""
 
 
 @dataclass(frozen=True)
@@ -177,11 +178,14 @@ class StataRemlSuite:
 @dataclass(frozen=True)
 class GemtcSuite:
     """The Bayesian engine against R `gemtc` fixtures made by `tests/fixtures/gemtc/*.R`,
-    with common and random effects. The reference outcome is better when higher."""
+    with common and random effects. The posterior medians and 95% CrI of the effects, τ's
+    median (the engine reports no CrI for τ), SUCRA and node-splits are compared; gemtc's
+    posterior SDs, PSRF and om.scale are not results the site reports."""
 
     fixtures_dir: Path
     fixtures: tuple[str, ...] = ("smoking",)
-    random_seed: int = GEMTC_SEED
+    random_seed: int = GEMTC_RANDOM_SEED
+    sampler: stats.SamplerSettings = field(default_factory=stats.SamplerSettings)
 
     def run(self) -> SuiteResult:
         cases, versions = [], set()
@@ -190,10 +194,15 @@ class GemtcSuite:
                 (self.fixtures_dir / f"{name}.json").read_text(encoding="utf-8")
             )
             versions.add(str(reference["source"]))
-            network = _network({**reference, "better": "higher"})
+            better = reference["settings"]["preferred_direction"]
+            network = _network({**reference, "better": better})
             for effects in ("common", "random"):
-                model = stats.BayesianModel(effects=effects, random_seed=self.random_seed)
-                checks = _gemtc_checks(reference[effects], stats.fit(network, model))
+                model = stats.BayesianModel(effects, self.random_seed, self.sampler)
+                try:
+                    checks = _gemtc_checks(reference[effects], stats.fit(network, model))
+                except stats.NotConvergedError as failure:
+                    # No estimates from a run that didn't converge (spec #1): a failed case.
+                    checks = (Check(f"convergence: {failure}", 1, math.inf, 0.0),)
                 cases.append(CaseResult(f"{name} ({effects} effects)", checks))
         return SuiteResult(
             reference="R gemtc",
@@ -318,7 +327,8 @@ def _gemtc_checks(reference: Mapping[str, Any], fit: stats.NetworkFit) -> tuple[
     for want in reference["effects"]:
         effect, error = ours.get(want["treatment"]), mcse.get(want["treatment"])
         if effect is None or error is None:
-            return (Check("posterior medians and 95% CrI vs reference", 1, math.inf, 0.0),)
+            effects.append((math.inf, BAYESIAN_TOLERANCE))  # missing: a failure
+            continue
         effects += [
             (abs(value - float(theirs)), max(BAYESIAN_TOLERANCE, 2 * se))
             for value, theirs, se in (
@@ -327,8 +337,8 @@ def _gemtc_checks(reference: Mapping[str, Any], fit: stats.NetworkFit) -> tuple[
                 (effect.upper, want["upper"], error.upper),
             )
         ]
-    if len(ours) != len(reference["effects"]):
-        effects.append((math.inf, BAYESIAN_TOLERANCE))
+    if set(ours) - {e["treatment"] for e in reference["effects"]}:
+        effects.append((math.inf, BAYESIAN_TOLERANCE))  # extra: a failure
     tau = float(reference["sd"]["median"]) if "sd" in reference else 0.0
     return (
         _worst("posterior medians and 95% CrI vs reference", effects),
@@ -364,6 +374,7 @@ def _gemtc_node_splits(
     median_values: Values = {k: (d[0], i[0]) for k, (d, i) in oriented.items()}
     bound_values: Values = {k: (*d[1:], *i[1:]) for k, (d, i) in oriented.items()}
     p_values: Values = {key: (p,) for key, (*_, p) in ours.items()}
+    theirs_p = {k: float(s["p_value"]) for k, s in theirs.items()}
     return (
         _compare(
             "node-split medians",
@@ -385,9 +396,16 @@ def _gemtc_node_splits(
         _compare(
             "node-split p-values",
             p_values,
-            {k: (float(s["p_value"]),) for k, s in theirs.items()},
+            {k: (p,) for k, p in theirs_p.items()},
             _absolute_difference,
             NODE_SPLIT_P_TOLERANCE,
+        ),
+        _compare(
+            "node-split verdicts (p < 0.05)",
+            {k: (float(p < INCONSISTENCY_P),) for k, (p,) in p_values.items()},
+            {k: (float(p < INCONSISTENCY_P),) for k, p in theirs_p.items()},
+            _absolute_difference,
+            0.0,
         ),
     )
 

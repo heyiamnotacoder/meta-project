@@ -216,7 +216,7 @@ def test_the_report_names_its_pipeline_version_and_reaches_the_benchmark_page(
     # and a pending one stand in, to reach the page and the schema.
     suites = (
         NetmetaSuite(REPO / "tests" / "fixtures" / "netmeta", fixtures=("edge-cases",)),
-        PendingSuite("R gemtc", "Bayesian engine (gemtc-style)", awaiting="#8"),
+        PendingSuite("A future reference", "An engine still being built", awaiting="#999"),
     )
     run = run_benchmark(
         ScriptedLlm(), ran_on=date(2026, 12, 3), code_version="abc1234", suites=suites
@@ -244,6 +244,6 @@ def test_the_report_names_its_pipeline_version_and_reaches_the_benchmark_page(
     assert {r["rule"] for r in report["ruleCoverage"]} == set(DECISION_RULES)
     assert [(s["reference"], s["status"]) for s in report["statistics"]] == [
         ("R netmeta", "ran"),
-        ("R gemtc", "pending"),
+        ("A future reference", "pending"),
     ]
     assert report["statistics"][0]["passed"]

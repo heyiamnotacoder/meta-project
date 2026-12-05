@@ -6,7 +6,8 @@ import json
 import shutil
 from pathlib import Path
 
-from meta_project.benchmark import NetmetaSuite, run_statistics
+from meta_project.benchmark import GemtcSuite, NetmetaSuite, run_statistics
+from meta_project.stats import SamplerSettings
 
 NETMETA_FIXTURES = Path(__file__).parent / "fixtures" / "netmeta"
 
@@ -42,6 +43,7 @@ def test_each_engine_is_scored_against_every_reference_fixture() -> None:
             "node-split medians",
             "node-split 95% CrI",
             "node-split p-values",
+            "node-split verdicts (p < 0.05)",
         }
     assert netmeta.passed and stata.passed and gemtc.passed, (netmeta, stata, gemtc)
 
@@ -61,3 +63,15 @@ def test_an_estimate_outside_tolerance_is_scored_as_a_failure(tmp_path: Path) ->
     assert league.max_difference > league.tolerance
     assert not random.passed
     assert common.passed
+
+
+def test_a_bayesian_run_that_does_not_converge_is_a_failed_case_not_a_crash() -> None:
+    too_short = SamplerSettings(chains=2, warmup=10, draws=20, max_draws=40)
+
+    result = GemtcSuite(Path(__file__).parent / "fixtures" / "gemtc", sampler=too_short).run()
+
+    random = next(case for case in result.cases if case.name == "smoking (random effects)")
+    [check] = random.checks
+    assert check.quantity.startswith("convergence: ")
+    assert not random.passed
+    assert not result.passed
