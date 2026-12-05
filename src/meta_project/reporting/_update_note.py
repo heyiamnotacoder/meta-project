@@ -38,7 +38,6 @@ from meta_project.reporting._review import (
     TopRankFlip,
     UpdateReview,
 )
-from meta_project.stats import LogInterval
 
 PROMPT_SET = "update-note-4"
 EFFORT: Effort = "medium"
@@ -335,11 +334,13 @@ def _flip(
     outcome = outcomes[flip.outcome_id]
     match flip:
         case EffectFlip():
+            before, after = (
+                Interval.shown(outcome.effect_measure, i) for i in (flip.before, flip.after)
+            )
             return (
                 f"{FLIP}: {outcome.name}, {names[flip.treatment]} vs {names[flip.versus]}: "
                 f"{FLIP_RULES[flip.rule]}, {outcome.effect_measure} "
-                f"{_interval(_ratio(flip.before), interval)} before, "
-                f"{_interval(_ratio(flip.after), interval)} after."
+                f"{_interval(before, interval)} before, {_interval(after, interval)} after."
             )
         case TopRankFlip():
             return (
@@ -348,10 +349,6 @@ def _flip(
             )
         case unknown:
             assert_never(unknown)
-
-
-def _ratio(log: LogInterval) -> Interval:
-    return Interval.from_log(log.log_estimate, log.lower, log.upper)
 
 
 def _interval(value: Interval | None, kind: str) -> str:

@@ -7,17 +7,17 @@ from numpy.typing import NDArray
 from numpyro.diagnostics import effective_sample_size
 from scipy.stats import beta
 
-from meta_project.stats._types import Direction, LogInterval
+from meta_project.stats._types import Direction, Interval
 
 QUANTILES = (0.025, 0.5, 0.975)
 # One standard error either side of the estimate, as for a normal distribution.
 _ONE_SE = (0.15865525393145707, 0.8413447460685429)
 
 
-def interval(draws: NDArray[np.float64]) -> LogInterval:
+def interval(draws: NDArray[np.float64]) -> Interval:
     """Posterior median and 95% equal-tailed CrI (R's default quantile type, as gemtc)."""
     lower, median, upper = np.quantile(draws, QUANTILES)
-    return LogInterval(log_estimate=float(median), lower=float(lower), upper=float(upper))
+    return Interval(estimate=float(median), lower=float(lower), upper=float(upper))
 
 
 def quantile_mcse(draws: NDArray[np.float64], probability: float) -> float:

@@ -17,7 +17,7 @@ from typing import Any
 import jsonschema
 
 from meta_project import extraction, reporting, screening
-from meta_project.evidence import EvidenceStore, ScreenedRecord
+from meta_project.evidence import ArmCount, EvidenceStore, ScreenedRecord
 from meta_project.issues import Issue, IssueComment, IssueRef
 from meta_project.llm import LlmReply, LlmRequest
 from meta_project.pipeline import build_site_data, daily_run
@@ -317,10 +317,10 @@ def test_an_eligible_record_is_included_refitted_and_published_as_a_dated_versio
     [study] = [s for s in state.studies if s.id not in SEED_STUDIES]
     assert study.label == "ALFA-3"
     assert set(study.outcomes) == {"responder"}
-    assert [(a.treatment, a.events, a.total) for a in study.outcomes["responder"]] == [
-        ("placebo", 20, 150),
-        ("alfadrug", 45, 150),
-    ]
+    assert study.outcomes["responder"] == (
+        ArmCount("placebo", 20, 150),
+        ArmCount("alfadrug", 45, 150),
+    )
     assert (study.pmid, study.doi, study.registry_ids) == ("501", "10.1000/501", ("NCT00000501",))
     provenance = study.extraction
     assert provenance is not None
@@ -716,7 +716,9 @@ def test_design_rules_turn_reported_arms_into_data_that_counts_no_patient_twice(
     assert set(new) == {"MULTI-1", "CROSS-1", "CLUSTER-1"}
 
     def arms(label: str, outcome: str) -> list[tuple[str, int, int]]:
-        return [(a.treatment, a.events, a.total) for a in new[label].outcomes[outcome]]
+        data = new[label].outcomes[outcome]
+        assert all(isinstance(a, ArmCount) for a in data)
+        return [(a.treatment, a.events, a.total) for a in data if isinstance(a, ArmCount)]
 
     assert arms("MULTI-1", "responder") == [
         ("placebo", 15, 150),
