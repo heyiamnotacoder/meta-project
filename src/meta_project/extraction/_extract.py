@@ -3,7 +3,7 @@ Treatment for each eligible drug not yet in the network. The design rules (ADR-0
 the arms the study reports into the arms it is analysed with."""
 
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
 from typing import Any, cast
@@ -16,6 +16,7 @@ from meta_project.evidence import (
     ExtractionProvenance,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
+    OutcomeMismatch,
     ReportedWithoutData,
     RoB2Judgement,
     RoB2Level,
@@ -64,6 +65,9 @@ class Extraction:
     use. The caller adds them to the network with the study (ADR-0012)."""
     unmapped_arms: tuple[str, ...]
     """Arms on drugs that don't meet the eligibility rule, as the source names them."""
+    mismatches: tuple[OutcomeMismatch, ...] = ()
+    """Data the source may define differently from the Outcome it is closest to. It is
+    not in `study`: only the Maintainer can say where it goes (an Escalation, #17)."""
 
 
 def extract(
@@ -80,8 +84,9 @@ def extract(
     reports without usable numbers are recorded as "reported, data not extractable". An
     arm on an eligible drug new to the network gets a new Treatment, named by the model at
     the network's level of detail; one whose name matches a Treatment already there maps
-    to it. Raises `LlmError` when the model declines or gives no usable answer, so nothing
-    is included from it.
+    to it. Data the model flags as defined differently from its Outcome is kept apart, on
+    the Network's own Treatments only. Raises `LlmError` when the model declines or gives
+    no usable answer, so nothing is included from it.
     """
     version = PIPELINE_VERSION
     reply = llm.complete_json(
@@ -150,7 +155,52 @@ def extract(
         ),
         new_treatments=treatments.used_new(outcomes),
         unmapped_arms=tuple(str(a) for a in unmapped) if isinstance(unmapped, list) else (),
+        mismatches=_mismatches(
+            data.get("outcome_mismatches"), definition, design, {*outcomes, *unusable}
+        ),
     )
+
+
+def _mismatches(
+    raw: object,
+    definition: LivingMetaAnalysisDefinition,
+    design: StudyDesign,
+    reported: Collection[str],
+) -> tuple[OutcomeMismatch, ...]:
+    """The flagged data, one per Outcome, on Treatments already in the network and after
+    the design rules, as it would be pooled. An Outcome the source already reports as
+    defined keeps that, and its flag is dropped; so is flagged data that could not be
+    pooled anyway."""
+    outcome_ids = {o.id for o in definition.outcomes}
+    existing = {t.id for t in definition.treatments}
+    found: dict[str, OutcomeMismatch] = {}
+    for item in raw if isinstance(raw, list) else ():
+        outcome, reported_as, why = (_get(item, k) for k in ("outcome", "reported_as", "why"))
+        if outcome not in outcome_ids or outcome in reported or outcome in found:
+            continue
+        if not (isinstance(reported_as, str) and isinstance(why, str)):
+            continue
+        raw_arms = _get(item, "arms")
+        in_network = (
+            [a for a in raw_arms if _get(a, "treatment") in existing]
+            if isinstance(raw_arms, list)
+            else []
+        )
+        arms = _reported_arms(in_network, _TreatmentMap(definition.treatments))
+        if arms is None or isinstance(arms, ReportedWithoutData):
+            continue
+        flagged = ReportedOutcome(
+            arms=arms,
+            first_period_arms=None,
+            paired_estimate=False,
+            cluster_adjusted_estimate=False,
+        )
+        pooled = apply_design_rules(design, {str(outcome): flagged}).outcomes.get(str(outcome), ())
+        if len(pooled) >= 2:
+            found[str(outcome)] = OutcomeMismatch(
+                str(outcome), reported_as.strip(), why.strip(), pooled
+            )
+    return tuple(found.values())
 
 
 class _TreatmentMap:

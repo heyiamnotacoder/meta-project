@@ -20,14 +20,20 @@ from meta_project.benchmark._back_test_set import (
 from meta_project.benchmark._catalogue import DUMMY_STUDIES
 from meta_project.benchmark._cli import main
 from meta_project.benchmark._dummy_studies import (
+    DummySource,
     DummyStudy,
     DummyStudyResult,
+    run_dummy_studies,
+)
+from meta_project.benchmark._expectations import (
+    AnalysedWithArms,
+    DummyStudyRun,
     ExcludedByRule,
     Expectation,
     HeldForHuman,
+    ListedNotPooled,
     Observation,
     ScreenedAs,
-    run_dummy_studies,
 )
 from meta_project.benchmark._report import (
     BENCHMARK_FILE,
@@ -74,6 +80,7 @@ __all__ = [
     "DUMMY_STUDIES",
     "RULES",
     "Agreement",
+    "AnalysedWithArms",
     "BackTestResult",
     "BackTestSet",
     "BenchmarkError",
@@ -81,11 +88,14 @@ __all__ = [
     "BenchmarkSchemaError",
     "DecisionRule",
     "Disagreement",
+    "DummySource",
     "DummyStudy",
     "DummyStudyResult",
+    "DummyStudyRun",
     "ExcludedByRule",
     "Expectation",
     "HeldForHuman",
+    "ListedNotPooled",
     "NetmetaSuite",
     "Observation",
     "PendingSuite",

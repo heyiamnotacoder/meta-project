@@ -173,6 +173,7 @@ def _extracted(
         "reported_without_numbers": [
             {"outcome": o, "why": why} for o, why in (reported_without_numbers or {}).items()
         ],
+        "outcome_mismatches": [],
         "unmapped_arms": [],
     }
 
