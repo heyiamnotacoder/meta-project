@@ -22,6 +22,7 @@ from meta_project import escalations
 from meta_project.evidence import (
     ArmCount,
     ArmMean,
+    ContrastData,
     EvidenceStore,
     IncludedStudy,
     Resolution,
@@ -180,6 +181,7 @@ def _extract(
 
 def _means(study: IncludedStudy, outcome: str) -> list[ArmMean]:
     arms = study.outcomes[outcome]
+    assert not isinstance(arms, ContrastData)
     assert all(isinstance(a, ArmMean) for a in arms)
     return [a for a in arms if isinstance(a, ArmMean)]
 
@@ -208,7 +210,9 @@ def test_a_continuous_outcome_enters_with_mean_sd_and_n_beside_a_binary_one(
         ArmMean("vehicle", -1.2, 2.5, 98),
         ArmMean("cream", -3.4, 2.7, 101),
     )
-    assert all(isinstance(a, ArmCount) for a in study.outcomes["clear"])
+    clear = study.outcomes["clear"]
+    assert not isinstance(clear, ContrastData)
+    assert all(isinstance(a, ArmCount) for a in clear)
     assert set(study.rob2) == {"clear", "itch"}
     assert study.extraction is not None and "itch" not in study.extraction.notes
 

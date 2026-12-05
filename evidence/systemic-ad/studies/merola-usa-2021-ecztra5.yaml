@@ -1,0 +1,106 @@
+id: merola-usa-2021-ecztra5
+label: Merola USA 2021 (ECZTRA5)
+pmid: '33744356'
+registry_ids:
+- NCT03562377
+design: parallel
+outcomes:
+  easi-75:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 52
+    total: 106
+  - treatment: placebo
+    events: 39
+    total: 108
+  easi-90:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 33
+    total: 106
+  - treatment: placebo
+    events: 21
+    total: 108
+  iga-success:
+  - treatment: placebo
+    events: 21
+    total: 108
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 33
+    total: 106
+  serious-adverse-events:
+  - treatment: placebo
+    events: 1
+    total: 107
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 2
+    total: 107
+  withdrawals-adverse-events:
+  - treatment: placebo
+    events: 3
+    total: 107
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 2
+    total: 107
+sources:
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1659
+    - 1660
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1661
+    - 1662
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1735
+    - 1736
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 822
+    - 825
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 823
+    - 824
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: '"Interactive Response Technology was used to generate and control randomization
+      and stratification factors"'
+    allocation_concealment: '"Interactive Response Technology was used to generate and control randomization
+      and stratification factors"'
+    blinding_of_participants_and_personnel: 'Protocol: "This is a double-blinded trial in which tralokinumab
+      and placebo are visually distinct from each other. Neither the subject nor any of the investigator
+      or LEO staff who are involved in the treatment or clinical evaluation and monitoring of the subjects
+      will be aware of the treatment received. The packaging and labelling of the IMPs will contain no
+      evidence of their identity. Since tralokinumab and placebo are visually distinct and not matched
+      for viscosity, IMP (tralokinumab/placebo) will be handled and administered by a qualified, unblinded
+      HCP at the site who will not be involved in the management of trial subjects and who will not perform
+      any of the assessments."'
+    blinding_of_outcome_assessment: 'Protocol: "This is a double-blinded trial in which tralokinumab and
+      placebo are visually distinct from each other. Neither the subject nor any of the investigator or
+      LEO staff who are involved in the treatment or clinical evaluation and monitoring of the subjects
+      will be aware of the treatment received. The packaging and labelling of the IMPs will contain no
+      evidence of their identity. Since tralokinumab and placebo are visually distinct and not matched
+      for viscosity, IMP (tralokinumab/placebo) will be handled and administered by a qualified, unblinded
+      HCP at the site who will not be involved in the management of trial subjects and who will not perform
+      any of the assessments."'
+    incomplete_outcome_data: Low dropouts; non-responder analysis
+    selective_reporting: Prescpecified outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 62
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 152'

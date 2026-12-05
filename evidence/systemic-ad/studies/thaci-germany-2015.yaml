@@ -1,0 +1,212 @@
+id: thaci-germany-2015
+label: Thaci Germany 2015
+pmid: '26454361'
+registry_ids:
+- NCT01859988
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: dupilumab-400mg-100mg-q4w
+    events: 29
+    total: 65
+  - treatment: dupilumab-400mg-200mg-q2w
+    events: 38
+    total: 61
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 50
+    total: 64
+  - treatment: dupilumab-600mg-300mg-q4w
+    events: 46
+    total: 65
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 52
+    total: 63
+  - treatment: placebo
+    events: 18
+    total: 61
+  easi-75:
+  - treatment: dupilumab-400mg-100mg-q4w
+    events: 19
+    total: 65
+  - treatment: dupilumab-400mg-200mg-q2w
+    events: 34
+    total: 61
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 34
+    total: 64
+  - treatment: dupilumab-600mg-300mg-q4w
+    events: 32
+    total: 65
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 38
+    total: 63
+  - treatment: placebo
+    events: 7
+    total: 61
+  easi-90:
+  - treatment: dupilumab-400mg-100mg-q4w
+    events: 10
+    total: 65
+  - treatment: dupilumab-400mg-200mg-q2w
+    events: 19
+    total: 61
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 19
+    total: 64
+  - treatment: dupilumab-600mg-300mg-q4w
+    events: 19
+    total: 65
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 23
+    total: 63
+  - treatment: placebo
+    events: 2
+    total: 61
+  iga-success:
+  - treatment: dupilumab-400mg-100mg-q4w
+    events: 8
+    total: 65
+  - treatment: dupilumab-400mg-200mg-q2w
+    events: 17
+    total: 61
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 19
+    total: 64
+  - treatment: dupilumab-600mg-300mg-q4w
+    events: 14
+    total: 65
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 21
+    total: 63
+  - treatment: placebo
+    events: 1
+    total: 61
+  serious-adverse-events:
+  - treatment: dupilumab-400mg-100mg-q4w
+    events: 7
+    total: 65
+  - treatment: dupilumab-400mg-200mg-q2w
+    events: 3
+    total: 61
+  - treatment: dupilumab-600mg-300mg-q4w
+    events: 3
+    total: 65
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 1
+    total: 63
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 2
+    total: 64
+  - treatment: placebo
+    events: 4
+    total: 61
+  withdrawals-adverse-events:
+  - treatment: dupilumab-400mg-100mg-q4w
+    events: 10
+    total: 65
+  - treatment: dupilumab-400mg-200mg-q2w
+    events: 3
+    total: 61
+  - treatment: dupilumab-600mg-300mg-q4w
+    events: 3
+    total: 65
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 1
+    total: 63
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 4
+    total: 64
+  - treatment: placebo
+    events: 3
+    total: 61
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1514
+    - 1515
+    - 1516
+    - 1517
+    - 1518
+    - 1519
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1520
+    - 1521
+    - 1522
+    - 1523
+    - 1524
+    - 1525
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1526
+    - 1527
+    - 1528
+    - 1529
+    - 1530
+    - 1531
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1532
+    - 1533
+    - 1534
+    - 1535
+    - 1536
+    - 1537
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 575
+    - 581
+    - 595
+    - 601
+    - 602
+    - 603
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 576
+    - 582
+    - 596
+    - 604
+    - 605
+    - 606
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "Randomisation was stratified by disease severity (moderate [IGA=3]
+      vs severe [IGA=4]) and region (Japan vs rest of world). We used a central randomisation scheme,
+      provided by an interactive voice response system to the designated study pharmacist or qualified
+      designee." Comment: sufficiently described in publication'
+    allocation_concealment: 'We used a central randomisation scheme, provided by an interactive voice
+      response system to the designated study pharmacist or qualified designee." Comment: sufficiently
+      described in publication Randomisation was stratified by disease severity (moderate [IGA=3] vs severe
+      [IGA=4]) and region (Japan vs rest of world).'
+    blinding_of_participants_and_personnel: 'Quote: Study patients, principal investigators, study centre
+      personnel, Regeneron and Sanofi personnel, and contract research organisation personnel in regular
+      contact with study centres were masked to treatment assignment during the study, and allocation
+      was concealed." Comment: sufficiently described in publication Drug kits were coded, providing masking
+      to treatment assignment. Patients on regimens given every 2 weeks and every 4 weeks received volume-matched
+      placebo.'
+    blinding_of_outcome_assessment: 'Quote: Study patients, principal investigators, study centre personnel,
+      Regeneron and Sanofi personnel, and contract research organisation personnel in regular contact
+      with study centres were masked to treatment assignment during the study, and allocation was concealed."
+      Comment: sufficiently described in publication'
+    incomplete_outcome_data: 9% drop out, last observation carried forward method for missing data
+    selective_reporting: All outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 48
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 57, 58'

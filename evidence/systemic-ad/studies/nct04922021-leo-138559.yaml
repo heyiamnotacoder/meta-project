@@ -1,0 +1,66 @@
+id: nct04922021-leo-138559
+label: NCT04922021 (LEO 138559)
+registry_ids:
+- NCT04922021
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - treatment: leo138559-450mg-q2w
+    events: 0
+    total: 29
+  - treatment: placebo
+    events: 0
+    total: 29
+  withdrawals-adverse-events:
+  - treatment: leo138559-450mg-q2w
+    events: 2
+    total: 29
+  - treatment: placebo
+    events: 2
+    total: 29
+sources:
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2175
+    - 2176
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2177
+    - 2178
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: high
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Protocol: :"At baseline (Visit 3, Week 0), eligible subjects will be
+      randomised 1:1 to 1 of 2 treatment groups: LEO 138559 or placebo. Randomisation will be stratified
+      by baseline disease severity. One stratum, ‘stratum A’, will be defined as having EASI <21 and the
+      other stratum, ‘stratum B’, will be defined as having EASI ≥21. IRT will be used to control randomisation
+      and stratification factors."'
+    allocation_concealment: 'Protocol: "At baseline (Visit 3, Week 0), eligible subjects will be randomised
+      1:1 to 1 of 2 treatment groups: LEO 138559 or placebo. Randomisation will be stratified by baseline
+      disease severity. One stratum, ‘stratum A’, will be defined as having EASI <21 and the other stratum,
+      ‘stratum B’, will be defined as having EASI ≥21. IRT will be used to control randomisation and stratification
+      factors."'
+    blinding_of_participants_and_personnel: 'Protocol: "LEO 138559 placebo contains the same excipients
+      in the same concentration as LEO 138559, except for the medical ingredient LEO 138559."'
+    blinding_of_outcome_assessment: 'Protocol: "Neither the subject nor any of the investigators or LEO
+      Pharma staff (except unblinded CRAs) who are involved in the clinical evaluation and monitoring
+      of the subjects will be aware of the treatment received. IMP will be prepared, handled, and administered
+      by a qualified, unblinded HCP at the site who will not be involved in the management of trial subjects
+      and who will not perform any of the assessments."'
+    incomplete_outcome_data: High drop out rate 1/2; differential dropout between arms.
+    selective_reporting: Prescpecified outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 94
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 213'

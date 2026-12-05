@@ -1,0 +1,168 @@
+# The systemic atopic dermatitis pilot, rebuilt from its Seed (#10): Drucker et al.,
+# JAMA Dermatol 2024, Supplement 1 (searches to 2023-11-03; CC BY 4.0, so its arm-level
+# data may be shown, with attribution). This is the Seed's main network: adults (and
+# mixed adult/adolescent trials of mostly adults), treated up to 16 weeks. Treatments are
+# the Seed's dose-level nodes found in that network. Each id is the node's code as a slug
+# (Dupilumab_600mg_300mg_q2w -> dupilumab-600mg-300mg-q2w), which is how Seed loading
+# matches the workbook to Treatments; each name is the Seed's own description of the arm
+# (ARMS sheet; the shortest where trials describe it differently). Study files under
+# studies/ were loaded by `meta-project seed-load systemic-ad`.
+# Still to come: the four continuous Outcomes (EASI, POEM, DLQI, PP-NRS, mean
+# differences) once the Bayesian engine fits continuous data (#31), the Seed's own
+# priors, and the Search Strategy (daily updates start at go-live, #23).
+id: systemic-ad
+title: Systemic immunomodulatory treatments for atopic dermatitis
+condition: Moderate-to-severe atopic dermatitis (atopic eczema)
+framework: bayesian
+model:
+  effects: random
+  random_seed: 1000  # the Seed's set.seed(1000); NumPyro's random numbers differ from R's
+eligibility_rule: >
+  Randomised controlled trials of systemic immunomodulatory medications (biologics, JAK
+  inhibitors, conventional immunosuppressants and other systemic immunomodulators), given
+  for 8 weeks or longer, against any comparator including placebo, in adults with
+  moderate-to-severe atopic dermatitis, or in mixed adult and adolescent populations
+  that are mostly adults. Parallel-group trials, and the first randomised period of
+  crossover or re-randomised trials. Excluded: trials in children only, phototherapy,
+  topical treatments, preprints.
+reference_treatment: placebo
+seed:
+  citation: >
+    Drucker AM, Lam M, Prieto-Merino D, et al. Systemic Immunomodulatory Treatments
+    for Atopic Dermatitis: Living Systematic Review and Network Meta-Analysis Update.
+    JAMA Dermatol. 2024;160(9):936-944.
+  doi: 10.1001/jamadermatol.2024.2192
+  pmid: "39018058"
+  data: https://pmc.ncbi.nlm.nih.gov/articles/PMC11255974/
+  last_search: 2023-11-03
+  republish: arm-level
+treatments:
+  - {id: placebo, name: "Placebo"}
+  - {id: asn002-40mg-od, name: "ASN002 40 mg OD"}
+  - {id: asn002-60mg-od, name: "ASN002 60 mg OD"}
+  - {id: asn002-80mg-od, name: "ASN002 80 mg OD"}
+  - {id: abrocitinib-100mg-od, name: "Abroctinib 100 mg PO OD"}
+  - {id: abrocitinib-10mg-od, name: "Abrocitinib 10 mg PO OD"}
+  - {id: abrocitinib-200mg-od, name: "Abrocitinib 200 mg PO OD"}
+  - {id: abrocitinib-30mg-od, name: "Abrocitinib 30 mg PO OD"}
+  - {id: amlitelimab-200mg-100mg-q4w, name: "Amlitelimab 200 mg then 100 mg IV q4w"}
+  - {id: amlitelimab-500mg-250mg-q4w, name: "Amlitelimab 500 mg then 250 mg IV q4w"}
+  - {id: apremilast-30mg-bid, name: "Apremilast 30mg PO BID"}
+  - {id: apremilast-40mg-bid, name: "Apremilast 40 mg PO BID"}
+  - {id: astegolimab-245mg-490mg-q4w, name: "Astegolimab 245 mg then 490 mg sc q4w"}
+  - {id: azathioprine-15-25-od, name: "Azathioprine 1.5-2.5 mg/kg PO OD"}
+  - {id: azathioprine-25-od, name: "Azathioprine 2.5 mg/kg OD"}
+  - {id: azathioprine-tpmt, name: "Azathioprine 0.5 mg/kg or 1.0 mg/kg PO OD first 4 weeks, then 1.0 mg/kg or 2.5 mg/kg PO OD"}
+  - {id: baricitinib-1mg-od, name: "Baricitinib 1 mg PO OD"}
+  - {id: baricitinib-2mg-od, name: "Baricitinib 2 mg PO OD"}
+  - {id: baricitinib-4mg-od, name: "Baricitinib 4 mg PO OD"}
+  - {id: bermekimab-800mg-400mg-q2w, name: "Bermekimab 800 mg then 400 mg sc q2w"}
+  - {id: bermekimab-800mg-400mg-qw, name: "Bermekimab 800 mg then 400 mg sc qw"}
+  - {id: cbp201-150mg-q2w, name: "CBP-201 150mg SC Q2W"}
+  - {id: cbp201-300mg-q2w, name: "CBP-201 300mg SC Q2W"}
+  - {id: cbp201-300mg-q4w, name: "CBP-201 300mg SC Q4W"}
+  - {id: cm310-300mg-150mg-q2w, name: "CM310 300mg then 150mg sc q2w"}
+  - {id: cm310-600mg-300mg-q2w, name: "CM310 600mg then 300mg sc q2w"}
+  - {id: cyclosporine-150mg-od, name: "Cyclosporine 150 mg PO OD. After 2 weeks stepwise adjustment to minimum effective dose"}
+  - {id: cyclosporine-25mg-od, name: "Cyclosporine 2.5mg/kg PO OD"}
+  - {id: cyclosporine-300mg-od, name: "Cyclosporin 300 mg PO OD, After 2 weeks stepwise adjustment to minimum effective dose"}
+  - {id: cyclosporine-4mg-od, name: "Cyclosporine 4 mg/kg PO OD"}
+  - {id: cyclosporine-5mg-od, name: "Cyclosporine 5 mg/kg PO OD"}
+  - {id: ds107-2g-od, name: "DS107 2g OD"}
+  - {id: dupilumab-300mg-q1w, name: "Dupilumab 300 mg qweek"}
+  - {id: dupilumab-400mg-100mg-q4w, name: "Dupilumab 400 mg x1 then 100mg SC q4weeks"}
+  - {id: dupilumab-400mg-200mg-q1w, name: "Dupilumab 400 mg then 200 mg SC qweek"}
+  - {id: dupilumab-400mg-200mg-q2w, name: "Dupilumab 400 mg x1 then 200mg SC q2weeks"}
+  - {id: dupilumab-600mg-300mg-q1w, name: "Dupilumab 600 mg x1 then 300 mg qweek"}
+  - {id: dupilumab-600mg-300mg-q2w, name: "Dupilumab 600 mg then 300 mg q2 weeks"}
+  - {id: dupilumab-600mg-300mg-q4w, name: "Dupilumab 600 mg then 300 mg q4 weeks"}
+  - {id: etokimab-20mg-q4w, name: "Etikomab 20mg sc q4w"}
+  - {id: etokimab-300mg-150mg-q4w, name: "Etokimab 300mg then 150mg q4w"}
+  - {id: etokimab-300mg-150mg-q8w, name: "Etokimab 300mg then 150mg q8w"}
+  - {id: etokimab-600mg-300mg-q4w, name: "Etokimab 600mg then 300mg q4w"}
+  - {id: etrasimod-1mg-od, name: "Etrasimod 1 mg OD"}
+  - {id: etrasimod-2mg-od, name: "Etrasimod 2 mg OD"}
+  - {id: fevipiprant-450mg-od, name: "QAW039 (Fevipiprant) 450 mg PO OD"}
+  - {id: fezakinumab-600mg-300mg-q2w, name: "Fezakinumab IV 600 mg then 300 mg q2weeks"}
+  - {id: gbr-830, name: "GBR 830 10 mg/kg IV on day 1 and 29"}
+  - {id: inf-y-05-106-3xw, name: "INF-Y 0.5 × 106 IU/m3 SC 3x/week"}
+  - {id: inf-y-15-106-3xw, name: "INF-y 1.5 × 106 IU/m3 SC 3x/week"}
+  - {id: inf-y-50-od, name: "INF-y 50 ug/m2 SC OD"}
+  - {id: isb830-300mg-q2w, name: "ISB 830 600 mg then 300 mg Q2W"}
+  - {id: isb830-300mg-q4w, name: "ISB 830 600 mg then 300 mg Q4W"}
+  - {id: isb830-600mg-q2w, name: "ISB 830 1200 mg then 600 mg Q4W"}
+  - {id: isb830-75mg-q4w, name: "ISB 830 150 mg then 75 mg Q4W"}
+  - {id: leo138559-450mg-q2w, name: "LEO 138559 450 mg SC Q2W"}
+  - {id: lebrikizumab-125mg-1x, name: "Lebrikizumab 125 mg SC 1x"}
+  - {id: lebrikizumab-125mg-q4w, name: "Lebrikizumab 125 mg SC q4weeks"}
+  - {id: lebrikizumab-250mg-125mg-q4w, name: "Lebrikizumab 250 mg SC 1x then 125 mg sc q4 weeks"}
+  - {id: lebrikizumab-250mg-1x, name: "Lebrikizumab 250 mg SC 1x"}
+  - {id: lebrikizumab-500mg-250mg-q2w, name: "Lebrikizumab 500 mg SC week 0 and 2 then 250 mg sc q2W"}
+  - {id: lebrikizumab-500mg-250mg-q4w, name: "Lebrikizumab 500 mg SC 1x then 250 mg sc q4 weeks"}
+  - {id: medi3506-dose1-q4w, name: "MEDI3506 Dose1 SC q4w"}
+  - {id: medi3506-dose2-q4w, name: "MEDI3506 Dose 2 SC q4w"}
+  - {id: medi3506-dose3-q4w, name: "MEDI3506 Dose 3 SC q4w"}
+  - {id: methotrexate-10-225mg-q1w, name: "Methotrexate 10-22.5 mg PO qweek"}
+  - {id: methotrexate-15mg-q1w, name: "Methotrexate 15 mg PO qweek for 8 weeks +/- increased to 25 mg PO qweek for 16 weeks if SCORAD 50 not achieved"}
+  - {id: nemolizumab-01mg-q4w, name: "Nemolizumab 0.1 mg/kg SC q4weeks"}
+  - {id: nemolizumab-05mg-q4w, name: "Nemolizumab 0.5 mg/kg SC q4weeks"}
+  - {id: nemolizumab-20mg-10mg-q4w, name: "Nemolizumab 20 mg sc then 10 mg q 4 weeks"}
+  - {id: nemolizumab-2mg-q4w, name: "Nemolizumab 2.0 mg/kg SC q4weeks"}
+  - {id: nemolizumab-2mg-q8w, name: "Nemolizumab 2.0 mg/kg SC q8weeks"}
+  - {id: nemolizumab-60mg-30mg-q4w, name: "Nemolizumab 60 mg sc then 30 mg q 4 weeks"}
+  - {id: nemolizumab-60mg-q4w, name: "Nemolizumab 60mg q4 weeks"}
+  - {id: nemolizumab-90mg-90mg-q4w, name: "Nemolizumab 90 mg sc then 90 mg q 4 weeks"}
+  - {id: pf06817024-600mg-300mg-q4w, name: "PF-06817024 600mg then 300mg q4w"}
+  - {id: risankizumab-150mg-wk-0-4, name: "Risankizumab 150 mg at weeks 0 and 4"}
+  - {id: risankizumab-300mg-wk-0-4, name: "Risankizumab 300 mg at weeks 0 and 4"}
+  - {id: rocatinlimab-150mg-q4w, name: "KHK4083 150 mg Q4W"}
+  - {id: rocatinlimab-300mg-q2w, name: "KHK4083 300 mg Q2W"}
+  - {id: rocatinlimab-600mg-q2w, name: "KHK4083 600 mg Q2W"}
+  - {id: rocatinlimab-600mg-q4w, name: "KHK4083 600 mg Q4W"}
+  - {id: shr0302-4mg-od, name: "SHR0302 4 mg PO daily"}
+  - {id: shr0302-8mg-od, name: "SHR0302 8 mg PO daily"}
+  - {id: spesolimab-600mg-q4w, name: "Spesolimab 600mg IV q4w"}
+  - {id: tezepelumab-280mg-q2w, name: "Tezepelumab 280 mg SC q2weeks"}
+  - {id: tralokinumab-150mg-q2w, name: "Tralokinumab 150 mg SC q2weeks"}
+  - {id: tralokinumab-300mg-q2w, name: "Tralokinumab 300 mg SC q2weeks"}
+  - {id: tralokinumab-45mg-q2w, name: "Tralokinumab 45 mg SC q2weeks"}
+  - {id: tralokinumab-600mg-300mg-q2w, name: "Tralokinumab 600 mg then 300 mg q2 weeks"}
+  - {id: uvab-phototherapy, name: "UVAB Phototherapy up to maximal doses of 15 J/cm2 of UVA and 0.26 J/cm2 of UVB 2-3/week"}
+  - {id: upadacitinib-15mg-od, name: "Upadacitinib 15 mg PO OD"}
+  - {id: upadacitinib-30mg-od, name: "Upadacitinib 30 mg PO OD"}
+  - {id: upadacitinib-75mg-od, name: "Upadacitinib 7.5 mg PO OD"}
+  - {id: ustekinumab-45-90mg-3x, name: "Ustekinumab 45 or 90 mg SC at weeks 0, 4, 16 (weight-based dosing)"}
+  - {id: ustekinumab-45mg-2x, name: "Ustekinumab 45 mg SC at weeks 0 and 4"}
+  - {id: ustekinumab-90mg-2x, name: "Ustekinumab 90 mg SC at weeks 0 and 4"}
+  - {id: zpl3893787-30mg-od, name: "ZPL-3893787 30 mg PO OD"}
+outcomes:
+  - id: easi-50
+    name: EASI-50 (at least 50% improvement in EASI)
+    kind: binary
+    effect_measure: OR
+    better: higher
+  - id: easi-75
+    name: EASI-75 (at least 75% improvement in EASI)
+    kind: binary
+    effect_measure: OR
+    better: higher
+  - id: easi-90
+    name: EASI-90 (at least 90% improvement in EASI)
+    kind: binary
+    effect_measure: OR
+    better: higher
+  - id: iga-success
+    name: Investigator Global Assessment success
+    kind: binary
+    effect_measure: OR
+    better: higher
+  - id: serious-adverse-events
+    name: Serious adverse events
+    kind: binary
+    effect_measure: OR
+    better: lower
+  - id: withdrawals-adverse-events
+    name: Withdrawal due to adverse events
+    kind: binary
+    effect_measure: OR
+    better: lower

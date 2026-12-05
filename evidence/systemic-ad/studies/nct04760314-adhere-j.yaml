@@ -1,0 +1,122 @@
+id: nct04760314-adhere-j
+label: NCT04760314 (ADhere-J)
+registry_ids:
+- NCT04760314
+design: parallel
+outcomes:
+  easi-75:
+  - treatment: placebo
+    events: 11
+    total: 82
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 63
+    total: 123
+  - treatment: lebrikizumab-500mg-250mg-q4w
+    events: 38
+    total: 81
+  easi-90:
+  - treatment: placebo
+    events: 8
+    total: 82
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 42
+    total: 123
+  - treatment: lebrikizumab-500mg-250mg-q4w
+    events: 23
+    total: 81
+  iga-success:
+  - treatment: placebo
+    events: 5
+    total: 82
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 41
+    total: 123
+  - treatment: lebrikizumab-500mg-250mg-q4w
+    events: 24
+    total: 81
+  serious-adverse-events:
+  - treatment: placebo
+    events: 2
+    total: 82
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 1
+    total: 123
+  - treatment: lebrikizumab-500mg-250mg-q4w
+    events: 0
+    total: 81
+  withdrawals-adverse-events:
+  - treatment: placebo
+    events: 0
+    total: 82
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 2
+    total: 123
+  - treatment: lebrikizumab-500mg-250mg-q4w
+    events: 0
+    total: 81
+sources:
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2161
+    - 2162
+    - 2163
+    note: 'Placebo events rounded as the Seed''s code does: 10.988 -> 11; Lebrikizumab_500mg_250mg_q2w
+      events rounded as the Seed''s code does: 62.976 -> 63; Lebrikizumab_500mg_250mg_q4w events rounded
+      as the Seed''s code does: 38.232 -> 38'
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2164
+    - 2165
+    - 2166
+    note: 'Placebo events rounded as the Seed''s code does: 8.036 -> 8; Lebrikizumab_500mg_250mg_q2w events
+      rounded as the Seed''s code does: 42.189 -> 42; Lebrikizumab_500mg_250mg_q4w events rounded as the
+      Seed''s code does: 23.004 -> 23'
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2158
+    - 2159
+    - 2160
+    note: 'Placebo events rounded as the Seed''s code does: 5.002 -> 5; Lebrikizumab_500mg_250mg_q2w events
+      rounded as the Seed''s code does: 41.082 -> 41; Lebrikizumab_500mg_250mg_q4w events rounded as the
+      Seed''s code does: 23.571 -> 24'
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2167
+    - 2168
+    - 2169
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2170
+    - 2171
+    - 2172
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Protocol: "All participants will be centrally assigned to randomized
+      study intervention using an interactive web response system (IWRS)."'
+    allocation_concealment: 'Protocol: "All participants will be centrally assigned to randomized study
+      intervention using an interactive web response system (IWRS)."'
+    blinding_of_participants_and_personnel: '"The placebo has similar composition to the active drugproduct
+      with the exceptionofabsence of the drug substance lebrikizumab."'
+    blinding_of_outcome_assessment: '"The placebo has similar composition to the active drugproduct with
+      the exceptionofabsence of the drug substance lebrikizumab."'
+    incomplete_outcome_data: Low dropout; similar between arms
+    selective_reporting: Prescpecified outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 93
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 211'

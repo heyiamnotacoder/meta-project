@@ -1,0 +1,108 @@
+id: simpson-2023-adhere
+label: Simpson 2023 (ADhere)
+pmid: '36630140'
+registry_ids:
+- NCT04250337
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: placebo
+    events: 37
+    total: 66
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 116
+    total: 145
+  easi-75:
+  - treatment: placebo
+    events: 28
+    total: 66
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 101
+    total: 145
+  easi-90:
+  - treatment: placebo
+    events: 14
+    total: 66
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 60
+    total: 145
+  iga-success:
+  - treatment: placebo
+    events: 15
+    total: 66
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 60
+    total: 145
+  serious-adverse-events:
+  - treatment: placebo
+    events: 1
+    total: 66
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 2
+    total: 145
+  withdrawals-adverse-events:
+  - treatment: placebo
+    events: 0
+    total: 66
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 3
+    total: 145
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1865
+    - 1866
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1809
+    - 1810
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1811
+    - 1812
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1807
+    - 1808
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1823
+    - 1824
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1825
+    - 1826
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Protocol: "All patients will be randomly allocated to receive the study
+      treatment using an electronic data capture system (an electronic randomization and trial supply
+      management system) at the Baseline visit."'
+    allocation_concealment: 'Protocol: "All patients will be randomly allocated to receive the study treatment
+      using an electronic data capture system (an electronic randomization and trial supply management
+      system) at the Baseline visit."'
+    blinding_of_participants_and_personnel: 'Protocol: "The Sponsor or designee, the Investigator, study-site
+      personnel, and the patient will be blinded to treatment assignment."'
+    blinding_of_outcome_assessment: 'Protocol: "The Sponsor or designee, the Investigator, study-site
+      personnel, and the patient will be blinded to treatment assignment."'
+    incomplete_outcome_data: Low dropout; similar between arms
+    selective_reporting: Prespecific outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 85
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 195'

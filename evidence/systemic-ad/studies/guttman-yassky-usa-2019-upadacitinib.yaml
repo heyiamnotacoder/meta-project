@@ -1,0 +1,157 @@
+id: guttman-yassky-usa-2019-upadacitinib
+label: Guttman-Yassky USA 2019 Upadacitinib
+pmid: '31786154'
+registry_ids:
+- NCT02925117
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: placebo
+    events: 9
+    total: 41
+  - treatment: upadacitinib-15mg-od
+    events: 30
+    total: 42
+  - treatment: upadacitinib-30mg-od
+    events: 35
+    total: 42
+  - treatment: upadacitinib-75mg-od
+    events: 21
+    total: 42
+  easi-75:
+  - treatment: placebo
+    events: 4
+    total: 41
+  - treatment: upadacitinib-15mg-od
+    events: 22
+    total: 42
+  - treatment: upadacitinib-30mg-od
+    events: 29
+    total: 42
+  - treatment: upadacitinib-75mg-od
+    events: 12
+    total: 42
+  easi-90:
+  - treatment: placebo
+    events: 1
+    total: 41
+  - treatment: upadacitinib-15mg-od
+    events: 11
+    total: 42
+  - treatment: upadacitinib-30mg-od
+    events: 21
+    total: 42
+  - treatment: upadacitinib-75mg-od
+    events: 6
+    total: 42
+  iga-success:
+  - treatment: placebo
+    events: 1
+    total: 41
+  - treatment: upadacitinib-15mg-od
+    events: 13
+    total: 42
+  - treatment: upadacitinib-30mg-od
+    events: 21
+    total: 42
+  - treatment: upadacitinib-75mg-od
+    events: 6
+    total: 42
+  serious-adverse-events:
+  - treatment: upadacitinib-15mg-od
+    events: 1
+    total: 42
+  - treatment: upadacitinib-30mg-od
+    events: 0
+    total: 42
+  - treatment: upadacitinib-75mg-od
+    events: 2
+    total: 42
+  - treatment: placebo
+    events: 1
+    total: 40
+  withdrawals-adverse-events:
+  - treatment: upadacitinib-15mg-od
+    events: 2
+    total: 42
+  - treatment: upadacitinib-30mg-od
+    events: 4
+    total: 42
+  - treatment: upadacitinib-75mg-od
+    events: 4
+    total: 42
+  - treatment: placebo
+    events: 3
+    total: 40
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1283
+    - 1284
+    - 1285
+    - 1286
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1287
+    - 1288
+    - 1289
+    - 1290
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1291
+    - 1292
+    - 1293
+    - 1294
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1295
+    - 1296
+    - 1297
+    - 1298
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 191
+    - 196
+    - 201
+    - 203
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 192
+    - 197
+    - 202
+    - 204
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: high
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "An interactive response system referring to a schedule previously
+      generated via computer by statisticians from the study sponsor was used to randomize qualifying
+      patients 1:1:1:1"'
+    allocation_concealment: 'Quote: "An interactive response system referring to a schedule previously
+      generated via computer by statisticians from the study sponsor was used to randomize qualifying
+      patients 1:1:1:1"'
+    blinding_of_participants_and_personnel: 'Quote: "Patients, investigators, and the sponsor were blinded
+      to allocation."'
+    blinding_of_outcome_assessment: 'Quote: "Patients, investigators, and the sponsor were blinded to
+      allocation."'
+    incomplete_outcome_data: 'Quote: "Missing data were handled by last‐observation‐car-ried‐forward (continuous
+      variables) and non‐responder‐imputation(categorical variables)."'
+    selective_reporting: DLQI not reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 19
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 69'

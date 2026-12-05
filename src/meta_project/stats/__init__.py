@@ -3,14 +3,16 @@
 Every engine sits behind `fit` and returns the same `NetworkFit`: estimates vs the
 reference, the league table, rankings, heterogeneity, consistency diagnostics and the
 studies that could not be pooled. The network is binary (odds ratios) or continuous (mean
-or standardised mean differences). The model specification's type picks the engine:
-`FrequentistModel` (`netmeta`-style or Stata-REML-style) or `BayesianModel` (`gemtc`,
-binary networks only so far).
+or standardised mean differences); each study gives arm-level data or contrast-level data
+(estimates vs a baseline arm with standard errors, ADR-0017). The model specification's
+type picks the engine: `FrequentistModel` (`netmeta`-style or Stata-REML-style) or
+`BayesianModel` (`gemtc`, arm-level binary networks only so far).
 """
 
 from meta_project.stats._bayesian import fit_bayesian
 from meta_project.stats._frequentist import comparison_evidence, fit_frequentist
 from meta_project.stats._types import (
+    ArmContrast,
     BayesianDiagnostics,
     BayesianModel,
     BinaryArm,
@@ -22,6 +24,7 @@ from meta_project.stats._types import (
     ContinuousMeasure,
     ContinuousNetwork,
     ContinuousStudy,
+    ContrastStudy,
     Diagnostics,
     Direction,
     Effects,
@@ -50,6 +53,7 @@ from meta_project.stats._types import (
 )
 
 __all__ = [
+    "ArmContrast",
     "BayesianDiagnostics",
     "BayesianModel",
     "BinaryArm",
@@ -61,6 +65,7 @@ __all__ = [
     "ContinuousMeasure",
     "ContinuousNetwork",
     "ContinuousStudy",
+    "ContrastStudy",
     "Diagnostics",
     "Direction",
     "Effects",

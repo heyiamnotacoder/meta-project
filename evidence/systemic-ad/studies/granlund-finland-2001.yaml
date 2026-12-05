@@ -1,0 +1,54 @@
+id: granlund-finland-2001
+label: Granlund Finland 2001
+pmid: '11411908'
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - treatment: cyclosporine-4mg-od
+    events: 0
+    total: 36
+  - treatment: uvab-phototherapy
+    events: 0
+    total: 36
+  withdrawals-adverse-events:
+  - treatment: cyclosporine-4mg-od
+    events: 1
+    total: 36
+  - treatment: uvab-phototherapy
+    events: 3
+    total: 36
+sources:
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 141
+    - 144
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 142
+    - 145
+rob1:
+  domains:
+    random_sequence_generation: unclear
+    allocation_concealment: unclear
+    blinding_of_participants_and_personnel: high
+    blinding_of_outcome_assessment: high
+    incomplete_outcome_data: unclear
+    selective_reporting: unclear
+    other_bias: low
+  support:
+    random_sequence_generation: Insufficient information available from publication or online supplements
+    allocation_concealment: Insufficient information available from publication or online supplements
+    blinding_of_participants_and_personnel: 'Quote: "The study was an open, randomised, controlled, parallel-group
+      study with 2 treatment limbs..." Comment: open-label trial Not blinded'
+    blinding_of_outcome_assessment: 'Quote: "The study was an open, randomised, controlled, parallel-group
+      study with 2 treatment limbs..." Comment: open-label trial Not blinded'
+    incomplete_outcome_data: Handling of drop outs unclear Unclear how missing data is handled
+    selective_reporting: protocol not cited
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 14
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 19, 20'

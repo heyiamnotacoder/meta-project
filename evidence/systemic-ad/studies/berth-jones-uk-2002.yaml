@@ -1,0 +1,45 @@
+id: berth-jones-uk-2002
+label: Berth Jones UK 2002
+pmid: '12174106'
+design: crossover
+outcomes:
+  withdrawals-adverse-events:
+  - treatment: azathioprine-25-od
+    events: 3
+    total: 19
+  - treatment: placebo
+    events: 0
+    total: 18
+sources:
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 15
+    - 17
+    note: 'crossover trial: counts used as the Seed extracted them (first period)'
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: unclear
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: unclear
+    incomplete_outcome_data: high
+    selective_reporting: unclear
+    other_bias: high
+  support:
+    random_sequence_generation: 'Quote: ".. treatment was randomised balanced block of four using computer-generated
+      numbers ...". Comment: sufficiently described in publication'
+    allocation_concealment: Insufficient information
+    blinding_of_participants_and_personnel: 'Quote: "both treatments were provided in sealed gelatine
+      capsules identical in appearance, taste and smell". Comment: sufficiently described in publication
+      Matching placebo'
+    blinding_of_outcome_assessment: Insufficiently described in publication
+    incomplete_outcome_data: Intention-to-treat, but 44% drop outs and but no information on handling
+      of missing data 9/19 patients in Azathioprine arm withdrew
+    selective_reporting: not all outcomes described in methods part have been reported, protocol not cited
+    other_bias: Baseline imbalance in SASSAD scores at baseline
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 5
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 22, 23'

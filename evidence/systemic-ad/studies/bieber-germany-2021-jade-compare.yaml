@@ -1,0 +1,156 @@
+id: bieber-germany-2021-jade-compare
+label: Bieber Germany 2021 (JADE COMPARE)
+pmid: '33761207'
+registry_ids:
+- NCT03720470
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: placebo
+    events: 68
+    total: 129
+  - treatment: abrocitinib-100mg-od
+    events: 177
+    total: 235
+  - treatment: abrocitinib-200mg-od
+    events: 189
+    total: 219
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 195
+    total: 241
+  easi-75:
+  - treatment: placebo
+    events: 38
+    total: 124
+  - treatment: abrocitinib-100mg-od
+    events: 138
+    total: 229
+  - treatment: abrocitinib-200mg-od
+    events: 157
+    total: 221
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 152
+    total: 232
+  easi-90:
+  - treatment: placebo
+    events: 13
+    total: 129
+  - treatment: abrocitinib-100mg-od
+    events: 86
+    total: 235
+  - treatment: abrocitinib-200mg-od
+    events: 101
+    total: 219
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 84
+    total: 241
+  iga-success:
+  - treatment: placebo
+    events: 16
+    total: 124
+  - treatment: abrocitinib-100mg-od
+    events: 80
+    total: 230
+  - treatment: abrocitinib-200mg-od
+    events: 105
+    total: 221
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 90
+    total: 232
+  serious-adverse-events:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 2
+    total: 242
+  - treatment: placebo
+    events: 5
+    total: 131
+  - treatment: abrocitinib-100mg-od
+    events: 6
+    total: 238
+  - treatment: abrocitinib-200mg-od
+    events: 2
+    total: 226
+  withdrawals-adverse-events:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 6
+    total: 242
+  - treatment: placebo
+    events: 5
+    total: 131
+  - treatment: abrocitinib-100mg-od
+    events: 5
+    total: 238
+  - treatment: abrocitinib-200mg-od
+    events: 8
+    total: 226
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1596
+    - 1597
+    - 1598
+    - 1599
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1600
+    - 1601
+    - 1602
+    - 1603
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1604
+    - 1605
+    - 1606
+    - 1607
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1608
+    - 1609
+    - 1610
+    - 1611
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 699
+    - 700
+    - 705
+    - 709
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 701
+    - 702
+    - 706
+    - 710
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: A computer-generated randomization schedule will be used
+    allocation_concealment: Interactive Response Technology (IRT).
+    blinding_of_participants_and_personnel: '"Investigators, subjects, and the sponsor study team will
+      be blinded as to treatment group."'
+    blinding_of_outcome_assessment: '"Investigators, subjects, and the sponsor study team will be blinded
+      as to treatment group."'
+    incomplete_outcome_data: 'Majority of patients included in analysis and appropriate statistical methods:
+      "The primary analysis population for efficacy data will be the Full Analysis Set (FAS) defined as
+      all randomized subjects receiving at least one dose of investigational product... endpoints will
+      also be analyzed for the Per-Protocol Analysis Set (PPAS) defined as a subset of FAS who had no
+      major protocol violations."'
+    selective_reporting: All prespecified outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 55
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 139'
