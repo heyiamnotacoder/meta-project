@@ -17,7 +17,7 @@ from typing import Any
 import jsonschema
 
 from meta_project import extraction, reporting, screening
-from meta_project.evidence import ArmCount, EvidenceStore, ScreenedRecord
+from meta_project.evidence import ArmCount, ArmMean, EvidenceStore, ScreenedRecord
 from meta_project.issues import Issue, IssueComment, IssueRef
 from meta_project.llm import LlmReply, LlmRequest
 from meta_project.pipeline import build_site_data, daily_run
@@ -76,16 +76,37 @@ SEED_STUDIES = {
 }
 
 
-def _store(tmp_path: Path) -> EvidenceStore:
+ITCH = """\
+  - id: itch
+    name: Itch score, change from baseline
+    kind: continuous
+    effect_measure: MD
+    better: lower
+"""
+"""A continuous Outcome that `_store(..., itch=True)` adds, with Seed data for it."""
+SEED_ITCH = {"placebo": (-1.0, 2.5), "alfadrug": (-2.5, 2.6), "betadrug": (-3.0, 2.4)}
+
+
+def _store(tmp_path: Path, itch: bool = False) -> EvidenceStore:
     folder = tmp_path / "evidence" / LMA
     (folder / "studies").mkdir(parents=True)
-    (folder / "living-meta-analysis.yaml").write_text(DEFINITION, encoding="utf-8")
+    definition = (
+        DEFINITION.replace("eligibility_rule:", f"{ITCH}eligibility_rule:") if itch else DEFINITION
+    )
+    (folder / "living-meta-analysis.yaml").write_text(definition, encoding="utf-8")
     for study_id, arms in SEED_STUDIES.items():
         lines = [f"id: {study_id}", f"label: Seed trial {study_id[-1]}", "outcomes:"]
         for outcome, (events, total) in (("responder", (1, 2)), ("sae", (3, 4))):
             lines.append(f"  {outcome}:")
             lines += [
                 f"    - {{treatment: {arm[0]}, events: {arm[events]}, total: {arm[total]}}}"
+                for arm in arms
+            ]
+        if itch:
+            lines.append("  itch:")
+            lines += [
+                f"    - {{treatment: {arm[0]}, mean: {SEED_ITCH[arm[0]][0]}, "
+                f"sd: {SEED_ITCH[arm[0]][1]}, total: {arm[2]}}}"
                 for arm in arms
             ]
         (folder / "studies" / f"{study_id}.yaml").write_text("\n".join(lines) + "\n")
@@ -261,7 +282,7 @@ class FakeLlm:
         scripted = self.script.get(key)
         if scripted is not None and set(scripted) == set(request.output_schema["required"]):
             return LlmReply(data=scripted, model=request.model)
-        if request.model == screening.PIPELINE_VERSION.triage_model:
+        if request.model == screening.SCREENING_VERSION.triage_model:
             return LlmReply({"decision": "pass", "reason": "Could be an RCT."}, request.model)
         return LlmReply(
             {"decision": "include", "exclusion_category": "none", "reason": "Eligible."},
@@ -269,7 +290,7 @@ class FakeLlm:
         )
 
 
-EXTRACTOR = extraction.PIPELINE_VERSION.model
+EXTRACTOR = extraction.EXTRACTION_VERSION.model
 NOTE_WRITER = reporting.UPDATE_NOTE_VERSION.model
 
 
@@ -326,7 +347,7 @@ def test_an_eligible_record_is_included_refitted_and_published_as_a_dated_versio
     assert provenance is not None
     assert provenance.record == record.id
     assert (provenance.source_kind, provenance.source_ref) == ("registry_results", "NCT00000501")
-    assert provenance.pipeline_version == extraction.PIPELINE_VERSION.label
+    assert provenance.pipeline_version == extraction.EXTRACTION_VERSION.label
     assert provenance.extracted_on == date(2026, 12, 3)
     assert "Posted results of NCT00000501" in llm.prompts[(EXTRACTOR, record.id)]
     assert store.read_source_text(LMA, study.id) == "Posted results of NCT00000501"
@@ -362,7 +383,7 @@ def test_an_eligible_record_is_included_refitted_and_published_as_a_dated_versio
     # The site names the Pipeline Version that judged the new study's risk of bias.
     rob = {r["study"]["id"]: r for r in outcomes["responder"]["riskOfBias"]}
     assert rob[study.id]["assessedBy"] == "pipeline"
-    assert rob[study.id]["pipelineVersion"] == extraction.PIPELINE_VERSION.label
+    assert rob[study.id]["pipelineVersion"] == extraction.EXTRACTION_VERSION.label
     domains = {d["domain"]: d for d in rob[study.id]["domains"]}
     assert domains["deviations_from_intended_interventions"]["support"] == OPEN_LABEL
     assert [u["version"] for u in analysis["updates"]] == ["2026-12-03"]
@@ -752,3 +773,98 @@ def test_design_rules_turn_reported_arms_into_data_that_counts_no_patient_twice(
     assert [(e["study"]["label"], e["reason"]) for e in sae["notPooled"]] == [
         ("CROSS-1", "unusable-design")
     ]
+
+
+def _mean_arm(
+    treatment: str, mean: float, sd: float | None, total: int, arm: str | None = None
+) -> dict[str, Any]:
+    """A continuous arm; without an SD, it gives a standard error of 0.25 instead."""
+    return {
+        "arm": arm or treatment,
+        "treatment": treatment,
+        "new_treatment_name": "",
+        "mean": mean,
+        "sd": sd,
+        "se": None if sd is not None else 0.25,
+        "ci_lower": None,
+        "ci_upper": None,
+        "total": total,
+    }
+
+
+def test_continuous_outcomes_enter_through_the_daily_update_with_the_handbook_rules(
+    tmp_path: Path,
+) -> None:
+    """#48: a multi-arm and a cluster trial report a continuous Outcome."""
+    store = _store(tmp_path, itch=True)
+    multi, cluster = (_record(pmid, date(2026, 11, 20)) for pmid in ("911", "912"))
+    llm = FakeLlm()
+    # Two arms on one Treatment are combined by the Handbook formula; one arm gives a
+    # standard error, from which its SD is derived.
+    llm.script[(EXTRACTOR, multi.id)] = _extracted(
+        "MULTI-2",
+        [],
+        outcomes=[
+            _outcome("responder", _arms([("placebo", 10, 100), ("alfadrug", 50, 200)])),
+            _outcome(
+                "itch",
+                [
+                    _mean_arm("placebo", -1.0, None, 100),
+                    _mean_arm("alfadrug", -2.0, 2.0, 100, arm="Alfadrug am"),
+                    _mean_arm("alfadrug", -3.0, 2.0, 100, arm="Alfadrug pm"),
+                ],
+            ),
+        ],
+    )
+    # Mean cluster size 21 and the default ICC 0.05: n is halved, means and SDs kept.
+    llm.script[(EXTRACTOR, cluster.id)] = _extracted(
+        "CLUSTER-2",
+        [],
+        design={"kind": "cluster", "mean_cluster_size": 21, "icc": None},
+        outcomes=[
+            _outcome(
+                "itch",
+                [_mean_arm("placebo", -1.1, 2.4, 200), _mean_arm("betadrug", -3.2, 2.5, 210)],
+            )
+        ],
+    )
+
+    version = _update(store, date(2026, 12, 3), [multi, cluster], llm, _retriever())
+
+    assert version == "2026-12-03"
+    state = store.load(LMA)
+    new = {s.label: s for s in state.studies if s.id not in SEED_STUDIES}
+
+    def means(label: str) -> list[tuple[str, float, float, int]]:
+        data = new[label].outcomes["itch"]
+        assert all(isinstance(a, ArmMean) for a in data)
+        return [
+            (a.treatment, a.mean, round(a.sd, 4), a.total) for a in data if isinstance(a, ArmMean)
+        ]
+
+    # 200 participants on Alfadrug: mean -2.5; the SD holds both arms' spread and the
+    # difference between their means.
+    assert means("MULTI-2") == [("placebo", -1.0, 2.5, 100), ("alfadrug", -2.5, 2.057, 200)]
+    assert means("CLUSTER-2") == [("placebo", -1.1, 2.4, 100), ("betadrug", -3.2, 2.5, 105)]
+
+    # What the rules and the SD derivation did, as the Update Note states it.
+    [note] = state.update_notes
+    assert (
+        "Added MULTI-2, from the PubMed abstract (pubmed:911); it entered Treatment response "
+        "and Itch score, change from baseline."
+    ) in note.facts
+    assert (
+        "MULTI-2, Itch score, change from baseline: SD derived from the standard error for "
+        "placebo (Cochrane Handbook 6.5.2.2); arms on one Treatment combined (means and SDs "
+        "by the Cochrane Handbook formula)."
+    ) in note.facts
+    assert (
+        "CLUSTER-2, Itch score, change from baseline: Participants divided by the design "
+        "effect 2 (assumed ICC 0.05); means and SDs unchanged."
+    ) in note.facts
+
+    out = tmp_path / "site"
+    build_site_data(tmp_path / "evidence", out)
+    [analysis] = json.loads((out / "snapshot.json").read_text())["livingMetaAnalyses"]
+    itch = next(o for o in analysis["outcomes"] if o["id"] == "itch")
+    assert itch["studyCount"] == 5 and itch["notPooled"] == []

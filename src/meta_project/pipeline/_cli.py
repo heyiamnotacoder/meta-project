@@ -17,7 +17,7 @@ from meta_project.llm import (
     SpendLog,
 )
 from meta_project.pipeline._run import run_daily_update
-from meta_project.pipeline._seed import load_seed_into
+from meta_project.pipeline._seed import load_seed_into, reproduce_seed
 from meta_project.pipeline._site import build_site_data
 from meta_project.retrieval import (
     ClinicalTrialsGovResults,
@@ -53,8 +53,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     commands.add_parser(
         "daily-update",
         help=(
-            "Search and screen each Living Meta-analysis with a Search Strategy, then include "
-            "its eligible records as a new dated version, one Living Meta-analysis at a time."
+            "Search and screen each live Living Meta-analysis, then include its eligible "
+            "records as a new dated version, one Living Meta-analysis at a time."
         ),
     )
     seed = commands.add_parser(
@@ -66,6 +66,15 @@ def main(argv: Sequence[str] | None = None) -> None:
     seed.add_argument(
         "--report", type=Path, help="Write what was set aside here (Markdown) instead of stdout."
     )
+    reproduce = commands.add_parser(
+        "seed-reproduce",
+        help=(
+            "Fit every Outcome from the loaded Seed data, compare with the Seed's published "
+            "pooled estimates and record the result (needed before the Seed can go live)."
+        ),
+    )
+    reproduce.add_argument("living_meta_analysis_id")
+    reproduce.add_argument("--seed-sources", type=Path, default=Path("seed-sources"))
     args = parser.parse_args(argv)
 
     if args.command == "build-site":
@@ -79,6 +88,19 @@ def main(argv: Sequence[str] | None = None) -> None:
             args.report.write_text(report, encoding="utf-8")
         else:
             print(report)
+    elif args.command == "seed-reproduce":
+        reproduction = reproduce_seed(
+            EvidenceStore(args.evidence),
+            args.living_meta_analysis_id,
+            args.seed_sources,
+            _now().date(),
+        )
+        for outcome in reproduction.outcomes:
+            untraced = f"; not traced: {', '.join(outcome.untraced)}" if outcome.untraced else ""
+            print(f"{outcome.outcome}: {outcome.matched}/{outcome.total} match{untraced}")
+        if not reproduction.accounted_for:
+            print("Some mismatches are not traced: the Seed cannot go live.")
+            sys.exit(1)
     elif not _daily_update_all(args.evidence, args.spend_log):
         sys.exit(1)
 
@@ -114,6 +136,8 @@ def _daily_update_all(evidence_root: Path, spend_log: Path) -> bool:
         notices=pubmed,
         run_url=_run_url(),
     )
+    for living_meta_analysis_id, blockers in report.not_live.items():
+        print(f"{living_meta_analysis_id}: not live yet ({'; '.join(blockers)})")
     for living_meta_analysis_id, screened in report.screened.items():
         print(f"{living_meta_analysis_id}: {screened} new record(s) screened")
     for living_meta_analysis_id, version in report.published.items():

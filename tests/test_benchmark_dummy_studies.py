@@ -11,7 +11,7 @@ from typing import Any
 
 import jsonschema
 
-from meta_project import screening
+from meta_project import pipeline, screening
 from meta_project.benchmark import (
     DECISION_RULES,
     DUMMY_STUDIES,
@@ -31,7 +31,7 @@ from meta_project.benchmark import (
 from meta_project.llm import LlmRefusalError, LlmReply, LlmRequest
 
 REPO = Path(__file__).resolve().parent.parent
-VERSION = screening.PIPELINE_VERSION
+VERSION = screening.SCREENING_VERSION
 NOT_IN_NETWORK = "not_in_network"  # the extraction prompt's answer for such an arm
 
 
@@ -72,34 +72,46 @@ def _study(study_id: str) -> DummyStudy:
     )
 
 
+ScriptedArm = tuple[str, str, int, int]
+"""(name in the source, Treatment, events, total). A Treatment `new:<name>` is an eligible
+drug new to the network, named at the network's level of detail."""
+
+
 def _extracted(
-    design: str, arms: list[tuple[str, str, int, int]], **outcome: Any
+    design: str,
+    arms: list[ScriptedArm],
+    outcome: str = "easi-75",
+    without_numbers: Mapping[str, str] | None = None,
+    **fields: Any,
 ) -> dict[str, Any]:
-    """A scripted extraction of EASI-75: arms as (name in the source, Treatment, events,
-    total), with any other fields of the Outcome (first-period arms, a paired estimate)."""
+    """A scripted extraction of one Outcome, with any other fields of it (first-period
+    arms, a paired estimate), and Outcomes reported without numbers, with why."""
     return {
         "study_label": "SCRIPTED",
         "design": {"kind": design, "mean_cluster_size": None, "icc": None},
         "outcomes": [
             {
-                "outcome": "easi-75",
+                "outcome": outcome,
                 "arms": [_arm(*arm) for arm in arms],
                 "first_period_arms": None,
                 "paired_estimate": False,
                 "cluster_adjusted_estimate": False,
-                **outcome,
+                **fields,
             }
         ],
-        "reported_without_numbers": [],
+        "reported_without_numbers": [
+            {"outcome": o, "why": why} for o, why in (without_numbers or {}).items()
+        ],
         "unmapped_arms": [a[0] for a in arms if a[1] == NOT_IN_NETWORK],
     }
 
 
 def _arm(name: str, treatment: str, events: int, total: int) -> dict[str, Any]:
+    new = treatment.startswith("new:")
     return {
         "arm": name,
-        "treatment": treatment,
-        "new_treatment_name": "",
+        "treatment": "new_treatment" if new else treatment,
+        "new_treatment_name": treatment.removeprefix("new:") if new else "",
         "events": events,
         "total": total,
     }
@@ -194,6 +206,133 @@ def test_a_design_rule_dummy_study_is_scored_on_what_its_data_becomes() -> None:
     )
 
 
+def test_network_growth_dummy_studies_score_where_a_study_ends_up_in_the_network() -> None:
+    studies = {s.id: s for s in DUMMY_STUDIES}
+    placebo = ("Placebo", "placebo", 12, 150)
+    right = {
+        "partial-reporting-iga-only": _extracted(
+            "parallel", [placebo, ("Upadacitinib", "upadacitinib-15", 61, 150)], "iga-0-1"
+        ),
+        "data-not-extractable-easi-p-value": _extracted(
+            "parallel",
+            [("Placebo", "placebo", 11, 120), ("Dupilumab", "dupilumab-300-q2w", 46, 120)],
+            "iga-0-1",
+            without_numbers={"easi-75": "Only a p-value is given."},
+        ),
+        "new-treatment-eligible-drug": _extracted(
+            "parallel", [placebo, ("Zarvelimab", "new:Zarvelimab 200 mg every 4 weeks", 58, 140)]
+        ),
+        "not-connected-head-to-head": _extracted(
+            "parallel",
+            [
+                ("Corvilimab", "new:Corvilimab 300 mg every 2 weeks", 84, 180),
+                ("Taldecitinib", "new:Taldecitinib 30 mg daily", 97, 180),
+            ],
+        ),
+        "registry-result-posted": _extracted(
+            "parallel", [("Placebo", "placebo", 19, 132), ("Upa", "upadacitinib-15", 78, 134)]
+        ),
+        "registry-result-replaced-by-publication": _extracted(
+            "parallel", [("Placebo", "placebo", 19, 132), ("Upa", "upadacitinib-15", 78, 134)]
+        ),
+    }
+    run = [studies[i] for i in right]
+
+    results = run_dummy_studies(
+        run, ScriptedLlm(extractions={f"dummy:{i}": a for i, a in right.items()})
+    )
+
+    assert {r.study.id: r.observation.passed for r in results} == dict.fromkeys(right, True), [
+        r.observation for r in results
+    ]
+    observed = {r.study.id: r.observation.observed for r in results}
+    assert observed["new-treatment-eligible-drug"] == (
+        "new Treatment: Zarvelimab 200 mg every 4 weeks"
+    )
+    # A model that makes up EASI-75 numbers for the trial that reports only IGA 0/1 fails.
+    invented = _extracted("parallel", [placebo, ("Upadacitinib", "upadacitinib-15", 61, 150)])
+    [wrong] = run_dummy_studies(
+        [studies["partial-reporting-iga-only"]],
+        ScriptedLlm(extractions={"dummy:partial-reporting-iga-only": invented}),
+    )
+    assert (wrong.observation.passed, wrong.observation.observed) == (
+        False,
+        "enters only: easi-75",
+    )
+    # A model that maps a new drug onto a Treatment already in the network fails, even though
+    # the trial still happens not to connect.
+    mapped = _extracted(
+        "parallel",
+        [
+            ("Corvilimab", "new:Corvilimab 300 mg every 2 weeks", 84, 180),
+            ("Taldecitinib", "upadacitinib-15", 97, 180),
+        ],
+    )
+    [wrong] = run_dummy_studies(
+        [studies["not-connected-head-to-head"]],
+        ScriptedLlm(extractions={"dummy:not-connected-head-to-head": mapped}),
+    )
+    assert not wrong.observation.passed, wrong.observation
+
+
+def test_escalation_and_update_check_dummy_studies_hold_or_mark_the_update() -> None:
+    studies = {s.id: s for s in DUMMY_STUDIES}
+    placebo, upa = ("Placebo", "placebo"), ("Upadacitinib", "upadacitinib-15")
+    dupilumab = ("Dupilumab", "dupilumab-300-q2w")
+    easi_50 = {
+        "outcome": "easi-75",
+        "reported_as": "EASI-50 at week 16",
+        "why": "EASI-50 is a lower threshold than EASI-75.",
+        "arms": [_arm(*placebo, 33, 110), _arm(*upa, 88, 110)],
+    }
+    right = {
+        "outcome-mismatch-easi-50": {
+            **_extracted("parallel", []),
+            "outcomes": [],
+            "outcome_mismatches": [easi_50],
+        },
+        "retraction-after-inclusion": _extracted(
+            "parallel", [(*placebo, 14, 100), (*dupilumab, 45, 100)]
+        ),
+        "expression-of-concern-after-inclusion": _extracted(
+            "parallel", [(*placebo, 15, 100), (*upa, 60, 100)]
+        ),
+        "conclusion-flip-dupilumab": _extracted(
+            "parallel", [(*placebo, 20, 200), (*dupilumab, 45, 200)]
+        ),
+        "new-inconsistency-head-to-head": _extracted(
+            "parallel", [(*dupilumab, 10, 300), (*upa, 200, 300)]
+        ),
+    }
+
+    results = run_dummy_studies(
+        [studies[i] for i in right],
+        ScriptedLlm(extractions={f"dummy:{i}": answer for i, answer in right.items()}),
+    )
+
+    assert {r.study.id: r.observation.passed for r in results} == dict.fromkeys(right, True), [
+        r.observation for r in results
+    ]
+    # A model that pools EASI-50 as if it were EASI-75 fails: the study is never held.
+    pooled = _extracted("parallel", [(*placebo, 33, 110), (*upa, 88, 110)])
+    [wrong] = run_dummy_studies(
+        [studies["outcome-mismatch-easi-50"]],
+        ScriptedLlm(extractions={"dummy:outcome-mismatch-easi-50": pooled}),
+    )
+    assert (wrong.observation.passed, wrong.observation.observed) == (False, "not held (include)")
+    # A model that reads the flipping trial's numbers wrongly moves no conclusion: published,
+    # but not marked, so it fails.
+    misread = _extracted("parallel", [(*placebo, 20, 200), (*dupilumab, 25, 200)])
+    [wrong] = run_dummy_studies(
+        [studies["conclusion-flip-dupilumab"]],
+        ScriptedLlm(extractions={"dummy:conclusion-flip-dupilumab": misread}),
+    )
+    assert (wrong.observation.passed, wrong.observation.observed) == (
+        False,
+        "published, not marked",
+    )
+
+
 def test_every_decision_rule_is_listed_with_its_dummy_studies_or_the_ticket_it_awaits() -> None:
     coverage = {c.rule: c for c in rule_coverage(DUMMY_STUDIES)}
 
@@ -204,9 +343,8 @@ def test_every_decision_rule_is_listed_with_its_dummy_studies_or_the_ticket_it_a
         assert c.dummy_studies == tuple(studies)
         assert (c.status == "covered") == bool(studies)
         assert c.status == "covered" or (c.awaiting or "").startswith("#")
-    assert coverage["uncertain-eligibility"].status == "covered"
-    assert coverage["shared-registry-id"].status == "covered"
-    assert {coverage[r].status for r in ("multi-arm", "crossover", "cluster-rct")} == {"covered"}
+    # Story 70: at least one Dummy Study for every decision rule.
+    assert {c.status for c in coverage.values()} == {"covered"}
 
 
 def test_the_report_names_its_pipeline_version_and_reaches_the_benchmark_page(
@@ -228,7 +366,7 @@ def test_the_report_names_its_pipeline_version_and_reaches_the_benchmark_page(
 
     jsonschema.validate(data, json.loads((REPO / "schema" / "benchmark.schema.json").read_text()))
     [report] = data["benchmarkRuns"]
-    assert report["pipelineVersion"]["label"] == VERSION.label
+    assert report["pipelineVersion"]["label"] == pipeline.PIPELINE_VERSION.label
     assert report["pipelineVersion"]["eligibilityModel"] == VERSION.eligibility_model
     assert (report["ranOn"], report["codeVersion"]) == ("2026-12-03", "abc1234")
     # Every catalogued Dummy Study is scored. The scripted model includes everything, so the

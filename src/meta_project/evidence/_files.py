@@ -27,6 +27,7 @@ RoB 2 per Outcome (`rob2`).
 """
 
 import json
+import re
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import date
@@ -66,17 +67,22 @@ from meta_project.evidence._types import (
     NoDataReason,
     Outcome,
     OutcomeKind,
+    OutcomeReproduction,
+    PublishedEstimate,
     Purpose,
     ReportedWithoutData,
+    ReproducedEstimate,
     Republish,
     RoB2Judgement,
     RoB2Level,
     SearchStrategy,
     SeedMetaAnalysis,
+    SeedReproduction,
     SignOff,
     SourceKind,
     StudyDesign,
     StudyReport,
+    Trace,
     Treatment,
     TreatmentAddition,
     UpdateNote,
@@ -84,6 +90,9 @@ from meta_project.evidence._types import (
 )
 
 DEFINITION_FILE = "living-meta-analysis.yaml"
+PROSPERO_ID = re.compile(r"CRD\d{11,12}")
+"""A PROSPERO registration number: 11 digits on older records, 12 since 2025."""
+SEED_REPRODUCTION_FILE = "seed-reproduction.yaml"
 STUDIES_DIR = "studies"
 NO_DATA_KEYS: dict[str, NoDataReason] = {
     "not_extractable": "data-not-extractable",
@@ -171,7 +180,95 @@ def _read_state(folder: Path, living_meta_analysis_id: str) -> EvidenceState:
         screening_ledger=read_ledger(folder / LEDGER_FILE),
         update_notes=tuple(notes),
         escalations=read_escalations(folder / ESCALATIONS_DIR),
+        seed_reproduction=_read_seed_reproduction(folder / SEED_REPRODUCTION_FILE),
     )
+
+
+def _read_seed_reproduction(path: Path) -> SeedReproduction | None:
+    if not path.is_file():
+        return None
+    data = _read_yaml(path)
+
+    def number(value: object) -> float | None:
+        return None if value is None else float(cast(float, value))
+
+    return SeedReproduction(
+        run_on=_date(data["run_on"], "seed reproduction run_on"),
+        tolerance=str(data["tolerance"]),
+        outcomes=tuple(
+            OutcomeReproduction(
+                outcome=str(o["outcome"]),
+                source=str(o["source"]),
+                trace=(
+                    Trace(
+                        why=str(o["trace"]["why"]),
+                        treatments=tuple(str(t) for t in o["trace"]["treatments"]),
+                    )
+                    if o.get("trace")
+                    else None
+                ),
+                estimates=tuple(
+                    ReproducedEstimate(
+                        published=PublishedEstimate(
+                            str(e["treatment"]),
+                            str(e["published"][0]),
+                            str(e["published"][1]),
+                            str(e["published"][2]),
+                        ),
+                        estimate=number(e["ours"][0]),
+                        lower=number(e["ours"][1]),
+                        upper=number(e["ours"][2]),
+                        matches=bool(e["matches"]),
+                    )
+                    for e in o["estimates"]
+                ),
+            )
+            for o in data["outcomes"]
+        ),
+    )
+
+
+def write_seed_reproduction(
+    root: Path, living_meta_analysis_id: str, reproduction: SeedReproduction
+) -> Path:
+    """Replace the Living Meta-analysis's Seed Reproduction record."""
+    path = root / living_meta_analysis_id / SEED_REPRODUCTION_FILE
+
+    def rounded(value: float | None) -> float | None:
+        return None if value is None else round(value, 4)
+
+    _write_yaml(
+        path,
+        {
+            "run_on": reproduction.run_on,
+            "tolerance": reproduction.tolerance,
+            "outcomes": [
+                {"outcome": o.outcome, "source": o.source}
+                | (
+                    {"trace": {"why": o.trace.why, "treatments": list(o.trace.treatments)}}
+                    if o.trace
+                    else {}
+                )
+                | {
+                    "estimates": [
+                        {
+                            "treatment": e.published.treatment,
+                            "published": [
+                                e.published.estimate,
+                                e.published.lower,
+                                e.published.upper,
+                            ],
+                            "ours": [rounded(e.estimate), rounded(e.lower), rounded(e.upper)],
+                            "matches": e.matches,
+                        }
+                        for e in o.estimates
+                    ]
+                }
+                for o in reproduction.outcomes
+            ],
+        },
+    )
+    return path
 
 
 def write_update(root: Path, living_meta_analysis_id: str, update: EvidenceUpdate) -> None:
@@ -294,6 +391,14 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         raise EvidenceError(
             "a Living Meta-analysis with a Search Strategy needs an eligibility_rule"
         )
+    if search is not None and seed is not None and search.seed_last_search != seed.last_search:
+        raise EvidenceError(
+            f"search.seed_last_search ({search.seed_last_search}) must be the Seed's last "
+            f"search ({seed.last_search}): the first window starts there"
+        )
+    prospero = data.get("prospero")
+    if prospero is not None and not PROSPERO_ID.fullmatch(str(prospero)):
+        raise EvidenceError(f"prospero: {prospero!r} is not a PROSPERO registration number")
     return LivingMetaAnalysisDefinition(
         id=str(data["id"]),
         title=str(data["title"]),
@@ -304,8 +409,9 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         outcomes=outcomes,
         eligibility_rule=None if eligibility_rule is None else str(eligibility_rule).strip(),
         search=search,
-        purpose=cast(Purpose, _one_of(data.get("purpose", "live"), PURPOSES, "purpose")),
+        purpose=cast(Purpose, _one_of(data.get("purpose", "real"), PURPOSES, "purpose")),
         seed=seed,
+        prospero=None if prospero is None else str(prospero),
     )
 
 

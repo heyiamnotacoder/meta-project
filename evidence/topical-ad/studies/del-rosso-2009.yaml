@@ -15,7 +15,7 @@ sources:
       outcome/20230724_Local AE.xlsx
     rows:
     - 414
-    note: first of 3 rows used; rows 415, 416 not used
+    note: row 414 of 3 used; rows 415, 416 not used
 rob2:
   skin-thinning:
     overall: high

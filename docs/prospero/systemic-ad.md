@@ -80,7 +80,7 @@ The eligibility rule is the Seed's (Drucker et al., JAMA Dermatology 2024).
 
 ### Context
 
-> This Living Meta-analysis is the systemic atopic dermatitis pilot of the Meta Project, a website of autonomously updated living network meta-analyses. Its Seed Meta-analysis is the living systematic review and network meta-analysis by Drucker et al. (JAMA Dermatology 2024;160(9):936-944, doi:10.1001/jamadermatol.2024.2192; nemolizumab update, Br J Dermatol 2025;193(3):548-552, doi:10.1093/bjd/ljaf166; PROSPERO CRD42018088112), using its public arm-level dataset (searches to November 2025). This is an independent review by a different team. It re-uses the Seed's published data and methods so that its results are directly comparable with the Seed's manual updates.
+> This Living Meta-analysis is the systemic atopic dermatitis pilot of the Meta Project, a website of autonomously updated living network meta-analyses. Its Seed Meta-analysis is the living systematic review and network meta-analysis by Drucker et al. (JAMA Dermatology 2024;160(9):936-944, doi:10.1001/jamadermatol.2024.2192; nemolizumab update, Br J Dermatol 2025;193(3):548-552, doi:10.1093/bjd/ljaf166; PROSPERO CRD42018088112), using the arm-level dataset published with the JAMA Dermatology 2024 update (Supplement 1, CC BY 4.0; searches to 3 November 2023). This is an independent review by a different team. It re-uses the Seed's published data and methods so that its results are directly comparable with the Seed's manual updates.
 
 ---
 
@@ -118,7 +118,7 @@ The outcomes are the Seed's. Time point: the Seed's short-term window (8 to 16 w
 
 ### Search date restrictions
 
-> Only records added to the databases (or updated, for ClinicalTrials.gov) after the Seed Meta-analysis's last search, in November 2025 `⟨CONFIRM: exact date from the Seed dataset⟩`, are searched. Earlier studies come from the Seed Meta-analysis.
+> Only records added to the databases (or updated, for ClinicalTrials.gov) after the Seed Meta-analysis's last search, on 3 November 2023, are searched. Earlier studies come from the Seed Meta-analysis.
 
 ---
 

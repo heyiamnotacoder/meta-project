@@ -23,7 +23,7 @@ from meta_project.retrieval import Retriever, SourceText
 from meta_project.search import NoticeKind, PublicationNotice, Record, SearchWindow
 
 LMA = "test-lma"
-VERSION = screening.PIPELINE_VERSION
+VERSION = screening.SCREENING_VERSION
 
 DEFINITION = f"""\
 id: {LMA}

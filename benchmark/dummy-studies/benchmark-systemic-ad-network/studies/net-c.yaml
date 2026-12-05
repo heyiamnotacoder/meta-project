@@ -1,0 +1,8 @@
+# A made-up Included Study of the benchmark network (ticket #21).
+id: NET-C
+label: NET-C (fictional)
+registry_ids: [NCT99900603]
+outcomes:
+  easi-75:
+    - {treatment: dupilumab-300-q2w, events: 30, total: 100}
+    - {treatment: upadacitinib-15, events: 40, total: 100}

@@ -47,7 +47,7 @@ search:
       ("Dermatitis, Atopic"[mh] OR ...) AND (...)
 ```
 
-Each screening decision records the pipeline version (`meta_project.screening.PIPELINE_VERSION`: model IDs plus prompt set). Changing a prompt, schema or effort level in `screening/_prompts.py` means bumping `PROMPT_SET`.
+Each screening decision records the pipeline version (`meta_project.screening.SCREENING_VERSION`: model IDs plus prompt set). Changing a prompt, schema or effort level in `screening/_prompts.py` means bumping `PROMPT_SET`.
 
 After changing `schema/snapshot.schema.json`, run `npm run generate:types` in `site/` and commit the result. The site build fails while the generated types are out of date.
 

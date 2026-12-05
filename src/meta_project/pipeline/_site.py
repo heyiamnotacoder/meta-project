@@ -33,14 +33,10 @@ from meta_project.reporting import (
 
 
 def build_site_data(evidence_root: Path, out_dir: Path) -> Path:
-    """Analyse every Living Meta-analysis ready to publish and write the current snapshot,
-    and publish each version already frozen in the store unchanged."""
+    """Analyse every Living Meta-analysis on the site and write the current snapshot, and
+    publish each version already frozen in the store unchanged."""
     store = EvidenceStore(evidence_root)
-    states = tuple(
-        state
-        for state in (store.load(i) for i in store.living_meta_analysis_ids())
-        if state.definition.ready_to_publish
-    )
+    states = _on_site(tuple(store.load(i) for i in store.living_meta_analysis_ids()))
     for state in states:
         lma_id = state.definition.id
         for note in state.update_notes:
@@ -48,6 +44,14 @@ def build_site_data(evidence_root: Path, out_dir: Path) -> Path:
                 store.read_version(lma_id, note.version), lma_id, note.version, out_dir
             )
     return write_snapshot(build_snapshot(tuple(analyse(state) for state in states)), out_dir)
+
+
+def _on_site(states: Sequence[EvidenceState]) -> tuple[EvidenceState, ...]:
+    """Every Living Meta-analysis ready to publish, except that the made-up Skeletons are
+    taken off the site as soon as any real one is on it (GLOSSARY, ADR-0016)."""
+    ready = tuple(state for state in states if state.ready_to_publish)
+    real = tuple(state for state in ready if state.definition.purpose != "skeleton")
+    return real or ready
 
 
 def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
@@ -59,6 +63,7 @@ def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
         outcomes=tuple(_analyse_outcome(state, outcome, model) for outcome in definition.outcomes),
         screening_ledger=state.screening_ledger,
         update_notes=state.update_notes,
+        seed_reproduction=state.seed_reproduction,
         screening_decisions={
             entry.record.id: state.decision_for(entry.record.id) for entry in state.screening_ledger
         },

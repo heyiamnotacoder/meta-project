@@ -11,7 +11,7 @@ Effects = Literal["common", "random"]
 FrequentistStyle = Literal["netmeta", "stata-reml"]
 """The Seed's frequentist model: R `netmeta` or Stata `network`/`mvmeta` REML (ADR-0002)."""
 Direction = Literal["higher", "lower"]
-Purpose = Literal["live", "benchmark"]
+Purpose = Literal["real", "skeleton", "benchmark"]
 PURPOSES: tuple[Purpose, ...] = get_args(Purpose)
 
 DUMMY_SOURCE = "dummy"
@@ -19,6 +19,7 @@ DUMMY_SOURCE = "dummy"
 purpose is `benchmark` may hold one (spec #1: a Dummy Study never enters a Living
 Meta-analysis)."""
 OutcomeKind = Literal["binary", "continuous"]
+OUTCOME_KINDS: tuple[OutcomeKind, ...] = get_args(OutcomeKind)
 EffectMeasure = Literal["OR", "MD", "SMD"]
 EFFECT_MEASURES: dict[OutcomeKind, tuple[EffectMeasure, ...]] = {
     "binary": ("OR",),
@@ -162,17 +163,16 @@ class LivingMetaAnalysisDefinition:
     """What a study must be to be included. Required once there is a Search Strategy."""
     search: SearchStrategy | None = None
     """None until the Living Meta-analysis is searched daily."""
-    purpose: Purpose = "live"
-    """`benchmark` for the made-up Living Meta-analyses the Benchmark runs Dummy Studies
-    through. Every other Living Meta-analysis is `live`, and refuses Dummy Studies."""
+    purpose: Purpose = "real"
+    """`skeleton` for the made-up Living Meta-analyses that test the plumbing end to end,
+    `benchmark` for the made-up ones the Benchmark runs Dummy Studies through. Every other
+    Living Meta-analysis is `real`. Only a `benchmark` one takes Dummy Studies, and only a
+    `real` one can go Live (`EvidenceState.go_live_blockers`)."""
+    prospero: str | None = None
+    """The PROSPERO registration number (`CRD` and 11 or 12 digits), once registered. A
+    Living Meta-analysis goes Live only once it has one (spec #1, launch procedure step 5)."""
     seed: SeedMetaAnalysis | None = None
     """None for a Living Meta-analysis without a Seed (the Skeleton)."""
-
-    @property
-    def ready_to_publish(self) -> bool:
-        """A Living Meta-analysis built from a Seed goes on the site only once the
-        Maintainer has signed off the Seed data loaded into the evidence store (#9)."""
-        return self.seed is None or self.seed.data_signed_off is not None
 
     @property
     def framework(self) -> Literal["frequentist", "bayesian"]:
@@ -485,7 +485,11 @@ class OutcomeMismatch:
     """What the source reports, in its own words."""
     why: str
     """Why it may not match the Outcome's definition."""
-    arms: tuple[ArmCount, ...]
+    arms: ArmData
+    """Of the kind of `outcome`: only an Outcome of that kind can take it."""
+    note: str | None = None
+    """How `arms` differ from what the source reports (a design rule, a derived SD), as
+    the study's provenance states it once the Maintainer places them."""
 
 
 @dataclass(frozen=True)
@@ -592,6 +596,85 @@ class EvidenceUpdate:
 
 
 @dataclass(frozen=True)
+class PublishedEstimate:
+    """One pooled estimate as the Seed printed it: a ratio vs the reference and its 95%
+    interval, kept as text so the printed precision is known."""
+
+    treatment: str
+    estimate: str
+    lower: str
+    upper: str
+
+
+@dataclass(frozen=True)
+class ReproducedEstimate:
+    published: PublishedEstimate
+    estimate: float | None
+    """Ours, on the ratio scale; None when our network has no estimate for the Treatment."""
+    lower: float | None
+    upper: float | None
+    matches: bool
+
+
+@dataclass(frozen=True)
+class Trace:
+    """Why some of an Outcome's estimates do not reproduce the Seed's: what was found, with
+    its evidence. It explains only the Treatments it names, so an estimate that stops
+    matching later is not covered by an old trace."""
+
+    why: str
+    treatments: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class OutcomeReproduction:
+    outcome: str
+    source: str
+    """The Seed's results file, relative to the repository root."""
+    estimates: tuple[ReproducedEstimate, ...]
+    trace: Trace | None = None
+
+    @property
+    def matched(self) -> int:
+        return sum(e.matches for e in self.estimates)
+
+    @property
+    def total(self) -> int:
+        return len(self.estimates)
+
+    @property
+    def untraced(self) -> tuple[str, ...]:
+        """The Treatments whose estimates do not match and that no trace explains."""
+        traced = set(self.trace.treatments) if self.trace else set()
+        return tuple(
+            e.published.treatment
+            for e in self.estimates
+            if not e.matches and e.published.treatment not in traced
+        )
+
+    @property
+    def accounted_for(self) -> bool:
+        """Every estimate matches, or its mismatch is traced."""
+        return not self.untraced
+
+
+@dataclass(frozen=True)
+class SeedReproduction:
+    """The Seed's published pooled estimates against ours, fitted from the loaded data
+    (#9). A Living Meta-analysis built from a Seed goes live only once every Outcome is
+    accounted for."""
+
+    run_on: date
+    tolerance: str
+    """How a match is judged, in words, for the page."""
+    outcomes: tuple[OutcomeReproduction, ...]
+
+    @property
+    def accounted_for(self) -> bool:
+        return all(o.accounted_for for o in self.outcomes)
+
+
+@dataclass(frozen=True)
 class EvidenceState:
     definition: LivingMetaAnalysisDefinition
     studies: tuple[IncludedStudy, ...]
@@ -599,6 +682,47 @@ class EvidenceState:
     update_notes: tuple[UpdateNote, ...] = ()
     """Oldest first, one per published version."""
     escalations: tuple[Escalation, ...] = ()
+    seed_reproduction: SeedReproduction | None = None
+
+    @property
+    def ready_to_publish(self) -> bool:
+        """A Living Meta-analysis built from a Seed goes on the site only once the
+        Maintainer has signed off the loaded Seed data and its Seed Reproduction accounts
+        for every published estimate (#9, ADR-0012)."""
+        return not self._seed_blockers
+
+    @property
+    def go_live_blockers(self) -> tuple[str, ...]:
+        """What still stands before the first daily run, in launch order (spec #1, launch
+        procedure): the Seed data checked by hand and signed off, Seed Reproduction passed,
+        the PROSPERO registration, and a Search Strategy to run. Empty once Live (ADR-0016).
+        Made-up Living Meta-analyses are never Live."""
+        definition = self.definition
+        if definition.purpose == "skeleton":
+            return ("it is a Skeleton Living Meta-analysis, made up to test the plumbing",)
+        if definition.purpose == "benchmark":
+            return ("it is a Benchmark Living Meta-analysis, made up for Dummy Studies",)
+        blockers = list(self._seed_blockers)
+        if definition.prospero is None:
+            blockers.append("no PROSPERO registration is recorded")
+        if definition.search is None:
+            blockers.append("it has no Search Strategy")
+        return tuple(blockers)
+
+    @property
+    def _seed_blockers(self) -> tuple[str, ...]:
+        """What keeps a Seed's loaded data off the site: launch procedure steps 3 and 4."""
+        seed = self.definition.seed
+        if seed is None:
+            return ()
+        blockers = []
+        if seed.data_signed_off is None:
+            blockers.append("the Maintainer has not signed off the loaded Seed data")
+        if self.seed_reproduction is None:
+            blockers.append("Seed Reproduction has not been run")
+        elif not self.seed_reproduction.accounted_for:
+            blockers.append("Seed Reproduction has mismatches that are not traced")
+        return tuple(blockers)
 
     @property
     def awaiting_inclusion(self) -> tuple[LedgerEntry, ...]:

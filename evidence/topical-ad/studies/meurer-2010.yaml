@@ -46,7 +46,7 @@ sources:
       outcome/20230724_Local AE.xlsx
     rows:
     - 462
-    note: first of 2 rows used; rows 463 not used
+    note: row 462 of 2 used; rows 463 not used
   skin-thinning:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Local AE.xlsx

@@ -1,0 +1,123 @@
+{
+  "livingMetaAnalysis": "topical-ad",
+  "seed": "Lax SJ et al. Topical anti-inflammatory treatments for eczema: network meta-analysis. Cochrane Database Syst Rev 2024; CD015064.pub2",
+  "asOf": "2021-06-29",
+  "through": "2023-06-29",
+  "studies": [
+    {
+      "label": "Cai 2023",
+      "seedDecision": "include",
+      "pmids": [
+        "36808115"
+      ],
+      "registryIds": [
+        "ChiCTR-IIR-17012153"
+      ],
+      "evidenceStudy": "cai-2023"
+    },
+    {
+      "label": "Fujita 2021",
+      "seedDecision": "include",
+      "pmids": [
+        "34435694"
+      ],
+      "registryIds": [
+        "NCT03954158"
+      ]
+    },
+    {
+      "label": "Gether 2023",
+      "seedDecision": "include",
+      "pmids": [
+        "36824052"
+      ],
+      "registryIds": [
+        "NCT04114097"
+      ]
+    },
+    {
+      "label": "Gooderham 2021",
+      "seedDecision": "include",
+      "pmids": [
+        "36745371"
+      ],
+      "registryIds": [
+        "NCT03916081"
+      ],
+      "evidenceStudy": "gooderham-2021"
+    },
+    {
+      "label": "Gower 2022",
+      "seedDecision": "include",
+      "pmids": [
+        "37184828"
+      ],
+      "registryIds": [
+        "NCT04040192"
+      ]
+    },
+    {
+      "label": "Landis 2022",
+      "seedDecision": "include",
+      "pmids": [
+        "35986699"
+      ],
+      "registryIds": [
+        "NCT03903822"
+      ],
+      "evidenceStudy": "landis-2022"
+    },
+    {
+      "label": "NCT04360187 2020",
+      "seedDecision": "include",
+      "pmids": [
+        "37154471"
+      ],
+      "registryIds": [
+        "NCT04360187"
+      ],
+      "evidenceStudy": "nct04360187-2020"
+    },
+    {
+      "label": "Saeki 2019",
+      "seedDecision": "include",
+      "pmids": [
+        "34263481"
+      ],
+      "registryIds": [
+        "NCT02914548"
+      ],
+      "evidenceStudy": "saeki-2019"
+    },
+    {
+      "label": "Saeki 2022a",
+      "seedDecision": "include",
+      "pmids": [
+        "34289086"
+      ],
+      "registryIds": [
+        "NCT03911401",
+        "JapicCTI-194700"
+      ],
+      "evidenceStudy": "saeki-2022a"
+    },
+    {
+      "label": "Saeki 2022b",
+      "seedDecision": "include",
+      "pmids": [
+        "34710557"
+      ],
+      "registryIds": [
+        "NCT03908970"
+      ],
+      "evidenceStudy": "saeki-2022b"
+    },
+    {
+      "label": "Salava 2021",
+      "seedDecision": "include",
+      "pmids": [
+        "34935622"
+      ]
+    }
+  ]
+}

@@ -3,6 +3,8 @@ import { BenchmarkSection } from "./components/BenchmarkSection";
 import { IncludedStudies } from "./components/IncludedStudies";
 import { OutcomeSection } from "./components/OutcomeSection";
 import { PrismaFlow } from "./components/PrismaFlow";
+import { Registration } from "./components/Registration";
+import { SeedSection } from "./components/SeedSection";
 import { ConclusionFlipMarker, UpdateNotes } from "./components/UpdateNotes";
 import type { BenchmarkResults } from "./generated/benchmark";
 import type { LivingMetaAnalysis, SiteSnapshot } from "./generated/snapshot";
@@ -98,6 +100,7 @@ function LivingMetaAnalysisSection({ analysis }: { analysis: LivingMetaAnalysis 
       <p className="meta">
         {analysis.condition} · {analysis.framework} network meta-analysis
       </p>
+      {analysis.prospero && <Registration prospero={analysis.prospero} />}
       {analysis.version && (
         <p className="version-banner" role="note">
           This is the version of {analysis.version.id}, frozen as it was published. See the{" "}
@@ -108,6 +111,13 @@ function LivingMetaAnalysisSection({ analysis }: { analysis: LivingMetaAnalysis 
       {analysis.outcomes.map((outcome) => (
         <OutcomeSection key={outcome.id} outcome={outcome} headingId={`outcome-${analysis.id}-${outcome.id}`} />
       ))}
+      {analysis.seed && (
+        <SeedSection
+          livingMetaAnalysis={analysis.id}
+          seed={analysis.seed}
+          outcomeNames={Object.fromEntries(analysis.outcomes.map((o) => [o.id, o.name]))}
+        />
+      )}
       <IncludedStudies studies={analysis.studies} />
       {analysis.screening && <PrismaFlow screening={analysis.screening} />}
       <UpdateNotes livingMetaAnalysis={analysis.id} updates={analysis.updates} />

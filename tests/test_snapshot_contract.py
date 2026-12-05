@@ -2,6 +2,7 @@
 
 import json
 import math
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -12,6 +13,7 @@ from meta_project.pipeline import build_site_data
 from meta_project.reporting import SnapshotSchemaError, write_snapshot
 
 REPO = Path(__file__).resolve().parent.parent
+SKELETONS = ("skeleton-demo", "skeleton-bayesian")
 SCHEMA = json.loads((REPO / "schema" / "snapshot.schema.json").read_text())
 NETMETA = json.loads((REPO / "tests" / "fixtures" / "netmeta" / "skeleton.json").read_text())
 # I² = (Q - df) / Q from the same netmeta run.
@@ -20,9 +22,12 @@ NETMETA_I2 = (NETMETA["Q"] - NETMETA["df"]) / NETMETA["Q"]
 
 @pytest.fixture(scope="module")
 def snapshot(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
-    """The site snapshot built from the repository's evidence store, built once."""
-    out_dir = tmp_path_factory.mktemp("site-data")
-    build_site_data(evidence_root=REPO / "evidence", out_dir=out_dir)
+    """The site snapshot built from the repository's Skeletons, built once. Only the
+    Skeletons are copied: they leave the site once a pilot is published (ADR-0016)."""
+    evidence, out_dir = tmp_path_factory.mktemp("evidence"), tmp_path_factory.mktemp("site-data")
+    for skeleton in SKELETONS:
+        shutil.copytree(REPO / "evidence" / skeleton, evidence / skeleton)
+    build_site_data(evidence_root=evidence, out_dir=out_dir)
     built: dict[str, Any] = json.loads((out_dir / "snapshot.json").read_text())
     return built
 

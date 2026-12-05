@@ -34,7 +34,7 @@ sources:
       outcome/20230724_Local AE.xlsx
     rows:
     - 348
-    note: first of 2 rows used; rows 351 not used
+    note: row 348 of 2 used; rows 351 not used
   pigmentation-changes:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Local AE.xlsx

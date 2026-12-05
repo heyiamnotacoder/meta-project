@@ -22,8 +22,8 @@ sources:
       outcome/20230724_IGA_bin.xlsx
     rows:
     - 249
-    note: first of 6 rows used; rows 250, 251, 252, 253, 254 not used; events and participants divided
-      by the design effect 1.5 (assumed ICC 0.5)
+    note: row 249 of 6 used; rows 250, 251, 252, 253, 254 not used; events and participants divided by
+      the design effect 1.5 (assumed ICC 0.5)
   application-site-reactions:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Local AE.xlsx

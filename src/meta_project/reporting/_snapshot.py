@@ -15,6 +15,7 @@ from meta_project.evidence import (
     IncludedStudy,
     LedgerEntry,
     LivingMetaAnalysisDefinition,
+    SeedReproduction,
     StudyReport,
     UpdateNote,
 )
@@ -25,6 +26,7 @@ from meta_project.reporting._outcome import (
     outcome_json,
 )
 from meta_project.reporting._prisma import ScreeningJson, screening_summary
+from meta_project.reporting._seed import SeedJson, seed_json
 from meta_project.reporting._study_json import StudyJson
 
 # The schema lives at the repository root because the site's TypeScript types are
@@ -71,6 +73,8 @@ class LivingMetaAnalysisJson(TypedDict):
     screening: NotRequired[ScreeningJson]
     updates: list[UpdateNoteJson]
     version: NotRequired[VersionJson]
+    seed: NotRequired[SeedJson]
+    prospero: NotRequired[str]
 
 
 class Snapshot(TypedDict):
@@ -89,6 +93,7 @@ class AnalysedLivingMetaAnalysis:
     screening_decisions: Mapping[str, EligibilityDecision] = field(default_factory=dict)
     """Each screened record's eligibility as it now stands, where an Escalation changed it
     (`EvidenceState.decision_for`). Records not listed keep their ledger decision."""
+    seed_reproduction: SeedReproduction | None = None
     escalations: tuple[Escalation, ...] = ()
     """Every Escalation raised, open or resolved, so an Update Note can say who decided."""
 
@@ -177,6 +182,10 @@ def _living_meta_analysis(analysis: AnalysedLivingMetaAnalysis) -> LivingMetaAna
             for study in sorted(analysis.studies, key=lambda s: s.id)
         ],
     }
+    if definition.prospero is not None:
+        result["prospero"] = definition.prospero
+    if definition.seed is not None and analysis.seed_reproduction is not None:
+        result["seed"] = seed_json(definition.seed, analysis.seed_reproduction)
     # Shown once the Living Meta-analysis is searched, or has a ledger to show.
     if definition.search is not None or analysis.screening_ledger:
         result["screening"] = screening_summary(
