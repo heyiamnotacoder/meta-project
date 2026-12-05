@@ -5,43 +5,51 @@ A study that cannot be pooled is reported with its reason, never silently droppe
 Included Study but contributes nothing until a linking trial arrives.
 """
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from typing import Protocol
 
 from meta_project.stats._types import (
-    BinaryNetwork,
     BinaryStudy,
+    ContinuousStudy,
     NoConnectedEvidenceError,
     NotPooled,
     NotPooledReason,
     UnsupportedNetworkError,
 )
 
-StudyRule = Callable[[BinaryStudy], NotPooledReason | None]
-"""An engine's own reason to leave a study out, or None to keep it."""
+
+class _Network[S: (BinaryStudy, ContinuousStudy)](Protocol):
+    @property
+    def reference(self) -> str: ...
+    @property
+    def studies(self) -> tuple[S, ...]: ...
 
 
 @dataclass(frozen=True)
-class PooledNetwork:
+class PooledNetwork[S: (BinaryStudy, ContinuousStudy)]:
     """The part of a network an engine fits: the reference's connected component."""
 
     reference: str
     treatments: tuple[str, ...]
     """Reference first, then sorted by id."""
-    studies: tuple[BinaryStudy, ...]
+    studies: tuple[S, ...]
     not_pooled: tuple[NotPooled, ...]
     """In input order."""
 
 
-def pooled_network(network: BinaryNetwork, engine_rule: StudyRule | None = None) -> PooledNetwork:
+def pooled_network[S: (BinaryStudy, ContinuousStudy)](
+    network: _Network[S], engine_rule: Callable[[S], NotPooledReason | None] | None = None
+) -> PooledNetwork[S]:
     """Keep the studies an engine can pool, or raise `UnsupportedNetworkError`
     (`NoConnectedEvidenceError` when no poolable study includes the reference).
 
     Applied in order: at least two arms, then `engine_rule`, then connection to the
     reference through the remaining studies.
+    `engine_rule` is an engine's own reason to leave a study out, or None to keep it.
     """
     reasons: dict[str, NotPooledReason] = {}
-    candidates: list[BinaryStudy] = []
+    candidates: list[S] = []
     for study in network.studies:
         _check_distinct_treatments(study)
         reason = _fewer_than_two_arms(study) or (engine_rule(study) if engine_rule else None)
@@ -50,8 +58,8 @@ def pooled_network(network: BinaryNetwork, engine_rule: StudyRule | None = None)
         else:
             reasons[study.study_id] = reason
 
-    reached = _reachable(network.reference, candidates)
-    pooled = []
+    reached: set[str] = _reachable(network.reference, candidates)
+    pooled: list[S] = []
     for study in candidates:
         if study.arms[0].treatment in reached:
             pooled.append(study)
@@ -74,7 +82,7 @@ def pooled_network(network: BinaryNetwork, engine_rule: StudyRule | None = None)
     )
 
 
-def _check_distinct_treatments(study: BinaryStudy) -> None:
+def _check_distinct_treatments(study: BinaryStudy | ContinuousStudy) -> None:
     treatments = [arm.treatment for arm in study.arms]
     if len(set(treatments)) != len(treatments):
         raise UnsupportedNetworkError(
@@ -82,11 +90,11 @@ def _check_distinct_treatments(study: BinaryStudy) -> None:
         )
 
 
-def _fewer_than_two_arms(study: BinaryStudy) -> NotPooledReason | None:
+def _fewer_than_two_arms(study: BinaryStudy | ContinuousStudy) -> NotPooledReason | None:
     return "fewer-than-two-arms" if len(study.arms) < 2 else None
 
 
-def _reachable(reference: str, studies: list[BinaryStudy]) -> set[str]:
+def _reachable(reference: str, studies: Sequence[BinaryStudy | ContinuousStudy]) -> set[str]:
     neighbours: dict[str, set[str]] = {}
     for study in studies:
         names = {arm.treatment for arm in study.arms}

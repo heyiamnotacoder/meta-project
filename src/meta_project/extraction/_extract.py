@@ -108,7 +108,7 @@ def extract(
     reported: dict[str, ReportedOutcome] = {}
     unusable: dict[str, ReportedWithoutData] = {}
     rob2: dict[str, RoB2Judgement] = {}
-    for outcome in definition.outcomes:  # definition order, the first answer for each
+    for outcome in _prompts.extracted_outcomes(definition):  # definition order, first answer
         raw = next((o for o in raw_outcomes if _get(o, "outcome") == outcome.id), None)
         parsed = None if raw is None else _reported_outcome(raw, treatments)
         if isinstance(parsed, ReportedWithoutData):
@@ -171,7 +171,7 @@ def _mismatches(
     the design rules, as it would be pooled. An Outcome the source already reports as
     defined keeps that, and its flag is dropped; so is flagged data that could not be
     pooled anyway."""
-    outcome_ids = {o.id for o in definition.outcomes}
+    outcome_ids = {o.id for o in _prompts.extracted_outcomes(definition)}
     existing = {t.id for t in definition.treatments}
     found: dict[str, OutcomeMismatch] = {}
     for item in raw if isinstance(raw, list) else ():
@@ -248,7 +248,7 @@ def _without_numbers(
     with_data: Mapping[str, tuple[ArmCount, ...]],
 ) -> dict[str, ReportedWithoutData]:
     """Outcomes reported without usable numbers. An Outcome that has data is never one."""
-    outcome_ids = {o.id for o in definition.outcomes}
+    outcome_ids = {o.id for o in _prompts.extracted_outcomes(definition)}
     without: dict[str, ReportedWithoutData] = {}
     for item in raw if isinstance(raw, list) else ():
         outcome, why = _get(item, "outcome"), _get(item, "why")

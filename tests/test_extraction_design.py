@@ -13,6 +13,7 @@ from typing import Any
 import pytest
 
 from meta_project.evidence import (
+    ArmCount,
     FrequentistAnalysis,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
@@ -76,7 +77,9 @@ def _arms(*arms: tuple[str, int, int]) -> list[dict[str, Any]]:
 
 
 def _counts(study: IncludedStudy) -> list[tuple[str, int, int]]:
-    return [(a.treatment, a.events, a.total) for a in study.outcomes["clear"]]
+    arms = study.outcomes["clear"]
+    assert all(isinstance(a, ArmCount) for a in arms)
+    return [(a.treatment, a.events, a.total) for a in arms if isinstance(a, ArmCount)]
 
 
 def test_a_split_body_trial_counts_each_participant_once_and_says_how() -> None:

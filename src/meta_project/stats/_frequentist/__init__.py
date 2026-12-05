@@ -11,12 +11,12 @@ differ in τ², in which studies they can pool, and in how they check consistenc
 from meta_project.stats._frequentist._contributions import comparison_evidence
 from meta_project.stats._frequentist._netmeta import fit_netmeta
 from meta_project.stats._frequentist._stata import fit_stata_reml
-from meta_project.stats._types import BinaryNetwork, FrequentistModel, NetworkFit
+from meta_project.stats._types import FrequentistModel, Network, NetworkFit
 
 __all__ = ["comparison_evidence", "fit_frequentist"]
 
 
-def fit_frequentist(network: BinaryNetwork, model: FrequentistModel) -> NetworkFit:
+def fit_frequentist(network: Network, model: FrequentistModel) -> NetworkFit:
     match model.style:
         case "netmeta":
             return fit_netmeta(network, model.effects)

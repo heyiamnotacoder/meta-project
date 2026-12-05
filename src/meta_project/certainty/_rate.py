@@ -16,7 +16,7 @@ from meta_project.evidence import RoB2Level
 from meta_project.stats import (
     Comparison,
     ComparisonEvidence,
-    LogInterval,
+    Interval,
     NetworkFit,
     StudyEstimate,
     global_inconsistency_test,
@@ -158,7 +158,7 @@ def _reporting_bias(direct: Sequence[StudyEstimate]) -> DomainRating:
 def _egger_p_value(direct: Sequence[StudyEstimate]) -> float:
     """Two-sided p-value for the intercept of z = a + b x precision (Egger 1997)."""
     precision = np.array([1 / d.standard_error for d in direct])
-    z = np.array([d.log_estimate / d.standard_error for d in direct])
+    z = np.array([d.estimate / d.standard_error for d in direct])
     design = np.column_stack([np.ones_like(precision), precision])
     coefficients, *_ = np.linalg.lstsq(design, z, rcond=None)
     residuals = z - design @ coefficients
@@ -181,7 +181,7 @@ def _imprecision(comparison: Comparison) -> DomainRating:
             "no-concerns",
             "The interval is inside the range of equivalence (odds ratio 0.8 to 1.25).",
         )
-    beyond = lower < -delta if comparison.log_estimate >= 0 else upper > delta
+    beyond = lower < -delta if comparison.estimate >= 0 else upper > delta
     if beyond:
         return DomainRating(
             "major-concerns",
@@ -197,7 +197,7 @@ def _heterogeneity(comparison: Comparison, tau2: float) -> DomainRating:
     """Does the 95% prediction interval cross more boundaries of the range than the CI?"""
     se = (comparison.upper - comparison.lower) / (2 * _Z)
     spread = _Z * math.sqrt(se**2 + tau2)
-    predicted = (comparison.log_estimate - spread, comparison.log_estimate + spread)
+    predicted = (comparison.estimate - spread, comparison.estimate + spread)
     extra = _crossings(*predicted) - _crossings(comparison.lower, comparison.upper)
     odds = f"prediction interval {math.exp(predicted[0]):.2f} to {math.exp(predicted[1]):.2f}"
     if extra <= 0:
@@ -252,7 +252,7 @@ def _incoherence(fit: NetworkFit, comparison: Comparison) -> DomainRating:
     return DomainRating("no-concerns", reason)
 
 
-def _regions(interval: LogInterval) -> set[str]:
+def _regions(interval: Interval) -> set[str]:
     """Which parts of the scale the interval covers: below, inside or above the range."""
     delta = RANGE_OF_EQUIVALENCE
     regions = set()

@@ -1,6 +1,6 @@
 import type { Model, Outcome } from "../generated/snapshot";
+import { effectMeasures, type Scale } from "./effectMeasures";
 import { intervalLabel } from "./labels";
-import { logScale, type LogScale } from "./logScale";
 
 const PLOT_WIDTH = 320;
 const ROW_HEIGHT = 28;
@@ -10,12 +10,15 @@ type ForestPlotOutcome = Pick<
   "name" | "effectMeasure" | "interval" | "studyCount" | "reference" | "estimates"
 > & { model: Model };
 
-/** Each Treatment's estimate vs the reference, on a log axis with the null line at 1. */
+/** Each Treatment's estimate vs the reference, with a null line at no effect: on a log
+ * axis around 1 for ratios, a linear axis around 0 for differences. */
 export function ForestPlot({ outcome }: { outcome: ForestPlotOutcome }) {
-  const scale = logScale(
+  const measure = effectMeasures[outcome.effectMeasure];
+  const scale = measure.scale(
     outcome.estimates.flatMap((e) => [e.lower, e.upper]),
     PLOT_WIDTH,
   );
+  const noEffect = scale.x(measure.noEffect);
   const interval = intervalLabel[outcome.interval];
 
   return (
@@ -30,7 +33,7 @@ export function ForestPlot({ outcome }: { outcome: ForestPlotOutcome }) {
             <span className="forest-name">{e.treatment.name}</span>
             <span className="visually-hidden">: </span>
             <svg width={PLOT_WIDTH} height={ROW_HEIGHT} aria-hidden="true" className="forest-svg">
-              <line className="null-line" x1={scale.x(1)} x2={scale.x(1)} y1={0} y2={ROW_HEIGHT} />
+              <line className="null-line" x1={noEffect} x2={noEffect} y1={0} y2={ROW_HEIGHT} />
               <line
                 className="interval"
                 x1={scale.x(e.lower)}
@@ -47,17 +50,25 @@ export function ForestPlot({ outcome }: { outcome: ForestPlotOutcome }) {
               />
             </svg>
             <span className="forest-value">
-              {outcome.effectMeasure} {formatRatio(e.estimate)} ({interval} {formatRatio(e.lower)} to {formatRatio(e.upper)})
+              {outcome.effectMeasure} {format(e.estimate)} ({interval} {format(e.lower)} to {format(e.upper)})
             </span>
           </li>
         ))}
       </ul>
-      <Axis scale={scale} />
+      <Axis scale={scale} noEffect={noEffect} lower={measure.lower} higher={measure.higher} />
     </figure>
   );
 }
 
-function Axis({ scale }: { scale: LogScale }) {
+interface AxisProps {
+  scale: Scale;
+  /** Pixel position of no effect. */
+  noEffect: number;
+  lower: string;
+  higher: string;
+}
+
+function Axis({ scale, noEffect, lower, higher }: AxisProps) {
   return (
     <div className="forest-axis" aria-hidden="true">
       <svg width={PLOT_WIDTH} height={36}>
@@ -70,15 +81,15 @@ function Axis({ scale }: { scale: LogScale }) {
             </text>
           </g>
         ))}
-        <text x={scale.x(1) - 6} y={33} textAnchor="end">
-          ← Lower odds than reference
+        <text x={noEffect - 6} y={33} textAnchor="end">
+          ← {lower}
         </text>
-        <text x={scale.x(1) + 6} y={33} textAnchor="start">
-          Higher odds than reference →
+        <text x={noEffect + 6} y={33} textAnchor="start">
+          {higher} →
         </text>
       </svg>
     </div>
   );
 }
 
-const formatRatio = (value: number) => value.toFixed(2);
+const format = (value: number) => value.toFixed(2);

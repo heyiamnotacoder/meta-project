@@ -8,12 +8,13 @@ from meta_project.evidence import (
     ROB2_PARALLEL_DOMAINS,
     STUDY_DESIGNS,
     LivingMetaAnalysisDefinition,
+    Outcome,
     ScreenedRecord,
 )
 from meta_project.llm import Effort
 from meta_project.retrieval import SourceText
 
-PROMPT_SET = "extraction-5"
+PROMPT_SET = "extraction-6"
 EFFORT: Effort = "high"
 NOT_IN_NETWORK = "not_in_network"
 NEW_TREATMENT = "new_treatment"
@@ -92,12 +93,18 @@ in the result, and "some-concerns" otherwise. Give the overall judgement's suppo
 which domains decide it."""
 
 
+def extracted_outcomes(definition: LivingMetaAnalysisDefinition) -> tuple[Outcome, ...]:
+    """The Outcomes extraction asks for: the binary ones. Continuous Outcomes are not
+    extracted yet (#48), so a new study enters them only once added by hand."""
+    return tuple(o for o in definition.outcomes if o.kind == "binary")
+
+
 def system(definition: LivingMetaAnalysisDefinition) -> str:
     return SYSTEM.format(
         title=definition.title,
         eligibility_rule=definition.eligibility_rule or "Any drug in the list below.",
         treatments="\n".join(f"- {t.id}: {t.name}" for t in definition.treatments),
-        outcomes="\n".join(f"- {o.id}: {o.name}" for o in definition.outcomes),
+        outcomes="\n".join(f"- {o.id}: {o.name}" for o in extracted_outcomes(definition)),
         not_in_network=NOT_IN_NETWORK,
         new_treatment=NEW_TREATMENT,
     )
@@ -145,7 +152,7 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
     outcome = {
         "type": "object",
         "properties": {
-            "outcome": {"type": "string", "enum": [o.id for o in definition.outcomes]},
+            "outcome": {"type": "string", "enum": [o.id for o in extracted_outcomes(definition)]},
             "arms": arms,
             "first_period_arms": {"anyOf": [arms, {"type": "null"}]},
             "paired_estimate": {"type": "boolean"},
@@ -176,7 +183,7 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
     without_numbers = {
         "type": "object",
         "properties": {
-            "outcome": {"type": "string", "enum": [o.id for o in definition.outcomes]},
+            "outcome": {"type": "string", "enum": [o.id for o in extracted_outcomes(definition)]},
             "why": {"type": "string"},
         },
         "required": ["outcome", "why"],
@@ -185,7 +192,7 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
     mismatch = {
         "type": "object",
         "properties": {
-            "outcome": {"type": "string", "enum": [o.id for o in definition.outcomes]},
+            "outcome": {"type": "string", "enum": [o.id for o in extracted_outcomes(definition)]},
             "reported_as": {"type": "string"},
             "why": {"type": "string"},
             "arms": {"type": "array", "items": arm},
