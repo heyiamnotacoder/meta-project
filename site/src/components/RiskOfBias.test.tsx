@@ -22,7 +22,7 @@ const studies: StudyRob[] = [
     study: { id: "S2", label: "Trial S2" },
     overall: "high",
     overallDerived: true,
-    domains: [{ domain: "missing_outcome_data", level: "high" }],
+    domains: [{ domain: "missing_outcome_data", level: "high", support: "40% lost to follow-up." }],
     assessedBy: "pipeline",
     pipelineVersion: "extraction-v1 (claude-opus-5-5)",
   },
@@ -51,6 +51,8 @@ describe("RiskOfBias", () => {
       ["–", "–", "High", "–", "–", "High*", "Pipeline extraction-v1 (claude-opus-5-5)"],
       ["Not yet assessed", "–"],
     ]);
+    // The judge's reason for a domain shows on hover.
+    expect(screen.getByText("High", { selector: "td[title]" }).getAttribute("title")).toBe("40% lost to follow-up.");
   });
 
   it("shows nothing before any study has a judgement", () => {
