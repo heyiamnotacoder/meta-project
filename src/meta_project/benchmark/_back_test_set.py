@@ -1,6 +1,7 @@
 """A back-test set: the Seed's own verdict on the studies of one past window (ADR-0008)."""
 
 import json
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -26,6 +27,10 @@ class SeedStudy:
     pmids: tuple[str, ...] = ()
     dois: tuple[str, ...] = ()
     registry_ids: tuple[str, ...] = ()
+    evidence_study: str | None = None
+    """The id of the Seed's own data for this included study in the Living Meta-analysis's
+    evidence store, which the pipeline's extraction is scored against. None when the Seed's
+    data for it was not loaded, so only its screening is scored."""
 
 
 @dataclass(frozen=True)
@@ -39,6 +44,9 @@ class BackTestSet:
     """...to this one, the Seed's last search."""
     studies: tuple[SeedStudy, ...]
     """The Seed's studies whose reports entered PubMed between `as_of` and `through`."""
+    queries: Mapping[str, str] | None = None
+    """Search queries (source name -> query) for a Living Meta-analysis that has no Search
+    Strategy yet; one that has is always back-tested with its own."""
 
 
 def load_back_test_set(path: Path) -> BackTestSet:
@@ -50,8 +58,13 @@ def load_back_test_set(path: Path) -> BackTestSet:
             as_of=date.fromisoformat(data["asOf"]),
             through=date.fromisoformat(data["through"]),
             studies=tuple(_study(s) for s in data["studies"]),
+            queries=(
+                None
+                if data.get("queries") is None
+                else {str(k): str(v) for k, v in data["queries"].items()}
+            ),
         )
-    except (KeyError, TypeError, ValueError) as error:
+    except (KeyError, TypeError, ValueError, AttributeError) as error:
         if isinstance(error, BenchmarkError):
             raise BenchmarkError(f"{path}: {error}") from error
         raise BenchmarkError(f"{path}: malformed back-test set ({error!r})") from error
@@ -78,7 +91,10 @@ def _study(data: dict[str, Any]) -> SeedStudy:
         pmids=tuple(str(i) for i in data.get("pmids", ())),
         dois=tuple(str(i) for i in data.get("dois", ())),
         registry_ids=tuple(str(i) for i in data.get("registryIds", ())),
+        evidence_study=None if data.get("evidenceStudy") is None else str(data["evidenceStudy"]),
     )
+    if decision == "exclude" and study.evidence_study is not None:
+        raise BenchmarkError(f"{label}: only an included study has the Seed's data (evidenceStudy)")
     if not (study.pmids or study.dois or study.registry_ids):
         raise BenchmarkError(f"{label}: a study needs at least one identifier")
     return study

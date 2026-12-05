@@ -42,7 +42,10 @@
         "recordsScreened",
         "recordsHeldForHuman",
         "screening",
-        "disagreements"
+        "disagreements",
+        "searchQueries",
+        "extraction",
+        "rob"
       ],
       "properties": {
         "livingMetaAnalysis": {
@@ -83,6 +86,15 @@
         "pipelineVersion": {
           "$ref": "#/$defs/PipelineVersion"
         },
+        "searchQueries": {
+          "description": "The search queries the back-test ran, by source: the Living Meta-analysis's own Search Strategy, or the back-test set's before it has one.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
         "recordsScreened": {
           "type": "integer",
           "minimum": 0
@@ -114,24 +126,33 @@
           "items": {
             "$ref": "#/$defs/Disagreement"
           }
+        },
+        "extraction": {
+          "$ref": "#/$defs/ExtractionAgreement"
+        },
+        "rob": {
+          "$ref": "#/$defs/RobAgreement"
         }
       }
     },
     "PipelineVersion": {
+      "description": "Every model ID and prompt set that makes an automated decision: screening (triage, eligibility) and extraction (arm-level data and RoB 2).",
       "type": "object",
       "additionalProperties": false,
       "required": [
         "label",
-        "promptSet",
+        "screeningPromptSet",
         "triageModel",
-        "eligibilityModel"
+        "eligibilityModel",
+        "extractionPromptSet",
+        "extractionModel"
       ],
       "properties": {
         "label": {
           "type": "string",
           "minLength": 1
         },
-        "promptSet": {
+        "screeningPromptSet": {
           "type": "string",
           "minLength": 1
         },
@@ -140,6 +161,14 @@
           "minLength": 1
         },
         "eligibilityModel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extractionPromptSet": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extractionModel": {
           "type": "string",
           "minLength": 1
         }
@@ -540,6 +569,273 @@
         },
         "passed": {
           "type": "boolean"
+        }
+      }
+    },
+    "Arm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "treatment",
+        "events",
+        "total"
+      ],
+      "properties": {
+        "treatment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "events": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "ExtractionAgreement": {
+      "description": "The pipeline's arm-level data for each Seed-included study it kept, extracted blind, against the Seed's own data. An Outcome agrees when every arm has the same Treatment, events and total. `outcomes` counts the Seed's Outcomes with data for the studies extracted; `arms` counts the Seed's arms in them.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "studies",
+        "outcomes",
+        "arms",
+        "notExtracted",
+        "disagreements"
+      ],
+      "properties": {
+        "studies": {
+          "description": "Seed-included studies the pipeline extracted.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "outcomes": {
+          "$ref": "#/$defs/Rate"
+        },
+        "arms": {
+          "$ref": "#/$defs/Rate"
+        },
+        "notExtracted": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "study",
+              "record",
+              "reason"
+            ],
+            "properties": {
+              "study": {
+                "type": "string",
+                "minLength": 1
+              },
+              "record": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "disagreements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExtractionDisagreement"
+          }
+        }
+      }
+    },
+    "ExtractionDisagreement": {
+      "description": "One Outcome of one study where the pipeline's data differs from the Seed's.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "study",
+        "record",
+        "outcome",
+        "verdict",
+        "seed",
+        "pipeline",
+        "note",
+        "seedNote"
+      ],
+      "properties": {
+        "study": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verdict": {
+          "enum": [
+            "different_numbers",
+            "different_arms",
+            "not_extracted",
+            "not_in_seed"
+          ]
+        },
+        "seed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Arm"
+          }
+        },
+        "pipeline": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Arm"
+          }
+        },
+        "note": {
+          "description": "The pipeline's note on the Outcome, where it gave one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seedNote": {
+          "description": "Why the Seed has no data for it, where the Seed said.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "Agreement": {
+      "description": "`agreed` of `total` judgements, with Cohen's kappa (null when it is undefined).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agreed",
+        "total",
+        "kappa"
+      ],
+      "properties": {
+        "agreed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kappa": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "RobAgreement": {
+      "description": "RoB 2 agreement on each extracted Outcome that both the Seed and the pipeline judged, overall and per domain.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overall",
+        "domains",
+        "disagreements"
+      ],
+      "properties": {
+        "overall": {
+          "$ref": "#/$defs/Agreement"
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "domain",
+              "agreed",
+              "total",
+              "kappa"
+            ],
+            "properties": {
+              "domain": {
+                "type": "string",
+                "minLength": 1
+              },
+              "agreed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kappa": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "disagreements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "study",
+              "outcome",
+              "domain",
+              "seed",
+              "pipeline",
+              "support"
+            ],
+            "properties": {
+              "study": {
+                "type": "string",
+                "minLength": 1
+              },
+              "outcome": {
+                "type": "string",
+                "minLength": 1
+              },
+              "domain": {
+                "type": "string",
+                "minLength": 1
+              },
+              "seed": {
+                "enum": [
+                  "low",
+                  "some-concerns",
+                  "high"
+                ]
+              },
+              "pipeline": {
+                "enum": [
+                  "low",
+                  "some-concerns",
+                  "high"
+                ]
+              },
+              "support": {
+                "description": "The pipeline's reason for its judgement.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
         }
       }
     }

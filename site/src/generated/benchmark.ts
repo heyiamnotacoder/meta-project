@@ -48,6 +48,12 @@ export interface BackTest {
   through: string;
   ranOn: string;
   pipelineVersion: PipelineVersion;
+  /**
+   * The search queries the back-test ran, by source: the Living Meta-analysis's own Search Strategy, or the back-test set's before it has one.
+   */
+  searchQueries: {
+    [k: string]: string;
+  };
   recordsScreened: number;
   /**
    * Records with an uncertain eligibility decision, held for a human. They count as kept.
@@ -61,16 +67,22 @@ export interface BackTest {
     specificity: StageRates;
   };
   disagreements: Disagreement[];
+  extraction: ExtractionAgreement;
+  rob: RobAgreement;
 }
 /**
+ * Every model ID and prompt set that makes an automated decision: screening (triage, eligibility) and extraction (arm-level data and RoB 2).
+ *
  * This interface was referenced by `BenchmarkResults`'s JSON-Schema
  * via the `definition` "PipelineVersion".
  */
 export interface PipelineVersion {
   label: string;
-  promptSet: string;
+  screeningPromptSet: string;
   triageModel: string;
   eligibilityModel: string;
+  extractionPromptSet: string;
+  extractionModel: string;
 }
 /**
  * Agreement at each stage. `triage` is of the cases the search found, `eligibility` of the cases that passed triage, and `overall` of every case (for sensitivity, studies the search never found count as missed).
@@ -127,6 +139,94 @@ export interface RecordVerdict {
   title: string;
   decision: "excluded_at_triage" | "excluded_at_eligibility" | "uncertain" | "included";
   reason: string;
+}
+/**
+ * The pipeline's arm-level data for each Seed-included study it kept, extracted blind, against the Seed's own data. An Outcome agrees when every arm has the same Treatment, events and total. `outcomes` counts the Seed's Outcomes with data for the studies extracted; `arms` counts the Seed's arms in them.
+ *
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "ExtractionAgreement".
+ */
+export interface ExtractionAgreement {
+  /**
+   * Seed-included studies the pipeline extracted.
+   */
+  studies: number;
+  outcomes: Rate;
+  arms: Rate;
+  notExtracted: {
+    study: string;
+    record: string;
+    reason: string;
+  }[];
+  disagreements: ExtractionDisagreement[];
+}
+/**
+ * One Outcome of one study where the pipeline's data differs from the Seed's.
+ *
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "ExtractionDisagreement".
+ */
+export interface ExtractionDisagreement {
+  study: string;
+  record: string;
+  outcome: string;
+  verdict: "different_numbers" | "different_arms" | "not_extracted" | "not_in_seed";
+  seed: Arm[];
+  pipeline: Arm[];
+  /**
+   * The pipeline's note on the Outcome, where it gave one.
+   */
+  note: string | null;
+  /**
+   * Why the Seed has no data for it, where the Seed said.
+   */
+  seedNote: string | null;
+}
+/**
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "Arm".
+ */
+export interface Arm {
+  treatment: string;
+  events: number;
+  total: number;
+}
+/**
+ * RoB 2 agreement on each extracted Outcome that both the Seed and the pipeline judged, overall and per domain.
+ *
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "RobAgreement".
+ */
+export interface RobAgreement {
+  overall: Agreement;
+  domains: {
+    domain: string;
+    agreed: number;
+    total: number;
+    kappa: number | null;
+  }[];
+  disagreements: {
+    study: string;
+    outcome: string;
+    domain: string;
+    seed: "low" | "some-concerns" | "high";
+    pipeline: "low" | "some-concerns" | "high";
+    /**
+     * The pipeline's reason for its judgement.
+     */
+    support: string | null;
+  }[];
+}
+/**
+ * `agreed` of `total` judgements, with Cohen's kappa (null when it is undefined).
+ *
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "Agreement".
+ */
+export interface Agreement {
+  agreed: number;
+  total: number;
+  kappa: number | null;
 }
 /**
  * One hand run (ticket #21): every Dummy Study through the daily pipeline with the Pipeline Version's models, and every NMA engine against its reference fixtures.

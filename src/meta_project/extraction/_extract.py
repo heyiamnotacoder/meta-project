@@ -61,7 +61,7 @@ class ExtractionVersion:
         return f"{self.prompt_set} ({self.model})"
 
 
-PIPELINE_VERSION = ExtractionVersion(prompt_set=_prompts.PROMPT_SET, model="claude-opus-5-5")
+EXTRACTION_VERSION = ExtractionVersion(prompt_set=_prompts.PROMPT_SET, model="claude-opus-5-5")
 
 
 @dataclass(frozen=True)
@@ -97,7 +97,7 @@ def extract(
     Outcome is kept apart, on the Network's own Treatments only. Raises `LlmError` when the
     model declines or gives no usable answer, so nothing is included from it.
     """
-    version = PIPELINE_VERSION
+    version = EXTRACTION_VERSION
     reply = llm.complete_json(
         LlmRequest(
             model=version.model,

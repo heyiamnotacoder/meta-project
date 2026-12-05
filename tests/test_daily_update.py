@@ -274,7 +274,7 @@ class FakeLlm:
         scripted = self.script.get(key)
         if scripted is not None and set(scripted) == set(request.output_schema["required"]):
             return LlmReply(data=scripted, model=request.model)
-        if request.model == screening.PIPELINE_VERSION.triage_model:
+        if request.model == screening.SCREENING_VERSION.triage_model:
             return LlmReply({"decision": "pass", "reason": "Could be an RCT."}, request.model)
         return LlmReply(
             {"decision": "include", "exclusion_category": "none", "reason": "Eligible."},
@@ -282,7 +282,7 @@ class FakeLlm:
         )
 
 
-EXTRACTOR = extraction.PIPELINE_VERSION.model
+EXTRACTOR = extraction.EXTRACTION_VERSION.model
 NOTE_WRITER = reporting.UPDATE_NOTE_VERSION.model
 
 
@@ -339,7 +339,7 @@ def test_an_eligible_record_is_included_refitted_and_published_as_a_dated_versio
     assert provenance is not None
     assert provenance.record == record.id
     assert (provenance.source_kind, provenance.source_ref) == ("registry_results", "NCT00000501")
-    assert provenance.pipeline_version == extraction.PIPELINE_VERSION.label
+    assert provenance.pipeline_version == extraction.EXTRACTION_VERSION.label
     assert provenance.extracted_on == date(2026, 12, 3)
     assert "Posted results of NCT00000501" in llm.prompts[(EXTRACTOR, record.id)]
     assert state.awaiting_inclusion == ()
@@ -374,7 +374,7 @@ def test_an_eligible_record_is_included_refitted_and_published_as_a_dated_versio
     # The site names the Pipeline Version that judged the new study's risk of bias.
     rob = {r["study"]["id"]: r for r in outcomes["responder"]["riskOfBias"]}
     assert rob[study.id]["assessedBy"] == "pipeline"
-    assert rob[study.id]["pipelineVersion"] == extraction.PIPELINE_VERSION.label
+    assert rob[study.id]["pipelineVersion"] == extraction.EXTRACTION_VERSION.label
     domains = {d["domain"]: d for d in rob[study.id]["domains"]}
     assert domains["deviations_from_intended_interventions"]["support"] == OPEN_LABEL
     assert [u["version"] for u in analysis["updates"]] == ["2026-12-03"]

@@ -25,6 +25,7 @@ from meta_project.llm import (
     SpendCappedClient,
     SpendLog,
 )
+from meta_project.retrieval import ClinicalTrialsGovResults, PubMedAbstracts, Retriever
 from meta_project.search import PubMedSource
 
 
@@ -63,11 +64,14 @@ def main(argv: Sequence[str] | None = None) -> None:
         run = run_benchmark(_capped_llm(args.spend_log), datetime.now(UTC).date(), _code_version())
         print(write_benchmark_run_report(run, args.results))
         return
+    pubmed = PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None)
     result = run_back_test(
         EvidenceStore(args.evidence),
         load_back_test_set(args.back_test_set),
-        sources={"pubmed": PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None)},
+        sources={"pubmed": pubmed},
         llm=_capped_llm(args.spend_log),
+        # The daily run's providers, in its order (pipeline/_cli.py).
+        retriever=Retriever([ClinicalTrialsGovResults(), PubMedAbstracts(pubmed)]),
         ran_on=datetime.now(UTC).date(),
     )
     print(write_back_test_report(result, args.results))
