@@ -11,6 +11,12 @@ from meta_project.seed._cochrane_lax_2024 import (
     load_cochrane_lax_2024,
     published_cochrane_lax_2024,
 )
+from meta_project.seed._fetch import (
+    Download,
+    RemoteCopy,
+    fetch_seed_sources,
+    require_seed_sources,
+)
 from meta_project.seed._types import Published, SeedLoad
 
 
@@ -24,11 +30,26 @@ class SeedDataset:
     """Reads the folder's published pooled estimates, by Outcome."""
     traces: Mapping[str, Trace]
     """Outcome id -> why its mismatched estimates differ, with the evidence."""
+    remote: RemoteCopy | None = None
+    """Set when the folder's files may not be redistributed: they are fetched from the
+    publisher instead of committed (ADR-0017)."""
+
+    def path(self, seed_sources: Path) -> Path:
+        """The folder, with every file the loaders read present."""
+        folder = seed_sources / self.folder
+        if self.remote is not None:
+            require_seed_sources(folder, self.remote)
+        return folder
 
 
 DATASETS: Mapping[str, SeedDataset] = {
     "https://doi.org/10.17605/OSF.IO/6UJGA": SeedDataset(
-        DATASET, load_cochrane_lax_2024, published_cochrane_lax_2024, TRACES
+        DATASET,
+        load_cochrane_lax_2024,
+        published_cochrane_lax_2024,
+        TRACES,
+        # OSF sets no licence, so the workbooks stay out of the repository.
+        RemoteCopy(manifest="osf-file-manifest.jsonl", under="osf/"),
     ),
 }
 """A Seed's published data (`seed.data` in the definition) -> the code that reads it."""
@@ -46,4 +67,15 @@ def dataset(definition: LivingMetaAnalysisDefinition) -> SeedDataset:
 def load_seed(definition: LivingMetaAnalysisDefinition, seed_sources: Path) -> SeedLoad:
     """Load the Seed's data for `definition`. `seed_sources` is the `seed-sources/` folder."""
     found = dataset(definition)
-    return found.load(seed_sources / found.folder, definition)
+    return found.load(found.path(seed_sources), definition)
+
+
+def fetch_seed(
+    definition: LivingMetaAnalysisDefinition, seed_sources: Path, download: Download
+) -> tuple[str, ...]:
+    """Fetch the Seed's uncommitted source files (ADR-0017). Returns the paths fetched;
+    none when the Seed's files are all committed or already present."""
+    found = dataset(definition)
+    if found.remote is None:
+        return ()
+    return fetch_seed_sources(seed_sources / found.folder, found.remote, download)

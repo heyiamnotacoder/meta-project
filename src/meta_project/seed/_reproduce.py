@@ -39,7 +39,7 @@ def reproduce(
     """`fits` is our fit of each Outcome, from the loaded Seed data and the definition's
     model; None where nothing could be pooled."""
     found = dataset(definition)
-    published = found.published(seed_sources / found.folder, definition)
+    published = found.published(found.path(seed_sources), definition)
     return SeedReproduction(
         run_on=run_on,
         tolerance=TOLERANCE,

@@ -54,6 +54,7 @@ def reproduced(tmp_path_factory: pytest.TempPathFactory) -> Path:
     return root
 
 
+@pytest.mark.seed_workbooks
 def test_the_seeds_estimates_are_reproduced_or_their_mismatches_traced(reproduced: Path) -> None:
     reproduction = EvidenceStore(reproduced).load(TOPICAL).seed_reproduction
     assert reproduction is not None
@@ -85,6 +86,7 @@ def test_a_mismatch_no_trace_names_is_not_accounted_for() -> None:
     assert not outcome.accounted_for
 
 
+@pytest.mark.seed_workbooks
 def test_a_signed_off_and_reproduced_seed_goes_live_with_its_citation_and_no_arm_data(
     reproduced: Path, tmp_path: Path
 ) -> None:

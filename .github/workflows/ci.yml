@@ -26,6 +26,14 @@ jobs:
         run: uv run mypy
       - name: Module boundaries (ADR-0001, ADR-0003)
         run: uv run lint-imports
+      # The topical Seed's OSF workbooks are not committed (ADR-0017): fetch them, checked
+      # against their audited hashes, so the Seed tests run instead of being skipped.
+      - uses: actions/cache@v4
+        with:
+          path: seed-sources/cochrane-lax-2024/osf
+          key: seed-sources-osf-${{ hashFiles('seed-sources/cochrane-lax-2024/SHA256SUMS') }}
+      - name: Fetch the topical Seed's OSF workbooks
+        run: uv run meta-project seed-fetch topical-ad
       - name: Tests (Seam 2 and Seam 3)
         run: uv run pytest
 

@@ -8,6 +8,8 @@ Topical atopic dermatitis Seed (frequentist, Stata `network`/`mvmeta`, REML). Fi
 
 ## What is here
 
+OSF sets no licence, so **the `osf/` files are not committed** (ADR-0017). `uv run meta-project seed-fetch topical-ad` downloads them from the URLs in `osf-file-manifest.jsonl` into `osf/` (git-ignored) and keeps a file only if its SHA-256 matches `SHA256SUMS`.
+
 `osf/` mirrors the OSF folder paths for the files we keep:
 
 - `Data extraction files/Included studies data summarised by outcome/`: the 12 per-outcome extraction workbooks and the study characteristics workbook (all dated 2023-07-24).
