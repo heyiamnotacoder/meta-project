@@ -198,6 +198,7 @@ class World:
                     "cluster_adjusted_estimate": False,
                 }
             ],
+            "outcome_mismatches": [],
             "reported_without_numbers": [],
             "unmapped_arms": [],
         }

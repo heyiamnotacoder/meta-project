@@ -6,7 +6,9 @@ Both are decided by one pure function, `reporting.review_update`, from each Outc
 
 A held update writes nothing but Escalations (ADR-0009): one `new_inconsistency` Escalation on each Screening Ledger record the update would have included. Each record is then held (`decision_for` is `uncertain`), so it is not extracted again, and its id stops the Escalation from being raised twice. The Escalations of one held update share one issue and one decision, because the update was held as a whole. `/include` lets the records in; `/exclude` leaves them out.
 
-When the Maintainer includes a held record, the next run must not hold it again for the inconsistency they accepted. So the review also takes the analysis with only the accepted new studies added: a test already significant there is not new, by the same rule as for inconsistency that was there before the update. A test that another new study makes significant still holds the update. If a held update also contains a record the Maintainer already let in, that record waits for the next run rather than being published alone.
+The update is compared with the last published version (`EvidenceState.as_last_published`), as every Update Note is. Only the new studies can hold it. A change in pooling alone never holds it: a study held or excluded by another Escalation, or a Maintainer's decision, is a human's doing already. So the review's baseline for inconsistency is the update without its new studies, and inconsistency already significant there is not new.
+
+When the Maintainer includes a held record, the next run must not hold it again for the inconsistency they accepted. So the accepted new studies are part of that baseline: a test already significant there is not new, by the same rule as for inconsistency that was there before the update. A test that another new study makes significant still holds the update. If a held update also contains a record the Maintainer already let in, that record waits for the next run rather than being published alone.
 
 ## Considered Options
 

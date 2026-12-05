@@ -22,7 +22,8 @@ def record_decisions(
             by_issue.setdefault(escalation.issue, []).append(escalation)
     resolved = []
     for issue, waiting in by_issue.items():
-        resolution = escalations.read_decision(tracker.comments(issue), today)
+        # The Escalations sharing an issue share a trigger, so any of them reads it.
+        resolution = escalations.read_decision(waiting[0], tracker.comments(issue), today)
         if resolution is None:
             continue
         done = [replace(escalation, resolution=resolution) for escalation in waiting]

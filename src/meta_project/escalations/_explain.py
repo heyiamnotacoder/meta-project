@@ -28,7 +28,7 @@ class TriggerText:
     question: str
     """The decision needed."""
     meanings: dict[HumanDecision, str]
-    """What each decision does to the subject."""
+    """What each decision the trigger takes does to the subject."""
 
 
 KEEP_OR_DROP: dict[HumanDecision, str] = {
@@ -65,6 +65,20 @@ TEXTS: dict[EscalationTrigger, TriggerText] = {
         label="Expression of concern on an Included Study",
         question="Should this study stay in the analysis despite the expression of concern?",
         meanings=KEEP_OR_DROP,
+    ),
+    "outcome_mismatch": TriggerText(
+        label="Outcome definition mismatch",
+        question=(
+            "Does this data belong in the Outcome it was found for, in another Outcome, or in none?"
+        ),
+        meanings={
+            "include": "it matches the Outcome it was found for; it is pooled there",
+            "map": "it belongs in the Outcome you name instead; it is pooled there",
+            "exclude": (
+                "it matches no Outcome; it is left out, and the study enters only the "
+                "Outcomes it reports as defined"
+            ),
+        },
     ),
     "new_inconsistency": TriggerText(
         label="New inconsistency",
@@ -137,7 +151,7 @@ def issue_for(escalations: tuple[Escalation, ...], state: EvidenceState) -> Issu
         "**To decide,** comment with one of these on a line of its own "
         "(add a note on other lines if you like):",
         "",
-        *(f"- `{command}`: {text.meanings[decision]}" for command, decision in COMMANDS.items()),
+        *_commands(first, state),
         "",
         "The next daily run records your decision, applies it and closes this issue.",
         "",
@@ -169,6 +183,21 @@ def conclusion_flip_issue(
         title=f"Conclusion Flip ({definition.id}): version {version} pending a human check",
         body="\n".join(lines),
     )
+
+
+def _commands(escalation: Escalation, state: EvidenceState) -> list[str]:
+    meanings = TEXTS[escalation.trigger].meanings
+    lines = []
+    for command, decision in COMMANDS.items():
+        if decision not in meanings or (decision == "map" and not escalation.map_targets):
+            continue
+        if decision == "map":
+            names = {o.id: o.name for o in state.definition.outcomes}
+            outcomes = ", ".join(f"`{o}` ({names[o]})" for o in escalation.map_targets)
+            lines.append(f"- `{command} <Outcome id>`: {meanings[decision]}; one of {outcomes}")
+        else:
+            lines.append(f"- `{command}`: {meanings[decision]}")
+    return lines
 
 
 def _identifiers(escalation: Escalation, state: EvidenceState) -> list[str]:

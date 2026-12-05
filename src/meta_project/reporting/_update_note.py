@@ -8,11 +8,19 @@ from dataclasses import dataclass
 from datetime import date
 from typing import assert_never
 
-from meta_project.evidence import LivingMetaAnalysisDefinition, Outcome, UpdateNote
+from meta_project.evidence import (
+    Escalation,
+    EscalationTrigger,
+    LivingMetaAnalysisDefinition,
+    Outcome,
+    Resolution,
+    UpdateNote,
+)
 from meta_project.llm import Effort, LlmClient, LlmError, LlmRequest
 from meta_project.reporting._difference import (
     AddedStudy,
     AddedTreatment,
+    EscalatedStudy,
     EstimateChange,
     Interval,
     PoolingChange,
@@ -32,7 +40,7 @@ from meta_project.reporting._review import (
 )
 from meta_project.stats import LogInterval
 
-PROMPT_SET = "update-note-3"
+PROMPT_SET = "update-note-4"
 EFFORT: Effort = "medium"
 
 
@@ -54,8 +62,9 @@ SYSTEM = """\
 You write the prose of an Update Note for a living network meta-analysis: {title}. \
 Readers are clinicians. Write two or three plain sentences that summarise the facts \
 below: which study was added, which Outcomes it entered, any new Treatment, any study \
-that is not pooled or is now pooled, and how the estimates and rankings moved. If the \
-facts name a Conclusion Flip, say that the update is pending a human check.
+that is not pooled or is now pooled, any decision the Maintainer made, and how the \
+estimates and rankings moved. If the facts name a Conclusion Flip, say that the update \
+is pending a human check.
 
 State nothing that is not in the facts. Every number you write, in digits or in words \
 (including "one", "first" or "both"), must appear in the facts exactly as written there, \
@@ -80,7 +89,13 @@ def update_note_facts(
     interval = _interval_kind(definition)
     facts = [_new_treatment(t) for t in difference.treatments_added]
     facts += [_added(study, outcomes) for study in difference.studies_added]
-    facts += [_pooling(c, outcomes) for c in difference.pooling_changes]
+    # Retraction and expression-of-concern Escalations are on the study itself.
+    decided_on_study = {e.escalation.subject for e in difference.escalated}
+    facts += [
+        _pooling(c, outcomes, by_maintainer=c.study_id in decided_on_study)
+        for c in difference.pooling_changes
+    ]
+    facts += [_escalated(e, outcomes) for e in difference.escalated]
     facts += [_estimate(c, names, outcomes, interval) for c in difference.estimate_changes]
     facts += [_rank(c, names, outcomes) for c in difference.rank_changes]
     facts += conclusion_flip_facts(difference.review, definition)
@@ -182,8 +197,13 @@ def _model_prose(
 
 
 def _code_prose(difference: VersionDifference) -> str:
-    added = _join([study.label for study in difference.studies_added])
-    return f"This update adds {added}. The facts below list how the estimates and rankings moved."
+    if difference.studies_added:
+        added = _join([study.label for study in difference.studies_added])
+        opening = f"This update adds {added}."
+    else:
+        changed = _join(list(dict.fromkeys(c.study_label for c in difference.pooling_changes)))
+        opening = f"This update changes which Outcomes pool {changed}."
+    return f"{opening} The facts below list what changed and how the estimates and rankings moved."
 
 
 def _added(study: AddedStudy, outcomes: dict[str, Outcome]) -> str:
@@ -216,16 +236,65 @@ NOT_POOLED_FACTS: dict[UnpooledReason, str] = {
     "fewer-than-two-arms": "is included but not pooled: too few arms with data",
     "no-events-in-any-arm": "is included but not pooled: no events (or only events) in any arm",
     "no-events-in-two-arms": "is included but not pooled: arms without events can't be compared",
+    "held-for-maintainer": "is included but not pooled while it is held for the Maintainer",
+    "excluded-by-maintainer": "is included but not pooled: the Maintainer excluded it",
 }
 """How a fact states each reason. Without number words, so that the prose guard (which
 reads "two" or "first" as numbers) is not loosened by every note that lists one."""
 
 
-def _pooling(change: PoolingChange, outcomes: dict[str, Outcome]) -> str:
+def _pooling(change: PoolingChange, outcomes: dict[str, Outcome], by_maintainer: bool) -> str:
     outcome = outcomes[change.outcome].name
+    if change.not_pooled is None and by_maintainer:
+        return f"{outcome}: {change.study_label} is pooled again, by the Maintainer's decision."
     if change.not_pooled is None:
         return f"{outcome}: {change.study_label} is now pooled."
     return f"{outcome}: {change.study_label} {NOT_POOLED_FACTS[change.not_pooled]}."
+
+
+TRIGGER_WORDS: dict[EscalationTrigger, str] = {
+    "uncertain_eligibility": "its uncertain eligibility",
+    "shared_registry_id": "its registry ID shared with an Included Study",
+    "retraction": "its retraction",
+    "expression_of_concern": "an expression of concern on it",
+    "outcome_mismatch": "data that may not match an Outcome's definition",
+    "new_inconsistency": "the new inconsistency its update brought",
+}
+"""What an Escalation was about, as the note words it after the study's label."""
+
+KEEPS: frozenset[EscalationTrigger] = frozenset({"retraction", "expression_of_concern"})
+"""Triggers on an Included Study, which the Maintainer keeps rather than includes."""
+
+
+def _escalated(escalated: EscalatedStudy, outcomes: dict[str, Outcome]) -> str:
+    escalation = escalated.escalation
+    issue = "" if escalation.issue is None else f" (issue #{escalation.issue})"
+    about = TRIGGER_WORDS[escalation.trigger]
+    resolution = escalation.resolution
+    if resolution is None:
+        return (
+            f"{escalated.study} is held out of every Outcome until the Maintainer decides on "
+            f"{about}{issue}."
+        )
+    return (
+        f"{escalated.study}: after {about}, the Maintainer ({resolution.decided_by}) "
+        f"{_decided(escalation, resolution, outcomes)}{issue}."
+    )
+
+
+def _decided(escalation: Escalation, resolution: Resolution, outcomes: dict[str, Outcome]) -> str:
+    if escalation.trigger == "outcome_mismatch":
+        match resolution.decision:
+            case "include":
+                names = _join([outcomes[m.outcome].name for m in escalation.mismatches])
+                return f"pooled that data in {names}"
+            case "map":
+                return f"put that data in {outcomes[str(resolution.target)].name}"
+            case "exclude":
+                return "left that data out"
+    if resolution.decision == "exclude":
+        return "excluded it"
+    return "kept it in the analysis" if escalation.trigger in KEEPS else "included it"
 
 
 def _estimate(
