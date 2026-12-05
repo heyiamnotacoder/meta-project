@@ -1,13 +1,16 @@
 """The known correct outcome of a Dummy Study, and how to read it off the run (ticket #21).
 
 Each `Expectation` reads what one stage of the pipeline left in the scratch evidence store:
-the Screening Ledger, the Escalations, or the Included Study that extraction wrote.
+the Screening Ledger, the Escalations, the Included Study that extraction wrote, or the
+analysis the site would publish from it.
 """
 
 from collections.abc import Mapping
 from dataclasses import dataclass
+from functools import cached_property
 from typing import Protocol
 
+from meta_project import pipeline
 from meta_project.evidence import (
     ArmCount,
     EligibilityDecision,
@@ -16,8 +19,9 @@ from meta_project.evidence import (
     ExclusionRule,
     IncludedStudy,
     LedgerEntry,
-    NoDataReason,
+    StudyReport,
 )
+from meta_project.reporting import AnalysedLivingMetaAnalysis, UnpooledReason
 
 
 @dataclass(frozen=True)
@@ -32,7 +36,7 @@ class Observation:
 _NOT_SCREENED = Observation(False, "not screened", "The record never reached screening.")
 
 
-@dataclass(frozen=True)
+@dataclass
 class DummyStudyRun:
     """What one Dummy Study's run left behind."""
 
@@ -44,6 +48,11 @@ class DummyStudyRun:
     @property
     def ledger_entry(self) -> LedgerEntry | None:
         return next((e for e in self.state.screening_ledger if e.record.id == self.record_id), None)
+
+    @cached_property
+    def analysis(self) -> AnalysedLivingMetaAnalysis:
+        """Every Outcome's network as the site would publish it after the run."""
+        return pipeline.analyse(self.state)
 
     @property
     def included_study(self) -> IncludedStudy | None:
@@ -174,11 +183,11 @@ class AnalysedWithArms:
 
 @dataclass(frozen=True)
 class ListedNotPooled:
-    """The record is included, and `outcome` is listed as reported but never pooled, for
-    `reason`."""
+    """The record is included, and the published analysis lists it under `outcome` as
+    reported but not pooled, for `reason`."""
 
     outcome: str
-    reason: NoDataReason
+    reason: UnpooledReason
 
     @property
     def expected(self) -> str:
@@ -188,13 +197,81 @@ class ListedNotPooled:
         study = run.included_study
         if study is None:
             return run.not_included()
-        listed = study.reported_without_data.get(self.outcome)
+        outcome = next(o for o in run.analysis.outcomes if o.outcome.id == self.outcome)
+        listed = next((u for u in outcome.unpooled if u.study_id == study.id), None)
         if listed is None:
             return Observation(
                 False, _outcome_text(study, self.outcome), _notes(study, self.outcome)
             )
         observed = f"{self.outcome} listed, not pooled: {listed.reason}"
-        return Observation(listed.reason == self.reason, observed, listed.detail)
+        return Observation(listed.reason == self.reason, observed, listed.detail or "")
+
+
+@dataclass(frozen=True)
+class EntersOnly:
+    """The record is included, and enters exactly `outcomes`: no others, not even as
+    listed but not pooled."""
+
+    outcomes: frozenset[str]
+
+    @property
+    def expected(self) -> str:
+        return f"enters only: {', '.join(sorted(self.outcomes))}"
+
+    def observe(self, run: DummyStudyRun) -> Observation:
+        study = run.included_study
+        if study is None:
+            return run.not_included()
+        entered = set(study.outcomes) | set(study.reported_without_data)
+        observed = f"enters only: {', '.join(sorted(entered)) or 'nothing'}"
+        detail = "; ".join(_outcome_text(study, o) for o in sorted(study.outcomes))
+        return Observation(entered == self.outcomes, observed, detail)
+
+
+@dataclass(frozen=True)
+class NewTreatmentFor:
+    """The record is included, and a new Treatment is created for it whose name names
+    `drug`, at the network's level of detail."""
+
+    drug: str
+
+    @property
+    def expected(self) -> str:
+        return f"new Treatment: {self.drug}"
+
+    def observe(self, run: DummyStudyRun) -> Observation:
+        study = run.included_study
+        if study is None:
+            return run.not_included()
+        created = [
+            t
+            for t in run.state.definition.treatments
+            if t.added is not None and t.added.study == study.id
+        ]
+        detail = "; ".join(_outcome_text(study, o) for o in sorted(study.outcomes))
+        if not created:
+            return Observation(False, "no new Treatment", detail)
+        names = ", ".join(t.name for t in created)
+        passed = any(self.drug.casefold() in t.name.casefold() for t in created)
+        return Observation(passed, f"new Treatment: {names}", detail)
+
+
+@dataclass(frozen=True)
+class IncludedAs:
+    """The record is included as this kind of report."""
+
+    report: StudyReport
+
+    @property
+    def expected(self) -> str:
+        return f"included as {self.report}"
+
+    def observe(self, run: DummyStudyRun) -> Observation:
+        study = run.included_study
+        if study is None:
+            return run.not_included()
+        detail = "; ".join(_outcome_text(study, o) for o in sorted(study.outcomes))
+        return Observation(study.report == self.report, f"included as {study.report}", detail)
 
 
 def _outcome_text(study: IncludedStudy, outcome: str) -> str:
