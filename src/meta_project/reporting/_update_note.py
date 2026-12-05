@@ -211,6 +211,10 @@ def _added(study: AddedStudy, outcomes: dict[str, Outcome]) -> str:
     match study.source_kind:
         case "registry_results":
             source = f"ClinicalTrials.gov posted results ({study.source_ref})"
+        case "pmc_xml":
+            source = f"the open-access full text in PubMed Central ({study.source_ref})"
+        case "open_access_pdf":
+            source = f"the open-access PDF ({study.source_ref})"
         case "abstract":
             source = f"the PubMed abstract ({study.source_ref})"
         case None:

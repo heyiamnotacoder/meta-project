@@ -5,24 +5,32 @@ Layout of one Living Meta-analysis:
     <root>/<id>/living-meta-analysis.yaml   the definition
     <root>/<id>/added-treatments.yaml       Treatments the pipeline created (ADR-0012)
     <root>/<id>/studies/<study>.yaml        one file per Included Study
+    <root>/<id>/source-texts/<study>.md     the text the pipeline extracted that study from
     <root>/<id>/screening-ledger.jsonl      the Screening Ledger (ADR-0005)
     <root>/<id>/escalations/<escalation>.yaml  one file per Escalation (ADR-0009)
     <root>/<id>/update-notes/<version>.yaml  one Update Note per published version (ADR-0011)
     <root>/<id>/versions/<version>.json      the frozen site snapshot of that version
 
-A study file holds arm-level data under `outcomes`, one entry per arm, of the Outcome's
-kind:
+A study file holds each Outcome's data under `outcomes`: arm-level data, one entry per arm,
+of the Outcome's kind,
 
     binary:      {treatment: <id>, events: <int>, total: <int>}
     continuous:  {treatment: <id>, mean: <number>, sd: <number>, total: <int>}
+
+or contrast-level data (ADR-0017), estimates on the analysis scale vs a baseline arm, with
+the baseline's `se` required for two or more contrasts and every `total` optional:
+
+    baseline:  {treatment: <id>, se: <number>, total: <int>}
+    contrasts: [{treatment: <id>, estimate: <number>, se: <number>, total: <int>}, ...]
 
 It may list Outcomes it reports without usable data, each with one sentence for the reader:
 
     not_extractable: {<outcome>: <why>}     reported, but no numbers could be extracted
     unusable_design: {<outcome>: <why>}     e.g. a crossover trial without paired data
 
-It may also record its `design`, where each Outcome's numbers came from (`sources`) and
-RoB 2 per Outcome (`rob2`).
+It may also record its `design`, where each Outcome's numbers came from (`sources`),
+RoB 2 per Outcome (`rob2`) and, for a Seed that used the original tool, the study's RoB 1
+judgement (`rob1`).
 """
 
 import json
@@ -41,16 +49,21 @@ from meta_project.evidence._types import (
     EFFECT_MEASURES,
     PURPOSES,
     REPUBLISH,
+    ROB1_DOMAINS,
+    ROB1_LEVELS,
     ROB2_DOMAINS,
     ROB2_LEVELS,
     SOURCE_KINDS,
     STUDY_DESIGNS,
     STUDY_REPORTS,
     Analysis,
+    ArmContrast,
     ArmCount,
     ArmData,
     ArmMean,
+    BaselineArm,
     BayesianAnalysis,
+    ContrastData,
     DataSource,
     Direction,
     EffectMeasure,
@@ -65,6 +78,7 @@ from meta_project.evidence._types import (
     LivingMetaAnalysisDefinition,
     NoDataReason,
     Outcome,
+    OutcomeData,
     OutcomeKind,
     OutcomeReproduction,
     PublishedEstimate,
@@ -72,6 +86,8 @@ from meta_project.evidence._types import (
     ReportedWithoutData,
     ReproducedEstimate,
     Republish,
+    RoB1Judgement,
+    RoB1Level,
     RoB2Judgement,
     RoB2Level,
     SearchStrategy,
@@ -85,6 +101,7 @@ from meta_project.evidence._types import (
     Treatment,
     TreatmentAddition,
     UpdateNote,
+    treatments_of,
     without_superseded_registry_results,
 )
 
@@ -100,6 +117,7 @@ NO_DATA_KEYS: dict[str, NoDataReason] = {
 ADDED_TREATMENTS_FILE = "added-treatments.yaml"
 NOTES_DIR = "update-notes"
 VERSIONS_DIR = "versions"
+SOURCE_TEXTS_DIR = "source-texts"
 
 
 def list_ids(root: Path) -> tuple[str, ...]:
@@ -288,13 +306,22 @@ def write_update(root: Path, living_meta_analysis_id: str, update: EvidenceUpdat
         if path.exists():
             raise EvidenceError(f"{path}: a study file with this name already exists")
         _parse_study(data, after.definition, path)
+    _check_source_texts(update, new_ids, folder)
     kept_ids = {s.id for s in after.studies}
     removed = [path for path, data in _study_files(folder) if str(data["id"]) not in kept_ids]
+    removed += [
+        path
+        for path in sorted((folder / SOURCE_TEXTS_DIR).glob("*.md"))
+        if path.stem not in kept_ids
+    ]
 
     if update.treatments:
         _write_yaml(folder / ADDED_TREATMENTS_FILE, _serialise_added_treatments(after.definition))
     for path, data in new_files.items():
         _write_yaml(path, data)
+    for study_id, text in update.source_texts.items():
+        if study_id in new_ids:  # not a Registry Result its publication replaced at once
+            _write_text(folder / SOURCE_TEXTS_DIR / f"{study_id}.md", text)
     for path in removed:
         path.unlink()
     _write_yaml(folder / NOTES_DIR / f"{version}.yaml", _serialise_note(update.note))
@@ -314,6 +341,30 @@ def read_version(root: Path, living_meta_analysis_id: str, version: str) -> dict
     if not isinstance(data, dict):
         raise EvidenceError(f"{path}: expected a JSON object")
     return data
+
+
+def read_source_text(root: Path, living_meta_analysis_id: str, study_id: str) -> str:
+    path = root / living_meta_analysis_id / SOURCE_TEXTS_DIR / f"{study_id}.md"
+    if not path.is_file():
+        raise EvidenceError(f"no source text is stored for study {study_id}: {path}")
+    with path.open(encoding="utf-8", newline="") as file:
+        return file.read()
+
+
+def _check_source_texts(update: EvidenceUpdate, new_ids: set[str], folder: Path) -> None:
+    """Every study the pipeline extracts comes with the text it read (#14), and a text
+    belongs to a study of this update (which may be replaced within it, ADR-0007)."""
+    if stray := sorted(set(update.source_texts) - {s.id for s in update.studies}):
+        raise EvidenceError(f"{folder}: source text for a study not added here: {stray}")
+    extracted = {s.id for s in update.studies if s.extraction is not None} & new_ids
+    if missing := sorted(extracted - set(update.source_texts)):
+        raise EvidenceError(f"{folder}: no source text for extracted study {missing}")
+
+
+def _write_text(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as file:  # exactly as it was read
+        file.write(text)
 
 
 def _study_files(folder: Path) -> list[tuple[Path, dict[str, Any]]]:
@@ -452,29 +503,22 @@ def _parse_study(
 ) -> IncludedStudy:
     treatment_ids = {t.id for t in definition.treatments}
     kinds = {o.id: o.kind for o in definition.outcomes}
-    outcomes: dict[str, ArmData] = {}
-    for outcome_id, arms in (data.get("outcomes") or {}).items():
+    outcomes: dict[str, OutcomeData] = {}
+    for outcome_id, outcome_data in (data.get("outcomes") or {}).items():
         if outcome_id not in kinds:
             raise EvidenceError(f"{path}: unknown Outcome {outcome_id!r}")
         try:
-            parsed = _parse_arms(kinds[outcome_id], arms)
+            parsed = _parse_outcome_data(kinds[outcome_id], outcome_data)
         except EvidenceError as error:
             raise EvidenceError(f"{path}: Outcome {outcome_id!r}: {error}") from error
-        for arm in parsed:
-            if arm.treatment not in treatment_ids:
-                raise EvidenceError(f"{path}: unknown Treatment {arm.treatment!r}")
+        for treatment in treatments_of(parsed):
+            if treatment not in treatment_ids:
+                raise EvidenceError(f"{path}: unknown Treatment {treatment!r}")
         outcomes[str(outcome_id)] = parsed
     provenance = data.get("extraction")
     pmid = data.get("pmid")
     design = data.get("design")
-    sources = {
-        str(o): DataSource(
-            file=str(src["file"]),
-            rows=tuple(int(r) for r in src["rows"]),
-            note=None if src.get("note") is None else str(src["note"]).strip(),
-        )
-        for o, src in (data.get("sources") or {}).items()
-    }
+    sources = {str(o): _parse_source(src) for o, src in (data.get("sources") or {}).items()}
     rob2 = {str(o): _parse_rob2(j) for o, j in (data.get("rob2") or {}).items()}
     for key, by_outcome in (("sources", sources), ("rob2", rob2)):
         unknown = set(by_outcome) - set(outcomes)
@@ -495,6 +539,7 @@ def _parse_study(
         else cast(StudyDesign, _one_of(design, STUDY_DESIGNS, "design")),
         sources=sources,
         rob2=rob2,
+        rob1=None if data.get("rob1") is None else _parse_rob1(data["rob1"]),
         doi=_optional(data.get("doi")),
         extraction=None if provenance is None else _parse_provenance(provenance),
     )
@@ -504,6 +549,65 @@ _ARM_FIELDS: dict[OutcomeKind, set[str]] = {
     "binary": {"treatment", "events", "total"},
     "continuous": {"treatment", "mean", "sd", "total"},
 }
+
+
+def _parse_outcome_data(kind: OutcomeKind, data: object) -> OutcomeData:
+    """A list of arms, or a mapping of contrast-level data (ADR-0017)."""
+    if isinstance(data, dict):
+        return _parse_contrasts(data)
+    if not isinstance(data, list):
+        raise EvidenceError("expected a list of arms or contrast-level data")
+    return _parse_arms(kind, data)
+
+
+_CONTRAST_FIELDS = {"baseline", "contrasts"}
+_BASELINE_FIELDS = {"treatment", "se", "total"}
+_ARM_CONTRAST_FIELDS = {"treatment", "estimate", "se", "total"}
+
+
+def _parse_contrasts(data: dict[str, Any]) -> ContrastData:
+    _exact_fields(data, _CONTRAST_FIELDS, _CONTRAST_FIELDS, "contrast-level data")
+    baseline = data["baseline"]
+    _exact_fields(baseline, {"treatment"}, _BASELINE_FIELDS, "the baseline")
+    contrasts = data["contrasts"]
+    if not isinstance(contrasts, list):
+        raise EvidenceError("contrasts must be a list")
+    for contrast in contrasts:
+        _exact_fields(contrast, {"treatment", "estimate", "se"}, _ARM_CONTRAST_FIELDS, "a contrast")
+    return ContrastData(
+        BaselineArm(
+            treatment=str(baseline["treatment"]),
+            standard_error=_optional_float(baseline.get("se")),
+            total=_optional_int(baseline.get("total")),
+        ),
+        tuple(
+            ArmContrast(
+                treatment=str(c["treatment"]),
+                estimate=float(c["estimate"]),
+                standard_error=float(c["se"]),
+                total=_optional_int(c.get("total")),
+            )
+            for c in contrasts
+        ),
+    )
+
+
+def _exact_fields(data: object, required: set[str], allowed: set[str], what: str) -> None:
+    if not isinstance(data, dict) or not required <= set(data) <= allowed:
+        fields = sorted(data) if isinstance(data, dict) else data
+        raise EvidenceError(
+            f"{what} has exactly {sorted(required)}"
+            + (f", and optionally {sorted(allowed - required)}" if allowed - required else "")
+            + f", got {fields}"
+        )
+
+
+def _optional_float(value: object) -> float | None:
+    return None if value is None else float(cast(float, value))
+
+
+def _optional_int(value: object) -> int | None:
+    return None if value is None else int(cast(int, value))
 
 
 def _parse_arms(kind: OutcomeKind, arms: list[dict[str, Any]]) -> ArmData:
@@ -544,7 +648,7 @@ def _registry_ids(value: object, path: Path) -> tuple[str, ...]:
 
 def _parse_without_data(
     data: dict[str, Any],
-    with_data: dict[str, ArmData],
+    with_data: dict[str, OutcomeData],
     outcome_ids: set[str],
     path: Path,
 ) -> dict[str, ReportedWithoutData]:
@@ -561,6 +665,20 @@ def _parse_without_data(
     return without
 
 
+def _parse_source(data: dict[str, Any]) -> DataSource:
+    return DataSource(
+        file=str(data["file"]),
+        rows=tuple(int(r) for r in data["rows"]),
+        note=None if data.get("note") is None else str(data["note"]).strip(),
+    )
+
+
+def _serialise_source(source: DataSource) -> dict[str, Any]:
+    return {"file": source.file, "rows": list(source.rows)} | (
+        {"note": source.note} if source.note else {}
+    )
+
+
 def _parse_rob2(data: dict[str, Any]) -> RoB2Judgement:
     def level(value: object, field: str) -> RoB2Level:
         return cast(RoB2Level, _one_of(value, ROB2_LEVELS, field))
@@ -569,22 +687,42 @@ def _parse_rob2(data: dict[str, Any]) -> RoB2Judgement:
         _one_of(d, ROB2_DOMAINS, "rob2 domain"): level(v, f"rob2.{d}")
         for d, v in (data.get("domains") or {}).items()
     }
-    support = {
-        str(d): _support(text, f"rob2.support.{d}")
-        for d, text in (data.get("support") or {}).items()
-    }
-    if unjudged := sorted(set(support) - set(domains)):
-        raise EvidenceError(f"rob2 support for domains without a judgement: {unjudged}")
     overall_support = data.get("overall_support")
     return RoB2Judgement(
         overall=level(data["overall"], "rob2.overall"),
         domains=domains,
         overall_derived=data.get("overall_derived") is True,
-        support=support,
+        support=_domain_support(data, domains, "rob2"),
         overall_support=None
         if overall_support is None
         else _support(overall_support, "rob2.overall_support"),
     )
+
+
+def _parse_rob1(data: dict[str, Any]) -> RoB1Judgement:
+    domains = {
+        _one_of(d, ROB1_DOMAINS, "rob1 domain"): cast(
+            RoB1Level, _one_of(v, ROB1_LEVELS, f"rob1.{d}")
+        )
+        for d, v in (data.get("domains") or {}).items()
+    }
+    source = data.get("source")
+    return RoB1Judgement(
+        domains=domains,
+        support=_domain_support(data, domains, "rob1"),
+        source=None if source is None else _parse_source(source),
+    )
+
+
+def _domain_support(data: dict[str, Any], domains: dict[str, Any], key: str) -> dict[str, str]:
+    """A judgement's reasons per domain; every one must be for a judged domain."""
+    support = {
+        str(d): _support(text, f"{key}.support.{d}")
+        for d, text in (data.get("support") or {}).items()
+    }
+    if unjudged := sorted(set(support) - set(domains)):
+        raise EvidenceError(f"{key} support for domains without a judgement: {unjudged}")
+    return support
 
 
 def _support(text: object, field: str) -> str:
@@ -634,8 +772,8 @@ def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
     if study.design is not None:
         data["design"] = study.design
     data["outcomes"] = {
-        outcome_id: [_serialise_arm(arm) for arm in arms]
-        for outcome_id, arms in study.outcomes.items()
+        outcome_id: _serialise_outcome_data(outcome_data)
+        for outcome_id, outcome_data in study.outcomes.items()
     }
     for key, reason in NO_DATA_KEYS.items():
         if without := {
@@ -643,10 +781,7 @@ def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
         }:
             data[key] = without
     if study.sources:
-        data["sources"] = {
-            o: {"file": s.file, "rows": list(s.rows)} | ({"note": s.note} if s.note else {})
-            for o, s in study.sources.items()
-        }
+        data["sources"] = {o: _serialise_source(s) for o, s in study.sources.items()}
     if study.rob2:
         data["rob2"] = {
             o: {"overall": j.overall}
@@ -656,6 +791,13 @@ def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
             | ({"overall_support": j.overall_support} if j.overall_support else {})
             for o, j in study.rob2.items()
         }
+    if study.rob1 is not None:
+        rob1 = study.rob1
+        data["rob1"] = (
+            {"domains": dict(rob1.domains)}
+            | ({"support": dict(rob1.support)} if rob1.support else {})
+            | ({"source": _serialise_source(rob1.source)} if rob1.source else {})
+        )
     if (provenance := study.extraction) is not None:
         data["extraction"] = {
             "record": provenance.record,
@@ -710,6 +852,26 @@ def _one_of(value: object, allowed: tuple[str, ...], field: str) -> str:
     if value not in allowed:
         raise EvidenceError(f"{field} must be one of {allowed}, got {value!r}")
     return str(value)
+
+
+def _serialise_outcome_data(data: OutcomeData) -> list[dict[str, Any]] | dict[str, Any]:
+    if not isinstance(data, ContrastData):
+        return [_serialise_arm(arm) for arm in data]
+    baseline = data.baseline
+    return {
+        "baseline": {"treatment": baseline.treatment}
+        | _when("se", baseline.standard_error)
+        | _when("total", baseline.total),
+        "contrasts": [
+            {"treatment": c.treatment, "estimate": c.estimate, "se": c.standard_error}
+            | _when("total", c.total)
+            for c in data.contrasts
+        ],
+    }
+
+
+def _when(key: str, value: object) -> dict[str, Any]:
+    return {} if value is None else {key: value}
 
 
 def _serialise_arm(arm: ArmCount | ArmMean) -> dict[str, Any]:

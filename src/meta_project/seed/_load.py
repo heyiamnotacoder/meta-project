@@ -6,10 +6,19 @@ from pathlib import Path
 
 from meta_project.evidence import EvidenceError, LivingMetaAnalysisDefinition, Trace
 from meta_project.seed._cochrane_lax_2024 import (
-    DATASET,
+    DATASET as COCHRANE_LAX_2024,
+)
+from meta_project.seed._cochrane_lax_2024 import (
     TRACES,
     load_cochrane_lax_2024,
     published_cochrane_lax_2024,
+)
+from meta_project.seed._drucker_2024 import (
+    DATASET as DRUCKER_2024,
+)
+from meta_project.seed._drucker_2024 import (
+    load_drucker_2024,
+    published_drucker_2024,
 )
 from meta_project.seed._fetch import (
     Download,
@@ -33,7 +42,7 @@ class SeedDataset:
     """Outcome id -> why its mismatched estimates differ, with the evidence."""
     remote: RemoteCopy | None = None
     """Set when the folder's files may not be redistributed: they are fetched from the
-    publisher instead of committed (ADR-0017)."""
+    publisher instead of committed (ADR-0018)."""
 
     def checked_folder(self, seed_sources: Path) -> Path:
         """The folder. Raises `SeedSourcesError` if fetched files are missing."""
@@ -45,12 +54,15 @@ class SeedDataset:
 
 DATASETS: Mapping[str, SeedDataset] = {
     "https://doi.org/10.17605/OSF.IO/6UJGA": SeedDataset(
-        DATASET,
+        COCHRANE_LAX_2024,
         load_cochrane_lax_2024,
         published_cochrane_lax_2024,
         TRACES,
         # OSF sets no licence, so the workbooks stay out of the repository.
         RemoteCopy(manifest="osf-file-manifest.jsonl", under="osf/"),
+    ),
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11255974/": SeedDataset(
+        DRUCKER_2024, load_drucker_2024, published_drucker_2024, {}
     ),
 }
 """A Seed's published data (`seed.data` in the definition) -> the code that reads it."""
@@ -72,7 +84,7 @@ def load_seed(definition: LivingMetaAnalysisDefinition, seed_sources: Path) -> S
 
 
 def missing_seed_sources(seed_sources: Path) -> tuple[str, ...]:
-    """The folders of every Seed whose fetched files are not all present (ADR-0017)."""
+    """The folders of every Seed whose fetched files are not all present (ADR-0018)."""
     missing = []
     for found in DATASETS.values():
         try:
@@ -85,7 +97,7 @@ def missing_seed_sources(seed_sources: Path) -> tuple[str, ...]:
 def fetch_seed(
     definition: LivingMetaAnalysisDefinition, seed_sources: Path, download: Download
 ) -> tuple[str, ...]:
-    """Fetch the Seed's uncommitted source files (ADR-0017). Returns the paths fetched;
+    """Fetch the Seed's uncommitted source files (ADR-0018). Returns the paths fetched;
     none when the Seed's files are all committed or already present."""
     found = dataset(definition)
     if found.remote is None:

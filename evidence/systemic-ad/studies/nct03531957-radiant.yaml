@@ -1,0 +1,107 @@
+id: nct03531957-radiant
+label: NCT03531957 (RADIANT)
+registry_ids:
+- NCT03531957
+design: parallel
+outcomes:
+  easi-75:
+  - treatment: asn002-40mg-od
+    events: 30
+    total: 61
+  - treatment: asn002-60mg-od
+    events: 29
+    total: 59
+  - treatment: asn002-80mg-od
+    events: 31
+    total: 63
+  - treatment: placebo
+    events: 23
+    total: 60
+  iga-success:
+  - treatment: asn002-40mg-od
+    events: 13
+    total: 49
+  - treatment: asn002-60mg-od
+    events: 14
+    total: 47
+  - treatment: asn002-80mg-od
+    events: 10
+    total: 43
+  - treatment: placebo
+    events: 8
+    total: 42
+  serious-adverse-events:
+  - treatment: asn002-40mg-od
+    events: 4
+    total: 61
+  - treatment: asn002-60mg-od
+    events: 0
+    total: 59
+  - treatment: asn002-80mg-od
+    events: 2
+    total: 63
+  - treatment: placebo
+    events: 0
+    total: 60
+sources:
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1757
+    - 1758
+    - 1759
+    - 1760
+    note: 'ASN002_40mg_OD events rounded as the Seed''s code does: 29.89 -> 30; ASN002_60mg_OD events
+      rounded as the Seed''s code does: 28.851 -> 29; ASN002_80mg_OD events rounded as the Seed''s code
+      does: 30.744 -> 31; Placebo events rounded as the Seed''s code does: 22.86 -> 23'
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1761
+    - 1762
+    - 1763
+    - 1764
+    note: 'ASN002_40mg_OD events rounded as the Seed''s code does: 12.985 -> 13; ASN002_60mg_OD events
+      rounded as the Seed''s code does: 14.006 -> 14; ASN002_80mg_OD events rounded as the Seed''s code
+      does: 10.019 -> 10; Placebo events rounded as the Seed''s code does: 7.98 -> 8'
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1773
+    - 1774
+    - 1775
+    - 1776
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: Protocol "The master randomization list will be kept secured until the
+      study blind is broken at the end of study. This list will be uploaded into an Interactive Web Response
+      System (IWRS). The investigator or designee will be able to acquire a randomization number for eligible
+      subjects by connecting to the IWRS. "
+    allocation_concealment: Protocol "The master randomization list will be kept secured until the study
+      blind is broken at the end of study. This list will be uploaded into an Interactive Web Response
+      System (IWRS). The investigator or designee will be able to acquire a randomization number for eligible
+      subjects by connecting to the IWRS. "
+    blinding_of_participants_and_personnel: 'Protocol: " At all times, treatment and randomization information
+      will be kept confidential and will not be released to the investigator, the study staff, the contract
+      research organization (CRO), or the sponsor’s study team until after the conclusion of the study.
+      "'
+    blinding_of_outcome_assessment: 'Protocol: " At all times, treatment and randomization information
+      will be kept confidential and will not be released to the investigator, the study staff, the contract
+      research organization (CRO), or the sponsor’s study team until after the conclusion of the study.
+      "'
+    incomplete_outcome_data: Low dropout; similar between arms
+    selective_reporting: Prespecific outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 82
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 189'

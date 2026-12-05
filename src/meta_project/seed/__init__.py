@@ -3,7 +3,7 @@ and reproduce its published pooled estimates from that data (Seed Reproduction).
 
 This is the only module that reads the Seed source files in `seed-sources/` (ADR-0004).
 It never edits them. The only files it writes there are the ones we may not redistribute,
-fetched byte for byte from their publisher into a git-ignored path (ADR-0017). What it
+fetched byte for byte from their publisher into a git-ignored path (ADR-0018). What it
 loads reaches the evidence store through `evidence`.
 """
 

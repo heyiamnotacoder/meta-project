@@ -1,0 +1,127 @@
+id: katoh-2022-rising-up
+label: Katoh 2022 (Rising Up)
+pmid: '34988493'
+registry_ids:
+- NCT03661138
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: placebo
+    events: 26
+    total: 90
+  - treatment: upadacitinib-15mg-od
+    events: 77
+    total: 91
+  - treatment: upadacitinib-30mg-od
+    events: 79
+    total: 91
+  easi-75:
+  - treatment: placebo
+    events: 17
+    total: 90
+  - treatment: upadacitinib-15mg-od
+    events: 59
+    total: 91
+  - treatment: upadacitinib-30mg-od
+    events: 68
+    total: 91
+  easi-90:
+  - treatment: placebo
+    events: 6
+    total: 90
+  - treatment: upadacitinib-15mg-od
+    events: 38
+    total: 91
+  - treatment: upadacitinib-30mg-od
+    events: 44
+    total: 91
+  iga-success:
+  - treatment: placebo
+    events: 6
+    total: 90
+  - treatment: upadacitinib-15mg-od
+    events: 37
+    total: 91
+  - treatment: upadacitinib-30mg-od
+    events: 43
+    total: 91
+  serious-adverse-events:
+  - treatment: placebo
+    events: 1
+    total: 90
+  - treatment: upadacitinib-15mg-od
+    events: 1
+    total: 91
+  - treatment: upadacitinib-30mg-od
+    events: 1
+    total: 91
+  withdrawals-adverse-events:
+  - treatment: placebo
+    events: 0
+    total: 90
+  - treatment: upadacitinib-15mg-od
+    events: 2
+    total: 91
+  - treatment: upadacitinib-30mg-od
+    events: 0
+    total: 91
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 979
+    - 980
+    - 981
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 976
+    - 977
+    - 978
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 973
+    - 974
+    - 975
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 970
+    - 971
+    - 972
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 964
+    - 965
+    - 966
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 967
+    - 968
+    - 969
+rob1:
+  domains:
+    random_sequence_generation: unclear
+    allocation_concealment: unclear
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: unclear
+    other_bias: low
+  support:
+    random_sequence_generation: Insufficient detail given
+    allocation_concealment: Insufficient detail given
+    blinding_of_participants_and_personnel: Double blind. Matching placebo.
+    blinding_of_outcome_assessment: Double blind. Matching placebo.
+    incomplete_outcome_data: Low dropout; similar between arms; ITT
+    selective_reporting: CT.gov only specifies safety outcomes; unclear whether QoL, POEM were measured
+      and not reported.
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 68
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 163'

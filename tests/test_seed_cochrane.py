@@ -10,7 +10,13 @@ from pathlib import Path
 
 import pytest
 
-from meta_project.evidence import ArmCount, EvidenceError, EvidenceStore, IncludedStudy
+from meta_project.evidence import (
+    ArmCount,
+    ContrastData,
+    EvidenceError,
+    EvidenceStore,
+    IncludedStudy,
+)
 from meta_project.pipeline import load_seed_into
 from meta_project.seed import SeedLoad, load_seed
 
@@ -32,6 +38,7 @@ def study(label: str) -> IncludedStudy:
 
 def arms(label: str, outcome: str) -> dict[str, tuple[int, int]]:
     data = study(label).outcomes[outcome]
+    assert not isinstance(data, ContrastData)
     assert all(isinstance(a, ArmCount) for a in data)
     return {a.treatment: (a.events, a.total) for a in data if isinstance(a, ArmCount)}
 
@@ -126,6 +133,7 @@ def test_every_loaded_arm_is_a_treatment_of_the_definition() -> None:
     treatments = {t.id for t in definition.treatments}
     for s in seed().studies:
         for outcome_arms in s.outcomes.values():
+            assert not isinstance(outcome_arms, ContrastData)
             assert all(isinstance(a, ArmCount) and a.treatment in treatments for a in outcome_arms)
 
 

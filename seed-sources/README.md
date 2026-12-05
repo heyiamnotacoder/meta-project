@@ -2,7 +2,7 @@
 
 Verbatim copies of the third-party datasets that the Living Meta-analyses are seeded from (the Seed Meta-analyses' data) and that the statistics fixtures are built on (ADR-0004). The migraine dataset is a fixture only, not a Seed. Nothing in here is evidence: the evidence store is built *from* these files, and they are never edited.
 
-Two sets of files may not be redistributed, so they are not committed (ADR-0017): the Cochrane OSF workbooks, which `uv run meta-project seed-fetch topical-ad` downloads into `cochrane-lax-2024/osf/` and checks against `SHA256SUMS`, and the eczematherapies.com files, which no code reads. Both paths are git-ignored.
+Two sets of files may not be redistributed, so they are not committed (ADR-0018): the Cochrane OSF workbooks, which `uv run meta-project seed-fetch topical-ad` downloads into `cochrane-lax-2024/osf/` and checks against `SHA256SUMS`, and the eczematherapies.com files, which no code reads. Both paths are git-ignored.
 
 | Folder | Dataset | Used for |
 | --- | --- | --- |

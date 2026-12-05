@@ -9,7 +9,7 @@ topical-ad: not live yet (the Maintainer has not signed off the loaded Seed data
 ## Once for the repository
 
 1. **Add the `ANTHROPIC_API_KEY` secret** (Settings → Secrets and variables → Actions → New repository secret). Screening and extraction can't run without it. `NCBI_API_KEY` is optional (faster PubMed).
-2. **Turn on GitHub Pages** (Settings → Pages → Source: GitHub Actions). The repository is public, so Pages is free. Restricted Seed source files are fetched, not committed (ADR-0017).
+2. **Turn on GitHub Pages** (Settings → Pages → Source: GitHub Actions). The repository is public, so Pages is free. Restricted Seed source files are fetched, not committed (ADR-0018).
 3. Optional: set the `LLM_MONTHLY_CAP_USD` variable. The default cap is $50 a month (ADR-0006).
 
 ## For each pilot, in this order

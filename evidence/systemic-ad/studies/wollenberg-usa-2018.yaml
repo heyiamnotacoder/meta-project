@@ -1,0 +1,135 @@
+id: wollenberg-usa-2018
+label: Wollenberg USA 2018
+pmid: '29906525'
+registry_ids:
+- NCT02347176
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: placebo
+    events: 26
+    total: 51
+  - treatment: tralokinumab-150mg-q2w
+    events: 34
+    total: 51
+  - treatment: tralokinumab-300mg-q2w
+    events: 38
+    total: 52
+  - treatment: tralokinumab-45mg-q2w
+    events: 27
+    total: 50
+  iga-success:
+  - treatment: placebo
+    events: 6
+    total: 51
+  - treatment: tralokinumab-150mg-q2w
+    events: 10
+    total: 51
+  - treatment: tralokinumab-300mg-q2w
+    events: 13
+    total: 52
+  - treatment: tralokinumab-45mg-q2w
+    events: 6
+    total: 50
+  serious-adverse-events:
+  - treatment: tralokinumab-150mg-q2w
+    events: 2
+    total: 51
+  - treatment: tralokinumab-300mg-q2w
+    events: 0
+    total: 52
+  - treatment: tralokinumab-45mg-q2w
+    events: 3
+    total: 50
+  - treatment: placebo
+    events: 1
+    total: 51
+  withdrawals-adverse-events:
+  - treatment: tralokinumab-150mg-q2w
+    events: 3
+    total: 51
+  - treatment: tralokinumab-300mg-q2w
+    events: 0
+    total: 52
+  - treatment: tralokinumab-45mg-q2w
+    events: 2
+    total: 50
+  - treatment: placebo
+    events: 5
+    total: 51
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1560
+    - 1561
+    - 1562
+    - 1563
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1564
+    - 1565
+    - 1566
+    - 1567
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 649
+    - 655
+    - 661
+    - 663
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 650
+    - 656
+    - 662
+    - 664
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "Participants were randomized 1:1:1:1 to receive placebo or tralokinumab….",
+      "An Interactive Web and Voice Response System (IWRS/IVRS) was used to randomize patients to a treatment
+      group. A patient was considered randomized into the study when the site staff notified the IWRS/IVRS
+      that the patient met the study eligibility criteria and the IWRS/IVRS provided the assignment of
+      investigational product kit numbers." Comment: sufficiently described in publication and supplementary
+      methods'
+    allocation_concealment: 'Quote: "Participants were randomized 1:1:1:1 to receive placebo or tralokinumab….",
+      "An Interactive Web and Voice Response System (IWRS/IVRS) was used to randomize patients to a treatment
+      group. A patient was considered randomized into the study when the site staff notified the IWRS/IVRS
+      that the patient met the study eligibility criteria and the IWRS/IVRS provided the assignment of
+      investigational product kit numbers." Comment: sufficiently described in publication and supplementary
+      methods'
+    blinding_of_participants_and_personnel: 'Quote: "This was a double-blind study in which patients,
+      investigators, and sponsor staff were blinded to the treatment received. Tralokinumab and placebo
+      are visually distinct when stored in vials and are not matched for viscosity; however, they cannot
+      be visually distinguished when drawn into a syringe. Therefore, to ensure appropriate blinding in
+      the study, investigational product was handled by an unblinded investigational product manager at
+      the site and was administered by an unblinded study team member who was not involved in the management
+      of patients." Comment: sufficiently described in publication and supplementary methods'
+    blinding_of_outcome_assessment: 'Quote: "This was a double-blind study in which patients, investigators,
+      and sponsor staff were blinded to the treatment received. Tralokinumab and placebo are visually
+      distinct when stored in vials and are not matched for viscosity; however, they cannot be visually
+      distinguished when drawn into a syringe. Therefore, to ensure appropriate blinding in the study,
+      investigational product was handled by an unblinded investigational product manager at the site
+      and was administered by an unblinded study team member who was not involved in the management of
+      patients." Comment: sufficiently described in publication and supplementary methods'
+    incomplete_outcome_data: 'Quote: "The primary population for analysis was the intention-to-treat (ITT)
+      population…", "For continuous end points, no imputation for missing data was applied. For binary
+      end points, a last observation carried forward approach was used." Comment: handling of drop-outs
+      sufficiently described'
+    selective_reporting: all outcomes reported
+    other_bias: no reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 52
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 83'

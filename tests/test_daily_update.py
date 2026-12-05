@@ -17,11 +17,26 @@ from typing import Any
 import jsonschema
 
 from meta_project import extraction, reporting, screening
-from meta_project.evidence import ArmCount, ArmMean, EvidenceStore, ScreenedRecord
+from meta_project.evidence import (
+    ArmCount,
+    ArmMean,
+    ContrastData,
+    EvidenceStore,
+    ScreenedRecord,
+    treatments_of,
+)
 from meta_project.issues import Issue, IssueComment, IssueRef
 from meta_project.llm import LlmReply, LlmRequest
 from meta_project.pipeline import build_site_data, daily_run
-from meta_project.retrieval import RetrievalError, Retriever, SourceText
+from meta_project.retrieval import (
+    ClinicalTrialsGovResults,
+    EuropePmcArticles,
+    OpenAccessPdf,
+    PmcFullText,
+    RetrievalError,
+    Retriever,
+    SourceText,
+)
 from meta_project.search import PublicationNotice, Record, SearchWindow
 
 REPO = Path(__file__).resolve().parent.parent
@@ -342,6 +357,7 @@ def test_an_eligible_record_is_included_refitted_and_published_as_a_dated_versio
     assert provenance.pipeline_version == extraction.EXTRACTION_VERSION.label
     assert provenance.extracted_on == date(2026, 12, 3)
     assert "Posted results of NCT00000501" in llm.prompts[(EXTRACTOR, record.id)]
+    assert store.read_source_text(LMA, study.id) == "Posted results of NCT00000501"
     assert state.awaiting_inclusion == ()
 
     # Its RoB 2 judgement, from the same extraction call, for the Outcome it entered.
@@ -445,6 +461,53 @@ def test_a_record_whose_source_fails_waits_while_the_others_are_included(
     assert [e.record.id for e in state.awaiting_inclusion] == [down.id]
 
 
+def test_the_full_text_found_is_what_is_extracted_from_recorded_and_stored(
+    tmp_path: Path,
+) -> None:
+    """Seam 1 with the real providers behind one fake fetcher: no posted results, but the
+    article is in PubMed Central's open-access collection, so its XML is read (#14)."""
+    store = _store(tmp_path)
+    record = _record("901", date(2026, 11, 20))
+    jats = (REPO / "tests" / "fixtures" / "full-text" / "ficta-1.xml").read_bytes()
+    europe_pmc = "https://www.ebi.ac.uk/europepmc/webservices/rest"
+    article = {"pmid": "901", "pmcid": "PMC9000001", "inEPMC": "Y", "isOpenAccess": "Y"}
+
+    def fetch(url: str) -> bytes | None:
+        if url.startswith(f"{europe_pmc}/search?"):
+            return json.dumps({"resultList": {"result": [article]}}).encode()
+        return {f"{europe_pmc}/PMC9000001/fullTextXML": jats}.get(url)
+
+    class NoPdfs:
+        def to_markdown(self, pdf: bytes) -> str:
+            raise AssertionError("the XML comes first")
+
+    articles = EuropePmcArticles(fetch)
+    retriever = Retriever(
+        [
+            ClinicalTrialsGovResults(fetch),
+            PmcFullText(articles),
+            OpenAccessPdf(articles, NoPdfs(), fetch),
+            FakeAbstracts(),
+        ]
+    )
+    llm = FakeLlm()
+    llm.script[(EXTRACTOR, record.id)] = _extracted(
+        "FICTA-1", [("placebo", 18, 120), ("alfadrug", 61, 120)]
+    )
+
+    assert _update(store, date(2026, 12, 3), [record], llm, retriever) == "2026-12-03"
+
+    [study] = [s for s in store.load(LMA).studies if s.label == "FICTA-1"]
+    assert study.extraction is not None
+    assert (study.extraction.source_kind, study.extraction.source_ref) == (
+        "pmc_xml",
+        "PMC9000001",
+    )
+    stored = store.read_source_text(LMA, study.id)
+    assert "| EASI-75 | 61 (50.8%) | 18 (15.0%) |" in stored
+    assert stored in llm.prompts[(EXTRACTOR, record.id)], "stored exactly as the model read it"
+
+
 def test_update_note_prose_with_a_number_not_in_the_difference_is_never_published(
     tmp_path: Path,
 ) -> None:
@@ -506,6 +569,7 @@ def test_an_update_is_one_commit(tmp_path: Path) -> None:
     changed = git("show", "--name-only", "--format=", "HEAD").split()
     assert sorted(changed) == [
         f"evidence/{LMA}/screening-ledger.jsonl",
+        f"evidence/{LMA}/source-texts/pubmed-801.md",
         f"evidence/{LMA}/studies/pubmed-801.yaml",
         f"evidence/{LMA}/update-notes/2026-12-03.yaml",
         f"evidence/{LMA}/versions/2026-12-03.json",
@@ -559,7 +623,7 @@ def test_a_new_drug_becomes_a_new_treatment_and_is_announced(tmp_path: Path) -> 
     assert gamma.added is not None
     assert (gamma.added.version, gamma.added.study) == ("2026-12-03", "pubmed-911")
     [study] = [s for s in state.studies if s.id not in SEED_STUDIES]
-    assert [a.treatment for a in study.outcomes["responder"]] == ["placebo", gamma.id]
+    assert treatments_of(study.outcomes["responder"]) == ("placebo", gamma.id)
     [note] = state.update_notes
     assert "New Treatment: Gammadrug 5 mg, created for GAMMA-1." in note.facts
     assert any(f.startswith("Treatment response, Gammadrug 5 mg vs Placebo") for f in note.facts)
@@ -681,6 +745,7 @@ def test_design_rules_turn_reported_arms_into_data_that_counts_no_patient_twice(
 
     def arms(label: str, outcome: str) -> list[tuple[str, int, int]]:
         data = new[label].outcomes[outcome]
+        assert not isinstance(data, ContrastData)
         assert all(isinstance(a, ArmCount) for a in data)
         return [(a.treatment, a.events, a.total) for a in data if isinstance(a, ArmCount)]
 
@@ -780,6 +845,7 @@ def test_continuous_outcomes_enter_through_the_daily_update_with_the_handbook_ru
 
     def means(label: str) -> list[tuple[str, float, float, int]]:
         data = new[label].outcomes["itch"]
+        assert not isinstance(data, ContrastData)
         assert all(isinstance(a, ArmMean) for a in data)
         return [
             (a.treatment, a.mean, round(a.sd, 4), a.total) for a in data if isinstance(a, ArmMean)

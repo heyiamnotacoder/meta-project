@@ -1,0 +1,43 @@
+id: munro-uk-1994
+label: Munro UK 1994
+pmid: '8148281'
+design: crossover
+outcomes:
+  withdrawals-adverse-events:
+  - treatment: cyclosporine-5mg-od
+    events: 0
+    total: 9
+  - treatment: placebo
+    events: 0
+    total: 10
+sources:
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 269
+    - 270
+    note: 'crossover trial: counts used as the Seed extracted them (first period)'
+rob1:
+  domains:
+    random_sequence_generation: unclear
+    allocation_concealment: unclear
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: unclear
+    incomplete_outcome_data: high
+    selective_reporting: unclear
+    other_bias: unclear
+  support:
+    random_sequence_generation: Insufficient information available from publication or online supplements
+    allocation_concealment: Insufficient information
+    blinding_of_participants_and_personnel: 'Quote: "...identical placebo capsules..." Comment: sufficiently
+      described in publication'
+    blinding_of_outcome_assessment: Insufficient information from publication
+    incomplete_outcome_data: 21% drop outs, no information on handling of missing data A lot of early
+      cross-over in the placebo arm
+    selective_reporting: protocol not cited
+    other_bias: Unvalidated new outcome measure
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 28
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 10, 11'

@@ -1,5 +1,6 @@
 """The evidence state of one Living Meta-analysis, as read from the evidence store."""
 
+import math
 import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field, replace
@@ -67,7 +68,8 @@ class Outcome:
     id: str
     name: str
     kind: OutcomeKind
-    """Binary Outcomes have `ArmCount` data, continuous ones `ArmMean` data."""
+    """Binary Outcomes have `ArmCount` data, continuous ones `ArmMean` data. Either kind
+    can instead have `ContrastData` on its effect measure's analysis scale (ADR-0017)."""
     effect_measure: EffectMeasure
     better: Direction
     """Whether a higher or a lower effect measure is better for patients (for rankings)."""
@@ -223,6 +225,83 @@ ArmData = tuple[ArmCount, ...] | tuple[ArmMean, ...]
 continuous one."""
 
 
+@dataclass(frozen=True)
+class BaselineArm:
+    """The arm a contrast-level study's estimates are against."""
+
+    treatment: str
+    standard_error: float | None = None
+    """The baseline arm's own standard error on the analysis scale: squared, it is the
+    covariance of two of the study's contrasts. Required with two or more contrasts."""
+    total: int | None = None
+    """Participants, where reported (shown on the site, never pooled)."""
+
+
+@dataclass(frozen=True)
+class ArmContrast:
+    """One arm's effect vs the baseline arm on the Outcome's analysis scale (the log odds
+    ratio, the mean difference or the SMD), with its standard error."""
+
+    treatment: str
+    estimate: float
+    standard_error: float
+    total: int | None = None
+    """Participants, where reported (shown on the site, never pooled)."""
+
+
+@dataclass(frozen=True)
+class ContrastData:
+    """Contrast-level data (ADR-0017): a study's effect estimates instead of its arms, such
+    as a crossover trial's paired estimate or a cluster trial's cluster-adjusted one."""
+
+    baseline: BaselineArm
+    contrasts: tuple[ArmContrast, ...]
+
+    def __post_init__(self) -> None:
+        if not self.contrasts:
+            raise EvidenceError("contrast-level data needs at least one contrast")
+        if len(set(self.treatments)) < len(self.treatments):
+            raise EvidenceError(f"a Treatment appears twice in {list(self.treatments)}")
+        for c in self.contrasts:
+            if not math.isfinite(c.estimate):
+                raise EvidenceError(f"{c.treatment}: the estimate must be a number")
+            if not (math.isfinite(c.standard_error) and c.standard_error > 0):
+                raise EvidenceError(
+                    f"{c.treatment}: the standard error must be above 0, got {c.standard_error}"
+                )
+        for total in (self.baseline.total, *(c.total for c in self.contrasts)):
+            if total is not None and total < 1:
+                raise EvidenceError(f"total must be at least 1, got {total}")
+        se = self.baseline.standard_error
+        if se is None:
+            if len(self.contrasts) > 1:
+                raise EvidenceError(
+                    "two or more contrasts need the baseline arm's standard error (their "
+                    "covariance)"
+                )
+        elif not (math.isfinite(se) and 0 <= se < min(c.standard_error for c in self.contrasts)):
+            raise EvidenceError(
+                f"the baseline arm's standard error must be at least 0 and below every "
+                f"contrast's, got {se}"
+            )
+
+    @property
+    def treatments(self) -> tuple[str, ...]:
+        """The baseline first, then the contrasts' Treatments in order."""
+        return (self.baseline.treatment, *(c.treatment for c in self.contrasts))
+
+
+OutcomeData = ArmData | ContrastData
+"""One study's data for one Outcome: arm-level (the usual) or contrast-level."""
+
+
+def treatments_of(data: OutcomeData) -> tuple[str, ...]:
+    """The Treatments one study's data for one Outcome compares, in stored order."""
+    if isinstance(data, ContrastData):
+        return data.treatments
+    return tuple(arm.treatment for arm in data)
+
+
 StudyReport = Literal["journal_publication", "registry_result"]
 """Where an Included Study's data comes from. A Registry Result (results posted on
 ClinicalTrials.gov) is replaced by its journal publication once that appears (ADR-0007)."""
@@ -264,6 +343,21 @@ ROB2_PARALLEL_DOMAINS: tuple[RoB2Domain, ...] = tuple(
 """The five domains of RoB 2 for parallel-group trials."""
 
 
+RoB1Level = Literal["low", "unclear", "high"]
+ROB1_LEVELS: tuple[RoB1Level, ...] = get_args(RoB1Level)
+RoB1Domain = Literal[
+    "random_sequence_generation",
+    "allocation_concealment",
+    "blinding_of_participants_and_personnel",
+    "blinding_of_outcome_assessment",
+    "incomplete_outcome_data",
+    "selective_reporting",
+    "other_bias",
+]
+"""The domains of the original Cochrane risk of bias tool (RoB 1), in the tool's order."""
+ROB1_DOMAINS: tuple[RoB1Domain, ...] = get_args(RoB1Domain)
+
+
 @dataclass(frozen=True)
 class DataSource:
     """Where one Outcome's numbers in a study came from."""
@@ -274,6 +368,18 @@ class DataSource:
     """Spreadsheet rows read (1-based, as the spreadsheet shows them)."""
     note: str | None = None
     """How the stored numbers were derived from the source, when not copied as they are."""
+
+
+@dataclass(frozen=True)
+class RoB1Judgement:
+    """A Cochrane RoB 1 judgement for a whole study, per domain, as a Seed made it. Seeds
+    assessed with RoB 1 (Drucker 2024) judged each study once, not each result."""
+
+    domains: Mapping[str, RoB1Level]
+    support: Mapping[str, str] = field(default_factory=dict)
+    """The Seed's reason for each domain's judgement, keyed by domain, where it gave one."""
+    source: DataSource | None = None
+    """Where the judgements and their reasons were read."""
 
 
 @dataclass(frozen=True)
@@ -292,8 +398,9 @@ class RoB2Judgement:
     """The reason for the overall judgement, where the judge gave one."""
 
 
-SourceKind = Literal["registry_results", "abstract"]
-"""Where the text an extraction read came from. Full text (#14) adds kinds here."""
+SourceKind = Literal["registry_results", "pmc_xml", "open_access_pdf", "abstract"]
+"""Where the text an extraction read came from, best first (#14): posted registry
+results, PubMed Central's open-access XML, an open-access PDF, the abstract."""
 SOURCE_KINDS: tuple[SourceKind, ...] = get_args(SourceKind)
 
 
@@ -320,9 +427,9 @@ class ExtractionProvenance:
 class IncludedStudy:
     id: str
     label: str
-    outcomes: Mapping[str, ArmData]
-    """Arm-level data for each Outcome the study reports, keyed by Outcome id, of the
-    Outcome's kind. A study enters these Outcomes and no others."""
+    outcomes: Mapping[str, OutcomeData]
+    """Data for each Outcome the study reports, keyed by Outcome id: arm-level data of the
+    Outcome's kind, or contrast-level data. A study enters these Outcomes and no others."""
     reported_without_data: Mapping[str, ReportedWithoutData] = field(default_factory=dict)
     """Outcomes the study reports without usable data, keyed by Outcome id. Never also
     in `outcomes`."""
@@ -335,9 +442,11 @@ class IncludedStudy:
     report: StudyReport = "journal_publication"
     design: StudyDesign | None = None
     sources: Mapping[str, DataSource] = field(default_factory=dict)
-    """Where each Outcome's arm-level data came from, keyed by Outcome id."""
+    """Where each Outcome's data came from, keyed by Outcome id."""
     rob2: Mapping[str, RoB2Judgement] = field(default_factory=dict)
     """RoB 2 per Outcome, keyed by Outcome id. Seed studies carry the Seed's judgements."""
+    rob1: RoB1Judgement | None = None
+    """The study's RoB 1 judgement, for a Seed that assessed bias with RoB 1."""
     extraction: ExtractionProvenance | None = None
     """None for studies entered by hand, such as a Seed's."""
 
@@ -589,6 +698,9 @@ class EvidenceUpdate:
     """The frozen site snapshot of the new version, already checked against the schema."""
     treatments: tuple[Treatment, ...] = ()
     """Treatments created by this update for drugs new to the network (ADR-0012)."""
+    source_texts: Mapping[str, str] = field(default_factory=dict)
+    """The text each new extracted study was read from, by study id (#14). Every study
+    with extraction provenance needs one."""
 
 
 @dataclass(frozen=True)

@@ -1,5 +1,5 @@
 """Seed source files we may not redistribute are fetched from their publisher, not
-committed (ADR-0017). The fetch must give exactly the bytes we audited, or nothing."""
+committed (ADR-0018). The fetch must give exactly the bytes we audited, or nothing."""
 
 import hashlib
 import json

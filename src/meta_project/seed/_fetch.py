@@ -1,4 +1,4 @@
-"""Fetching the Seed source files we may not redistribute from their publisher (ADR-0017).
+"""Fetching the Seed source files we may not redistribute from their publisher (ADR-0018).
 
 The repository keeps each such folder's `SHA256SUMS` and the publisher's file manifest, but
 not the files. `fetch_seed_sources` downloads the missing ones into the same place (a
@@ -46,7 +46,7 @@ def require_seed_sources(folder: Path, remote: RemoteCopy) -> None:
     if missing:
         raise SeedSourcesError(
             f"{len(missing)} Seed source files are missing from {folder} (first: {missing[0]}). "
-            "They are not in the repository (ADR-0017): run "
+            "They are not in the repository (ADR-0018): run "
             "`meta-project seed-fetch <living-meta-analysis>` first."
         )
 

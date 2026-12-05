@@ -1,0 +1,47 @@
+id: goujon-france-2017
+label: Goujon France 2017
+pmid: '28967549'
+registry_ids:
+- NCT00809172
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: cyclosporine-25mg-od
+    events: 27
+    total: 34
+  - treatment: methotrexate-15mg-q1w
+    events: 18
+    total: 27
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1253
+    - 1254
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: high
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: unclear
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "Eligible patients were assigned in a 1:1 ratio to receive either
+      methotrexate (15mg/kg/wk in a single oral dose) or cyclosporine 82.5mg/kg of body weight/d divided
+      in 2 oral doses). The randomization was performed centrally using computer-generated random numbers..."
+      Comment: sufficiently described in publication'
+    allocation_concealment: 'Quote: "The randomization was performed centrally using computer-generated
+      random numbers..." Comment: sufficiently described in publication'
+    blinding_of_participants_and_personnel: 'Quote: "Only the assessors were blind to the treatment allocation."
+      Comment: participants and personnel were not blinded'
+    blinding_of_outcome_assessment: 'Quote: "Only the assessors were blind to the treatment allocation."'
+    incomplete_outcome_data: Sample size decreases substantially with each time point
+    selective_reporting: All clinical outcomes reported
+    other_bias: no reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 13
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 63'

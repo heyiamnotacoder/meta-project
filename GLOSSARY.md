@@ -38,7 +38,7 @@ _Avoid_: base paper, source review
 
 **Seed Reproduction**:
 Recreating the Seed Meta-analysis's pooled results from its own per-study data tables. A Living Meta-analysis goes live only once its Seed Reproduction matches the published results, or every estimate that does not match is traced: what explains the difference is recorded, with its evidence, for the Maintainer to accept.
-_Avoid_: baseline, initial analysis
+_Avoid_: baseline (a contrast-level study's baseline arm is another thing), initial analysis
 
 **Search Strategy**:
 The saved database queries for one Living Meta-analysis, one per searched database. The search window starts at the Seed Meta-analysis's last search date.
@@ -47,6 +47,10 @@ The saved database queries for one Living Meta-analysis, one per searched databa
 The permanent record of every search hit ever screened for a Living Meta-analysis and the decision made on it. It is the source of the PRISMA flow, and no hit is screened twice.
 _Avoid_: search log, history
 
+**Source Text**:
+The text an Included Study's data was extracted from, kept beside it in the evidence store: the trial's posted registry results, its open-access full text (PubMed Central XML or an open-access PDF), or else its abstract, whichever was best (ADR-0015). Paywalled text is never fetched.
+_Avoid_: full text (when the abstract was all there was), paper
+
 **Pipeline Version**:
 The model IDs plus the prompt-set version that made an automated decision. Every Screening Ledger entry, extraction, RoB judgement and Update Note records the part that made it (screening's, extraction's or the Update Note's), so each decision can be scored against that version's Benchmark. A Benchmark report names the whole Pipeline Version it scored: screening and extraction together.
 _Avoid_: model version, prompt version (alone)
@@ -54,6 +58,10 @@ _Avoid_: model version, prompt version (alone)
 **Included Study**:
 A trial that meets a Living Meta-analysis's eligibility rule. It contributes to every Outcome it reports data for, and to no others.
 _Avoid_: added study, new RCT (once included)
+
+**Contrast-level data**:
+An Included Study's effect estimates for one Outcome instead of its arms: each arm's estimate vs a baseline arm on the analysis scale, with its standard error (and, for two or more contrasts, the baseline arm's standard error, their covariance). Pooled with arm-level studies as `gemtc`'s `data.re` is; used for a crossover trial's paired estimate, a cluster trial's cluster-adjusted estimate and Seed rows that give only a difference (ADR-0017).
+_Avoid_: summary data, aggregate data (both also describe arm-level data)
 
 **Included but not pooled**:
 An Included Study that reports an Outcome but adds nothing to its pooled estimate, listed on the site with the reason: reported but data not extractable, an unusable design, or not connected to the network (it joins once a linking trial arrives).
@@ -72,7 +80,7 @@ Trial results posted on a trial registry (e.g. ClinicalTrials.gov) before any jo
 _Avoid_: unpublished data, grey literature
 
 **RoB Judgement**:
-An Included Study's RoB 2 judgement for one Outcome: overall and for each domain. A Seed study keeps the Seed's own judgements; a study the pipeline includes is judged by Opus when its data is extracted, under that extraction's Pipeline Version.
+An Included Study's RoB 2 judgement for one Outcome: overall and for each domain. A Seed study keeps the Seed's own judgements; a study the pipeline includes is judged by Opus when its data is extracted, under that extraction's Pipeline Version. A Seed that used the original Cochrane tool (RoB 1, once per study, as the systemic Seed did) keeps that judgement as it is.
 _Avoid_: quality score, bias rating
 
 **Certainty**:

@@ -1,0 +1,153 @@
+id: weidinger-2023-amlitelimab
+label: Weidinger 2023 (Amlitelimab)
+pmid: '37463508'
+registry_ids:
+- NCT03754309
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: amlitelimab-200mg-100mg-q4w
+    events: 18
+    total: 27
+  - treatment: amlitelimab-500mg-250mg-q4w
+    events: 19
+    total: 27
+  - treatment: placebo
+    events: 10
+    total: 24
+  easi-75:
+  - treatment: amlitelimab-200mg-100mg-q4w
+    events: 16
+    total: 27
+  - treatment: amlitelimab-500mg-250mg-q4w
+    events: 14
+    total: 27
+  - treatment: placebo
+    events: 6
+    total: 24
+  easi-90:
+  - treatment: amlitelimab-200mg-100mg-q4w
+    events: 9
+    total: 27
+  - treatment: amlitelimab-500mg-250mg-q4w
+    events: 8
+    total: 27
+  - treatment: placebo
+    events: 3
+    total: 24
+  iga-success:
+  - treatment: amlitelimab-200mg-100mg-q4w
+    events: 12
+    total: 27
+  - treatment: amlitelimab-500mg-250mg-q4w
+    events: 10
+    total: 27
+  - treatment: placebo
+    events: 2
+    total: 24
+  serious-adverse-events:
+  - treatment: amlitelimab-200mg-100mg-q4w
+    events: 1
+    total: 29
+  - treatment: amlitelimab-500mg-250mg-q4w
+    events: 0
+    total: 30
+  - treatment: placebo
+    events: 0
+    total: 29
+  withdrawals-adverse-events:
+  - treatment: amlitelimab-200mg-100mg-q4w
+    events: 0
+    total: 29
+  - treatment: amlitelimab-500mg-250mg-q4w
+    events: 0
+    total: 30
+  - treatment: placebo
+    events: 3
+    total: 29
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2246
+    - 2247
+    - 2248
+    note: 'Amlitelimab_200mg_100mg_q4w events rounded as the Seed''s code does: 18.09 -> 18; Amlitelimab_500mg_250mg_q4w
+      events rounded as the Seed''s code does: 18.9 -> 19; Placebo events rounded as the Seed''s code
+      does: 10.08 -> 10'
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2249
+    - 2250
+    - 2251
+    note: 'Amlitelimab_200mg_100mg_q4w events rounded as the Seed''s code does: 15.93 -> 16; Amlitelimab_500mg_250mg_q4w
+      events rounded as the Seed''s code does: 14.04 -> 14'
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2252
+    - 2253
+    - 2254
+    note: 'Amlitelimab_200mg_100mg_q4w events rounded as the Seed''s code does: 8.91 -> 9; Amlitelimab_500mg_250mg_q4w
+      events rounded as the Seed''s code does: 8.1 -> 8; Placebo events rounded as the Seed''s code does:
+      3.12 -> 3'
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2255
+    - 2256
+    - 2257
+    note: 'Amlitelimab_200mg_100mg_q4w events rounded as the Seed''s code does: 11.88 -> 12; Amlitelimab_500mg_250mg_q4w
+      events rounded as the Seed''s code does: 9.99 -> 10; Placebo events rounded as the Seed''s code
+      does: 1.92 -> 2'
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2228
+    - 2229
+    - 2230
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2231
+    - 2232
+    - 2233
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: high
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: '"Patients were centrally randomized, and randomization was stratified
+      by a baseline EASI score of ≤ 21 (moderate disease) or > 21 (severe disease). Patients were allocated
+      a randomization number using an interactive response technology system prepared by Trial Form Support
+      (TFS) International (Lund, Sweden); patient randomization lists were generated using SAS version
+      9.4 (SAS Institute, Cary, NC, USA)."'
+    allocation_concealment: '"Patients were centrally randomized, and randomization was stratified by
+      a baseline EASI score of ≤ 21 (moderate disease) or > 21 (severe disease). Patients were allocated
+      a randomization number using an interactive response technology system prepared by Trial Form Support
+      (TFS) International (Lund, Sweden); patient randomization lists were generated using SAS version
+      9.4 (SAS Institute, Cary, NC, USA)."'
+    blinding_of_participants_and_personnel: '"All patients, investigators, the sponsor, TFS, clinical
+      laboratories and the independent data monitoring committee were masked to treatment assignment except
+      for monitors responsible for drug storage and preparation, and drug concentration analysis (EuroFins);
+      the randomization statistician and the unblinded statistician required for the independent data
+      monitoring committee; and safety personnel."'
+    blinding_of_outcome_assessment: '"All patients, investigators, the sponsor, TFS, clinical laboratories
+      and the independent data monitoring committee were masked to treatment assignment except for monitors
+      responsible for drug storage and preparation, and drug concentration analysis (EuroFins); the randomization
+      statistician and the unblinded statistician required for the independent data monitoring committee;
+      and safety personnel."'
+    incomplete_outcome_data: Relatively high dropout for continuous measures; differential between arms
+    selective_reporting: HOME outcome set reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 98
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 221'

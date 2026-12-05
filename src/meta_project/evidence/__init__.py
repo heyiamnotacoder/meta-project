@@ -16,6 +16,7 @@ from meta_project.evidence._escalations import (
 from meta_project.evidence._files import (
     list_ids,
     read_definition,
+    read_source_text,
     read_state,
     read_version,
     write_seed_reproduction,
@@ -33,6 +34,8 @@ from meta_project.evidence._types import (
     HUMAN_DECISIONS,
     OUTCOME_KINDS,
     RECORD_KINDS,
+    ROB1_DOMAINS,
+    ROB1_LEVELS,
     ROB2_DOMAINS,
     ROB2_LEVELS,
     ROB2_PARALLEL_DOMAINS,
@@ -41,10 +44,13 @@ from meta_project.evidence._types import (
     STUDY_REPORTS,
     TRIAGE_DECISIONS,
     Analysis,
+    ArmContrast,
     ArmCount,
     ArmData,
     ArmMean,
+    BaselineArm,
     BayesianAnalysis,
+    ContrastData,
     DataSource,
     DateRange,
     EffectMeasure,
@@ -65,6 +71,7 @@ from meta_project.evidence._types import (
     LivingMetaAnalysisDefinition,
     NoDataReason,
     Outcome,
+    OutcomeData,
     OutcomeKind,
     OutcomeMismatch,
     OutcomeReproduction,
@@ -75,6 +82,9 @@ from meta_project.evidence._types import (
     ReproducedEstimate,
     Republish,
     Resolution,
+    RoB1Domain,
+    RoB1Judgement,
+    RoB1Level,
     RoB2Domain,
     RoB2Judgement,
     RoB2Level,
@@ -94,6 +104,7 @@ from meta_project.evidence._types import (
     TriageJudgement,
     UpdateNote,
     treatment_name_key,
+    treatments_of,
 )
 
 __all__ = [
@@ -106,6 +117,8 @@ __all__ = [
     "HUMAN_DECISIONS",
     "OUTCOME_KINDS",
     "RECORD_KINDS",
+    "ROB1_DOMAINS",
+    "ROB1_LEVELS",
     "ROB2_DOMAINS",
     "ROB2_LEVELS",
     "ROB2_PARALLEL_DOMAINS",
@@ -114,10 +127,13 @@ __all__ = [
     "STUDY_REPORTS",
     "TRIAGE_DECISIONS",
     "Analysis",
+    "ArmContrast",
     "ArmCount",
     "ArmData",
     "ArmMean",
+    "BaselineArm",
     "BayesianAnalysis",
+    "ContrastData",
     "DataSource",
     "DateRange",
     "EffectMeasure",
@@ -139,6 +155,7 @@ __all__ = [
     "LivingMetaAnalysisDefinition",
     "NoDataReason",
     "Outcome",
+    "OutcomeData",
     "OutcomeKind",
     "OutcomeMismatch",
     "OutcomeReproduction",
@@ -149,6 +166,9 @@ __all__ = [
     "ReproducedEstimate",
     "Republish",
     "Resolution",
+    "RoB1Domain",
+    "RoB1Judgement",
+    "RoB1Level",
     "RoB2Domain",
     "RoB2Judgement",
     "RoB2Level",
@@ -168,6 +188,7 @@ __all__ = [
     "TriageJudgement",
     "UpdateNote",
     "treatment_name_key",
+    "treatments_of",
 ]
 
 
@@ -222,6 +243,10 @@ class EvidenceStore:
     def read_version(self, living_meta_analysis_id: str, version: str) -> Mapping[str, Any]:
         """The frozen site snapshot of a published version, exactly as it was written."""
         return read_version(self._root, living_meta_analysis_id, version)
+
+    def read_source_text(self, living_meta_analysis_id: str, study_id: str) -> str:
+        """The text the pipeline extracted an Included Study's data from (#14)."""
+        return read_source_text(self._root, living_meta_analysis_id, study_id)
 
     def add_escalations(
         self, living_meta_analysis_id: str, escalations: Sequence[Escalation]

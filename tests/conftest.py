@@ -1,5 +1,5 @@
 """Tests that read the topical Seed's OSF workbooks are skipped when the workbooks have
-not been fetched: they are not in the repository (ADR-0017). CI fetches them first."""
+not been fetched: they are not in the repository (ADR-0018). CI fetches them first."""
 
 from pathlib import Path
 
@@ -12,7 +12,7 @@ SEED_SOURCES = Path(__file__).resolve().parent.parent / "seed-sources"
 
 def pytest_configure(config: pytest.Config) -> None:
     config.addinivalue_line(
-        "markers", "seed_workbooks: reads the topical Seed's OSF workbooks (fetched, ADR-0017)"
+        "markers", "seed_workbooks: reads the topical Seed's OSF workbooks (fetched, ADR-0018)"
     )
 
 

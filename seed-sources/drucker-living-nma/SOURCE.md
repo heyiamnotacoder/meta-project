@@ -6,7 +6,7 @@ Downloaded 2026-12-03.
 
 ## `eczematherapies-website/`
 
-From <https://eczematherapies.com/research/>. Use is governed by the site's [Terms and Conditions](https://eczematherapies.com/terms-and-conditions/), which allow one personal, non-commercial copy. **These files are not in the repository** (ADR-0017): the Maintainer keeps the downloaded copy privately, and no code reads them. A copy placed in this folder is git-ignored and checks against `SHA256SUMS`.
+From <https://eczematherapies.com/research/>. Use is governed by the site's [Terms and Conditions](https://eczematherapies.com/terms-and-conditions/), which allow one personal, non-commercial copy. **These files are not in the repository** (ADR-0018): the Maintainer keeps the downloaded copy privately, and no code reads them. A copy placed in this folder is git-ignored and checks against `SHA256SUMS`.
 
 | File | URL | Server `Last-Modified` |
 | --- | --- | --- |
