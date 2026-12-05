@@ -1,5 +1,6 @@
 """The evidence state of one Living Meta-analysis, as read from the evidence store."""
 
+import math
 import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field, replace
@@ -67,7 +68,8 @@ class Outcome:
     id: str
     name: str
     kind: OutcomeKind
-    """Binary Outcomes have `ArmCount` data, continuous ones `ArmMean` data."""
+    """Binary Outcomes have `ArmCount` data, continuous ones `ArmMean` data. Either kind
+    can instead have `ContrastData` on its effect measure's analysis scale (ADR-0017)."""
     effect_measure: EffectMeasure
     better: Direction
     """Whether a higher or a lower effect measure is better for patients (for rankings)."""
@@ -218,6 +220,83 @@ ArmData = tuple[ArmCount, ...] | tuple[ArmMean, ...]
 continuous one."""
 
 
+@dataclass(frozen=True)
+class BaselineArm:
+    """The arm a contrast-level study's estimates are against."""
+
+    treatment: str
+    standard_error: float | None = None
+    """The baseline arm's own standard error on the analysis scale: squared, it is the
+    covariance of two of the study's contrasts. Required with two or more contrasts."""
+    total: int | None = None
+    """Participants, where reported (shown on the site, never pooled)."""
+
+
+@dataclass(frozen=True)
+class ArmContrast:
+    """One arm's effect vs the baseline arm on the Outcome's analysis scale (the log odds
+    ratio, the mean difference or the SMD), with its standard error."""
+
+    treatment: str
+    estimate: float
+    standard_error: float
+    total: int | None = None
+    """Participants, where reported (shown on the site, never pooled)."""
+
+
+@dataclass(frozen=True)
+class ContrastData:
+    """Contrast-level data (ADR-0017): a study's effect estimates instead of its arms, such
+    as a crossover trial's paired estimate or a cluster trial's cluster-adjusted one."""
+
+    baseline: BaselineArm
+    contrasts: tuple[ArmContrast, ...]
+
+    def __post_init__(self) -> None:
+        if not self.contrasts:
+            raise EvidenceError("contrast-level data needs at least one contrast")
+        if len(set(self.treatments)) < len(self.treatments):
+            raise EvidenceError(f"a Treatment appears twice in {list(self.treatments)}")
+        for c in self.contrasts:
+            if not math.isfinite(c.estimate):
+                raise EvidenceError(f"{c.treatment}: the estimate must be a number")
+            if not (math.isfinite(c.standard_error) and c.standard_error > 0):
+                raise EvidenceError(
+                    f"{c.treatment}: the standard error must be above 0, got {c.standard_error}"
+                )
+        for total in (self.baseline.total, *(c.total for c in self.contrasts)):
+            if total is not None and total < 1:
+                raise EvidenceError(f"total must be at least 1, got {total}")
+        se = self.baseline.standard_error
+        if se is None:
+            if len(self.contrasts) > 1:
+                raise EvidenceError(
+                    "two or more contrasts need the baseline arm's standard error (their "
+                    "covariance)"
+                )
+        elif not (math.isfinite(se) and 0 <= se < min(c.standard_error for c in self.contrasts)):
+            raise EvidenceError(
+                f"the baseline arm's standard error must be at least 0 and below every "
+                f"contrast's, got {se}"
+            )
+
+    @property
+    def treatments(self) -> tuple[str, ...]:
+        """The baseline first, then the contrasts' Treatments in order."""
+        return (self.baseline.treatment, *(c.treatment for c in self.contrasts))
+
+
+OutcomeData = ArmData | ContrastData
+"""One study's data for one Outcome: arm-level (the usual) or contrast-level."""
+
+
+def treatments_of(data: OutcomeData) -> tuple[str, ...]:
+    """The Treatments one study's data for one Outcome compares, in stored order."""
+    if isinstance(data, ContrastData):
+        return data.treatments
+    return tuple(arm.treatment for arm in data)
+
+
 StudyReport = Literal["journal_publication", "registry_result"]
 """Where an Included Study's data comes from. A Registry Result (results posted on
 ClinicalTrials.gov) is replaced by its journal publication once that appears (ADR-0007)."""
@@ -315,9 +394,9 @@ class ExtractionProvenance:
 class IncludedStudy:
     id: str
     label: str
-    outcomes: Mapping[str, ArmData]
-    """Arm-level data for each Outcome the study reports, keyed by Outcome id, of the
-    Outcome's kind. A study enters these Outcomes and no others."""
+    outcomes: Mapping[str, OutcomeData]
+    """Data for each Outcome the study reports, keyed by Outcome id: arm-level data of the
+    Outcome's kind, or contrast-level data. A study enters these Outcomes and no others."""
     reported_without_data: Mapping[str, ReportedWithoutData] = field(default_factory=dict)
     """Outcomes the study reports without usable data, keyed by Outcome id. Never also
     in `outcomes`."""
@@ -330,7 +409,7 @@ class IncludedStudy:
     report: StudyReport = "journal_publication"
     design: StudyDesign | None = None
     sources: Mapping[str, DataSource] = field(default_factory=dict)
-    """Where each Outcome's arm-level data came from, keyed by Outcome id."""
+    """Where each Outcome's data came from, keyed by Outcome id."""
     rob2: Mapping[str, RoB2Judgement] = field(default_factory=dict)
     """RoB 2 per Outcome, keyed by Outcome id. Seed studies carry the Seed's judgements."""
     extraction: ExtractionProvenance | None = None

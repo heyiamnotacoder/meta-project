@@ -5,7 +5,13 @@ from pathlib import Path
 
 import pytest
 
-from meta_project.evidence import ArmCount, EvidenceError, EvidenceStore, IncludedStudy
+from meta_project.evidence import (
+    ArmCount,
+    ContrastData,
+    EvidenceError,
+    EvidenceStore,
+    IncludedStudy,
+)
 from meta_project.pipeline import analyse
 from meta_project.reporting import build_snapshot
 
@@ -70,7 +76,8 @@ def _store(tmp_path: Path) -> EvidenceStore:
 
 
 def _participants(studies: tuple[IncludedStudy, ...]) -> int:
-    return sum(arm.total for study in studies for arm in study.outcomes["responder"])
+    data = [study.outcomes["responder"] for study in studies]
+    return sum(arm.total for arms in data if not isinstance(arms, ContrastData) for arm in arms)
 
 
 def test_a_registry_result_is_labelled_and_then_replaced_by_its_journal_publication(

@@ -31,6 +31,7 @@ from meta_project.stats._posterior import interval, interval_mcse, sucra, tail_p
 from meta_project.stats._types import (
     BayesianDiagnostics,
     BayesianModel,
+    BinaryNetwork,
     BinaryStudy,
     Comparison,
     ContinuousNetwork,
@@ -55,7 +56,7 @@ def fit_bayesian(network: Network, model: BayesianModel) -> NetworkFit:
         raise UnsupportedNetworkError(
             "the Bayesian engine fits binary Outcomes only so far; continuous ones are #31"
         )
-    pooled = pooled_network(network)
+    pooled = pooled_network(_ArmLevel(network.reference, _arm_level_studies(network)))
     scale = om_scale(pooled)
     consistency = _fit_consistency(pooled, model, scale)
     splits = tuple(
@@ -77,6 +78,22 @@ def fit_bayesian(network: Network, model: BayesianModel) -> NetworkFit:
         ),
         not_pooled=pooled.not_pooled,
     )
+
+
+@dataclass(frozen=True)
+class _ArmLevel:
+    reference: str
+    studies: tuple[BinaryStudy, ...]
+
+
+def _arm_level_studies(network: BinaryNetwork) -> tuple[BinaryStudy, ...]:
+    studies = tuple(s for s in network.studies if isinstance(s, BinaryStudy))
+    if len(studies) < len(network.studies):
+        raise UnsupportedNetworkError(
+            "the Bayesian engine fits arm-level studies only so far; contrast-level ones "
+            "(gemtc's data.re) are #33"
+        )
+    return studies
 
 
 @dataclass(frozen=True)

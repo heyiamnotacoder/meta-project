@@ -12,6 +12,10 @@ other arm is contrasted with its first:
   `sdpool(on)`). Pooling over all arms keeps a multi-arm study's contrasts consistent.
   A study without the reference also pools the near-empty reference arm Stata adds to
   it before converting to the standard format (`_augmented_sd`).
+
+A contrast-level study (ADR-0017) is set up from its reported estimates, as Stata
+`network import` takes them: its arms are the independent arms the contrasts stand for
+(`independent_arms`), re-based to the first in network order.
 """
 
 import math
@@ -20,6 +24,7 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
+from meta_project.stats._contrast_level import independent_arms
 from meta_project.stats._frequentist._contrasts import corrected_cells
 from meta_project.stats._frequentist._mvmeta import FloatArray, StudyData
 from meta_project.stats._frequentist._smd import hedges_j, hedges_k, pooled_sd
@@ -29,6 +34,7 @@ from meta_project.stats._types import (
     BinaryStudy,
     ContinuousNetwork,
     ContinuousStudy,
+    ContrastStudy,
     Network,
     NotPooled,
 )
@@ -73,16 +79,32 @@ def network_setup(network: Network) -> SetUpNetwork:
 
 
 def _set_up[S: (BinaryStudy, ContinuousStudy)](
-    pooled: PooledNetwork[S], setup: Callable[[S], tuple[FloatArray, FloatArray]]
+    pooled: PooledNetwork[S | ContrastStudy],
+    arm_level: Callable[[S], tuple[FloatArray, FloatArray]],
 ) -> SetUpNetwork:
     rank = {t: i for i, t in enumerate(pooled.treatments)}
     studies = []
     for study in pooled.studies:
+        if isinstance(study, ContrastStudy):
+            studies.append(_reported(study, rank))
+            continue
         ordered = replace(study, arms=tuple(sorted(study.arms, key=lambda a: rank[a.treatment])))
-        estimates, covariance = setup(ordered)
+        estimates, covariance = arm_level(ordered)
         treatments = tuple(arm.treatment for arm in ordered.arms)
         studies.append(StudyContrasts(study.study_id, treatments, estimates, covariance))
     return SetUpNetwork(pooled.reference, pooled.treatments, tuple(studies), pooled.not_pooled)
+
+
+def _reported(study: ContrastStudy, rank: dict[str, int]) -> StudyContrasts:
+    arms = sorted(independent_arms(study), key=lambda a: rank[a.treatment])
+    effects = np.array([arm.effect for arm in arms])
+    variances = np.array([arm.variance for arm in arms])
+    return StudyContrasts(
+        study.study_id,
+        tuple(arm.treatment for arm in arms),
+        effects[1:] - effects[0],
+        np.diag(variances[1:]) + variances[0],
+    )
 
 
 def _log_odds_ratios(study: BinaryStudy) -> tuple[FloatArray, FloatArray]:

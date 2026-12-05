@@ -51,6 +51,10 @@ _Avoid_: model version, prompt version (alone)
 A trial that meets a Living Meta-analysis's eligibility rule. It contributes to every Outcome it reports data for, and to no others.
 _Avoid_: added study, new RCT (once included)
 
+**Contrast-level data**:
+An Included Study's effect estimates for one Outcome instead of its arms: each arm's estimate vs a baseline arm on the analysis scale, with its standard error (and, for two or more contrasts, the baseline arm's standard error, their covariance). Pooled with arm-level studies as `gemtc`'s `data.re` is; used for a crossover trial's paired estimate, a cluster trial's cluster-adjusted estimate and Seed rows that give only a difference (ADR-0017).
+_Avoid_: summary data, aggregate data (both also describe arm-level data)
+
 **Included but not pooled**:
 An Included Study that reports an Outcome but adds nothing to its pooled estimate, listed on the site with the reason: reported but data not extractable, an unusable design, or not connected to the network (it joins once a linking trial arrives).
 _Avoid_: excluded (it is still an Included Study), dropped

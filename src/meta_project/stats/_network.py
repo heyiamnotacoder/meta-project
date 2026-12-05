@@ -10,8 +10,6 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from meta_project.stats._types import (
-    BinaryStudy,
-    ContinuousStudy,
     NoConnectedEvidenceError,
     NotPooled,
     NotPooledReason,
@@ -19,7 +17,16 @@ from meta_project.stats._types import (
 )
 
 
-class _Network[S: (BinaryStudy, ContinuousStudy)](Protocol):
+class Study(Protocol):
+    """Any study an engine fits: arm-level or contrast-level."""
+
+    @property
+    def study_id(self) -> str: ...
+    @property
+    def treatments(self) -> tuple[str, ...]: ...
+
+
+class _Network[S: Study](Protocol):
     @property
     def reference(self) -> str: ...
     @property
@@ -27,7 +34,7 @@ class _Network[S: (BinaryStudy, ContinuousStudy)](Protocol):
 
 
 @dataclass(frozen=True)
-class PooledNetwork[S: (BinaryStudy, ContinuousStudy)]:
+class PooledNetwork[S: Study]:
     """The part of a network an engine fits: the reference's connected component."""
 
     reference: str
@@ -38,7 +45,7 @@ class PooledNetwork[S: (BinaryStudy, ContinuousStudy)]:
     """In input order."""
 
 
-def pooled_network[S: (BinaryStudy, ContinuousStudy)](
+def pooled_network[S: Study](
     network: _Network[S], engine_rule: Callable[[S], NotPooledReason | None] | None = None
 ) -> PooledNetwork[S]:
     """Keep the studies an engine can pool, or raise `UnsupportedNetworkError`
@@ -61,7 +68,7 @@ def pooled_network[S: (BinaryStudy, ContinuousStudy)](
     reached: set[str] = _reachable(network.reference, candidates)
     pooled: list[S] = []
     for study in candidates:
-        if study.arms[0].treatment in reached:
+        if study.treatments[0] in reached:
             pooled.append(study)
         else:
             reasons[study.study_id] = "not-connected"
@@ -82,22 +89,22 @@ def pooled_network[S: (BinaryStudy, ContinuousStudy)](
     )
 
 
-def _check_distinct_treatments(study: BinaryStudy | ContinuousStudy) -> None:
-    treatments = [arm.treatment for arm in study.arms]
+def _check_distinct_treatments(study: Study) -> None:
+    treatments = study.treatments
     if len(set(treatments)) != len(treatments):
         raise UnsupportedNetworkError(
             f"{study.study_id}: two arms share a Treatment; combine them before fitting"
         )
 
 
-def _fewer_than_two_arms(study: BinaryStudy | ContinuousStudy) -> NotPooledReason | None:
-    return "fewer-than-two-arms" if len(study.arms) < 2 else None
+def _fewer_than_two_arms(study: Study) -> NotPooledReason | None:
+    return "fewer-than-two-arms" if len(study.treatments) < 2 else None
 
 
-def _reachable(reference: str, studies: Sequence[BinaryStudy | ContinuousStudy]) -> set[str]:
+def _reachable(reference: str, studies: Sequence[Study]) -> set[str]:
     neighbours: dict[str, set[str]] = {}
     for study in studies:
-        names = {arm.treatment for arm in study.arms}
+        names = set(study.treatments)
         for name in names:
             neighbours.setdefault(name, set()).update(names - {name})
     reached, frontier = {reference}, [reference]

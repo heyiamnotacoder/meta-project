@@ -14,7 +14,7 @@ from typing import Any
 import pytest
 
 from meta_project import screening
-from meta_project.evidence import ArmCount, EvidenceStore, ScreenedRecord
+from meta_project.evidence import ArmCount, ContrastData, EvidenceStore, ScreenedRecord
 from meta_project.issues import Issue, IssueComment, IssueRef
 from meta_project.llm import LlmReply, LlmRequest
 from meta_project.pipeline import DailyRun, analyse, daily_run
@@ -511,6 +511,7 @@ def test_the_maintainers_decision_on_a_mismatch_is_applied_on_the_next_run(
     [study] = [s for s in world.store.load(LMA).studies if s.id == "pubmed-90000005"]
     assert set(study.outcomes) == entered, "the data the Maintainer saw, where they put it"
     for arms in study.outcomes.values():
+        assert not isinstance(arms, ContrastData)
         assert all(isinstance(a, ArmCount) for a in arms)
         assert [(a.treatment, a.events, a.total) for a in arms if isinstance(a, ArmCount)] == [
             ("placebo", 8, 90),

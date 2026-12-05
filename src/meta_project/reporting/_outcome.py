@@ -235,10 +235,10 @@ def _network(network: Network, fit: NetworkFit | None, treatment: TreatmentLooku
     participants: Counter[str] = Counter()
     edges: Counter[tuple[str, str]] = Counter()
     for study in network.studies:
-        for arm in study.arms:
-            study_count[arm.treatment] += 1
-            participants[arm.treatment] += arm.total
-        names = sorted({arm.treatment for arm in study.arms})
+        for name, total in study.participants:
+            study_count[name] += 1
+            participants[name] += total or 0
+        names = sorted(set(study.treatments))
         edges.update(combinations(names, 2))
     return {
         "treatments": [

@@ -14,6 +14,7 @@ from meta_project import pipeline
 from meta_project.evidence import (
     ArmCount,
     ArmMean,
+    ContrastData,
     EligibilityDecision,
     EscalationTrigger,
     EvidenceState,
@@ -176,7 +177,8 @@ class AnalysedWithArms:
         if study is None:
             return run.not_included()
         observed = _outcome_text(study, self.outcome)
-        actual = tuple(_arm(a) for a in study.outcomes.get(self.outcome, ()))
+        data = study.outcomes.get(self.outcome, ())
+        actual = () if isinstance(data, ContrastData) else tuple(_arm(a) for a in data)
         return Observation(
             sorted(actual) == sorted(self.arms), observed, _notes(study, self.outcome)
         )
@@ -320,10 +322,12 @@ class AllOf:
 
 
 def _outcome_text(study: IncludedStudy, outcome: str) -> str:
-    arms = study.outcomes.get(outcome)
-    if arms is None:
+    data = study.outcomes.get(outcome)
+    if data is None:
         return f"{outcome} not analysed"
-    return _arms_text(outcome, tuple(_arm(a) for a in arms))
+    if isinstance(data, ContrastData):
+        return _contrasts_text(outcome, data)
+    return _arms_text(outcome, tuple(_arm(a) for a in data))
 
 
 def _data_text(study: IncludedStudy) -> str:
@@ -333,6 +337,13 @@ def _data_text(study: IncludedStudy) -> str:
 
 def _arms_text(outcome: str, arms: tuple[Arm, ...]) -> str:
     return f"{outcome}: " + ", ".join(f"{t} {events}/{total}" for t, events, total in arms)
+
+
+def _contrasts_text(outcome: str, data: ContrastData) -> str:
+    return f"{outcome}: " + ", ".join(
+        f"{c.treatment} vs {data.baseline.treatment} {c.estimate:g} (SE {c.standard_error:g})"
+        for c in data.contrasts
+    )
 
 
 def _arm(arm: ArmCount | ArmMean) -> Arm:
