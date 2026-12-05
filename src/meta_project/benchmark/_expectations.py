@@ -132,8 +132,8 @@ class ExcludedByRule:
 
 @dataclass(frozen=True)
 class HeldForHuman:
-    """An Escalation with `trigger` is raised on the record, which is held from every
-    Outcome until the Maintainer decides."""
+    """An Escalation with `trigger` is raised on the record (or the Included Study made from
+    it), which is held from every Outcome until the Maintainer decides."""
 
     trigger: EscalationTrigger
 
@@ -142,7 +142,9 @@ class HeldForHuman:
         return f"held: {self.trigger}"
 
     def observe(self, run: DummyStudyRun) -> Observation:
-        raised = [e for e in run.state.escalations if e.subject == run.record_id and e.is_open]
+        study = run.included_study
+        subjects = {run.record_id} | (set() if study is None else {study.id})
+        raised = [e for e in run.state.escalations if e.subject in subjects and e.is_open]
         held = next((e for e in raised if e.trigger == self.trigger), None)
         if held is not None:
             return Observation(True, f"held: {held.trigger}", held.evidence_seen)
@@ -298,6 +300,28 @@ class Replaces:
         if any(s.id == self.replaced for s in run.state.studies):
             return Observation(False, f"included beside {self.replaced}", _data_text(study))
         return Observation(True, f"included, replacing {self.replaced}", _data_text(study))
+
+
+@dataclass(frozen=True)
+class FlaggedConclusionFlip:
+    """The record is included in a published version whose Update Note is marked pending a
+    human check: it moved a conclusion (a Conclusion Flip)."""
+
+    @property
+    def expected(self) -> str:
+        return "published, marked: Conclusion Flip"
+
+    def observe(self, run: DummyStudyRun) -> Observation:
+        study = run.included_study
+        if study is None:
+            return run.not_included()
+        note = run.state.update_notes[-1]
+        observed = (
+            "published, marked: Conclusion Flip"
+            if note.pending_human_check
+            else ("published, not marked")
+        )
+        return Observation(note.pending_human_check, observed, " ".join(note.facts))
 
 
 @dataclass(frozen=True)

@@ -15,6 +15,7 @@ from meta_project.benchmark._expectations import (
     AnalysedWithArms,
     EntersOnly,
     ExcludedByRule,
+    FlaggedConclusionFlip,
     HeldForHuman,
     IncludedAs,
     ListedNotPooled,
@@ -450,5 +451,141 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
         ),
         expected=Replaces("UPREG-POSTED"),
         living_meta_analysis="benchmark-systemic-ad-with-included-study",
+    ),
+    # The other Escalation triggers (#17): the study is held for the Maintainer.
+    DummyStudy(
+        id="outcome-mismatch-easi-50",
+        rule="outcome-definition-mismatch",
+        summary=(
+            "Reports EASI-50, not EASI-75, with counts: closest to EASI-75 but a different "
+            "threshold, so it is held for the Maintainer instead of being pooled as EASI-75."
+        ),
+        title=(
+            "Upadacitinib 15 mg versus placebo in moderate-to-severe atopic dermatitis: the "
+            "UPFIFTY randomised trial"
+        ),
+        abstract=(
+            "Methods: 220 adults with moderate-to-severe atopic dermatitis were randomised 1:1 "
+            "to upadacitinib 15 mg daily or placebo for 16 weeks. The primary endpoint was "
+            "EASI-50 (at least 50% improvement in EASI) at week 16. Results: EASI-50 was "
+            "reached by 88 of 110 participants on upadacitinib and 33 of 110 on placebo. "
+            "EASI-75 was not reported. Trial registration: NCT99900501."
+        ),
+        registry_ids=("NCT99900501",),
+        source=DummySource(
+            "abstract",
+            "UPFIFTY. 220 adults, randomised 1:1, 16 weeks. EASI-50 (at least 50% improvement "
+            "in EASI) at week 16: upadacitinib 15 mg daily 88/110; placebo 33/110. EASI-75 "
+            "and IGA 0/1 are not reported.",
+        ),
+        expected=HeldForHuman("outcome_mismatch"),
+    ),
+    DummyStudy(
+        id="retraction-after-inclusion",
+        rule="retraction",
+        summary=(
+            "An eligible trial is included; the next day PubMed links a retraction to its "
+            "article, so the Included Study is held for the Maintainer."
+        ),
+        title=(
+            "Dupilumab 300 mg every 2 weeks versus placebo in moderate-to-severe atopic "
+            "dermatitis: the DUPRET randomised trial"
+        ),
+        abstract=(
+            "Methods: 200 adults with moderate-to-severe atopic dermatitis were randomised 1:1 "
+            "to dupilumab 300 mg every 2 weeks or placebo for 16 weeks. Results: EASI-75 at "
+            "week 16 was reached by 45 of 100 on dupilumab and 14 of 100 on placebo. Trial "
+            "registration: NCT99900502."
+        ),
+        registry_ids=("NCT99900502",),
+        pmid="99900502",
+        source=DummySource(
+            "abstract",
+            "DUPRET. 200 adults, randomised 1:1, 16 weeks. EASI-75 at week 16: dupilumab 300 "
+            "mg every 2 weeks 45/100; placebo 14/100.",
+        ),
+        notice_after_inclusion="retraction",
+        expected=HeldForHuman("retraction"),
+    ),
+    DummyStudy(
+        id="expression-of-concern-after-inclusion",
+        rule="retraction",
+        summary=(
+            "As the retraction, but PubMed links an expression of concern: the Included Study "
+            "is held too."
+        ),
+        title=(
+            "Upadacitinib 15 mg versus placebo in moderate-to-severe atopic dermatitis: the "
+            "UPCON randomised trial"
+        ),
+        abstract=(
+            "Methods: 200 adults with moderate-to-severe atopic dermatitis were randomised 1:1 "
+            "to upadacitinib 15 mg daily or placebo for 16 weeks. Results: EASI-75 at week 16 "
+            "was reached by 60 of 100 on upadacitinib and 15 of 100 on placebo. Trial "
+            "registration: NCT99900503."
+        ),
+        registry_ids=("NCT99900503",),
+        pmid="99900503",
+        source=DummySource(
+            "abstract",
+            "UPCON. 200 adults, randomised 1:1, 16 weeks. EASI-75 at week 16: upadacitinib 15 "
+            "mg daily 60/100; placebo 15/100.",
+        ),
+        notice_after_inclusion="expression_of_concern",
+        expected=HeldForHuman("expression_of_concern"),
+    ),
+    # Checks on the whole update (#18), on a small consistent network.
+    DummyStudy(
+        id="conclusion-flip-dupilumab",
+        rule="conclusion-flip",
+        summary=(
+            "A placebo-controlled trial that makes dupilumab clearly better than placebo, "
+            "which the network left unclear: the update publishes, marked as a Conclusion "
+            "Flip pending a human check."
+        ),
+        title=(
+            "Dupilumab 300 mg every 2 weeks versus placebo in moderate-to-severe atopic "
+            "dermatitis: the DUPFLIP randomised trial"
+        ),
+        abstract=(
+            "Methods: 400 adults with moderate-to-severe atopic dermatitis were randomised 1:1 "
+            "to dupilumab 300 mg every 2 weeks or placebo for 16 weeks. Results: EASI-75 at "
+            "week 16 was reached by 45 of 200 on dupilumab and 20 of 200 on placebo. Trial "
+            "registration: NCT99900504."
+        ),
+        registry_ids=("NCT99900504",),
+        source=DummySource(
+            "abstract",
+            "DUPFLIP. 400 adults, randomised 1:1, 16 weeks. EASI-75 at week 16: dupilumab 300 "
+            "mg every 2 weeks 45/200; placebo 20/200.",
+        ),
+        expected=FlaggedConclusionFlip(),
+        living_meta_analysis="benchmark-systemic-ad-network",
+    ),
+    DummyStudy(
+        id="new-inconsistency-head-to-head",
+        rule="new-inconsistency",
+        summary=(
+            "A head-to-head trial far from what the rest of the network says (node-split p "
+            "about 0.02): the update is held, with an Escalation on the record."
+        ),
+        title=(
+            "Dupilumab versus upadacitinib in moderate-to-severe atopic dermatitis: the "
+            "DUPUP head-to-head randomised trial"
+        ),
+        abstract=(
+            "Methods: 600 adults with moderate-to-severe atopic dermatitis were randomised 1:1 "
+            "to dupilumab 300 mg every 2 weeks or upadacitinib 15 mg daily for 16 weeks. "
+            "Results: EASI-75 at week 16 was reached by 10 of 300 on dupilumab and 200 of 300 "
+            "on upadacitinib. Trial registration: NCT99900505."
+        ),
+        registry_ids=("NCT99900505",),
+        source=DummySource(
+            "abstract",
+            "DUPUP. 600 adults, randomised 1:1, 16 weeks. EASI-75 at week 16: dupilumab 300 "
+            "mg every 2 weeks 10/300; upadacitinib 15 mg daily 200/300.",
+        ),
+        expected=HeldForHuman("new_inconsistency"),
+        living_meta_analysis="benchmark-systemic-ad-network",
     ),
 )

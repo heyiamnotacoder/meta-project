@@ -21,7 +21,7 @@ starts from.
 
 from collections.abc import Sequence
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import date, timedelta
 from itertools import count
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -41,7 +41,7 @@ from meta_project.evidence import (
 from meta_project.issues import Issue, IssueComment, IssueRef
 from meta_project.llm import LlmClient, LlmError, LlmReply, LlmRequest
 from meta_project.retrieval import Retriever, SourceText
-from meta_project.search import PublicationNotice, Record, SearchWindow
+from meta_project.search import NoticeKind, PublicationNotice, Record, SearchWindow
 
 DUMMY_STUDY_EVIDENCE = REPO_ROOT / "benchmark" / "dummy-studies"
 """Benchmark Living Meta-analyses that Dummy Studies start from, one folder each."""
@@ -73,6 +73,14 @@ class DummyStudy:
     """What the record is, as the search source would report it."""
     living_meta_analysis: str = "benchmark-systemic-ad"
     """The benchmark Living Meta-analysis it runs through, in `DUMMY_STUDY_EVIDENCE`."""
+    pmid: str | None = None
+    notice_after_inclusion: NoticeKind | None = None
+    """A retraction or expression of concern that PubMed links to the study's article the
+    day after the run that includes it, so a second daily run finds it."""
+
+    def __post_init__(self) -> None:
+        if self.notice_after_inclusion is not None and self.pmid is None:
+            raise BenchmarkError(f"{self.id}: a publication notice needs the study's PMID")
 
 
 @dataclass(frozen=True)
@@ -117,19 +125,29 @@ def _run(templates: EvidenceStore, study: DummyStudy, llm: LlmClient) -> DummySt
             entry_date=found_on,
             registry_ids=study.registry_ids,
             kind=study.kind,
+            pmid=study.pmid,
         )
+        tracker, retriever = _ScratchTracker(), Retriever([_SourceOf(study.source)])
+
+        def run_on(day: date, notices: list[PublicationNotice]) -> pipeline.DailyRun:
+            return pipeline.daily_run(
+                store,
+                lma,
+                day,
+                sources={DUMMY_SOURCE: _Finds(record)},
+                llm=watched,
+                tracker=tracker,
+                notices=_Notices(notices),
+                retriever=retriever,
+            )
+
         today = found_on + timedelta(days=1)
-        finds = _Finds(record)
-        daily = pipeline.daily_run(
-            store,
-            lma,
-            today,
-            sources={DUMMY_SOURCE: finds},
-            llm=watched,
-            tracker=_ScratchTracker(),
-            notices=finds,
-            retriever=Retriever([_SourceOf(study.source)]),
-        )
+        daily = run_on(today, [])
+        if study.notice_after_inclusion is not None and study.pmid is not None:
+            notice = PublicationNotice(
+                study.pmid, study.notice_after_inclusion, f"Notice on PMID {study.pmid}."
+            )
+            daily = run_on(today + timedelta(days=1), [notice])
         observation = study.expected.observe(
             DummyStudyRun(store.load(lma), record.id, daily.waiting)
         )
@@ -161,16 +179,22 @@ class _Watched:
 
 @dataclass(frozen=True)
 class _Finds:
-    """A search source that finds one record, on its entry date. No article has a
-    retraction or expression of concern."""
+    """A search source that finds one record, on its entry date."""
 
     record: Record
 
     def search(self, query: str, window: SearchWindow) -> list[Record]:
         return [self.record] if window.start <= self.record.entry_date <= window.end else []
 
+
+@dataclass(frozen=True)
+class _Notices:
+    """The publication notices PubMed would link to articles."""
+
+    notices: Sequence[PublicationNotice]
+
     def publication_notices(self, pmids: Sequence[str]) -> list[PublicationNotice]:
-        return []
+        return [n for n in self.notices if n.pmid in pmids]
 
 
 @dataclass(frozen=True)
