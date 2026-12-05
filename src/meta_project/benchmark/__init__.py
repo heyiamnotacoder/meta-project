@@ -57,6 +57,7 @@ from meta_project.benchmark._scoring import (
     score_screening,
 )
 from meta_project.benchmark._statistics import (
+    GemtcSuite,
     NetmetaSuite,
     PendingSuite,
     StataRemlSuite,
@@ -84,6 +85,7 @@ __all__ = [
     "DummyStudyRun",
     "ExcludedByRule",
     "Expectation",
+    "GemtcSuite",
     "HeldForHuman",
     "ListedNotPooled",
     "NetmetaSuite",

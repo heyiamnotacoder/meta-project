@@ -4,7 +4,8 @@ A suite is one reference program (R `netmeta`, R `gemtc`, Stata REML) and the en
 must match it. Each fixture is fitted with our engine, every quantity the reference
 reports is compared, and the largest difference is scored against the spec's tolerance.
 An engine still being built is a `PendingSuite` naming its ticket, so the report shows
-the gap instead of hiding it; the ticket swaps in a real suite.
+the gap instead of hiding it; the ticket swaps in a real suite. (All three engines exist
+now; `PendingSuite` stays for the next reference the spec adds.)
 """
 
 import json
@@ -27,6 +28,19 @@ the ratio scale. Used for every other netmeta quantity too, as the Seam 2 tests 
 Z_975 = 1.959963984540054
 I2_TOLERANCE = 0.02
 """Spec #1: I² within ±2 percentage points."""
+BAYESIAN_TOLERANCE = 0.02
+"""Spec #1, Seed Reproduction (Bayesian): each posterior median and 95% CrI bound within
+±0.02 on the log-OR scale, or 2x its Monte Carlo standard error if larger."""
+SUCRA_TOLERANCE = 0.03
+"""Spec #1: SUCRA within ±3 percentage points."""
+NODE_SPLIT_MEDIAN_TOLERANCE = 2 * BAYESIAN_TOLERANCE
+NODE_SPLIT_BOUND_TOLERANCE = 3 * BAYESIAN_TOLERANCE
+NODE_SPLIT_P_TOLERANCE = 0.05
+"""Node-split posteriors are wider than the network's and their p-values are tail
+probabilities of separate MCMC runs, so they get the looser checks of `test_stats_bayesian`
+(the spec sets no tolerance for them)."""
+GEMTC_SEED = 20261203
+"""The sampler seed, as in `test_stats_bayesian`, so a run is reproducible."""
 
 
 @dataclass(frozen=True)
@@ -160,6 +174,36 @@ class StataRemlSuite:
         return reference
 
 
+@dataclass(frozen=True)
+class GemtcSuite:
+    """The Bayesian engine against R `gemtc` fixtures made by `tests/fixtures/gemtc/*.R`,
+    with common and random effects. The reference outcome is better when higher."""
+
+    fixtures_dir: Path
+    fixtures: tuple[str, ...] = ("smoking",)
+    random_seed: int = GEMTC_SEED
+
+    def run(self) -> SuiteResult:
+        cases, versions = [], set()
+        for name in self.fixtures:
+            reference: dict[str, Any] = json.loads(
+                (self.fixtures_dir / f"{name}.json").read_text(encoding="utf-8")
+            )
+            versions.add(str(reference["source"]))
+            network = _network({**reference, "better": "higher"})
+            for effects in ("common", "random"):
+                model = stats.BayesianModel(effects=effects, random_seed=self.random_seed)
+                checks = _gemtc_checks(reference[effects], stats.fit(network, model))
+                cases.append(CaseResult(f"{name} ({effects} effects)", checks))
+        return SuiteResult(
+            reference="R gemtc",
+            engine="Bayesian engine (gemtc-style)",
+            status="ran",
+            cases=tuple(cases),
+            reference_version=", ".join(sorted(versions)),
+        )
+
+
 def run_statistics(suites: Iterable[StatisticsSuite] | None = None) -> tuple[SuiteResult, ...]:
     return tuple(suite.run() for suite in (default_suites() if suites is None else suites))
 
@@ -171,7 +215,7 @@ def default_suites() -> tuple[StatisticsSuite, ...]:
     return (
         NetmetaSuite(fixtures / "netmeta"),
         StataRemlSuite(fixtures),
-        PendingSuite("R gemtc", "Bayesian engine (gemtc-style)", awaiting="#8"),
+        GemtcSuite(fixtures / "gemtc"),
     )
 
 
@@ -265,6 +309,98 @@ def _metafor_checks(reference: Mapping[str, Any], fit: stats.NetworkFit) -> tupl
     )
 
 
+def _gemtc_checks(reference: Mapping[str, Any], fit: stats.NetworkFit) -> tuple[Check, ...]:
+    if not isinstance(fit.diagnostics, stats.BayesianDiagnostics):
+        raise TypeError("expected a Bayesian fit")
+    mcse = {e.treatment: e for e in fit.diagnostics.monte_carlo_error}
+    ours = {e.treatment: e for e in fit.effects}
+    effects: list[tuple[float, float]] = []
+    for want in reference["effects"]:
+        effect, error = ours.get(want["treatment"]), mcse.get(want["treatment"])
+        if effect is None or error is None:
+            return (Check("posterior medians and 95% CrI vs reference", 1, math.inf, 0.0),)
+        effects += [
+            (abs(value - float(theirs)), max(BAYESIAN_TOLERANCE, 2 * se))
+            for value, theirs, se in (
+                (effect.log_estimate, want["median"], error.estimate),
+                (effect.lower, want["lower"], error.lower),
+                (effect.upper, want["upper"], error.upper),
+            )
+        ]
+    if len(ours) != len(reference["effects"]):
+        effects.append((math.inf, BAYESIAN_TOLERANCE))
+    tau = float(reference["sd"]["median"]) if "sd" in reference else 0.0
+    return (
+        _worst("posterior medians and 95% CrI vs reference", effects),
+        _scalar("τ", math.sqrt(fit.tau2), tau, BAYESIAN_TOLERANCE),
+        _compare(
+            "SUCRA",
+            {(s.treatment,): (s.score,) for s in fit.ranking.scores},
+            {(s["treatment"],): (float(s["score"]),) for s in reference["sucra"]},
+            _absolute_difference,
+            SUCRA_TOLERANCE,
+        ),
+        *_gemtc_node_splits(reference["node_splits"], fit.node_splits),
+    )
+
+
+def _gemtc_node_splits(
+    expected: Iterable[Mapping[str, Any]], splits: Iterable[stats.NodeSplit]
+) -> tuple[Check, ...]:
+    """Direct and indirect medians, 95% CrI and p-values. gemtc reports d.t1.t2, the
+    effect of t2 vs t1; ours is turned to match it (the p-value is two-sided)."""
+    theirs = {(s["t1"], s["t2"]): s for s in expected}
+    ours: dict[tuple[str, ...], tuple[stats.LogInterval, stats.LogInterval, float, float]] = {}
+    for split in splits:
+        key, sign = (split.versus, split.treatment), 1.0
+        if key not in theirs:
+            key, sign = (split.treatment, split.versus), -1.0
+        ours[key] = (split.direct, split.indirect, sign, split.p_value)
+    sides = ("direct", "indirect")
+    oriented = {
+        key: (_oriented(direct, sign), _oriented(indirect, sign))
+        for key, (direct, indirect, sign, _) in ours.items()
+    }
+    median_values: Values = {k: (d[0], i[0]) for k, (d, i) in oriented.items()}
+    bound_values: Values = {k: (*d[1:], *i[1:]) for k, (d, i) in oriented.items()}
+    p_values: Values = {key: (p,) for key, (*_, p) in ours.items()}
+    return (
+        _compare(
+            "node-split medians",
+            median_values,
+            {k: tuple(float(s[d]["median"]) for d in sides) for k, s in theirs.items()},
+            _absolute_difference,
+            NODE_SPLIT_MEDIAN_TOLERANCE,
+        ),
+        _compare(
+            "node-split 95% CrI",
+            bound_values,
+            {
+                k: tuple(float(s[d][b]) for d in sides for b in ("lower", "upper"))
+                for k, s in theirs.items()
+            },
+            _absolute_difference,
+            NODE_SPLIT_BOUND_TOLERANCE,
+        ),
+        _compare(
+            "node-split p-values",
+            p_values,
+            {k: (float(s["p_value"]),) for k, s in theirs.items()},
+            _absolute_difference,
+            NODE_SPLIT_P_TOLERANCE,
+        ),
+    )
+
+
+def _worst(quantity: str, values: list[tuple[float, float]]) -> Check:
+    """Values that each have their own tolerance, as (difference, tolerance): the check
+    reports the value furthest outside its tolerance (or nearest it, when all pass)."""
+    if not values:
+        return Check(quantity, 0, 0.0, BAYESIAN_TOLERANCE)
+    difference, tolerance = max(values, key=lambda v: v[0] - v[1])
+    return Check(quantity, len(values), difference, tolerance)
+
+
 def _interval_from_se(data: Mapping[str, Any]) -> dict[str, float]:
     log_or, half_width = float(data["log_or"]), Z_975 * float(data["se"])
     return {"log_or": log_or, "lower": log_or - half_width, "upper": log_or + half_width}
@@ -314,14 +450,15 @@ def _compare(
     ours: Values,
     theirs: Values,
     difference: Callable[[float, float], float],
+    tolerance: float = TOLERANCE,
 ) -> Check:
     if set(ours) != set(theirs):
-        return Check(quantity, len(theirs), math.inf, TOLERANCE)
+        return Check(quantity, len(theirs), math.inf, tolerance)
     largest = max(
         (difference(a, b) for key in theirs for a, b in zip(ours[key], theirs[key], strict=True)),
         default=0.0,
     )
-    return Check(quantity, len(theirs), largest, TOLERANCE)
+    return Check(quantity, len(theirs), largest, tolerance)
 
 
 def _scalar(quantity: str, ours: float | None, theirs: float, tolerance: float) -> Check:

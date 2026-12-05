@@ -20,6 +20,8 @@ from meta_project.benchmark import (
     DummyStudy,
     HeldForHuman,
     ListedNotPooled,
+    NetmetaSuite,
+    PendingSuite,
     build_benchmark_site_data,
     rule_coverage,
     run_benchmark,
@@ -210,7 +212,15 @@ def test_every_decision_rule_is_listed_with_its_dummy_studies_or_the_ticket_it_a
 def test_the_report_names_its_pipeline_version_and_reaches_the_benchmark_page(
     tmp_path: Path,
 ) -> None:
-    run = run_benchmark(ScriptedLlm(), ran_on=date(2026, 12, 3), code_version="abc1234")
+    # The real statistics suites are scored in test_benchmark_statistics; here a fast one
+    # and a pending one stand in, to reach the page and the schema.
+    suites = (
+        NetmetaSuite(REPO / "tests" / "fixtures" / "netmeta", fixtures=("edge-cases",)),
+        PendingSuite("R gemtc", "Bayesian engine (gemtc-style)", awaiting="#8"),
+    )
+    run = run_benchmark(
+        ScriptedLlm(), ran_on=date(2026, 12, 3), code_version="abc1234", suites=suites
+    )
     results, site = tmp_path / "results", tmp_path / "site"
 
     write_benchmark_run_report(run, results)
@@ -232,9 +242,8 @@ def test_the_report_names_its_pipeline_version_and_reaches_the_benchmark_page(
         "shared-registry-id-follow-up",
     }
     assert {r["rule"] for r in report["ruleCoverage"]} == set(DECISION_RULES)
-    assert [s["reference"] for s in report["statistics"]] == [
-        "R netmeta",
-        "Stata multivariate REML",
-        "R gemtc",
+    assert [(s["reference"], s["status"]) for s in report["statistics"]] == [
+        ("R netmeta", "ran"),
+        ("R gemtc", "pending"),
     ]
     assert report["statistics"][0]["passed"]
