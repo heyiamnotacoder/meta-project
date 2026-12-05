@@ -127,11 +127,17 @@ class SamplerSettings:
     warmup: int = 1000
     draws: int = 2500
     max_draws: int = 20000
+    target_accept: float = 0.95
+    """NUTS's target acceptance rate. Above NumPyro's 0.8, so the step size stays small
+    enough for the heterogeneity SD's tail in sparse random-effects networks; at 0.8 some
+    credible interval bounds of the Parkinson's network were 0.13 off (ADR-0015)."""
 
 
 @dataclass(frozen=True)
 class BayesianModel:
-    """Bayesian NMA matching R `gemtc`: binomial likelihood, logit link, gemtc's priors.
+    """Bayesian NMA matching R `gemtc` with gemtc's priors: binomial likelihood with a logit
+    link for binary Outcomes, normal likelihood with an identity (MD) or smd (SMD) link
+    for continuous ones.
 
     `random_seed` fixes the random numbers, so a re-run gives identical output (ADR-0002).
     """

@@ -1,5 +1,8 @@
 """Sampling the `gemtc` model with NumPyro's NUTS, with fixed seeds and convergence checks.
 
+The likelihood follows the design's arm data: binomial with a logit link, or normal with
+an identity or smd link (`_gemtc`).
+
 Random effects are sampled non-centred: delta = mean + sd * L z, where L L' is gemtc's
 multi-arm correlation (1 on the diagonal, 1/2 off it). L is lower triangular, so a study
 with fewer arms than the widest one uses exactly the leading block it needs; the padding
@@ -17,7 +20,7 @@ from numpy.typing import NDArray
 from numpyro.diagnostics import effective_sample_size, split_gelman_rubin
 from numpyro.infer import MCMC, NUTS
 
-from meta_project.stats._gemtc import Design, re_prior_sd
+from meta_project.stats._gemtc import BinomialArms, Design, NormalArms, re_prior_sd
 from meta_project.stats._types import Effects, ParameterConvergence, SamplerSettings
 
 
@@ -35,7 +38,7 @@ def sample(
     # Double precision, so results do not hinge on float32 rounding. JAX's precision is
     # process-wide, so it is switched on only when the Bayesian engine actually samples.
     numpyro.enable_x64()
-    kernel = NUTS(_model)
+    kernel = NUTS(_model, target_accept_prob=sampler.target_accept)
     mcmc = MCMC(
         kernel,
         num_warmup=sampler.warmup,
@@ -46,8 +49,7 @@ def sample(
     )
     mcmc.run(
         jax.random.PRNGKey(random_seed),
-        events=jnp.asarray(design.events),
-        totals=jnp.asarray(design.totals),
+        arms=design.arms,
         observed=jnp.asarray(design.observed),
         contrast=jnp.asarray(design.contrast),
         prior_sd=re_prior_sd(scale),
@@ -71,8 +73,7 @@ def convergence(name: str, draws: NDArray[np.float64]) -> ParameterConvergence:
 
 
 def _model(
-    events: jax.Array,
-    totals: jax.Array,
+    arms: BinomialArms | NormalArms,
     observed: jax.Array,
     contrast: jax.Array,
     prior_sd: float,
@@ -88,9 +89,21 @@ def _model(
         z = numpyro.sample("z", dist.Normal(0.0, 1.0).expand([studies, max_arms - 1]).to_event(2))
         delta = mean[:, 1:] + sd * z @ _multi_arm_cholesky(max_arms - 1).T
         mean = jnp.concatenate([jnp.zeros((studies, 1)), delta], axis=1)
-    logits = mu[:, None] + mean
+    linear = mu[:, None] + mean
     with numpyro.handlers.mask(mask=observed):
-        numpyro.sample("r", dist.Binomial(total_count=totals, logits=logits), obs=events)
+        match arms:
+            case BinomialArms(events=events, totals=totals):
+                numpyro.sample(
+                    "r",
+                    dist.Binomial(total_count=jnp.asarray(totals), logits=linear),
+                    obs=jnp.asarray(events),
+                )
+            case NormalArms(means=means, standard_errors=standard_errors, scale=scale):
+                numpyro.sample(
+                    "m",
+                    dist.Normal(linear * jnp.asarray(scale)[:, None], jnp.asarray(standard_errors)),
+                    obs=jnp.asarray(means),
+                )
 
 
 def _multi_arm_cholesky(size: int) -> jax.Array:

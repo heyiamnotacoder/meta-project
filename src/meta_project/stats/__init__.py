@@ -4,8 +4,7 @@ Every engine sits behind `fit` and returns the same `NetworkFit`: estimates vs t
 reference, the league table, rankings, heterogeneity, consistency diagnostics and the
 studies that could not be pooled. The network is binary (odds ratios) or continuous (mean
 or standardised mean differences). The model specification's type picks the engine:
-`FrequentistModel` (`netmeta`-style or Stata-REML-style) or `BayesianModel` (`gemtc`,
-binary networks only so far).
+`FrequentistModel` (`netmeta`-style or Stata-REML-style) or `BayesianModel` (`gemtc`).
 """
 
 from meta_project.stats._bayesian import fit_bayesian

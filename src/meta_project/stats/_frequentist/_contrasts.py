@@ -12,8 +12,8 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from itertools import combinations
 
-from meta_project.stats._frequentist._smd import pooled_sd
 from meta_project.stats._network import PooledNetwork, pooled_network
+from meta_project.stats._smd import pooled_sd
 from meta_project.stats._types import (
     BinaryArm,
     BinaryNetwork,
