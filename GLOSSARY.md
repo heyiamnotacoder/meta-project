@@ -14,6 +14,10 @@ _Avoid_: platform, hub
 A network meta-analysis of many treatments for one condition, kept current by a daily search. It owns one Search Strategy and one eligibility rule.
 _Avoid_: meta project (for a single topic), living review, topic
 
+**Live**:
+A Living Meta-analysis is live once it is searched daily. It goes live only after every launch step: the Maintainer has signed off its loaded Seed data, its Seed Reproduction accounts for every published estimate, its PROSPERO registration is recorded, and it has a Search Strategy (ADR-0016). Being on the site needs only the first two.
+_Avoid_: launched, switched on, enabled
+
 **Outcome**:
 One endpoint inside a Living Meta-analysis, with its own treatment network and pooled estimates. Binary (events per arm, pooled as odds ratios) or continuous (mean, SD and n per arm, pooled as a mean difference, or a standardised mean difference when trials use different scales) (ADR-0014). The daily update extracts both kinds; an SD a trial gives only as a standard error or a 95% CI is derived by the Cochrane Handbook's formulas (ADR-0016).
 _Avoid_: endpoint (in prose), result
@@ -42,6 +46,10 @@ The saved database queries for one Living Meta-analysis, one per searched databa
 **Screening Ledger**:
 The permanent record of every search hit ever screened for a Living Meta-analysis and the decision made on it. It is the source of the PRISMA flow, and no hit is screened twice.
 _Avoid_: search log, history
+
+**Source Text**:
+The text an Included Study's data was extracted from, kept beside it in the evidence store: the trial's posted registry results, its open-access full text (PubMed Central XML or an open-access PDF), or else its abstract, whichever was best (ADR-0015). Paywalled text is never fetched.
+_Avoid_: full text (when the abstract was all there was), paper
 
 **Pipeline Version**:
 The model IDs plus the prompt-set version that made an automated decision. Every Screening Ledger entry, extraction, RoB judgement and Update Note records the part that made it (screening's, extraction's or the Update Note's), so each decision can be scored against that version's Benchmark. A Benchmark report names the whole Pipeline Version it scored: screening and extraction together.
@@ -76,7 +84,7 @@ How far to trust one comparison's estimate: high, moderate, low or very low. It 
 _Avoid_: confidence (alone), quality of evidence, GRADE rating
 
 **Skeleton Living Meta-analysis**:
-A made-up Living Meta-analysis (fictional Treatments and trials) that exercises every layer end to end, from the evidence store to the site. It has no Seed, so it is exempt from Seed Reproduction, and it is taken off the site before the pilots go live. Its fictional trials are not Dummy Studies: they test the plumbing, not one decision.
+A made-up Living Meta-analysis (fictional Treatments and trials) that exercises every layer end to end, from the evidence store to the site. It has no Seed, so it is exempt from Seed Reproduction. It is never Live, and it leaves the site as soon as a real Living Meta-analysis is on it. Its fictional trials are not Dummy Studies: they test the plumbing, not one decision.
 _Avoid_: demo topic, example analysis
 
 ### Change

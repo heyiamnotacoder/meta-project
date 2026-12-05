@@ -74,6 +74,7 @@ class LivingMetaAnalysisJson(TypedDict):
     updates: list[UpdateNoteJson]
     version: NotRequired[VersionJson]
     seed: NotRequired[SeedJson]
+    prospero: NotRequired[str]
 
 
 class Snapshot(TypedDict):
@@ -181,6 +182,8 @@ def _living_meta_analysis(analysis: AnalysedLivingMetaAnalysis) -> LivingMetaAna
             for study in sorted(analysis.studies, key=lambda s: s.id)
         ],
     }
+    if definition.prospero is not None:
+        result["prospero"] = definition.prospero
     if definition.seed is not None and analysis.seed_reproduction is not None:
         result["seed"] = seed_json(definition.seed, analysis.seed_reproduction)
     # Shown once the Living Meta-analysis is searched, or has a ledger to show.

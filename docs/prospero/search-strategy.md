@@ -9,7 +9,7 @@ The search is deliberately broad: atopic dermatitis and a sensitive randomised-t
 - **Frequency:** daily, by a scheduled job.
 - **Window:** each daily run searches a rolling 30-day window, by the date a record entered the database (PubMed, Europe PMC) or was last updated (ClinicalTrials.gov). The overlap catches records whose trial tags or results appear late. A record already in the Screening Ledger is never screened again.
 - **First window:** starts at the Seed Meta-analysis's last search date, not at the Seed's publication date:
-  - systemic pilot: the Drucker living NMA's last search, November 2025 (exact date confirmed from the Seed dataset);
+  - systemic pilot: the Drucker living NMA's last search for its JAMA Dermatology 2024 dataset, 3 November 2023;
   - topical pilot: the Cochrane NMA's last search, 29 June 2023.
 - **Duplicates** across the three sources are removed by DOI, PMID and trial registry ID.
 - **Not searched:** Cochrane CENTRAL and Embase (no free programmatic access), preprint servers (preprints are never accepted as evidence), and paywalled publisher pages.

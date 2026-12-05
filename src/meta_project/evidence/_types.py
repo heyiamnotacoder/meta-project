@@ -11,7 +11,7 @@ Effects = Literal["common", "random"]
 FrequentistStyle = Literal["netmeta", "stata-reml"]
 """The Seed's frequentist model: R `netmeta` or Stata `network`/`mvmeta` REML (ADR-0002)."""
 Direction = Literal["higher", "lower"]
-Purpose = Literal["live", "benchmark"]
+Purpose = Literal["real", "skeleton", "benchmark"]
 PURPOSES: tuple[Purpose, ...] = get_args(Purpose)
 
 DUMMY_SOURCE = "dummy"
@@ -163,9 +163,14 @@ class LivingMetaAnalysisDefinition:
     """What a study must be to be included. Required once there is a Search Strategy."""
     search: SearchStrategy | None = None
     """None until the Living Meta-analysis is searched daily."""
-    purpose: Purpose = "live"
-    """`benchmark` for the made-up Living Meta-analyses the Benchmark runs Dummy Studies
-    through. Every other Living Meta-analysis is `live`, and refuses Dummy Studies."""
+    purpose: Purpose = "real"
+    """`skeleton` for the made-up Living Meta-analyses that test the plumbing end to end,
+    `benchmark` for the made-up ones the Benchmark runs Dummy Studies through. Every other
+    Living Meta-analysis is `real`. Only a `benchmark` one takes Dummy Studies, and only a
+    `real` one can go Live (`EvidenceState.go_live_blockers`)."""
+    prospero: str | None = None
+    """The PROSPERO registration number (`CRD` and 11 or 12 digits), once registered. A
+    Living Meta-analysis goes Live only once it has one (spec #1, launch procedure step 5)."""
     seed: SeedMetaAnalysis | None = None
     """None for a Living Meta-analysis without a Seed (the Skeleton)."""
 
@@ -314,8 +319,9 @@ class RoB2Judgement:
     """The reason for the overall judgement, where the judge gave one."""
 
 
-SourceKind = Literal["registry_results", "abstract"]
-"""Where the text an extraction read came from. Full text (#14) adds kinds here."""
+SourceKind = Literal["registry_results", "pmc_xml", "open_access_pdf", "abstract"]
+"""Where the text an extraction read came from, best first (#14): posted registry
+results, PubMed Central's open-access XML, an open-access PDF, the abstract."""
 SOURCE_KINDS: tuple[SourceKind, ...] = get_args(SourceKind)
 
 
@@ -613,6 +619,9 @@ class EvidenceUpdate:
     """The frozen site snapshot of the new version, already checked against the schema."""
     treatments: tuple[Treatment, ...] = ()
     """Treatments created by this update for drugs new to the network (ADR-0012)."""
+    source_texts: Mapping[str, str] = field(default_factory=dict)
+    """The text each new extracted study was read from, by study id (#14). Every study
+    with extraction provenance needs one."""
 
 
 @dataclass(frozen=True)
@@ -709,15 +718,40 @@ class EvidenceState:
         """A Living Meta-analysis built from a Seed goes on the site only once the
         Maintainer has signed off the loaded Seed data and its Seed Reproduction accounts
         for every published estimate (#9, ADR-0012)."""
+        return not self._seed_blockers
+
+    @property
+    def go_live_blockers(self) -> tuple[str, ...]:
+        """What still stands before the first daily run, in launch order (spec #1, launch
+        procedure): the Seed data checked by hand and signed off, Seed Reproduction passed,
+        the PROSPERO registration, and a Search Strategy to run. Empty once Live (ADR-0016).
+        Made-up Living Meta-analyses are never Live."""
+        definition = self.definition
+        if definition.purpose == "skeleton":
+            return ("it is a Skeleton Living Meta-analysis, made up to test the plumbing",)
+        if definition.purpose == "benchmark":
+            return ("it is a Benchmark Living Meta-analysis, made up for Dummy Studies",)
+        blockers = list(self._seed_blockers)
+        if definition.prospero is None:
+            blockers.append("no PROSPERO registration is recorded")
+        if definition.search is None:
+            blockers.append("it has no Search Strategy")
+        return tuple(blockers)
+
+    @property
+    def _seed_blockers(self) -> tuple[str, ...]:
+        """What keeps a Seed's loaded data off the site: launch procedure steps 3 and 4."""
         seed = self.definition.seed
         if seed is None:
-            return True
-        reproduction = self.seed_reproduction
-        return (
-            seed.data_signed_off is not None
-            and reproduction is not None
-            and reproduction.accounted_for
-        )
+            return ()
+        blockers = []
+        if seed.data_signed_off is None:
+            blockers.append("the Maintainer has not signed off the loaded Seed data")
+        if self.seed_reproduction is None:
+            blockers.append("Seed Reproduction has not been run")
+        elif not self.seed_reproduction.accounted_for:
+            blockers.append("Seed Reproduction has mismatches that are not traced")
+        return tuple(blockers)
 
     @property
     def awaiting_inclusion(self) -> tuple[LedgerEntry, ...]:

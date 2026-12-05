@@ -1,0 +1,8 @@
+# A made-up Included Study of the benchmark network (ticket #21).
+id: NET-B
+label: NET-B (fictional)
+registry_ids: [NCT99900602]
+outcomes:
+  easi-75:
+    - {treatment: placebo, events: 20, total: 100}
+    - {treatment: upadacitinib-15, events: 40, total: 100}
