@@ -60,6 +60,7 @@ search:
   seed_last_search: {SEED_LAST_SEARCH.isoformat()}
   queries:
     pubmed: test condition AND randomized[tiab]
+    clinicaltrials.gov: test condition
 """
 # The Seed's own data for "Found 2022", as Seed loading writes it (#9).
 SEED_STUDY = """\
@@ -238,6 +239,8 @@ def test_reports_are_kept_per_pipeline_version_and_collected_for_the_site(
     assert report["ranOn"] == "2026-12-04"
     assert report["livingMetaAnalysis"] == {"id": LMA, "title": "Test Living Meta-analysis"}
     assert report["pipelineVersion"]["label"] == pipeline.PIPELINE_VERSION.label
+    # Only the sources the back-test runs are searched: ClinicalTrials.gov isn't blind.
+    assert report["searchQueries"] == {"pubmed": "test condition AND randomized[tiab]"}
     assert (
         report["pipelineVersion"]["extractionPromptSet"] == extraction.EXTRACTION_VERSION.prompt_set
     )

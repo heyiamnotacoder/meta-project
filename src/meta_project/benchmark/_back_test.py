@@ -2,7 +2,7 @@
 keeps, and score both against the Seed (ADR-0008)."""
 
 import sys
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import date
 
@@ -71,7 +71,7 @@ def run_back_test(
     study it kept whose Seed data is in the evidence store, and score both."""
     real = store.load(back_test.living_meta_analysis_id)
     seed_data = _seed_data(real, back_test)
-    blind = _BlindStore(real, back_test)
+    blind = _BlindStore(real, back_test, searched=sources.keys())
     pipeline.daily_search(
         blind,
         back_test.living_meta_analysis_id,
@@ -158,9 +158,11 @@ class _BlindStore:
     Search Strategy starting at the as-of date, no Included Studies and an empty Screening
     Ledger. Nothing it receives reaches the evidence store."""
 
-    def __init__(self, real: EvidenceState, back_test: BackTestSet) -> None:
+    def __init__(
+        self, real: EvidenceState, back_test: BackTestSet, searched: Collection[str]
+    ) -> None:
         self._id = back_test.living_meta_analysis_id
-        self.queries = _queries(real.definition, back_test)
+        self.queries = _queries(real.definition, back_test, searched)
         if real.definition.eligibility_rule is None:
             raise BenchmarkError(f"{self._id} has no eligibility rule to back-test")
         # The daily search starts where the Seed stopped searching; making that the as-of
@@ -199,16 +201,24 @@ class _BlindStore:
             raise BenchmarkError(f"the blind copy holds {self._id}, not {living_meta_analysis_id}")
 
 
-def _queries(definition: LivingMetaAnalysisDefinition, back_test: BackTestSet) -> Mapping[str, str]:
-    """The Living Meta-analysis's own Search Strategy; the back-test set's queries only
-    before it has one, so a back-test never runs a search the daily run wouldn't."""
+def _queries(
+    definition: LivingMetaAnalysisDefinition, back_test: BackTestSet, searched: Collection[str]
+) -> Mapping[str, str]:
+    """The Living Meta-analysis's own Search Strategy, for the sources the back-test
+    searches (PubMed alone: ADR-0008); the back-test set's queries only before it has one,
+    so a back-test never runs a search the daily run wouldn't."""
     if definition.search is not None:
         if back_test.queries is not None:
             raise BenchmarkError(
                 f"{definition.id} has a Search Strategy, so the back-test set may not give "
                 "its own queries"
             )
-        return definition.search.queries
+        queries = {k: v for k, v in definition.search.queries.items() if k in searched}
+        if not queries:
+            raise BenchmarkError(
+                f"{definition.id}'s Search Strategy has no query for {sorted(searched)}"
+            )
+        return queries
     if back_test.queries is None:
         raise BenchmarkError(
             f"{definition.id} has no Search Strategy yet, so the back-test set must give queries"
