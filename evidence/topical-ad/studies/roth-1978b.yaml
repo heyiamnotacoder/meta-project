@@ -28,8 +28,8 @@ sources:
       outcome/20230724_Local AE.xlsx
     rows:
     - 257
-    note: first of 2 rows used; rows 258 not used; events and participants divided by the design effect
-      1.5 (assumed ICC 0.5)
+    note: row 257 of 2 used; rows 258 not used; events and participants divided by the design effect 1.5
+      (assumed ICC 0.5)
 rob2:
   iga-success:
     overall: high

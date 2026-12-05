@@ -6,9 +6,6 @@ outcomes:
   - treatment: placebo
     events: 6
     total: 25
-  - treatment: leo29102-0-1pct
-    events: 10
-    total: 29
   - treatment: pimecrolimus-1pct
     events: 12
     total: 25
@@ -16,9 +13,6 @@ outcomes:
   - treatment: placebo
     events: 5
     total: 25
-  - treatment: leo29102-0-1pct
-    events: 5
-    total: 29
   - treatment: pimecrolimus-1pct
     events: 6
     total: 25
@@ -26,11 +20,8 @@ outcomes:
   - treatment: placebo
     events: 0
     total: 25
-  - treatment: leo29102-0-1pct
-    events: 0
-    total: 28
   - treatment: pimecrolimus-1pct
-    events: 0
+    events: 1
     total: 25
 sources:
   iga-success:
@@ -45,7 +36,7 @@ sources:
     - 304
     - 305
     note: 'left out, not Treatments of the network: LEO29102 0.0003% (row 300), LEO29102 0.001% (row 301),
-      LEO29102 0.003% (row 302), LEO29102 0.25% (row 304)'
+      LEO29102 0.003% (row 302), LEO29102 0.10% (row 303), LEO29102 0.25% (row 304)'
   patient-symptoms-binary:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Patient_symptoms_bin.xlsx
@@ -58,20 +49,21 @@ sources:
     - 278
     - 279
     note: 'left out, not Treatments of the network: LEO29102 0.0003% (row 274), LEO29102 0.001% (row 275),
-      LEO29102 0.003% (row 276), LEO29102 0.25% (row 278)'
+      LEO29102 0.003% (row 276), LEO29102 0.10% (row 277), LEO29102 0.25% (row 278)'
   application-site-reactions:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Local AE.xlsx
     rows:
-    - 366
-    - 367
-    - 368
-    - 369
-    - 370
-    - 371
-    - 372
-    note: 'first of 2 rows used; rows 373 not used; left out, not Treatments of the network: LEO29102
-      0.0003% (row 367), LEO29102 0.001% (row 368), LEO29102 0.003% (row 369), LEO29102 0.25% (row 371)'
+    - 373
+    - 374
+    - 375
+    - 376
+    - 377
+    - 378
+    - 379
+    note: 'row 373 of 2 used; rows 366 not used; left out, not Treatments of the network: LEO29102 0.0003%
+      (row 374), LEO29102 0.001% (row 375), LEO29102 0.003% (row 376), LEO29102 0.10% (row 377), LEO29102
+      0.25% (row 378)'
 rob2:
   iga-success:
     overall: high

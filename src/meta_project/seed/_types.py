@@ -3,7 +3,7 @@
 from collections import defaultdict
 from dataclasses import dataclass
 
-from meta_project.evidence import DataSource, IncludedStudy, NoDataReason
+from meta_project.evidence import DataSource, IncludedStudy, NoDataReason, PublishedEstimate
 
 
 @dataclass(frozen=True)
@@ -19,6 +19,15 @@ class SetAside:
     """Set when the study file records the Outcome as reported without data, for the page
     to list. None when the study adds nothing to this Outcome's network (all its arms
     but one are on drugs outside it), as in the Seed's own analysis."""
+
+
+@dataclass(frozen=True)
+class Published:
+    """One Outcome's pooled estimates as the Seed published them."""
+
+    source: str
+    """The results file, relative to the Seed's folder in `seed-sources/`."""
+    estimates: tuple[PublishedEstimate, ...]
 
 
 @dataclass(frozen=True)

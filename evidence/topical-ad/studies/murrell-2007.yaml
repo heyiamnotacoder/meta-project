@@ -54,7 +54,7 @@ sources:
       outcome/20230724_Local AE.xlsx
     rows:
     - 56
-    note: first of 2 rows used; rows 57 not used
+    note: row 56 of 2 used; rows 57 not used
 rob2:
   iga-success:
     overall: high

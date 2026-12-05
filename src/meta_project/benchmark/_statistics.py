@@ -332,7 +332,7 @@ def _gemtc_checks(reference: Mapping[str, Any], fit: stats.NetworkFit) -> tuple[
         effects += [
             (abs(value - float(theirs)), max(BAYESIAN_TOLERANCE, 2 * se))
             for value, theirs, se in (
-                (effect.log_estimate, want["median"], error.estimate),
+                (effect.estimate, want["median"], error.estimate),
                 (effect.lower, want["lower"], error.lower),
                 (effect.upper, want["upper"], error.upper),
             )
@@ -360,7 +360,7 @@ def _gemtc_node_splits(
     """Direct and indirect medians, 95% CrI and p-values. gemtc reports d.t1.t2, the
     effect of t2 vs t1; ours is turned to match it (the p-value is two-sided)."""
     theirs = {(s["t1"], s["t2"]): s for s in expected}
-    ours: dict[tuple[str, ...], tuple[stats.LogInterval, stats.LogInterval, float, float]] = {}
+    ours: dict[tuple[str, ...], tuple[stats.Interval, stats.Interval, float, float]] = {}
     for split in splits:
         key, sign = (split.versus, split.treatment), 1.0
         if key not in theirs:
