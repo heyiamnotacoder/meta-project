@@ -2,9 +2,11 @@
 Seam 1 and scored against a known correct outcome (spec #1, story 70; ticket #21).
 
 Each Dummy Study runs alone, in a scratch copy of a benchmark Living Meta-analysis
-(`benchmark/dummy-studies/`), through the real pipeline: a search source that finds only
-that study, then the real daily update with whatever models `llm` is. What the run leaves
-in the scratch evidence store is the observation its `Expectation` scores.
+(`benchmark/dummy-studies/`), through the real daily run with whatever models `llm` is:
+a search source that finds only that study, screening, Escalations (their issues go to a
+scratch tracker, never GitHub), then retrieval of the study's source text, extraction with
+the design rules, and inclusion. What the run leaves in the scratch evidence store is the
+observation its `Expectation` (`_expectations`) scores.
 
 A Dummy Study never enters a real Living Meta-analysis: its record comes from the reserved
 `dummy` source, which the evidence store refuses everywhere but a benchmark one, and the
@@ -12,130 +14,45 @@ scratch copy is deleted after the run.
 
 Adding a rule's Dummy Study when its stage is built (see `_rules.RULES`): write a new
 `Expectation` that reads the stage's output from the evidence state, and add the study to
-`_catalogue.DUMMY_STUDIES`. If the stage needs more than the record (full text, starting
-Included Studies), add that to `DummyStudy` and to the scratch store it starts from.
+`_catalogue.DUMMY_STUDIES`. If the stage needs more than the record and its source text
+(starting Included Studies, say), add that to `DummyStudy` or to the scratch store it
+starts from.
 """
 
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import timedelta
+from itertools import count
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import Protocol
 
 from meta_project import pipeline
 from meta_project.benchmark._back_test_set import BenchmarkError
+from meta_project.benchmark._expectations import DummyStudyRun, Expectation, Observation
 from meta_project.benchmark._paths import REPO_ROOT
 from meta_project.benchmark._rules import DecisionRule
 from meta_project.evidence import (
     DUMMY_SOURCE,
-    EligibilityDecision,
-    EscalationTrigger,
-    EvidenceState,
     EvidenceStore,
-    ExclusionRule,
-    LedgerEntry,
     RecordKind,
+    ScreenedRecord,
+    SourceKind,
 )
+from meta_project.issues import Issue, IssueComment, IssueRef
 from meta_project.llm import LlmClient, LlmError, LlmReply, LlmRequest
-from meta_project.search import Record, SearchWindow
+from meta_project.retrieval import Retriever, SourceText
+from meta_project.search import PublicationNotice, Record, SearchWindow
 
 DUMMY_STUDY_EVIDENCE = REPO_ROOT / "benchmark" / "dummy-studies"
 """Benchmark Living Meta-analyses that Dummy Studies start from, one folder each."""
 
 
 @dataclass(frozen=True)
-class Observation:
-    passed: bool
-    observed: str
-    """What happened, in the same terms as `Expectation.expected`."""
-    detail: str
-    """Why, as the pipeline recorded it (such as the model's reason)."""
+class DummySource:
+    """The text extraction reads for a Dummy Study, as retrieval would find it."""
 
-
-class Expectation(Protocol):
-    """The known correct outcome of a Dummy Study, and how to read it off the run."""
-
-    @property
-    def expected(self) -> str: ...
-
-    def observe(self, state: EvidenceState, record_id: str) -> Observation:
-        """Score the evidence state the run left behind."""
-        ...
-
-
-@dataclass(frozen=True)
-class ScreenedAs:
-    """Screening ends in `decision`. `uncertain` is the study held for a human."""
-
-    decision: EligibilityDecision
-
-    @property
-    def expected(self) -> str:
-        return self.decision
-
-    def observe(self, state: EvidenceState, record_id: str) -> Observation:
-        entry = _ledger_entry(state, record_id)
-        if entry is None:
-            return Observation(False, "not screened", "The record never reached screening.")
-        return Observation(
-            entry.final_decision == self.decision, entry.final_decision, _reason(entry)
-        )
-
-
-@dataclass(frozen=True)
-class ExcludedByRule:
-    """A fixed rule excludes the record before any model sees it."""
-
-    rule: ExclusionRule
-
-    @property
-    def expected(self) -> str:
-        return f"excluded by rule: {self.rule}"
-
-    def observe(self, state: EvidenceState, record_id: str) -> Observation:
-        entry = _ledger_entry(state, record_id)
-        if entry is None:
-            return Observation(False, "not screened", "The record never reached screening.")
-        if entry.rule_exclusion is None:
-            return Observation(False, f"{entry.final_decision} by the models", _reason(entry))
-        observed = f"excluded by rule: {entry.rule_exclusion.rule}"
-        return Observation(entry.rule_exclusion.rule == self.rule, observed, _reason(entry))
-
-
-@dataclass(frozen=True)
-class HeldForHuman:
-    """An Escalation with `trigger` is raised on the record, which is held from every
-    Outcome until the Maintainer decides."""
-
-    trigger: EscalationTrigger
-
-    @property
-    def expected(self) -> str:
-        return f"held: {self.trigger}"
-
-    def observe(self, state: EvidenceState, record_id: str) -> Observation:
-        raised = [e for e in state.escalations if e.subject == record_id and e.is_open]
-        held = next((e for e in raised if e.trigger == self.trigger), None)
-        if held is not None:
-            return Observation(True, f"held: {held.trigger}", held.evidence_seen)
-        if raised:
-            triggers = ", ".join(e.trigger for e in raised)
-            return Observation(False, f"held: {triggers}", raised[0].evidence_seen)
-        entry = _ledger_entry(state, record_id)
-        if entry is None:
-            return Observation(False, "not screened", "The record never reached screening.")
-        return Observation(False, f"not held ({entry.final_decision})", _reason(entry))
-
-
-def _ledger_entry(state: EvidenceState, record_id: str) -> LedgerEntry | None:
-    return next((e for e in state.screening_ledger if e.record.id == record_id), None)
-
-
-def _reason(entry: LedgerEntry) -> str:
-    """The reason given by whatever made the final decision."""
-    decided_by = entry.eligibility or entry.triage or entry.rule_exclusion
-    return "" if decided_by is None else decided_by.reason
+    kind: SourceKind
+    text: str
 
 
 @dataclass(frozen=True)
@@ -149,6 +66,9 @@ class DummyStudy:
     abstract: str
     expected: Expectation
     registry_ids: tuple[str, ...] = ()
+    source: DummySource | None = None
+    """What extraction reads once the study is eligible. None: retrieval finds no text,
+    so the study stops after screening, waiting."""
     kind: RecordKind = "journal_article"
     """What the record is, as the search source would report it."""
     living_meta_analysis: str = "benchmark-systemic-ad"
@@ -198,14 +118,21 @@ def _run(templates: EvidenceStore, study: DummyStudy, llm: LlmClient) -> DummySt
             registry_ids=study.registry_ids,
             kind=study.kind,
         )
-        pipeline.daily_search(
+        today = found_on + timedelta(days=1)
+        finds = _Finds(record)
+        daily = pipeline.daily_run(
             store,
             lma,
-            today=found_on + timedelta(days=1),
-            sources={DUMMY_SOURCE: _Finds(record)},
+            today,
+            sources={DUMMY_SOURCE: finds},
             llm=watched,
+            tracker=_ScratchTracker(),
+            notices=finds,
+            retriever=Retriever([_SourceOf(study)]),
         )
-        observation = study.expected.observe(store.load(lma), record.id)
+        observation = study.expected.observe(
+            DummyStudyRun(store.load(lma), record.id, daily.waiting)
+        )
     if watched.failures:
         # The pipeline falls back safely when a model gives no usable answer (screening holds
         # the record), but that fallback is not the model handling the rule.
@@ -230,9 +157,44 @@ class _Watched:
 
 @dataclass(frozen=True)
 class _Finds:
-    """A search source that finds one record, on its entry date."""
+    """A search source that finds one record, on its entry date. No article has a
+    retraction or expression of concern."""
 
     record: Record
 
     def search(self, query: str, window: SearchWindow) -> list[Record]:
         return [self.record] if window.start <= self.record.entry_date <= window.end else []
+
+    def publication_notices(self, pmids: Sequence[str]) -> list[PublicationNotice]:
+        return []
+
+
+@dataclass(frozen=True)
+class _SourceOf:
+    """Retrieval's only provider: the Dummy Study's own source text."""
+
+    study: DummyStudy
+
+    def find(self, record: ScreenedRecord) -> SourceText | None:
+        source = self.study.source
+        if source is None:
+            return None
+        return SourceText(source.kind, record.id, source.text)
+
+
+class _ScratchTracker:
+    """Takes the issues a run opens for its Escalations, so none reaches GitHub. No human
+    ever answers them."""
+
+    def __init__(self) -> None:
+        self._numbers = count(1)
+
+    def open(self, issue: Issue) -> IssueRef:
+        number = next(self._numbers)
+        return IssueRef(number, f"scratch://dummy-study-issue/{number}")
+
+    def comments(self, number: int) -> list[IssueComment]:
+        return []
+
+    def close(self, number: int, comment: str) -> None:
+        pass

@@ -15,8 +15,11 @@ from meta_project import screening
 from meta_project.benchmark import (
     DECISION_RULES,
     DUMMY_STUDIES,
+    AnalysedWithArms,
+    DummySource,
     DummyStudy,
     HeldForHuman,
+    ListedNotPooled,
     build_benchmark_site_data,
     rule_coverage,
     run_benchmark,
@@ -27,18 +30,23 @@ from meta_project.llm import LlmRefusalError, LlmReply, LlmRequest
 
 REPO = Path(__file__).resolve().parent.parent
 VERSION = screening.PIPELINE_VERSION
+NOT_IN_NETWORK = "not_in_network"  # the extraction prompt's answer for such an arm
 
 
 @dataclass
 class ScriptedLlm:
-    """Scripted eligibility answers keyed by record id. Triage always passes. A `refuse`
-    answer is the model declining, which screening turns into `uncertain`."""
+    """Scripted eligibility answers and extractions keyed by record id. Triage always
+    passes. A `refuse` answer is the model declining, which screening turns into
+    `uncertain`. Any other request (the Update Note) gets an answer it can't use."""
 
     eligibility: Mapping[str, str] = field(default_factory=dict)
+    extractions: Mapping[str, Mapping[str, Any]] = field(default_factory=dict)
 
     def complete_json(self, request: LlmRequest) -> LlmReply:
         if self.eligibility.get(request.subject) == "refuse":
             raise LlmRefusalError(f"declined {request.subject}")
+        if "outcomes" in request.output_schema["required"]:
+            return LlmReply(data=self.extractions.get(request.subject, {}), model=request.model)
         if request.model == VERSION.triage_model:
             data: Mapping[str, Any] = {"decision": "pass", "reason": "Could be an RCT."}
         else:
@@ -60,6 +68,39 @@ def _study(study_id: str) -> DummyStudy:
         abstract="Adults and adolescents with mild-to-moderate atopic dermatitis.",
         expected=HeldForHuman("uncertain_eligibility"),
     )
+
+
+def _extracted(
+    design: str, arms: list[tuple[str, str, int, int]], **outcome: Any
+) -> dict[str, Any]:
+    """A scripted extraction of EASI-75: arms as (name in the source, Treatment, events,
+    total), with any other fields of the Outcome (first-period arms, a paired estimate)."""
+    return {
+        "study_label": "SCRIPTED",
+        "design": {"kind": design, "mean_cluster_size": None, "icc": None},
+        "outcomes": [
+            {
+                "outcome": "easi-75",
+                "arms": [_arm(*arm) for arm in arms],
+                "first_period_arms": None,
+                "paired_estimate": False,
+                "cluster_adjusted_estimate": False,
+                **outcome,
+            }
+        ],
+        "reported_without_numbers": [],
+        "unmapped_arms": [a[0] for a in arms if a[1] == NOT_IN_NETWORK],
+    }
+
+
+def _arm(name: str, treatment: str, events: int, total: int) -> dict[str, Any]:
+    return {
+        "arm": name,
+        "treatment": treatment,
+        "new_treatment_name": "",
+        "events": events,
+        "total": total,
+    }
 
 
 def _digest(root: Path) -> dict[str, str]:
@@ -88,6 +129,69 @@ def test_each_dummy_study_runs_through_seam_1_and_is_scored_against_its_known_ou
     assert (_digest(REPO / "evidence"), _digest(REPO / "benchmark")) == before
 
 
+def test_a_design_rule_dummy_study_is_scored_on_what_its_data_becomes() -> None:
+    source = DummySource("abstract", "Placebo, dupilumab alone, dupilumab + TCS, NB-UVB...")
+    multi_arm = DummyStudy(
+        id="multi-arm",
+        rule="multi-arm",
+        summary="Two arms on one Treatment, one outside the network.",
+        title="Trial multi-arm",
+        abstract="Adults with moderate-to-severe atopic dermatitis, four arms.",
+        source=source,
+        expected=AnalysedWithArms(
+            "easi-75", (("placebo", 20, 150), ("dupilumab-300-q2w", 126, 300))
+        ),
+    )
+    paired_only = DummyStudy(
+        id="paired-only",
+        rule="crossover",
+        summary="A crossover giving only a within-patient odds ratio.",
+        title="Trial paired-only",
+        abstract="Adults with moderate-to-severe atopic dermatitis, crossover.",
+        source=source,
+        expected=ListedNotPooled("easi-75", "unusable-design"),
+    )
+    dupilumab, plus_tcs, uvb = (
+        ("Dupilumab", "dupilumab-300-q2w", 54, 150),
+        ("Dupilumab + TCS", "dupilumab-300-q2w", 72, 150),
+        ("NB-UVB", NOT_IN_NETWORK, 30, 148),
+    )
+    placebo = ("Placebo", "placebo", 20, 150)
+    right = ScriptedLlm(
+        extractions={
+            "dummy:multi-arm": _extracted("parallel", [placebo, dupilumab, plus_tcs, uvb]),
+            "dummy:paired-only": _extracted("crossover", [], paired_estimate=True),
+        }
+    )
+    # The model mistakes the add-on arm for a treatment outside the network.
+    wrong = ScriptedLlm(
+        extractions={
+            "dummy:multi-arm": _extracted(
+                "parallel",
+                [placebo, dupilumab, (*plus_tcs[:1], NOT_IN_NETWORK, 72, 150), uvb],
+            ),
+            "dummy:paired-only": _extracted("parallel", [placebo, dupilumab]),
+        }
+    )
+
+    combined, unusable = (r.observation for r in run_dummy_studies((multi_arm, paired_only), right))
+    one_arm, pooled = (r.observation for r in run_dummy_studies((multi_arm, paired_only), wrong))
+
+    assert combined.passed, combined
+    assert combined.observed == "easi-75: placebo 20/150, dupilumab-300-q2w 126/300"
+    assert "arms on one Treatment combined" in combined.detail
+    assert unusable.passed, unusable
+    assert unusable.observed == "easi-75 listed, not pooled: unusable-design"
+    assert (one_arm.passed, one_arm.observed) == (
+        False,
+        "easi-75: placebo 20/150, dupilumab-300-q2w 54/150",
+    )
+    assert (pooled.passed, pooled.observed) == (
+        False,
+        "easi-75: placebo 20/150, dupilumab-300-q2w 54/150",
+    )
+
+
 def test_every_decision_rule_is_listed_with_its_dummy_studies_or_the_ticket_it_awaits() -> None:
     coverage = {c.rule: c for c in rule_coverage(DUMMY_STUDIES)}
 
@@ -100,6 +204,7 @@ def test_every_decision_rule_is_listed_with_its_dummy_studies_or_the_ticket_it_a
         assert c.status == "covered" or (c.awaiting or "").startswith("#")
     assert coverage["uncertain-eligibility"].status == "covered"
     assert coverage["shared-registry-id"].status == "covered"
+    assert {coverage[r].status for r in ("multi-arm", "crossover", "cluster-rct")} == {"covered"}
 
 
 def test_the_report_names_its_pipeline_version_and_reaches_the_benchmark_page(
@@ -118,7 +223,8 @@ def test_the_report_names_its_pipeline_version_and_reaches_the_benchmark_page(
     assert (report["ranOn"], report["codeVersion"]) == ("2026-12-03", "abc1234")
     # Every catalogued Dummy Study is scored. The scripted model includes everything, so the
     # clearly eligible control passes, the preprint (no model judges it) and the trial sharing
-    # an Included Study's registry ID (held whatever the models say); the borderline ones fail.
+    # an Included Study's registry ID (held whatever the models say); the borderline ones fail, and so do the design-rule
+    # ones, whose extraction gets no usable answer.
     assert len(report["dummyStudies"]) == len(DUMMY_STUDIES)
     assert {s["id"] for s in report["dummyStudies"] if s["passed"]} == {
         "uncertain-eligibility-control-clearly-eligible",

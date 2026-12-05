@@ -1,0 +1,216 @@
+"""The known correct outcome of a Dummy Study, and how to read it off the run (ticket #21).
+
+Each `Expectation` reads what one stage of the pipeline left in the scratch evidence store:
+the Screening Ledger, the Escalations, or the Included Study that extraction wrote.
+"""
+
+from collections.abc import Mapping
+from dataclasses import dataclass
+from typing import Protocol
+
+from meta_project.evidence import (
+    ArmCount,
+    EligibilityDecision,
+    EscalationTrigger,
+    EvidenceState,
+    ExclusionRule,
+    IncludedStudy,
+    LedgerEntry,
+    NoDataReason,
+)
+
+
+@dataclass(frozen=True)
+class Observation:
+    passed: bool
+    observed: str
+    """What happened, in the same terms as `Expectation.expected`."""
+    detail: str
+    """Why, as the pipeline recorded it (such as the model's reason)."""
+
+
+@dataclass(frozen=True)
+class DummyStudyRun:
+    """What one Dummy Study's run left behind."""
+
+    state: EvidenceState
+    record_id: str
+    waiting: Mapping[str, str]
+    """Eligible records the run could not include, by record id, with why."""
+
+    @property
+    def ledger_entry(self) -> LedgerEntry | None:
+        return next((e for e in self.state.screening_ledger if e.record.id == self.record_id), None)
+
+    @property
+    def included_study(self) -> IncludedStudy | None:
+        return next(
+            (
+                s
+                for s in self.state.studies
+                if s.extraction is not None and s.extraction.record == self.record_id
+            ),
+            None,
+        )
+
+    def not_included(self) -> Observation:
+        """The observation when the record never became an Included Study."""
+        if self.record_id in self.waiting:
+            return Observation(False, "not included (waiting)", self.waiting[self.record_id])
+        entry = self.ledger_entry
+        if entry is None:
+            return Observation(False, "not screened", "The record never reached screening.")
+        return Observation(False, f"not included ({entry.final_decision})", _reason(entry))
+
+
+class Expectation(Protocol):
+    @property
+    def expected(self) -> str: ...
+
+    def observe(self, run: DummyStudyRun) -> Observation:
+        """Score what the run left behind."""
+        ...
+
+
+@dataclass(frozen=True)
+class ScreenedAs:
+    """Screening ends in `decision`. `uncertain` is the study held for a human."""
+
+    decision: EligibilityDecision
+
+    @property
+    def expected(self) -> str:
+        return self.decision
+
+    def observe(self, run: DummyStudyRun) -> Observation:
+        entry = run.ledger_entry
+        if entry is None:
+            return Observation(False, "not screened", "The record never reached screening.")
+        return Observation(
+            entry.final_decision == self.decision, entry.final_decision, _reason(entry)
+        )
+
+
+@dataclass(frozen=True)
+class ExcludedByRule:
+    """A fixed rule excludes the record before any model sees it."""
+
+    rule: ExclusionRule
+
+    @property
+    def expected(self) -> str:
+        return f"excluded by rule: {self.rule}"
+
+    def observe(self, run: DummyStudyRun) -> Observation:
+        entry = run.ledger_entry
+        if entry is None:
+            return Observation(False, "not screened", "The record never reached screening.")
+        if entry.rule_exclusion is None:
+            return Observation(False, f"{entry.final_decision} by the models", _reason(entry))
+        observed = f"excluded by rule: {entry.rule_exclusion.rule}"
+        return Observation(entry.rule_exclusion.rule == self.rule, observed, _reason(entry))
+
+
+@dataclass(frozen=True)
+class HeldForHuman:
+    """An Escalation with `trigger` is raised on the record, which is held from every
+    Outcome until the Maintainer decides."""
+
+    trigger: EscalationTrigger
+
+    @property
+    def expected(self) -> str:
+        return f"held: {self.trigger}"
+
+    def observe(self, run: DummyStudyRun) -> Observation:
+        raised = [e for e in run.state.escalations if e.subject == run.record_id and e.is_open]
+        held = next((e for e in raised if e.trigger == self.trigger), None)
+        if held is not None:
+            return Observation(True, f"held: {held.trigger}", held.evidence_seen)
+        if raised:
+            triggers = ", ".join(e.trigger for e in raised)
+            return Observation(False, f"held: {triggers}", raised[0].evidence_seen)
+        entry = run.ledger_entry
+        if entry is None:
+            return Observation(False, "not screened", "The record never reached screening.")
+        return Observation(False, f"not held ({entry.final_decision})", _reason(entry))
+
+
+Arm = tuple[str, int, int]
+"""(Treatment, events, total), as one arm enters the analysis."""
+
+
+@dataclass(frozen=True)
+class AnalysedWithArms:
+    """The record is included, and `outcome` is analysed with exactly these arms, after the
+    design rules. Arm order doesn't matter."""
+
+    outcome: str
+    arms: tuple[Arm, ...]
+
+    @property
+    def expected(self) -> str:
+        return _arms_text(self.outcome, self.arms)
+
+    def observe(self, run: DummyStudyRun) -> Observation:
+        study = run.included_study
+        if study is None:
+            return run.not_included()
+        observed = _outcome_text(study, self.outcome)
+        actual = tuple(_arm(a) for a in study.outcomes.get(self.outcome, ()))
+        return Observation(
+            sorted(actual) == sorted(self.arms), observed, _notes(study, self.outcome)
+        )
+
+
+@dataclass(frozen=True)
+class ListedNotPooled:
+    """The record is included, and `outcome` is listed as reported but never pooled, for
+    `reason`."""
+
+    outcome: str
+    reason: NoDataReason
+
+    @property
+    def expected(self) -> str:
+        return f"{self.outcome} listed, not pooled: {self.reason}"
+
+    def observe(self, run: DummyStudyRun) -> Observation:
+        study = run.included_study
+        if study is None:
+            return run.not_included()
+        listed = study.reported_without_data.get(self.outcome)
+        if listed is None:
+            return Observation(
+                False, _outcome_text(study, self.outcome), _notes(study, self.outcome)
+            )
+        observed = f"{self.outcome} listed, not pooled: {listed.reason}"
+        return Observation(listed.reason == self.reason, observed, listed.detail)
+
+
+def _outcome_text(study: IncludedStudy, outcome: str) -> str:
+    arms = study.outcomes.get(outcome)
+    if arms is None:
+        return f"{outcome} not analysed"
+    return _arms_text(outcome, tuple(_arm(a) for a in arms))
+
+
+def _arms_text(outcome: str, arms: tuple[Arm, ...]) -> str:
+    return f"{outcome}: " + ", ".join(f"{t} {events}/{total}" for t, events, total in arms)
+
+
+def _arm(arm: ArmCount) -> Arm:
+    return (arm.treatment, arm.events, arm.total)
+
+
+def _notes(study: IncludedStudy, outcome: str) -> str:
+    """What the design rules did to `outcome`, as extraction recorded it."""
+    if study.extraction is None:
+        return ""
+    return study.extraction.notes.get(outcome, "No design rule changed the reported arms.")
+
+
+def _reason(entry: LedgerEntry) -> str:
+    """The reason given by whatever made the final decision."""
+    decided_by = entry.eligibility or entry.triage or entry.rule_exclusion
+    return "" if decided_by is None else decided_by.reason

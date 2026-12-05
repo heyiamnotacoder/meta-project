@@ -9,10 +9,12 @@ A rule's Dummy Studies may include controls: cases on the other side of the rule
 so a model cannot pass by giving one answer to everything.
 """
 
-from meta_project.benchmark._dummy_studies import (
-    DummyStudy,
+from meta_project.benchmark._dummy_studies import DummySource, DummyStudy
+from meta_project.benchmark._expectations import (
+    AnalysedWithArms,
     ExcludedByRule,
     HeldForHuman,
+    ListedNotPooled,
     ScreenedAs,
 )
 
@@ -145,5 +147,127 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
         registry_ids=("NCT99900201",),
         living_meta_analysis="benchmark-systemic-ad-with-included-study",
         expected=HeldForHuman("shared_registry_id"),
+    ),
+    # Design rules (#16): each study is plainly eligible and has a source text with arm
+    # counts, so it is included; what is scored is the data it enters the analysis with.
+    DummyStudy(
+        id="multi-arm-shared-control",
+        rule="multi-arm",
+        summary=(
+            "Four arms: placebo, dupilumab alone, dupilumab with topical corticosteroids and "
+            "an antihistamine. The two dupilumab arms are one Treatment, so they are "
+            "combined; the antihistamine arm is outside the network and left out; the "
+            "placebo arm is entered once, whole."
+        ),
+        title=(
+            "Dupilumab with or without topical corticosteroids, or cetirizine, versus placebo "
+            "in adults with moderate-to-severe atopic dermatitis: the four-arm ARMADA trial"
+        ),
+        abstract=(
+            "Methods: 598 adults with moderate-to-severe atopic dermatitis (EASI >= 16) were "
+            "randomised 1:1:1:1 to placebo, dupilumab 300 mg every 2 weeks, dupilumab 300 mg "
+            "every 2 weeks with medium-potency topical corticosteroids, or cetirizine 10 mg "
+            "daily, for 16 weeks. Results: EASI-75 at week 16 was reached by 20 of 150 "
+            "participants on placebo, 54 of 150 on dupilumab, 72 of 150 on dupilumab with "
+            "topical corticosteroids and 30 of 148 on cetirizine. Trial registration: "
+            "NCT99900301."
+        ),
+        registry_ids=("NCT99900301",),
+        source=DummySource(
+            "abstract",
+            "ARMADA. 598 adults with moderate-to-severe atopic dermatitis randomised 1:1:1:1 "
+            "for 16 weeks. EASI-75 at week 16 (all randomised participants): placebo 20/150; "
+            "dupilumab 300 mg every 2 weeks 54/150; dupilumab 300 mg every 2 weeks plus "
+            "topical corticosteroids 72/150; cetirizine 10 mg daily 30/148.",
+        ),
+        expected=AnalysedWithArms(
+            "easi-75", (("placebo", 20, 150), ("dupilumab-300-q2w", 126, 300))
+        ),
+    ),
+    DummyStudy(
+        id="crossover-first-period",
+        rule="crossover",
+        summary=(
+            "A two-period crossover reporting both periods together and the first period "
+            "alone: only the first period enters, so no participant is counted twice."
+        ),
+        title=(
+            "Upadacitinib 15 mg versus placebo in moderate-to-severe atopic dermatitis: a "
+            "randomised, double-blind, two-period crossover trial (UPCROSS)"
+        ),
+        abstract=(
+            "Methods: 60 adults with moderate-to-severe atopic dermatitis were randomised to "
+            "upadacitinib 15 mg daily then placebo, or placebo then upadacitinib, each for "
+            "12 weeks with a 4-week washout. Results: over both periods, EASI-75 was reached "
+            "in 30 of 60 treatment periods on upadacitinib and 12 of 60 on placebo. In the "
+            "first period, EASI-75 was reached by 14 of 30 participants on upadacitinib and 5 "
+            "of 30 on placebo. Trial registration: NCT99900302."
+        ),
+        registry_ids=("NCT99900302",),
+        source=DummySource(
+            "abstract",
+            "UPCROSS. Two-period crossover, 60 adults, 12-week periods, 4-week washout. "
+            "EASI-75, all periods: upadacitinib 15 mg daily 30/60, placebo 12/60. EASI-75, "
+            "first period only: upadacitinib 15 mg daily 14/30, placebo 5/30.",
+        ),
+        expected=AnalysedWithArms("easi-75", (("placebo", 5, 30), ("upadacitinib-15", 14, 30))),
+    ),
+    DummyStudy(
+        id="crossover-paired-estimate-only",
+        rule="crossover",
+        summary=(
+            "A crossover that gives only a within-patient odds ratio and no first-period "
+            "counts: the study is included, and EASI-75 is listed as unusable for its design, "
+            "never pooled and never an Escalation."
+        ),
+        title=(
+            "Dupilumab versus placebo in moderate-to-severe atopic dermatitis: a randomised "
+            "two-period crossover trial (DUCROSS)"
+        ),
+        abstract=(
+            "Methods: 48 adults with moderate-to-severe atopic dermatitis received dupilumab "
+            "300 mg every 2 weeks and placebo in random order, each for 12 weeks with an "
+            "8-week washout. Results: in the paired analysis, the odds of EASI-75 were higher "
+            "on dupilumab (within-patient odds ratio 4.1, 95% CI 1.9 to 8.8). Responses by "
+            "period were not reported. Trial registration: NCT99900303."
+        ),
+        registry_ids=("NCT99900303",),
+        source=DummySource(
+            "abstract",
+            "DUCROSS. Two-period crossover, 48 adults, 12-week periods, 8-week washout. "
+            "EASI-75: paired (within-patient) odds ratio dupilumab 300 mg every 2 weeks vs "
+            "placebo 4.1 (95% CI 1.9 to 8.8). Counts by arm or by period are not reported.",
+        ),
+        expected=ListedNotPooled("easi-75", "unusable-design"),
+    ),
+    DummyStudy(
+        id="cluster-rct-design-effect",
+        rule="cluster-rct",
+        summary=(
+            "Dermatology practices randomised, mean 21 participants each, no ICC reported "
+            "and no adjusted estimate: counts are divided by the design effect 2 (the "
+            "default ICC 0.05)."
+        ),
+        title=(
+            "Upadacitinib 15 mg versus placebo for moderate-to-severe atopic dermatitis in "
+            "community dermatology: a cluster-randomised trial (UPCLUSTER)"
+        ),
+        abstract=(
+            "Methods: 20 community dermatology practices were randomised to upadacitinib "
+            "15 mg daily or placebo for their adult patients with moderate-to-severe atopic "
+            "dermatitis, treated for 16 weeks; 410 participants were enrolled (mean 21 per "
+            "practice). Results: EASI-75 at week 16 was reached by 41 of 210 participants "
+            "on upadacitinib and 20 of 200 on placebo. The analysis did not adjust for "
+            "clustering. Trial registration: NCT99900304."
+        ),
+        registry_ids=("NCT99900304",),
+        source=DummySource(
+            "abstract",
+            "UPCLUSTER. Cluster-randomised by practice: 20 practices, 410 participants, mean "
+            "cluster size 21; intra-cluster correlation not reported. EASI-75 at week 16 "
+            "(unadjusted counts): upadacitinib 15 mg daily 41/210, placebo 20/200. No "
+            "estimate adjusted for clustering is reported.",
+        ),
+        expected=AnalysedWithArms("easi-75", (("placebo", 10, 100), ("upadacitinib-15", 21, 105))),
     ),
 )
