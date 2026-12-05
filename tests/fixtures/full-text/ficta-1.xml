@@ -16,6 +16,7 @@
     <sec>
       <title>Methods</title>
       <p>Adults were randomly assigned 1:1 to zelvorimab 200 mg or placebo.</p>
+      <list list-type="bullet"><list-item><p>Adults with moderate disease</p><list><list-item><p>Inner 12 of 40 had prior biologics</p></list-item></list></list-item></list>
       <sec><title>Outcomes</title><p>The primary outcome was EASI-75 at week 16<xref ref-type="bibr" rid="r1"><sup>1</sup></xref>.</p></sec>
     </sec>
     <sec>
@@ -36,6 +37,16 @@
       </p>
       <fig id="f1"><label>Figure 1</label><caption><title>Participant flow</title><p>Two participants withdrew from each arm.</p></caption></fig>
     </sec>
+    <table-wrap id="t4"><label>Table 4</label><caption><p>Itch</p></caption>
+      <table>
+        <thead>
+          <tr><th rowspan="2">Outcome</th><th colspan="2">Week 16</th></tr>
+          <tr><th>Drug</th><th>Placebo</th></tr>
+        </thead>
+        <tbody><tr><td>NRS 4-point improvement<sup>a</sup></td><td>40/120</td><td>12/120</td></tr></tbody>
+      </table>
+      <table-wrap-foot><fn id="fa"><label>a</label><p>Mean (SD).</p></fn><fn id="fb"><label>b</label><p>Median.</p></fn></table-wrap-foot>
+    </table-wrap>
   </body>
   <back>
     <ack><p>We thank the made-up investigators.</p></ack>

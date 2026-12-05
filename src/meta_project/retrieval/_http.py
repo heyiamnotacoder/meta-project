@@ -1,5 +1,6 @@
 """HTTP GET for every retrieval source, with retries, and errors that say whether to wait."""
 
+import http.client
 import time
 import urllib.error
 import urllib.request
@@ -30,7 +31,10 @@ def http_get(
     max_bytes: int | None = None,
     attempts: int = 4,
 ) -> bytes | None:
-    request = urllib.request.Request(url, headers={"Accept": accept})
+    try:
+        request = urllib.request.Request(url, headers={"Accept": accept})
+    except ValueError as error:  # a malformed link, which no retry will mend
+        raise RefusedError(f"not a URL we can fetch: {url!r}") from error
     for attempt in range(attempts):
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
@@ -42,7 +46,11 @@ def http_get(
                 raise RefusedError(f"{url} answered HTTP {error.code}") from error
             if attempt == attempts - 1:
                 raise RetrievalError(f"{url} answered HTTP {error.code}") from error
-        except (urllib.error.URLError, TimeoutError) as error:
+        except http.client.InvalidURL as error:
+            raise RefusedError(f"not a URL we can fetch: {url!r}") from error
+        # Unreachable, timed out, or cut off while reading (a reset connection, a short
+        # body): all worth another try, and then the source is down.
+        except (OSError, http.client.HTTPException) as error:
             if attempt == attempts - 1:
                 raise RetrievalError(f"{url} unreachable: {error}") from error
         else:

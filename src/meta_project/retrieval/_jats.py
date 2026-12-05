@@ -8,6 +8,9 @@ _BLOCKS = {"table-wrap", "fig", "list", "disp-quote", "boxed-text"}
 """Elements that are blocks of their own even when a paragraph holds them."""
 _SKIPPED = {"ref-list", "ack", "fn-group", "glossary", "notes"}
 """Back matter that is not about the trial's data."""
+_SPACED = {"p", "label", "title", "fn", "list-item", "break", "caption"}
+"""Elements whose text is a separate run, so it never runs into the next one."""
+_MAX_SPAN = 50
 
 
 class JatsError(ValueError):
@@ -56,7 +59,7 @@ def _block(element: ElementTree.Element, depth: int) -> Iterator[str]:
         case "fig":
             yield _caption(element)
         case "list":
-            yield "\n".join(f"- {_inline(item)}" for item in element.iterfind("list-item"))
+            yield _list(element, indent=0)
         case "title" | "label":
             return
         case _:
@@ -72,22 +75,68 @@ def _nested_blocks(element: ElementTree.Element) -> Iterator[ElementTree.Element
             yield from _nested_blocks(child)
 
 
+def _list(element: ElementTree.Element, indent: int) -> str:
+    lines: list[str] = []
+    for item in element.iterfind("list-item"):
+        lines.append(f"{' ' * indent}- {_inline(item)}")
+        for nested in _nested_blocks(item):
+            if nested.tag == "list":
+                lines.append(_list(nested, indent + 2))
+            else:
+                lines += _block(nested, depth=6)
+    return "\n".join(lines)
+
+
 def _table_wrap(wrap: ElementTree.Element) -> Iterator[str]:
     yield _caption(wrap)
     for table in wrap.iter("table"):
-        head = [_cells(row) for row in table.iterfind("thead/tr")]
-        body = [
-            _cells(row) for path in ("tbody/tr", "tr", "tfoot/tr") for row in table.iterfind(path)
-        ]
-        rows = [*head, *body]
-        if not rows:
+        head = table.findall("thead/tr")
+        body = [row for path in ("tbody/tr", "tr", "tfoot/tr") for row in table.iterfind(path)]
+        if not (grid := _grid([*head, *body])):
             continue
-        lines = [_row(cells) for cells in rows]
+        lines = [_row(cells) for cells in grid]
         if head:
-            lines.insert(len(head), _row(["---"] * len(head[-1])))
+            lines.insert(len(head), _row(["---"] * len(grid[0])))
         yield "\n".join(lines)
     if (foot := wrap.find("table-wrap-foot")) is not None:
-        yield _inline(foot)
+        notes = foot.findall(".//fn")
+        yield "\n".join(_inline(fn) for fn in notes) if notes else _inline(foot)
+
+
+def _grid(rows: list[ElementTree.Element]) -> list[list[str]]:
+    """The table's rows with merged cells repeated into every row and column they span,
+    so each value sits under its own column heading."""
+    grid: list[list[str]] = []
+    spanning: dict[int, tuple[str, int]] = {}  # column -> (text, rows it still covers)
+    for row in rows:
+        cells = [c for c in row if c.tag in ("th", "td")]
+        line: list[str] = []
+        while cells or any(column >= len(line) for column in spanning):
+            column = len(line)
+            if column in spanning:
+                text, rows_left = spanning.pop(column)
+                if rows_left > 1:
+                    spanning[column] = (text, rows_left - 1)
+                line.append(text)
+            elif not cells:
+                line.append("")  # a gap before a column that a cell above spans
+            else:
+                cell = cells.pop(0)
+                text = _inline(cell).replace("|", "\\|")
+                for _ in range(_span(cell, "colspan")):
+                    if (rows_down := _span(cell, "rowspan")) > 1:
+                        spanning[len(line)] = (text, rows_down - 1)
+                    line.append(text)
+        grid.append(line)
+    width = max((len(line) for line in grid), default=0)
+    return [line + [""] * (width - len(line)) for line in grid if line]
+
+
+def _span(cell: ElementTree.Element, attribute: str) -> int:
+    try:
+        return min(max(int(cell.get(attribute, "1")), 1), _MAX_SPAN)
+    except ValueError:
+        return 1
 
 
 def _caption(element: ElementTree.Element) -> str:
@@ -100,10 +149,6 @@ def _caption(element: ElementTree.Element) -> str:
             text += " " if text.endswith((".", ":", "?", "!")) else ". "
         text += part
     return text
-
-
-def _cells(row: ElementTree.Element) -> list[str]:
-    return [_inline(cell).replace("|", "\\|") for cell in row if cell.tag in ("th", "td")]
 
 
 def _row(cells: list[str]) -> str:
@@ -124,6 +169,8 @@ def _text(element: ElementTree.Element) -> Iterator[str]:
         for child in element:
             if not (child.tag in _BLOCKS or _is_citation(child)):
                 yield from _text(child)
+            if child.tag in _SPACED:
+                yield " "
             yield child.tail or ""
 
 

@@ -21,7 +21,15 @@ from meta_project.evidence import EvidenceStore, ScreenedRecord
 from meta_project.issues import Issue, IssueComment, IssueRef
 from meta_project.llm import LlmReply, LlmRequest
 from meta_project.pipeline import build_site_data, daily_run
-from meta_project.retrieval import RetrievalError, Retriever, SourceText
+from meta_project.retrieval import (
+    ClinicalTrialsGovResults,
+    EuropePmcArticles,
+    OpenAccessPdf,
+    PmcFullText,
+    RetrievalError,
+    Retriever,
+    SourceText,
+)
 from meta_project.search import PublicationNotice, Record, SearchWindow
 
 REPO = Path(__file__).resolve().parent.parent
@@ -391,6 +399,53 @@ def test_a_record_whose_source_fails_waits_while_the_others_are_included(
     state = store.load(LMA)
     assert [s.label for s in state.studies if s.id not in SEED_STUDIES] == ["ALFA-7"]
     assert [e.record.id for e in state.awaiting_inclusion] == [down.id]
+
+
+def test_the_full_text_found_is_what_is_extracted_from_recorded_and_stored(
+    tmp_path: Path,
+) -> None:
+    """Seam 1 with the real providers behind one fake fetcher: no posted results, but the
+    article is in PubMed Central's open-access collection, so its XML is read (#14)."""
+    store = _store(tmp_path)
+    record = _record("901", date(2026, 11, 20))
+    jats = (REPO / "tests" / "fixtures" / "full-text" / "ficta-1.xml").read_bytes()
+    europe_pmc = "https://www.ebi.ac.uk/europepmc/webservices/rest"
+    article = {"pmid": "901", "pmcid": "PMC9000001", "inEPMC": "Y", "isOpenAccess": "Y"}
+
+    def fetch(url: str) -> bytes | None:
+        if url.startswith(f"{europe_pmc}/search?"):
+            return json.dumps({"resultList": {"result": [article]}}).encode()
+        return {f"{europe_pmc}/PMC9000001/fullTextXML": jats}.get(url)
+
+    class NoPdfs:
+        def to_markdown(self, pdf: bytes) -> str:
+            raise AssertionError("the XML comes first")
+
+    articles = EuropePmcArticles(fetch)
+    retriever = Retriever(
+        [
+            ClinicalTrialsGovResults(fetch),
+            PmcFullText(articles),
+            OpenAccessPdf(articles, NoPdfs(), fetch),
+            FakeAbstracts(),
+        ]
+    )
+    llm = FakeLlm()
+    llm.script[(EXTRACTOR, record.id)] = _extracted(
+        "FICTA-1", [("placebo", 18, 120), ("alfadrug", 61, 120)]
+    )
+
+    assert _update(store, date(2026, 12, 3), [record], llm, retriever) == "2026-12-03"
+
+    [study] = [s for s in store.load(LMA).studies if s.label == "FICTA-1"]
+    assert study.extraction is not None
+    assert (study.extraction.source_kind, study.extraction.source_ref) == (
+        "pmc_xml",
+        "PMC9000001",
+    )
+    stored = store.read_source_text(LMA, study.id)
+    assert "| EASI-75 | 61 (50.8%) | 18 (15.0%) |" in stored
+    assert stored in llm.prompts[(EXTRACTOR, record.id)], "stored exactly as the model read it"
 
 
 def test_update_note_prose_with_a_number_not_in_the_difference_is_never_published(

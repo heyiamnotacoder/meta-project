@@ -197,7 +197,8 @@ def write_update(root: Path, living_meta_analysis_id: str, update: EvidenceUpdat
     for path, data in new_files.items():
         _write_yaml(path, data)
     for study_id, text in update.source_texts.items():
-        _write_text(folder / SOURCE_TEXTS_DIR / f"{study_id}.md", text)
+        if study_id in new_ids:  # not a Registry Result its publication replaced at once
+            _write_text(folder / SOURCE_TEXTS_DIR / f"{study_id}.md", text)
     for path in removed:
         path.unlink()
     _write_yaml(folder / NOTES_DIR / f"{version}.yaml", _serialise_note(update.note))
@@ -229,8 +230,8 @@ def read_source_text(root: Path, living_meta_analysis_id: str, study_id: str) ->
 
 def _check_source_texts(update: EvidenceUpdate, new_ids: set[str], folder: Path) -> None:
     """Every study the pipeline extracts comes with the text it read (#14), and a text
-    belongs to a study of this update."""
-    if stray := sorted(set(update.source_texts) - new_ids):
+    belongs to a study of this update (which may be replaced within it, ADR-0007)."""
+    if stray := sorted(set(update.source_texts) - {s.id for s in update.studies}):
         raise EvidenceError(f"{folder}: source text for a study not added here: {stray}")
     extracted = {s.id for s in update.studies if s.extraction is not None} & new_ids
     if missing := sorted(extracted - set(update.source_texts)):

@@ -14,7 +14,7 @@ from typing import Any
 from urllib.parse import urlencode
 
 from meta_project.evidence import ScreenedRecord
-from meta_project.retrieval._http import Fetch, RetrievalError, http_get
+from meta_project.retrieval._http import Fetch, RefusedError, RetrievalError, http_get
 from meta_project.retrieval._jats import JatsError, render_jats
 from meta_project.retrieval._types import SourceText
 
@@ -53,7 +53,10 @@ class EuropePmcArticles:
         else:
             return None
         params = {"query": query, "resultType": "core", "format": "json", "pageSize": "5"}
-        body = self._fetch(f"{REST}/search?{urlencode(params)}")
+        try:
+            body = self._fetch(f"{REST}/search?{urlencode(params)}")
+        except RefusedError:
+            return None  # the same tomorrow (say, a DOI Europe PMC can't parse)
         if body is None:
             return None
         try:
@@ -93,11 +96,11 @@ class PmcFullText:
         links = self._articles.links(record)
         if links is None or links.pmcid is None:
             return None
-        xml = self._articles.full_text_xml(links.pmcid)
-        if xml is None:
-            return None
         try:
-            text = render_jats(xml)
-        except JatsError:
+            xml = self._articles.full_text_xml(links.pmcid)
+            text = None if xml is None else render_jats(xml)
+        except (RefusedError, JatsError):
             return None  # the same tomorrow, so the next source is tried
+        if text is None:
+            return None
         return SourceText("pmc_xml", links.pmcid, text) if text.strip() else None

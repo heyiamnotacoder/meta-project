@@ -3,6 +3,7 @@
 
 from io import BytesIO
 
+from meta_project.retrieval._http import RetrievalError
 from meta_project.retrieval._pdf import PdfConversionError
 
 MAX_PAGES = 80
@@ -29,10 +30,18 @@ class DoclingConverter:
         self._converter: DocumentConverter = DocumentConverter(
             format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=options)}
         )
+        self._ready = False
 
     def to_markdown(self, pdf: bytes) -> str:
-        from docling.datamodel.base_models import ConversionStatus, DocumentStream
+        from docling.datamodel.base_models import ConversionStatus, DocumentStream, InputFormat
 
+        if not self._ready:  # loaded on the first PDF, so a run with none never loads them
+            try:
+                self._converter.initialize_pipeline(InputFormat.PDF)
+            # Downloading or loading the models failed: no PDF can be read until it works.
+            except Exception as error:
+                raise RetrievalError(f"Docling could not load its models: {error}") from error
+            self._ready = True
         try:
             result = self._converter.convert(
                 DocumentStream(name="source.pdf", stream=BytesIO(pdf)),

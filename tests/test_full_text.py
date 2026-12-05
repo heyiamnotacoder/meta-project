@@ -5,7 +5,10 @@ search and full-text XML, and PDF hosts from tables, and records every URL asked
 The PDF converter is a fake too; Docling itself is tested in `test_docling.py`.
 """
 
+import http.client
 import json
+import time
+import urllib.request
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import date
@@ -28,6 +31,7 @@ from meta_project.retrieval import (
     SourceText,
     render_jats,
 )
+from meta_project.retrieval._http import http_get
 
 FIXTURES = Path(__file__).parent / "fixtures" / "full-text"
 JATS = (FIXTURES / "ficta-1.xml").read_bytes()
@@ -57,8 +61,9 @@ class FakeWeb:
     ctgov: Mapping[str, bytes] = field(default_factory=dict)
     articles: Mapping[str, dict[str, Any]] = field(default_factory=dict)
     """Europe PMC results by PMID."""
-    xml: Mapping[str, bytes] = field(default_factory=dict)
+    xml: Mapping[str, bytes | Exception] = field(default_factory=dict)
     """Full-text XML by PMCID."""
+    search_down: Exception | None = None
     files: Mapping[str, bytes | Exception] = field(default_factory=dict)
     """Anything else, by URL."""
     requested: list[str] = field(default_factory=list)
@@ -69,13 +74,16 @@ class FakeWeb:
         if url.startswith("https://clinicaltrials.gov/api/v2/studies/"):
             return self.ctgov.get(parsed.path.rsplit("/", 1)[-1])
         if url.startswith(f"{EPMC}/search"):
+            if self.search_down is not None:
+                raise self.search_down
             query = parse_qs(parsed.query)["query"][0]
             pmid = query.removeprefix("EXT_ID:").split()[0]
             found = [self.articles[pmid]] if pmid in self.articles else []
             return json.dumps({"hitCount": len(found), "resultList": {"result": found}}).encode()
         if url.startswith(EPMC) and url.endswith("/fullTextXML"):
-            return self.xml.get(parsed.path.split("/")[-2])
-        answer = self.files.get(url)
+            answer = self.xml.get(parsed.path.split("/")[-2])
+        else:
+            answer = self.files.get(url)
         if isinstance(answer, Exception):
             raise answer
         return answer
@@ -179,15 +187,44 @@ def test_a_pdf_that_cannot_be_used_falls_through_to_the_next_link_then_the_abstr
     )
 
 
-def test_a_source_that_is_down_makes_the_record_wait_rather_than_settle_for_less() -> None:
-    url = "https://host.example/oa.pdf"
-    web = FakeWeb(
-        articles={"7": _article("7", ("OA", "pdf", url))},
-        files={url: RetrievalError(f"{url} answered HTTP 503")},
-    )
+def test_an_index_that_is_down_makes_the_record_wait_rather_than_settle_for_less() -> None:
+    web = FakeWeb(search_down=RetrievalError("Europe PMC answered HTTP 503"))
 
     with pytest.raises(RetrievalError, match="503"):
         _retriever(web).retrieve(_record("7"))
+
+
+def test_a_refused_xml_or_a_pdf_host_that_is_gone_moves_on_to_the_next_source() -> None:
+    gone = "https://gone.example/oa.pdf"
+    web = FakeWeb(
+        articles={"9": _article("9", ("OA", "pdf", gone), pmcid="PMC9")},
+        xml={"PMC9": RefusedError("Europe PMC answered HTTP 406")},
+        files={gone: RetrievalError(f"{gone} unreachable: Name or service not known")},
+    )
+
+    assert _retriever(web).retrieve(_record("9")).kind == "abstract"
+
+
+def test_a_download_cut_off_midway_is_tried_again(monkeypatch: pytest.MonkeyPatch) -> None:
+    answers: list[bytes | Exception] = [http.client.IncompleteRead(b"%PDF-1."), PDF]
+
+    class Response:
+        def __enter__(self) -> "Response":
+            return self
+
+        def __exit__(self, *_: object) -> None:
+            pass
+
+        def read(self, size: int = -1) -> bytes:
+            answer = answers.pop(0)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *_, **__: Response())
+    monkeypatch.setattr(time, "sleep", lambda _: None)
+
+    assert http_get("https://host.example/oa.pdf", accept="application/pdf") == PDF
 
 
 def test_europe_pmc_is_asked_about_each_record_once() -> None:
@@ -215,6 +252,11 @@ def test_jats_is_rendered_as_markdown_with_its_tables_and_without_its_references
         "Figure 1. Participant flow. Two participants withdrew from each arm.",
         "EASI-90 was reached by 30 of 120 and 5 of 120.",
         "| Conjunctivitis | 9 | 2 |",
+        # Merged cells are repeated, so each number sits under its own arm.
+        "| Outcome | Week 16 | Week 16 |\n| Outcome | Drug | Placebo |\n| --- | --- | --- |\n"
+        "| NRS 4-point improvement^a | 40/120 | 12/120 |",
+        "a Mean (SD).\nb Median.",
+        "- Adults with moderate disease\n  - Inner 12 of 40 had prior biologics",
     ):
         assert expected in text, expected
     assert "not trial data" not in text, "the reference list is left out"

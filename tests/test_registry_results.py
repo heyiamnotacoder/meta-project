@@ -1,5 +1,6 @@
 """Registry Results in the evidence (#13, ADR-0007): included and labelled on the site, then
-replaced by their journal publication, so a trial's patients are never counted twice."""
+replaced by their journal publication, so a trial's patients are never counted twice, and
+the source text a replaced Registry Result was extracted from goes with it (#14)."""
 
 from dataclasses import replace
 from datetime import date
@@ -146,9 +147,9 @@ def test_a_registry_result_left_beside_its_journal_publication_is_never_counted(
     assert _participants(state.studies) == 422
 
 
-def _update(study: IncludedStudy, source_texts: dict[str, str]) -> EvidenceUpdate:
+def _update(*studies: IncludedStudy, source_texts: dict[str, str]) -> EvidenceUpdate:
     note = UpdateNote("2027-01-05", date(2027, 1, 5), ("Adds Smith 2027.",), "", "code", "x")
-    return EvidenceUpdate(studies=(study,), note=note, snapshot={}, source_texts=source_texts)
+    return EvidenceUpdate(studies=studies, note=note, snapshot={}, source_texts=source_texts)
 
 
 EXTRACTED = replace(
@@ -172,7 +173,9 @@ def test_the_text_an_extraction_read_is_kept_and_goes_when_its_study_is_replaced
     texts.mkdir()
     (texts / "NCT00000002.md").write_text("Posted results of NCT00000002", encoding="utf-8")
 
-    store.record_update(LMA, _update(EXTRACTED, {"SMITH-2027": "# Smith 2027\n\nFull text"}))
+    store.record_update(
+        LMA, _update(EXTRACTED, source_texts={"SMITH-2027": "# Smith 2027\n\nFull text"})
+    )
 
     assert store.read_source_text(LMA, "SMITH-2027") == "# Smith 2027\n\nFull text"
     assert sorted(p.name for p in texts.iterdir()) == ["SMITH-2027.md"]
@@ -184,7 +187,35 @@ def test_an_extracted_study_is_never_written_without_the_text_it_was_extracted_f
     store = _store(tmp_path)
 
     with pytest.raises(EvidenceError, match="SMITH-2027"):
-        store.record_update(LMA, _update(EXTRACTED, {}))
+        store.record_update(LMA, _update(EXTRACTED, source_texts={}))
     with pytest.raises(EvidenceError, match="SEED-1"):
-        store.record_update(LMA, _update(EXTRACTED, {"SMITH-2027": "text", "SEED-1": "text"}))
+        store.record_update(
+            LMA, _update(EXTRACTED, source_texts={"SMITH-2027": "text", "SEED-1": "text"})
+        )
     assert not (tmp_path / LMA / "studies" / "SMITH-2027.yaml").exists()
+
+
+def test_a_registry_result_replaced_in_the_same_update_leaves_no_text_behind(
+    tmp_path: Path,
+) -> None:
+    store = _store(tmp_path)
+    late = replace(
+        EXTRACTED,
+        id="NCT00000003",
+        label="NCT00000003 (ClinicalTrials.gov results)",
+        report="registry_result",
+        registry_ids=("NCT00000003",),
+    )
+    its_publication = replace(EXTRACTED, id="JONES-2027", registry_ids=("NCT00000003",))
+
+    store.record_update(
+        LMA,
+        _update(
+            late,
+            its_publication,
+            source_texts={"NCT00000003": "Posted results", "JONES-2027": "Full text"},
+        ),
+    )
+
+    texts = tmp_path / LMA / "source-texts"
+    assert sorted(p.name for p in texts.iterdir()) == ["JONES-2027.md"]

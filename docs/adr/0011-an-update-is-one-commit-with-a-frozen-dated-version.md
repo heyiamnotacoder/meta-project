@@ -3,6 +3,7 @@
 When the daily run includes a new study in a Living Meta-analysis, everything that update changes is worked out in memory first: the extracted Included Studies, the fit of every Outcome before and after, the difference between the two, the Update Note, and the site snapshot of the new version. Only then does `evidence` write it, in one call, and all of it lands inside that Living Meta-analysis's folder:
 
     evidence/<id>/studies/<study>.yaml          the new Included Studies, with extraction provenance
+    evidence/<id>/source-texts/<study>.md       the text each was extracted from (ADR-0014)
     evidence/<id>/update-notes/<version>.yaml   the Update Note: facts from code, prose, Pipeline Version
     evidence/<id>/versions/<version>.json       the frozen site snapshot of this version
 

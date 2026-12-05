@@ -9,9 +9,9 @@ marked open access are fetched; a paywalled page never is.
 from meta_project.retrieval._abstract import PubMedAbstracts
 from meta_project.retrieval._ctgov import ClinicalTrialsGovResults, render_results
 from meta_project.retrieval._docling import DoclingConverter
-from meta_project.retrieval._europepmc import ArticleLinks, EuropePmcArticles, PmcFullText
+from meta_project.retrieval._europepmc import EuropePmcArticles, PmcFullText
 from meta_project.retrieval._http import RefusedError, RetrievalError
-from meta_project.retrieval._jats import JatsError, render_jats
+from meta_project.retrieval._jats import render_jats
 from meta_project.retrieval._pdf import OpenAccessPdf, PdfConversionError, PdfConverter
 from meta_project.retrieval._types import (
     NoSourceTextError,
@@ -21,11 +21,9 @@ from meta_project.retrieval._types import (
 )
 
 __all__ = [
-    "ArticleLinks",
     "ClinicalTrialsGovResults",
     "DoclingConverter",
     "EuropePmcArticles",
-    "JatsError",
     "NoSourceTextError",
     "OpenAccessPdf",
     "PdfConversionError",
