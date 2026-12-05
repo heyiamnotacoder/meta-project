@@ -431,6 +431,7 @@ EscalationTrigger = Literal[
     "shared_registry_id",
     "retraction",
     "expression_of_concern",
+    "new_inconsistency",
     "outcome_mismatch",
 ]
 ESCALATION_TRIGGERS: tuple[EscalationTrigger, ...] = get_args(EscalationTrigger)
@@ -537,6 +538,8 @@ class UpdateNote:
     prose_by: str
     """The model that wrote the prose, or `code` when the model's prose was not usable."""
     pipeline_version: str
+    pending_human_check: bool = False
+    """A Conclusion Flip: the update moved a conclusion, so it is marked until a human checks."""
 
 
 @dataclass(frozen=True)

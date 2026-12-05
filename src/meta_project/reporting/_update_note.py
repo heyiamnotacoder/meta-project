@@ -29,8 +29,18 @@ from meta_project.reporting._difference import (
 )
 from meta_project.reporting._numbers import states_only
 from meta_project.reporting._outcome import UnpooledReason
+from meta_project.reporting._review import (
+    ConclusionFlip,
+    EffectFlip,
+    EffectFlipRule,
+    NewGlobalInconsistency,
+    NewNodeSplitInconsistency,
+    TopRankFlip,
+    UpdateReview,
+)
+from meta_project.stats import LogInterval
 
-PROMPT_SET = "update-note-3"
+PROMPT_SET = "update-note-4"
 EFFORT: Effort = "medium"
 
 
@@ -53,7 +63,8 @@ You write the prose of an Update Note for a living network meta-analysis: {title
 Readers are clinicians. Write two or three plain sentences that summarise the facts \
 below: which study was added, which Outcomes it entered, any new Treatment, any study \
 that is not pooled or is now pooled, any decision the Maintainer made, and how the \
-estimates and rankings moved.
+estimates and rankings moved. If the facts name a Conclusion Flip, say that the update \
+is pending a human check.
 
 State nothing that is not in the facts. Every number you write, in digits or in words \
 (including "one", "first" or "both"), must appear in the facts exactly as written there, \
@@ -75,7 +86,7 @@ def update_note_facts(
     """The difference as plain sentences, the only source of the note's numbers."""
     names = {t.id: t.name for t in definition.treatments}
     outcomes = {o.id: o for o in definition.outcomes}
-    interval = "95% CI" if definition.framework == "frequentist" else "95% CrI"
+    interval = _interval_kind(definition)
     facts = [_new_treatment(t) for t in difference.treatments_added]
     facts += [_added(study, outcomes) for study in difference.studies_added]
     # Retraction and expression-of-concern Escalations are on the study itself.
@@ -87,7 +98,54 @@ def update_note_facts(
     facts += [_escalated(e, outcomes) for e in difference.escalated]
     facts += [_estimate(c, names, outcomes, interval) for c in difference.estimate_changes]
     facts += [_rank(c, names, outcomes) for c in difference.rank_changes]
+    facts += conclusion_flip_facts(difference.review, definition)
     return tuple(facts)
+
+
+def conclusion_flip_facts(
+    review: UpdateReview, definition: LivingMetaAnalysisDefinition
+) -> tuple[str, ...]:
+    """Each Conclusion Flip as a plain sentence, for the Update Note and its issue."""
+    names = {t.id: t.name for t in definition.treatments}
+    outcomes = {o.id: o for o in definition.outcomes}
+    interval = _interval_kind(definition)
+    return tuple(_flip(f, names, outcomes, interval) for f in review.conclusion_flips)
+
+
+def describe_new_inconsistency(
+    review: UpdateReview, definition: LivingMetaAnalysisDefinition
+) -> str:
+    """What the automation saw when new inconsistency held an update: a sentence per finding,
+    for the Escalation's `evidence_seen`."""
+    names = {t.id: t.name for t in definition.treatments}
+    outcomes = {o.id: o.name for o in definition.outcomes}
+    sentences = []
+    for found in review.new_inconsistency:
+        outcome = outcomes[found.outcome_id]
+        match found:
+            case NewNodeSplitInconsistency(node_split=split):
+                what = (
+                    f"{outcome}, {names[split.treatment]} vs {names[split.versus]}: direct and "
+                    f"indirect evidence now disagree (node-split p {_p(split.p_value)}"
+                )
+            case NewGlobalInconsistency(test=test):
+                what = (
+                    f"{outcome}: the trial designs now disagree beyond heterogeneity "
+                    f"(design-by-treatment test p {_p(test.p_value)}"
+                )
+            case unknown:
+                assert_never(unknown)
+        was = found.previous_p_value
+        sentences.append(what + (")." if was is None else f"; it was {was:.3f} before)."))
+    return " ".join(sentences)
+
+
+def _p(p_value: float) -> str:
+    return "< 0.001" if p_value < 0.001 else f"= {p_value:.3f}"
+
+
+def _interval_kind(definition: LivingMetaAnalysisDefinition) -> str:
+    return "95% CI" if definition.framework == "frequentist" else "95% CrI"
 
 
 def write_update_note(
@@ -112,6 +170,7 @@ def write_update_note(
         prose=prose,
         prose_by=prose_by,
         pipeline_version=UPDATE_NOTE_VERSION.label,
+        pending_human_check=difference.review.pending_human_check,
     )
 
 
@@ -199,6 +258,7 @@ TRIGGER_WORDS: dict[EscalationTrigger, str] = {
     "retraction": "its retraction",
     "expression_of_concern": "an expression of concern on it",
     "outcome_mismatch": "data that may not match an Outcome's definition",
+    "new_inconsistency": "the new inconsistency its update brought",
 }
 """What an Escalation was about, as the note words it after the study's label."""
 
@@ -256,6 +316,38 @@ def _rank(change: RankChange, names: dict[str, str], outcomes: dict[str, Outcome
     if change.after is None:
         return f"{where}: {treatment} left the ranking."
     return f"{where}: {treatment} moved from {_ordinal(change.before)} to {_ordinal(change.after)}."
+
+
+FLIP = "Conclusion Flip, pending a human check"
+FLIP_RULES: dict[EffectFlipRule, str] = {
+    "interval-crossed-null": "the interval moved across no effect",
+    "direction-reversed": "the effect changed direction",
+}
+
+
+def _flip(
+    flip: ConclusionFlip, names: dict[str, str], outcomes: dict[str, Outcome], interval: str
+) -> str:
+    outcome = outcomes[flip.outcome_id]
+    match flip:
+        case EffectFlip():
+            return (
+                f"{FLIP}: {outcome.name}, {names[flip.treatment]} vs {names[flip.versus]}: "
+                f"{FLIP_RULES[flip.rule]}, {outcome.effect_measure} "
+                f"{_interval(_ratio(flip.before), interval)} before, "
+                f"{_interval(_ratio(flip.after), interval)} after."
+            )
+        case TopRankFlip():
+            return (
+                f"{FLIP}: {outcome.name}: the top-ranked Treatment changed from "
+                f"{names[flip.before]} to {names[flip.after]}."
+            )
+        case unknown:
+            assert_never(unknown)
+
+
+def _ratio(log: LogInterval) -> Interval:
+    return Interval.from_log(log.log_estimate, log.lower, log.upper)
 
 
 def _interval(value: Interval | None, kind: str) -> str:
