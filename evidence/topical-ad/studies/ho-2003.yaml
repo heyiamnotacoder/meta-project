@@ -31,7 +31,7 @@ sources:
       outcome/20230724_Local AE.xlsx
     rows:
     - 159
-    note: first of 3 rows used; rows 160, 161 not used; 'pimecrolimus 1%' events are 0.8% of 123; 'placebo/vehicle'
+    note: row 159 of 3 used; rows 160, 161 not used; 'pimecrolimus 1%' events are 0.8% of 123; 'placebo/vehicle'
       events are 1.6% of 63
 rob2:
   iga-success:

@@ -14,7 +14,7 @@ outcomes:
     events: 1
     total: 61
   - treatment: placebo
-    events: 1
+    events: 0
     total: 63
 sources:
   iga-success:
@@ -26,8 +26,8 @@ sources:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Local AE.xlsx
     rows:
-    - 219
-    note: first of 2 rows used; rows 220 not used
+    - 220
+    note: row 220 of 2 used; rows 219 not used
 rob2:
   iga-success:
     overall: high

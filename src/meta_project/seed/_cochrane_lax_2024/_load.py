@@ -7,18 +7,24 @@ few published analysis files (`pairs_*.xlsx`) show it used, applied per Outcome:
 
 1. Short-term rows only (the Seed's NMAs are all short-term).
 2. Each arm's node is the Seed's own; steroids take theirs from the CSR141 potency.
-   Doses are compared as numbers ("0.10%" is "0.1%"). Arms whose node is not a Treatment
-   of the NMA (unlicensed doses, "TCS unclassified") are left out.
+   Names are matched exactly, as the Seed matched them: its own analysis file has
+   NCT01037881 with two arms only, so its "LEO29102 0.10%" arm never met the node
+   "LEO29102 0.1%". Arms whose node is not a Treatment of the NMA (unlicensed doses,
+   "TCS unclassified") are left out.
 3. Counts: whole numbers as they are; "73 (69%)" is 73; a bare percentage is that share
    of the arm's denominator, rounded half up. Anything else leaves the arm out.
 4. A study's whole-population rows are used. Only when it reports nothing but subgroups
    (by age, by dosing schedule) are the subgroups summed.
-5. An arm shared by two comparisons is taken once, from its first row. Then the design
+5. An arm shared by two comparisons is taken once when both rows give it the same
+   counts (one control group). With different counts the rows are different
+   participants, and the arm's counts are summed: Griffiths 2002 reproduces the Seed's
+   cipamfylline estimate only this way. Then the design
    rules of `extraction` apply: arms outside the network are left out and arms on one
    Treatment are combined (ADR-0006).
 6. When one comparison is reported at several short-term timepoints, the latest is used.
    When it is reported more than once at one timepoint (two adverse event rows of the
-   same kind), the first row is used.
+   same kind), the first row is used; for adverse events, the last row with the first
+   row's label.
 7. Within-participant (split-body) studies: events and denominators are divided by
    1 + ICC, ICC 0.5, and rounded half up: the Seed's "variance-adjusted denominators"
    (`extraction.WithinParticipantDesign`). Crossover studies are used as reported, as
@@ -136,23 +142,20 @@ class _Study:
     without_data: dict[str, ReportedWithoutData] = field(default_factory=dict)
 
 
-def load_cochrane_lax_2024(
-    seed_sources: Path, definition: LivingMetaAnalysisDefinition
-) -> SeedLoad:
-    """Read the Seed's workbooks under `seed_sources` for every Outcome of `definition`,
+def load_cochrane_lax_2024(seed_folder: Path, definition: LivingMetaAnalysisDefinition) -> SeedLoad:
+    """Read the Seed's workbooks in `seed_folder` for every Outcome of `definition`,
     whose Treatment names must be the Seed's node names."""
     missing = [o.id for o in definition.outcomes if o.id not in OUTCOMES]
     if missing:
         raise EvidenceError(f"no Seed workbook for Outcomes {missing}")
-    folder = seed_sources / DATASET
-    treatments = {_dose_as_number(t.name): t.id for t in definition.treatments}
-    designs = _designs(read_rows(folder / CHARACTERISTICS))
+    treatments = {t.name: t.id for t in definition.treatments}
+    designs = _designs(read_rows(seed_folder / CHARACTERISTICS))
 
     studies: dict[str, _Study] = {}
     set_aside: list[SetAside] = []
     for outcome in definition.outcomes:
         source = OUTCOMES[outcome.id]
-        blocks = _blocks(read_rows(folder / source.path))
+        blocks = _blocks(read_rows(seed_folder / source.path))
         for label, study_blocks in _by_study(b for b in blocks if _wanted(b, source)).items():
             loaded = _load_outcome(
                 outcome.id, label, study_blocks, source, treatments, _design(designs, label)
@@ -184,14 +187,6 @@ def load_cochrane_lax_2024(
 
 def _design(designs: Mapping[str, StudyDesign], label: str) -> StudyDesign | None:
     return designs.get(DESIGN_LABELS.get(label, label))
-
-
-_DECIMAL = re.compile(r"(\d+\.\d*?)0+(?=\D|$)")
-
-
-def _dose_as_number(name: str) -> str:
-    """ "LEO29102 0.10%" and "LEO29102 0.1%" are one node; so are "2.0%" and "2%"."""
-    return _DECIMAL.sub(lambda m: m.group(1).rstrip("."), name)
 
 
 def _label(text: str) -> str:
@@ -271,7 +266,7 @@ def _load_outcome(
 
     reported: list[ReportedArm] = []
     unreadable = False
-    taken: set[str] = set()
+    taken: set[tuple[str, int, int]] = set()
     for block in chosen:
         arms = []
         for arm in block.arms:
@@ -281,9 +276,9 @@ def _load_outcome(
             else:
                 notes.append(read)
                 unreadable = True
-        if whole:  # rule 5: a shared arm is taken from its first comparison only
-            arms = [a for a in arms if _node(a) not in taken]
-            taken.update(_node(a) for a in arms)
+        if whole:  # rule 5: an arm shared by two comparisons is the same participants
+            arms = [a for a in arms if (_node(a), a.events, a.total) not in taken]
+            taken.update((_node(a), a.events, a.total) for a in arms)
         reported.extend(arms)
 
     data_source = DataSource(
@@ -352,10 +347,23 @@ def _one_per_comparison(blocks: Sequence[_Block], notes: list[str]) -> list[_Blo
             chosen.append(group[-1])
             notes.append(f"latest of several timepoints used ({timepoints[-1]!r})")
         else:
-            chosen.append(group[0])
-            others = ", ".join(str(b.head.number) for b in group[1:])
-            notes.append(f"first of {len(group)} rows used; rows {others} not used")
+            used = _one_of_several_rows(group)
+            chosen.append(used)
+            others = ", ".join(str(b.head.number) for b in group if b is not used)
+            notes.append(f"row {used.head.number} of {len(group)} used; rows {others} not used")
     return sorted(chosen, key=lambda b: b.head.number)
+
+
+def _one_of_several_rows(group: Sequence[_Block]) -> _Block:
+    """One comparison reported more than once at one timepoint (rule 6). The first row,
+    except that of adverse event rows with one label the Seed used the last. Its own
+    analysis file has NCT01037881's second "application site reactions" block, and its
+    site-reaction estimates for E6005 (Furue 2014) and crisaborole (NCT02118766) are
+    reproduced only with the last row."""
+    label = group[0].head.text("Adverse event")
+    if not label:
+        return group[0]
+    return [b for b in group if b.head.text("Adverse event") == label][-1]
 
 
 def _arm(
@@ -382,7 +390,7 @@ def _arm(
         return f"{label!r} left out: more events than participants"
     if events.note:
         derived.append(f"{name!r} events are {events.note}")
-    return ReportedArm(label, treatments.get(_dose_as_number(name)), events.value, total.value)
+    return ReportedArm(label, treatments.get(name), events.value, total.value)
 
 
 def _rob2(head: Row) -> RoB2Judgement | None:
