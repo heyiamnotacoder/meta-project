@@ -265,6 +265,11 @@ class IncludedStudy:
     extraction: ExtractionProvenance | None = None
     """None for studies entered by hand, such as a Seed's."""
 
+    @property
+    def record(self) -> str | None:
+        """The Screening Ledger record it was extracted from; None if entered by hand."""
+        return None if self.extraction is None else self.extraction.record
+
 
 RecordKind = Literal["journal_article", "preprint", "registry_result"]
 """What a screened record reports (ADR-0007). The same values as `search.RecordKind`."""
@@ -448,10 +453,16 @@ class Escalation:
     mismatches: tuple[OutcomeMismatch, ...] = ()
     """On an Outcome definition mismatch, the data the Maintainer decides about, kept so
     their decision applies to exactly the numbers they saw."""
+    map_targets: tuple[str, ...] = ()
+    """On an Outcome definition mismatch of one Outcome's data, the Outcomes a `map`
+    decision may name: those the study reports nothing for as defined, so a map never
+    overwrites good data."""
 
     def __post_init__(self) -> None:
         if bool(self.mismatches) != (self.trigger == "outcome_mismatch"):
             raise ValueError("an Outcome definition mismatch, and only one, names its data")
+        if self.map_targets and len(self.mismatches) != 1:
+            raise ValueError("only the data of a single Outcome can be mapped elsewhere")
 
     @property
     def decides_inclusion(self) -> bool:
@@ -622,6 +633,28 @@ class EvidenceState:
         )
         return "exclude" if excluded else "include"
 
+    @property
+    def as_last_published(self) -> "EvidenceState":
+        """The evidence as the last published version saw it: its studies, with each
+        Escalation as it stood that day (none raised or decided later). Studies only enter
+        by a published update, so the studies are unchanged. Comparing with this, rather
+        than with the start of a run, a hold or decision saved by a run that then failed is
+        still published by the next one. Dates are days, so a decision recorded by a second
+        run on the day of a version waits for the version of a later change."""
+        if not self.update_notes:
+            return replace(self, escalations=())
+        published = self.update_notes[-1].date
+        return replace(
+            self,
+            escalations=tuple(
+                e
+                if e.resolution is None or e.resolution.recorded_on <= published
+                else replace(e, resolution=None)
+                for e in self.escalations
+                if e.raised_on <= published
+            ),
+        )
+
     def resolved_escalations(self, subject: str) -> tuple[Escalation, ...]:
         """The Escalations on `subject` the Maintainer has decided, oldest first."""
         return tuple(e for e in self._escalations_by_subject.get(subject, ()) if not e.is_open)
@@ -637,10 +670,9 @@ class EvidenceState:
     def _separate_trial(self, study: IncludedStudy) -> bool:
         """The Maintainer decided that `study`'s record is a separate trial from the
         Included Study it shares a registry ID with."""
-        record = None if study.extraction is None else study.extraction.record
         return any(
             e.trigger == "shared_registry_id" and e.resolution.decision == "include"
-            for e in self.resolved_escalations(record or "")
+            for e in self.resolved_escalations(study.record or "")
             if e.resolution is not None
         )
 

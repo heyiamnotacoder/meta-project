@@ -16,13 +16,12 @@ def record_decisions(
     """Record each decision the Maintainer has made on an open Escalation's issue, and close
     the issue. Returns the Escalations resolved, which apply from this run on."""
     resolved = []
-    state = store.load(living_meta_analysis_id)
-    outcome_ids = [o.id for o in state.definition.outcomes]
-    for escalation in state.escalations:
+    for escalation in store.load(living_meta_analysis_id).escalations:
         if not escalation.is_open or escalation.issue is None:
             continue
-        comments = tracker.comments(escalation.issue)
-        resolution = escalations.read_decision(escalation, comments, outcome_ids, today)
+        resolution = escalations.read_decision(
+            escalation, tracker.comments(escalation.issue), today
+        )
         if resolution is None:
             continue
         done = replace(escalation, resolution=resolution)

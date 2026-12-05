@@ -78,8 +78,12 @@ def update_note_facts(
     interval = "95% CI" if definition.framework == "frequentist" else "95% CrI"
     facts = [_new_treatment(t) for t in difference.treatments_added]
     facts += [_added(study, outcomes) for study in difference.studies_added]
-    returned = {e.escalation.subject for e in difference.escalated}
-    facts += [_pooling(c, outcomes, c.study_id in returned) for c in difference.pooling_changes]
+    # Retraction and expression-of-concern Escalations are on the study itself.
+    decided_on_study = {e.escalation.subject for e in difference.escalated}
+    facts += [
+        _pooling(c, outcomes, by_maintainer=c.study_id in decided_on_study)
+        for c in difference.pooling_changes
+    ]
     facts += [_escalated(e, outcomes) for e in difference.escalated]
     facts += [_estimate(c, names, outcomes, interval) for c in difference.estimate_changes]
     facts += [_rank(c, names, outcomes) for c in difference.rank_changes]
@@ -180,9 +184,9 @@ NOT_POOLED_FACTS: dict[UnpooledReason, str] = {
 reads "two" or "first" as numbers) is not loosened by every note that lists one."""
 
 
-def _pooling(change: PoolingChange, outcomes: dict[str, Outcome], returned: bool) -> str:
+def _pooling(change: PoolingChange, outcomes: dict[str, Outcome], by_maintainer: bool) -> str:
     outcome = outcomes[change.outcome].name
-    if change.not_pooled is None and returned:
+    if change.not_pooled is None and by_maintainer:
         return f"{outcome}: {change.study_label} is pooled again, by the Maintainer's decision."
     if change.not_pooled is None:
         return f"{outcome}: {change.study_label} is now pooled."

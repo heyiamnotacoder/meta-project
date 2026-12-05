@@ -547,3 +547,49 @@ def test_a_retraction_hold_and_the_maintainers_decision_each_publish_a_version(
 
 def test_a_run_with_nothing_to_change_publishes_no_version(world: World) -> None:
     assert world.run(date(2026, 12, 1)).version is None
+
+
+def test_a_decision_recorded_by_a_run_that_then_fails_is_published_by_the_next_run(
+    world: World,
+) -> None:
+    world.pubmed.notices.append(
+        PublicationNotice(pmid="80000002", kind="retraction", notice="Retraction (PMID 9)")
+    )
+    world.run(date(2026, 12, 1))
+    world.tracker.reply(1, "/exclude")
+
+    @dataclass
+    class SearchDown(FakePubMed):
+        def search(self, query: str, window: SearchWindow) -> list[Record]:
+            raise RuntimeError("PubMed is down")
+
+    working, world.pubmed = world.pubmed, SearchDown(notices=world.pubmed.notices)
+    with pytest.raises(RuntimeError):
+        world.run(date(2026, 12, 5))
+    world.pubmed = working
+    run = world.run(date(2026, 12, 6))
+
+    assert run.version == "2026-12-06", "the exclusion is still unpublished"
+    assert "excluded" in world.facts() and "maintainer" in world.facts()
+
+
+def test_map_is_offered_only_to_outcomes_the_study_has_no_data_for(world: World) -> None:
+    world.pubmed.records.append(_record("90000005"))
+    extracted = _extraction(None, [WEEK_4])
+    extracted["outcomes"] = [
+        {
+            "outcome": "sae",
+            "arms": _arms((3, 90), (4, 90)),
+            "first_period_arms": None,
+            "paired_estimate": False,
+            "cluster_adjusted_estimate": False,
+        }
+    ]
+    world.llm.extractions = {"pubmed:90000005": extracted}
+    world.run(date(2026, 12, 1))
+
+    assert "/map" not in world.tracker.issues[1].body, "sae has its own data; nowhere else to map"
+    world.tracker.reply(1, "/map sae")
+    world.run(date(2026, 12, 5))
+
+    assert world.store.load(LMA).is_held("pubmed:90000005"), "a map onto good data decides nothing"

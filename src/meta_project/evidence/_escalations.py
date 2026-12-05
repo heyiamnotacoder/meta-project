@@ -81,6 +81,8 @@ def _serialise(escalation: Escalation) -> dict[str, Any]:
             }
             for m in escalation.mismatches
         ]
+    if escalation.map_targets:
+        data["map_targets"] = list(escalation.map_targets)
     data["issue"] = escalation.issue
     data["resolution"] = (
         None
@@ -107,6 +109,7 @@ def _parse(data: dict[str, Any]) -> Escalation:
         raised_on=_date(data["raised_on"]),
         evidence_seen=str(data["evidence_seen"]),
         mismatches=tuple(_mismatch(m) for m in data.get("mismatches") or ()),
+        map_targets=tuple(str(t) for t in data.get("map_targets") or ()),
         issue=None if issue is None else int(issue),
         resolution=None
         if resolution is None

@@ -206,9 +206,8 @@ def _escalated(
     added_ids = {s.id for s in added}
     found: list[EscalatedStudy] = []
     for study in after.studies:
-        record = None if study.extraction is None else study.extraction.record
         for escalation in after.escalations:
-            on_record = study.id in added_ids and escalation.subject == record
+            on_record = study.id in added_ids and escalation.subject == study.record
             decided_now = escalation.subject == study.id and study.id in by_maintainer
             if on_record or (decided_now and escalation.id not in resolved_before):
                 found.append(EscalatedStudy(study.label, escalation))

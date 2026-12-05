@@ -6,7 +6,7 @@ how to answer, so the Maintainer can decide without redoing the investigation.
 
 from dataclasses import dataclass
 
-from meta_project.escalations._decide import COMMANDS, can_map
+from meta_project.escalations._decide import COMMANDS
 from meta_project.evidence import Escalation, EscalationTrigger, EvidenceState, HumanDecision
 from meta_project.issues import Issue
 
@@ -118,10 +118,11 @@ def _commands(escalation: Escalation, state: EvidenceState) -> list[str]:
     meanings = TEXTS[escalation.trigger].meanings
     lines = []
     for command, decision in COMMANDS.items():
-        if decision not in meanings or (decision == "map" and not can_map(escalation)):
+        if decision not in meanings or (decision == "map" and not escalation.map_targets):
             continue
         if decision == "map":
-            outcomes = ", ".join(f"`{o.id}` ({o.name})" for o in state.definition.outcomes)
+            names = {o.id: o.name for o in state.definition.outcomes}
+            outcomes = ", ".join(f"`{o}` ({names[o]})" for o in escalation.map_targets)
             lines.append(f"- `{command} <Outcome id>`: {meanings[decision]}; one of {outcomes}")
         else:
             lines.append(f"- `{command}`: {meanings[decision]}")

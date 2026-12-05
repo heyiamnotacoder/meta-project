@@ -3,7 +3,7 @@ Treatment for each eligible drug not yet in the network. The design rules (ADR-0
 the arms the study reports into the arms it is analysed with."""
 
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
 from typing import Any
@@ -147,7 +147,9 @@ def extract(
         ),
         new_treatments=treatments.used_new(outcomes),
         unmapped_arms=tuple(str(a) for a in unmapped) if isinstance(unmapped, list) else (),
-        mismatches=_mismatches(data.get("outcome_mismatches"), definition, design, outcomes),
+        mismatches=_mismatches(
+            data.get("outcome_mismatches"), definition, design, {*outcomes, *unusable}
+        ),
     )
 
 
@@ -155,17 +157,18 @@ def _mismatches(
     raw: object,
     definition: LivingMetaAnalysisDefinition,
     design: StudyDesign,
-    with_data: Mapping[str, tuple[ArmCount, ...]],
+    reported: Collection[str],
 ) -> tuple[OutcomeMismatch, ...]:
     """The flagged data, one per Outcome, on Treatments already in the network and after
-    the design rules, as it would be pooled. An Outcome that already has data as defined
-    keeps it, and its flag is dropped; so is flagged data that could not be pooled anyway."""
+    the design rules, as it would be pooled. An Outcome the source already reports as
+    defined keeps that, and its flag is dropped; so is flagged data that could not be
+    pooled anyway."""
     outcome_ids = {o.id for o in definition.outcomes}
     existing = {t.id for t in definition.treatments}
     found: dict[str, OutcomeMismatch] = {}
     for item in raw if isinstance(raw, list) else ():
         outcome, reported_as, why = (_get(item, k) for k in ("outcome", "reported_as", "why"))
-        if outcome not in outcome_ids or outcome in with_data or outcome in found:
+        if outcome not in outcome_ids or outcome in reported or outcome in found:
             continue
         if not (isinstance(reported_as, str) and isinstance(why, str)):
             continue
@@ -178,13 +181,13 @@ def _mismatches(
         arms = _reported_arms(in_network, _TreatmentMap(definition.treatments))
         if arms is None or isinstance(arms, ReportedWithoutData):
             continue
-        reported = ReportedOutcome(
+        flagged = ReportedOutcome(
             arms=arms,
             first_period_arms=None,
             paired_estimate=False,
             cluster_adjusted_estimate=False,
         )
-        pooled = apply_design_rules(design, {str(outcome): reported}).outcomes.get(str(outcome), ())
+        pooled = apply_design_rules(design, {str(outcome): flagged}).outcomes.get(str(outcome), ())
         if len(pooled) >= 2:
             found[str(outcome)] = OutcomeMismatch(
                 str(outcome), reported_as.strip(), why.strip(), pooled

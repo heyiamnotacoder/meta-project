@@ -1,7 +1,7 @@
 """One daily run of one Living Meta-analysis: the Maintainer's decisions first, then the
 search and screening, then the retraction check, then issues for any new Escalation, then
-the inclusion of every eligible record, published with every other change since the run
-began (a study held, excluded or returned by an Escalation) as one dated version
+the inclusion of every eligible record, published with every other change since the last
+version (a study held, excluded or returned by an Escalation) as one dated version
 (ADR-0011). A failing search
 skips the retraction check until the next run, which catches up: a notice, once
 published, stays linked to its article."""
@@ -46,7 +46,6 @@ def daily_run(
     notices: search.NoticeSource,
     retriever: Retriever,
 ) -> DailyRun:
-    start = store.load(living_meta_analysis_id)
     resolved = record_decisions(store, living_meta_analysis_id, tracker, today)
     try:
         screened = daily_search(store, living_meta_analysis_id, today, sources, llm)
@@ -56,9 +55,7 @@ def daily_run(
     check_publication_notices(store, living_meta_analysis_id, notices, today)
     open_issues(store, living_meta_analysis_id, tracker)
     try:
-        version, waiting = include_eligible(
-            store, living_meta_analysis_id, today, retriever, llm, since=start
-        )
+        version, waiting = include_eligible(store, living_meta_analysis_id, today, retriever, llm)
     finally:
         open_issues(store, living_meta_analysis_id, tracker)  # Outcome definition mismatches
     return DailyRun(resolved=resolved, screened=screened, version=version, waiting=waiting)

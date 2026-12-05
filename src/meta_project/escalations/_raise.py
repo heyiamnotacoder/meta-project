@@ -109,16 +109,23 @@ def from_notices(
 
 def from_extraction(
     record: ScreenedRecord,
+    study: IncludedStudy,
     mismatches: Sequence[OutcomeMismatch],
     state: EvidenceState,
     today: date,
 ) -> tuple[Escalation, ...]:
     """An Outcome definition mismatch: extraction found data that the source may define
     differently from the Outcome it is closest to. Raised once per record, so a record
-    the Maintainer has decided on goes ahead with their decision instead."""
+    the Maintainer has decided on goes ahead with their decision instead. One Outcome's
+    data may be mapped to any other Outcome `study` reports nothing for as defined."""
     if not mismatches:
         return ()
     definition = state.definition
+    # Not its own Outcome either: `/include` already puts it there.
+    reported = {*study.outcomes, *study.reported_without_data, *(m.outcome for m in mismatches)}
+    targets = tuple(
+        o.id for o in definition.outcomes if o.id not in reported and len(mismatches) == 1
+    )
     names = {t.id: t.name for t in definition.treatments}
     outcomes = {o.id: o.name for o in definition.outcomes}
     seen = " ".join(
@@ -133,6 +140,7 @@ def from_extraction(
         raised_on=today,
         evidence_seen=f"Extraction found data that may not match an Outcome's definition. {seen}",
         mismatches=tuple(mismatches),
+        map_targets=targets,
     )
     return _new([raised], state)
 

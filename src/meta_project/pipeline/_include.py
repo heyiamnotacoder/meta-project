@@ -9,7 +9,6 @@ from meta_project import escalations, extraction, reporting, search
 from meta_project.evidence import (
     Escalation,
     EvidenceError,
-    EvidenceState,
     EvidenceStore,
     EvidenceUpdate,
     IncludedStudy,
@@ -31,10 +30,9 @@ def include_eligible(
     today: date,
     retriever: Retriever,
     llm: LlmClient,
-    since: EvidenceState,
 ) -> tuple[str | None, dict[str, str]]:
-    """Include every eligible record that isn't an Included Study yet, and publish what
-    changed since the evidence stood as `since` (the start of the run) as one update.
+    """Include every eligible record that isn't an Included Study yet, and publish it with
+    every other change since the last published version as one update.
 
     Everything is worked out before anything is written, and then written in one call,
     so a failure leaves the store as it was and the records waiting for the next run
@@ -61,7 +59,9 @@ def include_eligible(
         try:
             source = retriever.retrieve(entry.record)
             found = extraction.extract(entry.record, source, after_state.definition, llm, today)
-            raised = escalations.from_extraction(entry.record, found.mismatches, after_state, today)
+            raised = escalations.from_extraction(
+                entry.record, found.study, found.mismatches, after_state, today
+            )
             if raised:
                 held += raised
                 waiting[entry.record.id] = HELD
@@ -78,7 +78,7 @@ def include_eligible(
             new_treatments += added
     after_state = replace(after_state, escalations=(*after_state.escalations, *held))
 
-    before, after = analyse(since), analyse(after_state)
+    before, after = analyse(state.as_last_published), analyse(after_state)
     difference = reporting.difference(before, after)
     changed = bool(difference.studies_added or difference.pooling_changes)
     if changed:
