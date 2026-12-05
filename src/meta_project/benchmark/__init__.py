@@ -2,7 +2,9 @@
 paper and never as a CI gate (ADR-0003).
 
 - Back-tests of screening against a Seed's own included and excluded studies (#22,
-  ADR-0008). Extraction and RoB agreement join them later.
+  ADR-0008). Extraction agreement joins them later.
+- RoB agreement with a Seed (`score_rob_agreement`, ADR-0012): raw agreement and Cohen's
+  kappa, overall and per domain, with every disagreement and the pipeline's support for it.
 - Benchmark runs (#21, ADR-0010): every Dummy Study through Seam 1, scored against its
   known outcome, with each decision rule's coverage, and every NMA engine scored against
   its reference fixtures (Seam 2).
@@ -40,6 +42,13 @@ from meta_project.benchmark._report import (
     write_back_test_report,
     write_benchmark_run_report,
 )
+from meta_project.benchmark._rob_agreement import (
+    Agreement,
+    RobAgreementScore,
+    RobDisagreement,
+    RobPair,
+    score_rob_agreement,
+)
 from meta_project.benchmark._rules import (
     DECISION_RULES,
     RULES,
@@ -71,6 +80,7 @@ __all__ = [
     "DECISION_RULES",
     "DUMMY_STUDIES",
     "RULES",
+    "Agreement",
     "AnalysedWithArms",
     "BackTestResult",
     "BackTestSet",
@@ -93,6 +103,9 @@ __all__ = [
     "PendingSuite",
     "Rate",
     "RecordVerdict",
+    "RobAgreementScore",
+    "RobDisagreement",
+    "RobPair",
     "RuleCoverage",
     "ScreenedAs",
     "ScreeningScore",
@@ -109,6 +122,7 @@ __all__ = [
     "run_benchmark",
     "run_dummy_studies",
     "run_statistics",
+    "score_rob_agreement",
     "score_screening",
     "write_back_test_report",
     "write_benchmark_run_report",

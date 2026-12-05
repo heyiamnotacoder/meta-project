@@ -2,7 +2,8 @@
 
 Opus reads the best available source text and maps the study's arms to the Living
 Meta-analysis's Treatments and Outcomes, then `apply_design_rules` (multi-arm,
-crossover, cluster; ADR-0006) turns the reported arms into analysable ones. Every
+crossover, cluster; ADR-0006) turns the reported arms into analysable ones. In the same
+call it judges each extracted Outcome's risk of bias with RoB 2 (ADR-0012). Every
 Included Study it makes records the Pipeline Version (model plus prompt set) that
 extracted it.
 """

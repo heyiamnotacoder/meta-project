@@ -39,7 +39,7 @@ export function RiskOfBias({ studies, outcomeName }: { studies: StudyRob[]; outc
               <th scope="row">{s.study.label}</th>
               {s.overall ? (
                 <>
-                  {shown.map((d) => level(d.key, s.domains.find((x) => x.domain === d.key)?.level))}
+                  {shown.map((d) => level(d.key, s.domains.find((x) => x.domain === d.key)))}
                   <td className={`rob-${s.overall}`}>
                     {robLabel[s.overall]}
                     {s.overallDerived && <span title="Worked out from the domains by the Seed's own rule">*</span>}
@@ -64,11 +64,11 @@ export function RiskOfBias({ studies, outcomeName }: { studies: StudyRob[]; outc
 
 const has = (s: StudyRob, key: Domain) => s.domains.some((d) => d.domain === key);
 
-function level(key: string, value: RobLevel | undefined) {
-  if (!value) return <td key={key}>–</td>;
+function level(key: string, judged: StudyRob["domains"][number] | undefined) {
+  if (!judged) return <td key={key}>–</td>;
   return (
-    <td key={key} className={`rob-${value}`}>
-      {robLabel[value]}
+    <td key={key} className={`rob-${judged.level}`} title={judged.support ?? undefined}>
+      {robLabel[judged.level]}
     </td>
   );
 }
