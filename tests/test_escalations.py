@@ -14,7 +14,7 @@ from typing import Any
 import pytest
 
 from meta_project import screening
-from meta_project.evidence import EvidenceStore, ScreenedRecord
+from meta_project.evidence import ArmCount, EvidenceStore, ScreenedRecord
 from meta_project.issues import Issue, IssueComment, IssueRef
 from meta_project.llm import LlmReply, LlmRequest
 from meta_project.pipeline import DailyRun, analyse, daily_run
@@ -201,8 +201,14 @@ class FakeIssue:
 @dataclass
 class FakeIssueTracker:
     issues: dict[int, FakeIssue] = field(default_factory=dict)
+    """Escalation issues, numbered from 1."""
+    flip_checks: list[Issue] = field(default_factory=list)
+    """Conclusion Flip issues (#18): a held or excluded study can flip a conclusion."""
 
     def open(self, issue: Issue) -> IssueRef:
+        if issue.title.startswith("Conclusion Flip"):
+            self.flip_checks.append(issue)
+            return IssueRef(1000 + len(self.flip_checks), "https://example.test/flip")
         number = len(self.issues) + 1
         self.issues[number] = FakeIssue(issue.title, issue.body)
         return IssueRef(number, f"https://example.test/issues/{number}")
@@ -505,7 +511,8 @@ def test_the_maintainers_decision_on_a_mismatch_is_applied_on_the_next_run(
     [study] = [s for s in world.store.load(LMA).studies if s.id == "pubmed-90000005"]
     assert set(study.outcomes) == entered, "the data the Maintainer saw, where they put it"
     for arms in study.outcomes.values():
-        assert [(a.treatment, a.events, a.total) for a in arms] == [
+        assert all(isinstance(a, ArmCount) for a in arms)
+        assert [(a.treatment, a.events, a.total) for a in arms if isinstance(a, ArmCount)] == [
             ("placebo", 8, 90),
             ("alfadrug", 30, 90),
         ]

@@ -41,7 +41,10 @@ export interface LivingMetaAnalysis {
 export interface Outcome {
   id: string;
   name: string;
-  effectMeasure: "OR";
+  /**
+   * OR: odds ratio, shown as a ratio (no effect at 1). MD: mean difference and SMD: standardised mean difference, shown as differences (no effect at 0).
+   */
+  effectMeasure: "OR" | "MD" | "SMD";
   /**
    * Kind of 95% interval: confidence (frequentist) or credible (Bayesian).
    */
@@ -56,12 +59,12 @@ export interface Outcome {
   studyCount: number;
   reference: Treatment;
   /**
-   * Each Treatment vs the reference, on the ratio scale. Empty while model is null.
+   * Each Treatment vs the reference, on the effect measure's own scale. Empty while model is null.
    */
   estimates: Estimate[];
   network: Network;
   /**
-   * The league table: every ordered pair of pooled Treatments, on the ratio scale.
+   * The league table: every ordered pair of pooled Treatments, on the effect measure's own scale.
    */
   league: Comparison[];
   /**
@@ -372,6 +375,10 @@ export interface UpdateNote {
    */
   proseBy: string;
   pipelineVersion: string;
+  /**
+   * Present (true) when the update is a Conclusion Flip: it moved a Treatment-vs-placebo interval across no effect, reversed an effect's direction or changed the top-ranked Treatment, so it is marked as pending a human check.
+   */
+  pendingHumanCheck?: true;
 }
 /**
  * Present only in a frozen, dated version (ADR-0011), never in the current snapshot.
@@ -385,4 +392,19 @@ export interface Version {
    */
   id: string;
   date: string;
+}
+/**
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "PositiveBounds".
+ */
+export interface PositiveBounds {
+  estimate?: {
+    [k: string]: unknown;
+  };
+  lower?: {
+    [k: string]: unknown;
+  };
+  upper?: {
+    [k: string]: unknown;
+  };
 }

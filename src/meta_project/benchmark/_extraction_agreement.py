@@ -1,7 +1,8 @@
 """Score the pipeline's arm-level data for Seed-included studies against the Seed's own
 data for them (#22, ADR-0008).
 
-Agreement is counted on the Seed's Outcomes with data: an Outcome agrees when the pipeline
+Agreement is counted on the Seed's binary Outcomes with data (extraction gives no means
+for a continuous Outcome yet, #48): an Outcome agrees when the pipeline
 gives the same arms, each with the same Treatment, events and total. It is also counted on
 the Seed's arms in those Outcomes. Data the pipeline extracted for an Outcome the Seed has
 no data for is listed but not counted. Every Outcome that doesn't agree is listed, with the
@@ -63,8 +64,10 @@ def score_extraction(pairs: Sequence[ExtractionPair]) -> ExtractionAgreementScor
     outcomes_agreed = outcomes_total = arms_agreed = arms_total = 0
     disagreements: list[OutcomeComparison] = []
     for pair in pairs:
-        for outcome, seed_arms in pair.seed.outcomes.items():
-            pipeline_arms = pair.pipeline.outcomes.get(outcome, ())
+        for outcome in pair.seed.outcomes:
+            seed_arms, pipeline_arms = _counts(pair.seed, outcome), _counts(pair.pipeline, outcome)
+            if not seed_arms:
+                continue  # A continuous Outcome: extraction gives no means yet (#48).
             verdict = _verdict(seed_arms, pipeline_arms)
             outcomes_total += 1
             outcomes_agreed += verdict == "agreed"
@@ -108,6 +111,12 @@ def _arms_agreed(seed: tuple[ArmCount, ...], pipeline: tuple[ArmCount, ...]) -> 
     return agreed
 
 
+def _counts(study: IncludedStudy, outcome: str) -> tuple[ArmCount, ...]:
+    """The study's event counts for `outcome`; none if it has no data or only means."""
+    arms = study.outcomes.get(outcome, ())
+    return tuple(a for a in arms if isinstance(a, ArmCount))
+
+
 def _key(arm: ArmCount) -> tuple[str, int, int]:
     return (arm.treatment, arm.events, arm.total)
 
@@ -118,8 +127,8 @@ def _comparison(pair: ExtractionPair, outcome: str, verdict: OutcomeVerdict) -> 
         record=pair.record,
         outcome=outcome,
         verdict=verdict,
-        seed=pair.seed.outcomes.get(outcome, ()),
-        pipeline=pair.pipeline.outcomes.get(outcome, ()),
+        seed=_counts(pair.seed, outcome),
+        pipeline=_counts(pair.pipeline, outcome),
         note=_note(pair.pipeline, outcome, pair.held),
         seed_note=_note(pair.seed, outcome, {}),
     )

@@ -10,6 +10,7 @@ from typing import Protocol
 
 from meta_project.evidence import (
     ArmCount,
+    ArmMean,
     EligibilityDecision,
     EscalationTrigger,
     EvidenceState,
@@ -208,7 +209,9 @@ def _arms_text(outcome: str, arms: tuple[Arm, ...]) -> str:
     return f"{outcome}: " + ", ".join(f"{t} {events}/{total}" for t, events, total in arms)
 
 
-def _arm(arm: ArmCount) -> Arm:
+def _arm(arm: ArmCount | ArmMean) -> Arm:
+    if not isinstance(arm, ArmCount):  # Dummy Studies' Outcomes are binary (#48)
+        raise TypeError(f"{arm.treatment}: expected event counts, got a mean")
     return (arm.treatment, arm.events, arm.total)
 
 

@@ -1,4 +1,5 @@
 import type { Comparison, Outcome } from "../generated/snapshot";
+import { effectMeasures, type EffectMeasure } from "./effectMeasures";
 import { intervalLabel } from "./labels";
 
 interface Props {
@@ -6,13 +7,15 @@ interface Props {
   /** Row and column order, e.g. best ranked first. */
   order: string[];
   name: (id: string) => string;
-  effectMeasure: string;
+  effectMeasure: EffectMeasure;
   interval: Outcome["interval"];
 }
 
 /** Every pair of Treatments: the cell in row A, column B is A vs B. */
 export function LeagueTable({ league, order, name, effectMeasure, interval }: Props) {
   const cell = new Map(league.map((c) => [`${c.treatment}|${c.versus}`, c]));
+  const { noEffect } = effectMeasures[effectMeasure];
+  const excludesNoEffect = (c: Comparison) => c.lower > noEffect || c.upper < noEffect;
 
   return (
     <div className="league-scroll">
@@ -38,7 +41,7 @@ export function LeagueTable({ league, order, name, effectMeasure, interval }: Pr
                 if (row === column) return <td key={column} className="league-diagonal" />;
                 const c = cell.get(`${row}|${column}`);
                 return (
-                  <td key={column} className={c && excludesNull(c) ? "league-clear" : undefined}>
+                  <td key={column} className={c && excludesNoEffect(c) ? "league-clear" : undefined}>
                     {c ? `${format(c.estimate)} (${format(c.lower)} to ${format(c.upper)})` : "–"}
                   </td>
                 );
@@ -51,5 +54,4 @@ export function LeagueTable({ league, order, name, effectMeasure, interval }: Pr
   );
 }
 
-const excludesNull = (c: Comparison) => c.lower > 1 || c.upper < 1;
 const format = (value: number) => value.toFixed(2);

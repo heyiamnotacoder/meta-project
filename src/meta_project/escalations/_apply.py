@@ -2,7 +2,7 @@
 
 from dataclasses import replace
 
-from meta_project.evidence import ArmCount, EvidenceState, IncludedStudy
+from meta_project.evidence import ArmData, EvidenceState, IncludedStudy
 
 
 def with_maintainer_decisions(study: IncludedStudy, state: EvidenceState) -> IncludedStudy:
@@ -12,7 +12,7 @@ def with_maintainer_decisions(study: IncludedStudy, state: EvidenceState) -> Inc
 
     The numbers placed are the ones the Maintainer saw on the issue, kept in the
     Escalation, and they take the place of anything extracted for that Outcome since."""
-    outcomes: dict[str, tuple[ArmCount, ...]] = dict(study.outcomes)
+    outcomes: dict[str, ArmData] = dict(study.outcomes)
     for escalation in state.resolved_escalations(study.record or ""):
         resolution = escalation.resolution
         if escalation.trigger != "outcome_mismatch" or resolution is None:

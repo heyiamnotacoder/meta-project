@@ -23,6 +23,7 @@ from meta_project.reporting import (
     review_update,
 )
 from meta_project.stats import (
+    BayesianModel,
     BinaryArm,
     BinaryNetwork,
     BinaryStudy,
@@ -30,7 +31,7 @@ from meta_project.stats import (
     FrequentistDiagnostics,
     FrequentistModel,
     GlobalInconsistencyTest,
-    LogInterval,
+    Interval,
     NetworkFit,
     NodeSplit,
     Ranking,
@@ -42,15 +43,15 @@ from meta_project.stats import (
 OUTCOME = "responder"
 PLACEBO = "placebo"
 
-Interval = tuple[float, float, float]
+Bounds = tuple[float, float, float]
 """(log estimate, lower, upper)."""
 
 
 def _fit(
-    vs_placebo: dict[str, Interval],
+    vs_placebo: dict[str, Bounds],
     *,
     ranking: tuple[str, ...] | None = None,
-    between_treatments: dict[tuple[str, str], Interval] | None = None,
+    between_treatments: dict[tuple[str, str], Bounds] | None = None,
     node_splits: dict[tuple[str, str], float] | None = None,
     global_p: float | None = None,
 ) -> NetworkFit:
@@ -70,7 +71,7 @@ def _fit(
         ).items()
     )
     splits = tuple(
-        NodeSplit(t, v, LogInterval(0.0, -1.0, 1.0), LogInterval(0.0, -1.0, 1.0), p)
+        NodeSplit(t, v, Interval(0.0, -1.0, 1.0), Interval(0.0, -1.0, 1.0), p)
         for (t, v), p in (node_splits or {}).items()
     )
     return NetworkFit(
@@ -96,7 +97,7 @@ def _fit(
 
 
 BENEFIT = (0.6, 0.2, 1.0)
-"""Interval entirely above the null (log OR 0)."""
+"""Bounds entirely above the null (log OR 0)."""
 UNCLEAR_BENEFIT = (0.3, -0.1, 0.7)
 """Same direction, but the interval spans the null."""
 UNCLEAR_HARM = (-0.1, -0.5, 0.3)
@@ -119,7 +120,7 @@ HARM = (-0.6, -1.0, -0.2)
     ],
 )
 def test_a_treatment_vs_placebo_change_across_the_null_is_a_conclusion_flip(
-    before: Interval, after: Interval, rules: set[str]
+    before: Bounds, after: Bounds, rules: set[str]
 ) -> None:
     old = _fit({"alfadrug": before, "betadrug": (0.4, 0.1, 0.7)})
     new = _fit({"alfadrug": after, "betadrug": (0.4, 0.1, 0.7)})
@@ -135,7 +136,7 @@ def test_a_treatment_vs_placebo_change_across_the_null_is_a_conclusion_flip(
     }
     [flip, *_] = _effect_flips(review)
     assert flip.outcome_id == OUTCOME
-    assert (flip.before.log_estimate, flip.after.log_estimate) == (before[0], after[0])
+    assert (flip.before.estimate, flip.after.estimate) == (before[0], after[0])
 
 
 def test_a_new_top_ranked_treatment_is_a_conclusion_flip() -> None:
@@ -292,6 +293,37 @@ def test_a_trial_that_contradicts_the_network_holds_the_update_on_the_real_engin
     assert NewGlobalInconsistency in kinds
 
 
+def test_both_checks_hold_on_the_bayesian_engine() -> None:
+    """gemtc-style fits have node-splits but no global test, so the gate reads node-splits."""
+
+    def study(study_id: str, *arms: tuple[str, int, int]) -> BinaryStudy:
+        return BinaryStudy(study_id, tuple(BinaryArm(t, e, n) for t, e, n in arms))
+
+    # alfadrug vs placebo is unclear, and the network is consistent.
+    seed = (
+        study("s1", (PLACEBO, 20, 100), ("alfadrug", 24, 100)),
+        study("s2", (PLACEBO, 20, 100), ("betadrug", 40, 100)),
+        study("s3", ("alfadrug", 30, 100), ("betadrug", 40, 100)),
+    )
+    clearer = study("n1", (PLACEBO, 20, 200), ("alfadrug", 45, 200))
+    contradicting = study("n2", ("alfadrug", 10, 300), ("betadrug", 200, 300))
+    model = BayesianModel(effects="common", random_seed=1)
+
+    def bayesian(*studies: BinaryStudy) -> dict[str, NetworkFit]:
+        return {OUTCOME: fit(BinaryNetwork(PLACEBO, studies, "higher"), model)}
+
+    before = bayesian(*seed)
+    flipped = review_update(before, bayesian(*seed, clearer))
+    held = review_update(before, bayesian(*seed, contradicting))
+
+    assert [(f.rule, f.treatment) for f in _effect_flips(flipped)] == [
+        ("interval-crossed-null", "alfadrug")
+    ]
+    assert not flipped.held
+    assert held.held
+    assert {type(i) for i in held.new_inconsistency} == {NewNodeSplitInconsistency}
+
+
 # --- helpers ---------------------------------------------------------------------------
 
 
@@ -304,3 +336,31 @@ def _effect_flips(review: UpdateReview) -> list[EffectFlip]:
 
 def _same_top_rank(old: NetworkFit, new: NetworkFit) -> tuple[NetworkFit, NetworkFit]:
     return old, replace(new, ranking=old.ranking)
+
+
+def test_inconsistency_the_maintainer_already_accepted_does_not_hold_the_update() -> None:
+    effects = {"alfadrug": BENEFIT, "betadrug": BENEFIT}
+    before = _fit(effects, node_splits={("alfadrug", "betadrug"): 0.40}, global_p=0.40)
+    # The same network plus the studies a Maintainer included despite their inconsistency.
+    accepted = _fit(effects, node_splits={("alfadrug", "betadrug"): 0.01}, global_p=0.02)
+    after = _fit(effects, node_splits={("alfadrug", "betadrug"): 0.01}, global_p=0.02)
+
+    assert review_update({OUTCOME: before}, {OUTCOME: after}).held
+    review = review_update({OUTCOME: before}, {OUTCOME: after}, accepted={OUTCOME: accepted})
+    assert not review.held
+
+
+def test_new_inconsistency_elsewhere_still_holds_despite_an_accepted_one() -> None:
+    effects = {"alfadrug": BENEFIT, "betadrug": BENEFIT, "gammadrug": BENEFIT}
+    before = _fit(effects)
+    accepted = _fit(effects, node_splits={("alfadrug", "betadrug"): 0.01})
+    after = _fit(
+        effects, node_splits={("alfadrug", "betadrug"): 0.01, ("gammadrug", PLACEBO): 0.02}
+    )
+
+    review = review_update({OUTCOME: before}, {OUTCOME: after}, accepted={OUTCOME: accepted})
+
+    assert review.held
+    [found] = review.new_inconsistency
+    assert isinstance(found, NewNodeSplitInconsistency)
+    assert {found.node_split.treatment, found.node_split.versus} == {"gammadrug", PLACEBO}

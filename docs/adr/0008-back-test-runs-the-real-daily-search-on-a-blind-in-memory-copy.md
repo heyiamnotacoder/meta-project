@@ -15,7 +15,7 @@ Specificity is only as good as the back-test set's identifiers. A secondary repo
 
 **Extraction and RoB agreement.** Each Seed-included study the pipeline kept, and whose Seed data is loaded in the evidence store (the back-test set names it as `evidenceStudy`), is then extracted blind: the real `retrieval` and `extraction.extract` read the first of its records that eligibility included, against the blind definition, as the daily run's inclusion step would. A record held for a human is not extracted, because the daily run waits for the Maintainer too. The result is compared with the Seed's own data for the study:
 
-- **An Outcome agrees** when every arm has the same Treatment, events and total. Agreement is counted on the Seed's Outcomes with data, and on the Seed's arms in them. Data the pipeline extracted for an Outcome the Seed has none for is listed, not counted.
+- **An Outcome agrees** when every arm has the same Treatment, events and total. Agreement is counted on the Seed's binary Outcomes with data, and on the Seed's arms in them; continuous Outcomes wait until extraction gives means (#48). Data the pipeline extracted for an Outcome the Seed has none for is listed, not counted.
 - **RoB 2 agreement** is counted on every Outcome both judged, overall and per domain, with Cohen's kappa (`score_rob_agreement`, ADR-0012).
 - **Every difference is listed** with the pipeline's own note (why it held the data for the Maintainer or couldn't extract it, or how a design rule changed the numbers, or its RoB 2 support), and a study the pipeline found no source text or answer for is listed as not extracted.
 

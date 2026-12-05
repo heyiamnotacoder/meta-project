@@ -76,7 +76,7 @@ def test_posterior_medians_and_credible_intervals_match_gemtc(
         ours = next(e for e in network_fit.effects if e.treatment == want["treatment"])
         error = mcse[ours.treatment]
         for value, theirs, se in [
-            (ours.log_estimate, want["median"], error.estimate),
+            (ours.estimate, want["median"], error.estimate),
             (ours.lower, want["lower"], error.lower),
             (ours.upper, want["upper"], error.upper),
         ]:
@@ -116,7 +116,7 @@ def test_node_splits_match_gemtc(fitted: tuple[NetworkFit, dict[str, Any]]) -> N
             (split.indirect, want["indirect"]),
         ]:
             ours_median, ours_bounds = (
-                sign * interval.log_estimate,
+                sign * interval.estimate,
                 (sorted((sign * interval.lower, sign * interval.upper))),
             )
             # Node-split posteriors are wider than the network's, so allow twice the tolerance.
@@ -136,9 +136,9 @@ def test_league_table_holds_every_ordered_pair_consistently(
 
     assert set(league) == {(t, v) for t in treatments for v in treatments if t != v}
     for effect in network_fit.effects:
-        assert league[(effect.treatment, "A")].log_estimate == effect.log_estimate
+        assert league[(effect.treatment, "A")].estimate == effect.estimate
     for (t, v), comparison in league.items():
-        assert league[(v, t)].log_estimate == pytest.approx(-comparison.log_estimate, abs=1e-9)
+        assert league[(v, t)].estimate == pytest.approx(-comparison.estimate, abs=1e-9)
 
 
 def test_the_same_seed_gives_identical_output() -> None:

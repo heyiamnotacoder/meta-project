@@ -55,7 +55,10 @@ def daily_run(
     check_publication_notices(store, living_meta_analysis_id, notices, today)
     open_issues(store, living_meta_analysis_id, tracker)
     try:
-        version, waiting = include_eligible(store, living_meta_analysis_id, today, retriever, llm)
+        version, waiting = include_eligible(
+            store, living_meta_analysis_id, today, retriever, llm, tracker
+        )
     finally:
-        open_issues(store, living_meta_analysis_id, tracker)  # Outcome definition mismatches
+        # Outcome definition mismatches and a held update reach the Maintainer today.
+        open_issues(store, living_meta_analysis_id, tracker)
     return DailyRun(resolved=resolved, screened=screened, version=version, waiting=waiting)

@@ -1,11 +1,13 @@
 """The Benchmark's statistics part: each engine scored against the saved reference
-fixtures (spec #1, Seam 2; ticket #21)."""
+fixtures (spec #1, Seam 2; ticket #21). The gemtc suite runs MCMC, so the full run is
+done once here."""
 
 import json
 import shutil
 from pathlib import Path
 
-from meta_project.benchmark import NetmetaSuite, run_statistics
+from meta_project.benchmark import GemtcSuite, NetmetaSuite, run_statistics
+from meta_project.stats import SamplerSettings
 
 NETMETA_FIXTURES = Path(__file__).parent / "fixtures" / "netmeta"
 
@@ -28,9 +30,22 @@ def test_each_engine_is_scored_against_every_reference_fixture() -> None:
         "smoking (Stata network, White 2015)",
         "migraine (R metafor REML)",
     }
-    assert netmeta.passed and stata.passed, (netmeta, stata)
-    # An engine still being built is listed, naming the ticket that brings it.
-    assert (gemtc.reference, gemtc.status, gemtc.awaiting) == ("R gemtc", "pending", "#8")
+    assert (gemtc.reference, gemtc.status) == ("R gemtc", "ran")
+    assert {case.name for case in gemtc.cases} == {
+        "smoking (common effects)",
+        "smoking (random effects)",
+    }
+    for case in gemtc.cases:
+        assert {c.quantity for c in case.checks} == {
+            "posterior medians and 95% CrI vs reference",
+            "τ",
+            "SUCRA",
+            "node-split medians",
+            "node-split 95% CrI",
+            "node-split p-values",
+            "node-split verdicts (p < 0.05)",
+        }
+    assert netmeta.passed and stata.passed and gemtc.passed, (netmeta, stata, gemtc)
 
 
 def test_an_estimate_outside_tolerance_is_scored_as_a_failure(tmp_path: Path) -> None:
@@ -48,3 +63,15 @@ def test_an_estimate_outside_tolerance_is_scored_as_a_failure(tmp_path: Path) ->
     assert league.max_difference > league.tolerance
     assert not random.passed
     assert common.passed
+
+
+def test_a_bayesian_run_that_does_not_converge_is_a_failed_case_not_a_crash() -> None:
+    too_short = SamplerSettings(chains=2, warmup=10, draws=20, max_draws=40)
+
+    result = GemtcSuite(Path(__file__).parent / "fixtures" / "gemtc", sampler=too_short).run()
+
+    random = next(case for case in result.cases if case.name == "smoking (random effects)")
+    [check] = random.checks
+    assert check.quantity.startswith("convergence: ")
+    assert not random.passed
+    assert not result.passed

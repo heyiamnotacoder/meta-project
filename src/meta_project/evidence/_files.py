@@ -10,8 +10,13 @@ Layout of one Living Meta-analysis:
     <root>/<id>/update-notes/<version>.yaml  one Update Note per published version (ADR-0011)
     <root>/<id>/versions/<version>.json      the frozen site snapshot of that version
 
-A study file holds arm-level data under `outcomes`, and may list Outcomes it reports
-without usable data, each with one sentence for the reader:
+A study file holds arm-level data under `outcomes`, one entry per arm, of the Outcome's
+kind:
+
+    binary:      {treatment: <id>, events: <int>, total: <int>}
+    continuous:  {treatment: <id>, mean: <number>, sd: <number>, total: <int>}
+
+It may list Outcomes it reports without usable data, each with one sentence for the reader:
 
     not_extractable: {<outcome>: <why>}     reported, but no numbers could be extracted
     unusable_design: {<outcome>: <why>}     e.g. a crossover trial without paired data
@@ -25,13 +30,14 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
-from typing import Any, Literal, cast
+from typing import Any, cast
 
 import yaml
 
 from meta_project.evidence._escalations import ESCALATIONS_DIR, read_escalations
 from meta_project.evidence._ledger import LEDGER_FILE, read_ledger
 from meta_project.evidence._types import (
+    EFFECT_MEASURES,
     PURPOSES,
     REPUBLISH,
     ROB2_DOMAINS,
@@ -41,9 +47,12 @@ from meta_project.evidence._types import (
     STUDY_REPORTS,
     Analysis,
     ArmCount,
+    ArmData,
+    ArmMean,
     BayesianAnalysis,
     DataSource,
     Direction,
+    EffectMeasure,
     Effects,
     EvidenceError,
     EvidenceState,
@@ -55,6 +64,7 @@ from meta_project.evidence._types import (
     LivingMetaAnalysisDefinition,
     NoDataReason,
     Outcome,
+    OutcomeKind,
     Purpose,
     ReportedWithoutData,
     Republish,
@@ -238,18 +248,7 @@ def _read_yaml(path: Path) -> dict[str, Any]:
 def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
     analysis = _parse_analysis(data["framework"], data["model"])
     treatments = tuple(Treatment(id=str(t["id"]), name=str(t["name"])) for t in data["treatments"])
-    outcomes = tuple(
-        Outcome(
-            id=str(o["id"]),
-            name=str(o["name"]),
-            kind=cast(Literal["binary"], _one_of(o["kind"], ("binary",), "kind")),
-            effect_measure=cast(
-                Literal["OR"], _one_of(o["effect_measure"], ("OR",), "effect_measure")
-            ),
-            better=cast(Direction, _one_of(o["better"], ("higher", "lower"), "better")),
-        )
-        for o in data["outcomes"]
-    )
+    outcomes = tuple(_parse_outcome(o) for o in data["outcomes"])
     reference = str(data["reference_treatment"])
     if reference not in {t.id for t in treatments}:
         raise EvidenceError(f"reference treatment {reference!r} is not a Treatment")
@@ -272,6 +271,20 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         search=search,
         purpose=cast(Purpose, _one_of(data.get("purpose", "live"), PURPOSES, "purpose")),
         seed=seed,
+    )
+
+
+def _parse_outcome(data: dict[str, Any]) -> Outcome:
+    kind = cast(OutcomeKind, _one_of(data["kind"], tuple(EFFECT_MEASURES), "kind"))
+    all_measures = tuple(m for measures in EFFECT_MEASURES.values() for m in measures)
+    return Outcome(
+        id=str(data["id"]),
+        name=str(data["name"]),
+        kind=kind,
+        effect_measure=cast(
+            EffectMeasure, _one_of(data["effect_measure"], all_measures, "effect_measure")
+        ),
+        better=cast(Direction, _one_of(data["better"], ("higher", "lower"), "better")),
     )
 
 
@@ -332,21 +345,19 @@ def _parse_study(
     data: dict[str, Any], definition: LivingMetaAnalysisDefinition, path: Path
 ) -> IncludedStudy:
     treatment_ids = {t.id for t in definition.treatments}
-    outcome_ids = {o.id for o in definition.outcomes}
-    outcomes: dict[str, tuple[ArmCount, ...]] = {}
+    kinds = {o.id: o.kind for o in definition.outcomes}
+    outcomes: dict[str, ArmData] = {}
     for outcome_id, arms in (data.get("outcomes") or {}).items():
-        if outcome_id not in outcome_ids:
+        if outcome_id not in kinds:
             raise EvidenceError(f"{path}: unknown Outcome {outcome_id!r}")
-        counts = tuple(
-            ArmCount(treatment=str(a["treatment"]), events=int(a["events"]), total=int(a["total"]))
-            for a in arms
-        )
-        for arm in counts:
+        try:
+            parsed = _parse_arms(kinds[outcome_id], arms)
+        except EvidenceError as error:
+            raise EvidenceError(f"{path}: Outcome {outcome_id!r}: {error}") from error
+        for arm in parsed:
             if arm.treatment not in treatment_ids:
                 raise EvidenceError(f"{path}: unknown Treatment {arm.treatment!r}")
-            if not 0 <= arm.events <= arm.total:
-                raise EvidenceError(f"{path}: events must be between 0 and total")
-        outcomes[str(outcome_id)] = counts
+        outcomes[str(outcome_id)] = parsed
     provenance = data.get("extraction")
     pmid = data.get("pmid")
     design = data.get("design")
@@ -372,7 +383,7 @@ def _parse_study(
         report=cast(
             StudyReport, _one_of(data.get("report", "journal_publication"), STUDY_REPORTS, "report")
         ),
-        reported_without_data=_parse_without_data(data, outcomes, outcome_ids, path),
+        reported_without_data=_parse_without_data(data, outcomes, set(kinds), path),
         design=None
         if design is None
         else cast(StudyDesign, _one_of(design, STUDY_DESIGNS, "design")),
@@ -383,6 +394,42 @@ def _parse_study(
     )
 
 
+_ARM_FIELDS: dict[OutcomeKind, set[str]] = {
+    "binary": {"treatment", "events", "total"},
+    "continuous": {"treatment", "mean", "sd", "total"},
+}
+
+
+def _parse_arms(kind: OutcomeKind, arms: list[dict[str, Any]]) -> ArmData:
+    for arm in arms:
+        if set(arm) != _ARM_FIELDS[kind]:
+            raise EvidenceError(
+                f"a {kind} Outcome's arms have exactly {sorted(_ARM_FIELDS[kind])}, "
+                f"got {sorted(arm)}"
+            )
+    if kind == "binary":
+        return tuple(_arm_count(a) for a in arms)
+    return tuple(_arm_mean(a) for a in arms)
+
+
+def _arm_count(data: dict[str, Any]) -> ArmCount:
+    arm = ArmCount(str(data["treatment"]), int(data["events"]), int(data["total"]))
+    if not 0 <= arm.events <= arm.total:
+        raise EvidenceError("events must be between 0 and total")
+    return arm
+
+
+def _arm_mean(data: dict[str, Any]) -> ArmMean:
+    arm = ArmMean(
+        str(data["treatment"]), float(data["mean"]), float(data["sd"]), int(data["total"])
+    )
+    if not arm.sd > 0:
+        raise EvidenceError(f"arm {arm.treatment!r}: the SD must be above 0, got {arm.sd}")
+    if arm.total < 2:
+        raise EvidenceError(f"arm {arm.treatment!r}: total must be at least 2, got {arm.total}")
+    return arm
+
+
 def _registry_ids(value: object, path: Path) -> tuple[str, ...]:
     if not isinstance(value, list):
         raise EvidenceError(f"{path}: registry_ids must be a list")
@@ -391,7 +438,7 @@ def _registry_ids(value: object, path: Path) -> tuple[str, ...]:
 
 def _parse_without_data(
     data: dict[str, Any],
-    with_data: dict[str, tuple[ArmCount, ...]],
+    with_data: dict[str, ArmData],
     outcome_ids: set[str],
     path: Path,
 ) -> dict[str, ReportedWithoutData]:
@@ -481,7 +528,7 @@ def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
     if study.design is not None:
         data["design"] = study.design
     data["outcomes"] = {
-        outcome_id: [{"treatment": a.treatment, "events": a.events, "total": a.total} for a in arms]
+        outcome_id: [_serialise_arm(arm) for arm in arms]
         for outcome_id, arms in study.outcomes.items()
     }
     for key, reason in NO_DATA_KEYS.items():
@@ -526,6 +573,7 @@ def _parse_note(data: dict[str, Any]) -> UpdateNote:
         prose=str(data["prose"]),
         prose_by=str(data["prose_by"]),
         pipeline_version=str(data["pipeline_version"]),
+        pending_human_check=_flag(data.get("pending_human_check", False)),
     )
 
 
@@ -537,7 +585,15 @@ def _serialise_note(note: UpdateNote) -> dict[str, Any]:
         "prose": note.prose,
         "prose_by": note.prose_by,
         "pipeline_version": note.pipeline_version,
+        # Written only when set, so notes from before the check read as they always did.
+        **({"pending_human_check": True} if note.pending_human_check else {}),
     }
+
+
+def _flag(value: object) -> bool:
+    if not isinstance(value, bool):
+        raise EvidenceError(f"expected true or false, got {value!r}")
+    return value
 
 
 def _optional(value: object) -> str | None:
@@ -548,3 +604,11 @@ def _one_of(value: object, allowed: tuple[str, ...], field: str) -> str:
     if value not in allowed:
         raise EvidenceError(f"{field} must be one of {allowed}, got {value!r}")
     return str(value)
+
+
+def _serialise_arm(arm: ArmCount | ArmMean) -> dict[str, Any]:
+    match arm:
+        case ArmCount():
+            return {"treatment": arm.treatment, "events": arm.events, "total": arm.total}
+        case ArmMean():
+            return {"treatment": arm.treatment, "mean": arm.mean, "sd": arm.sd, "total": arm.total}

@@ -24,7 +24,7 @@ from typing import Literal
 
 from meta_project.stats import (
     GlobalInconsistencyTest,
-    LogInterval,
+    Interval,
     NetworkFit,
     NodeSplit,
     global_inconsistency_test,
@@ -38,15 +38,15 @@ EffectFlipRule = Literal["interval-crossed-null", "direction-reversed"]
 
 @dataclass(frozen=True)
 class EffectFlip:
-    """A Treatment-vs-placebo effect whose conclusion changed. On the log scale."""
+    """A Treatment-vs-placebo effect whose conclusion changed, on the analysis scale."""
 
     outcome_id: str
     rule: EffectFlipRule
     treatment: str
     versus: str
     """Placebo: the network's reference Treatment."""
-    before: LogInterval
-    after: LogInterval
+    before: Interval
+    after: Interval
 
 
 @dataclass(frozen=True)
@@ -101,10 +101,14 @@ class UpdateReview:
 
 
 def review_update(
-    before: Mapping[str, NetworkFit], after: Mapping[str, NetworkFit]
+    before: Mapping[str, NetworkFit],
+    after: Mapping[str, NetworkFit],
+    accepted: Mapping[str, NetworkFit] | None = None,
 ) -> UpdateReview:
     """Review an update from each Outcome's fit before and after it, keyed by Outcome id.
 
+    `accepted` is each Outcome's fit with only the studies the Maintainer has already let
+    in despite the inconsistency they bring; inconsistency significant there is not new.
     An Outcome fitted for the first time has nothing to flip from, and any significant
     inconsistency in it is new.
     """
@@ -114,7 +118,8 @@ def review_update(
         old = before.get(outcome_id)
         if old is not None:
             flips.extend(_conclusion_flips(outcome_id, old, new))
-        inconsistency.extend(_new_inconsistency(outcome_id, old, new))
+        also_known = None if accepted is None else accepted.get(outcome_id)
+        inconsistency.extend(_new_inconsistency(outcome_id, old, also_known, new))
     return UpdateReview(tuple(flips), tuple(inconsistency))
 
 
@@ -133,27 +138,28 @@ def _conclusion_flips(outcome_id: str, old: NetworkFit, new: NetworkFit) -> list
     return flips
 
 
-def _vs(fit: NetworkFit, versus: str) -> dict[str, LogInterval]:
+def _vs(fit: NetworkFit, versus: str) -> dict[str, Interval]:
     """Each pooled Treatment vs `versus`, read from the league table so that it does not
     matter which Treatment the engine used as its reference."""
     return {
-        c.treatment: LogInterval(c.log_estimate, c.lower, c.upper)
+        c.treatment: Interval(c.estimate, c.lower, c.upper)
         for c in fit.league
         if c.versus == versus
     }
 
 
-def _effect_rules(before: LogInterval, after: LogInterval) -> list[EffectFlipRule]:
+def _effect_rules(before: Interval, after: Interval) -> list[EffectFlipRule]:
     rules: list[EffectFlipRule] = []
     if _side_of_null(before) != _side_of_null(after):
         rules.append("interval-crossed-null")
-    if before.log_estimate * after.log_estimate < 0:
+    if before.estimate * after.estimate < 0:
         rules.append("direction-reversed")
     return rules
 
 
-def _side_of_null(interval: LogInterval) -> Literal["above", "below", "spans"]:
-    """Where the interval lies relative to the null (log ratio 0). Touching it spans it."""
+def _side_of_null(interval: Interval) -> Literal["above", "below", "spans"]:
+    """Where the interval lies relative to no effect (0 on the analysis scale). Touching it
+    spans it."""
     if interval.lower > 0:
         return "above"
     if interval.upper < 0:
@@ -167,29 +173,42 @@ def _top_ranked(fit: NetworkFit) -> str | None:
 
 
 def _new_inconsistency(
-    outcome_id: str, old: NetworkFit | None, new: NetworkFit
+    outcome_id: str, old: NetworkFit | None, accepted: NetworkFit | None, new: NetworkFit
 ) -> list[NewInconsistency]:
+    """Significant now, and neither before the update nor in what the Maintainer accepted."""
+    known = [fit for fit in (old, accepted) if fit is not None]
     found: list[NewInconsistency] = []
-    previous = {} if old is None else {_pair(s): s.p_value for s in old.node_splits}
     for split in new.node_splits:
-        was = previous.get(_pair(split))
-        if _became_significant(split.p_value, was):
+        earlier = [_split_p_value(fit, split) for fit in known]
+        if _significant(split.p_value) and not any(_significant(p) for p in earlier):
+            was = None if old is None else _split_p_value(old, split)
             found.append(NewNodeSplitInconsistency(outcome_id, split, previous_p_value=was))
     test = global_inconsistency_test(new)
-    was_global = None if old is None or (t := global_inconsistency_test(old)) is None else t.p_value
-    if test is not None and _became_significant(test.p_value, was_global):
-        found.append(NewGlobalInconsistency(outcome_id, test, previous_p_value=was_global))
+    earlier_global = [_global_p_value(fit) for fit in known]
+    if (
+        test is not None
+        and _significant(test.p_value)
+        and not any(_significant(p) for p in earlier_global)
+    ):
+        was = None if old is None else _global_p_value(old)
+        found.append(NewGlobalInconsistency(outcome_id, test, previous_p_value=was))
     return found
+
+
+def _split_p_value(fit: NetworkFit, split: NodeSplit) -> float | None:
+    """The p-value of the same comparison's node-split in `fit`, if it has one."""
+    pair = _pair(split)
+    return next((s.p_value for s in fit.node_splits if _pair(s) == pair), None)
+
+
+def _global_p_value(fit: NetworkFit) -> float | None:
+    test = global_inconsistency_test(fit)
+    return None if test is None else test.p_value
 
 
 def _pair(split: NodeSplit) -> frozenset[str]:
     """A comparison regardless of which way round the engine names it."""
     return frozenset((split.treatment, split.versus))
-
-
-def _became_significant(p_value: float, previous_p_value: float | None) -> bool:
-    """Significant now, and not before (or not tested before)."""
-    return _significant(p_value) and not _significant(previous_p_value)
 
 
 def _significant(p_value: float | None) -> bool:
