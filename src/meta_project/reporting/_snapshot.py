@@ -11,6 +11,7 @@ import jsonschema
 
 from meta_project.evidence import (
     EligibilityDecision,
+    Escalation,
     IncludedStudy,
     LedgerEntry,
     LivingMetaAnalysisDefinition,
@@ -91,6 +92,8 @@ class AnalysedLivingMetaAnalysis:
     """Each screened record's eligibility as it now stands, where an Escalation changed it
     (`EvidenceState.decision_for`). Records not listed keep their ledger decision."""
     seed_reproduction: SeedReproduction | None = None
+    escalations: tuple[Escalation, ...] = ()
+    """Every Escalation raised, open or resolved, so an Update Note can say who decided."""
 
 
 def build_snapshot(analyses: tuple[AnalysedLivingMetaAnalysis, ...]) -> Snapshot:

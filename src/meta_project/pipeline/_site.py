@@ -60,6 +60,7 @@ def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
         screening_decisions={
             entry.record.id: state.decision_for(entry.record.id) for entry in state.screening_ledger
         },
+        escalations=state.escalations,
     )
 
 

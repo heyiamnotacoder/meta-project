@@ -19,7 +19,9 @@ def record_decisions(
     for escalation in store.load(living_meta_analysis_id).escalations:
         if not escalation.is_open or escalation.issue is None:
             continue
-        resolution = escalations.read_decision(tracker.comments(escalation.issue), today)
+        resolution = escalations.read_decision(
+            escalation, tracker.comments(escalation.issue), today
+        )
         if resolution is None:
             continue
         done = replace(escalation, resolution=resolution)
