@@ -63,6 +63,35 @@ class Outcome:
 
 
 @dataclass(frozen=True)
+class FrequentistAnalysis:
+    """Analysed like a frequentist Seed, `netmeta`-style or Stata-REML-style."""
+
+    effects: Effects
+    style: FrequentistStyle = "netmeta"
+    """`model.style` in the definition file; `netmeta` unless it says otherwise."""
+
+    @property
+    def framework(self) -> Literal["frequentist"]:
+        return "frequentist"
+
+
+@dataclass(frozen=True)
+class BayesianAnalysis:
+    """Analysed like a Bayesian Seed (`gemtc`), with a fixed random seed (ADR-0002)."""
+
+    effects: Effects
+    random_seed: int
+
+    @property
+    def framework(self) -> Literal["bayesian"]:
+        return "bayesian"
+
+
+Analysis = FrequentistAnalysis | BayesianAnalysis
+"""The statistical framework and model a Living Meta-analysis copies from its Seed."""
+
+
+@dataclass(frozen=True)
 class SearchStrategy:
     """The saved database queries of one Living Meta-analysis, one per searched source."""
 
@@ -108,8 +137,7 @@ class LivingMetaAnalysisDefinition:
     id: str
     title: str
     condition: str
-    framework: Literal["frequentist"]
-    effects: Effects
+    analysis: Analysis
     reference_treatment: str
     treatments: tuple[Treatment, ...]
     outcomes: tuple[Outcome, ...]
@@ -117,13 +145,19 @@ class LivingMetaAnalysisDefinition:
     """What a study must be to be included. Required once there is a Search Strategy."""
     search: SearchStrategy | None = None
     """None until the Living Meta-analysis is searched daily."""
-    style: FrequentistStyle = "netmeta"
-    """`model.style` in the definition file; `netmeta` unless it says otherwise."""
     purpose: Purpose = "live"
     """`benchmark` for the made-up Living Meta-analyses the Benchmark runs Dummy Studies
     through. Every other Living Meta-analysis is `live`, and refuses Dummy Studies."""
     seed: SeedMetaAnalysis | None = None
     """None for a Living Meta-analysis without a Seed (the Skeleton)."""
+
+    @property
+    def framework(self) -> Literal["frequentist", "bayesian"]:
+        return self.analysis.framework
+
+    @property
+    def effects(self) -> Effects:
+        return self.analysis.effects
 
     def treatment(self, treatment_id: str) -> Treatment:
         return next(t for t in self.treatments if t.id == treatment_id)
@@ -229,6 +263,9 @@ class ExtractionProvenance:
     pipeline_version: str
     model: str
     """The model that actually answered, as the API reported it."""
+    notes: Mapping[str, str] = field(default_factory=dict)
+    """How a design rule changed an Outcome's numbers from what the source reports, keyed
+    by Outcome id, such as the design effect and the ICC it assumed (ADR-0006)."""
 
 
 @dataclass(frozen=True)

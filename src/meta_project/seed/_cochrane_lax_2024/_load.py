@@ -303,7 +303,7 @@ def _load_outcome(
         _design_rule(design), {outcome_id: ReportedOutcome(arms=tuple(reported))}
     )
     if outcome_id in applied.unusable:
-        return set_aside(applied.unusable[outcome_id].capitalize(), "unusable-design")
+        return set_aside(applied.unusable[outcome_id].rstrip("."), "unusable-design")
     notes.extend(describe(adjustment) for adjustment in applied.adjustments.get(outcome_id, ()))
     return _Loaded(
         arms=tuple(applied.outcomes[outcome_id]),

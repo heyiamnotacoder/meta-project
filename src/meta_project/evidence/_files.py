@@ -39,7 +39,9 @@ from meta_project.evidence._types import (
     SOURCE_KINDS,
     STUDY_DESIGNS,
     STUDY_REPORTS,
+    Analysis,
     ArmCount,
+    BayesianAnalysis,
     DataSource,
     Direction,
     Effects,
@@ -47,6 +49,7 @@ from meta_project.evidence._types import (
     EvidenceState,
     EvidenceUpdate,
     ExtractionProvenance,
+    FrequentistAnalysis,
     FrequentistStyle,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
@@ -315,9 +318,7 @@ def _read_yaml(path: Path) -> dict[str, Any]:
 
 
 def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
-    framework = _one_of(data["framework"], ("frequentist",), "framework")
-    effects = _one_of(data["model"]["effects"], ("common", "random"), "model.effects")
-    style = _one_of(data["model"].get("style", "netmeta"), ("netmeta", "stata-reml"), "model.style")
+    analysis = _parse_analysis(data["framework"], data["model"])
     treatments = tuple(Treatment(id=str(t["id"]), name=str(t["name"])) for t in data["treatments"])
     outcomes = tuple(
         Outcome(
@@ -345,17 +346,34 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         id=str(data["id"]),
         title=str(data["title"]),
         condition=str(data["condition"]),
-        framework=cast(Literal["frequentist"], framework),
-        effects=cast(Effects, effects),
+        analysis=analysis,
         reference_treatment=reference,
         treatments=treatments,
         outcomes=outcomes,
         eligibility_rule=None if eligibility_rule is None else str(eligibility_rule).strip(),
         search=search,
-        style=cast(FrequentistStyle, style),
         purpose=cast(Purpose, _one_of(data.get("purpose", "live"), PURPOSES, "purpose")),
         seed=seed,
     )
+
+
+def _parse_analysis(framework: Any, model: dict[str, Any]) -> Analysis:
+    effects = cast(Effects, _one_of(model["effects"], ("common", "random"), "model.effects"))
+    match _one_of(framework, ("frequentist", "bayesian"), "framework"):
+        case "bayesian":
+            if "style" in model:
+                raise EvidenceError("model.style: only a frequentist analysis takes a style")
+            random_seed = model.get("random_seed")
+            if not isinstance(random_seed, int) or isinstance(random_seed, bool):
+                raise EvidenceError(
+                    "model.random_seed: a Bayesian analysis needs an integer random seed"
+                )
+            return BayesianAnalysis(effects=effects, random_seed=random_seed)
+        case _:
+            if "random_seed" in model:
+                raise EvidenceError("model.random_seed: only a Bayesian analysis takes one")
+            style = _one_of(model.get("style", "netmeta"), ("netmeta", "stata-reml"), "model.style")
+            return FrequentistAnalysis(effects=effects, style=cast(FrequentistStyle, style))
 
 
 def _parse_search(data: dict[str, Any]) -> SearchStrategy:
@@ -497,6 +515,7 @@ def _parse_provenance(data: dict[str, Any]) -> ExtractionProvenance:
         extracted_on=extracted_on,
         pipeline_version=str(data["pipeline_version"]),
         model=str(data["model"]),
+        notes={str(o): str(note) for o, note in (data.get("notes") or {}).items()},
     )
 
 
@@ -554,7 +573,7 @@ def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
             "extracted_on": provenance.extracted_on,
             "pipeline_version": provenance.pipeline_version,
             "model": provenance.model,
-        }
+        } | ({"notes": dict(provenance.notes)} if provenance.notes else {})
     return data
 
 
