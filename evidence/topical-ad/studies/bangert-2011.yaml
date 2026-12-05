@@ -9,14 +9,36 @@ outcomes:
   - treatment: placebo
     events: 9
     total: 32
+  clinician-signs-continuous:
+  - treatment: pimecrolimus-1pct
+    mean: 2.0
+    sd: 2.390690276886573
+    total: 34
+  - treatment: placebo
+    mean: 3.3
+    sd: 3.1112698372208096
+    total: 32
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_IGA_bin.xlsx
     rows:
     - 6
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 6
 rob2:
   iga-success:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-continuous:
     overall: high
     domains:
       randomisation: some-concerns

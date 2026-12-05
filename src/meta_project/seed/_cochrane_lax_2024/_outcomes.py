@@ -1,7 +1,7 @@
 """Where each Outcome of the topical Living Meta-analysis is in the Seed's workbooks.
 
-The Seed (Lax 2024) has nine short-term NMAs. The seven binary ones are loaded here; the
-two continuous ones (SMD) wait for continuous Outcomes in the evidence store (#31).
+The Seed (Lax 2024) has nine short-term NMAs: seven binary (odds ratios) and two
+continuous (standardised mean differences).
 """
 
 from dataclasses import dataclass
@@ -18,6 +18,22 @@ class OutcomeSource:
     """The count columns are "Intervention <count>" and "Comparator <count>"."""
     adverse_events: frozenset[str] | None = None
     """For the Local AE workbook: the "Adverse event" labels that belong to this Outcome."""
+
+    @property
+    def path(self) -> str:
+        return f"{WORKBOOKS}/{self.workbook}"
+
+
+@dataclass(frozen=True)
+class MeanSource:
+    """A continuous Outcome: the arms' means and their dispersion."""
+
+    workbook: str
+    """File name in `WORKBOOKS`."""
+    instruments: tuple[str, ...]
+    """The Seed's instruments for this Outcome, most preferred first, as the start of the
+    workbook's "Instrument" text (Lax 2024, Types of outcome measures). Any other
+    instrument comes last."""
 
     @property
     def path(self) -> str:
@@ -57,7 +73,7 @@ SKIN_THINNING = frozenset(
     }
 )
 
-OUTCOMES: dict[str, OutcomeSource] = {
+OUTCOMES: dict[str, OutcomeSource | MeanSource] = {
     "iga-success": OutcomeSource("20230724_IGA_bin.xlsx", "successes"),
     "clinician-signs-binary": OutcomeSource("20230724_Clinician_signs_bin.xlsx", "successes"),
     "patient-symptoms-binary": OutcomeSource("20230724_Patient_symptoms_bin.xlsx", "successes"),
@@ -65,4 +81,11 @@ OUTCOMES: dict[str, OutcomeSource] = {
     "pigmentation-changes": OutcomeSource("20230724_Local AE.xlsx", "events", PIGMENTATION),
     "skin-thinning": OutcomeSource("20230724_Local AE.xlsx", "events", SKIN_THINNING),
     "withdrawals-adverse-events": OutcomeSource("20230724_Withdrawals.xlsx", "withdrawals"),
+    "clinician-signs-continuous": MeanSource(
+        "20230724_Clinician_signs_cont.xlsx", ("EASI", "SCORAD", "SASSAD", "BSA")
+    ),
+    "patient-symptoms-continuous": MeanSource(
+        "20230724_Patient_symptoms_cont.xlsx",
+        ("POEM", "PP-NRS", "PO-SCORAD", "Itch", "SA-EASI", "PGA", "ADAM"),
+    ),
 }

@@ -5,3 +5,4 @@ outcomes: {}
 not_extractable:
   skin-thinning: 'Numbers could not be read: ''TCS potent (row 46)'' left out: no denominator: ''''; ''TCS
     potent (row 46)'' left out: no denominator: ''''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 51: no SD: dispersion ''not reported''.'

@@ -9,6 +9,8 @@ outcomes:
   - treatment: tcs-potent
     events: 0
     total: 30
+not_extractable:
+  patient-symptoms-continuous: 'Numbers could not be read: row 516: no SD: dispersion ''not reported''.'
 sources:
   withdrawals-adverse-events:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

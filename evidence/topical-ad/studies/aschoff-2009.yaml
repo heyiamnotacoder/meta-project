@@ -1,0 +1,7 @@
+id: aschoff-2009
+label: Aschoff 2009
+design: within-participant
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 5: not a number: ''not stated''.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 5: not a number: ''not stated''.'

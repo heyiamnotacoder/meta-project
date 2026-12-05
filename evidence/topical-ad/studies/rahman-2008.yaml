@@ -9,6 +9,24 @@ outcomes:
   - treatment: placebo
     events: 0
     total: 30
+  clinician-signs-continuous:
+  - treatment: tacrolimus-0-03pct
+    mean: 26.85
+    sd: 6.46312617856096
+    total: 30
+  - treatment: placebo
+    mean: 43.9
+    sd: 8.927877687334208
+    total: 30
+  patient-symptoms-continuous:
+  - treatment: tacrolimus-0-03pct
+    mean: 3.0
+    sd: 0.8215838362577491
+    total: 30
+  - treatment: placebo
+    mean: 5.0
+    sd: 1.2597618822618821
+    total: 30
 sources:
   application-site-reactions:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -16,8 +34,34 @@ sources:
     rows:
     - 244
     note: '''tacrolimus 0.03%'' events are 20% of 30'
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 238
+  patient-symptoms-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_cont.xlsx
+    rows:
+    - 231
 rob2:
   application-site-reactions:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: high
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-continuous:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: high
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-continuous:
     overall: high
     domains:
       randomisation: some-concerns

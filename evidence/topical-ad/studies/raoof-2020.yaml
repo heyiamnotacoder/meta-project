@@ -22,6 +22,32 @@ outcomes:
   - treatment: ruxolitinib-1-5pct
     events: 74
     total: 102
+  clinician-signs-continuous:
+  - treatment: placebo
+    mean: 6.72004
+    sd: 3.9042409725323046
+    total: 41
+  - treatment: tcs-potent
+    mean: 3.5263199999999997
+    sd: 3.822724362127094
+    total: 43
+  - treatment: ruxolitinib-1-5pct
+    mean: 2.2766426666666666
+    sd: 3.8292760831026564
+    total: 90
+  patient-symptoms-continuous:
+  - treatment: placebo
+    mean: 4.8
+    sd: 2.1587831167545795
+    total: 33
+  - treatment: tcs-potent
+    mean: 3.0
+    sd: 2.2
+    total: 33
+  - treatment: ruxolitinib-1-5pct
+    mean: 2.2052631578947373
+    sd: 2.9603232107179895
+    total: 76
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -47,6 +73,46 @@ sources:
     - 209
     note: 'latest of several timepoints used (''Baseline to week 8''); left out, not Treatments of the
       network: ruxolitinib 0.15% (row 206), ruxolitinib 0.5% (row 207); arms on one Treatment combined'
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 241
+    - 242
+    - 243
+    - 244
+    - 245
+    - 246
+    - 253
+    - 254
+    - 255
+    - 256
+    - 257
+    - 258
+    note: 'row 241: mean percentage change turned into end-of-treatment scores (correlation 0.5); row
+      247: mean percentage change turned into end-of-treatment scores (correlation 0.5); row 247 not used:
+      the same arms again; left out, not Treatments of the network: ruxolitinib 0.15% (row 243), ruxolitinib
+      0.5% (row 244); arms on one Treatment combined (means and SDs by the Cochrane Handbook formula)'
+  patient-symptoms-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_cont.xlsx
+    rows:
+    - 234
+    - 235
+    - 236
+    - 237
+    - 238
+    - 239
+    - 246
+    - 247
+    - 248
+    - 249
+    - 250
+    - 251
+    note: 'row 234: mean change turned into end-of-treatment scores (correlation 0.5); row 240: mean change
+      turned into end-of-treatment scores (correlation 0.5); row 240 not used: the same arms again; left
+      out, not Treatments of the network: ruxolitinib 0.15% (row 236), ruxolitinib 0.5% (row 237); arms
+      on one Treatment combined (means and SDs by the Cochrane Handbook formula)'
 rob2:
   iga-success:
     overall: high
@@ -58,6 +124,24 @@ rob2:
       measurement_of_the_outcome: low
       selection_of_the_reported_result: some-concerns
   clinician-signs-binary:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-continuous:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-continuous:
     overall: high
     overall_derived: true
     domains:

@@ -1,0 +1,7 @@
+id: jensen-2013
+label: Jensen 2013
+design: within-participant
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 148: statistic ''not reported'' not usable.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 135: statistic ''not reported'' not usable.'

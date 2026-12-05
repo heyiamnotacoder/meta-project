@@ -16,6 +16,24 @@ outcomes:
   - treatment: tcs-potent
     events: 3
     total: 55
+  clinician-signs-continuous:
+  - treatment: tcs-moderate
+    mean: 1.6
+    sd: 1.967739820199815
+    total: 53
+  - treatment: tcs-potent
+    mean: 1.04
+    sd: 1.6099689437998486
+    total: 53
+  patient-symptoms-continuous:
+  - treatment: tcs-moderate
+    mean: 0.59
+    sd: 0.8149846624323676
+    total: 55
+  - treatment: tcs-potent
+    mean: 0.36
+    sd: 0.6338769596696193
+    total: 55
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -29,6 +47,18 @@ sources:
     rows:
     - 532
     note: events and participants divided by the design effect 1.5 (assumed ICC 0.5)
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 520
+    note: participants divided by the design effect 1.5 (assumed ICC 0.5); means and SDs unchanged
+  patient-symptoms-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_cont.xlsx
+    rows:
+    - 490
+    note: participants divided by the design effect 1.5 (assumed ICC 0.5); means and SDs unchanged
 rob2:
   iga-success:
     overall: high
@@ -41,6 +71,26 @@ rob2:
       measurement_of_the_outcome: low
       selection_of_the_reported_result: some-concerns
   application-site-reactions:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-continuous:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-continuous:
     overall: high
     overall_derived: true
     domains:

@@ -1,0 +1,43 @@
+id: fujita-2021
+label: Fujita 2021
+design: within-participant
+outcomes:
+  clinician-signs-continuous:
+  - treatment: crisaborole-2pct
+    mean: 2.645679012345679
+    sd: 2.6181020549254774
+    total: 54
+  - treatment: placebo
+    mean: 4.625925925925926
+    sd: 2.41540790596282
+    total: 54
+sources:
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    note: 'only subgroups reported; their arms are combined; row 32: mean change turned into end-of-treatment
+      scores (correlation 0.5); row 33: mean change turned into end-of-treatment scores (correlation 0.5);
+      row 34: mean change turned into end-of-treatment scores (correlation 0.5); row 35: mean change turned
+      into end-of-treatment scores (correlation 0.5); arms on one Treatment combined (means and SDs by
+      the Cochrane Handbook formula); participants divided by the design effect 1.5 (assumed ICC 0.5);
+      means and SDs unchanged'
+rob2:
+  clinician-signs-continuous:
+    overall: some-concerns
+    overall_derived: true
+    domains:
+      randomisation: low
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low

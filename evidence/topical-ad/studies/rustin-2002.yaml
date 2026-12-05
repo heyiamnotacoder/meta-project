@@ -22,6 +22,8 @@ outcomes:
   - treatment: tacrolimus-0-1pct
     events: 38
     total: 186
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 488: not a number: ''not stated''.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

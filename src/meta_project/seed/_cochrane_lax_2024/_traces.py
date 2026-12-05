@@ -109,4 +109,71 @@ TRACES: Mapping[str, Trace] = {
             "ufenamate-5pct",
         ),
     ),
+    "clinician-signs-continuous": Trace(
+        why=(
+            "The Seed's network has 49 trials. The number of trials and participants it "
+            "prints for each Treatment against placebo is reproduced, except TCS mild (one "
+            "of its two trials) and brepocitinib 1%: Landis 2022's baseline row is labelled "
+            "a percentage change, so its percentage changes can't be put on the baseline "
+            "scale. Most point estimates are within 0.06. The largest differences (when "
+            "traced: ruxolitinib 1.5% -1.18 vs the Seed's -1.08, tapinarof 1% -0.52 vs "
+            "-0.64, roflumilast 0.15% -0.32 vs -0.42) come from trials that report changes "
+            "from baseline. The Seed's Methods give only the correlation (0.5) it used to "
+            "turn them into end-of-treatment scores, not the rest of the conversion."
+        ),
+        treatments=(
+            "an2898-1pct",
+            "azathioprine-4pct-and-tcs-potent",
+            "brepocitinib-1pct",
+            "crisaborole-2pct",
+            "delgocitinib-0-25pct",
+            "delgocitinib-0-5pct",
+            "difamilast-0-3pct",
+            "difamilast-1pct",
+            "pimecrolimus-1pct",
+            "pimecrolimus-1pct-with-tcs-potent",
+            "roflumilast-0-15pct",
+            "ruxolitinib-1-5pct",
+            "tacrolimus-0-03pct",
+            "tacrolimus-0-1pct",
+            "tapinarof-1pct",
+            "tcs-mild",
+            "tcs-moderate",
+            "tcs-potent",
+            "tcs-very-potent",
+            "tofacitinib-2pct",
+            "ur-1505-1pct",
+        ),
+    ),
+    "patient-symptoms-continuous": Trace(
+        why=(
+            "The Seed's network has 29 trials and 3,839 participants, and the number of "
+            "trials and participants it prints for every Treatment against placebo is "
+            "reproduced. Point estimates are within 0.03, except delgocitinib (when traced: "
+            "0.25% -0.71 vs the Seed's -0.21, 0.5% -0.82 vs -0.41). In the workbooks every "
+            "delgocitinib trial (Nakagawa 2019, 2020 and 2021) favours delgocitinib by 0.6 "
+            "to 0.8 SD, so the Seed's estimates imply that one of them entered its analysis "
+            "the other way round; its files don't show which. That would also add "
+            "between-trial variation, which fits our intervals being slightly narrower "
+            "than the Seed's throughout."
+        ),
+        treatments=(
+            "delgocitinib-0-25pct",
+            "delgocitinib-0-5pct",
+            "difamilast-0-3pct",
+            "difamilast-1pct",
+            "e6005-0-2pct",
+            "pimecrolimus-1pct",
+            "roflumilast-0-15pct",
+            "ruxolitinib-1-5pct",
+            "tacrolimus-0-03pct",
+            "tacrolimus-0-03pct-or-0-1pct",
+            "tacrolimus-0-1pct",
+            "tapinarof-1pct",
+            "tcs-mild",
+            "tcs-moderate",
+            "tcs-potent",
+            "tcs-very-potent",
+        ),
+    ),
 }

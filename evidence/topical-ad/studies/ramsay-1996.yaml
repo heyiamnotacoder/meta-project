@@ -7,3 +7,4 @@ not_extractable:
     ''''; ''no treatment (row 74)'' left out: no denominator: ''''.'
   withdrawals-adverse-events: 'Numbers could not be read: ''TCS mild (row 64)'' left out: no denominator:
     ''not stated''; ''no treatment (row 64)'' left out: no denominator: ''not stated''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 81: no SD: dispersion ''not given''.'

@@ -1,0 +1,6 @@
+id: d-hnhardt-2021
+label: Dähnhardt 2021
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 121: not a number: ''not reported''.'

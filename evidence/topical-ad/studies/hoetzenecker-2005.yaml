@@ -1,0 +1,6 @@
+id: hoetzenecker-2005
+label: Hoetzenecker 2005
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 411: not a number: ''not reported''.'

@@ -24,12 +24,20 @@ SUMMARY_OF_FINDINGS = {
     ),
     "skin-thinning": "local AE atrophy events/primary/SoF_primary_local_AE_atrophy.xlsx",
     "withdrawals-adverse-events": "withdrawals due to AEs/primary/SoF_primary_withdrawal.xlsx",
+    "clinician-signs-continuous": (
+        "clinician reported signs of eczema - continuous/primary/SoF_primary_clin_rep_cont.xlsx"
+    ),
+    "patient-symptoms-continuous": (
+        "patient reported symptoms of eczema - continuous/primary/SoF_primary_pt_rep_cont.xlsx"
+    ),
 }
 
 _ALIASES = ((" w ", " with "), ("PF 07038124", "PF-07038124"), ("UR 1505", "UR-1505"))
 """The results files abbreviate some node names that the workbooks spell out."""
 
-_ESTIMATE = re.compile(r"([\d.]+)\s*\(\s*([\d.]+)\s*,\s*([\d.]+)\s*\)")
+_NUMBER = r"(-?[\d.]+)"
+_ESTIMATE = re.compile(rf"{_NUMBER}\s*\(\s*{_NUMBER}\s*,\s*{_NUMBER}\s*\)")
+"""Odds ratios print as "1.55 (1.2, 2.01)"; SMDs as "-.93 (-1.56, -.3)"."""
 
 
 def published_cochrane_lax_2024(
@@ -42,8 +50,9 @@ def published_cochrane_lax_2024(
         path = f"{RESULTS}/{SUMMARY_OF_FINDINGS[outcome.id]}"
         estimates = []
         for row in read_rows(folder / path):
-            name = _canonical(row.text("Treatment"))
-            match = _ESTIMATE.fullmatch(row.text("Relative effect (95% CI)"))
+            name = _canonical(row.text("Treatment") or row.text("treatment"))
+            effect = row.text("Relative effect (95% CI)") or row.text("relative effect")
+            match = _ESTIMATE.fullmatch(effect)
             if not name or match is None:
                 continue  # "all evidence" and other summary rows
             if name not in by_name:
@@ -69,4 +78,5 @@ def _printed(values: tuple[str, ...]) -> tuple[str, str, str]:
 def _tidy(value: str) -> str:
     if len(value.partition(".")[2]) > 4:
         value = f"{float(value):.2f}"
-    return f"0{value}" if value.startswith(".") else value
+    sign, digits = ("-", value[1:]) if value.startswith("-") else ("", value)
+    return f"{sign}0{digits}" if digits.startswith(".") else value

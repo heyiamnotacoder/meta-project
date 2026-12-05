@@ -12,6 +12,19 @@ outcomes:
   - treatment: tacrolimus-0-1pct
     events: 7
     total: 8
+  clinician-signs-continuous:
+  - treatment: placebo
+    mean: 2.4
+    sd: 8.278051397748955
+    total: 9
+  - treatment: ur-1505-1pct
+    mean: 3.8000000000000003
+    sd: 6.122448979591837
+    total: 6
+  - treatment: tacrolimus-0-1pct
+    mean: 2.3
+    sd: 6.1858957413174185
+    total: 8
 not_extractable:
   patient-symptoms-binary: 'Numbers could not be read: ''placebo/vehicle (row 421)'' left out: a percentage
     without a denominator: ''36 (%)''; ''UR-1505 0.5% (row 422)'' left out: a percentage without a denominator:
@@ -30,8 +43,35 @@ sources:
     - 467
     note: 'left out, not Treatments of the network: UR-1505 0.5% (row 464), UR-1505 2% (row 466); events
       and participants divided by the design effect 1.5 (assumed ICC 0.5)'
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 523
+    - 524
+    - 525
+    - 526
+    - 527
+    - 528
+    - 529
+    - 530
+    - 531
+    - 532
+    note: 'row 523: mean change turned into end-of-treatment scores (correlation 0.5); left out, not Treatments
+      of the network: UR-1505 0.5% (row 524), UR-1505 2% (row 526); participants divided by the design
+      effect 1.5 (assumed ICC 0.5); means and SDs unchanged'
 rob2:
   iga-success:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-continuous:
     overall: high
     overall_derived: true
     domains:

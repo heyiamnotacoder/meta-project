@@ -1,0 +1,6 @@
+id: hebert-2006
+label: Hebert 2006
+design: within-participant
+outcomes: {}
+not_extractable:
+  patient-symptoms-continuous: 'Numbers could not be read: row 396: not a number: ''not stated''.'

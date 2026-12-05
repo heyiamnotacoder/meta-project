@@ -9,6 +9,9 @@ outcomes:
   - treatment: tcs-potent
     events: 16
     total: 20
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 170: no SD: dispersion ''not reported''.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 149: no SD: dispersion ''not reported''.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

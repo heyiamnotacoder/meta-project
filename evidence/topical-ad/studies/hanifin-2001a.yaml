@@ -26,6 +26,12 @@ not_extractable:
   withdrawals-adverse-events: 'Numbers could not be read: ''placebo/vehicle (row 255)'' left out: not
     a count: ''See narrative''; ''tacrolimus 0.03% (row 256)'' left out: empty; ''tacrolimus 0.1% (row
     257)'' left out: empty.'
+  clinician-signs-continuous: 'Numbers could not be read: row 319: not a number: ''unclear. 212 randomised,
+    but data for DLQI were missing data for <10% of those randomised, so it is possible that this is the
+    case for other outcomes and denominators were not stated for this outcome''.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 310: not a number: ''unclear. 212 randomised,
+    but data for DLQI were missing data for <10% of those randomised, so it is possible that this is the
+    case for other outcomes and denominators were not stated for this outcome''.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

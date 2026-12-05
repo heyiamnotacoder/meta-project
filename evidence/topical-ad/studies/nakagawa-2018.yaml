@@ -41,6 +41,23 @@ outcomes:
   - treatment: tacrolimus-0-1pct
     events: 1
     total: 30
+  clinician-signs-continuous:
+  - treatment: placebo
+    mean: 14.6
+    sd: 9.4
+    total: 31
+  - treatment: delgocitinib-0-25pct
+    mean: 10.3
+    sd: 9.5
+    total: 69
+  - treatment: delgocitinib-0-5pct
+    mean: 6.9
+    sd: 5.7
+    total: 65
+  - treatment: tacrolimus-0-1pct
+    mean: 6.6
+    sd: 8.1
+    total: 30
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -75,6 +92,17 @@ sources:
     - 155
     - 156
     note: 'left out, not Treatments of the network: delgocitinib 1% (row 154), delgocitinib 3% (row 155)'
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 189
+    - 190
+    - 191
+    - 192
+    - 193
+    - 194
+    note: 'left out, not Treatments of the network: delgocitinib 1% (row 192), delgocitinib 3% (row 193)'
 rob2:
   iga-success:
     overall: high
@@ -95,6 +123,15 @@ rob2:
       measurement_of_the_outcome: low
       selection_of_the_reported_result: some-concerns
   withdrawals-adverse-events:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-continuous:
     overall: high
     overall_derived: true
     domains:

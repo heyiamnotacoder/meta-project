@@ -16,6 +16,9 @@ outcomes:
   - treatment: tacrolimus-0-03pct
     events: 3
     total: 136
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 9: not a number: None.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 9: not a number: None.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

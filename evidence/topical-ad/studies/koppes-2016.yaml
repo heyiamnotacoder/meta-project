@@ -1,0 +1,7 @@
+id: koppes-2016
+label: Koppes 2016
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 152: not a number: ''Denominator not stated''.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 139: not a number: ''Not stated''.'

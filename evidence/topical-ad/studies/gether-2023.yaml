@@ -1,0 +1,56 @@
+id: gether-2023
+label: Gether 2023
+design: parallel
+outcomes:
+  clinician-signs-continuous:
+  - treatment: tcs-potent
+    mean: 3.1999999999999993
+    sd: 12.244897959183671
+    total: 18
+  - treatment: tacrolimus-0-1pct
+    mean: 5.099999999999998
+    sd: 12.244897959183671
+    total: 17
+  patient-symptoms-continuous:
+  - treatment: tcs-potent
+    mean: 4.800000000000001
+    sd: 6.810443483851802
+    total: 18
+  - treatment: tacrolimus-0-1pct
+    mean: 10.4
+    sd: 8.373932039234784
+    total: 17
+sources:
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 557
+    - 558
+    note: 'row 557: mean change turned into end-of-treatment scores (correlation 0.5)'
+  patient-symptoms-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_cont.xlsx
+    rows:
+    - 522
+    - 523
+    note: 'row 522: mean change turned into end-of-treatment scores (correlation 0.5)'
+rob2:
+  clinician-signs-continuous:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-continuous:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

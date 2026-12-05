@@ -1,0 +1,7 @@
+id: noren-1989
+label: Noren 1989
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 229: not a number: None.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 222: not a number: None.'

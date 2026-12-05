@@ -9,6 +9,19 @@ outcomes:
   - treatment: placebo
     events: 1
     total: 17
+  clinician-signs-continuous:
+  - treatment: an2898-1pct
+    mean: 3.5
+    sd: 3.75
+    total: 14
+  - treatment: placebo
+    mean: 3.9152173913043478
+    sd: 3.419697672881777
+    total: 31
+  - treatment: crisaborole-2pct
+    mean: 3.0
+    sd: 2.98
+    total: 17
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -16,8 +29,26 @@ sources:
     rows:
     - 470
     note: events and participants divided by the design effect 1.5 (assumed ICC 0.5)
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 534
+    - 535
+    note: arms on one Treatment combined (means and SDs by the Cochrane Handbook formula); participants
+      divided by the design effect 1.5 (assumed ICC 0.5); means and SDs unchanged
 rob2:
   iga-success:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  clinician-signs-continuous:
     overall: high
     overall_derived: true
     domains:

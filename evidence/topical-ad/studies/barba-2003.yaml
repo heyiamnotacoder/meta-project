@@ -11,3 +11,4 @@ not_extractable:
     ''46 (%)''.'
   pigmentation-changes: 'Numbers could not be read: ''pimecrolimus 1% (row 8)'' left out: a percentage
     without a denominator: ''2.7 (%)''; ''placebo/vehicle (row 8)'' left out: not a count: ''not stated''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 7: not a number: ''not stated''.'

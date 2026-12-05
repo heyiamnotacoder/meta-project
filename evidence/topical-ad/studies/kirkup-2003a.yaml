@@ -19,6 +19,7 @@ outcomes:
 not_extractable:
   skin-thinning: 'Numbers could not be read: ''TCS potent (row 45)'' left out: no denominator: ''''; ''TCS
     mild (row 45)'' left out: no denominator: ''''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 50: no SD: dispersion ''not reported''.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

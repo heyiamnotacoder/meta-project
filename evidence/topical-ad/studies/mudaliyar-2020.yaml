@@ -1,0 +1,7 @@
+id: mudaliyar-2020
+label: Mudaliyar 2020
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 186: not a number: ''not reported''.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 163: not a number: ''not reported''.'

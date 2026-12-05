@@ -12,6 +12,9 @@ outcomes:
   - treatment: placebo
     events: 11
     total: 28
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 363: not a number: ''not stated''.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 354: not a number: None.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

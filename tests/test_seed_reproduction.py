@@ -103,7 +103,7 @@ def test_a_signed_off_and_reproduced_seed_goes_live_with_its_citation_and_no_arm
     [topical] = json.loads((tmp_path / "site" / "snapshot.json").read_text())["livingMetaAnalyses"]
     assert topical["seed"]["doi"] == "10.1002/14651858.CD015064.pub2"
     assert "derived estimates" in topical["seed"]["licence"]
-    assert len(topical["seed"]["reproduction"]) == 7
+    assert len(topical["seed"]["reproduction"]) == 9
     # The licence allows derived estimates and citations only: studies are listed by
     # citation, never with their arm counts.
     assert {key for study in topical["studies"] for key in study} == {

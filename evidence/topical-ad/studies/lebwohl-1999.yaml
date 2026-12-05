@@ -23,6 +23,8 @@ outcomes:
   - treatment: tcs-moderate
     events: 0
     total: 110
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 174: no SD: dispersion ''not reported''.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

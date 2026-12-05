@@ -1,0 +1,7 @@
+id: rossi-2002
+label: Rossi 2002
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 260: not a number: ''Unclear''.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 253: not a number: ''Unclear''.'

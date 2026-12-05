@@ -1,0 +1,6 @@
+id: sanabria-silva-1991
+label: Sanabria-Silva 1991
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 283: not a number: None.'

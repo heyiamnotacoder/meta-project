@@ -1,0 +1,7 @@
+id: jensen-2009
+label: Jensen 2009
+design: within-participant
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 147: not a number: ''not stated''.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 134: not a number: ''not stated''.'

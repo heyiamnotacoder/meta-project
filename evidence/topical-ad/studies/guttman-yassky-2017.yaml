@@ -1,0 +1,6 @@
+id: guttman-yassky-2017
+label: Guttman-Yassky 2017
+design: within-participant
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 396: not a number: ''not stated''.'
