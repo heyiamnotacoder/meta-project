@@ -19,7 +19,15 @@ from meta_project.llm import (
 from meta_project.pipeline._run import run_daily_update
 from meta_project.pipeline._seed import load_seed_into, reproduce_seed
 from meta_project.pipeline._site import build_site_data
-from meta_project.retrieval import ClinicalTrialsGovResults, PubMedAbstracts, Retriever
+from meta_project.retrieval import (
+    ClinicalTrialsGovResults,
+    DoclingConverter,
+    EuropePmcArticles,
+    OpenAccessPdf,
+    PmcFullText,
+    PubMedAbstracts,
+    Retriever,
+)
 from meta_project.search import (
     ClinicalTrialsGovSource,
     EuropePmcSource,
@@ -45,8 +53,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     commands.add_parser(
         "daily-update",
         help=(
-            "Search and screen each Living Meta-analysis with a Search Strategy, then include "
-            "its eligible records as a new dated version, one Living Meta-analysis at a time."
+            "Search and screen each live Living Meta-analysis, then include its eligible "
+            "records as a new dated version, one Living Meta-analysis at a time."
         ),
     )
     seed = commands.add_parser(
@@ -106,7 +114,15 @@ def _daily_update_all(evidence_root: Path, spend_log: Path) -> bool:
         "europepmc": EuropePmcSource(),
         "clinicaltrials.gov": ClinicalTrialsGovSource(),
     }
-    retriever = Retriever([ClinicalTrialsGovResults(), PubMedAbstracts(pubmed)])
+    articles = EuropePmcArticles()
+    retriever = Retriever(
+        [
+            ClinicalTrialsGovResults(),
+            PmcFullText(articles),
+            OpenAccessPdf(articles, DoclingConverter()),
+            PubMedAbstracts(pubmed),
+        ]
+    )
     # Override the cap with LLM_MONTHLY_CAP_USD.
     cap = Decimal(os.environ.get("LLM_MONTHLY_CAP_USD") or DEFAULT_MONTHLY_CAP_USD)
     llm = SpendCappedClient(AnthropicClient(), SpendLog(spend_log), cap, _now)
@@ -120,6 +136,8 @@ def _daily_update_all(evidence_root: Path, spend_log: Path) -> bool:
         notices=pubmed,
         run_url=_run_url(),
     )
+    for living_meta_analysis_id, blockers in report.not_live.items():
+        print(f"{living_meta_analysis_id}: not live yet ({'; '.join(blockers)})")
     for living_meta_analysis_id, screened in report.screened.items():
         print(f"{living_meta_analysis_id}: {screened} new record(s) screened")
     for living_meta_analysis_id, version in report.published.items():

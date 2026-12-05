@@ -36,7 +36,12 @@
           "items": { "$ref": "#/$defs/UpdateNote" }
         },
         "version": { "$ref": "#/$defs/Version" },
-        "seed": { "$ref": "#/$defs/Seed" }
+        "seed": { "$ref": "#/$defs/Seed" },
+        "prospero": {
+          "description": "The PROSPERO registration number, once registered (spec story 73).",
+          "type": "string",
+          "pattern": "^CRD\\d{11,12}$"
+        }
       }
     },
     "Seed": {

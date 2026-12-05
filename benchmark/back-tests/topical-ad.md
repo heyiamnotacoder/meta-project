@@ -10,7 +10,7 @@
 
 ## Queries
 
-The Living Meta-analysis has no Search Strategy until go-live (#23), so the set carries `queries.pubmed`: the PubMed strategy registered with PROSPERO for this review (the Cochrane highly sensitive search for randomised trials, with the eczema terms). Once the definition has a Search Strategy, delete `queries` from the set; the back-test refuses a set that gives both.
+The back-test runs the PubMed query of the Living Meta-analysis's own Search Strategy (`evidence/topical-ad/living-meta-analysis.yaml`, added at go-live, #23): the PubMed strategy registered with PROSPERO for this review (the Cochrane highly sensitive search for randomised trials, with the eczema terms). The set gives no `queries` of its own; the back-test refuses a set that does while the definition has a Search Strategy. It searches PubMed alone (ADR-0008), so the strategy's Europe PMC and ClinicalTrials.gov queries are not run.
 
 Running the query over the window on 2026-12-05 returned 1,968 records. It retrieved every PMID in the set except Saeki 2019 (34263481, entered PubMed 2021-07-15). That study is kept: a Seed-included study the strategy does not find is a real search miss, and the back-test reports it as one.
 

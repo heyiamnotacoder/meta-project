@@ -2,6 +2,7 @@
 # None of these drugs or trials exist. It has a three-arm trial and a zero-event arm,
 # which the gemtc-style binomial model fits without any continuity correction.
 id: skeleton-bayesian
+purpose: skeleton
 title: Bayesian skeleton (made-up data)
 condition: Demonstration condition (fictional)
 framework: bayesian

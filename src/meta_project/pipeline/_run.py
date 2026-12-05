@@ -29,6 +29,9 @@ class RunReport:
     issues: tuple[IssueRef, ...]
     """What was raised for a human: the failures, then the cap stop. Empty if the run
     finished."""
+    not_live: Mapping[str, tuple[str, ...]]
+    """Each Living Meta-analysis not searched because it is not live yet, with what still
+    stands before its first daily run (ADR-0016)."""
 
 
 def run_daily_update(
@@ -41,10 +44,11 @@ def run_daily_update(
     notices: search.NoticeSource,
     run_url: str | None = None,
 ) -> RunReport:
-    """Run each Living Meta-analysis's daily run in turn, one at a time (ADR-0003):
+    """Run the daily run of each live Living Meta-analysis in turn, one at a time (ADR-0003):
     the Maintainer's decisions on Escalations, the search and screening, the retraction
     check, an issue for each new Escalation, then the inclusion of eligible records as a
-    new dated version (`daily_run`, ADR-0011).
+    new dated version (`daily_run`, ADR-0011). One that is not live yet is not touched
+    (ADR-0016).
 
     Any failure stops only that Living Meta-analysis, and the run goes on. Reaching the
     spending cap stops the whole run. Each kind of problem raises one issue: one listing
@@ -56,9 +60,14 @@ def run_daily_update(
     published: dict[str, str] = {}
     waiting: dict[str, str] = {}
     failures: dict[str, str] = {}
+    not_live: dict[str, tuple[str, ...]] = {}
     cap_stop: SpendingCapReached | None = None
     for living_meta_analysis_id in store.living_meta_analysis_ids():
         try:
+            blockers = store.load(living_meta_analysis_id).go_live_blockers
+            if blockers:
+                not_live[living_meta_analysis_id] = blockers
+                continue
             run = daily_run(
                 store, living_meta_analysis_id, today, sources, llm, issues, notices, retriever
             )
@@ -76,7 +85,7 @@ def run_daily_update(
         raised.append(issues.open(_failure_issue(today, failures, run_url)))
     if cap_stop is not None:
         raised.append(issues.open(_cap_issue(cap_stop, run_url)))
-    return RunReport(screened, published, waiting, failures, tuple(raised))
+    return RunReport(screened, published, waiting, failures, tuple(raised), not_live)
 
 
 def _cap_issue(stop: SpendingCapReached, run_url: str | None) -> Issue:

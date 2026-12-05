@@ -1,23 +1,14 @@
 """ClinicalTrials.gov posted results, over the API v2 (public domain data)."""
 
 import json
-import time
-import urllib.error
-import urllib.request
-from collections.abc import Callable, Mapping
+from collections.abc import Mapping
 from typing import Any
 
 from meta_project.evidence import ScreenedRecord
+from meta_project.retrieval._http import Fetch, RetrievalError, http_get
 from meta_project.retrieval._types import SourceText
 
 API = "https://clinicaltrials.gov/api/v2/studies"
-
-Fetch = Callable[[str], bytes | None]
-"""GET `url` and return the body, or None when the server has no such study (HTTP 404)."""
-
-
-class RetrievalError(RuntimeError):
-    """A source failed or answered with something we cannot read."""
 
 
 class ClinicalTrialsGovResults:
@@ -25,7 +16,7 @@ class ClinicalTrialsGovResults:
     because they give arm-level counts directly."""
 
     def __init__(self, fetch: Fetch | None = None) -> None:
-        self._fetch = fetch or _http_get
+        self._fetch = fetch or http_get
 
     def find(self, record: ScreenedRecord) -> SourceText | None:
         for nct in record.registry_ids:
@@ -68,22 +59,3 @@ def render_results(nct: str, study: Mapping[str, Any]) -> str:
             + json.dumps(groups, ensure_ascii=False),
         ]
     )
-
-
-def _http_get(url: str, attempts: int = 4) -> bytes | None:
-    request = urllib.request.Request(url, headers={"Accept": "application/json"})
-    for attempt in range(attempts):
-        try:
-            with urllib.request.urlopen(request, timeout=60) as response:
-                body: bytes = response.read()
-                return body
-        except urllib.error.HTTPError as error:
-            if error.code == 404:
-                return None
-            if error.code not in (429, 500, 502, 503, 504) or attempt == attempts - 1:
-                raise RetrievalError(f"{url} answered HTTP {error.code}") from error
-        except urllib.error.URLError as error:
-            if attempt == attempts - 1:
-                raise RetrievalError(f"{url} unreachable: {error.reason}") from error
-        time.sleep(2**attempt)
-    raise AssertionError("unreachable")
