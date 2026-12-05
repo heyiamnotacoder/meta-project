@@ -167,7 +167,7 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
                     "paired_estimate",
                     "cluster_adjusted_estimate",
                     "rob2",
-                    *(_SCORE if kind == "continuous" else {}),
+                    *(_SCORE_FIELDS if kind == "continuous" else ()),
                 ],
                 "additionalProperties": False,
             }
@@ -277,6 +277,7 @@ _SCORE = {
     "score_differs": {"type": "boolean"},
 }
 """What a continuous Outcome's numbers are, and whether its definition asks for the other."""
+_SCORE_FIELDS = tuple(_SCORE)
 _NUMBER_OR_NULL = {"anyOf": [{"type": "number"}, {"type": "null"}]}
 _LEVEL = {"type": "string", "enum": list(ROB2_LEVELS)}
 _DOMAIN = {

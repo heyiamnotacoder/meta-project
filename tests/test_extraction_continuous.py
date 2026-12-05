@@ -380,3 +380,34 @@ def test_an_smd_outcome_never_mixes_score_types_so_the_maintainer_decides(
     assert mismatch.reported_as == "change-from-baseline scores"
     assert "Cochrane Handbook 10.5.2" in mismatch.why
     assert [a.total for a in mismatch.arms] == [50, 50]
+
+
+def test_an_smd_outcome_of_the_other_score_type_is_never_lost(store: EvidenceStore) -> None:
+    # A crossover's first-period data still reaches the Maintainer ...
+    crossover = _outcome(
+        "qol",
+        [_mean_arm("vehicle", 6.0, 40, sd=2.0), _mean_arm("cream", 4.0, 40, sd=2.0)],
+        score="follow_up",
+        score_differs=True,
+    )
+    crossover["first_period_arms"] = [
+        _mean_arm("vehicle", 6.2, 20, sd=2.0),
+        _mean_arm("cream", 4.1, 20, sd=2.0),
+    ]
+    extraction = _extract(
+        store, [crossover], design={"kind": "crossover", "mean_cluster_size": None, "icc": None}
+    )
+    [mismatch] = extraction.mismatches
+    assert [a.total for a in mismatch.arms] == [20, 20]
+    assert mismatch.note == "First-period data used."
+
+    # ... and numbers that can't be used are listed as such, like any other Outcome's.
+    unusable = _outcome(
+        "qol",
+        [_mean_arm("vehicle", 6.0, 40), _mean_arm("cream", 4.0, 40, sd=2.0)],
+        score="follow_up",
+        score_differs=True,
+    )
+    extraction = _extract(store, [unusable])
+    assert extraction.mismatches == ()
+    assert extraction.study.reported_without_data["qol"].reason == "data-not-extractable"
