@@ -4,17 +4,19 @@ prompt set: bump `PROMPT_SET` so every Included Study still names what extracted
 from typing import Any
 
 from meta_project.evidence import (
+    OUTCOME_KINDS,
     ROB2_LEVELS,
     ROB2_PARALLEL_DOMAINS,
     STUDY_DESIGNS,
     LivingMetaAnalysisDefinition,
     Outcome,
+    OutcomeKind,
     ScreenedRecord,
 )
 from meta_project.llm import Effort
 from meta_project.retrieval import SourceText
 
-PROMPT_SET = "extraction-6"
+PROMPT_SET = "extraction-7"
 EFFORT: Effort = "high"
 NOT_IN_NETWORK = "not_in_network"
 NEW_TREATMENT = "new_treatment"
@@ -30,20 +32,35 @@ Eligibility rule of the meta-analysis:
 The network's Treatments (id: definition):
 {treatments}
 
-The Outcomes (id: definition). Each is binary: for each arm, `events` is the number of \
-participants with the outcome and `total` the number of participants analysed in that arm:
+The Outcomes (id: definition (kind)). For each arm of a binary Outcome, `events` is the \
+number of participants with the outcome and `total` the number of participants analysed \
+in that arm. For each arm of a continuous Outcome, `mean` is the arm's mean score, \
+`total` the number of participants analysed in that arm, and one of `sd`, `se` or \
+`ci_lower` with `ci_upper` gives the spread of its scores, as described below:
 {outcomes}
 
 Rules:
-- Report an Outcome only when the source gives, for at least two arms, both the number \
-of participants with the outcome and the number analysed (or a percentage and a \
+- Report a binary Outcome only when the source gives, for at least two arms, both the \
+number of participants with the outcome and the number analysed (or a percentage and a \
 denominator you can turn into a count: round to the nearest whole participant).
+- Report a continuous Outcome only when the source gives, for at least two arms, the \
+mean, the number analysed and one measure of spread for that arm: the standard \
+deviation (sd), the standard error of the arm's mean (se), or the 95% confidence \
+interval of the arm's mean (ci_lower and ci_upper). Copy the measure the source gives, \
+exactly as given, and set the other measures to null; never compute one from another. \
+A spread of the difference between arms is not a spread of an arm. A median, a range \
+or an interquartile range is not a mean or a spread.
+- A continuous Outcome is either the score at the timepoint or the change from baseline \
+to it, as its definition says, on the scale it names (MD) or on any scale that measures it (SMD). \
+When the source gives only the other one of these, a scale other than the one an MD \
+Outcome names, or a scale on which a higher score means the opposite of what it means \
+for the Outcome, its numbers are a mismatch (see outcome_mismatches below).
 - An Outcome the source reports without those numbers (for example only a p-value, a \
 total across arms, or "no difference") goes in reported_without_numbers, with one \
 sentence saying what the source gives instead. Leave out Outcomes the source doesn't \
 report at all. The exception is an Outcome for which a crossover trial gives only a \
 paired estimate or a cluster trial only a cluster-adjusted estimate: it goes in \
-outcomes, with the counts it has (possibly none) and paired_estimate or \
+outcomes, with the arm data it has (possibly none) and paired_estimate or \
 cluster_adjusted_estimate set.
 - Use the primary timepoint of the Outcome as the trial defines it, and the analysis of \
 all randomised participants when the source gives more than one.
@@ -75,7 +92,7 @@ the source states it; otherwise null. For other designs, both are null.
 the first period's data when the source reports it separately (otherwise null). Set \
 paired_estimate when the source reports a within-participant (paired) effect estimate \
 for the Outcome. For other designs, first_period_arms is null and paired_estimate false.
-- For a cluster trial, `arms` holds the counts as reported. Set cluster_adjusted_estimate \
+- For a cluster trial, `arms` holds the arm data as reported. Set cluster_adjusted_estimate \
 when the source reports an effect estimate for the Outcome adjusted for clustering; \
 otherwise, and for other designs, false.
 - study_label is the trial's acronym or name, as the source gives it, or "First author \
@@ -93,10 +110,18 @@ in the result, and "some-concerns" otherwise. Give the overall judgement's suppo
 which domains decide it."""
 
 
-def extracted_outcomes(definition: LivingMetaAnalysisDefinition) -> tuple[Outcome, ...]:
-    """The Outcomes extraction asks for: the binary ones. Continuous Outcomes are not
-    extracted yet (#48), so a new study enters them only once added by hand."""
-    return tuple(o for o in definition.outcomes if o.kind == "binary")
+def _outcome_line(outcome: Outcome) -> str:
+    if outcome.kind == "binary":
+        return f"- {outcome.id}: {outcome.name} (binary)"
+    scale = (
+        "on the one scale it names"
+        if outcome.effect_measure == "MD"
+        else "on any scale that measures it"
+    )
+    return (
+        f"- {outcome.id}: {outcome.name} (continuous, {outcome.effect_measure}: {scale}; "
+        f"a {outcome.better} score is better)"
+    )
 
 
 def system(definition: LivingMetaAnalysisDefinition) -> str:
@@ -104,78 +129,69 @@ def system(definition: LivingMetaAnalysisDefinition) -> str:
         title=definition.title,
         eligibility_rule=definition.eligibility_rule or "Any drug in the list below.",
         treatments="\n".join(f"- {t.id}: {t.name}" for t in definition.treatments),
-        outcomes="\n".join(f"- {o.id}: {o.name}" for o in extracted_outcomes(definition)),
+        outcomes="\n".join(_outcome_line(o) for o in definition.outcomes),
         not_in_network=NOT_IN_NETWORK,
         new_treatment=NEW_TREATMENT,
     )
 
 
 def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
-    arm = {
-        "type": "object",
-        "properties": {
-            "arm": {"type": "string"},
-            "treatment": {
-                "type": "string",
-                "enum": [*(t.id for t in definition.treatments), NEW_TREATMENT, NOT_IN_NETWORK],
-            },
-            "new_treatment_name": {"type": "string"},
-            "events": {"type": "integer"},
-            "total": {"type": "integer"},
-        },
-        "required": ["arm", "treatment", "new_treatment_name", "events", "total"],
-        "additionalProperties": False,
+    """The answer's shape. Each Outcome's arms take the form of its kind: an item of
+    `outcomes` or `outcome_mismatches` names a binary Outcome with counts, or a continuous
+    one with means (`anyOf`, when the definition has both kinds)."""
+    ids: dict[OutcomeKind, list[str]] = {
+        kind: [o.id for o in definition.outcomes if o.kind == kind] for kind in OUTCOME_KINDS
     }
-    arms = {"type": "array", "items": arm}
-    level = {"type": "string", "enum": list(ROB2_LEVELS)}
-    domain = {
-        "type": "object",
-        "properties": {"level": level, "support": {"type": "string"}},
-        "required": ["level", "support"],
-        "additionalProperties": False,
-    }
-    rob2 = {
-        "type": "object",
-        "properties": {
-            "domains": {
+    arms = {kind: {"type": "array", "items": _arm(definition, kind)} for kind in OUTCOME_KINDS}
+    outcome = _one_per_kind(
+        {
+            kind: {
                 "type": "object",
-                "properties": dict.fromkeys(ROB2_PARALLEL_DOMAINS, domain),
-                "required": list(ROB2_PARALLEL_DOMAINS),
+                "properties": {
+                    "outcome": {"type": "string", "enum": ids[kind]},
+                    "arms": arms[kind],
+                    "first_period_arms": {"anyOf": [arms[kind], {"type": "null"}]},
+                    "paired_estimate": {"type": "boolean"},
+                    "cluster_adjusted_estimate": {"type": "boolean"},
+                    "rob2": _ROB2,
+                },
+                "required": [
+                    "outcome",
+                    "arms",
+                    "first_period_arms",
+                    "paired_estimate",
+                    "cluster_adjusted_estimate",
+                    "rob2",
+                ],
                 "additionalProperties": False,
-            },
-            "overall": level,
-            "overall_support": {"type": "string"},
-        },
-        "required": ["domains", "overall", "overall_support"],
-        "additionalProperties": False,
-    }
-    outcome = {
-        "type": "object",
-        "properties": {
-            "outcome": {"type": "string", "enum": [o.id for o in extracted_outcomes(definition)]},
-            "arms": arms,
-            "first_period_arms": {"anyOf": [arms, {"type": "null"}]},
-            "paired_estimate": {"type": "boolean"},
-            "cluster_adjusted_estimate": {"type": "boolean"},
-            "rob2": rob2,
-        },
-        "required": [
-            "outcome",
-            "arms",
-            "first_period_arms",
-            "paired_estimate",
-            "cluster_adjusted_estimate",
-            "rob2",
-        ],
-        "additionalProperties": False,
-    }
-    number_or_null = {"anyOf": [{"type": "number"}, {"type": "null"}]}
+            }
+            for kind in OUTCOME_KINDS
+            if ids[kind]
+        }
+    )
+    mismatch = _one_per_kind(
+        {
+            kind: {
+                "type": "object",
+                "properties": {
+                    "outcome": {"type": "string", "enum": ids[kind]},
+                    "reported_as": {"type": "string"},
+                    "why": {"type": "string"},
+                    "arms": arms[kind],
+                },
+                "required": ["outcome", "reported_as", "why", "arms"],
+                "additionalProperties": False,
+            }
+            for kind in OUTCOME_KINDS
+            if ids[kind]
+        }
+    )
     design = {
         "type": "object",
         "properties": {
             "kind": {"type": "string", "enum": list(STUDY_DESIGNS)},
-            "mean_cluster_size": number_or_null,
-            "icc": number_or_null,
+            "mean_cluster_size": _NUMBER_OR_NULL,
+            "icc": _NUMBER_OR_NULL,
         },
         "required": ["kind", "mean_cluster_size", "icc"],
         "additionalProperties": False,
@@ -183,21 +199,10 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
     without_numbers = {
         "type": "object",
         "properties": {
-            "outcome": {"type": "string", "enum": [o.id for o in extracted_outcomes(definition)]},
+            "outcome": {"type": "string", "enum": [o.id for o in definition.outcomes]},
             "why": {"type": "string"},
         },
         "required": ["outcome", "why"],
-        "additionalProperties": False,
-    }
-    mismatch = {
-        "type": "object",
-        "properties": {
-            "outcome": {"type": "string", "enum": [o.id for o in extracted_outcomes(definition)]},
-            "reported_as": {"type": "string"},
-            "why": {"type": "string"},
-            "arms": {"type": "array", "items": arm},
-        },
-        "required": ["outcome", "reported_as", "why", "arms"],
         "additionalProperties": False,
     }
     return {
@@ -220,6 +225,70 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
         ],
         "additionalProperties": False,
     }
+
+
+def _arm(definition: LivingMetaAnalysisDefinition, kind: OutcomeKind) -> dict[str, Any]:
+    data: dict[str, Any] = (
+        {"events": {"type": "integer"}}
+        if kind == "binary"
+        else {
+            "mean": {"type": "number"},
+            "sd": _NUMBER_OR_NULL,
+            "se": _NUMBER_OR_NULL,
+            "ci_lower": _NUMBER_OR_NULL,
+            "ci_upper": _NUMBER_OR_NULL,
+        }
+    )
+    properties = {
+        "arm": {"type": "string"},
+        "treatment": {
+            "type": "string",
+            "enum": [*(t.id for t in definition.treatments), NEW_TREATMENT, NOT_IN_NETWORK],
+        },
+        "new_treatment_name": {"type": "string"},
+        **data,
+        "total": {"type": "integer"},
+    }
+    return {
+        "type": "object",
+        "properties": properties,
+        "required": list(properties),
+        "additionalProperties": False,
+    }
+
+
+def _one_per_kind(schemas: dict[OutcomeKind, dict[str, Any]]) -> dict[str, Any]:
+    """One schema per kind of Outcome the definition has: the schema itself when it has
+    one kind, else any of them."""
+    if len(schemas) == 1:
+        [only] = schemas.values()
+        return only
+    return {"anyOf": list(schemas.values())}
+
+
+_NUMBER_OR_NULL = {"anyOf": [{"type": "number"}, {"type": "null"}]}
+_LEVEL = {"type": "string", "enum": list(ROB2_LEVELS)}
+_DOMAIN = {
+    "type": "object",
+    "properties": {"level": _LEVEL, "support": {"type": "string"}},
+    "required": ["level", "support"],
+    "additionalProperties": False,
+}
+_ROB2 = {
+    "type": "object",
+    "properties": {
+        "domains": {
+            "type": "object",
+            "properties": dict.fromkeys(ROB2_PARALLEL_DOMAINS, _DOMAIN),
+            "required": list(ROB2_PARALLEL_DOMAINS),
+            "additionalProperties": False,
+        },
+        "overall": _LEVEL,
+        "overall_support": {"type": "string"},
+    },
+    "required": ["domains", "overall", "overall_support"],
+    "additionalProperties": False,
+}
 
 
 def describe(record: ScreenedRecord, source: SourceText) -> str:
