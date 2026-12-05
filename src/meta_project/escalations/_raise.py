@@ -4,6 +4,8 @@ from collections.abc import Iterable, Sequence
 from datetime import date
 
 from meta_project.evidence import (
+    ArmCount,
+    ArmMean,
     Escalation,
     EscalationTrigger,
     EvidenceState,
@@ -117,20 +119,24 @@ def from_extraction(
     """An Outcome definition mismatch: extraction found data that the source may define
     differently from the Outcome it is closest to. Raised once per record, so a record
     the Maintainer has decided on goes ahead with their decision instead. One Outcome's
-    data may be mapped to any other Outcome `study` reports nothing for as defined."""
+    data may be mapped to any other Outcome of its kind that `study` reports nothing for
+    as defined."""
     if not mismatches:
         return ()
     definition = state.definition
     # Not its own Outcome either: `/include` already puts it there.
     reported = {*study.outcomes, *study.reported_without_data, *(m.outcome for m in mismatches)}
+    kinds = {o.id: o.kind for o in definition.outcomes}
     targets = tuple(
-        o.id for o in definition.outcomes if o.id not in reported and len(mismatches) == 1
+        o.id
+        for o in definition.outcomes
+        if o.id not in reported and len(mismatches) == 1 and o.kind == kinds[mismatches[0].outcome]
     )
     names = {t.id: t.name for t in definition.treatments}
     outcomes = {o.id: o.name for o in definition.outcomes}
     seen = " ".join(
         f"{outcomes[m.outcome]} (`{m.outcome}`): the source reports {m.reported_as}. {m.why} "
-        f"Arms: {', '.join(f'{names[a.treatment]} {a.events}/{a.total}' for a in m.arms)}."
+        f"Arms: {', '.join(_arm_text(names[a.treatment], a) for a in m.arms)}."
         for m in mismatches
     )
     raised = Escalation(
@@ -143,6 +149,12 @@ def from_extraction(
         map_targets=targets,
     )
     return _new([raised], state)
+
+
+def _arm_text(name: str, arm: ArmCount | ArmMean) -> str:
+    if isinstance(arm, ArmCount):
+        return f"{name} {arm.events}/{arm.total}"
+    return f"{name} mean {arm.mean:g} (SD {arm.sd:g}, n {arm.total})"
 
 
 def from_inconsistency(

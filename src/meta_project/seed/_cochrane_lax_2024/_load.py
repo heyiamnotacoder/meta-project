@@ -41,6 +41,7 @@ from typing import Literal
 
 from meta_project.evidence import (
     ArmCount,
+    ArmData,
     DataSource,
     EvidenceError,
     IncludedStudy,
@@ -310,10 +311,18 @@ def _load_outcome(
         return set_aside(applied.unusable[outcome_id].rstrip("."), "unusable-design")
     notes.extend(describe(adjustment) for adjustment in applied.adjustments.get(outcome_id, ()))
     return _Loaded(
-        arms=tuple(applied.outcomes[outcome_id]),
+        arms=_counts(applied.outcomes[outcome_id]),
         source=DataSource(data_source.file, data_source.rows, "; ".join(notes) or None),
         rob2=_rob2(chosen[0].head),
     )
+
+
+def _counts(arms: ArmData) -> tuple[ArmCount, ...]:
+    """The Seed's arms are counts, so the design rules give counts back."""
+    counts = tuple(a for a in arms if isinstance(a, ArmCount))
+    if len(counts) != len(arms):
+        raise AssertionError("the design rules turned the Seed's counts into means")
+    return counts
 
 
 def _node(arm: ReportedArm) -> str:

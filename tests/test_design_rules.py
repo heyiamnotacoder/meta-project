@@ -1,9 +1,11 @@
 """The design rules (#16, ADR-0006): what one study's reported arms become before they
 enter the evidence store."""
 
+import statistics
+
 import pytest
 
-from meta_project.evidence import ArmCount
+from meta_project.evidence import ArmCount, ArmData, ArmMean
 from meta_project.extraction import (
     DEFAULT_ICC,
     ArmsOutsideNetwork,
@@ -14,9 +16,11 @@ from meta_project.extraction import (
     FirstPeriodData,
     ParallelDesign,
     ReportedArm,
+    ReportedMeanArm,
     ReportedOutcome,
     WithinParticipantDesign,
     apply_design_rules,
+    describe,
 )
 
 
@@ -24,7 +28,7 @@ def arm(label: str, treatment: str | None, events: int, total: int) -> ReportedA
     return ReportedArm(label=label, treatment=treatment, events=events, total=total)
 
 
-def participants(arms: tuple[ArmCount, ...]) -> int:
+def participants(arms: ArmData) -> int:
     return sum(a.total for a in arms)
 
 
@@ -210,3 +214,115 @@ def test_within_participant_trial_is_shrunk_by_the_design_effect_of_a_pair() -> 
     assert applied.adjustments["signs"] == (
         DesignEffect(value=1.5, mean_cluster_size=2, icc=0.5, icc_reported=False),
     )
+
+
+# Continuous Outcomes (#48): the same rules on mean, SD and n per arm.
+
+
+def mean_arm(label: str, treatment: str | None, scores: list[float]) -> ReportedMeanArm:
+    """An arm summarised from its participants' scores, so a rule can be checked against
+    the summary of the scores it stands for."""
+    return ReportedMeanArm(
+        label=label,
+        treatment=treatment,
+        mean=statistics.mean(scores),
+        sd=statistics.stdev(scores),
+        total=len(scores),
+    )
+
+
+LOW = [1.0, 2.0, 4.0, 7.0]
+MID = [3.0, 5.0, 6.0, 9.0, 12.0]
+HIGH = [10.0, 14.0, 15.0]
+
+
+def test_continuous_arms_on_one_treatment_combine_into_the_summary_of_all_their_scores() -> None:
+    # Cochrane Handbook 6.5.2.10, applied in turn to three doses the network pools.
+    reported = (
+        mean_arm("drug 10 mg", "a", LOW),
+        mean_arm("placebo", "pbo", [2.0, 3.0, 5.0]),
+        mean_arm("drug 20 mg", "a", MID),
+        mean_arm("drug 40 mg", "a", HIGH),
+    )
+
+    applied = apply_design_rules(ParallelDesign(), {"itch": ReportedOutcome(arms=reported)})
+
+    drug, placebo = applied.outcomes["itch"]
+    assert isinstance(drug, ArmMean) and isinstance(placebo, ArmMean)
+    everyone = LOW + MID + HIGH
+    assert (drug.treatment, drug.total) == ("a", len(everyone))
+    assert drug.mean == pytest.approx(statistics.mean(everyone))
+    assert drug.sd == pytest.approx(statistics.stdev(everyone))
+    assert placebo == ArmMean("pbo", statistics.mean([2.0, 3.0, 5.0]), 1.5275252316519468, 3)
+    (combined,) = applied.adjustments["itch"]
+    assert describe(combined) == (
+        "arms on one Treatment combined (means and SDs by the Cochrane Handbook formula)"
+    )
+
+
+def test_a_cluster_trials_continuous_arms_divide_participants_and_keep_means_and_sds() -> None:
+    # Design effect 1 + 20 * 0.05 = 2; 201 / 2 = 100.5 rounds up.
+    reported = (
+        ReportedMeanArm("drug", "a", mean=-4.5, sd=3.2, total=201),
+        ReportedMeanArm("placebo", "pbo", mean=-1.25, sd=2.9, total=180),
+    )
+
+    applied = apply_design_rules(
+        ClusterDesign(mean_cluster_size=21, icc=None), {"itch": ReportedOutcome(arms=reported)}
+    )
+
+    assert applied.outcomes == {
+        "itch": (ArmMean("a", -4.5, 3.2, 101), ArmMean("pbo", -1.25, 2.9, 90))
+    }
+    (effect,) = applied.adjustments["itch"]
+    assert describe(effect) == (
+        "participants divided by the design effect 2 (assumed ICC 0.05); means and SDs unchanged"
+    )
+
+
+def test_a_design_effect_that_leaves_one_participant_makes_a_continuous_outcome_unusable() -> None:
+    # An SD needs two participants: 5 / 2.5 = 2 is kept, 3 / 2.5 = 1.2 is not.
+    applied = apply_design_rules(
+        ClusterDesign(mean_cluster_size=4, icc=0.5),  # design effect 2.5
+        {
+            "kept": ReportedOutcome(
+                arms=(ReportedMeanArm("d", "a", 1, 1, 5), ReportedMeanArm("p", "pbo", 2, 1, 5))
+            ),
+            "lost": ReportedOutcome(
+                arms=(ReportedMeanArm("d", "a", 1, 1, 5), ReportedMeanArm("p", "pbo", 2, 1, 3))
+            ),
+        },
+    )
+
+    assert set(applied.outcomes) == {"kept"}
+    assert "fewer than two participants" in applied.unusable["lost"]
+
+
+def test_a_crossover_trials_continuous_outcome_uses_first_period_means() -> None:
+    first = (mean_arm("drug", "a", LOW), mean_arm("placebo", "pbo", MID))
+    applied = apply_design_rules(
+        CrossoverDesign(),
+        {
+            "itch": ReportedOutcome(
+                arms=(mean_arm("drug", "a", LOW + MID), mean_arm("placebo", "pbo", LOW + MID)),
+                first_period_arms=first,
+            )
+        },
+    )
+
+    assert [(a.treatment, a.total) for a in applied.outcomes["itch"]] == [("a", 4), ("pbo", 5)]
+
+
+@pytest.mark.parametrize(
+    ("sd", "total"), [(0.0, 10), (-1.0, 10), (float("nan"), 10), (1.0, 1), (1.0, 0)]
+)
+def test_a_continuous_arm_needs_a_positive_sd_and_two_participants(sd: float, total: int) -> None:
+    with pytest.raises(ValueError, match="arm 'drug'"):
+        ReportedMeanArm("drug", "a", mean=1.0, sd=sd, total=total)
+
+
+def test_one_outcomes_arms_are_all_counts_or_all_means() -> None:
+    with pytest.raises(ValueError, match="one kind"):
+        ReportedOutcome(
+            arms=(arm("drug", "a", 3, 10), ReportedMeanArm("pbo", "pbo", 1, 1, 10)),  # type: ignore[arg-type]
+        )

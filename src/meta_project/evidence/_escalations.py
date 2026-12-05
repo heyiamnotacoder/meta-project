@@ -14,6 +14,8 @@ from meta_project.evidence._types import (
     ESCALATION_TRIGGERS,
     HUMAN_DECISIONS,
     ArmCount,
+    ArmData,
+    ArmMean,
     Escalation,
     EscalationTrigger,
     EvidenceError,
@@ -75,9 +77,7 @@ def _serialise(escalation: Escalation) -> dict[str, Any]:
                 "outcome": m.outcome,
                 "reported_as": m.reported_as,
                 "why": m.why,
-                "arms": [
-                    {"treatment": a.treatment, "events": a.events, "total": a.total} for a in m.arms
-                ],
+                "arms": [_serialise_arm(a) for a in m.arms],
             }
             for m in escalation.mismatches
         ]
@@ -129,10 +129,26 @@ def _mismatch(data: dict[str, Any]) -> OutcomeMismatch:
         outcome=str(data["outcome"]),
         reported_as=str(data["reported_as"]),
         why=str(data["why"]),
-        arms=tuple(
-            ArmCount(treatment=str(a["treatment"]), events=int(a["events"]), total=int(a["total"]))
-            for a in data["arms"]
-        ),
+        arms=_parse_arms(data["arms"]),
+    )
+
+
+def _serialise_arm(arm: ArmCount | ArmMean) -> dict[str, Any]:
+    if isinstance(arm, ArmCount):
+        return {"treatment": arm.treatment, "events": arm.events, "total": arm.total}
+    return {"treatment": arm.treatment, "mean": arm.mean, "sd": arm.sd, "total": arm.total}
+
+
+def _parse_arms(arms: list[dict[str, Any]]) -> ArmData:
+    """Counts, or means for a continuous Outcome's mismatch (#48)."""
+    if any("mean" in a for a in arms):
+        return tuple(
+            ArmMean(str(a["treatment"]), float(a["mean"]), float(a["sd"]), int(a["total"]))
+            for a in arms
+        )
+    return tuple(
+        ArmCount(treatment=str(a["treatment"]), events=int(a["events"]), total=int(a["total"]))
+        for a in arms
     )
 
 

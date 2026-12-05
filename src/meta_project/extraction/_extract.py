@@ -1,6 +1,7 @@
 """One eligible record's source text -> one Included Study, with its provenance, and a new
 Treatment for each eligible drug not yet in the network. The design rules (ADR-0006) turn
-the arms the study reports into the arms it is analysed with."""
+the arms the study reports into the arms it is analysed with: counts for a binary Outcome,
+means and SDs for a continuous one (ADR-0016)."""
 
 import re
 from collections.abc import Collection, Mapping, Sequence
@@ -12,10 +13,11 @@ from meta_project.evidence import (
     ROB2_LEVELS,
     ROB2_PARALLEL_DOMAINS,
     STUDY_DESIGNS,
-    ArmCount,
+    ArmData,
     ExtractionProvenance,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
+    OutcomeKind,
     OutcomeMismatch,
     ReportedWithoutData,
     RoB2Judgement,
@@ -28,16 +30,21 @@ from meta_project.evidence import StudyDesign as DesignKind
 from meta_project.extraction import _prompts
 from meta_project.extraction._design_rules import (
     DEFAULT_WITHIN_PARTICIPANT_ICC,
+    Adjustment,
     ClusterDesign,
     CrossoverDesign,
+    FirstPeriodData,
     ParallelDesign,
     ReportedArm,
+    ReportedArms,
+    ReportedMeanArm,
     ReportedOutcome,
     StudyDesign,
     WithinParticipantDesign,
     apply_design_rules,
     describe,
 )
+from meta_project.extraction._spread import ReportedSpread, SdSource, describe_derived, sd_from
 from meta_project.llm import LlmClient, LlmError, LlmRequest
 from meta_project.retrieval import SourceText
 
@@ -79,14 +86,16 @@ def extract(
 ) -> Extraction:
     """Extract `record`'s arm-level data from `source`, then apply the design rules.
 
-    The study enters only the Outcomes with at least two analysable arms; one its design
-    makes unusable is recorded as reported without data, with the reason. Outcomes the source
-    reports without usable numbers are recorded as "reported, data not extractable". An
-    arm on an eligible drug new to the network gets a new Treatment, named by the model at
-    the network's level of detail; one whose name matches a Treatment already there maps
-    to it. Data the model flags as defined differently from its Outcome is kept apart, on
-    the Network's own Treatments only. Raises `LlmError` when the model declines or gives
-    no usable answer, so nothing is included from it.
+    Binary Outcomes get counts and continuous ones means, SDs and participants per arm; an
+    SD the source gives only as a standard error or 95% CI is derived, and said so in the
+    study's provenance. The study enters only the Outcomes with at least two analysable
+    arms; one its design makes unusable is recorded as reported without data, with the
+    reason. Outcomes the source reports without usable numbers are recorded as "reported,
+    data not extractable". An arm on an eligible drug new to the network gets a new
+    Treatment, named by the model at the network's level of detail; one whose name matches a
+    Treatment already there maps to it. Data the model flags as defined differently from its
+    Outcome is kept apart, on the Network's own Treatments only. Raises `LlmError` when the
+    model declines or gives no usable answer, so nothing is included from it.
     """
     version = PIPELINE_VERSION
     reply = llm.complete_json(
@@ -106,19 +115,28 @@ def extract(
     kind, design = _design(data.get("design"), record.id)
     treatments = _TreatmentMap(definition.treatments)
     reported: dict[str, ReportedOutcome] = {}
+    parsed_outcomes: dict[str, _Parsed] = {}
     unusable: dict[str, ReportedWithoutData] = {}
     rob2: dict[str, RoB2Judgement] = {}
-    for outcome in _prompts.extracted_outcomes(definition):  # definition order, first answer
+    for outcome in definition.outcomes:  # definition order, the first answer for each
         raw = next((o for o in raw_outcomes if _get(o, "outcome") == outcome.id), None)
-        parsed = None if raw is None else _reported_outcome(raw, treatments)
+        parsed = None if raw is None else _reported_outcome(raw, outcome.kind, treatments)
         if isinstance(parsed, ReportedWithoutData):
             unusable[outcome.id] = parsed
         elif parsed is not None:
-            reported[outcome.id] = parsed
+            reported[outcome.id] = parsed.outcome
+            parsed_outcomes[outcome.id] = parsed
             if (judgement := _rob2(_get(raw, "rob2"))) is not None:
                 rob2[outcome.id] = judgement
     applied = apply_design_rules(design, reported)
     outcomes = {o: arms for o, arms in applied.outcomes.items() if len(arms) >= 2}
+    notes = {
+        o: (
+            *parsed_outcomes[o].derived_for(applied.adjustments.get(o, ())),
+            *map(describe, applied.adjustments.get(o, ())),
+        )
+        for o in outcomes
+    }
     unusable |= {
         o: ReportedWithoutData("unusable-design", reason) for o, reason in applied.unusable.items()
     }
@@ -146,11 +164,7 @@ def extract(
                 extracted_on=today,
                 pipeline_version=version.label,
                 model=reply.model,
-                notes={
-                    o: _sentence("; ".join(describe(a) for a in adjustments))
-                    for o, adjustments in applied.adjustments.items()
-                    if o in outcomes
-                },
+                notes={o: _sentence("; ".join(clauses)) for o, clauses in notes.items() if clauses},
             ),
         ),
         new_treatments=treatments.used_new(outcomes),
@@ -171,12 +185,12 @@ def _mismatches(
     the design rules, as it would be pooled. An Outcome the source already reports as
     defined keeps that, and its flag is dropped; so is flagged data that could not be
     pooled anyway."""
-    outcome_ids = {o.id for o in _prompts.extracted_outcomes(definition)}
+    kinds = {o.id: o.kind for o in definition.outcomes}
     existing = {t.id for t in definition.treatments}
     found: dict[str, OutcomeMismatch] = {}
     for item in raw if isinstance(raw, list) else ():
         outcome, reported_as, why = (_get(item, k) for k in ("outcome", "reported_as", "why"))
-        if outcome not in outcome_ids or outcome in reported or outcome in found:
+        if outcome not in kinds or outcome in reported or outcome in found:
             continue
         if not (isinstance(reported_as, str) and isinstance(why, str)):
             continue
@@ -186,11 +200,11 @@ def _mismatches(
             if isinstance(raw_arms, list)
             else []
         )
-        arms = _reported_arms(in_network, _TreatmentMap(definition.treatments))
-        if arms is None or isinstance(arms, ReportedWithoutData):
+        parsed = _reported_arms(in_network, kinds[outcome], _TreatmentMap(definition.treatments))
+        if parsed is None or isinstance(parsed, ReportedWithoutData):
             continue
         flagged = ReportedOutcome(
-            arms=arms,
+            arms=parsed[0],
             first_period_arms=None,
             paired_estimate=False,
             cluster_adjusted_estimate=False,
@@ -228,7 +242,7 @@ class _TreatmentMap:
         self._by_name[new.name_key] = new.id
         return new.id
 
-    def used_new(self, outcomes: Mapping[str, tuple[ArmCount, ...]]) -> tuple[Treatment, ...]:
+    def used_new(self, outcomes: Mapping[str, ArmData]) -> tuple[Treatment, ...]:
         """The new Treatments that an arm kept in `outcomes` uses, in order of creation."""
         used = {arm.treatment for arms in outcomes.values() for arm in arms}
         return tuple(t for t in self._new.values() if t.id in used)
@@ -245,10 +259,10 @@ class _TreatmentMap:
 def _without_numbers(
     raw: object,
     definition: LivingMetaAnalysisDefinition,
-    with_data: Mapping[str, tuple[ArmCount, ...]],
+    with_data: Collection[str],
 ) -> dict[str, ReportedWithoutData]:
     """Outcomes reported without usable numbers. An Outcome that has data is never one."""
-    outcome_ids = {o.id for o in _prompts.extracted_outcomes(definition)}
+    outcome_ids = {o.id for o in definition.outcomes}
     without: dict[str, ReportedWithoutData] = {}
     for item in raw if isinstance(raw, list) else ():
         outcome, why = _get(item, "outcome"), _get(item, "why")
@@ -287,48 +301,105 @@ def _design(raw: object, record_id: str) -> tuple[DesignKind, StudyDesign]:
     )
 
 
+@dataclass(frozen=True)
+class _Parsed:
+    outcome: ReportedOutcome
+    derived: tuple[str, ...]
+    """A clause for each kind of SD derived for `outcome.arms`, for the provenance."""
+    first_period_derived: tuple[str, ...] = ()
+    """The same for `outcome.first_period_arms`."""
+
+    def derived_for(self, adjustments: Sequence[Adjustment]) -> tuple[str, ...]:
+        """The clauses for the arms the design rules used."""
+        return self.first_period_derived if FirstPeriodData() in adjustments else self.derived
+
+
 def _reported_outcome(
-    raw: object, treatments: _TreatmentMap
-) -> ReportedOutcome | ReportedWithoutData | None:
-    """One Outcome as the source reports it; "data not extractable" when its numbers
-    can't be used; None when it has no list of arms."""
-    arms = _reported_arms(_get(raw, "arms"), treatments)
-    if arms is None or isinstance(arms, ReportedWithoutData):
-        return arms
+    raw: object, kind: OutcomeKind, treatments: _TreatmentMap
+) -> _Parsed | ReportedWithoutData | None:
+    """One Outcome as the source reports it; "data not extractable" when its numbers can't
+    be used; None when it has no list of arms."""
+    parsed = _reported_arms(_get(raw, "arms"), kind, treatments)
+    if parsed is None or isinstance(parsed, ReportedWithoutData):
+        return parsed
+    arms, derived = parsed
     first_period = _get(raw, "first_period_arms")
-    first_period_arms = None if first_period is None else _reported_arms(first_period, treatments)
-    if isinstance(first_period_arms, ReportedWithoutData):
-        return first_period_arms
-    return ReportedOutcome(
-        arms=arms,
-        first_period_arms=first_period_arms,
-        paired_estimate=_get(raw, "paired_estimate") is True,
-        cluster_adjusted_estimate=_get(raw, "cluster_adjusted_estimate") is True,
+    first_period_arms: ReportedArms | None = None
+    first_period_derived: _Derived = {}
+    if first_period is not None:
+        parsed_first = _reported_arms(first_period, kind, treatments)
+        if isinstance(parsed_first, ReportedWithoutData):
+            return parsed_first
+        if parsed_first is not None:
+            first_period_arms, first_period_derived = parsed_first
+    return _Parsed(
+        ReportedOutcome(
+            arms=arms,
+            first_period_arms=first_period_arms,
+            paired_estimate=_get(raw, "paired_estimate") is True,
+            cluster_adjusted_estimate=_get(raw, "cluster_adjusted_estimate") is True,
+        ),
+        _clauses(derived),
+        _clauses(first_period_derived),
     )
 
 
+_Derived = dict[SdSource, list[str]]
+"""The arms, in the network, whose SD was derived from each kind of spread."""
+
+
 def _reported_arms(
-    raw_arms: object, treatments: _TreatmentMap
-) -> tuple[ReportedArm, ...] | ReportedWithoutData | None:
+    raw_arms: object, kind: OutcomeKind, treatments: _TreatmentMap
+) -> tuple[ReportedArms, _Derived] | ReportedWithoutData | None:
     """Every arm as reported, in the network or not (the design rules combine and drop
-    them); "data not extractable" when a count in the network is impossible, rather than
-    guessing. An arm outside the network is never analysed, so its counts cost nothing."""
+    them), and the arms whose SD was derived; "data not extractable" when an arm in the
+    network has impossible numbers, rather than guessing. An arm outside the network is
+    never analysed, so its numbers cost nothing."""
     if not isinstance(raw_arms, Sequence) or isinstance(raw_arms, str):
         return None
-    arms: list[ReportedArm] = []
+    counts: list[ReportedArm] = []
+    means: list[ReportedMeanArm] = []
+    derived: _Derived = {}
     for raw in raw_arms:
         treatment = treatments.resolve(_get(raw, "treatment"), _get(raw, "new_treatment_name"))
-        events, total = _get(raw, "events"), _get(raw, "total")
+        label = _arm_label(raw, treatment)
         try:
-            if not (isinstance(events, int) and isinstance(total, int)) or total <= 0:
-                raise ValueError("counts are not whole numbers of participants")
-            arms.append(
-                ReportedArm(_arm_label(raw, treatment), treatment, events=events, total=total)
-            )
+            if kind == "binary":
+                counts.append(_count_arm(raw, label, treatment))
+                continue
+            arm, source = _mean_arm(raw, label, treatment)
+            means.append(arm)
+            if source != "sd" and treatment is not None:
+                derived.setdefault(source, []).append(label)
         except ValueError:
             if treatment is not None:
                 return _UNUSABLE_NUMBERS
-    return tuple(arms)
+    return (tuple(counts) if kind == "binary" else tuple(means)), derived
+
+
+def _count_arm(raw: object, label: str, treatment: str | None) -> ReportedArm:
+    events, total = _get(raw, "events"), _get(raw, "total")
+    if not (isinstance(events, int) and isinstance(total, int)) or total <= 0:
+        raise ValueError("counts are not whole numbers of participants")
+    return ReportedArm(label, treatment, events=events, total=total)
+
+
+def _mean_arm(raw: object, label: str, treatment: str | None) -> tuple[ReportedMeanArm, SdSource]:
+    mean, total = _number(_get(raw, "mean")), _get(raw, "total")
+    if mean is None or not isinstance(total, int) or isinstance(total, bool):
+        raise ValueError("no mean or no whole number of participants")
+    spread = ReportedSpread(
+        sd=_number(_get(raw, "sd")),
+        se=_number(_get(raw, "se")),
+        ci_lower=_number(_get(raw, "ci_lower")),
+        ci_upper=_number(_get(raw, "ci_upper")),
+    )
+    sd, source = sd_from(spread, total)
+    return ReportedMeanArm(label, treatment, mean=mean, sd=sd, total=total), source
+
+
+def _clauses(derived: _Derived) -> tuple[str, ...]:
+    return tuple(describe_derived(source, labels) for source, labels in derived.items())
 
 
 def _arm_label(raw: object, treatment: str | None) -> str:

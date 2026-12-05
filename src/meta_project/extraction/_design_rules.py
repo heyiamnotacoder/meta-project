@@ -2,15 +2,17 @@
 
 Cochrane Handbook rules for multi-arm, crossover and cluster trials (spec #1, stories
 51-53), applied per Outcome, because what a study reports can differ by Outcome. What
-each rule does, and why a shared control is never split, is in ADR-0006.
+each rule does, and why a shared control is never split, is in ADR-0006; how the rules
+treat a continuous Outcome's means and SDs, in ADR-0016.
 """
 
 import math
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from typing import assert_never
+from functools import reduce
+from typing import TypeIs, assert_never
 
-from meta_project.evidence import ArmCount
+from meta_project.evidence import ArmCount, ArmData, ArmMean, OutcomeKind
 
 DEFAULT_ICC = 0.05
 """The intra-cluster correlation assumed when a cluster trial doesn't report its own."""
@@ -40,18 +42,49 @@ class ReportedArm:
 
 
 @dataclass(frozen=True)
+class ReportedMeanArm:
+    """One arm of a continuous Outcome as the study reports it, before any design rule:
+    the mean and SD of `total` participants' scores (an SD the study gives only as a
+    standard error or a confidence interval is derived before it gets here)."""
+
+    label: str
+    treatment: str | None
+    mean: float
+    sd: float
+    total: int
+
+    def __post_init__(self) -> None:
+        if not (math.isfinite(self.mean) and math.isfinite(self.sd) and self.sd > 0):
+            raise ValueError(
+                f"arm {self.label!r}: the mean and SD must be numbers and the SD above 0, "
+                f"got mean {self.mean} and SD {self.sd}"
+            )
+        if self.total < 2:
+            raise ValueError(f"arm {self.label!r}: an SD needs two participants, got {self.total}")
+
+
+ReportedArms = tuple[ReportedArm, ...] | tuple[ReportedMeanArm, ...]
+"""One Outcome's reported arms: counts for a binary Outcome, means for a continuous one."""
+
+
+@dataclass(frozen=True)
 class ReportedOutcome:
     """What a study reports for one Outcome."""
 
-    arms: tuple[ReportedArm, ...]
+    arms: ReportedArms
     """Parallel trial: every randomised participant. Crossover trial: data pooled over
-    periods. Cluster trial: counts not adjusted for clustering."""
-    first_period_arms: tuple[ReportedArm, ...] | None = None
+    periods. Cluster trial: data not adjusted for clustering."""
+    first_period_arms: ReportedArms | None = None
     """Crossover trial only: the first period's data, when reported."""
     paired_estimate: bool = False
     """Crossover trial only: a within-patient (paired) effect estimate is reported."""
     cluster_adjusted_estimate: bool = False
     """Cluster trial only: an effect estimate adjusted for clustering is reported."""
+
+    def __post_init__(self) -> None:
+        arms = (*self.arms, *(self.first_period_arms or ()))
+        if len({type(arm) for arm in arms}) > 1:
+            raise ValueError("an Outcome's arms are of one kind: all counts or all means")
 
 
 @dataclass(frozen=True)
@@ -107,7 +140,10 @@ class ArmsOutsideNetwork:
 
 @dataclass(frozen=True)
 class CombinedArms:
-    """Arms on the same Treatment were summed into one."""
+    """Arms on the same Treatment were combined into one: counts summed, or means and SDs
+    combined by the Cochrane Handbook formula (section 6.5.2.10)."""
+
+    kind: OutcomeKind = "binary"
 
 
 @dataclass(frozen=True)
@@ -117,7 +153,8 @@ class FirstPeriodData:
 
 @dataclass(frozen=True)
 class DesignEffect:
-    """A cluster trial's events and participants were divided by `value`."""
+    """A cluster trial's participants (and events, for a binary Outcome) were divided by
+    `value`. A continuous Outcome's means and SDs are left as they are."""
 
     value: float
     """1 + (mean_cluster_size - 1) * icc."""
@@ -125,6 +162,7 @@ class DesignEffect:
     icc: float
     icc_reported: bool
     """True when the trial reported its own ICC, False when the default was assumed."""
+    kind: OutcomeKind = "binary"
 
 
 Adjustment = ArmsOutsideNetwork | CombinedArms | FirstPeriodData | DesignEffect
@@ -136,16 +174,19 @@ def describe(adjustment: Adjustment) -> str:
     match adjustment:
         case ArmsOutsideNetwork(labels=labels):
             return f"left out, not Treatments of the network: {', '.join(labels)}"
-        case CombinedArms():
-            return "arms on one Treatment combined"
+        case CombinedArms(kind=kind):
+            how = (
+                " (means and SDs by the Cochrane Handbook formula)" if kind == "continuous" else ""
+            )
+            return f"arms on one Treatment combined{how}"
         case FirstPeriodData():
             return "first-period data used"
-        case DesignEffect(value=value, icc=icc, icc_reported=reported):
+        case DesignEffect(value=value, icc=icc, icc_reported=reported, kind=kind):
             icc_source = "reported" if reported else "assumed"
-            return (
-                f"events and participants divided by the design effect {value:.3g} "
-                f"({icc_source} ICC {icc:g})"
-            )
+            divided = f"divided by the design effect {value:.3g} ({icc_source} ICC {icc:g})"
+            if kind == "continuous":
+                return f"participants {divided}; means and SDs unchanged"
+            return f"events and participants {divided}"
         case _:
             assert_never(adjustment)
 
@@ -154,8 +195,9 @@ def describe(adjustment: Adjustment) -> str:
 class AppliedDesign:
     """One study after the design rules, ready for the evidence store."""
 
-    outcomes: Mapping[str, tuple[ArmCount, ...]]
-    """Arm data for each Outcome with at least one arm in the network. One with a single
+    outcomes: Mapping[str, ArmData]
+    """Arm data for each Outcome with at least one arm in the network, of the reported
+    arms' kind. One with a single
     Treatment adds no comparison; stats lists it as not pooled."""
     unusable: Mapping[str, str]
     """Outcomes reported but unusable because of the design, each with its reason as one
@@ -174,7 +216,7 @@ def apply_design_rules(
     """Apply the design rules to every Outcome a study reports."""
     if not 0 <= default_icc <= 1:
         raise ValueError(f"default_icc must be between 0 and 1, got {default_icc}")
-    analysable: dict[str, tuple[ArmCount, ...]] = {}
+    analysable: dict[str, ArmData] = {}
     unusable: dict[str, str] = {}
     adjustments: dict[str, tuple[Adjustment, ...]] = {}
     for outcome_id, reported in outcomes.items():
@@ -195,7 +237,7 @@ class _Unusable:
 
 @dataclass(frozen=True)
 class _Analysable:
-    arms: tuple[ArmCount, ...]
+    arms: ArmData
     adjustments: tuple[Adjustment, ...]
 
 
@@ -244,35 +286,102 @@ def _apply_rule(
                 mean_cluster_size=cluster_size,
                 icc=default_icc if icc is None else icc,
                 icc_reported=icc is not None,
+                kind=_kind(reported.arms),
             )
             return _divide_by_design_effect(_combine_arms(reported.arms), effect)
         case WithinParticipantDesign(icc=icc):
-            pair = DesignEffect(value=1 + icc, mean_cluster_size=2, icc=icc, icc_reported=False)
+            pair = DesignEffect(
+                value=1 + icc,
+                mean_cluster_size=2,
+                icc=icc,
+                icc_reported=False,
+                kind=_kind(reported.arms),
+            )
             return _divide_by_design_effect(_combine_arms(reported.arms), pair)
         case _:
             assert_never(design)
 
 
-def _combine_arms(arms: tuple[ReportedArm, ...], *done: Adjustment) -> _Analysable:
-    """Leave out arms outside the network and sum arms on one Treatment, in reported order."""
+def _combine_arms(arms: ReportedArms, *done: Adjustment) -> _Analysable:
+    """Leave out arms outside the network and combine arms on one Treatment, in reported
+    order: counts are summed, and means and SDs combined by the Handbook formula."""
     outside = tuple(arm.label for arm in arms if arm.treatment is None)
     if outside:
         done = (*done, ArmsOutsideNetwork(outside))
-    combined: dict[str, ArmCount] = {}
-    for arm in arms:
-        if arm.treatment is not None:
-            before = combined.get(arm.treatment, ArmCount(arm.treatment, 0, 0))
-            combined[arm.treatment] = ArmCount(
-                arm.treatment, before.events + arm.events, before.total + arm.total
-            )
+    combined: ArmData
+    if _are_means(arms):
+        combined = tuple(
+            reduce(_combine_means, group) for group in _by_treatment(_as_means(arms)).values()
+        )
+    else:
+        combined = tuple(
+            reduce(_sum_counts, group) for group in _by_treatment(_as_counts(arms)).values()
+        )
     if len(combined) < len(arms) - len(outside):
-        done = (*done, CombinedArms())
-    return _Analysable(tuple(combined.values()), done)
+        done = (*done, CombinedArms(_kind(arms)))
+    return _Analysable(combined, done)
+
+
+def _are_means(arms: ReportedArms) -> TypeIs[tuple[ReportedMeanArm, ...]]:
+    return any(isinstance(arm, ReportedMeanArm) for arm in arms)
+
+
+def _kind(arms: ReportedArms) -> OutcomeKind:
+    return "continuous" if _are_means(arms) else "binary"
+
+
+def _as_means(arms: tuple[ReportedMeanArm, ...]) -> list[ArmMean]:
+    return [
+        ArmMean(arm.treatment, arm.mean, arm.sd, arm.total)
+        for arm in arms
+        if arm.treatment is not None
+    ]
+
+
+def _as_counts(arms: tuple[ReportedArm, ...]) -> list[ArmCount]:
+    return [
+        ArmCount(arm.treatment, arm.events, arm.total) for arm in arms if arm.treatment is not None
+    ]
+
+
+def _by_treatment[A: (ArmCount, ArmMean)](arms: Sequence[A]) -> dict[str, list[A]]:
+    groups: dict[str, list[A]] = {}
+    for arm in arms:
+        groups.setdefault(arm.treatment, []).append(arm)
+    return groups
+
+
+def _sum_counts(a: ArmCount, b: ArmCount) -> ArmCount:
+    return ArmCount(a.treatment, a.events + b.events, a.total + b.total)
+
+
+def _combine_means(a: ArmMean, b: ArmMean) -> ArmMean:
+    """Two groups' summaries as one group's: Cochrane Handbook section 6.5.2.10, Table
+    6.5.a. Applied in turn, it gives the summary of all the groups' scores."""
+    n = a.total + b.total
+    mean = (a.total * a.mean + b.total * b.mean) / n
+    within = (a.total - 1) * a.sd**2 + (b.total - 1) * b.sd**2
+    between = a.total * b.total / n * (a.mean - b.mean) ** 2
+    return ArmMean(a.treatment, mean, math.sqrt((within + between) / (n - 1)), n)
 
 
 def _divide_by_design_effect(
     analysable: _Analysable, effect: DesignEffect
 ) -> _Analysable | _Unusable:
+    """Divide each arm's participants, and a binary arm's events, by the design effect.
+    A continuous arm keeps its mean and SD (Cochrane Handbook section 23.1.4)."""
+    arms: ArmData
+    if _are_mean_data(analysable.arms):
+        arms = tuple(
+            ArmMean(a.treatment, a.mean, a.sd, _round_half_up(a.total / effect.value))
+            for a in analysable.arms
+        )
+        if any(a.total < 2 for a in arms):
+            return _Unusable(
+                f"The design effect {effect.value:.3g} leaves an arm with fewer than two "
+                "participants."
+            )
+        return _Analysable(arms, (*analysable.adjustments, effect))
     arms = tuple(
         ArmCount(
             a.treatment,
@@ -286,6 +395,10 @@ def _divide_by_design_effect(
             f"The design effect {effect.value:.3g} leaves an arm with no participants."
         )
     return _Analysable(arms, (*analysable.adjustments, effect))
+
+
+def _are_mean_data(arms: ArmData) -> TypeIs[tuple[ArmMean, ...]]:
+    return any(isinstance(arm, ArmMean) for arm in arms)
 
 
 def _round_half_up(value: float) -> int:
