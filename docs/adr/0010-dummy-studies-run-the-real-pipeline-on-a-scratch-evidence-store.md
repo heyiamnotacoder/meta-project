@@ -6,7 +6,7 @@ Each Dummy Study runs alone through the real daily pipeline: a scratch copy of a
 
 We chose a real `EvidenceStore` on a scratch folder over an in-memory store (as the back-test uses, ADR-0008) because the rules still to come (#12 to #18) write Included Studies, Escalations and Update Notes. An in-memory store would have to re-implement each write, and the Dummy Studies would then test the copy instead of the real code.
 
-Since #12 and #16, "the real daily pipeline" is the whole `pipeline.daily_run`: screening, Escalations, the retraction check, then retrieval, extraction with the design rules, and inclusion. A Dummy Study carries the source text retrieval would find for it, so extraction reads the same kind of text as for a real trial. The issues a run opens for its Escalations go to a scratch tracker, never GitHub.
+Since #12 and #16, "the real daily pipeline" is the whole `pipeline.daily_run`: screening, Escalations, the retraction check, then retrieval, extraction with the design rules, and inclusion. A Dummy Study carries the source text retrieval would find for it, so extraction reads the same kind of text as for a real trial. The issues a run opens for its Escalations go to a scratch tracker, never GitHub. A Dummy Study about something that happens after inclusion, such as a retraction, runs a second daily run the next day, when PubMed links the notice to its article.
 
 The guard against leaking lives in `evidence`, the only module that writes the store (ADR-0001): a Dummy Study's record always comes from the reserved `dummy` source, and every write path refuses a `dummy` record unless the Living Meta-analysis's `purpose` is `benchmark`. So the guarantee holds even if Benchmark code is pointed at the real store by mistake.
 

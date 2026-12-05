@@ -275,6 +275,64 @@ def test_network_growth_dummy_studies_score_where_a_study_ends_up_in_the_network
     assert not wrong.observation.passed, wrong.observation
 
 
+def test_escalation_and_update_check_dummy_studies_hold_or_mark_the_update() -> None:
+    studies = {s.id: s for s in DUMMY_STUDIES}
+    placebo, upa = ("Placebo", "placebo"), ("Upadacitinib", "upadacitinib-15")
+    dupilumab = ("Dupilumab", "dupilumab-300-q2w")
+    easi_50 = {
+        "outcome": "easi-75",
+        "reported_as": "EASI-50 at week 16",
+        "why": "EASI-50 is a lower threshold than EASI-75.",
+        "arms": [_arm(*placebo, 33, 110), _arm(*upa, 88, 110)],
+    }
+    right = {
+        "outcome-mismatch-easi-50": {
+            **_extracted("parallel", []),
+            "outcomes": [],
+            "outcome_mismatches": [easi_50],
+        },
+        "retraction-after-inclusion": _extracted(
+            "parallel", [(*placebo, 14, 100), (*dupilumab, 45, 100)]
+        ),
+        "expression-of-concern-after-inclusion": _extracted(
+            "parallel", [(*placebo, 15, 100), (*upa, 60, 100)]
+        ),
+        "conclusion-flip-dupilumab": _extracted(
+            "parallel", [(*placebo, 20, 200), (*dupilumab, 45, 200)]
+        ),
+        "new-inconsistency-head-to-head": _extracted(
+            "parallel", [(*dupilumab, 10, 300), (*upa, 200, 300)]
+        ),
+    }
+
+    results = run_dummy_studies(
+        [studies[i] for i in right],
+        ScriptedLlm(extractions={f"dummy:{i}": answer for i, answer in right.items()}),
+    )
+
+    assert {r.study.id: r.observation.passed for r in results} == dict.fromkeys(right, True), [
+        r.observation for r in results
+    ]
+    # A model that pools EASI-50 as if it were EASI-75 fails: the study is never held.
+    pooled = _extracted("parallel", [(*placebo, 33, 110), (*upa, 88, 110)])
+    [wrong] = run_dummy_studies(
+        [studies["outcome-mismatch-easi-50"]],
+        ScriptedLlm(extractions={"dummy:outcome-mismatch-easi-50": pooled}),
+    )
+    assert (wrong.observation.passed, wrong.observation.observed) == (False, "not held (include)")
+    # A model that reads the flipping trial's numbers wrongly moves no conclusion: published,
+    # but not marked, so it fails.
+    misread = _extracted("parallel", [(*placebo, 20, 200), (*dupilumab, 25, 200)])
+    [wrong] = run_dummy_studies(
+        [studies["conclusion-flip-dupilumab"]],
+        ScriptedLlm(extractions={"dummy:conclusion-flip-dupilumab": misread}),
+    )
+    assert (wrong.observation.passed, wrong.observation.observed) == (
+        False,
+        "published, not marked",
+    )
+
+
 def test_every_decision_rule_is_listed_with_its_dummy_studies_or_the_ticket_it_awaits() -> None:
     coverage = {c.rule: c for c in rule_coverage(DUMMY_STUDIES)}
 
@@ -285,13 +343,8 @@ def test_every_decision_rule_is_listed_with_its_dummy_studies_or_the_ticket_it_a
         assert c.dummy_studies == tuple(studies)
         assert (c.status == "covered") == bool(studies)
         assert c.status == "covered" or (c.awaiting or "").startswith("#")
-    covered = {r for r, c in coverage.items() if c.status == "covered"}
-    assert {
-        *("uncertain-eligibility", "shared-registry-id", "preprint"),
-        *("multi-arm", "crossover", "cluster-rct"),
-        *("partial-reporting", "data-not-extractable", "new-treatment", "not-connected"),
-        "registry-result",
-    } <= covered
+    # Story 70: at least one Dummy Study for every decision rule.
+    assert {c.status for c in coverage.values()} == {"covered"}
 
 
 def test_the_report_names_its_pipeline_version_and_reaches_the_benchmark_page(
