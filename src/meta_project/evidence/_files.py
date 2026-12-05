@@ -5,6 +5,7 @@ Layout of one Living Meta-analysis:
     <root>/<id>/living-meta-analysis.yaml   the definition
     <root>/<id>/added-treatments.yaml       Treatments the pipeline created (ADR-0012)
     <root>/<id>/studies/<study>.yaml        one file per Included Study
+    <root>/<id>/source-texts/<study>.md     the text the pipeline extracted that study from
     <root>/<id>/screening-ledger.jsonl      the Screening Ledger (ADR-0005)
     <root>/<id>/escalations/<escalation>.yaml  one file per Escalation (ADR-0009)
     <root>/<id>/update-notes/<version>.yaml  one Update Note per published version (ADR-0011)
@@ -100,6 +101,7 @@ NO_DATA_KEYS: dict[str, NoDataReason] = {
 ADDED_TREATMENTS_FILE = "added-treatments.yaml"
 NOTES_DIR = "update-notes"
 VERSIONS_DIR = "versions"
+SOURCE_TEXTS_DIR = "source-texts"
 
 
 def list_ids(root: Path) -> tuple[str, ...]:
@@ -288,13 +290,22 @@ def write_update(root: Path, living_meta_analysis_id: str, update: EvidenceUpdat
         if path.exists():
             raise EvidenceError(f"{path}: a study file with this name already exists")
         _parse_study(data, after.definition, path)
+    _check_source_texts(update, new_ids, folder)
     kept_ids = {s.id for s in after.studies}
     removed = [path for path, data in _study_files(folder) if str(data["id"]) not in kept_ids]
+    removed += [
+        path
+        for path in sorted((folder / SOURCE_TEXTS_DIR).glob("*.md"))
+        if path.stem not in kept_ids
+    ]
 
     if update.treatments:
         _write_yaml(folder / ADDED_TREATMENTS_FILE, _serialise_added_treatments(after.definition))
     for path, data in new_files.items():
         _write_yaml(path, data)
+    for study_id, text in update.source_texts.items():
+        if study_id in new_ids:  # not a Registry Result its publication replaced at once
+            _write_text(folder / SOURCE_TEXTS_DIR / f"{study_id}.md", text)
     for path in removed:
         path.unlink()
     _write_yaml(folder / NOTES_DIR / f"{version}.yaml", _serialise_note(update.note))
@@ -314,6 +325,30 @@ def read_version(root: Path, living_meta_analysis_id: str, version: str) -> dict
     if not isinstance(data, dict):
         raise EvidenceError(f"{path}: expected a JSON object")
     return data
+
+
+def read_source_text(root: Path, living_meta_analysis_id: str, study_id: str) -> str:
+    path = root / living_meta_analysis_id / SOURCE_TEXTS_DIR / f"{study_id}.md"
+    if not path.is_file():
+        raise EvidenceError(f"no source text is stored for study {study_id}: {path}")
+    with path.open(encoding="utf-8", newline="") as file:
+        return file.read()
+
+
+def _check_source_texts(update: EvidenceUpdate, new_ids: set[str], folder: Path) -> None:
+    """Every study the pipeline extracts comes with the text it read (#14), and a text
+    belongs to a study of this update (which may be replaced within it, ADR-0007)."""
+    if stray := sorted(set(update.source_texts) - {s.id for s in update.studies}):
+        raise EvidenceError(f"{folder}: source text for a study not added here: {stray}")
+    extracted = {s.id for s in update.studies if s.extraction is not None} & new_ids
+    if missing := sorted(extracted - set(update.source_texts)):
+        raise EvidenceError(f"{folder}: no source text for extracted study {missing}")
+
+
+def _write_text(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as file:  # exactly as it was read
+        file.write(text)
 
 
 def _study_files(folder: Path) -> list[tuple[Path, dict[str, Any]]]:
