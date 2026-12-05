@@ -137,6 +137,7 @@ def from_extraction(
     seen = " ".join(
         f"{outcomes[m.outcome]} (`{m.outcome}`): the source reports {m.reported_as}. {m.why} "
         f"Arms: {', '.join(_arm_text(names[a.treatment], a) for a in m.arms)}."
+        + ("" if m.note is None else f" {m.note}")
         for m in mismatches
     )
     raised = Escalation(

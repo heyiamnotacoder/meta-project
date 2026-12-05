@@ -78,6 +78,7 @@ def _serialise(escalation: Escalation) -> dict[str, Any]:
                 "reported_as": m.reported_as,
                 "why": m.why,
                 "arms": [_serialise_arm(a) for a in m.arms],
+                **({} if m.note is None else {"note": m.note}),
             }
             for m in escalation.mismatches
         ]
@@ -130,6 +131,7 @@ def _mismatch(data: dict[str, Any]) -> OutcomeMismatch:
         reported_as=str(data["reported_as"]),
         why=str(data["why"]),
         arms=_parse_arms(data["arms"]),
+        note=None if data.get("note") is None else str(data["note"]),
     )
 
 
@@ -141,7 +143,7 @@ def _serialise_arm(arm: ArmCount | ArmMean) -> dict[str, Any]:
 
 def _parse_arms(arms: list[dict[str, Any]]) -> ArmData:
     """Counts, or means for a continuous Outcome's mismatch (#48)."""
-    if any("mean" in a for a in arms):
+    if arms and all("mean" in a for a in arms):
         return tuple(
             ArmMean(str(a["treatment"]), float(a["mean"]), float(a["sd"]), int(a["total"]))
             for a in arms

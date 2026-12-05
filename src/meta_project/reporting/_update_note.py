@@ -89,7 +89,7 @@ def update_note_facts(
     facts = [_new_treatment(t) for t in difference.treatments_added]
     for study in difference.studies_added:
         facts.append(_added(study, outcomes))
-        facts += [f"{study.label}, {outcomes[o].name}: {note}" for o, note in study.prepared]
+        facts += [f"{study.label}, {outcomes[o].name}: {note}" for o, note in study.data_notes]
     # Retraction and expression-of-concern Escalations are on the study itself.
     decided_on_study = {e.escalation.subject for e in difference.escalated}
     facts += [

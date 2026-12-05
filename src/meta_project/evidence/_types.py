@@ -481,6 +481,9 @@ class OutcomeMismatch:
     """Why it may not match the Outcome's definition."""
     arms: ArmData
     """Of the kind of `outcome`: only an Outcome of that kind can take it."""
+    note: str | None = None
+    """How `arms` differ from what the source reports (a design rule, a derived SD), as
+    the study's provenance states it once the Maintainer places them."""
 
 
 @dataclass(frozen=True)

@@ -50,8 +50,8 @@ interval of the arm's mean (ci_lower and ci_upper). Copy the measure the source 
 exactly as given, and set the other measures to null; never compute one from another. \
 A spread of the difference between arms is not a spread of an arm. A median, a range \
 or an interquartile range is not a mean or a spread.
-- A continuous Outcome is the score at its timepoint or its change from baseline, as \
-its definition says, on the scale it names (MD) or on any scale that measures it (SMD). \
+- A continuous Outcome is either the score at the timepoint or the change from baseline \
+to it, as its definition says, on the scale it names (MD) or on any scale that measures it (SMD). \
 When the source gives only the other one of these, a scale other than the one an MD \
 Outcome names, or a scale on which a higher score means the opposite of what it means \
 for the Outcome, its numbers are a mismatch (see outcome_mismatches below).
@@ -186,13 +186,12 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
             if ids[kind]
         }
     )
-    number_or_null = {"anyOf": [{"type": "number"}, {"type": "null"}]}
     design = {
         "type": "object",
         "properties": {
             "kind": {"type": "string", "enum": list(STUDY_DESIGNS)},
-            "mean_cluster_size": number_or_null,
-            "icc": number_or_null,
+            "mean_cluster_size": _NUMBER_OR_NULL,
+            "icc": _NUMBER_OR_NULL,
         },
         "required": ["kind", "mean_cluster_size", "icc"],
         "additionalProperties": False,
@@ -229,16 +228,15 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
 
 
 def _arm(definition: LivingMetaAnalysisDefinition, kind: OutcomeKind) -> dict[str, Any]:
-    number_or_null = {"anyOf": [{"type": "number"}, {"type": "null"}]}
     data: dict[str, Any] = (
         {"events": {"type": "integer"}}
         if kind == "binary"
         else {
             "mean": {"type": "number"},
-            "sd": number_or_null,
-            "se": number_or_null,
-            "ci_lower": number_or_null,
-            "ci_upper": number_or_null,
+            "sd": _NUMBER_OR_NULL,
+            "se": _NUMBER_OR_NULL,
+            "ci_lower": _NUMBER_OR_NULL,
+            "ci_upper": _NUMBER_OR_NULL,
         }
     )
     properties = {
@@ -268,6 +266,7 @@ def _one_per_kind(schemas: dict[OutcomeKind, dict[str, Any]]) -> dict[str, Any]:
     return {"anyOf": list(schemas.values())}
 
 
+_NUMBER_OR_NULL = {"anyOf": [{"type": "number"}, {"type": "null"}]}
 _LEVEL = {"type": "string", "enum": list(ROB2_LEVELS)}
 _DOMAIN = {
     "type": "object",

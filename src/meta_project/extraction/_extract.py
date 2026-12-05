@@ -131,9 +131,9 @@ def extract(
     applied = apply_design_rules(design, reported)
     outcomes = {o: arms for o, arms in applied.outcomes.items() if len(arms) >= 2}
     notes = {
-        o: (
-            *parsed_outcomes[o].derived_for(applied.adjustments.get(o, ())),
-            *map(describe, applied.adjustments.get(o, ())),
+        o: _note(
+            parsed_outcomes[o].derived_for(applied.adjustments.get(o, ())),
+            applied.adjustments.get(o, ()),
         )
         for o in outcomes
     }
@@ -164,7 +164,7 @@ def extract(
                 extracted_on=today,
                 pipeline_version=version.label,
                 model=reply.model,
-                notes={o: _sentence("; ".join(clauses)) for o, clauses in notes.items() if clauses},
+                notes={o: note for o, note in notes.items() if note is not None},
             ),
         ),
         new_treatments=treatments.used_new(outcomes),
@@ -203,16 +203,22 @@ def _mismatches(
         parsed = _reported_arms(in_network, kinds[outcome], _TreatmentMap(definition.treatments))
         if parsed is None or isinstance(parsed, ReportedWithoutData):
             continue
+        arms, derived = parsed
         flagged = ReportedOutcome(
-            arms=parsed[0],
+            arms=arms,
             first_period_arms=None,
             paired_estimate=False,
             cluster_adjusted_estimate=False,
         )
-        pooled = apply_design_rules(design, {str(outcome): flagged}).outcomes.get(str(outcome), ())
+        applied = apply_design_rules(design, {str(outcome): flagged})
+        pooled = applied.outcomes.get(str(outcome), ())
         if len(pooled) >= 2:
             found[str(outcome)] = OutcomeMismatch(
-                str(outcome), reported_as.strip(), why.strip(), pooled
+                str(outcome),
+                reported_as.strip(),
+                why.strip(),
+                pooled,
+                note=_note(_clauses(derived), applied.adjustments.get(str(outcome), ())),
             )
     return tuple(found.values())
 
@@ -394,8 +400,15 @@ def _mean_arm(raw: object, label: str, treatment: str | None) -> tuple[ReportedM
         ci_lower=_number(_get(raw, "ci_lower")),
         ci_upper=_number(_get(raw, "ci_upper")),
     )
-    sd, source = sd_from(spread, total)
+    sd, source = sd_from(spread, mean, total)
     return ReportedMeanArm(label, treatment, mean=mean, sd=sd, total=total), source
+
+
+def _note(derived: Sequence[str], adjustments: Sequence[Adjustment]) -> str | None:
+    """How an Outcome's stored numbers differ from what the source reports, as one
+    sentence for the provenance and the Update Note; None when they don't."""
+    clauses = [*derived, *map(describe, adjustments)]
+    return _sentence("; ".join(clauses)) if clauses else None
 
 
 def _clauses(derived: _Derived) -> tuple[str, ...]:

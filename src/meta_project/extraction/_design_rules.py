@@ -286,7 +286,7 @@ def _apply_rule(
                 mean_cluster_size=cluster_size,
                 icc=default_icc if icc is None else icc,
                 icc_reported=icc is not None,
-                kind=_kind(reported.arms),
+                kind=_outcome_kind(reported),
             )
             return _divide_by_design_effect(_combine_arms(reported.arms), effect)
         case WithinParticipantDesign(icc=icc):
@@ -295,7 +295,7 @@ def _apply_rule(
                 mean_cluster_size=2,
                 icc=icc,
                 icc_reported=False,
-                kind=_kind(reported.arms),
+                kind=_outcome_kind(reported),
             )
             return _divide_by_design_effect(_combine_arms(reported.arms), pair)
         case _:
@@ -328,6 +328,11 @@ def _are_means(arms: ReportedArms) -> TypeIs[tuple[ReportedMeanArm, ...]]:
 
 def _kind(arms: ReportedArms) -> OutcomeKind:
     return "continuous" if _are_means(arms) else "binary"
+
+
+def _outcome_kind(reported: ReportedOutcome) -> OutcomeKind:
+    """The kind of an Outcome's arms, whichever of its lists holds them."""
+    return _kind(reported.arms) if reported.arms else _kind(reported.first_period_arms or ())
 
 
 def _as_means(arms: tuple[ReportedMeanArm, ...]) -> list[ArmMean]:

@@ -10,7 +10,7 @@ differently is kept apart as means, and offered for `/map` only to continuous Ou
 
 import math
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -24,6 +24,7 @@ from meta_project.evidence import (
     ArmMean,
     EvidenceStore,
     IncludedStudy,
+    Resolution,
     ScreenedRecord,
 )
 from meta_project.extraction import Extraction, extract
@@ -248,6 +249,7 @@ def test_an_sd_is_derived_from_a_standard_error_or_a_confidence_interval_and_sai
         _mean_arm("cream", 10, 100, sd=0),
         _mean_arm("cream", 10, 1, sd=3),
         _mean_arm("cream", 10, 100, ci=(11, 9)),
+        _mean_arm("cream", 10, 100, ci=(10.5, 12)),  # an interval that misses its mean
         _mean_arm("cream", math.inf, 100, sd=3),
     ],
 )
@@ -295,6 +297,26 @@ def test_continuous_data_defined_differently_is_kept_apart_as_means_for_the_main
     )
     assert raised.map_targets == ("qol",)
     assert "Vehicle mean 6.1 (SD 2, n 50)" in raised.evidence_seen
+    combined = "on one Treatment combined (means and SDs by the Cochrane Handbook formula)"
+    assert combined in raised.evidence_seen, "the issue says the numbers are not as reported"
     store.add_escalations(LMA, [raised])
     [stored] = store.load(LMA).escalations
     assert stored.mismatches == raised.mismatches
+
+    # Mapped to qol, the means go there with that note in the study's provenance.
+    decided = replace(
+        stored,
+        resolution=Resolution(
+            decision="map",
+            target="qol",
+            decided_by="maintainer",
+            decided_on=date(2026, 12, 6),
+            source="issue comment",
+            recorded_on=date(2026, 12, 6),
+        ),
+    )
+    store.update_escalation(LMA, decided)
+    placed = escalations.with_maintainer_decisions(extraction.study, store.load(LMA))
+    assert placed.outcomes["qol"] == mismatch.arms
+    assert placed.extraction is not None
+    assert combined in placed.extraction.notes["qol"]
