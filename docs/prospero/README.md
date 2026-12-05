@@ -23,7 +23,7 @@ Search the drafts for `⟨FILL` and `⟨CONFIRM`:
 4. **Conflicts of interest** for the review.
 5. **Country.**
 6. **Dates:** the start date (the day you submit) and an end date for the evaluation period (2028-12-31 is suggested).
-7. **Systemic Seed's exact last search date** (November 2025). The dataset audit (#4) will confirm it; until then, leave the month.
+7. ~~Systemic Seed's exact last search date.~~ Settled: 3 November 2023, the JAMA Dermatology 2024 dataset chosen as the Seed on 2026-12-05 (see `docs/seed-dataset-audit.md`).
 8. **Seed Reproduction tolerance for the systemic mean-difference outcomes.** The spec gives a Bayesian tolerance only on the log-OR scale; #10 should set one for EASI, POEM, DLQI and PP-NRS.
 9. **Full protocol availability:** the suggested wording says it is published at launch.
 

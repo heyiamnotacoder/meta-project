@@ -24,6 +24,7 @@ from meta_project.benchmark._dummy_studies import (
     DummySource,
     DummyStudy,
     DummyStudyResult,
+    NoticeAfterInclusion,
     run_dummy_studies,
 )
 from meta_project.benchmark._expectations import (
@@ -33,6 +34,7 @@ from meta_project.benchmark._expectations import (
     EntersOnly,
     ExcludedByRule,
     Expectation,
+    FlaggedConclusionFlip,
     HeldForHuman,
     IncludedAs,
     ListedNotPooled,
@@ -111,6 +113,7 @@ __all__ = [
     "Expectation",
     "ExtractionAgreementScore",
     "ExtractionPair",
+    "FlaggedConclusionFlip",
     "GemtcSuite",
     "HeldForHuman",
     "IncludedAs",
@@ -118,6 +121,7 @@ __all__ = [
     "NetmetaSuite",
     "NewTreatmentFor",
     "NotExtracted",
+    "NoticeAfterInclusion",
     "Observation",
     "OutcomeComparison",
     "PendingSuite",
