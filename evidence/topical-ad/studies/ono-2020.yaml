@@ -4,8 +4,8 @@ design: parallel
 outcomes:
   application-site-reactions:
   - treatment: crisaborole-2pct
-    events: 7
-    total: 10
+    events: 11
+    total: 20
   - treatment: placebo
     events: 1
     total: 2
@@ -16,6 +16,7 @@ sources:
     rows:
     - 564
     - 565
+    note: arms on one Treatment combined
 rob2:
   application-site-reactions:
     overall: high

@@ -33,6 +33,7 @@ export interface LivingMetaAnalysis {
    */
   updates: UpdateNote[];
   version?: Version;
+  seed?: Seed;
 }
 /**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
@@ -392,6 +393,43 @@ export interface Version {
    */
   id: string;
   date: string;
+}
+/**
+ * The Seed Meta-analysis this Living Meta-analysis started from, what its licence lets the site show, and how well its published pooled estimates are reproduced (#9). Absent without a Seed. Never the Seed's trial-level data.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "Seed".
+ */
+export interface Seed {
+  citation: string;
+  doi: string;
+  pmid?: string;
+  lastSearch: string;
+  /**
+   * What the Seed's licence lets the site show, for the reader.
+   */
+  licence: string;
+  /**
+   * How a reproduced estimate is judged to match.
+   */
+  tolerance: string;
+  reproduction: OutcomeReproduction[];
+}
+/**
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "OutcomeReproduction".
+ */
+export interface OutcomeReproduction {
+  outcomeId: string;
+  /**
+   * Published estimates reproduced with both 95% CI bounds.
+   */
+  matched: number;
+  total: number;
+  /**
+   * Why the others differ, with the evidence.
+   */
+  trace?: string;
 }
 /**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema

@@ -48,15 +48,15 @@ sources:
       outcome/20230724_Local AE.xlsx
     rows:
     - 108
-    note: first of 2 rows used; rows 109 not used; events and participants divided by the design effect
-      1.5 (assumed ICC 0.5)
+    note: row 108 of 2 used; rows 109 not used; events and participants divided by the design effect 1.5
+      (assumed ICC 0.5)
   skin-thinning:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Local AE.xlsx
     rows:
     - 106
-    note: first of 2 rows used; rows 110 not used; events and participants divided by the design effect
-      1.5 (assumed ICC 0.5)
+    note: row 106 of 2 used; rows 110 not used; events and participants divided by the design effect 1.5
+      (assumed ICC 0.5)
 rob2:
   iga-success:
     overall: high

@@ -1,8 +1,9 @@
 """`benchmark`: scores the automation against cases with known answers, run by hand for the
 paper and never as a CI gate (ADR-0003).
 
-- Back-tests of screening against a Seed's own included and excluded studies (#22,
-  ADR-0008). Extraction agreement joins them later.
+- Back-tests against a Seed (#22, ADR-0008): screening scored against the Seed's own
+  included and excluded studies, then extraction and RoB 2 scored against the Seed's own
+  data for each included study the pipeline kept.
 - RoB agreement with a Seed (`score_rob_agreement`, ADR-0012): raw agreement and Cohen's
   kappa, overall and per domain, with every disagreement and the pipeline's support for it.
 - Benchmark runs (#21, ADR-0010): every Dummy Study through Seam 1, scored against its
@@ -10,7 +11,7 @@ paper and never as a CI gate (ADR-0003).
   its reference fixtures (Seam 2).
 """
 
-from meta_project.benchmark._back_test import BackTestResult, run_back_test
+from meta_project.benchmark._back_test import BackTestResult, NotExtracted, run_back_test
 from meta_project.benchmark._back_test_set import (
     BackTestSet,
     BenchmarkError,
@@ -23,17 +24,30 @@ from meta_project.benchmark._dummy_studies import (
     DummySource,
     DummyStudy,
     DummyStudyResult,
+    NoticeAfterInclusion,
     run_dummy_studies,
 )
 from meta_project.benchmark._expectations import (
+    AllOf,
     AnalysedWithArms,
     DummyStudyRun,
+    EntersOnly,
     ExcludedByRule,
     Expectation,
+    FlaggedConclusionFlip,
     HeldForHuman,
+    IncludedAs,
     ListedNotPooled,
+    NewTreatmentFor,
     Observation,
+    Replaces,
     ScreenedAs,
+)
+from meta_project.benchmark._extraction_agreement import (
+    ExtractionAgreementScore,
+    ExtractionPair,
+    OutcomeComparison,
+    score_extraction,
 )
 from meta_project.benchmark._report import (
     BENCHMARK_FILE,
@@ -81,6 +95,7 @@ __all__ = [
     "DUMMY_STUDIES",
     "RULES",
     "Agreement",
+    "AllOf",
     "AnalysedWithArms",
     "BackTestResult",
     "BackTestSet",
@@ -93,16 +108,26 @@ __all__ = [
     "DummyStudy",
     "DummyStudyResult",
     "DummyStudyRun",
+    "EntersOnly",
     "ExcludedByRule",
     "Expectation",
+    "ExtractionAgreementScore",
+    "ExtractionPair",
+    "FlaggedConclusionFlip",
     "GemtcSuite",
     "HeldForHuman",
+    "IncludedAs",
     "ListedNotPooled",
     "NetmetaSuite",
+    "NewTreatmentFor",
+    "NotExtracted",
+    "NoticeAfterInclusion",
     "Observation",
+    "OutcomeComparison",
     "PendingSuite",
     "Rate",
     "RecordVerdict",
+    "Replaces",
     "RobAgreementScore",
     "RobDisagreement",
     "RobPair",
@@ -122,6 +147,7 @@ __all__ = [
     "run_benchmark",
     "run_dummy_studies",
     "run_statistics",
+    "score_extraction",
     "score_rob_agreement",
     "score_screening",
     "write_back_test_report",

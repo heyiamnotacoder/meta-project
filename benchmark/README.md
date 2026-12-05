@@ -6,7 +6,7 @@ Hand-run validation for the paper, never a CI gate (spec #1; ADR-0003, ADR-0008,
 
 One run scores two things, tied to the Pipeline Version and the git commit:
 
-- **Dummy Studies**: made-up trial records, each written to test one decision rule, run one at a time through the real daily pipeline on a scratch copy of a benchmark Living Meta-analysis in `dummy-studies/` (one also starts with an Included Study), with the source text extraction reads, and scored against a known correct outcome. The catalogue is `src/meta_project/benchmark/_catalogue.py`. Every decision rule in the spec is listed, with its Dummy Studies or the ticket whose stage it is waiting for.
+- **Dummy Studies**: made-up trial records, each written to test one decision rule, run one at a time through the real daily pipeline on a scratch copy of a benchmark Living Meta-analysis in `dummy-studies/` (some start with Included Studies: a trial to share a registry ID with, a Registry Result to replace, a small network to flip or make inconsistent), with the source text extraction reads (and, for a retraction, a notice PubMed links the next day), and scored against a known correct outcome. The catalogue is `src/meta_project/benchmark/_catalogue.py`. Every decision rule in the spec has at least one Dummy Study; a rule the spec adds later is listed as awaiting its ticket until it has one.
 - **Statistics fixtures** (Seam 2): each NMA engine fitted to its reference outputs (R `netmeta`; Stata multivariate REML with R `metafor` REML; R `gemtc`, sampled with a fixed `random_seed`), every quantity scored against the spec's tolerance. A Bayesian posterior median or 95% CrI bound passes within ±0.02 on the log-OR scale or twice its Monte Carlo standard error, whichever is larger; SUCRA within ±3 points. Node-splits get looser bounds, but must agree exactly on whether p < 0.05. A run that does not converge is a failed case.
 
 A Dummy Study can never enter a real Living Meta-analysis: its record comes from the reserved `dummy` source, which the evidence store refuses unless the definition says `purpose: benchmark`.
@@ -23,7 +23,7 @@ It writes `results/benchmark-run--<pipeline-version>.json`, replacing the earlie
 
 A back-test runs the real daily search and screening blind over a past window, from an as-of date to the Seed's last search, and scores it against the Seed's own included and excluded studies.
 
-- `back-tests/<living-meta-analysis>.json`: the back-test set. It names the Living Meta-analysis (its eligibility rule and Search Strategy are read from the evidence store), the Seed, `asOf` and `through` dates, and every Seed study whose reports entered PubMed in that window, with its PMIDs, DOIs and registry IDs, the Seed's decision, and the Seed's reason for each exclusion.
+- `back-tests/<living-meta-analysis>.json`: the back-test set. It names the Living Meta-analysis (its eligibility rule and Search Strategy are read from the evidence store), the Seed, `asOf` and `through` dates, and every Seed study whose reports entered PubMed in that window, with its PMIDs, DOIs and registry IDs, the Seed's decision, and the Seed's reason for each exclusion. An included study whose Seed data is loaded names its study file as `evidenceStudy`, so the pipeline's extraction and RoB 2 of it are scored against the Seed's. Before the Living Meta-analysis has a Search Strategy (go-live, #23), the set gives the `queries` to run.
 - `results/back-test--<living-meta-analysis>--<pipeline-version>.json`: the scored report, one per Living Meta-analysis and Pipeline Version, checked against `schema/benchmark.schema.json`.
 
 Run one with the real models (needs `ANTHROPIC_API_KEY`; `NCBI_API_KEY` is optional):
@@ -42,8 +42,9 @@ A back-test set file looks like this:
   "seed": "Lax 2024, Cochrane Database Syst Rev, CD015064.pub2",
   "asOf": "2021-06-29",
   "through": "2023-06-29",
+  "queries": {"pubmed": "(eczema*[tiab] OR \"atopic dermatitis\"[tiab]) AND randomized[tiab]"},
   "studies": [
-    {"label": "Example 2022", "seedDecision": "include", "pmids": ["12345678"], "registryIds": ["NCT01234567"]},
+    {"label": "Example 2022", "seedDecision": "include", "pmids": ["12345678"], "registryIds": ["NCT01234567"], "evidenceStudy": "example-2022"},
     {"label": "Other 2022", "seedDecision": "exclude", "seedReason": "Wrong population", "dois": ["10.1000/xyz"]}
   ]
 }

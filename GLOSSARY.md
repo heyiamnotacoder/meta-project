@@ -15,7 +15,7 @@ A network meta-analysis of many treatments for one condition, kept current by a 
 _Avoid_: meta project (for a single topic), living review, topic
 
 **Outcome**:
-One endpoint inside a Living Meta-analysis, with its own treatment network and pooled estimates. Binary (events per arm, pooled as odds ratios) or continuous (mean, SD and n per arm, pooled as a mean difference, or a standardised mean difference when trials use different scales) (ADR-0014).
+One endpoint inside a Living Meta-analysis, with its own treatment network and pooled estimates. Binary (events per arm, pooled as odds ratios) or continuous (mean, SD and n per arm, pooled as a mean difference, or a standardised mean difference when trials use different scales) (ADR-0014). The daily update extracts both kinds; an SD a trial gives only as a standard error or a 95% CI is derived by the Cochrane Handbook's formulas (ADR-0016).
 _Avoid_: endpoint (in prose), result
 
 **Effect measure**:
@@ -33,7 +33,7 @@ The recent, most complete published meta-analysis that a Living Meta-analysis is
 _Avoid_: base paper, source review
 
 **Seed Reproduction**:
-Recreating the Seed Meta-analysis's pooled results from its own per-study data tables. A Living Meta-analysis goes live only once its Seed Reproduction matches the published results.
+Recreating the Seed Meta-analysis's pooled results from its own per-study data tables. A Living Meta-analysis goes live only once its Seed Reproduction matches the published results, or every estimate that does not match is traced: what explains the difference is recorded, with its evidence, for the Maintainer to accept.
 _Avoid_: baseline, initial analysis
 
 **Search Strategy**:
@@ -44,7 +44,7 @@ The permanent record of every search hit ever screened for a Living Meta-analysi
 _Avoid_: search log, history
 
 **Pipeline Version**:
-The model IDs plus the prompt-set version that made an automated decision. Every Screening Ledger entry, extraction, RoB judgement and Update Note records one, so each decision can be scored against that version's Benchmark.
+The model IDs plus the prompt-set version that made an automated decision. Every Screening Ledger entry, extraction, RoB judgement and Update Note records the part that made it (screening's, extraction's or the Update Note's), so each decision can be scored against that version's Benchmark. A Benchmark report names the whole Pipeline Version it scored: screening and extraction together.
 _Avoid_: model version, prompt version (alone)
 
 **Included Study**:
@@ -103,7 +103,7 @@ A fixed set of cases with known correct answers that the automation is scored ag
 _Avoid_: test set, eval
 
 **Back-test**:
-A Benchmark run that applies the pipeline blind to a past window (from an as-of date to the Seed's last search) and scores its screening against the Seed's own included and excluded studies.
+A Benchmark run that applies the pipeline blind to a past window (from an as-of date to the Seed's last search) and scores its screening against the Seed's own included and excluded studies, and its extraction and RoB 2 judgements against the Seed's own data for the studies both included.
 _Avoid_: retrospective test, replay
 
 **Back-test Set**:

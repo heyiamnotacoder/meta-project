@@ -1,11 +1,12 @@
-# Like benchmark-systemic-ad, but starting with one Included Study (made up), for Dummy Studies
-# that need one: a later report of the same trial shares its registry ID (ticket #21).
+# Like benchmark-systemic-ad, but starting with Included Studies (made up), for Dummy Studies
+# that need them: a later report of the same trial shares a registry ID, a journal
+# publication replaces a Registry Result, or a trial does not connect to them (ticket #21).
 # It is copied into a scratch folder for each Dummy Study and never published.
 # `purpose: benchmark` is what lets it hold Dummy Studies; every real Living Meta-analysis
 # refuses them. The eligibility rule follows the systemic atopic dermatitis pilot's
 # (docs/prospero/systemic-ad.md), so Dummy Studies test the screening prompts on a real rule.
 id: benchmark-systemic-ad-with-included-study
-title: "Benchmark: systemic atopic dermatitis, with one Included Study (Dummy Studies only)"
+title: "Benchmark: systemic atopic dermatitis, with Included Studies (Dummy Studies only)"
 condition: Moderate-to-severe atopic dermatitis
 purpose: benchmark
 framework: frequentist
@@ -24,6 +25,11 @@ treatments:
 outcomes:
   - id: easi-75
     name: EASI-75
+    kind: binary
+    effect_measure: OR
+    better: higher
+  - id: iga-0-1
+    name: IGA 0/1 (clear or almost clear)
     kind: binary
     effect_measure: OR
     better: higher

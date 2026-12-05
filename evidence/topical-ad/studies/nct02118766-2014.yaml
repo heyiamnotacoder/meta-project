@@ -11,10 +11,10 @@ outcomes:
     total: 256
   application-site-reactions:
   - treatment: crisaborole-2pct
-    events: 120
+    events: 41
     total: 502
   - treatment: placebo
-    events: 48
+    events: 10
     total: 252
   pigmentation-changes:
   - treatment: crisaborole-2pct
@@ -38,8 +38,8 @@ sources:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Local AE.xlsx
     rows:
-    - 469
-    note: first of 3 rows used; rows 470, 471 not used
+    - 471
+    note: row 471 of 3 used; rows 469, 470 not used
   pigmentation-changes:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Local AE.xlsx
