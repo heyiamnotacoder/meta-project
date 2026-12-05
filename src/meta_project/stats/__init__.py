@@ -2,8 +2,10 @@
 
 Every engine sits behind `fit` and returns the same `NetworkFit`: estimates vs the
 reference, the league table, rankings, heterogeneity, consistency diagnostics and the
-studies that could not be pooled. The model specification's type picks the engine:
-`FrequentistModel` (`netmeta`-style or Stata-REML-style) or `BayesianModel` (`gemtc`).
+studies that could not be pooled. The network is binary (odds ratios) or continuous (mean
+or standardised mean differences). The model specification's type picks the engine:
+`FrequentistModel` (`netmeta`-style or Stata-REML-style) or `BayesianModel` (`gemtc`,
+binary networks only so far).
 """
 
 from meta_project.stats._bayesian import fit_bayesian
@@ -16,6 +18,10 @@ from meta_project.stats._types import (
     BinaryStudy,
     Comparison,
     ComparisonEvidence,
+    ContinuousArm,
+    ContinuousMeasure,
+    ContinuousNetwork,
+    ContinuousStudy,
     Diagnostics,
     Direction,
     Effects,
@@ -23,9 +29,10 @@ from meta_project.stats._types import (
     FrequentistModel,
     FrequentistStyle,
     GlobalInconsistencyTest,
-    LogInterval,
+    Interval,
     ModelSpec,
     MonteCarloStandardErrors,
+    Network,
     NetworkFit,
     NoConnectedEvidenceError,
     NodeSplit,
@@ -50,6 +57,10 @@ __all__ = [
     "BinaryStudy",
     "Comparison",
     "ComparisonEvidence",
+    "ContinuousArm",
+    "ContinuousMeasure",
+    "ContinuousNetwork",
+    "ContinuousStudy",
     "Diagnostics",
     "Direction",
     "Effects",
@@ -57,9 +68,10 @@ __all__ = [
     "FrequentistModel",
     "FrequentistStyle",
     "GlobalInconsistencyTest",
-    "LogInterval",
+    "Interval",
     "ModelSpec",
     "MonteCarloStandardErrors",
+    "Network",
     "NetworkFit",
     "NoConnectedEvidenceError",
     "NodeSplit",
@@ -79,7 +91,7 @@ __all__ = [
 ]
 
 
-def fit(network: BinaryNetwork, model: ModelSpec) -> NetworkFit:
+def fit(network: Network, model: ModelSpec) -> NetworkFit:
     """Fit `network` with `model`.
 
     Studies that cannot be pooled (fewer than two arms, not connected to the reference,

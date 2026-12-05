@@ -29,7 +29,9 @@ def study(label: str) -> IncludedStudy:
 
 
 def arms(label: str, outcome: str) -> dict[str, tuple[int, int]]:
-    return {a.treatment: (a.events, a.total) for a in study(label).outcomes[outcome]}
+    data = study(label).outcomes[outcome]
+    assert all(isinstance(a, ArmCount) for a in data)
+    return {a.treatment: (a.events, a.total) for a in data if isinstance(a, ArmCount)}
 
 
 def test_within_participant_studies_carry_the_seeds_variance_adjusted_counts() -> None:

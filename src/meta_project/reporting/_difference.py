@@ -4,12 +4,13 @@ It is the only source of an Update Note's facts, so the note can never state a n
 that isn't in the analysis.
 """
 
-import math
 from dataclasses import dataclass
 
-from meta_project.evidence import Escalation, IncludedStudy, SourceKind
+from meta_project import stats
+from meta_project.evidence import EffectMeasure, Escalation, IncludedStudy, SourceKind
 from meta_project.reporting._outcome import OutcomeAnalysis, UnpooledReason
 from meta_project.reporting._review import UpdateReview, review_update
+from meta_project.reporting._scale import shown
 from meta_project.reporting._snapshot import AnalysedLivingMetaAnalysis
 from meta_project.stats import NetworkFit
 
@@ -26,15 +27,20 @@ class AddedStudy:
 
 @dataclass(frozen=True)
 class Interval:
-    """An estimate and its 95% interval, on the ratio scale."""
+    """An estimate and its 95% interval, on the effect measure's own scale."""
 
     estimate: float
     lower: float
     upper: float
 
     @classmethod
-    def from_log(cls, log_estimate: float, lower: float, upper: float) -> "Interval":
-        return cls(math.exp(log_estimate), math.exp(lower), math.exp(upper))
+    def shown(
+        cls, measure: EffectMeasure, value: stats.Interval | stats.RelativeEffect
+    ) -> "Interval":
+        """`value`, on the analysis scale, as readers see it (odds ratios as ratios)."""
+        return cls(
+            shown(measure, value.estimate), shown(measure, value.lower), shown(measure, value.upper)
+        )
 
 
 @dataclass(frozen=True)
@@ -274,7 +280,7 @@ def _interval(analysis: OutcomeAnalysis, treatment: str) -> Interval | None:
     effect = next((e for e in analysis.fit.effects if e.treatment == treatment), None)
     if effect is None:
         return None
-    return Interval.from_log(effect.log_estimate, effect.lower, effect.upper)
+    return Interval.shown(analysis.outcome.effect_measure, effect)
 
 
 def _rank_changes(

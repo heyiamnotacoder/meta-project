@@ -45,7 +45,7 @@ class Design:
     parameters: tuple[str, ...]
 
 
-def om_scale(network: PooledNetwork) -> float:
+def om_scale(network: PooledNetwork[BinaryStudy]) -> float:
     """gemtc's `guess.scale`: the largest |log OR| between two arms of one study."""
     return max(
         abs(_corrected_log_odds(second) - _corrected_log_odds(first))
@@ -54,7 +54,7 @@ def om_scale(network: PooledNetwork) -> float:
     )
 
 
-def consistency_design(network: PooledNetwork) -> Design:
+def consistency_design(network: PooledNetwork[BinaryStudy]) -> Design:
     """Parameters: each non-reference Treatment's log OR vs the reference."""
     parameters = tuple(effect_parameter(t) for t in network.treatments[1:])
     column = {t: i for i, t in enumerate(network.treatments[1:])}
@@ -65,7 +65,7 @@ def consistency_design(network: PooledNetwork) -> Design:
     return _design(network.studies, parameters, coefficients)
 
 
-def splittable_comparisons(network: PooledNetwork) -> tuple[tuple[str, str], ...]:
+def splittable_comparisons(network: PooledNetwork[BinaryStudy]) -> tuple[tuple[str, str], ...]:
     """gemtc's `mtc.nodesplit.comparisons`: pairs with both direct and indirect evidence.
 
     Direct: some study has both arms. Indirect: the two are still connected once every
@@ -88,7 +88,7 @@ DIRECT = "direct"
 """The name of the node-split model's direct-evidence parameter in `Design.parameters`."""
 
 
-def node_split_design(network: PooledNetwork, t1: str, t2: str) -> Design:
+def node_split_design(network: PooledNetwork[BinaryStudy], t1: str, t2: str) -> Design:
     """gemtc's node-split model for `t2` vs `t1`.
 
     Studies with both arms are rewritten as gemtc does: a three-arm study keeps only the two

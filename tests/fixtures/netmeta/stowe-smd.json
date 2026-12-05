@@ -1,0 +1,937 @@
+{
+  "source": "R 4.3.3, netmeta 3.7.0, meta 9.0.0: pairwise(sm = \"SMD\") with meta's defaults",
+  "reference": "placebo",
+  "better": "lower",
+  "measure": "SMD",
+  "arms": [
+    {
+      "study": "DA(pr/B) Int",
+      "treatment": "dopamine-agonist",
+      "mean": -1.9,
+      "sd": 4.3,
+      "total": 152
+    },
+    {
+      "study": "DA(pr/B) Int",
+      "treatment": "placebo",
+      "mean": -0.3,
+      "sd": 4.4,
+      "total": 76
+    },
+    {
+      "study": "DA(B) Germany",
+      "treatment": "dopamine-agonist",
+      "mean": -3.4,
+      "sd": 2.78,
+      "total": 20
+    },
+    {
+      "study": "DA(B) Germany",
+      "treatment": "placebo",
+      "mean": 0.3,
+      "sd": 3.66,
+      "total": 20
+    },
+    {
+      "study": "DA(C)Spain",
+      "treatment": "dopamine-agonist",
+      "mean": -3.33,
+      "sd": 3.47,
+      "total": 14
+    },
+    {
+      "study": "DA(C)Spain",
+      "treatment": "placebo",
+      "mean": -2.47,
+      "sd": 3.91,
+      "total": 12
+    },
+    {
+      "study": "DA(C) UK",
+      "treatment": "dopamine-agonist",
+      "mean": -2,
+      "sd": 2.33,
+      "total": 18
+    },
+    {
+      "study": "DA(C) UK",
+      "treatment": "placebo",
+      "mean": -0.7,
+      "sd": 2.25,
+      "total": 16
+    },
+    {
+      "study": "DA(C) USA",
+      "treatment": "dopamine-agonist",
+      "mean": -2.08,
+      "sd": 3.19,
+      "total": 89
+    },
+    {
+      "study": "DA(C) USA",
+      "treatment": "placebo",
+      "mean": -0.77,
+      "sd": 3.34,
+      "total": 46
+    },
+    {
+      "study": "DA(pe) N America",
+      "treatment": "dopamine-agonist",
+      "mean": -1.8,
+      "sd": 4.8,
+      "total": 189
+    },
+    {
+      "study": "DA(pe) N America",
+      "treatment": "placebo",
+      "mean": -0.2,
+      "sd": 4.8,
+      "total": 187
+    },
+    {
+      "study": "DA(Pr) Aus/ger",
+      "treatment": "dopamine-agonist",
+      "mean": -2.3,
+      "sd": 2.7,
+      "total": 23
+    },
+    {
+      "study": "DA(Pr) Aus/ger",
+      "treatment": "placebo",
+      "mean": 0.4,
+      "sd": 3.5,
+      "total": 37
+    },
+    {
+      "study": "DA(Pr) CLEOPATRA",
+      "treatment": "dopamine-agonist",
+      "mean": -2.8,
+      "sd": 2.83,
+      "total": 200
+    },
+    {
+      "study": "DA(Pr) CLEOPATRA",
+      "treatment": "placebo",
+      "mean": -0.9,
+      "sd": 5,
+      "total": 100
+    },
+    {
+      "study": "DA(Pr) Denmark",
+      "treatment": "dopamine-agonist",
+      "mean": -1.2,
+      "sd": 2.9,
+      "total": 29
+    },
+    {
+      "study": "DA(Pr) Denmark",
+      "treatment": "placebo",
+      "mean": -0.9,
+      "sd": 5,
+      "total": 29
+    },
+    {
+      "study": "DA(Pr) Europe",
+      "treatment": "dopamine-agonist",
+      "mean": -1.94,
+      "sd": 2.59,
+      "total": 174
+    },
+    {
+      "study": "DA(Pr) Europe",
+      "treatment": "placebo",
+      "mean": -0.12,
+      "sd": 3.11,
+      "total": 180
+    },
+    {
+      "study": "DA(Pr) US/CANADA",
+      "treatment": "dopamine-agonist",
+      "mean": -2.4,
+      "sd": 3.4,
+      "total": 174
+    },
+    {
+      "study": "DA(Pr) US/CANADA",
+      "treatment": "placebo",
+      "mean": -0.7,
+      "sd": 3.7,
+      "total": 172
+    },
+    {
+      "study": "DA(Pr) EASE-PD",
+      "treatment": "dopamine-agonist",
+      "mean": -2.1,
+      "sd": 4.54,
+      "total": 201
+    },
+    {
+      "study": "DA(Pr) EASE-PD",
+      "treatment": "placebo",
+      "mean": -0.3,
+      "sd": 4.41,
+      "total": 190
+    },
+    {
+      "study": "DA(Pr) France/Eng",
+      "treatment": "dopamine-agonist",
+      "mean": -1.74,
+      "sd": 2.36,
+      "total": 23
+    },
+    {
+      "study": "DA(Pr) France/Eng",
+      "treatment": "placebo",
+      "mean": -2.22,
+      "sd": 3,
+      "total": 23
+    },
+    {
+      "study": "DA(Pr) UK/Israel",
+      "treatment": "dopamine-agonist",
+      "mean": -1.33,
+      "sd": 2.35,
+      "total": 42
+    },
+    {
+      "study": "DA(Pr) UK/Israel",
+      "treatment": "placebo",
+      "mean": -0.75,
+      "sd": 2.81,
+      "total": 22
+    },
+    {
+      "study": "DA(Pr) USA",
+      "treatment": "dopamine-agonist",
+      "mean": -1.53,
+      "sd": 4.28,
+      "total": 90
+    },
+    {
+      "study": "DA(Pr) USA",
+      "treatment": "placebo",
+      "mean": -1.22,
+      "sd": 3.7,
+      "total": 53
+    },
+    {
+      "study": "COMTI(E) Colemen",
+      "treatment": "comti",
+      "mean": -1.6,
+      "sd": 2.5,
+      "total": 129
+    },
+    {
+      "study": "COMTI(E) Colemen",
+      "treatment": "placebo",
+      "mean": -0.9,
+      "sd": 3.4,
+      "total": 74
+    },
+    {
+      "study": "COMTI(E) ComQol",
+      "treatment": "comti",
+      "mean": -1,
+      "sd": 1.9,
+      "total": 174
+    },
+    {
+      "study": "COMTI(E) ComQol",
+      "treatment": "placebo",
+      "mean": -0.9,
+      "sd": 2,
+      "total": 96
+    },
+    {
+      "study": "COMTI(E) INT-OZ",
+      "treatment": "comti",
+      "mean": -0.86,
+      "sd": 2.9,
+      "total": 99
+    },
+    {
+      "study": "COMTI(E) INT-OZ",
+      "treatment": "placebo",
+      "mean": -0.54,
+      "sd": 3.13,
+      "total": 63
+    },
+    {
+      "study": "LARGO",
+      "treatment": "comti",
+      "mean": -1.2,
+      "sd": 2.21,
+      "total": 218
+    },
+    {
+      "study": "LARGO",
+      "treatment": "placebo",
+      "mean": -0.4,
+      "sd": 2.21,
+      "total": 218
+    },
+    {
+      "study": "LARGO",
+      "treatment": "maobi",
+      "mean": -1.18,
+      "sd": 2.23,
+      "total": 222
+    },
+    {
+      "study": "COMTI(E) Nomecomt",
+      "treatment": "comti",
+      "mean": -1.3,
+      "sd": 2.2,
+      "total": 85
+    },
+    {
+      "study": "COMTI(E) Nomecomt",
+      "treatment": "placebo",
+      "mean": -0.1,
+      "sd": 2.45,
+      "total": 86
+    },
+    {
+      "study": "COMTI(E) Sth Korea",
+      "treatment": "comti",
+      "mean": -1.5,
+      "sd": 2.55,
+      "total": 98
+    },
+    {
+      "study": "COMTI(E) Sth Korea",
+      "treatment": "placebo",
+      "mean": -1,
+      "sd": 2.29,
+      "total": 99
+    },
+    {
+      "study": "COMTI(E) UK/Irish",
+      "treatment": "comti",
+      "mean": -1.1,
+      "sd": 2.55,
+      "total": 115
+    },
+    {
+      "study": "COMTI(E) UK/Irish",
+      "treatment": "placebo",
+      "mean": -0.3,
+      "sd": 2.85,
+      "total": 57
+    },
+    {
+      "study": "COMTI(T) China",
+      "treatment": "comti",
+      "mean": -1.9,
+      "sd": 3.3,
+      "total": 20
+    },
+    {
+      "study": "COMTI(T) China",
+      "treatment": "placebo",
+      "mean": 0.15,
+      "sd": 3.3,
+      "total": 20
+    },
+    {
+      "study": "COMTI(T) Europe",
+      "treatment": "comti",
+      "mean": -2.03,
+      "sd": 2.6,
+      "total": 60
+    },
+    {
+      "study": "COMTI(T) Europe",
+      "treatment": "placebo",
+      "mean": -0.67,
+      "sd": 2.8,
+      "total": 58
+    },
+    {
+      "study": "COMTI(T) TFSG1",
+      "treatment": "comti",
+      "mean": -1.61,
+      "sd": 1.77,
+      "total": 40
+    },
+    {
+      "study": "COMTI(T) TFSG1",
+      "treatment": "placebo",
+      "mean": -0.04,
+      "sd": 1.75,
+      "total": 42
+    },
+    {
+      "study": "COMTI(T) TFSG3",
+      "treatment": "comti",
+      "mean": -2,
+      "sd": 2.49,
+      "total": 69
+    },
+    {
+      "study": "COMTI(T) TFSG3",
+      "treatment": "placebo",
+      "mean": -0.3,
+      "sd": 2.55,
+      "total": 72
+    },
+    {
+      "study": "COMTI(T) TIPS I",
+      "treatment": "comti",
+      "mean": -1.78,
+      "sd": 2.76,
+      "total": 31
+    },
+    {
+      "study": "COMTI(T) TIPS I",
+      "treatment": "placebo",
+      "mean": -0.11,
+      "sd": 2.63,
+      "total": 37
+    },
+    {
+      "study": "MAOBI(R) PRESTO",
+      "treatment": "maobi",
+      "mean": -1.85,
+      "sd": 2.5,
+      "total": 149
+    },
+    {
+      "study": "MAOBI(R) PRESTO",
+      "treatment": "placebo",
+      "mean": -0.91,
+      "sd": 2.5,
+      "total": 159
+    },
+    {
+      "study": "MAOBI(ZS) USA",
+      "treatment": "maobi",
+      "mean": -2.2,
+      "sd": 2.43,
+      "total": 94
+    },
+    {
+      "study": "MAOBI(ZS) USA",
+      "treatment": "placebo",
+      "mean": -0.6,
+      "sd": 2.49,
+      "total": 46
+    }
+  ],
+  "contrasts": [
+    {
+      "study": "DA(pr/B) Int",
+      "treatment": "dopamine-agonist",
+      "versus": "placebo",
+      "estimate": -0.3692215373577,
+      "se": 0.14154786977495
+    },
+    {
+      "study": "DA(B) Germany",
+      "treatment": "dopamine-agonist",
+      "versus": "placebo",
+      "estimate": -1.13848848525346,
+      "se": 0.340884071772478
+    },
+    {
+      "study": "DA(C)Spain",
+      "treatment": "dopamine-agonist",
+      "versus": "placebo",
+      "estimate": -0.23380962899978,
+      "se": 0.39473179770554
+    },
+    {
+      "study": "DA(C) UK",
+      "treatment": "dopamine-agonist",
+      "versus": "placebo",
+      "estimate": -0.566980559215741,
+      "se": 0.350404067854829
+    },
+    {
+      "study": "DA(C) USA",
+      "treatment": "dopamine-agonist",
+      "versus": "placebo",
+      "estimate": -0.4041302823864,
+      "se": 0.183248408286772
+    },
+    {
+      "study": "DA(pe) N America",
+      "treatment": "dopamine-agonist",
+      "versus": "placebo",
+      "estimate": -0.333333333333333,
+      "se": 0.103857368592743
+    },
+    {
+      "study": "DA(Pr) Aus/ger",
+      "treatment": "dopamine-agonist",
+      "versus": "placebo",
+      "estimate": -0.838500393147547,
+      "se": 0.276340934609461
+    },
+    {
+      "study": "DA(Pr) CLEOPATRA",
+      "treatment": "dopamine-agonist",
+      "versus": "placebo",
+      "estimate": -0.514197669481083,
+      "se": 0.124260474027342
+    },
+    {
+      "study": "DA(Pr) Denmark",
+      "treatment": "dopamine-agonist",
+      "versus": "placebo",
+      "estimate": -0.0734003303837862,
+      "se": 0.262701279293126
+    },
+    {
+      "study": "DA(Pr) Europe",
+      "treatment": "dopamine-agonist",
+      "versus": "placebo",
+      "estimate": -0.634977084395295,
+      "se": 0.108959477438
+    },
+    {
+      "study": "DA(Pr) US/CANADA",
+      "treatment": "dopamine-agonist",
+      "versus": "placebo",
+      "estimate": -0.478563699250647,
+      "se": 0.109050622773257
+    },
+    {
+      "study": "DA(Pr) EASE-PD",
+      "treatment": "dopamine-agonist",
+      "versus": "placebo",
+      "estimate": -0.402027153366427,
+      "se": 0.102200611165094
+    },
+    {
+      "study": "DA(Pr) France/Eng",
+      "treatment": "dopamine-agonist",
+      "versus": "placebo",
+      "estimate": 0.177841216687062,
+      "se": 0.295466239856838
+    },
+    {
+      "study": "DA(Pr) UK/Israel",
+      "treatment": "dopamine-agonist",
+      "versus": "placebo",
+      "estimate": -0.23059376805448,
+      "se": 0.263968723757937
+    },
+    {
+      "study": "DA(Pr) USA",
+      "treatment": "dopamine-agonist",
+      "versus": "placebo",
+      "estimate": -0.0760602292624408,
+      "se": 0.173202954554044
+    },
+    {
+      "study": "COMTI(E) Colemen",
+      "treatment": "comti",
+      "versus": "placebo",
+      "estimate": -0.244771592194492,
+      "se": 0.146331885758029
+    },
+    {
+      "study": "COMTI(E) ComQol",
+      "treatment": "comti",
+      "versus": "placebo",
+      "estimate": -0.0516518571592885,
+      "se": 0.127156335609258
+    },
+    {
+      "study": "COMTI(E) INT-OZ",
+      "treatment": "comti",
+      "versus": "placebo",
+      "estimate": -0.106979601376847,
+      "se": 0.161274142136607
+    },
+    {
+      "study": "LARGO",
+      "treatment": "comti",
+      "versus": "maobi",
+      "estimate": -0.00902214288441944,
+      "se": 0.0953505234448034
+    },
+    {
+      "study": "LARGO",
+      "treatment": "comti",
+      "versus": "placebo",
+      "estimate": -0.360885715376777,
+      "se": 0.0962978574621749
+    },
+    {
+      "study": "LARGO",
+      "treatment": "placebo",
+      "versus": "maobi",
+      "estimate": 0.351863572492358,
+      "se": 0.0958422635121785
+    },
+    {
+      "study": "COMTI(E) Nomecomt",
+      "treatment": "comti",
+      "versus": "placebo",
+      "estimate": -0.515221300617023,
+      "se": 0.155463150580337
+    },
+    {
+      "study": "COMTI(E) Sth Korea",
+      "treatment": "comti",
+      "versus": "placebo",
+      "estimate": -0.20637079677223,
+      "se": 0.142874719258187
+    },
+    {
+      "study": "COMTI(E) UK/Irish",
+      "treatment": "comti",
+      "versus": "placebo",
+      "estimate": -0.301593885951133,
+      "se": 0.162800267655623
+    },
+    {
+      "study": "COMTI(T) China",
+      "treatment": "comti",
+      "versus": "placebo",
+      "estimate": -0.621212121212121,
+      "se": 0.323765047903971
+    },
+    {
+      "study": "COMTI(T) Europe",
+      "treatment": "comti",
+      "versus": "placebo",
+      "estimate": -0.50367987947743,
+      "se": 0.187037477794832
+    },
+    {
+      "study": "COMTI(T) TFSG1",
+      "treatment": "comti",
+      "versus": "placebo",
+      "estimate": -0.892157787785252,
+      "se": 0.231652433919131
+    },
+    {
+      "study": "COMTI(T) TFSG3",
+      "treatment": "comti",
+      "versus": "placebo",
+      "estimate": -0.674382149039056,
+      "se": 0.173188849404264
+    },
+    {
+      "study": "COMTI(T) TIPS I",
+      "treatment": "comti",
+      "versus": "placebo",
+      "estimate": -0.620847874132664,
+      "se": 0.249237433052187
+    },
+    {
+      "study": "MAOBI(R) PRESTO",
+      "treatment": "maobi",
+      "versus": "placebo",
+      "estimate": -0.376,
+      "se": 0.11502271108603
+    },
+    {
+      "study": "MAOBI(ZS) USA",
+      "treatment": "maobi",
+      "versus": "placebo",
+      "estimate": -0.653134084174689,
+      "se": 0.184122087387546
+    }
+  ],
+  "pooled_treatments": ["comti", "dopamine-agonist", "maobi", "placebo"],
+  "Q": 47.445674617884,
+  "df": 27,
+  "I2": 0.430928104248671,
+  "tau2": 0.0185784874899463,
+  "common": {
+    "league": [
+      {
+        "treatment": "comti",
+        "versus": "dopamine-agonist",
+        "estimate": 0.0692472838798819,
+        "lower": -0.0486371028363922,
+        "upper": 0.187131670596156
+      },
+      {
+        "treatment": "comti",
+        "versus": "maobi",
+        "estimate": 0.0383943631390591,
+        "lower": -0.0996378198991583,
+        "upper": 0.176426546177276
+      },
+      {
+        "treatment": "comti",
+        "versus": "placebo",
+        "estimate": -0.353996398252749,
+        "lower": -0.441236174631263,
+        "upper": -0.266756621874234
+      },
+      {
+        "treatment": "dopamine-agonist",
+        "versus": "comti",
+        "estimate": -0.0692472838798819,
+        "lower": -0.187131670596158,
+        "upper": 0.0486371028363941
+      },
+      {
+        "treatment": "dopamine-agonist",
+        "versus": "maobi",
+        "estimate": -0.0308529207408228,
+        "lower": -0.179871157948601,
+        "upper": 0.118165316466955
+      },
+      {
+        "treatment": "dopamine-agonist",
+        "versus": "placebo",
+        "estimate": -0.423243682132631,
+        "lower": -0.502527665691098,
+        "upper": -0.343959698574164
+      },
+      {
+        "treatment": "maobi",
+        "versus": "comti",
+        "estimate": -0.0383943631390591,
+        "lower": -0.176426546177275,
+        "upper": 0.0996378198991567
+      },
+      {
+        "treatment": "maobi",
+        "versus": "dopamine-agonist",
+        "estimate": 0.0308529207408228,
+        "lower": -0.118165316466953,
+        "upper": 0.179871157948599
+      },
+      {
+        "treatment": "maobi",
+        "versus": "placebo",
+        "estimate": -0.392390761391808,
+        "lower": -0.518567165571093,
+        "upper": -0.266214357212523
+      },
+      {
+        "treatment": "placebo",
+        "versus": "comti",
+        "estimate": 0.353996398252749,
+        "lower": 0.266756621874234,
+        "upper": 0.441236174631263
+      },
+      {
+        "treatment": "placebo",
+        "versus": "dopamine-agonist",
+        "estimate": 0.423243682132631,
+        "lower": 0.343959698574165,
+        "upper": 0.502527665691096
+      },
+      {
+        "treatment": "placebo",
+        "versus": "maobi",
+        "estimate": 0.392390761391808,
+        "lower": 0.266214357212523,
+        "upper": 0.518567165571093
+      }
+    ],
+    "p_scores": {
+      "comti": 0.472539340748263,
+      "dopamine-agonist": 0.844250553794454,
+      "maobi": 0.683210105275126,
+      "placebo": 1.82156048141235e-10
+    },
+    "node_splits": [
+      {
+        "treatment": "comti",
+        "versus": "maobi",
+        "direct": {
+          "estimate": -0.00902214288441944,
+          "lower": -0.195905734743276,
+          "upper": 0.177861448974437
+        },
+        "indirect": {
+          "estimate": 0.0953114117772409,
+          "lower": -0.10944032022197,
+          "upper": 0.300063143776452
+        },
+        "p_value": 0.460723706427462
+      },
+      {
+        "treatment": "comti",
+        "versus": "placebo",
+        "direct": {
+          "estimate": -0.347333613010926,
+          "lower": -0.435954988250907,
+          "upper": -0.258712237770946
+        },
+        "indirect": {
+          "estimate": -0.562701479616239,
+          "lower": -1.05869624052249,
+          "upper": -0.0667067187099864
+        },
+        "p_value": 0.402156464406347
+      },
+      {
+        "treatment": "maobi",
+        "versus": "placebo",
+        "direct": {
+          "estimate": -0.401928064936269,
+          "lower": -0.53592516014458,
+          "upper": -0.267930969727959
+        },
+        "indirect": {
+          "estimate": -0.317767588405846,
+          "lower": -0.692584723574024,
+          "upper": 0.0570495467623319
+        },
+        "p_value": 0.678581289557085
+      }
+    ],
+    "design_by_treatment": {
+      "q": 0.727275402061338,
+      "df": 2,
+      "p_value": 0.695142998717969
+    }
+  },
+  "random": {
+    "league": [
+      {
+        "treatment": "comti",
+        "versus": "dopamine-agonist",
+        "estimate": 0.034274607185175,
+        "lower": -0.132298443348432,
+        "upper": 0.200847657718782
+      },
+      {
+        "treatment": "comti",
+        "versus": "maobi",
+        "estimate": 0.0447011395355538,
+        "lower": -0.172674536154451,
+        "upper": 0.262076815225559
+      },
+      {
+        "treatment": "comti",
+        "versus": "placebo",
+        "estimate": -0.376970042319264,
+        "lower": -0.497794608311666,
+        "upper": -0.256145476326862
+      },
+      {
+        "treatment": "dopamine-agonist",
+        "versus": "comti",
+        "estimate": -0.034274607185175,
+        "lower": -0.200847657718782,
+        "upper": 0.132298443348432
+      },
+      {
+        "treatment": "dopamine-agonist",
+        "versus": "maobi",
+        "estimate": 0.0104265323503788,
+        "lower": -0.219691023792128,
+        "upper": 0.240544088492885
+      },
+      {
+        "treatment": "dopamine-agonist",
+        "versus": "placebo",
+        "estimate": -0.411244649504439,
+        "lower": -0.525909401790479,
+        "upper": -0.2965798972184
+      },
+      {
+        "treatment": "maobi",
+        "versus": "comti",
+        "estimate": -0.0447011395355538,
+        "lower": -0.262076815225559,
+        "upper": 0.172674536154451
+      },
+      {
+        "treatment": "maobi",
+        "versus": "dopamine-agonist",
+        "estimate": -0.0104265323503788,
+        "lower": -0.240544088492885,
+        "upper": 0.219691023792128
+      },
+      {
+        "treatment": "maobi",
+        "versus": "placebo",
+        "estimate": -0.421671181854818,
+        "lower": -0.621185803444768,
+        "upper": -0.222156560264868
+      },
+      {
+        "treatment": "placebo",
+        "versus": "comti",
+        "estimate": 0.376970042319264,
+        "lower": 0.256145476326862,
+        "upper": 0.497794608311666
+      },
+      {
+        "treatment": "placebo",
+        "versus": "dopamine-agonist",
+        "estimate": 0.411244649504439,
+        "lower": 0.2965798972184,
+        "upper": 0.525909401790479
+      },
+      {
+        "treatment": "placebo",
+        "versus": "maobi",
+        "estimate": 0.421671181854818,
+        "lower": 0.222156560264868,
+        "upper": 0.621185803444768
+      }
+    ],
+    "p_scores": {
+      "comti": 0.562274936084262,
+      "dopamine-agonist": 0.707083458463068,
+      "maobi": 0.730635875988835,
+      "placebo": 5.72946383492506e-06
+    },
+    "node_splits": [
+      {
+        "treatment": "comti",
+        "versus": "maobi",
+        "direct": {
+          "estimate": -0.00902214288441944,
+          "lower": -0.335049705445436,
+          "upper": 0.317005419676597
+        },
+        "indirect": {
+          "estimate": 0.0876968306938126,
+          "lower": -0.203968973888108,
+          "upper": 0.379362635275733
+        },
+        "p_value": 0.66476625763499
+      },
+      {
+        "treatment": "comti",
+        "versus": "placebo",
+        "direct": {
+          "estimate": -0.371161580586016,
+          "lower": -0.493436540578048,
+          "upper": -0.248886620593985
+        },
+        "indirect": {
+          "estimate": -0.61746252942771,
+          "lower": -1.40425051585547,
+          "upper": 0.169325457000054
+        },
+        "p_value": 0.544327976640325
+      },
+      {
+        "treatment": "maobi",
+        "versus": "placebo",
+        "direct": {
+          "estimate": -0.42699350633244,
+          "lower": -0.637717248302173,
+          "upper": -0.216269764362707
+        },
+        "indirect": {
+          "estimate": -0.375598552165955,
+          "lower": -0.99558799781917,
+          "upper": 0.24439089348726
+        },
+        "p_value": 0.877742522878672
+      }
+    ],
+    "design_by_treatment": {
+      "q": 0.334096954565222,
+      "df": 2,
+      "p_value": 0.846158590873772
+    }
+  }
+}

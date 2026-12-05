@@ -6,7 +6,7 @@ from collections.abc import Callable, Sequence
 from meta_project.stats._types import Direction, Ranking, RankScore
 
 EffectFn = Callable[[str, str], tuple[float, float]]
-"""(treatment, versus) -> (log estimate, variance)."""
+"""(treatment, versus) -> (estimate on the analysis scale, variance)."""
 
 
 def p_scores(treatments: Sequence[str], effect: EffectFn, better: Direction) -> Ranking:

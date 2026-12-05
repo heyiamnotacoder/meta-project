@@ -1,15 +1,16 @@
 """Frequentist NMA matching R `netmeta`: graph-theoretical, inverse variance (Rücker 2012).
 
-Binary Outcomes on the log odds ratio scale. A study with a zero cell gets 0.5 added to
-every cell; a study whose odds ratios cannot be estimated (no events) is not pooled.
-τ² is the generalised DerSimonian-Laird estimate. Rankings are P-scores; consistency is checked by
-node-splitting (back-calculation) and the design-by-treatment interaction test.
+Each pair of arms in a study is one contrast (`pairwise`): a log odds ratio, a mean
+difference or Cohen's d. For odds ratios, a study with a zero cell gets 0.5 added to every
+cell, and a study whose odds ratios cannot be estimated (no events) is not pooled.
+τ² is the generalised DerSimonian-Laird estimate. Rankings are P-scores; consistency is
+checked by node-splitting (back-calculation) and the design-by-treatment interaction test.
 """
 
 from dataclasses import dataclass
 
 from meta_project.stats._frequentist._consistency import design_by_treatment_test, node_splits
-from meta_project.stats._frequentist._contrasts import Contrast, no_events_rule, study_contrasts
+from meta_project.stats._frequentist._contrasts import PairwiseNetwork, pairwise
 from meta_project.stats._frequentist._graph import (
     GraphFit,
     degrees_of_freedom,
@@ -18,11 +19,10 @@ from meta_project.stats._frequentist._graph import (
 )
 from meta_project.stats._frequentist._ranking import p_scores
 from meta_project.stats._frequentist._summary import i2, league, relative_effects
-from meta_project.stats._network import PooledNetwork, StudyRule, pooled_network
 from meta_project.stats._types import (
-    BinaryNetwork,
     Effects,
     FrequentistDiagnostics,
+    Network,
     NetworkFit,
 )
 
@@ -31,11 +31,10 @@ __all__ = ["NetmetaGraph", "fit_netmeta", "netmeta_graph"]
 
 @dataclass(frozen=True)
 class NetmetaGraph:
-    """The `netmeta` model of a network: the studies it pools, their contrasts, the common
-    effects fit (for Q and τ²) and the fit with the chosen effects."""
+    """The `netmeta` model of a network: the studies it pools as pairwise contrasts, the
+    common effects fit (for Q and τ²) and the fit with the chosen effects."""
 
-    pooled: PooledNetwork
-    contrasts: tuple[Contrast, ...]
+    pooled: PairwiseNetwork
     common: GraphFit
     fitted: GraphFit
     tau2: float
@@ -43,24 +42,24 @@ class NetmetaGraph:
 
 
 def netmeta_graph(
-    network: BinaryNetwork, effects: Effects, study_rule: StudyRule | None = no_events_rule
+    network: Network, effects: Effects, *, drop_inestimable: bool = True
 ) -> NetmetaGraph:
-    """Fit the `netmeta` model. `study_rule` leaves out the studies `netmeta` can't pool;
-    without it, every study is kept with its continuity correction."""
-    pooled = pooled_network(network, engine_rule=study_rule)
-    treatments = pooled.treatments
-    contrasts = tuple(c for study in pooled.studies for c in study_contrasts(study))
+    """Fit the `netmeta` model. With `drop_inestimable`, studies `netmeta` can't pool (odds
+    ratios with no events) are left out; without it, every study is kept with its
+    continuity correction."""
+    pooled = pairwise(network, drop_inestimable=drop_inestimable)
+    treatments, contrasts = pooled.treatments, pooled.contrasts
     common = fit_graph(contrasts, treatments, tau2=0.0)
     df = degrees_of_freedom(contrasts, len(treatments))
     tau2 = dersimonian_laird_tau2(common, df)
     fitted = common if effects == "common" else fit_graph(contrasts, treatments, tau2)
-    return NetmetaGraph(pooled, contrasts, common, fitted, tau2, df)
+    return NetmetaGraph(pooled, common, fitted, tau2, df)
 
 
-def fit_netmeta(network: BinaryNetwork, effects: Effects) -> NetworkFit:
+def fit_netmeta(network: Network, effects: Effects) -> NetworkFit:
     graph = netmeta_graph(network, effects)
-    pooled, contrasts, common, fitted = graph.pooled, graph.contrasts, graph.common, graph.fitted
-    treatments, tau2, df = pooled.treatments, graph.tau2, graph.df
+    pooled, common, fitted = graph.pooled, graph.common, graph.fitted
+    treatments, contrasts, tau2, df = pooled.treatments, pooled.contrasts, graph.tau2, graph.df
 
     return NetworkFit(
         reference=pooled.reference,

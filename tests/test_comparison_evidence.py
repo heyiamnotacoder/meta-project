@@ -71,8 +71,8 @@ def test_two_direct_trials_share_the_estimate_by_inverse_variance_and_are_listed
     assert alfa_vs_placebo.contributions["small"] == pytest.approx(small_share)
     # Each study's own log OR of alfa vs placebo, whichever order it lists its arms in.
     direct = {d.study_id: d for d in alfa_vs_placebo.direct}
-    assert direct["small"].log_estimate == pytest.approx(math.log((20 * 90) / (80 * 10)))
-    assert direct["large"].log_estimate == pytest.approx(math.log((60 * 270) / (240 * 30)))
+    assert direct["small"].estimate == pytest.approx(math.log((20 * 90) / (80 * 10)))
+    assert direct["large"].estimate == pytest.approx(math.log((60 * 270) / (240 * 30)))
     assert direct["small"].standard_error == pytest.approx(math.sqrt(small_var))
 
 

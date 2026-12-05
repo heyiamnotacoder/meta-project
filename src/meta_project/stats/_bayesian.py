@@ -31,10 +31,12 @@ from meta_project.stats._posterior import interval, interval_mcse, sucra, tail_p
 from meta_project.stats._types import (
     BayesianDiagnostics,
     BayesianModel,
-    BinaryNetwork,
+    BinaryStudy,
     Comparison,
+    ContinuousNetwork,
     Direction,
     MonteCarloStandardErrors,
+    Network,
     NetworkFit,
     NodeSplit,
     NotConvergedError,
@@ -42,12 +44,17 @@ from meta_project.stats._types import (
     Ranking,
     RankScore,
     RelativeEffect,
+    UnsupportedNetworkError,
 )
 
 __all__ = ["fit_bayesian"]
 
 
-def fit_bayesian(network: BinaryNetwork, model: BayesianModel) -> NetworkFit:
+def fit_bayesian(network: Network, model: BayesianModel) -> NetworkFit:
+    if isinstance(network, ContinuousNetwork):
+        raise UnsupportedNetworkError(
+            "the Bayesian engine fits binary Outcomes only so far; continuous ones are #31"
+        )
     pooled = pooled_network(network)
     scale = om_scale(pooled)
     consistency = _fit_consistency(pooled, model, scale)
@@ -89,7 +96,9 @@ class _NodeSplitRun:
     convergence: tuple[ParameterConvergence, ...]
 
 
-def _fit_consistency(pooled: PooledNetwork, model: BayesianModel, scale: float) -> _Consistency:
+def _fit_consistency(
+    pooled: PooledNetwork[BinaryStudy], model: BayesianModel, scale: float
+) -> _Consistency:
     others = pooled.treatments[1:]
     posterior, checks = _converged_run(
         consistency_design(pooled),
@@ -108,7 +117,7 @@ def _fit_consistency(pooled: PooledNetwork, model: BayesianModel, scale: float) 
         effects=tuple(
             RelativeEffect(
                 treatment=t,
-                log_estimate=vs_reference[t].log_estimate,
+                estimate=vs_reference[t].estimate,
                 standard_error=float(np.std(draws[:, i + 1], ddof=1)),
                 lower=vs_reference[t].lower,
                 upper=vs_reference[t].upper,
@@ -126,7 +135,7 @@ def _fit_consistency(pooled: PooledNetwork, model: BayesianModel, scale: float) 
 
 
 def _fit_node_split(
-    pooled: PooledNetwork, model: BayesianModel, scale: float, t1: str, t2: str
+    pooled: PooledNetwork[BinaryStudy], model: BayesianModel, scale: float, t1: str, t2: str
 ) -> _NodeSplitRun:
     design = node_split_design(pooled, t1, t2)
     column = {name: i for i, name in enumerate(design.parameters)}
@@ -190,7 +199,7 @@ def _league(treatments: tuple[str, ...], draws: NDArray[np.float64]) -> tuple[Co
     league = []
     for t, v in permutations(treatments, 2):
         summary = interval(draws[:, index[t]] - draws[:, index[v]])
-        league.append(Comparison(t, v, summary.log_estimate, summary.lower, summary.upper))
+        league.append(Comparison(t, v, summary.estimate, summary.lower, summary.upper))
     return tuple(league)
 
 

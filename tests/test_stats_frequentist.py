@@ -82,7 +82,7 @@ def test_league_table_matches_netmeta(
     assert set(league) == set(expected)
     for pair, comparison in league.items():
         want = expected[pair]
-        _assert_log_close(comparison.log_estimate, want["log_or"])
+        _assert_log_close(comparison.estimate, want["log_or"])
         _assert_log_close(comparison.lower, want["lower"])
         _assert_log_close(comparison.upper, want["upper"])
 
@@ -91,7 +91,7 @@ def test_league_table_matches_netmeta(
         t for t in reference["pooled_treatments"] if t != reference["reference"]
     }
     for effect in network_fit.effects:
-        _assert_log_close(effect.log_estimate, expected[(effect.treatment, "placebo")]["log_or"])
+        _assert_log_close(effect.estimate, expected[(effect.treatment, "placebo")]["log_or"])
 
 
 @pytest.mark.parametrize(("fixture", "effects"), CASES)
@@ -143,7 +143,7 @@ def test_consistency_diagnostics_match_netmeta(
             (split.direct, want["direct"]),
             (split.indirect, want["indirect"]),
         ]:
-            _assert_log_close(sign * ours_interval.log_estimate, theirs["log_or"])
+            _assert_log_close(sign * ours_interval.estimate, theirs["log_or"])
             low, high = sorted((sign * ours_interval.lower, sign * ours_interval.upper))
             _assert_log_close(low, theirs["lower"])
             _assert_log_close(high, theirs["upper"])
@@ -191,7 +191,7 @@ def test_a_lone_multi_arm_trial_gives_its_own_effects_without_double_counting() 
     # Treating the three comparisons as independent would shrink these standard errors.
     for effect, events in [(network_fit.effects[0], 20), (network_fit.effects[1], 30)]:
         log_or, se = _log_or((events, 100 - events), (10, 90))
-        assert effect.log_estimate == pytest.approx(log_or, abs=1e-9)
+        assert effect.estimate == pytest.approx(log_or, abs=1e-9)
         assert effect.standard_error == pytest.approx(se, abs=1e-9)
     assert isinstance(network_fit.diagnostics, FrequentistDiagnostics)
     assert network_fit.diagnostics.df == 0
@@ -205,7 +205,7 @@ def test_a_zero_event_arm_gets_a_continuity_correction_of_one_half() -> None:
 
     log_or, se = _log_or((5.5, 15.5), (0.5, 20.5))
     [effect] = network_fit.effects
-    assert effect.log_estimate == pytest.approx(log_or, abs=1e-9)
+    assert effect.estimate == pytest.approx(log_or, abs=1e-9)
     assert effect.standard_error == pytest.approx(se, abs=1e-9)
     assert effect.upper == pytest.approx(log_or + Z_975 * se, abs=1e-9)
 

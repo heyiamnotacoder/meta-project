@@ -65,7 +65,7 @@ def _compare(published: PublishedEstimate, fit: stats.NetworkFit | None) -> Repr
     )
     if ours is None:
         return ReproducedEstimate(published, None, None, None, matches=False)
-    values = (math.exp(ours.log_estimate), math.exp(ours.lower), math.exp(ours.upper))
+    values = (math.exp(ours.estimate), math.exp(ours.lower), math.exp(ours.upper))
     printed = (published.estimate, published.lower, published.upper)
     return ReproducedEstimate(
         published,

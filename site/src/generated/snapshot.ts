@@ -42,7 +42,10 @@ export interface LivingMetaAnalysis {
 export interface Outcome {
   id: string;
   name: string;
-  effectMeasure: "OR";
+  /**
+   * OR: odds ratio, shown as a ratio (no effect at 1). MD: mean difference and SMD: standardised mean difference, shown as differences (no effect at 0).
+   */
+  effectMeasure: "OR" | "MD" | "SMD";
   /**
    * Kind of 95% interval: confidence (frequentist) or credible (Bayesian).
    */
@@ -57,12 +60,12 @@ export interface Outcome {
   studyCount: number;
   reference: Treatment;
   /**
-   * Each Treatment vs the reference, on the ratio scale. Empty while model is null.
+   * Each Treatment vs the reference, on the effect measure's own scale. Empty while model is null.
    */
   estimates: Estimate[];
   network: Network;
   /**
-   * The league table: every ordered pair of pooled Treatments, on the ratio scale.
+   * The league table: every ordered pair of pooled Treatments, on the effect measure's own scale.
    */
   league: Comparison[];
   /**
@@ -427,4 +430,19 @@ export interface OutcomeReproduction {
    * Why the others differ, with the evidence.
    */
   trace?: string;
+}
+/**
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "PositiveBounds".
+ */
+export interface PositiveBounds {
+  estimate?: {
+    [k: string]: unknown;
+  };
+  lower?: {
+    [k: string]: unknown;
+  };
+  upper?: {
+    [k: string]: unknown;
+  };
 }
