@@ -6,9 +6,11 @@ import re
 from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
-from typing import Any
+from typing import Any, cast
 
 from meta_project.evidence import (
+    ROB2_LEVELS,
+    ROB2_PARALLEL_DOMAINS,
     STUDY_DESIGNS,
     ArmCount,
     ExtractionProvenance,
@@ -16,6 +18,8 @@ from meta_project.evidence import (
     LivingMetaAnalysisDefinition,
     OutcomeMismatch,
     ReportedWithoutData,
+    RoB2Judgement,
+    RoB2Level,
     ScreenedRecord,
     Treatment,
     treatment_name_key,
@@ -103,6 +107,7 @@ def extract(
     treatments = _TreatmentMap(definition.treatments)
     reported: dict[str, ReportedOutcome] = {}
     unusable: dict[str, ReportedWithoutData] = {}
+    rob2: dict[str, RoB2Judgement] = {}
     for outcome in definition.outcomes:  # definition order, the first answer for each
         raw = next((o for o in raw_outcomes if _get(o, "outcome") == outcome.id), None)
         parsed = None if raw is None else _reported_outcome(raw, treatments)
@@ -110,6 +115,8 @@ def extract(
             unusable[outcome.id] = parsed
         elif parsed is not None:
             reported[outcome.id] = parsed
+            if (judgement := _rob2(_get(raw, "rob2"))) is not None:
+                rob2[outcome.id] = judgement
     applied = apply_design_rules(design, reported)
     outcomes = {o: arms for o, arms in applied.outcomes.items() if len(arms) >= 2}
     unusable |= {
@@ -131,6 +138,7 @@ def extract(
             registry_ids=record.registry_ids,
             report="registry_result" if record.kind == "registry_result" else "journal_publication",
             design=kind,
+            rob2={o: judgement for o, judgement in rob2.items() if o in outcomes},
             extraction=ExtractionProvenance(
                 record=record.id,
                 source_kind=source.kind,
@@ -341,6 +349,38 @@ def _sentence(text: str) -> str:
 _UNUSABLE_NUMBERS = ReportedWithoutData(
     "data-not-extractable", "The numbers reported for its arms are incomplete or inconsistent."
 )
+
+
+def _rob2(raw: object) -> RoB2Judgement | None:
+    """The RoB 2 judgement of one Outcome, or None when any part of it is unusable: the
+    Outcome then counts as not yet assessed, which leaves its certainty unrated rather than
+    resting on a partial judgement. An overall judgement that breaks the tool's fixed rules
+    (low only when every domain is low, high whenever a domain is) is unusable too."""
+    domains: dict[str, RoB2Level] = {}
+    support: dict[str, str] = {}
+    for domain in ROB2_PARALLEL_DOMAINS:
+        answer = _get(_get(raw, "domains"), domain)
+        level, reason = _get(answer, "level"), _text(_get(answer, "support"))
+        if level not in ROB2_LEVELS or reason is None:
+            return None
+        domains[domain] = cast(RoB2Level, level)
+        support[domain] = reason
+    overall, overall_support = _get(raw, "overall"), _text(_get(raw, "overall_support"))
+    if overall not in ROB2_LEVELS or overall_support is None:
+        return None
+    levels = set(domains.values())
+    if (overall == "low") != (levels == {"low"}) or ("high" in levels and overall != "high"):
+        return None
+    return RoB2Judgement(
+        overall=cast(RoB2Level, overall),
+        domains=domains,
+        support=support,
+        overall_support=overall_support,
+    )
+
+
+def _text(value: object) -> str | None:
+    return value.strip() if isinstance(value, str) and value.strip() else None
 
 
 def _get(value: object, key: str) -> Any:
