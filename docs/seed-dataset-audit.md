@@ -13,10 +13,7 @@ Ticket #4, audited 2026-12-03. AD = atopic dermatitis. This covers the three dat
 
 Blockers raised to the Maintainer:
 
-1. **Drucker rights (decision needed, open).** The Seed named in the spec, the 2026 website Excel, can't legally back a public site as things stand. The JAMA 2024 copy can. This changes the Seed's last search date from Nov 2025 to Nov 2023, so it is the Maintainer's call (see the Drucker section). Raised to the Maintainer in the project thread on 2026-12-03 and not yet answered.
-   - Waiting on it: #10 (systemic Seed Reproduction: which dataset and which published results to match) and the first window of the systemic Search Strategy (it starts at the Seed's last search date).
-   - Once decided, update #1: the Problem Statement and Seed facts ("searched to Nov 2025", "128 studies") and the head-to-head comparison in story 72.
-   - Not waiting on it: #6, #7, #9, and #8 (the `gemtc` settings are the same in both files).
+1. **Drucker rights (decided 2026-12-05: option A).** The 2026 website Excel, the Seed named in the original spec, can't legally back a public site. The Maintainer chose the JAMA 2024 supplement (CC BY) as the systemic Seed. Its last search date is **2023-11-03**, so the systemic Search Strategy's first window starts there. #1 and the PROSPERO draft were updated to match.
 2. **Cochrane data is not arm-level as published** (not a blocker, but it is effort and risk for #9). Arm-level numbers can be recovered from the arm-pair rows. The analysis-ready datasets for the main NMAs were not posted, though, so Seed Reproduction has to rebuild them from the workbooks.
 
 Not blockers, but they correct facts in the spec (#1):
@@ -32,7 +29,7 @@ Not blockers, but they correct facts in the spec (#1):
 
 - Cell A1 of the STUDIES sheet reads "Copyright © 2023 EczemaTherapies [www.eczematherapies.com]. All rights reserved."
 - The site's [Terms and Conditions](https://eczematherapies.com/terms-and-conditions/) (Women's College Hospital, Ontario law) say: "WCH authorizes you to view or download a single copy of the material on the WCH Website solely for your personal, non-commercial use … Any other use of the material is strictly prohibited without WCH's prior written permission."
-- Building a public website from it, even one showing only derived estimates, is "other use". Verdict: **do not republish arm-level data or derived estimates without written permission.** We keep the downloaded copy in this private repository as an audit record only. Whether that counts as "a single copy … personal, non-commercial use" is arguable, because the repository is cloned into CI and agent sessions. If the Maintainer picks option A, the copy can be deleted; if the repository is ever made public, it must be removed first (see ADR-0004).
+- Building a public website from it, even one showing only derived estimates, is "other use". Verdict: **do not republish arm-level data or derived estimates without written permission.** We keep the downloaded copy in this private repository as an audit record only. Whether that counts as "a single copy … personal, non-commercial use" is arguable, because the repository is cloned into CI and agent sessions. Option A was chosen, so nothing built for the site reads this file. We keep it privately as a benchmark reference only: its extra studies record which trials Drucker's team included manually after Nov 2023 (story 72, #22). It must be removed before the repository is ever made public (see ADR-0004).
 
 **JAMA Dermatol 2024 Supplement 1** (`jamadermatol-e242192-s001.xlsx`):
 
@@ -43,11 +40,11 @@ Not blockers, but they correct facts in the spec (#1):
 
 The BJD 2025 nemolizumab update (PMID 40334148) is CC BY-NC, and its PMC supplement is a docx of appendices with no data tables. It adds nothing either way.
 
-### Decision for the Maintainer
+### Decision (Maintainer, 2026-12-05): option A
 
 | Option | Seed last search | Studies | Republish arm-level? | Seed Reproduction target |
 | --- | --- | --- | --- | --- |
-| **A. JAMA 2024 supplement (recommended, not yet chosen)** | 2023-11-03 | 97 | Yes (CC BY) | Peer-reviewed league tables and GRADE in Supplement 2 |
+| **A. JAMA 2024 supplement (chosen)** | 2023-11-03 | 97 | Yes (CC BY) | Peer-reviewed league tables and GRADE in Supplement 2 |
 | B. 2026 website Excel, after written permission from WCH | 2025-11 | 128 | Only as the permission allows | Website results only (not peer reviewed) |
 | C. 2026 website Excel, derived estimates only | 2025-11 | 128 | No | As B, and still arguably breaches the terms |
 
