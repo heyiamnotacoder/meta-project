@@ -14,6 +14,10 @@ _Avoid_: platform, hub
 A network meta-analysis of many treatments for one condition, kept current by a daily search. It owns one Search Strategy and one eligibility rule.
 _Avoid_: meta project (for a single topic), living review, topic
 
+**Live**:
+A Living Meta-analysis is live once it is searched daily. It goes live only after every launch step: the Maintainer has signed off its loaded Seed data, its Seed Reproduction accounts for every published estimate, its PROSPERO registration is recorded, and it has a Search Strategy (ADR-0016). Being on the site needs only the first two.
+_Avoid_: launched, switched on, enabled
+
 **Outcome**:
 One endpoint inside a Living Meta-analysis, with its own treatment network and pooled estimates. Binary (events per arm, pooled as odds ratios) or continuous (mean, SD and n per arm, pooled as a mean difference, or a standardised mean difference when trials use different scales) (ADR-0014). The daily update extracts both kinds; an SD a trial gives only as a standard error or a 95% CI is derived by the Cochrane Handbook's formulas (ADR-0016). A continuous Outcome is defined as change-from-baseline scores or as follow-up scores (the score at the timepoint); an MD Outcome pools a trial that gives the other type, an SMD Outcome escalates it (ADR-0016).
 _Avoid_: endpoint (in prose), result
@@ -76,7 +80,7 @@ How far to trust one comparison's estimate: high, moderate, low or very low. It 
 _Avoid_: confidence (alone), quality of evidence, GRADE rating
 
 **Skeleton Living Meta-analysis**:
-A made-up Living Meta-analysis (fictional Treatments and trials) that exercises every layer end to end, from the evidence store to the site. It has no Seed, so it is exempt from Seed Reproduction, and it is taken off the site before the pilots go live. Its fictional trials are not Dummy Studies: they test the plumbing, not one decision.
+A made-up Living Meta-analysis (fictional Treatments and trials) that exercises every layer end to end, from the evidence store to the site. It has no Seed, so it is exempt from Seed Reproduction. It is never Live, and it leaves the site as soon as a real Living Meta-analysis is on it. Its fictional trials are not Dummy Studies: they test the plumbing, not one decision.
 _Avoid_: demo topic, example analysis
 
 ### Change

@@ -3,6 +3,7 @@ import { BenchmarkSection } from "./components/BenchmarkSection";
 import { IncludedStudies } from "./components/IncludedStudies";
 import { OutcomeSection } from "./components/OutcomeSection";
 import { PrismaFlow } from "./components/PrismaFlow";
+import { Registration } from "./components/Registration";
 import { SeedSection } from "./components/SeedSection";
 import { ConclusionFlipMarker, UpdateNotes } from "./components/UpdateNotes";
 import type { BenchmarkResults } from "./generated/benchmark";
@@ -99,6 +100,7 @@ function LivingMetaAnalysisSection({ analysis }: { analysis: LivingMetaAnalysis 
       <p className="meta">
         {analysis.condition} · {analysis.framework} network meta-analysis
       </p>
+      {analysis.prospero && <Registration prospero={analysis.prospero} />}
       {analysis.version && (
         <p className="version-banner" role="note">
           This is the version of {analysis.version.id}, frozen as it was published. See the{" "}

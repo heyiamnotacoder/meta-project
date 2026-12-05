@@ -41,6 +41,7 @@ outcomes:
     effect_measure: OR
     better: higher
 eligibility_rule: Randomised trials of any systemic drug vs placebo in adults with the condition.
+prospero: CRD420260000001
 search:
   seed_last_search: {SEED_LAST_SEARCH.isoformat()}
   queries:

@@ -34,6 +34,10 @@ export interface LivingMetaAnalysis {
   updates: UpdateNote[];
   version?: Version;
   seed?: Seed;
+  /**
+   * The PROSPERO registration number, once registered (spec story 73).
+   */
+  prospero?: string;
 }
 /**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
