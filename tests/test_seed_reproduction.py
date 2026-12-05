@@ -2,13 +2,12 @@
 
 import json
 import shutil
-from datetime import date
 from pathlib import Path
 
 import pytest
 
 from meta_project.evidence import EvidenceStore
-from meta_project.pipeline import build_site_data, reproduce_seed
+from meta_project.pipeline import build_site_data, main
 from meta_project.seed import matches
 
 REPO = Path(__file__).resolve().parent.parent
@@ -36,7 +35,16 @@ def test_a_match_is_within_001_or_the_precision_the_seed_printed(
 def reproduced(tmp_path_factory: pytest.TempPathFactory) -> Path:
     root = tmp_path_factory.mktemp("evidence")
     shutil.copytree(REPO / "evidence" / TOPICAL, root / TOPICAL)
-    reproduce_seed(EvidenceStore(root), TOPICAL, REPO / "seed-sources", date(2026, 12, 4))
+    main(
+        [
+            "--evidence",
+            str(root),
+            "seed-reproduce",
+            TOPICAL,
+            "--seed-sources",
+            str(REPO / "seed-sources"),
+        ]
+    )
     return root
 
 
