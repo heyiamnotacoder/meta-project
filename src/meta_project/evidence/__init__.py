@@ -44,10 +44,13 @@ from meta_project.evidence._types import (
     STUDY_REPORTS,
     TRIAGE_DECISIONS,
     Analysis,
+    ArmContrast,
     ArmCount,
     ArmData,
     ArmMean,
+    BaselineArm,
     BayesianAnalysis,
+    ContrastData,
     DataSource,
     DateRange,
     EffectMeasure,
@@ -68,6 +71,7 @@ from meta_project.evidence._types import (
     LivingMetaAnalysisDefinition,
     NoDataReason,
     Outcome,
+    OutcomeData,
     OutcomeKind,
     OutcomeMismatch,
     OutcomeReproduction,
@@ -100,6 +104,7 @@ from meta_project.evidence._types import (
     TriageJudgement,
     UpdateNote,
     treatment_name_key,
+    treatments_of,
 )
 
 __all__ = [
@@ -122,10 +127,13 @@ __all__ = [
     "STUDY_REPORTS",
     "TRIAGE_DECISIONS",
     "Analysis",
+    "ArmContrast",
     "ArmCount",
     "ArmData",
     "ArmMean",
+    "BaselineArm",
     "BayesianAnalysis",
+    "ContrastData",
     "DataSource",
     "DateRange",
     "EffectMeasure",
@@ -147,6 +155,7 @@ __all__ = [
     "LivingMetaAnalysisDefinition",
     "NoDataReason",
     "Outcome",
+    "OutcomeData",
     "OutcomeKind",
     "OutcomeMismatch",
     "OutcomeReproduction",
@@ -179,6 +188,7 @@ __all__ = [
     "TriageJudgement",
     "UpdateNote",
     "treatment_name_key",
+    "treatments_of",
 ]
 
 

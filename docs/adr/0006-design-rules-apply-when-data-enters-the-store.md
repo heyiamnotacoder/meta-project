@@ -11,7 +11,7 @@ The rules, per Outcome:
 - **Cluster:** events and participants are divided by the design effect 1 + (m − 1) × ICC and rounded half up, with the trial's own ICC or else the default (0.05, overridable per call).
 - **Split-body (within-participant):** each participant is a cluster of two sides, so events and sides are divided by 1 + ICC and rounded half up. The caller passes the ICC; the topical Seed assumed 0.5.
 
-The Handbook prefers a paired estimate for a crossover trial and a cluster-adjusted estimate for a cluster trial. Both are effect estimates with a standard error, and study files and both engines hold only arm counts. Until they hold contrast-level data too (#33), an Outcome that offers only one of these estimates is unusable, with a reason that says so.
+The Handbook prefers a paired estimate for a crossover trial and a cluster-adjusted estimate for a cluster trial. Both are effect estimates with a standard error, and study files and both engines held only arm counts. Study files and the frequentist engines now hold contrast-level data (ADR-0017); until the extraction asks for these estimates (#33, part 2), an Outcome that offers only one of them is unusable, with a reason that says so.
 
 ## Considered Options
 

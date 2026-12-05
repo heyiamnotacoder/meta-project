@@ -1,0 +1,92 @@
+{
+  "source": "R version 4.3.3 (2024-02-29), metafor 5.2.1: rma.mv REML on Stata network setup contrasts (md) and contrast-level studies, rho = 1/2; covariance allows for tau^2 uncertainty",
+  "reference": "placebo",
+  "measure": "MD",
+  "tau2": 0.120855436513976,
+  "league": [
+    {
+      "treatment": "placebo",
+      "versus": "comti",
+      "estimate": 0.983248145219712,
+      "lower": 0.689501079295502,
+      "upper": 1.27699521114392
+    },
+    {
+      "treatment": "placebo",
+      "versus": "dopamine-agonist",
+      "estimate": 1.41638445214568,
+      "lower": 1.08646728502181,
+      "upper": 1.74630161926956
+    },
+    {
+      "treatment": "placebo",
+      "versus": "maobi",
+      "estimate": 1.00706474644646,
+      "lower": 0.565466809746897,
+      "upper": 1.44866268314601
+    },
+    {
+      "treatment": "comti",
+      "versus": "placebo",
+      "estimate": -0.983248145219712,
+      "lower": -1.27699521114392,
+      "upper": -0.689501079295502
+    },
+    {
+      "treatment": "comti",
+      "versus": "dopamine-agonist",
+      "estimate": 0.433136306925972,
+      "lower": 0.0027541819026769,
+      "upper": 0.863518431949268
+    },
+    {
+      "treatment": "comti",
+      "versus": "maobi",
+      "estimate": 0.023816601226743,
+      "lower": -0.469430188586207,
+      "upper": 0.517063391039693
+    },
+    {
+      "treatment": "dopamine-agonist",
+      "versus": "placebo",
+      "estimate": -1.41638445214568,
+      "lower": -1.74630161926956,
+      "upper": -1.08646728502181
+    },
+    {
+      "treatment": "dopamine-agonist",
+      "versus": "comti",
+      "estimate": -0.433136306925972,
+      "lower": -0.863518431949268,
+      "upper": -0.0027541819026769
+    },
+    {
+      "treatment": "dopamine-agonist",
+      "versus": "maobi",
+      "estimate": -0.409319705699229,
+      "lower": -0.959908245140986,
+      "upper": 0.141268833742528
+    },
+    {
+      "treatment": "maobi",
+      "versus": "placebo",
+      "estimate": -1.00706474644646,
+      "lower": -1.44866268314601,
+      "upper": -0.565466809746897
+    },
+    {
+      "treatment": "maobi",
+      "versus": "comti",
+      "estimate": -0.023816601226743,
+      "lower": -0.517063391039693,
+      "upper": 0.469430188586207
+    },
+    {
+      "treatment": "maobi",
+      "versus": "dopamine-agonist",
+      "estimate": 0.409319705699229,
+      "lower": -0.141268833742528,
+      "upper": 0.959908245140986
+    }
+  ]
+}
