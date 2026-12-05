@@ -30,7 +30,7 @@ jobs:
         with:
           ref: main
       - uses: astral-sh/setup-uv@v6
-      # Docling converts open-access PDFs: CPU-only torch, no OCR engine (ADR-0014).
+      # Docling converts open-access PDFs: CPU-only torch, no OCR engine (ADR-0015).
       - run: uv sync --locked --extra pdf
       - uses: actions/cache@v4
         with:

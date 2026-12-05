@@ -1,4 +1,4 @@
-"""An open-access PDF, converted to Markdown (by Docling in production, ADR-0014)."""
+"""An open-access PDF, converted to Markdown (by Docling in production, ADR-0015)."""
 
 from functools import partial
 from typing import Protocol

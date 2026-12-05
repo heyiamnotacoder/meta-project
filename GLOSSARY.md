@@ -44,7 +44,7 @@ The permanent record of every search hit ever screened for a Living Meta-analysi
 _Avoid_: search log, history
 
 **Source Text**:
-The text an Included Study's data was extracted from, kept beside it in the evidence store: the trial's posted registry results, its open-access full text (PubMed Central XML or an open-access PDF), or else its abstract, whichever was best (ADR-0014). Paywalled text is never fetched.
+The text an Included Study's data was extracted from, kept beside it in the evidence store: the trial's posted registry results, its open-access full text (PubMed Central XML or an open-access PDF), or else its abstract, whichever was best (ADR-0015). Paywalled text is never fetched.
 _Avoid_: full text (when the abstract was all there was), paper
 
 **Pipeline Version**:

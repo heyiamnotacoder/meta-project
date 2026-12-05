@@ -1,4 +1,4 @@
-"""Docling, on the CPU and without OCR (ADR-0014). It is the `pdf` extra
+"""Docling, on the CPU and without OCR (ADR-0015). It is the `pdf` extra
 (`uv sync --extra pdf`), so it is imported only when a converter is made."""
 
 from io import BytesIO
@@ -24,7 +24,7 @@ class DoclingConverter:
             from docling.document_converter import DocumentConverter, PdfFormatOption
         except ImportError as error:
             raise RuntimeError(
-                "Docling is not installed: run `uv sync --extra pdf` (ADR-0014)"
+                "Docling is not installed: run `uv sync --extra pdf` (ADR-0015)"
             ) from error
         options = PdfPipelineOptions(do_ocr=self.uses_ocr, do_table_structure=True)
         self._converter: DocumentConverter = DocumentConverter(

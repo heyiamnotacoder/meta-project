@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Docling for open-access PDFs (#14, ADR-0014): only the PDF converter and its layout and
+# Docling for open-access PDFs (#14, ADR-0015): only the PDF converter and its layout and
 # table models, with no OCR engine installed at all. Torch comes from the CPU-only index
 # (below), so the daily workflow doesn't download the CUDA libraries.
 pdf = [
@@ -167,7 +167,7 @@ forbidden_modules = ["openpyxl"]
 allow_indirect_imports = true
 
 [[tool.importlinter.contracts]]
-name = "Only the retrieval module converts PDFs (ADR-0014)"
+name = "Only the retrieval module converts PDFs (ADR-0015)"
 type = "forbidden"
 source_modules = [
     "meta_project.benchmark",
