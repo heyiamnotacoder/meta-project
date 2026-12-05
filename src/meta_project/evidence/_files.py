@@ -374,7 +374,7 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         outcomes=outcomes,
         eligibility_rule=None if eligibility_rule is None else str(eligibility_rule).strip(),
         search=search,
-        purpose=cast(Purpose, _one_of(data.get("purpose", "live"), PURPOSES, "purpose")),
+        purpose=cast(Purpose, _one_of(data.get("purpose", "real"), PURPOSES, "purpose")),
         seed=seed,
         prospero=None if prospero is None else str(prospero),
     )

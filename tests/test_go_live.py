@@ -104,20 +104,21 @@ def test_a_living_meta_analysis_without_a_search_strategy_or_made_up_is_never_li
 
 
 @pytest.mark.parametrize(
-    ("change", "message"),
+    ("definition", "message"),
     [
-        (REGISTERED.replace(PROSPERO, "42026-1321518"), "PROSPERO"),
-        ("", "seed_last_search"),
+        (_searched(PILOT) + REGISTERED.replace(PROSPERO, "42026-1321518"), "PROSPERO"),
+        (
+            _searched(PILOT).replace(
+                f"seed_last_search: {SEED_LAST_SEARCH}", "seed_last_search: 2024-01-01"
+            ),
+            "seed_last_search",
+        ),
     ],
+    ids=["not-a-prospero-number", "first-window-not-at-the-seeds-last-search"],
 )
 def test_a_definition_that_misstates_its_registration_or_first_window_is_refused(
-    tmp_path: Path, change: str, message: str
+    tmp_path: Path, definition: str, message: str
 ) -> None:
-    definition = _searched(PILOT) + change
-    if not change:
-        definition = definition.replace(
-            f"seed_last_search: {SEED_LAST_SEARCH}", "seed_last_search: 2024-01-01"
-        )
     store = _pilot(tmp_path, definition, reproduced=False)
 
     with pytest.raises(EvidenceError, match=message):

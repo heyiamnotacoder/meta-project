@@ -5,10 +5,12 @@
 # Study files under studies/ were loaded from the Seed's OSF workbooks by
 # `meta-project seed-load topical-ad`; the Seed's data may not be republished
 # (docs/seed-dataset-audit.md), so the site shows only derived estimates and citations.
-# Daily updates start only once it is live (ADR-0015, docs/go-live.md): the Maintainer has
+# Daily updates start only once it is live (ADR-0016, docs/go-live.md): the Maintainer has
 # signed off the Seed data (`seed.data_signed_off`) and the PROSPERO number is recorded here
 # as `prospero: CRD...`. The Search Strategy is the one registered on PROSPERO
-# (docs/prospero/search-strategy.md); each source's adapter adds the date window itself.
+# (docs/prospero/search-strategy.md); each source's adapter adds the date window itself. The
+# ClinicalTrials.gov query searches `ConditionSearch`, the area `query.cond` searches, so it
+# finds what the registered `query.cond` does (532 = 532 trials, 2023-06-29 to 2026-12-05).
 id: topical-ad
 title: Topical anti-inflammatory treatments for atopic eczema
 condition: Atopic eczema (atopic dermatitis)
@@ -40,8 +42,8 @@ search:
       (TITLE_ABS:("atopic dermatitis" OR "atopic eczema" OR eczema OR neurodermatitis)) AND
       (TITLE_ABS:(randomized OR randomised OR randomly OR placebo OR trial)) AND NOT SRC:PPR
     clinicaltrials.gov: >-
-      AREA[Condition](atopic dermatitis OR eczema) AND AREA[StudyType]INTERVENTIONAL AND
-      AREA[DesignAllocation]RANDOMIZED
+      AREA[ConditionSearch](atopic dermatitis OR eczema) AND AREA[StudyType]INTERVENTIONAL
+      AND AREA[DesignAllocation]RANDOMIZED
 seed:
   citation: >
     Lax SJ, Van Vogt E, Candy B, Steele L, Reynolds C, Stuart B, Parker R, Axon E,
