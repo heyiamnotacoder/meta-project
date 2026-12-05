@@ -3,7 +3,7 @@
 Each pair is one study and Outcome that both the Seed and the pipeline judged. Agreement is
 counted overall and for each domain both sides judged, with Cohen's kappa (unweighted, over
 the three RoB 2 levels) beside the raw rate. Every disagreement is listed with the pipeline's
-reason, so it can be analysed.
+support (its reason), so it can be analysed.
 """
 
 from collections import Counter
@@ -39,8 +39,8 @@ class RobDisagreement:
     domain: RoB2Domain | Literal["overall"]
     seed: RoB2Level
     pipeline: RoB2Level
-    reason: str | None
-    """The pipeline's support for its domain judgement; None for the overall judgement."""
+    support: str | None
+    """The pipeline's reason for its judgement, where it gave one."""
 
 
 @dataclass(frozen=True)
@@ -54,7 +54,14 @@ class RobAgreementScore:
 def score_rob_agreement(pairs: Sequence[RobPair]) -> RobAgreementScore:
     overall = [(p.seed.overall, p.pipeline.overall) for p in pairs]
     disagreements = [
-        RobDisagreement(p.study, p.outcome, "overall", p.seed.overall, p.pipeline.overall, None)
+        RobDisagreement(
+            p.study,
+            p.outcome,
+            "overall",
+            p.seed.overall,
+            p.pipeline.overall,
+            p.pipeline.overall_support,
+        )
         for p in pairs
         if p.seed.overall != p.pipeline.overall
     ]

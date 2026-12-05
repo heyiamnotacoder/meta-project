@@ -149,6 +149,7 @@ def _retriever(posted: Mapping[str, str] | None = None) -> Retriever:
 OPEN_LABEL = "Open label, and the analysis excluded participants who switched arms."
 ROB2_ANSWER = {
     "overall": "some-concerns",
+    "overall_support": "Some concerns from deviations only.",
     "domains": {
         "randomisation": {"level": "low", "support": "Central computer randomisation."},
         "deviations_from_intended_interventions": {"level": "some-concerns", "support": OPEN_LABEL},

@@ -4,7 +4,7 @@ paper and never as a CI gate (ADR-0003).
 - Back-tests of screening against a Seed's own included and excluded studies (#22,
   ADR-0008). Extraction agreement joins them later.
 - RoB agreement with a Seed (`score_rob_agreement`, ADR-0012): raw agreement and Cohen's
-  kappa, overall and per domain, with every disagreement and the pipeline's reason.
+  kappa, overall and per domain, with every disagreement and the pipeline's support for it.
 - Benchmark runs (#21, ADR-0010): every Dummy Study through Seam 1, scored against its
   known outcome, with each decision rule's coverage, and every NMA engine scored against
   its reference fixtures (Seam 2).

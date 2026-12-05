@@ -33,7 +33,7 @@ DOMAINS = {
     "measurement_of_the_outcome": {"level": "low", "support": "Blinded assessors."},
     "selection_of_the_reported_result": {"level": "low", "support": "As registered."},
 }
-GOOD = {"overall": "high", "domains": DOMAINS}
+GOOD = {"overall": "high", "overall_support": "Missing outcome data.", "domains": DOMAINS}
 ARMS = [
     {"arm": "Placebo", "treatment": "placebo", "events": 5, "total": 50},
     {"arm": "Alfadrug", "treatment": "alfa", "events": 9, "total": 50},
@@ -56,6 +56,7 @@ class OneReply:
         pytest.param(
             {**GOOD, "domains": {"randomisation": DOMAINS["randomisation"]}}, id="partial"
         ),
+        pytest.param({**GOOD, "overall": "low"}, id="low-overall-with-a-high-domain"),
     ],
 )
 def test_an_unusable_rob_2_answer_leaves_only_that_outcome_unassessed(

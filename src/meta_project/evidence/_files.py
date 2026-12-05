@@ -367,15 +367,28 @@ def _parse_rob2(data: dict[str, Any]) -> RoB2Judgement:
         _one_of(d, ROB2_DOMAINS, "rob2 domain"): level(v, f"rob2.{d}")
         for d, v in (data.get("domains") or {}).items()
     }
-    support = {str(d): str(text).strip() for d, text in (data.get("support") or {}).items()}
+    support = {
+        str(d): _support(text, f"rob2.support.{d}")
+        for d, text in (data.get("support") or {}).items()
+    }
     if unjudged := sorted(set(support) - set(domains)):
         raise EvidenceError(f"rob2 support for domains without a judgement: {unjudged}")
+    overall_support = data.get("overall_support")
     return RoB2Judgement(
         overall=level(data["overall"], "rob2.overall"),
         domains=domains,
         overall_derived=data.get("overall_derived") is True,
         support=support,
+        overall_support=None
+        if overall_support is None
+        else _support(overall_support, "rob2.overall_support"),
     )
+
+
+def _support(text: object, field: str) -> str:
+    if not isinstance(text, str) or not text.strip():
+        raise EvidenceError(f"{field} must be a sentence for the reader")
+    return text.strip()
 
 
 def _parse_provenance(data: dict[str, Any]) -> ExtractionProvenance:
@@ -437,6 +450,7 @@ def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
             | ({"overall_derived": True} if j.overall_derived else {})
             | {"domains": dict(j.domains)}
             | ({"support": dict(j.support)} if j.support else {})
+            | ({"overall_support": j.overall_support} if j.overall_support else {})
             for o, j in study.rob2.items()
         }
     if (provenance := study.extraction) is not None:

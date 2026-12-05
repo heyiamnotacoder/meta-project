@@ -16,6 +16,7 @@ def _judged(overall: RoB2Level, randomisation: RoB2Level) -> RoB2Judgement:
         overall=overall,
         domains={"randomisation": randomisation},
         support={"randomisation": f"Pipeline says {randomisation}."},
+        overall_support=f"Pipeline says {overall} overall.",
     )
 
 
@@ -43,6 +44,7 @@ def test_agreement_and_kappa_overall_and_per_domain_with_each_disagreement() -> 
         "overall",
     )
     assert (disagreement.seed, disagreement.pipeline) == ("low", "some-concerns")
+    assert disagreement.support == "Pipeline says some-concerns overall."
 
 
 def test_kappa_is_undefined_when_every_judgement_falls_in_one_level() -> None:

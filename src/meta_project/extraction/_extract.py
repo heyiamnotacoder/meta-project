@@ -7,6 +7,7 @@ from typing import Any, cast
 
 from meta_project.evidence import (
     ROB2_LEVELS,
+    ROB2_PARALLEL_DOMAINS,
     ArmCount,
     ExtractionProvenance,
     IncludedStudy,
@@ -129,20 +130,33 @@ def _arm_counts(raw_arms: object, treatment_ids: set[str]) -> tuple[ArmCount, ..
 def _rob2(raw: object) -> RoB2Judgement | None:
     """The RoB 2 judgement of one Outcome, or None when any part of it is unusable: the
     Outcome then counts as not yet assessed, which leaves its certainty unrated rather than
-    resting on a partial judgement."""
-    overall, raw_domains = _get(raw, "overall"), _get(raw, "domains")
+    resting on a partial judgement. An overall judgement that breaks the tool's fixed rules
+    (low only when every domain is low, high whenever a domain is) is unusable too."""
     domains: dict[str, RoB2Level] = {}
     support: dict[str, str] = {}
-    for domain in _prompts.ROB2_DOMAIN_ORDER:
-        answer = _get(raw_domains, domain)
-        level, reason = _get(answer, "level"), _get(answer, "support")
-        if level not in ROB2_LEVELS or not isinstance(reason, str) or not reason.strip():
+    for domain in ROB2_PARALLEL_DOMAINS:
+        answer = _get(_get(raw, "domains"), domain)
+        level, reason = _get(answer, "level"), _text(_get(answer, "support"))
+        if level not in ROB2_LEVELS or reason is None:
             return None
         domains[domain] = cast(RoB2Level, level)
-        support[domain] = reason.strip()
-    if overall not in ROB2_LEVELS:
+        support[domain] = reason
+    overall, overall_support = _get(raw, "overall"), _text(_get(raw, "overall_support"))
+    if overall not in ROB2_LEVELS or overall_support is None:
         return None
-    return RoB2Judgement(overall=cast(RoB2Level, overall), domains=domains, support=support)
+    levels = set(domains.values())
+    if (overall == "low") != (levels == {"low"}) or ("high" in levels and overall != "high"):
+        return None
+    return RoB2Judgement(
+        overall=cast(RoB2Level, overall),
+        domains=domains,
+        support=support,
+        overall_support=overall_support,
+    )
+
+
+def _text(value: object) -> str | None:
+    return value.strip() if isinstance(value, str) and value.strip() else None
 
 
 def _get(value: object, key: str) -> Any:

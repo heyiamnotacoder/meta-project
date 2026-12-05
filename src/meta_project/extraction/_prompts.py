@@ -5,8 +5,8 @@ from typing import Any
 
 from meta_project.evidence import (
     ROB2_LEVELS,
+    ROB2_PARALLEL_DOMAINS,
     LivingMetaAnalysisDefinition,
-    RoB2Domain,
     ScreenedRecord,
 )
 from meta_project.llm import Effort
@@ -50,17 +50,8 @@ on what the source says, or does not say, that decides it. When the source is si
 point the tool needs, judge it as the tool says to judge missing information. The overall \
 judgement follows the tool: "low" only when every domain is low, "high" when any domain is \
 high or several domains have some concerns that together substantially lower confidence \
-in the result, and "some-concerns" otherwise."""
-
-ROB2_DOMAIN_ORDER: tuple[RoB2Domain, ...] = (
-    "randomisation",
-    "deviations_from_intended_interventions",
-    "missing_outcome_data",
-    "measurement_of_the_outcome",
-    "selection_of_the_reported_result",
-)
-"""The five domains of RoB 2 for parallel trials. Period and carryover is for crossover
-trials analysed as such, which the design rules never do (ADR-0006)."""
+in the result, and "some-concerns" otherwise. Give the overall judgement's support too: \
+which domains decide it."""
 
 
 def system(definition: LivingMetaAnalysisDefinition) -> str:
@@ -99,13 +90,14 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
         "properties": {
             "domains": {
                 "type": "object",
-                "properties": dict.fromkeys(ROB2_DOMAIN_ORDER, domain),
-                "required": list(ROB2_DOMAIN_ORDER),
+                "properties": dict.fromkeys(ROB2_PARALLEL_DOMAINS, domain),
+                "required": list(ROB2_PARALLEL_DOMAINS),
                 "additionalProperties": False,
             },
             "overall": level,
+            "overall_support": {"type": "string"},
         },
-        "required": ["domains", "overall"],
+        "required": ["domains", "overall", "overall_support"],
         "additionalProperties": False,
     }
     outcome = {
