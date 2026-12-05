@@ -46,6 +46,7 @@ class UpdateNoteJson(TypedDict):
     prose: str
     proseBy: str
     pipelineVersion: str
+    pendingHumanCheck: NotRequired[Literal[True]]
 
 
 class VersionJson(TypedDict):
@@ -185,7 +186,7 @@ def _living_meta_analysis(analysis: AnalysedLivingMetaAnalysis) -> LivingMetaAna
 
 
 def _update_note(note: UpdateNote) -> UpdateNoteJson:
-    return {
+    result: UpdateNoteJson = {
         "version": note.version,
         "date": note.date.isoformat(),
         "facts": list(note.facts),
@@ -193,3 +194,6 @@ def _update_note(note: UpdateNote) -> UpdateNoteJson:
         "proseBy": note.prose_by,
         "pipelineVersion": note.pipeline_version,
     }
+    if note.pending_human_check:
+        result["pendingHumanCheck"] = True
+    return result

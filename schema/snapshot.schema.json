@@ -67,7 +67,11 @@
           "type": "string",
           "minLength": 1
         },
-        "pipelineVersion": { "type": "string", "minLength": 1 }
+        "pipelineVersion": { "type": "string", "minLength": 1 },
+        "pendingHumanCheck": {
+          "description": "Present (true) when the update is a Conclusion Flip: it moved a Treatment-vs-placebo interval across no effect, reversed an effect's direction or changed the top-ranked Treatment, so it is marked as pending a human check.",
+          "const": true
+        }
       }
     },
     "IncludedStudy": {
@@ -118,7 +122,11 @@
                   "selection_of_the_reported_result"
                 ]
               },
-              "level": { "$ref": "#/$defs/RobLevel" }
+              "level": { "$ref": "#/$defs/RobLevel" },
+              "support": {
+                "description": "Why the domain was judged so, where the judge gave a reason (the pipeline always does).",
+                "type": ["string", "null"]
+              }
             }
           }
         },

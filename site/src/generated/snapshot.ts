@@ -277,6 +277,10 @@ export interface StudyRob {
       | "measurement_of_the_outcome"
       | "selection_of_the_reported_result";
     level: RobLevel;
+    /**
+     * Why the domain was judged so, where the judge gave a reason (the pipeline always does).
+     */
+    support?: string | null;
   }[];
   assessedBy: "seed" | "pipeline";
   pipelineVersion: string | null;
@@ -368,6 +372,10 @@ export interface UpdateNote {
    */
   proseBy: string;
   pipelineVersion: string;
+  /**
+   * Present (true) when the update is a Conclusion Flip: it moved a Treatment-vs-placebo interval across no effect, reversed an effect's direction or changed the top-ranked Treatment, so it is marked as pending a human check.
+   */
+  pendingHumanCheck?: true;
 }
 /**
  * Present only in a frozen, dated version (ADR-0011), never in the current snapshot.

@@ -225,6 +225,10 @@ RoB2Domain = Literal[
 ]
 """The RoB 2 domains in the tool's order. Period and carryover is for crossover trials only."""
 ROB2_DOMAINS: tuple[RoB2Domain, ...] = get_args(RoB2Domain)
+ROB2_PARALLEL_DOMAINS: tuple[RoB2Domain, ...] = tuple(
+    d for d in ROB2_DOMAINS if d != "period_and_carryover"
+)
+"""The five domains of RoB 2 for parallel-group trials."""
 
 
 @dataclass(frozen=True)
@@ -248,6 +252,11 @@ class RoB2Judgement:
     overall_derived: bool = False
     """True when the source gave only the domains and `overall` was worked out from them by
     the source's own rule, rather than given."""
+    support: Mapping[str, str] = field(default_factory=dict)
+    """The reason for each domain's judgement, keyed by domain, where the judge gave one
+    (the pipeline always does)."""
+    overall_support: str | None = None
+    """The reason for the overall judgement, where the judge gave one."""
 
 
 SourceKind = Literal["registry_results", "pmc_xml", "open_access_pdf", "abstract"]
@@ -423,6 +432,7 @@ EscalationTrigger = Literal[
     "shared_registry_id",
     "retraction",
     "expression_of_concern",
+    "new_inconsistency",
     "outcome_mismatch",
 ]
 ESCALATION_TRIGGERS: tuple[EscalationTrigger, ...] = get_args(EscalationTrigger)
@@ -529,6 +539,8 @@ class UpdateNote:
     prose_by: str
     """The model that wrote the prose, or `code` when the model's prose was not usable."""
     pipeline_version: str
+    pending_human_check: bool = False
+    """A Conclusion Flip: the update moved a conclusion, so it is marked until a human checks."""
 
 
 @dataclass(frozen=True)

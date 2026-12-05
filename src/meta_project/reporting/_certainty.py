@@ -37,6 +37,7 @@ class CertaintyJson(TypedDict):
 class RobDomainJson(TypedDict):
     domain: RoB2Domain
     level: RoB2Level
+    support: str | None
 
 
 class StudyRobJson(TypedDict):
@@ -88,7 +89,7 @@ def study_rob_json(rob: StudyRob, study: StudyJson) -> StudyRobJson:
         "domains": []
         if judgement is None
         else [
-            {"domain": d, "level": judgement.domains[d]}
+            {"domain": d, "level": judgement.domains[d], "support": judgement.support.get(d)}
             for d in ROB2_DOMAINS
             if d in judgement.domains
         ],
