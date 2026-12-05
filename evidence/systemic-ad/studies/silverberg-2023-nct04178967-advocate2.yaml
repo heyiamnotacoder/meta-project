@@ -58,19 +58,22 @@ sources:
     rows:
     - 1701
     - 1702
-    note: 'events rounded as the Seed''s code does: 26.572 -> 27, 142.748 -> 143'
+    note: 'Placebo events rounded as the Seed''s code does: 26.572 -> 27; Lebrikizumab_500mg_250mg_q2w
+      events rounded as the Seed''s code does: 142.748 -> 143'
   easi-90:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1705
     - 1706
-    note: 'events rounded as the Seed''s code does: 13.724 -> 14, 84.862 -> 85'
+    note: 'Placebo events rounded as the Seed''s code does: 13.724 -> 14; Lebrikizumab_500mg_250mg_q2w
+      events rounded as the Seed''s code does: 84.862 -> 85'
   iga-success:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1699
     - 1700
-    note: 'events rounded as the Seed''s code does: 15.914 -> 16, 93.011 -> 93'
+    note: 'Placebo events rounded as the Seed''s code does: 15.914 -> 16; Lebrikizumab_500mg_250mg_q2w
+      events rounded as the Seed''s code does: 93.011 -> 93'
   serious-adverse-events:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -107,3 +110,8 @@ rob1:
     incomplete_outcome_data: Low dropout; similar between arms
     selective_reporting: Prespecific outcomes reported
     other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 80
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 183'

@@ -133,3 +133,8 @@ rob1:
       model to generate multiple complete data sets at each time point.'
     selective_reporting: all outcomes reported
     other_bias: no reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 40
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 49, 50'

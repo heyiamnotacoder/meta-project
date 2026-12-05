@@ -32,19 +32,21 @@ sources:
     rows:
     - 1004
     - 1005
-    note: 'events rounded as the Seed''s code does: 275.961 -> 276, 244.08 -> 244'
+    note: 'Abrocitinib_200mg_OD events rounded as the Seed''s code does: 275.961 -> 276; Dupilumab_600mg_300mg_q2w
+      events rounded as the Seed''s code does: 244.08 -> 244'
   easi-90:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1000
     - 1001
-    note: 'events rounded as the Seed''s code does: 193.851 -> 194, 150.84 -> 151'
+    note: 'Abrocitinib_200mg_OD events rounded as the Seed''s code does: 193.851 -> 194; Dupilumab_600mg_300mg_q2w
+      events rounded as the Seed''s code does: 150.84 -> 151'
   iga-success:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1008
     - 1009
-    note: 'events rounded as the Seed''s code does: 197.974 -> 198'
+    note: 'Abrocitinib_200mg_OD events rounded as the Seed''s code does: 197.974 -> 198'
 rob1:
   domains:
     random_sequence_generation: low
@@ -66,3 +68,8 @@ rob1:
     incomplete_outcome_data: Low dropout and low missing data for outcomes
     selective_reporting: Prescpecified outcomes reported
     other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 69
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 165'

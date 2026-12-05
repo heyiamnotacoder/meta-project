@@ -16,6 +16,7 @@ sources:
     rows:
     - 15
     - 17
+    note: 'crossover trial: counts used as the Seed extracted them (first period)'
 rob1:
   domains:
     random_sequence_generation: low
@@ -37,3 +38,8 @@ rob1:
       of missing data 9/19 patients in Azathioprine arm withdrew
     selective_reporting: not all outcomes described in methods part have been reported, protocol not cited
     other_bias: Baseline imbalance in SASSAD scores at baseline
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 5
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 22, 23'

@@ -40,3 +40,8 @@ rob1:
     incomplete_outcome_data: Sample size decreases substantially with each time point
     selective_reporting: All clinical outcomes reported
     other_bias: no reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 13
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 63'

@@ -275,16 +275,6 @@ ROB1_DOMAINS: tuple[RoB1Domain, ...] = get_args(RoB1Domain)
 
 
 @dataclass(frozen=True)
-class RoB1Judgement:
-    """A Cochrane RoB 1 judgement for a whole study, per domain, as a Seed made it. Seeds
-    assessed with RoB 1 (Drucker 2024) judged each study once, not each result."""
-
-    domains: Mapping[str, RoB1Level]
-    support: Mapping[str, str] = field(default_factory=dict)
-    """The Seed's reason for each domain's judgement, keyed by domain, where it gave one."""
-
-
-@dataclass(frozen=True)
 class DataSource:
     """Where one Outcome's numbers in a study came from."""
 
@@ -294,6 +284,18 @@ class DataSource:
     """Spreadsheet rows read (1-based, as the spreadsheet shows them)."""
     note: str | None = None
     """How the stored numbers were derived from the source, when not copied as they are."""
+
+
+@dataclass(frozen=True)
+class RoB1Judgement:
+    """A Cochrane RoB 1 judgement for a whole study, per domain, as a Seed made it. Seeds
+    assessed with RoB 1 (Drucker 2024) judged each study once, not each result."""
+
+    domains: Mapping[str, RoB1Level]
+    support: Mapping[str, str] = field(default_factory=dict)
+    """The Seed's reason for each domain's judgement, keyed by domain, where it gave one."""
+    source: DataSource | None = None
+    """Where the judgements and their reasons were read."""
 
 
 @dataclass(frozen=True)

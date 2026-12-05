@@ -112,3 +112,8 @@ rob1:
       "number analyzed" for each analysis is not the full data set.
     selective_reporting: All prespecified outcomes reported
     other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 36
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 108'

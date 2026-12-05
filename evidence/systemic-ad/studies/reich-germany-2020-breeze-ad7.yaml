@@ -125,3 +125,8 @@ rob1:
       population, defined as all randomized patients." Very few dropouts.'
     selective_reporting: Prespecified outcomes reported
     other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 32
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 125'

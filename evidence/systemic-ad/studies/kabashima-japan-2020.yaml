@@ -2,7 +2,7 @@ id: kabashima-japan-2020
 label: Kabashima Japan 2020
 pmid: '32640132'
 registry_ids:
-- JapicCTI 173740
+- JapicCTI-173740
 design: parallel
 outcomes:
   easi-50:
@@ -104,3 +104,8 @@ rob1:
       patients who received at least one dose of nemolizumab or placebo and had data available for evaluation."
     selective_reporting: All prespecified outcomes reported; however, not all exploratory timepoints reported.
     other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 25
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 133'

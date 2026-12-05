@@ -7,9 +7,17 @@ the support sometimes running on into the block's second row.
 """
 
 from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, field
 from pathlib import Path
 
-from meta_project.evidence import ROB1_DOMAINS, ROB1_LEVELS, RoB1Judgement, RoB1Level
+from meta_project.evidence import (
+    ROB1_DOMAINS,
+    ROB1_LEVELS,
+    DataSource,
+    EvidenceError,
+    RoB1Judgement,
+    RoB1Level,
+)
 from meta_project.seed._workbook import Row, read_values
 
 ROB_SHEET_LABELS: Mapping[str, tuple[str, ...]] = {
@@ -27,10 +35,20 @@ ROB_SHEET_LABELS: Mapping[str, tuple[str, ...]] = {
 """ROB sheet labels that differ from the STUDIES sheet's, and the studies they are.
 NCT03568162 is one block for the trial's two cohorts."""
 
+STRAY_LABELS = frozenset({"]"})
+"""A label cell in the ROB sheet that holds no study (a stray bracket)."""
 
-def judgements(studies: Iterable[Row], rob_sheet: Path) -> dict[str, RoB1Judgement]:
-    """Each study's RoB 1 judgement, by its STUDIES label (whitespace tidied)."""
-    support = _support(rob_sheet)
+
+@dataclass
+class _Block:
+    rows: list[int] = field(default_factory=list)
+    support: dict[str, list[str]] = field(default_factory=dict)
+
+
+def judgements(studies: Iterable[Row], workbook: Path, file: str) -> dict[str, RoB1Judgement]:
+    """Each study's RoB 1 judgement, by its STUDIES label. `file` is the workbook's
+    repository path, for each judgement's source."""
+    blocks = _support(workbook)
     result: dict[str, RoB1Judgement] = {}
     for row in studies:
         label = row.text("study")
@@ -39,30 +57,43 @@ def judgements(studies: Iterable[Row], rob_sheet: Path) -> dict[str, RoB1Judgeme
             level = row.text(f"rob{number}").lower()
             if level in ROB1_LEVELS:
                 domains[domain] = level
-        if domains:
-            reasons = support.get(label, {})
-            result[label] = RoB1Judgement(
-                domains=domains, support={d: r for d, r in reasons.items() if d in domains}
-            )
+            elif level:
+                raise EvidenceError(
+                    f"STUDIES row {row.number}: rob{number} {level!r} is not a RoB 1 level"
+                )
+        if not domains:
+            continue
+        block = blocks.get(label, _Block())
+        support_rows = ", ".join(map(str, block.rows)) or "none"
+        result[label] = RoB1Judgement(
+            domains=domains,
+            support={d: " ".join(r) for d, r in block.support.items() if d in domains},
+            source=DataSource(
+                file,
+                (row.number,),
+                f"judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows {support_rows}",
+            ),
+        )
     return result
 
 
-def _support(rob_sheet: Path) -> dict[str, dict[str, str]]:
+def _support(workbook: Path) -> dict[str, _Block]:
     """The ROB sheet's support text per domain, by STUDIES label. Its header (rows 2-3)
     repeats "Judgment" and "Support" for each domain, so cells are read by position."""
-    blocks: dict[str, dict[str, list[str]]] = {}
-    for _, values in read_values(rob_sheet, "ROB", first_row=4):
+    blocks: dict[str, _Block] = {}
+    for number, values in read_values(workbook, "ROB", first_row=4):
         label = " ".join(str(values[0]).split()) if values and values[0] else ""
-        if not label or label == "]":
+        if not label or label in STRAY_LABELS:
             continue
-        block = blocks.setdefault(label, {})
+        block = blocks.setdefault(label, _Block())
+        block.rows.append(number)
         for index, domain in enumerate(ROB1_DOMAINS):
             column = 2 + 2 * index
             text = values[column] if column < len(values) else None
             if text is not None and str(text).strip():
-                block.setdefault(domain, []).append(" ".join(str(text).split()))
-    support: dict[str, dict[str, str]] = {}
-    for label, block in blocks.items():
-        for study in ROB_SHEET_LABELS.get(label, (label,)):
-            support[study] = {d: " ".join(parts) for d, parts in block.items()}
-    return support
+                block.support.setdefault(domain, []).append(" ".join(str(text).split()))
+    return {
+        study: block
+        for label, block in blocks.items()
+        for study in ROB_SHEET_LABELS.get(label, (label,))
+    }

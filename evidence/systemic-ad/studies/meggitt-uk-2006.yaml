@@ -51,3 +51,8 @@ rob1:
     selective_reporting: Not all outcomes, that were listed in the methods section, have been reported
       protocol not cited
     other_bias: No reason for other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 27
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 31, 32'

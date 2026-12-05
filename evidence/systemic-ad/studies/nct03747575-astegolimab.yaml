@@ -38,13 +38,15 @@ sources:
     rows:
     - 1960
     - 1961
-    note: 'events rounded as the Seed''s code does: 9.009 -> 9, 6.016 -> 6'
+    note: 'Astegolimab_245mg_490mg_q4w events rounded as the Seed''s code does: 9.009 -> 9; Placebo events
+      rounded as the Seed''s code does: 6.016 -> 6'
   iga-success:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1958
     - 1959
-    note: 'events rounded as the Seed''s code does: 5.016 -> 5, 2.016 -> 2'
+    note: 'Astegolimab_245mg_490mg_q4w events rounded as the Seed''s code does: 5.016 -> 5; Placebo events
+      rounded as the Seed''s code does: 2.016 -> 2'
   serious-adverse-events:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -82,3 +84,8 @@ rob1:
     incomplete_outcome_data: 1/4-1/3 of participants dropped out in a small study
     selective_reporting: Prespecific outcomes reported
     other_bias: Enrolled number (65) is lower than plannned sample size (90); unclear if terminated early
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 86
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 197'

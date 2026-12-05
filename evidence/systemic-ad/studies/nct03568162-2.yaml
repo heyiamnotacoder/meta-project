@@ -31,19 +31,20 @@ sources:
     rows:
     - 1078
     - 1079
-    note: 'events rounded as the Seed''s code does: 25.012 -> 25'
+    note: 'Placebo events rounded as the Seed''s code does: 25.012 -> 25'
   easi-75:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1066
     - 1067
-    note: 'events rounded as the Seed''s code does: 18.975 -> 19, 13.986 -> 14'
+    note: 'ISB830_600mg_q2w events rounded as the Seed''s code does: 18.975 -> 19; Placebo events rounded
+      as the Seed''s code does: 13.986 -> 14'
   iga-success:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1072
     - 1073
-    note: 'events rounded as the Seed''s code does: 3.996 -> 4'
+    note: 'Placebo events rounded as the Seed''s code does: 3.996 -> 4'
 rob1:
   domains:
     random_sequence_generation: low
@@ -71,3 +72,8 @@ rob1:
       model for the primary endpoint, sensitivity analyses using tipping point approach will be conducted."'
     selective_reporting: Prespecific outcomes reported
     other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 72
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 169'

@@ -180,3 +180,8 @@ rob1:
     selective_reporting: proportion of patiens achieving SCORAD50 and SCOARD75 not reported (described
       in trial protocol as secondary outcome, page 35)
     other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 12
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 105, 106'

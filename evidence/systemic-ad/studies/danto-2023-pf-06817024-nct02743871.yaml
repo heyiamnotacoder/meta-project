@@ -58,3 +58,8 @@ rob1:
     incomplete_outcome_data: Very high drop out rate in a very small study
     selective_reporting: Prespecific outcomes reported
     other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 76
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 177'

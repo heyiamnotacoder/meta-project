@@ -72,28 +72,36 @@ sources:
     - 1687
     - 1688
     - 1689
-    note: 'events rounded as the Seed''s code does: 28.999 -> 29, 31.02 -> 31, 24.012 -> 24'
+    note: 'Etrasimod_1mg_OD events rounded as the Seed''s code does: 28.999 -> 29; Etrasimod_2mg_OD events
+      rounded as the Seed''s code does: 31.02 -> 31; Placebo events rounded as the Seed''s code does:
+      24.012 -> 24'
   easi-75:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1681
     - 1682
     - 1683
-    note: 'events rounded as the Seed''s code does: 13.019 -> 13, 18.001 -> 18, 12.006 -> 12'
+    note: 'Etrasimod_1mg_OD events rounded as the Seed''s code does: 13.019 -> 13; Etrasimod_2mg_OD events
+      rounded as the Seed''s code does: 18.001 -> 18; Placebo events rounded as the Seed''s code does:
+      12.006 -> 12'
   easi-90:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1690
     - 1691
     - 1692
-    note: 'events rounded as the Seed''s code does: 8.977 -> 9, 7.003 -> 7, 5.014 -> 5'
+    note: 'Etrasimod_1mg_OD events rounded as the Seed''s code does: 8.977 -> 9; Etrasimod_2mg_OD events
+      rounded as the Seed''s code does: 7.003 -> 7; Placebo events rounded as the Seed''s code does: 5.014
+      -> 5'
   iga-success:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1684
     - 1685
     - 1686
-    note: 'events rounded as the Seed''s code does: 7.003 -> 7, 14.006 -> 14, 5.98 -> 6'
+    note: 'Etrasimod_1mg_OD events rounded as the Seed''s code does: 7.003 -> 7; Etrasimod_2mg_OD events
+      rounded as the Seed''s code does: 14.006 -> 14; Placebo events rounded as the Seed''s code does:
+      5.98 -> 6'
   serious-adverse-events:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -136,3 +144,8 @@ rob1:
       of dichotomous endpoints at week 12, all subjects in the FAS will be included in the analyses."'
     selective_reporting: Prespecific outcomes reported
     other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 78
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 181'

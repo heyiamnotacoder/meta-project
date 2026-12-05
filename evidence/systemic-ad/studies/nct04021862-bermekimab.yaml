@@ -61,21 +61,26 @@ sources:
     - 2179
     - 2180
     - 2181
-    note: 'events rounded as the Seed''s code does: 4.002 -> 4, 6.989 -> 7, 10.005 -> 10'
+    note: 'Placebo events rounded as the Seed''s code does: 4.002 -> 4; Bermekimab_800mg_400mg_q2w events
+      rounded as the Seed''s code does: 6.989 -> 7; Bermekimab_800mg_400mg_qw events rounded as the Seed''s
+      code does: 10.005 -> 10'
   easi-90:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 2185
     - 2186
     - 2187
-    note: 'events rounded as the Seed''s code does: 2.987 -> 3, 2.987 -> 3'
+    note: 'Bermekimab_800mg_400mg_q2w events rounded as the Seed''s code does: 2.987 -> 3; Bermekimab_800mg_400mg_qw
+      events rounded as the Seed''s code does: 2.987 -> 3'
   iga-success:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 2182
     - 2183
     - 2184
-    note: 'events rounded as the Seed''s code does: 6.989 -> 7, 10.005 -> 10, 10.005 -> 10'
+    note: 'Placebo events rounded as the Seed''s code does: 6.989 -> 7; Bermekimab_800mg_400mg_q2w events
+      rounded as the Seed''s code does: 10.005 -> 10; Bermekimab_800mg_400mg_qw events rounded as the
+      Seed''s code does: 10.005 -> 10'
   serious-adverse-events:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -113,3 +118,8 @@ rob1:
     incomplete_outcome_data: Low dropout
     selective_reporting: Prescpecified outcomes reported
     other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 95
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 215'

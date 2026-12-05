@@ -72,28 +72,36 @@ sources:
     - 943
     - 944
     - 945
-    note: 'events rounded as the Seed''s code does: 9.996 -> 10, 28.98 -> 29, 24.012 -> 24'
+    note: 'Placebo events rounded as the Seed''s code does: 9.996 -> 10; Risankizumab_150mg_wk_0_4 events
+      rounded as the Seed''s code does: 28.98 -> 29; Risankizumab_300mg_wk_0_4 events rounded as the Seed''s
+      code does: 24.012 -> 24'
   easi-75:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 934
     - 935
     - 936
-    note: 'events rounded as the Seed''s code does: 4.012 -> 4, 16.974 -> 17, 14.973 -> 15'
+    note: 'Placebo events rounded as the Seed''s code does: 4.012 -> 4; Risankizumab_150mg_wk_0_4 events
+      rounded as the Seed''s code does: 16.974 -> 17; Risankizumab_300mg_wk_0_4 events rounded as the
+      Seed''s code does: 14.973 -> 15'
   easi-90:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 946
     - 947
     - 948
-    note: 'events rounded as the Seed''s code does: 0.986 -> 1, 10.005 -> 10, 6.003 -> 6'
+    note: 'Placebo events rounded as the Seed''s code does: 0.986 -> 1; Risankizumab_150mg_wk_0_4 events
+      rounded as the Seed''s code does: 10.005 -> 10; Risankizumab_300mg_wk_0_4 events rounded as the
+      Seed''s code does: 6.003 -> 6'
   iga-success:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 937
     - 938
     - 939
-    note: 'events rounded as the Seed''s code does: 2.006 -> 2, 10.005 -> 10, 4.002 -> 4'
+    note: 'Placebo events rounded as the Seed''s code does: 2.006 -> 2; Risankizumab_150mg_wk_0_4 events
+      rounded as the Seed''s code does: 10.005 -> 10; Risankizumab_300mg_wk_0_4 events rounded as the
+      Seed''s code does: 4.002 -> 4'
   serious-adverse-events:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -132,3 +140,8 @@ rob1:
       groups and >26% in placebo
     selective_reporting: Prescpecified outcomes reported
     other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 67
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 161'

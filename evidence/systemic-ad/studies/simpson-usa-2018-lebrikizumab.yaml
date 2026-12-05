@@ -133,3 +133,8 @@ rob1:
       missing an EASI score at week 12 were considered nonresponders.'
     selective_reporting: All outcomes reported
     other_bias: no reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 43
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 80, 81'

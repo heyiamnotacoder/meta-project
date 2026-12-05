@@ -16,7 +16,7 @@ import pytest
 from meta_project.evidence import ArmCount, EvidenceStore, IncludedStudy
 from meta_project.pipeline import load_seed_into
 from meta_project.seed import SeedLoad, load_seed
-from meta_project.seed._drucker_2024 import treatment_id
+from meta_project.seed._ids import slug
 
 REPO = Path(__file__).resolve().parent.parent
 SYSTEMIC = "systemic-ad"
@@ -85,6 +85,9 @@ def test_studies_carry_their_registry_ids_and_pmid() -> None:
     # The workbook stores NCT01548404 as the number 1548404.
     assert beck.registry_ids == ("NCT01548404",)
     assert beck.pmid == "25006719"
+    # Other registries' ids as the registry writes them.
+    assert study("Schram Holland 2011").registry_ids == ("NTR1916",)
+    assert study("Kabashima Japan 2020").registry_ids == ("JapicCTI-173740",)
     # A label with a trailing space in the workbook is the same study.
     assert study("Simpson USA 2016 SOLO1").registry_ids
 
@@ -98,6 +101,15 @@ def test_the_seeds_risk_of_bias_is_carried_over_per_study() -> None:
     assert hanifin.domains["blinding_of_participants_and_personnel"] == "low"
     # Support text from the ROB sheet, both of the study's rows joined.
     assert "Placebo injections" in hanifin.support["blinding_of_participants_and_personnel"]
+    assert hanifin.source is not None
+    assert hanifin.source.file == WORKBOOK
+    assert hanifin.source.note is not None and "ROB sheet rows 7, 8" in hanifin.source.note
+
+
+def test_treatments_are_named_as_the_seed_describes_its_arms() -> None:
+    definition = EvidenceStore(REPO / "evidence").load(SYSTEMIC).definition
+    # Node Nemolizumab_01mg_q4w is 0.1 mg/kg; the ARMS sheet says so.
+    assert definition.treatment("nemolizumab-01mg-q4w").name == "Nemolizumab 0.1 mg/kg SC q4weeks"
 
 
 def test_every_loaded_arm_is_a_treatment_of_the_definition() -> None:
@@ -156,19 +168,14 @@ def test_each_outcome_holds_exactly_the_arms_the_seeds_own_code_prepares(
     # tests/fixtures/drucker/seed-data.R runs the Seed's data preparation (fpd) on the
     # workbook; its output is what the Seed's gemtc network was built from.
     expected = json.loads((REPO / "tests/fixtures/drucker/seed-data.json").read_text())[analysis]
-    seeds_arms = {
-        (
-            " ".join(r["study"].split()),
-            treatment_id(r["treatment"]),
-            r["responders"],
-            r["sampleSize"],
-        )
+    seeds_arms = sorted(
+        (" ".join(r["study"].split()), slug(r["treatment"]), r["responders"], r["sampleSize"])
         for r in expected
-    }
-    loaded = {
+    )
+    loaded = sorted(
         (s.label, a.treatment, a.events, a.total)
         for s in seed().studies
         for a in s.outcomes.get(outcome, ())
         if isinstance(a, ArmCount)
-    }
+    )
     assert loaded == seeds_arms

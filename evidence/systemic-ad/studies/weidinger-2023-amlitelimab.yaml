@@ -72,28 +72,35 @@ sources:
     - 2246
     - 2247
     - 2248
-    note: 'events rounded as the Seed''s code does: 18.09 -> 18, 18.9 -> 19, 10.08 -> 10'
+    note: 'Amlitelimab_200mg_100mg_q4w events rounded as the Seed''s code does: 18.09 -> 18; Amlitelimab_500mg_250mg_q4w
+      events rounded as the Seed''s code does: 18.9 -> 19; Placebo events rounded as the Seed''s code
+      does: 10.08 -> 10'
   easi-75:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 2249
     - 2250
     - 2251
-    note: 'events rounded as the Seed''s code does: 15.93 -> 16, 14.04 -> 14'
+    note: 'Amlitelimab_200mg_100mg_q4w events rounded as the Seed''s code does: 15.93 -> 16; Amlitelimab_500mg_250mg_q4w
+      events rounded as the Seed''s code does: 14.04 -> 14'
   easi-90:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 2252
     - 2253
     - 2254
-    note: 'events rounded as the Seed''s code does: 8.91 -> 9, 8.1 -> 8, 3.12 -> 3'
+    note: 'Amlitelimab_200mg_100mg_q4w events rounded as the Seed''s code does: 8.91 -> 9; Amlitelimab_500mg_250mg_q4w
+      events rounded as the Seed''s code does: 8.1 -> 8; Placebo events rounded as the Seed''s code does:
+      3.12 -> 3'
   iga-success:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 2255
     - 2256
     - 2257
-    note: 'events rounded as the Seed''s code does: 11.88 -> 12, 9.99 -> 10, 1.92 -> 2'
+    note: 'Amlitelimab_200mg_100mg_q4w events rounded as the Seed''s code does: 11.88 -> 12; Amlitelimab_500mg_250mg_q4w
+      events rounded as the Seed''s code does: 9.99 -> 10; Placebo events rounded as the Seed''s code
+      does: 1.92 -> 2'
   serious-adverse-events:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -139,3 +146,8 @@ rob1:
     incomplete_outcome_data: Relatively high dropout for continuous measures; differential between arms
     selective_reporting: HOME outcome set reported
     other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 98
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 221'

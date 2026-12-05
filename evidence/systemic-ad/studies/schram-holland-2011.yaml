@@ -2,7 +2,7 @@ id: schram-holland-2011
 label: Schram Holland 2011
 pmid: '21514637'
 registry_ids:
-- Dutch Trial Register NTR1916
+- NTR1916
 design: parallel
 outcomes:
   iga-success:
@@ -66,3 +66,8 @@ rob1:
     incomplete_outcome_data: 10% drop outs, intention-to-treat
     selective_reporting: All outcomes reported
     other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 35
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 37, 38'

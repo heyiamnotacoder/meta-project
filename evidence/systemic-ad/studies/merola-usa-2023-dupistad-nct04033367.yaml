@@ -46,25 +46,29 @@ sources:
     rows:
     - 1827
     - 1828
-    note: 'events rounded as the Seed''s code does: 97.01 -> 97, 27.984 -> 28'
+    note: 'Dupilumab_600mg_300mg_q2w events rounded as the Seed''s code does: 97.01 -> 97; Placebo events
+      rounded as the Seed''s code does: 27.984 -> 28'
   easi-75:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1829
     - 1830
-    note: 'events rounded as the Seed''s code does: 66.054 -> 66, 14.016 -> 14'
+    note: 'Dupilumab_600mg_300mg_q2w events rounded as the Seed''s code does: 66.054 -> 66; Placebo events
+      rounded as the Seed''s code does: 14.016 -> 14'
   easi-90:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 2052
     - 2053
-    note: 'events rounded as the Seed''s code does: 44.036 -> 44, 7.008 -> 7'
+    note: 'Dupilumab_600mg_300mg_q2w events rounded as the Seed''s code does: 44.036 -> 44; Placebo events
+      rounded as the Seed''s code does: 7.008 -> 7'
   serious-adverse-events:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1127
     - 1128
-    note: 'events rounded as the Seed''s code does: 2.032 -> 2, 0.976 -> 1'
+    note: 'Dupilumab_600mg_300mg_q2w events rounded as the Seed''s code does: 2.032 -> 2; Placebo events
+      rounded as the Seed''s code does: 0.976 -> 1'
   withdrawals-adverse-events:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -87,3 +91,8 @@ rob1:
     incomplete_outcome_data: Insuffucient detail given
     selective_reporting: Abstract only published so far.
     other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 74
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 173'

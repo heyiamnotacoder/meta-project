@@ -25,11 +25,13 @@ sources:
     rows:
     - 255
     - 257
+    note: 'crossover trial: counts used as the Seed extracted them (first period)'
   withdrawals-adverse-events:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 256
     - 258
+    note: 'crossover trial: counts used as the Seed extracted them (first period)'
 rob1:
   domains:
     random_sequence_generation: low
@@ -53,3 +55,8 @@ rob1:
       carried forward)." Comment: handling of missing data is described'
     selective_reporting: Pre-specified outcomes reported
     other_bias: no reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 26
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 55'

@@ -51,7 +51,9 @@ sources:
     - 1075
     - 1076
     - 1077
-    note: 'events rounded as the Seed''s code does: 37.012 -> 37, 26.988 -> 27, 21.021 -> 21'
+    note: 'ISB830_300mg_Q2W events rounded as the Seed''s code does: 37.012 -> 37; ISB830_300mg_Q4W events
+      rounded as the Seed''s code does: 26.988 -> 27; ISB830_75mg_Q4W events rounded as the Seed''s code
+      does: 21.021 -> 21'
   easi-75:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -59,7 +61,9 @@ sources:
     - 1063
     - 1064
     - 1065
-    note: 'events rounded as the Seed''s code does: 18.012 -> 18, 15.99 -> 16, 9.009 -> 9, 9.04 -> 9'
+    note: 'ISB830_300mg_Q2W events rounded as the Seed''s code does: 18.012 -> 18; ISB830_300mg_Q4W events
+      rounded as the Seed''s code does: 15.99 -> 16; ISB830_75mg_Q4W events rounded as the Seed''s code
+      does: 9.009 -> 9; Placebo events rounded as the Seed''s code does: 9.04 -> 9'
   iga-success:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -67,7 +71,9 @@ sources:
     - 1069
     - 1070
     - 1071
-    note: 'events rounded as the Seed''s code does: 10.032 -> 10, 8.034 -> 8, 5.005 -> 5'
+    note: 'ISB830_300mg_Q2W events rounded as the Seed''s code does: 10.032 -> 10; ISB830_300mg_Q4W events
+      rounded as the Seed''s code does: 8.034 -> 8; ISB830_75mg_Q4W events rounded as the Seed''s code
+      does: 5.005 -> 5'
 rob1:
   domains:
     random_sequence_generation: low
@@ -95,3 +101,8 @@ rob1:
       model for the primary endpoint, sensitivity analyses using tipping point approach will be conducted."'
     selective_reporting: Prespecific outcomes reported
     other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 71
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 169'

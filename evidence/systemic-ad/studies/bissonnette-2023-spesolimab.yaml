@@ -46,13 +46,15 @@ sources:
     rows:
     - 1779
     - 1780
-    note: 'events rounded as the Seed''s code does: 9.999 -> 10, 1.008 -> 1'
+    note: 'Spesolimab_600mg_q4w events rounded as the Seed''s code does: 9.999 -> 10; Placebo events rounded
+      as the Seed''s code does: 1.008 -> 1'
   easi-75:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1781
     - 1782
-    note: 'events rounded as the Seed''s code does: 5.016 -> 5, 1.008 -> 1'
+    note: 'Spesolimab_600mg_q4w events rounded as the Seed''s code does: 5.016 -> 5; Placebo events rounded
+      as the Seed''s code does: 1.008 -> 1'
   iga-success:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -90,3 +92,8 @@ rob1:
     incomplete_outcome_data: Very high drop out rate in a small study; differential dropout between arms.
     selective_reporting: Prespecific outcomes reported
     other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 83
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 191'

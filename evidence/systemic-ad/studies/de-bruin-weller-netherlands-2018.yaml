@@ -132,3 +132,8 @@ rob1:
       end points were analysed using multiple imputation with ANCOVA'
     selective_reporting: all outcomes reported
     other_bias: no reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 10
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 71, 72'

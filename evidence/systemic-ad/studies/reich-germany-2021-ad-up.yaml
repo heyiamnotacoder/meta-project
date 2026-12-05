@@ -111,3 +111,8 @@ rob1:
     selective_reporting: Key secondary outcomes all reported but DLQI, POEM not reported from core outcome
       set
     other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 61
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 150'

@@ -51,8 +51,9 @@ sources:
     - 1758
     - 1759
     - 1760
-    note: 'events rounded as the Seed''s code does: 29.89 -> 30, 28.851 -> 29, 30.744 -> 31, 22.86 ->
-      23'
+    note: 'ASN002_40mg_OD events rounded as the Seed''s code does: 29.89 -> 30; ASN002_60mg_OD events
+      rounded as the Seed''s code does: 28.851 -> 29; ASN002_80mg_OD events rounded as the Seed''s code
+      does: 30.744 -> 31; Placebo events rounded as the Seed''s code does: 22.86 -> 23'
   iga-success:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -60,8 +61,9 @@ sources:
     - 1762
     - 1763
     - 1764
-    note: 'events rounded as the Seed''s code does: 12.985 -> 13, 14.006 -> 14, 10.019 -> 10, 7.98 ->
-      8'
+    note: 'ASN002_40mg_OD events rounded as the Seed''s code does: 12.985 -> 13; ASN002_60mg_OD events
+      rounded as the Seed''s code does: 14.006 -> 14; ASN002_80mg_OD events rounded as the Seed''s code
+      does: 10.019 -> 10; Placebo events rounded as the Seed''s code does: 7.98 -> 8'
   serious-adverse-events:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -98,3 +100,8 @@ rob1:
     incomplete_outcome_data: Low dropout; similar between arms
     selective_reporting: Prespecific outcomes reported
     other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 82
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 189'
