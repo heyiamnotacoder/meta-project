@@ -1,15 +1,15 @@
 """Frequentist NMA matching Stata `network`/`mvmeta` (White 2015): the Cochrane topical
 atopic dermatitis Seed's model.
 
-Binary Outcomes on the log odds ratio scale. Each study's arms are contrasted with its
-first arm (in network order), keeping the within-study covariance of those contrasts, and
-the network is one multivariate random-effects model with a common τ² (`bscov(exch 0.5)`)
-estimated by REML. This is Stata's exact "standard" data format; its default "augmented"
-format adds a near-empty reference arm to studies without one, which moves results only in
-the fifth or sixth decimal (White 2015, section 4.1).
+Each study's arms are contrasted with its first arm (in network order), keeping the
+within-study covariance of those contrasts (`network_setup`: log odds ratios, mean
+differences or Hedges' g), and the network is one multivariate random-effects model with
+a common τ² (`bscov(exch 0.5)`) estimated by REML. This is Stata's exact "standard" data
+format; its default "augmented" format adds a near-empty reference arm to studies without
+one, which moves results only in the fifth or sixth decimal (White 2015, section 4.1).
 
-As `network setup` does, a study with a zero cell gets 0.5 added to every cell and is
-pooled even if no arm has events. Consistency is checked as `network sidesplit all`
+As `network setup` does, a binary study with a zero cell gets 0.5 added to every cell
+and is pooled even if no arm has events. Consistency is checked as `network sidesplit all`
 (symmetric node-splitting, τ² refitted for each side) and `network meta inconsistency`
 (Wald test of the design-by-treatment interaction model).
 """
@@ -21,7 +21,6 @@ from itertools import combinations
 import numpy as np
 from scipy.stats import chi2
 
-from meta_project.stats._frequentist._contrasts import corrected_cells
 from meta_project.stats._frequentist._mvmeta import (
     FloatArray,
     MvmetaFit,
@@ -30,16 +29,15 @@ from meta_project.stats._frequentist._mvmeta import (
     identifiable,
 )
 from meta_project.stats._frequentist._ranking import p_scores
+from meta_project.stats._frequentist._stata_setup import StudyContrasts, network_setup
 from meta_project.stats._frequentist._summary import i2, league, relative_effects
 from meta_project.stats._frequentist._wald import wald_interval
-from meta_project.stats._network import pooled_network
 from meta_project.stats._types import (
-    BinaryNetwork,
-    BinaryStudy,
     Effects,
     FrequentistDiagnostics,
     GlobalInconsistencyTest,
-    LogInterval,
+    Interval,
+    Network,
     NetworkFit,
     NodeSplit,
 )
@@ -77,31 +75,11 @@ class _BasicParameters:
         return np.array([self.contrast(t, base) for t in study_treatments[1:]])
 
 
-class _StudyContrasts:
-    """One study's log odds ratios vs its first Treatment (in network order), with their
-    within-study covariance."""
-
-    def __init__(self, study: BinaryStudy, parameters: _BasicParameters) -> None:
-        cells = corrected_cells(study)
-        ranked = sorted(
-            zip(study.arms, cells, strict=True), key=lambda pair: parameters.rank(pair[0].treatment)
-        )
-        self.study_id = study.study_id
-        self.treatments = tuple(arm.treatment for arm, _ in ranked)
-        log_odds = np.array([math.log(events / non_events) for _, (events, non_events) in ranked])
-        variances = np.array([1 / events + 1 / non_events for _, (events, non_events) in ranked])
-        self.estimates: FloatArray = log_odds[1:] - log_odds[0]
-        self.covariance: FloatArray = np.diag(variances[1:]) + variances[0]
-
-    def data(self, design: FloatArray) -> StudyData:
-        return StudyData(self.estimates, self.covariance, design)
-
-
-def fit_stata_reml(network: BinaryNetwork, effects: Effects) -> NetworkFit:
-    pooled = pooled_network(network)
+def fit_stata_reml(network: Network, effects: Effects) -> NetworkFit:
+    pooled = network_setup(network)
     treatments = pooled.treatments
     parameters = _BasicParameters(treatments)
-    studies = [_StudyContrasts(study, parameters) for study in pooled.studies]
+    studies = pooled.studies
 
     def fitter(data: Sequence[StudyData]) -> MvmetaFit:
         return fit_mvmeta(data, tau2=0.0 if effects == "common" else None)
@@ -138,7 +116,7 @@ def _estimate(fit: MvmetaFit, weights: FloatArray) -> tuple[float, float]:
 
 
 def _side_splits(
-    studies: Sequence[_StudyContrasts], parameters: _BasicParameters, fitter: Fitter
+    studies: Sequence[StudyContrasts], parameters: _BasicParameters, fitter: Fitter
 ) -> tuple[NodeSplit, ...]:
     """`network sidesplit all`, symmetric: for each side with direct evidence, studies
     containing both Treatments get an extra parameter ω, shared as +ω/2 on `treatment`
@@ -184,12 +162,12 @@ def _shift(treatment_in_study: str, treatment: str, versus: str) -> float:
     return -0.5 if treatment_in_study == versus else 0.0
 
 
-def _interval(estimate: float, variance: float) -> LogInterval:
-    return LogInterval(estimate, *wald_interval(estimate, variance))
+def _interval(estimate: float, variance: float) -> Interval:
+    return Interval(estimate, *wald_interval(estimate, variance))
 
 
 def _design_by_treatment_test(
-    studies: Sequence[_StudyContrasts], parameters: _BasicParameters, fitter: Fitter
+    studies: Sequence[StudyContrasts], parameters: _BasicParameters, fitter: Fitter
 ) -> GlobalInconsistencyTest | None:
     """`network meta inconsistency`: every design (set of Treatments compared) gets its own
     contrasts vs its first Treatment, with one common τ². The Wald test asks whether those

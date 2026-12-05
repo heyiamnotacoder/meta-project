@@ -26,4 +26,37 @@ describe("ForestPlot", () => {
       "Drug B: OR 0.80 (95% CI 0.41 to 1.56)",
     ]);
   });
+
+  it("shows a standardised mean difference on a linear axis with no effect at 0", () => {
+    render(
+      <ForestPlot
+        outcome={{
+          ...outcome,
+          name: "Itch",
+          effectMeasure: "SMD",
+          estimates: [
+            { treatment: { id: "a", name: "Drug A" }, estimate: -0.512, lower: -0.8, upper: -0.22 },
+            { treatment: { id: "b", name: "Drug B" }, estimate: 0.1, lower: -0.15, upper: 0.35 },
+          ],
+        }}
+      />,
+    );
+
+    const plot = screen.getByRole("figure", { name: /Itch: SMD vs Placebo/ });
+    expect(within(plot).getAllByRole("listitem").map((row) => row.textContent)).toEqual([
+      "Drug A: SMD -0.51 (95% CI -0.80 to -0.22)",
+      "Drug B: SMD 0.10 (95% CI -0.15 to 0.35)",
+    ]);
+    const nullLine = plot.querySelector(".null-line");
+    const ticks = [...plot.querySelectorAll(".forest-axis text")].map((t) => t.textContent);
+    expect(ticks).toContain("0");
+    expect(ticks).toContain("← Lower than reference");
+    expect(nullLine?.getAttribute("x1")).toBe(tickX(plot, "0"));
+  });
 });
+
+/** The x position of the axis tick labelled `label`. */
+function tickX(plot: HTMLElement, label: string): string | undefined {
+  const tick = [...plot.querySelectorAll(".forest-axis g")].find((g) => g.textContent === label);
+  return tick?.getAttribute("transform")?.match(/translate\(([-\d.]+),/)?.[1];
+}

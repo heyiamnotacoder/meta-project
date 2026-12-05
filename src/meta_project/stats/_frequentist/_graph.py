@@ -34,7 +34,7 @@ class GraphFit:
     """Treatment effects up to a constant; differences are the network estimates."""
 
     def effect(self, treatment: str, versus: str) -> tuple[float, float]:
-        """Network estimate of `treatment` vs `versus` (log OR) and its variance."""
+        """Network estimate of `treatment` vs `versus` and its variance."""
         i, j = self.treatments.index(treatment), self.treatments.index(versus)
         lp = self.laplacian_pinv
         return (
@@ -55,7 +55,7 @@ class GraphFit:
 
     @property
     def _observed(self) -> FloatArray:
-        return np.array([c.log_or for c in self.contrasts])
+        return np.array([c.estimate for c in self.contrasts])
 
 
 def fit_graph(contrasts: Sequence[Contrast], treatments: Sequence[str], tau2: float) -> GraphFit:
@@ -73,7 +73,7 @@ def fit_graph(contrasts: Sequence[Contrast], treatments: Sequence[str], tau2: fl
         [_study_weights(tuple(group), tau2) for _, group in groupby(contrasts, _study)]
     )
     laplacian_pinv = np.linalg.pinv(design.T @ (weights[:, None] * design))
-    observed = np.array([c.log_or for c in contrasts])
+    observed = np.array([c.estimate for c in contrasts])
     return GraphFit(
         treatments=tuple(treatments),
         contrasts=contrasts,

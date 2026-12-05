@@ -1,8 +1,13 @@
 """Inputs and outputs of the `stats` interface (ADR-0002, ADR-0003).
 
-The outputs are engine-neutral: the frequentist and Bayesian engines both fill a
-`NetworkFit`. Only `diagnostics` differs by engine. For the Bayesian engine, estimates are
-posterior medians and intervals are 95% credible intervals.
+The input is one Outcome's arm-level network: binary (`BinaryNetwork`, odds ratios) or
+continuous (`ContinuousNetwork`, mean or standardised mean differences). The outputs are
+engine-neutral: the frequentist and Bayesian engines both fill a `NetworkFit`. Only
+`diagnostics` differs by engine. For the Bayesian engine, estimates are posterior medians
+and intervals are 95% credible intervals.
+
+Every estimate is on the analysis scale, where no effect is 0: the log odds ratio for OR,
+the difference itself for MD and SMD. Reporting turns it into the scale readers see.
 """
 
 from collections.abc import Mapping
@@ -41,7 +46,7 @@ class BinaryStudy:
 
 @dataclass(frozen=True)
 class BinaryNetwork:
-    """Arm-level data for one Outcome's treatment network."""
+    """Arm-level binary data for one Outcome's treatment network, analysed as odds ratios."""
 
     reference: str
     studies: tuple[BinaryStudy, ...]
@@ -51,8 +56,56 @@ class BinaryNetwork:
     @property
     def treatments(self) -> tuple[str, ...]:
         """Every Treatment in the data, reference first, then sorted by id."""
-        seen = {arm.treatment for study in self.studies for arm in study.arms}
-        return (self.reference, *sorted(seen - {self.reference}))
+        return _treatments(self.reference, self.studies)
+
+
+@dataclass(frozen=True)
+class ContinuousArm:
+    """One arm of a study for a continuous Outcome: the mean and standard deviation of
+    `total` participants' scores."""
+
+    treatment: str
+    mean: float
+    sd: float
+    total: int
+
+
+@dataclass(frozen=True)
+class ContinuousStudy:
+    study_id: str
+    arms: tuple[ContinuousArm, ...]
+
+
+ContinuousMeasure = Literal["MD", "SMD"]
+"""Mean difference (one scale across the network) or standardised mean difference
+(for Outcomes measured on different scales; each style computes it as its Seed's
+software does, ADR-0014)."""
+
+
+@dataclass(frozen=True)
+class ContinuousNetwork:
+    """Arm-level continuous data for one Outcome's treatment network."""
+
+    reference: str
+    studies: tuple[ContinuousStudy, ...]
+    better: Direction
+    """Whether a higher or a lower difference is better for patients."""
+    measure: ContinuousMeasure
+
+    @property
+    def treatments(self) -> tuple[str, ...]:
+        """Every Treatment in the data, reference first, then sorted by id."""
+        return _treatments(self.reference, self.studies)
+
+
+Study = BinaryStudy | ContinuousStudy
+Network = BinaryNetwork | ContinuousNetwork
+"""One Outcome's arm-level network, as `fit` accepts it."""
+
+
+def _treatments(reference: str, studies: tuple[Study, ...]) -> tuple[str, ...]:
+    seen = {arm.treatment for study in studies for arm in study.arms}
+    return (reference, *sorted(seen - {reference}))
 
 
 @dataclass(frozen=True)
@@ -94,10 +147,10 @@ ModelSpec = FrequentistModel | BayesianModel
 
 @dataclass(frozen=True)
 class RelativeEffect:
-    """One Treatment's effect vs the reference, on the log scale, with a 95% interval."""
+    """One Treatment's effect vs the reference, on the analysis scale, with a 95% interval."""
 
     treatment: str
-    log_estimate: float
+    estimate: float
     standard_error: float
     lower: float
     upper: float
@@ -105,11 +158,11 @@ class RelativeEffect:
 
 @dataclass(frozen=True)
 class Comparison:
-    """`treatment` vs `versus` on the log scale, with a 95% interval. One league table cell."""
+    """`treatment` vs `versus` on the analysis scale, with a 95% interval. One league table cell."""
 
     treatment: str
     versus: str
-    log_estimate: float
+    estimate: float
     lower: float
     upper: float
 
@@ -129,10 +182,10 @@ class Ranking:
 
 
 @dataclass(frozen=True)
-class LogInterval:
-    """An estimate on the log scale with its 95% interval."""
+class Interval:
+    """An estimate on the analysis scale with its 95% interval."""
 
-    log_estimate: float
+    estimate: float
     lower: float
     upper: float
 
@@ -143,8 +196,8 @@ class NodeSplit:
 
     treatment: str
     versus: str
-    direct: LogInterval
-    indirect: LogInterval
+    direct: Interval
+    indirect: Interval
     p_value: float
     """Two-sided test of direct = indirect. A small value means local inconsistency."""
 
@@ -271,10 +324,10 @@ class NetworkFit:
 
 @dataclass(frozen=True)
 class StudyEstimate:
-    """One study's own estimate of a comparison, on the log scale."""
+    """One study's own estimate of a comparison, on the analysis scale."""
 
     study_id: str
-    log_estimate: float
+    estimate: float
     standard_error: float
 
 

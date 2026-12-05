@@ -15,9 +15,9 @@ import numpy as np
 from meta_project.stats._frequentist._contrasts import Contrast
 from meta_project.stats._frequentist._netmeta import netmeta_graph
 from meta_project.stats._types import (
-    BinaryNetwork,
     ComparisonEvidence,
     Effects,
+    Network,
     StudyEstimate,
 )
 
@@ -27,7 +27,7 @@ _NO_SHARE = 1e-10
 """Shares below this are rounding error, not a contribution."""
 
 
-def comparison_evidence(network: BinaryNetwork, effects: Effects) -> tuple[ComparisonEvidence, ...]:
+def comparison_evidence(network: Network, effects: Effects) -> tuple[ComparisonEvidence, ...]:
     """Each pair of pooled Treatments once, the later one (in reference-first order) vs the
     earlier: every study's share of its network estimate, and the studies that compare the
     two directly. Raises like `fit` when nothing can be pooled.
@@ -35,8 +35,8 @@ def comparison_evidence(network: BinaryNetwork, effects: Effects) -> tuple[Compa
     `network` should hold only the studies the fit pooled. Every one of them gets a share,
     even one `netmeta` itself would leave out for having no events (the Stata-REML style
     pools those), using its continuity-corrected contrasts."""
-    graph = netmeta_graph(network, effects, study_rule=None)
-    treatments, contrasts, fitted = graph.pooled.treatments, graph.contrasts, graph.fitted
+    graph = netmeta_graph(network, effects, drop_inestimable=False)
+    treatments, contrasts, fitted = graph.pooled.treatments, graph.pooled.contrasts, graph.fitted
     # potentials = L⁺B'W · y, so each row holds one Treatment's coefficient on each contrast.
     coefficients = fitted.laplacian_pinv @ fitted.design.T * fitted.weights
     study_ids = [c.study_id for c in contrasts]
@@ -63,11 +63,11 @@ def comparison_evidence(network: BinaryNetwork, effects: Effects) -> tuple[Compa
 
 
 def _oriented(contrast: Contrast, treatment: str, versus: str) -> StudyEstimate | None:
-    """The study's own log OR of `treatment` vs `versus`, if it compares the two."""
+    """The study's own estimate of `treatment` vs `versus`, if it compares the two."""
     if (contrast.treatment, contrast.versus) == (treatment, versus):
         sign = 1.0
     elif (contrast.treatment, contrast.versus) == (versus, treatment):
         sign = -1.0
     else:
         return None
-    return StudyEstimate(contrast.study_id, sign * contrast.log_or, math.sqrt(contrast.variance))
+    return StudyEstimate(contrast.study_id, sign * contrast.estimate, math.sqrt(contrast.variance))

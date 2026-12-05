@@ -11,6 +11,9 @@ from pathlib import Path
 from meta_project import certainty, stats
 from meta_project.evidence import (
     Analysis,
+    ArmCount,
+    ArmData,
+    ArmMean,
     BayesianAnalysis,
     EvidenceState,
     EvidenceStore,
@@ -119,13 +122,18 @@ def _analyse_outcome(
 
 
 def _rate_certainty(
-    network: stats.BinaryNetwork,
+    network: stats.Network,
     fit: stats.NetworkFit,
     model: stats.ModelSpec,
     outcome: Outcome,
     studies: Sequence[IncludedStudy],
 ) -> tuple[certainty.ComparisonCertainty, ...]:
-    """Rate every comparison of the fit from the studies it pooled and their RoB (ADR-0012)."""
+    """Rate every comparison of the fit from the studies it pooled and their RoB (ADR-0012).
+
+    The rules' thresholds are set on the odds ratio scale, so a continuous Outcome is not
+    rated until it has thresholds of its own (#51)."""
+    if not isinstance(network, stats.BinaryNetwork):
+        return ()
     left_out = {n.study_id for n in fit.not_pooled}
     fitted = replace(
         network, studies=tuple(s for s in network.studies if s.study_id not in left_out)
@@ -137,20 +145,42 @@ def _rate_certainty(
     )
 
 
-def _network(
-    reference: str, outcome: Outcome, studies: Sequence[IncludedStudy]
-) -> stats.BinaryNetwork:
-    return stats.BinaryNetwork(
-        reference=reference,
-        better=outcome.better,
-        studies=tuple(
-            stats.BinaryStudy(
-                study_id=study.id,
-                arms=tuple(
-                    stats.BinaryArm(arm.treatment, arm.events, arm.total)
-                    for arm in study.outcomes[outcome.id]
+def _network(reference: str, outcome: Outcome, studies: Sequence[IncludedStudy]) -> stats.Network:
+    """The Outcome's arm-level data as `stats` takes it, on the Outcome's effect measure."""
+    match outcome.effect_measure:
+        case "OR":
+            return stats.BinaryNetwork(
+                reference=reference,
+                better=outcome.better,
+                studies=tuple(
+                    stats.BinaryStudy(s.id, _counts(s.outcomes[outcome.id])) for s in studies
                 ),
             )
-            for study in studies
-        ),
-    )
+        case "MD" | "SMD" as measure:
+            return stats.ContinuousNetwork(
+                reference=reference,
+                better=outcome.better,
+                measure=measure,
+                studies=tuple(
+                    stats.ContinuousStudy(s.id, _means(s.outcomes[outcome.id])) for s in studies
+                ),
+            )
+
+
+# `evidence` checks every arm against its Outcome's kind, so these never meet the other kind.
+
+
+def _counts(arms: ArmData) -> tuple[stats.BinaryArm, ...]:
+    out = []
+    for arm in arms:
+        assert isinstance(arm, ArmCount)
+        out.append(stats.BinaryArm(arm.treatment, arm.events, arm.total))
+    return tuple(out)
+
+
+def _means(arms: ArmData) -> tuple[stats.ContinuousArm, ...]:
+    out = []
+    for arm in arms:
+        assert isinstance(arm, ArmMean)
+        out.append(stats.ContinuousArm(arm.treatment, arm.mean, arm.sd, arm.total))
+    return tuple(out)

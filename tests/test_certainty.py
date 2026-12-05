@@ -17,7 +17,7 @@ from meta_project.stats import (
     ComparisonEvidence,
     FrequentistDiagnostics,
     GlobalInconsistencyTest,
-    LogInterval,
+    Interval,
     NetworkFit,
     NodeSplit,
     Ranking,
@@ -39,7 +39,7 @@ def _rate(
     rob: Mapping[str, RoB2Level] | None = None,
     direct: tuple[StudyEstimate, ...] = (),
     tau2: float = 0.0,
-    node_split: tuple[LogInterval, LogInterval, float] | None = None,
+    node_split: tuple[Interval, Interval, float] | None = None,
     global_p: float | None = 0.5,
 ) -> ComparisonCertainty:
     """Rate drug vs placebo; by default every domain has no concerns."""
@@ -176,10 +176,10 @@ def test_heterogeneity_compares_the_prediction_interval_with_the_confidence_inte
     assert _rate(tau2=tau2).heterogeneity.concern == concern
 
 
-BELOW = LogInterval(-0.6, -0.8, -0.4)
-EVERYWHERE = LogInterval(0.0, -0.6, 0.6)
+BELOW = Interval(-0.6, -0.8, -0.4)
+EVERYWHERE = Interval(0.0, -0.6, 0.6)
 """Below, inside and above the range."""
-INSIDE_AND_BELOW = LogInterval(-0.2, -0.4, 0.0)
+INSIDE_AND_BELOW = Interval(-0.2, -0.4, 0.0)
 
 
 @pytest.mark.parametrize(
@@ -198,7 +198,7 @@ INSIDE_AND_BELOW = LogInterval(-0.2, -0.4, 0.0)
     ],
 )
 def test_incoherence_uses_the_node_split_where_there_is_one_and_the_global_test_otherwise(
-    node_split: tuple[LogInterval, LogInterval, float] | None,
+    node_split: tuple[Interval, Interval, float] | None,
     global_p: float | None,
     concern: Concern,
 ) -> None:
