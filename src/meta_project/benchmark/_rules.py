@@ -64,10 +64,10 @@ RULES: Mapping[DecisionRule, RuleInfo] = {
         "Design rule", "Multi-arm arms on one Treatment are combined, the control kept whole", "#16"
     ),
     "crossover": RuleInfo(
-        "Design rule", "Crossover: paired, else first-period data, else unusable", "#16"
+        "Design rule", "Crossover: first-period data, else unusable (paired: #33)", "#16"
     ),
     "cluster-rct": RuleInfo(
-        "Design rule", "Cluster RCT: adjusted estimate, else design effect, else unusable", "#16"
+        "Design rule", "Cluster RCT: design effect, else unusable (adjusted: #33)", "#16"
     ),
     "partial-reporting": RuleInfo(
         "Network growth", "A study enters only the Outcomes it reports", "#15"

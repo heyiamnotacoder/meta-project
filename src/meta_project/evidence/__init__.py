@@ -4,7 +4,7 @@ This is the only module that reads or writes the evidence files.
 """
 
 import shutil
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -62,6 +62,7 @@ from meta_project.evidence._types import (
     NoDataReason,
     Outcome,
     OutcomeKind,
+    OutcomeMismatch,
     Purpose,
     RecordKind,
     ReportedWithoutData,
@@ -127,6 +128,7 @@ __all__ = [
     "NoDataReason",
     "Outcome",
     "OutcomeKind",
+    "OutcomeMismatch",
     "Purpose",
     "RecordKind",
     "ReportedWithoutData",
@@ -176,6 +178,7 @@ class EvidenceStore:
 
     def write_study(self, living_meta_analysis_id: str, study: IncludedStudy) -> Path:
         """Add or replace one Included Study's file."""
+        self._refuse_dummy_studies(living_meta_analysis_id, _records_of([study]))
         return write_study(self._root, living_meta_analysis_id, study)
 
     def append_to_screening_ledger(
@@ -190,6 +193,7 @@ class EvidenceStore:
     def record_update(self, living_meta_analysis_id: str, update: EvidenceUpdate) -> None:
         """Write one update in a single call: its new Included Studies, its Update Note and
         its frozen version (ADR-0011). Everything is checked before anything is written."""
+        self._refuse_dummy_studies(living_meta_analysis_id, _records_of(update.studies))
         write_update(self._root, living_meta_analysis_id, update)
 
     def read_version(self, living_meta_analysis_id: str, version: str) -> Mapping[str, Any]:
@@ -218,3 +222,8 @@ class EvidenceStore:
                 f"{living_meta_analysis_id}: a Dummy Study can only be written into a "
                 "benchmark Living Meta-analysis"
             )
+
+
+def _records_of(studies: Iterable[IncludedStudy]) -> Iterator[str]:
+    """The screened records the daily pipeline included `studies` from."""
+    return (s.extraction.record for s in studies if s.extraction is not None)

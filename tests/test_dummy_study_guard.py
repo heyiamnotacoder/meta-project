@@ -11,11 +11,14 @@ import pytest
 
 from meta_project.evidence import (
     DUMMY_SOURCE,
+    ArmCount,
     DateRange,
     EligibilityJudgement,
     Escalation,
     EvidenceError,
     EvidenceStore,
+    ExtractionProvenance,
+    IncludedStudy,
     LedgerEntry,
     ScreenedRecord,
     TriageJudgement,
@@ -78,8 +81,27 @@ def test_a_dummy_record_is_refused_by_a_real_living_meta_analysis(tmp_path: Path
     with pytest.raises(EvidenceError, match="Dummy"):
         store.add_escalations("real", [_escalation(f"{DUMMY_SOURCE}:1")])
 
+    with pytest.raises(EvidenceError, match="Dummy"):
+        store.write_study("real", _included_from(f"{DUMMY_SOURCE}:1"))
+
     state = store.load("real")
-    assert (state.screening_ledger, state.escalations) == ((), ())
+    assert (state.screening_ledger, state.escalations, state.studies) == ((), (), ())
+
+
+def _included_from(record: str) -> IncludedStudy:
+    return IncludedStudy(
+        id=record.replace(":", "-"),
+        label="A trial",
+        outcomes={"responder": (ArmCount("placebo", 1, 10), ArmCount("placebo", 2, 10))},
+        extraction=ExtractionProvenance(
+            record=record,
+            source_kind="abstract",
+            source_ref=record,
+            extracted_on=date(2026, 12, 2),
+            pipeline_version="test",
+            model="extraction-model",
+        ),
+    )
 
 
 def _escalation(subject: str) -> Escalation:
