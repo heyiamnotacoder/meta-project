@@ -23,6 +23,7 @@ from meta_project.reporting import (
     review_update,
 )
 from meta_project.stats import (
+    BayesianModel,
     BinaryArm,
     BinaryNetwork,
     BinaryStudy,
@@ -290,6 +291,37 @@ def test_a_trial_that_contradicts_the_network_holds_the_update_on_the_real_engin
     kinds = {type(i) for i in review.new_inconsistency}
     assert NewNodeSplitInconsistency in kinds
     assert NewGlobalInconsistency in kinds
+
+
+def test_both_checks_hold_on_the_bayesian_engine() -> None:
+    """gemtc-style fits have node-splits but no global test, so the gate reads node-splits."""
+
+    def study(study_id: str, *arms: tuple[str, int, int]) -> BinaryStudy:
+        return BinaryStudy(study_id, tuple(BinaryArm(t, e, n) for t, e, n in arms))
+
+    # alfadrug vs placebo is unclear, and the network is consistent.
+    seed = (
+        study("s1", (PLACEBO, 20, 100), ("alfadrug", 24, 100)),
+        study("s2", (PLACEBO, 20, 100), ("betadrug", 40, 100)),
+        study("s3", ("alfadrug", 30, 100), ("betadrug", 40, 100)),
+    )
+    clearer = study("n1", (PLACEBO, 20, 200), ("alfadrug", 45, 200))
+    contradicting = study("n2", ("alfadrug", 10, 300), ("betadrug", 200, 300))
+    model = BayesianModel(effects="common", random_seed=1)
+
+    def bayesian(*studies: BinaryStudy) -> dict[str, NetworkFit]:
+        return {OUTCOME: fit(BinaryNetwork(PLACEBO, studies, "higher"), model)}
+
+    before = bayesian(*seed)
+    flipped = review_update(before, bayesian(*seed, clearer))
+    held = review_update(before, bayesian(*seed, contradicting))
+
+    assert [(f.rule, f.treatment) for f in _effect_flips(flipped)] == [
+        ("interval-crossed-null", "alfadrug")
+    ]
+    assert not flipped.held
+    assert held.held
+    assert {type(i) for i in held.new_inconsistency} == {NewNodeSplitInconsistency}
 
 
 # --- helpers ---------------------------------------------------------------------------
