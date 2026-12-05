@@ -24,6 +24,12 @@ outcomes:
     kind: binary
     effect_measure: OR
     better: higher
+  # A second Outcome, so a Dummy Study can report one and not the other.
+  - id: iga-0-1
+    name: IGA 0/1 (clear or almost clear)
+    kind: binary
+    effect_measure: OR
+    better: higher
 eligibility_rule: >
   Randomised controlled trials (including multi-arm, crossover and cluster-randomised
   trials; journal publications or results posted on ClinicalTrials.gov; not preprints) in

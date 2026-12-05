@@ -1,0 +1,10 @@
+# A made-up Included Study: a trial known only from its results posted on ClinicalTrials.gov,
+# whose journal publication is a Dummy Study (registry-result-replaced-by-publication).
+id: UPREG-POSTED
+label: UPREG, posted results (fictional)
+registry_ids: [NCT99900406]
+report: registry_result
+outcomes:
+  easi-75:
+    - {treatment: placebo, events: 19, total: 132}
+    - {treatment: upadacitinib-15, events: 78, total: 134}
