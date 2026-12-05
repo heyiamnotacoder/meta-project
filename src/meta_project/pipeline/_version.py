@@ -1,4 +1,5 @@
-"""The Pipeline Version: every model ID and prompt set that makes an automated decision."""
+"""The Pipeline Version: every model ID and prompt set behind a decision the Benchmark scores.
+The Update Note records its own version and isn't scored, so it isn't part of it."""
 
 from dataclasses import dataclass
 
@@ -19,4 +20,4 @@ class PipelineVersion:
         return f"{self.screening.label}; extraction {self.extraction.label}"
 
 
-PIPELINE_VERSION = PipelineVersion(screening.PIPELINE_VERSION, extraction.PIPELINE_VERSION)
+PIPELINE_VERSION = PipelineVersion(screening.SCREENING_VERSION, extraction.EXTRACTION_VERSION)

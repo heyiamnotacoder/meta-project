@@ -2,9 +2,9 @@ import type {
   BackTest,
   BenchmarkResults,
   Disagreement,
-  Rate,
   RecordVerdict,
 } from "../generated/benchmark";
+import { formatRate } from "./labels";
 import { BackTestAgreement } from "./BackTestAgreement";
 import { BenchmarkRunResult } from "./BenchmarkRunResult";
 
@@ -20,11 +20,6 @@ const decisionLabels: Record<RecordVerdict["decision"], string> = {
   uncertain: "held for a human",
   included: "included",
 };
-
-function formatRate({ agreed, total }: Rate): string {
-  if (total === 0) return "none to score";
-  return `${agreed} of ${total} (${Math.round((100 * agreed) / total)}%)`;
-}
 
 /** Benchmark results for each Pipeline Version: decision rules and statistics (ADR-0010),
  * then back-tests (ADR-0008). */

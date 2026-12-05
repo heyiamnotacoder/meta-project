@@ -64,7 +64,7 @@ def load_back_test_set(path: Path) -> BackTestSet:
                 else {str(k): str(v) for k, v in data["queries"].items()}
             ),
         )
-    except (KeyError, TypeError, ValueError) as error:
+    except (KeyError, TypeError, ValueError, AttributeError) as error:
         if isinstance(error, BenchmarkError):
             raise BenchmarkError(f"{path}: {error}") from error
         raise BenchmarkError(f"{path}: malformed back-test set ({error!r})") from error

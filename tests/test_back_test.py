@@ -128,7 +128,7 @@ class FakeLlm:
     Extracts 31 of 100 responders on Alfadrug (the Seed has 30), and judges RoB 2 high."""
 
     def complete_json(self, request: LlmRequest) -> LlmReply:
-        if request.model == screening.PIPELINE_VERSION.triage_model:
+        if request.model == screening.SCREENING_VERSION.triage_model:
             return LlmReply({"decision": "pass", "reason": "Could be eligible."}, request.model)
         if request.system.startswith("You extract"):
             return LlmReply(_extraction_reply(), request.model)
@@ -239,7 +239,7 @@ def test_reports_are_kept_per_pipeline_version_and_collected_for_the_site(
     assert report["livingMetaAnalysis"] == {"id": LMA, "title": "Test Living Meta-analysis"}
     assert report["pipelineVersion"]["label"] == pipeline.PIPELINE_VERSION.label
     assert (
-        report["pipelineVersion"]["extractionPromptSet"] == extraction.PIPELINE_VERSION.prompt_set
+        report["pipelineVersion"]["extractionPromptSet"] == extraction.EXTRACTION_VERSION.prompt_set
     )
     assert report["screening"]["sensitivity"]["overall"] == {"agreed": 1, "total": 2}
     assert [d["study"] for d in report["disagreements"]] == ["Lost 2023"]

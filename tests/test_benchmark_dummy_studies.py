@@ -29,7 +29,7 @@ from meta_project.benchmark import (
 from meta_project.llm import LlmRefusalError, LlmReply, LlmRequest
 
 REPO = Path(__file__).resolve().parent.parent
-VERSION = screening.PIPELINE_VERSION
+VERSION = screening.SCREENING_VERSION
 NOT_IN_NETWORK = "not_in_network"  # the extraction prompt's answer for such an arm
 
 

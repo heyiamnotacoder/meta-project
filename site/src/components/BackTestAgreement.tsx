@@ -1,11 +1,10 @@
 import type {
-  Agreement,
   Arm,
   ExtractionAgreement,
   ExtractionDisagreement,
-  Rate,
   RobAgreement,
 } from "../generated/benchmark";
+import { formatRate } from "./labels";
 
 const verdictLabels: Record<ExtractionDisagreement["verdict"], string> = {
   different_numbers: "different numbers",
@@ -13,11 +12,6 @@ const verdictLabels: Record<ExtractionDisagreement["verdict"], string> = {
   not_extracted: "not extracted",
   not_in_seed: "extracted, but the Seed has no data",
 };
-
-function formatRate({ agreed, total }: Rate | Agreement): string {
-  if (total === 0) return "none to score";
-  return `${agreed} of ${total} (${Math.round((100 * agreed) / total)}%)`;
-}
 
 function formatArms(arms: Arm[]): string {
   return arms.length === 0

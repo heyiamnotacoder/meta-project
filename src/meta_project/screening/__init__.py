@@ -5,6 +5,6 @@ Returns one Screening Ledger entry per record. Every entry names the pipeline ve
 version's Benchmark.
 """
 
-from meta_project.screening._screen import PIPELINE_VERSION, ScreeningVersion, screen
+from meta_project.screening._screen import SCREENING_VERSION, ScreeningVersion, screen
 
-__all__ = ["PIPELINE_VERSION", "ScreeningVersion", "screen"]
+__all__ = ["SCREENING_VERSION", "ScreeningVersion", "screen"]

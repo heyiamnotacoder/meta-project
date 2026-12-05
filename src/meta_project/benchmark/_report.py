@@ -4,13 +4,13 @@ Benchmark runs (Dummy Studies and statistics), one file per Pipeline Version."""
 
 import json
 import re
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any, Literal, TypedDict
 
 import jsonschema
 
-from meta_project.benchmark._back_test import BackTestResult
+from meta_project.benchmark._back_test import BackTestResult, NotExtracted
 from meta_project.benchmark._extraction_agreement import (
     ExtractionAgreementScore,
     OutcomeComparison,
@@ -29,6 +29,7 @@ from meta_project.benchmark._scoring import (
     StageRates,
 )
 from meta_project.benchmark._versions import PipelineVersionJson, pipeline_version_json
+from meta_project.evidence import ArmCount
 from meta_project.pipeline import PipelineVersion
 
 # At the repository root, beside the snapshot schema: the site's types come from it too.
@@ -221,18 +222,20 @@ def back_test_json(result: BackTestResult) -> BackTestJson:
             "specificity": _stage_rates(score.specificity),
         },
         "disagreements": [_disagreement(d) for d in score.disagreements],
-        "extraction": _extraction(result.extraction, result),
+        "extraction": _extraction(result.extraction, result.not_extracted),
         "rob": _rob(result.rob),
     }
 
 
-def _extraction(score: ExtractionAgreementScore, result: BackTestResult) -> ExtractionAgreementJson:
+def _extraction(
+    score: ExtractionAgreementScore, not_extracted: Sequence[NotExtracted]
+) -> ExtractionAgreementJson:
     return {
         "studies": score.studies,
         "outcomes": _rate(score.outcomes),
         "arms": _rate(score.arms),
         "notExtracted": [
-            {"study": n.study, "record": n.record, "reason": n.reason} for n in result.not_extracted
+            {"study": n.study, "record": n.record, "reason": n.reason} for n in not_extracted
         ],
         "disagreements": [_outcome_comparison(c) for c in score.disagreements],
     }
@@ -244,13 +247,15 @@ def _outcome_comparison(c: OutcomeComparison) -> ExtractionDisagreementJson:
         "record": c.record,
         "outcome": c.outcome,
         "verdict": c.verdict,
-        "seed": [{"treatment": a.treatment, "events": a.events, "total": a.total} for a in c.seed],
-        "pipeline": [
-            {"treatment": a.treatment, "events": a.events, "total": a.total} for a in c.pipeline
-        ],
+        "seed": [_arm(a) for a in c.seed],
+        "pipeline": [_arm(a) for a in c.pipeline],
         "note": c.note,
         "seedNote": c.seed_note,
     }
+
+
+def _arm(arm: ArmCount) -> ArmJson:
+    return {"treatment": arm.treatment, "events": arm.events, "total": arm.total}
 
 
 def _rob(score: RobAgreementScore) -> RobAgreementJson:
