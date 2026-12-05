@@ -16,6 +16,7 @@ from meta_project.evidence._escalations import (
 from meta_project.evidence._files import (
     list_ids,
     read_definition,
+    read_source_text,
     read_state,
     read_version,
     write_study,
@@ -177,6 +178,10 @@ class EvidenceStore:
     def read_version(self, living_meta_analysis_id: str, version: str) -> Mapping[str, Any]:
         """The frozen site snapshot of a published version, exactly as it was written."""
         return read_version(self._root, living_meta_analysis_id, version)
+
+    def read_source_text(self, living_meta_analysis_id: str, study_id: str) -> str:
+        """The text the pipeline extracted an Included Study's data from (#14)."""
+        return read_source_text(self._root, living_meta_analysis_id, study_id)
 
     def add_escalations(
         self, living_meta_analysis_id: str, escalations: Sequence[Escalation]

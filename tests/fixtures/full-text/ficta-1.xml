@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A made-up JATS article (no real trial), shaped like PMC's open-access XML. -->
+<article xmlns:xlink="http://www.w3.org/1999/xlink" article-type="research-article">
+  <front>
+    <journal-meta><journal-title-group><journal-title>Journal of Made-up Trials</journal-title></journal-title-group></journal-meta>
+    <article-meta>
+      <article-id pub-id-type="pmcid">PMC9000001</article-id>
+      <title-group><article-title>Zelvorimab versus placebo in moderate atopic dermatitis: the <italic>FICTA-1</italic> trial</article-title></title-group>
+      <abstract>
+        <sec><title>Objective</title><p>To test zelvorimab against placebo.</p></sec>
+        <sec><title>Results</title><p>EASI-75 was reached by 61 of 120 and 18 of 120.</p></sec>
+      </abstract>
+    </article-meta>
+  </front>
+  <body>
+    <sec>
+      <title>Methods</title>
+      <p>Adults were randomly assigned 1:1 to zelvorimab 200 mg or placebo.</p>
+      <sec><title>Outcomes</title><p>The primary outcome was EASI-75 at week 16<xref ref-type="bibr" rid="r1"><sup>1</sup></xref>.</p></sec>
+    </sec>
+    <sec>
+      <title>Results</title>
+      <p>Of 240 participants randomised, 120 received each treatment (<xref ref-type="table" rid="t2">Table 2</xref>).
+        <table-wrap id="t2">
+          <label>Table 2</label>
+          <caption><p>Outcomes at week 16</p></caption>
+          <table>
+            <thead><tr><th>Outcome</th><th>Zelvorimab 200 mg (<italic>n</italic> = 120)</th><th>Placebo (<italic>n</italic> = 120)</th></tr></thead>
+            <tbody>
+              <tr><td>EASI-75</td><td>61 (50.8%)</td><td>18 (15.0%)</td></tr>
+              <tr><td>Serious adverse events</td><td>3 (2.5%)</td><td>4 (3.3%)</td></tr>
+            </tbody>
+          </table>
+          <table-wrap-foot><fn><p>Non-responder imputation for missing data.</p></fn></table-wrap-foot>
+        </table-wrap>
+      </p>
+      <fig id="f1"><label>Figure 1</label><caption><title>Participant flow</title><p>Two participants withdrew from each arm.</p></caption></fig>
+    </sec>
+  </body>
+  <back>
+    <ack><p>We thank the made-up investigators.</p></ack>
+    <ref-list><ref id="r1"><mixed-citation>Doe J. A reference that is not trial data. 2020.</mixed-citation></ref></ref-list>
+    <app-group><app><title>Supplement</title><p>EASI-90 was reached by 30 of 120 and 5 of 120.</p></app></app-group>
+  </back>
+  <floats-group>
+    <table-wrap id="t3"><label>Table 3</label><caption><p>Adverse events</p></caption>
+      <table><tbody><tr><td>Conjunctivitis</td><td>9</td><td>2</td></tr></tbody></table>
+    </table-wrap>
+  </floats-group>
+</article>

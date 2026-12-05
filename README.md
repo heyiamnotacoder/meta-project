@@ -18,7 +18,7 @@ A website of living network meta-analyses, kept current automatically. See issue
 
 ```sh
 # Python (needs uv)
-uv sync
+uv sync                  # add --extra pdf for Docling (open-access PDFs, ADR-0013)
 uv run pytest            # tests
 uv run mypy              # type check
 uv run lint-imports      # module boundaries

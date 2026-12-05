@@ -1,6 +1,7 @@
 """The inclusion step of a daily run: every eligible record not yet included goes
 evidence -> retrieval -> extraction -> stats (re-fit) -> reporting (difference, Update
-Note, frozen version) -> evidence, written in one call."""
+Note, frozen version) -> evidence, written in one call, with the text each study was
+extracted from."""
 
 from dataclasses import replace
 from datetime import date
@@ -46,6 +47,7 @@ def include_eligible(
     after_state = state
     extracted: list[IncludedStudy] = []
     new_treatments: list[Treatment] = []
+    source_texts: dict[str, str] = {}
     waiting: dict[str, str] = {}
     for entry in state.awaiting_inclusion:
         try:
@@ -61,6 +63,7 @@ def include_eligible(
         else:
             extracted.append(found.study)
             new_treatments += added
+            source_texts[found.study.id] = source.text
     if not extracted:
         return None, waiting
 
@@ -76,6 +79,7 @@ def include_eligible(
             note=note,
             snapshot=snapshot,
             treatments=tuple(new_treatments),
+            source_texts=source_texts,
         ),
     )
     return version, waiting

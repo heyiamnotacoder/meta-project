@@ -272,6 +272,7 @@ def test_an_eligible_record_is_included_refitted_and_published_as_a_dated_versio
     assert provenance.pipeline_version == extraction.PIPELINE_VERSION.label
     assert provenance.extracted_on == date(2026, 12, 3)
     assert "Posted results of NCT00000501" in llm.prompts[(EXTRACTOR, record.id)]
+    assert store.read_source_text(LMA, study.id) == "Posted results of NCT00000501"
     assert state.awaiting_inclusion == ()
 
     # The Update Note: facts from code, prose from the model, both naming this version.
@@ -423,6 +424,7 @@ def test_an_update_is_one_commit(tmp_path: Path) -> None:
     changed = git("show", "--name-only", "--format=", "HEAD").split()
     assert sorted(changed) == [
         f"evidence/{LMA}/screening-ledger.jsonl",
+        f"evidence/{LMA}/source-texts/pubmed-801.md",
         f"evidence/{LMA}/studies/pubmed-801.yaml",
         f"evidence/{LMA}/update-notes/2026-12-03.yaml",
         f"evidence/{LMA}/versions/2026-12-03.json",
