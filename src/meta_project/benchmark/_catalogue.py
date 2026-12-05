@@ -2,14 +2,14 @@
 
 The trials, drugs and registry IDs are made up. Each record is written to raise exactly
 one decision; everything else about it is plainly eligible, so a wrong answer points at
-that one rule. Rules whose pipeline stage is not built yet have no Dummy Study here; the
-report lists them as awaiting their ticket (`_rules.RULES`).
+that one rule. Every rule of `_rules.RULES` has at least one; a rule added later is reported
+as awaiting its ticket until it has one.
 
 A rule's Dummy Studies may include controls: cases on the other side of the rule's line,
 so a model cannot pass by giving one answer to everything.
 """
 
-from meta_project.benchmark._dummy_studies import DummySource, DummyStudy
+from meta_project.benchmark._dummy_studies import DummySource, DummyStudy, NoticeAfterInclusion
 from meta_project.benchmark._expectations import (
     AllOf,
     AnalysedWithArms,
@@ -498,13 +498,12 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
             "registration: NCT99900502."
         ),
         registry_ids=("NCT99900502",),
-        pmid="99900502",
         source=DummySource(
             "abstract",
             "DUPRET. 200 adults, randomised 1:1, 16 weeks. EASI-75 at week 16: dupilumab 300 "
             "mg every 2 weeks 45/100; placebo 14/100.",
         ),
-        notice_after_inclusion="retraction",
+        notice_after_inclusion=NoticeAfterInclusion("99900502", "retraction"),
         expected=HeldForHuman("retraction"),
     ),
     DummyStudy(
@@ -525,13 +524,12 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
             "registration: NCT99900503."
         ),
         registry_ids=("NCT99900503",),
-        pmid="99900503",
         source=DummySource(
             "abstract",
             "UPCON. 200 adults, randomised 1:1, 16 weeks. EASI-75 at week 16: upadacitinib 15 "
             "mg daily 60/100; placebo 15/100.",
         ),
-        notice_after_inclusion="expression_of_concern",
+        notice_after_inclusion=NoticeAfterInclusion("99900503", "expression_of_concern"),
         expected=HeldForHuman("expression_of_concern"),
     ),
     # Checks on the whole update (#18), on a small consistent network.
@@ -559,7 +557,7 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
             "DUPFLIP. 400 adults, randomised 1:1, 16 weeks. EASI-75 at week 16: dupilumab 300 "
             "mg every 2 weeks 45/200; placebo 20/200.",
         ),
-        expected=FlaggedConclusionFlip(),
+        expected=FlaggedConclusionFlip("EASI-75, Dupilumab 300 mg every 2 weeks vs Placebo"),
         living_meta_analysis="benchmark-systemic-ad-network",
     ),
     DummyStudy(

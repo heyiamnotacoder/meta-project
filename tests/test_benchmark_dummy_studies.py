@@ -320,6 +320,17 @@ def test_escalation_and_update_check_dummy_studies_hold_or_mark_the_update() -> 
         ScriptedLlm(extractions={"dummy:outcome-mismatch-easi-50": pooled}),
     )
     assert (wrong.observation.passed, wrong.observation.observed) == (False, "not held (include)")
+    # A model that reads the flipping trial's numbers wrongly moves no conclusion: published,
+    # but not marked, so it fails.
+    misread = _extracted("parallel", [(*placebo, 20, 200), (*dupilumab, 25, 200)])
+    [wrong] = run_dummy_studies(
+        [studies["conclusion-flip-dupilumab"]],
+        ScriptedLlm(extractions={"dummy:conclusion-flip-dupilumab": misread}),
+    )
+    assert (wrong.observation.passed, wrong.observation.observed) == (
+        False,
+        "published, not marked",
+    )
 
 
 def test_every_decision_rule_is_listed_with_its_dummy_studies_or_the_ticket_it_awaits() -> None:

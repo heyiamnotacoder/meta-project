@@ -72,6 +72,10 @@ class DummyStudyRun:
 
     def not_included(self) -> Observation:
         """The observation when the record never became an Included Study."""
+        held = [e for e in self.state.escalations if e.subject == self.record_id and e.is_open]
+        if held:
+            triggers = ", ".join(e.trigger for e in held)
+            return Observation(False, f"not included (held: {triggers})", held[0].evidence_seen)
         if self.record_id in self.waiting:
             return Observation(False, "not included (waiting)", self.waiting[self.record_id])
         entry = self.ledger_entry
@@ -305,23 +309,27 @@ class Replaces:
 @dataclass(frozen=True)
 class FlaggedConclusionFlip:
     """The record is included in a published version whose Update Note is marked pending a
-    human check: it moved a conclusion (a Conclusion Flip)."""
+    human check, with a Conclusion Flip fact that names `about` (such as the Outcome and
+    comparison that flipped)."""
+
+    about: str
 
     @property
     def expected(self) -> str:
-        return "published, marked: Conclusion Flip"
+        return f"published, marked: Conclusion Flip ({self.about})"
 
     def observe(self, run: DummyStudyRun) -> Observation:
         study = run.included_study
         if study is None:
             return run.not_included()
         note = run.state.update_notes[-1]
-        observed = (
-            "published, marked: Conclusion Flip"
-            if note.pending_human_check
-            else ("published, not marked")
-        )
-        return Observation(note.pending_human_check, observed, " ".join(note.facts))
+        flips = [f for f in note.facts if f.startswith("Conclusion Flip")]
+        detail = " ".join(flips) or " ".join(note.facts)
+        if not note.pending_human_check:
+            return Observation(False, "published, not marked", detail)
+        if not any(self.about in f for f in flips):
+            return Observation(False, "published, marked for another Conclusion Flip", detail)
+        return Observation(True, self.expected, detail)
 
 
 @dataclass(frozen=True)

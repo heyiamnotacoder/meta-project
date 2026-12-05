@@ -56,6 +56,14 @@ class DummySource:
 
 
 @dataclass(frozen=True)
+class NoticeAfterInclusion:
+    """The study's article, as PubMed lists it, and the notice later linked to it."""
+
+    pmid: str
+    kind: NoticeKind
+
+
+@dataclass(frozen=True)
 class DummyStudy:
     id: str
     """Unique slug. The record's id is `dummy:<id>`."""
@@ -73,14 +81,9 @@ class DummyStudy:
     """What the record is, as the search source would report it."""
     living_meta_analysis: str = "benchmark-systemic-ad"
     """The benchmark Living Meta-analysis it runs through, in `DUMMY_STUDY_EVIDENCE`."""
-    pmid: str | None = None
-    notice_after_inclusion: NoticeKind | None = None
-    """A retraction or expression of concern that PubMed links to the study's article the
-    day after the run that includes it, so a second daily run finds it."""
-
-    def __post_init__(self) -> None:
-        if self.notice_after_inclusion is not None and self.pmid is None:
-            raise BenchmarkError(f"{self.id}: a publication notice needs the study's PMID")
+    notice_after_inclusion: NoticeAfterInclusion | None = None
+    """A notice PubMed links to the study's article the day after the run that includes
+    it, so a second daily run finds it."""
 
 
 @dataclass(frozen=True)
@@ -125,7 +128,9 @@ def _run(templates: EvidenceStore, study: DummyStudy, llm: LlmClient) -> DummySt
             entry_date=found_on,
             registry_ids=study.registry_ids,
             kind=study.kind,
-            pmid=study.pmid,
+            pmid=None
+            if study.notice_after_inclusion is None
+            else study.notice_after_inclusion.pmid,
         )
         tracker, retriever = _ScratchTracker(), Retriever([_SourceOf(study.source)])
 
@@ -143,10 +148,8 @@ def _run(templates: EvidenceStore, study: DummyStudy, llm: LlmClient) -> DummySt
 
         today = found_on + timedelta(days=1)
         daily = run_on(today, [])
-        if study.notice_after_inclusion is not None and study.pmid is not None:
-            notice = PublicationNotice(
-                study.pmid, study.notice_after_inclusion, f"Notice on PMID {study.pmid}."
-            )
+        if (later := study.notice_after_inclusion) is not None:
+            notice = PublicationNotice(later.pmid, later.kind, f"Notice on PMID {later.pmid}.")
             daily = run_on(today + timedelta(days=1), [notice])
         observation = study.expected.observe(
             DummyStudyRun(store.load(lma), record.id, daily.waiting)

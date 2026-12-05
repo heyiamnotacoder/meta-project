@@ -24,6 +24,7 @@ from meta_project.benchmark._dummy_studies import (
     DummySource,
     DummyStudy,
     DummyStudyResult,
+    NoticeAfterInclusion,
     run_dummy_studies,
 )
 from meta_project.benchmark._expectations import (
@@ -120,6 +121,7 @@ __all__ = [
     "NetmetaSuite",
     "NewTreatmentFor",
     "NotExtracted",
+    "NoticeAfterInclusion",
     "Observation",
     "OutcomeComparison",
     "PendingSuite",
