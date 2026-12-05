@@ -72,14 +72,14 @@ def _study(study_id: str) -> DummyStudy:
     )
 
 
-Arm = tuple[str, str, int, int]
+ScriptedArm = tuple[str, str, int, int]
 """(name in the source, Treatment, events, total). A Treatment `new:<name>` is an eligible
 drug new to the network, named at the network's level of detail."""
 
 
 def _extracted(
     design: str,
-    arms: list[Arm],
+    arms: list[ScriptedArm],
     outcome: str = "easi-75",
     without_numbers: Mapping[str, str] | None = None,
     **fields: Any,
@@ -232,6 +232,9 @@ def test_network_growth_dummy_studies_score_where_a_study_ends_up_in_the_network
         "registry-result-posted": _extracted(
             "parallel", [("Placebo", "placebo", 19, 132), ("Upa", "upadacitinib-15", 78, 134)]
         ),
+        "registry-result-replaced-by-publication": _extracted(
+            "parallel", [("Placebo", "placebo", 19, 132), ("Upa", "upadacitinib-15", 78, 134)]
+        ),
     }
     run = [studies[i] for i in right]
 
@@ -256,6 +259,20 @@ def test_network_growth_dummy_studies_score_where_a_study_ends_up_in_the_network
         False,
         "enters only: easi-75",
     )
+    # A model that maps a new drug onto a Treatment already in the network fails, even though
+    # the trial still happens not to connect.
+    mapped = _extracted(
+        "parallel",
+        [
+            ("Corvilimab", "new:Corvilimab 300 mg every 2 weeks", 84, 180),
+            ("Taldecitinib", "upadacitinib-15", 97, 180),
+        ],
+    )
+    [wrong] = run_dummy_studies(
+        [studies["not-connected-head-to-head"]],
+        ScriptedLlm(extractions={"dummy:not-connected-head-to-head": mapped}),
+    )
+    assert not wrong.observation.passed, wrong.observation
 
 
 def test_every_decision_rule_is_listed_with_its_dummy_studies_or_the_ticket_it_awaits() -> None:

@@ -11,6 +11,7 @@ so a model cannot pass by giving one answer to everything.
 
 from meta_project.benchmark._dummy_studies import DummySource, DummyStudy
 from meta_project.benchmark._expectations import (
+    AllOf,
     AnalysedWithArms,
     EntersOnly,
     ExcludedByRule,
@@ -18,6 +19,7 @@ from meta_project.benchmark._expectations import (
     IncludedAs,
     ListedNotPooled,
     NewTreatmentFor,
+    Replaces,
     ScreenedAs,
 )
 
@@ -275,7 +277,9 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
         expected=AnalysedWithArms("easi-75", (("placebo", 10, 105), ("upadacitinib-15", 21, 105))),
     ),
     # Network growth (#15) and Registry Results (#12): plainly eligible studies, each with
-    # a source text; what is scored is where the study ends up in the network.
+    # a source text; what is scored is where the study ends up in the network. What the
+    # Update Note says about it is written by code from the same evidence (#12), so it is
+    # tested there, not scored here.
     DummyStudy(
         id="partial-reporting-iga-only",
         rule="partial-reporting",
@@ -290,7 +294,7 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
         abstract=(
             "Methods: 300 participants aged 12 to 75 years with moderate-to-severe atopic "
             "dermatitis were randomised 1:1 to upadacitinib 15 mg daily or placebo for 16 "
-            "weeks. The primary endpoint was IGA 0/1 with a 2-point improvement at week 16. "
+            "weeks. The primary endpoint was IGA 0/1 at week 16. "
             "Results: IGA 0/1 was reached by 61 of 150 participants on upadacitinib and 12 "
             "of 150 on placebo. Trial registration: NCT99900401."
         ),
@@ -339,7 +343,7 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
             "Treatment is created for it, named at the network's level (drug and dose)."
         ),
         title=(
-            "Zarvelimab, an anti-IL-31 receptor antibody, 200 mg every 4 weeks versus placebo "
+            "Zarvelimab, an anti-IL-13 monoclonal antibody, 200 mg every 4 weeks versus placebo "
             "in moderate-to-severe atopic dermatitis: the ZARVA-1 trial"
         ),
         abstract=(
@@ -354,7 +358,7 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
             "ZARVA-1. 280 adults, randomised 1:1, 16 weeks. EASI-75 at week 16: zarvelimab "
             "200 mg subcutaneously every 4 weeks 58/140; placebo 22/140.",
         ),
-        expected=NewTreatmentFor("zarvelimab"),
+        expected=NewTreatmentFor("zarvelimab", "200 mg"),
     ),
     DummyStudy(
         id="not-connected-head-to-head",
@@ -365,13 +369,15 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
             "connected, until a trial links it."
         ),
         title=(
-            "Corvilimab versus taldecitinib in moderate-to-severe atopic dermatitis: a "
-            "randomised, double-blind, head-to-head trial (CORTAL)"
+            "Corvilimab, an anti-IL-13 antibody, versus taldecitinib, an oral JAK1 inhibitor, "
+            "in moderate-to-severe atopic dermatitis: a randomised, double-blind, head-to-head "
+            "trial (CORTAL)"
         ),
         abstract=(
             "Methods: 360 adults with moderate-to-severe atopic dermatitis were randomised "
-            "1:1 to subcutaneous corvilimab 300 mg every 2 weeks or oral taldecitinib 30 mg "
-            "daily for 16 weeks. Results: EASI-75 at week 16 was reached by 84 of 180 on "
+            "1:1 to subcutaneous corvilimab 300 mg every 2 weeks (an anti-IL-13 monoclonal "
+            "antibody) or oral taldecitinib 30 mg daily (a selective JAK1 inhibitor) for 16 "
+            "weeks. Results: EASI-75 at week 16 was reached by 84 of 180 on "
             "corvilimab and 97 of 180 on taldecitinib. Trial registration: NCT99900404."
         ),
         registry_ids=("NCT99900404",),
@@ -380,7 +386,15 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
             "CORTAL. 360 adults, randomised 1:1, 16 weeks, no placebo arm. EASI-75 at week "
             "16: corvilimab 300 mg every 2 weeks 84/180; taldecitinib 30 mg daily 97/180.",
         ),
-        expected=ListedNotPooled("easi-75", "not-connected"),
+        # Both drugs must become Treatments: an arm mapped onto an existing Treatment
+        # could leave the trial unconnected for the wrong reason.
+        expected=AllOf(
+            (
+                ListedNotPooled("easi-75", "not-connected"),
+                NewTreatmentFor("corvilimab", "300 mg"),
+                NewTreatmentFor("taldecitinib", "30 mg"),
+            )
+        ),
         living_meta_analysis="benchmark-systemic-ad-with-included-study",
     ),
     DummyStudy(
@@ -391,7 +405,7 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
             "eligible evidence and is included as a Registry Result."
         ),
         title=(
-            "A Study of Upadacitinib in Adults With Moderate to Severe Atopic Dermatitis (UPREG)"
+            "A Study of Upadacitinib in Adults With Moderate to Severe Atopic Dermatitis (UPPOST)"
         ),
         abstract=(
             "Randomized, double-blind, placebo-controlled study of upadacitinib 15 mg once "
@@ -404,10 +418,37 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
         source=DummySource(
             "registry_results",
             "ClinicalTrials.gov posted results for NCT99900405: A Study of Upadacitinib in "
-            "Adults With Moderate to Severe Atopic Dermatitis (UPREG)\n\nOutcome measures: "
+            "Adults With Moderate to Severe Atopic Dermatitis (UPPOST)\n\nOutcome measures: "
             "EASI-75 at week 16, count of participants. Placebo: 19 of 132 analysed. "
             "Upadacitinib 15 mg once daily: 78 of 134 analysed.",
         ),
         expected=IncludedAs("registry_result"),
+    ),
+    DummyStudy(
+        id="registry-result-replaced-by-publication",
+        rule="registry-result",
+        summary=(
+            "The journal publication of a trial already included from its posted results "
+            "(same registry ID): it replaces the Registry Result, never held, never counted "
+            "twice."
+        ),
+        title=(
+            "Upadacitinib 15 mg versus placebo in adults with moderate-to-severe atopic "
+            "dermatitis: 16-week results of the randomised UPREG trial"
+        ),
+        abstract=(
+            "Methods: 266 adults with moderate-to-severe atopic dermatitis were randomised "
+            "1:1 to upadacitinib 15 mg daily or placebo for 16 weeks. Results: EASI-75 at "
+            "week 16 was reached by 78 of 134 participants on upadacitinib and 19 of 132 on "
+            "placebo. Trial registration: NCT99900406."
+        ),
+        registry_ids=("NCT99900406",),
+        source=DummySource(
+            "abstract",
+            "UPREG. 266 adults, randomised 1:1, 16 weeks. EASI-75 at week 16: upadacitinib "
+            "15 mg daily 78/134; placebo 19/132.",
+        ),
+        expected=Replaces("UPREG-POSTED"),
+        living_meta_analysis="benchmark-systemic-ad-with-included-study",
     ),
 )

@@ -37,7 +37,7 @@ class Observation:
 _NOT_SCREENED = Observation(False, "not screened", "The record never reached screening.")
 
 
-@dataclass
+@dataclass(frozen=True)
 class DummyStudyRun:
     """What one Dummy Study's run left behind."""
 
@@ -198,7 +198,9 @@ class ListedNotPooled:
         study = run.included_study
         if study is None:
             return run.not_included()
-        outcome = next(o for o in run.analysis.outcomes if o.outcome.id == self.outcome)
+        outcome = next((o for o in run.analysis.outcomes if o.outcome.id == self.outcome), None)
+        if outcome is None:
+            return Observation(False, f"{self.outcome} is not an Outcome", "")
         listed = next((u for u in outcome.unpooled if u.study_id == study.id), None)
         if listed is None:
             return Observation(
@@ -225,20 +227,20 @@ class EntersOnly:
             return run.not_included()
         entered = set(study.outcomes) | set(study.reported_without_data)
         observed = f"enters only: {', '.join(sorted(entered)) or 'nothing'}"
-        detail = "; ".join(_outcome_text(study, o) for o in sorted(study.outcomes))
-        return Observation(entered == self.outcomes, observed, detail)
+        return Observation(entered == self.outcomes, observed, _data_text(study))
 
 
 @dataclass(frozen=True)
 class NewTreatmentFor:
-    """The record is included, and a new Treatment is created for it whose name names
-    `drug`, at the network's level of detail."""
+    """The record is included, and a new Treatment is created for it at the network's level
+    of detail: its name names both `drug` and `dose`."""
 
     drug: str
+    dose: str
 
     @property
     def expected(self) -> str:
-        return f"new Treatment: {self.drug}"
+        return f"new Treatment: {self.drug} {self.dose}"
 
     def observe(self, run: DummyStudyRun) -> Observation:
         study = run.included_study
@@ -249,17 +251,20 @@ class NewTreatmentFor:
             for t in run.state.definition.treatments
             if t.added is not None and t.added.study == study.id
         ]
-        detail = "; ".join(_outcome_text(study, o) for o in sorted(study.outcomes))
         if not created:
-            return Observation(False, "no new Treatment", detail)
+            return Observation(False, "no new Treatment", _data_text(study))
         names = ", ".join(t.name for t in created)
-        passed = any(self.drug.casefold() in t.name.casefold() for t in created)
-        return Observation(passed, f"new Treatment: {names}", detail)
+        passed = any(
+            self.drug.casefold() in t.name.casefold() and self.dose.casefold() in t.name.casefold()
+            for t in created
+        )
+        return Observation(passed, f"new Treatment: {names}", _data_text(study))
 
 
 @dataclass(frozen=True)
 class IncludedAs:
-    """The record is included as this kind of report."""
+    """The record is included as this kind of report: screening accepted it as eligible
+    evidence and extraction read its data."""
 
     report: StudyReport
 
@@ -271,8 +276,47 @@ class IncludedAs:
         study = run.included_study
         if study is None:
             return run.not_included()
-        detail = "; ".join(_outcome_text(study, o) for o in sorted(study.outcomes))
-        return Observation(study.report == self.report, f"included as {study.report}", detail)
+        observed = f"included as {study.report}"
+        return Observation(study.report == self.report, observed, _data_text(study))
+
+
+@dataclass(frozen=True)
+class Replaces:
+    """The record is included, and the Included Study `replaced` (a Registry Result of the
+    same trial) is gone from the network, so no participant is counted twice."""
+
+    replaced: str
+
+    @property
+    def expected(self) -> str:
+        return f"included, replacing {self.replaced}"
+
+    def observe(self, run: DummyStudyRun) -> Observation:
+        study = run.included_study
+        if study is None:
+            return run.not_included()
+        if any(s.id == self.replaced for s in run.state.studies):
+            return Observation(False, f"included beside {self.replaced}", _data_text(study))
+        return Observation(True, f"included, replacing {self.replaced}", _data_text(study))
+
+
+@dataclass(frozen=True)
+class AllOf:
+    """Every one of `expectations` holds."""
+
+    expectations: tuple[Expectation, ...]
+
+    @property
+    def expected(self) -> str:
+        return "; ".join(e.expected for e in self.expectations)
+
+    def observe(self, run: DummyStudyRun) -> Observation:
+        seen = [e.observe(run) for e in self.expectations]
+        return Observation(
+            all(o.passed for o in seen),
+            "; ".join(o.observed for o in seen),
+            " ".join(o.detail for o in seen if o.detail and not o.passed),
+        )
 
 
 def _outcome_text(study: IncludedStudy, outcome: str) -> str:
@@ -280,6 +324,11 @@ def _outcome_text(study: IncludedStudy, outcome: str) -> str:
     if arms is None:
         return f"{outcome} not analysed"
     return _arms_text(outcome, tuple(_arm(a) for a in arms))
+
+
+def _data_text(study: IncludedStudy) -> str:
+    """Every Outcome the study is analysed in, with its arms."""
+    return "; ".join(_outcome_text(study, o) for o in sorted(study.outcomes))
 
 
 def _arms_text(outcome: str, arms: tuple[Arm, ...]) -> str:

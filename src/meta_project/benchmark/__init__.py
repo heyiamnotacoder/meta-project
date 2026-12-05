@@ -26,6 +26,7 @@ from meta_project.benchmark._dummy_studies import (
     run_dummy_studies,
 )
 from meta_project.benchmark._expectations import (
+    AllOf,
     AnalysedWithArms,
     DummyStudyRun,
     EntersOnly,
@@ -36,6 +37,7 @@ from meta_project.benchmark._expectations import (
     ListedNotPooled,
     NewTreatmentFor,
     Observation,
+    Replaces,
     ScreenedAs,
 )
 from meta_project.benchmark._report import (
@@ -84,6 +86,7 @@ __all__ = [
     "DUMMY_STUDIES",
     "RULES",
     "Agreement",
+    "AllOf",
     "AnalysedWithArms",
     "BackTestResult",
     "BackTestSet",
@@ -109,6 +112,7 @@ __all__ = [
     "PendingSuite",
     "Rate",
     "RecordVerdict",
+    "Replaces",
     "RobAgreementScore",
     "RobDisagreement",
     "RobPair",
