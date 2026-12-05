@@ -11,7 +11,7 @@ from meta_project.reporting._difference import (
     difference,
 )
 from meta_project.reporting._numbers import numbers_in
-from meta_project.reporting._outcome import OutcomeAnalysis, UnpooledStudy
+from meta_project.reporting._outcome import OutcomeAnalysis, UnpooledReason, UnpooledStudy
 from meta_project.reporting._review import (
     ConclusionFlip,
     EffectFlip,
@@ -57,6 +57,7 @@ __all__ = [
     "SnapshotSchemaError",
     "StudyRob",
     "TopRankFlip",
+    "UnpooledReason",
     "UnpooledStudy",
     "UpdateNoteVersion",
     "UpdateReview",

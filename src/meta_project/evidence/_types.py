@@ -19,6 +19,7 @@ DUMMY_SOURCE = "dummy"
 purpose is `benchmark` may hold one (spec #1: a Dummy Study never enters a Living
 Meta-analysis)."""
 OutcomeKind = Literal["binary", "continuous"]
+OUTCOME_KINDS: tuple[OutcomeKind, ...] = get_args(OutcomeKind)
 EffectMeasure = Literal["OR", "MD", "SMD"]
 EFFECT_MEASURES: dict[OutcomeKind, tuple[EffectMeasure, ...]] = {
     "binary": ("OR",),
@@ -483,7 +484,11 @@ class OutcomeMismatch:
     """What the source reports, in its own words."""
     why: str
     """Why it may not match the Outcome's definition."""
-    arms: tuple[ArmCount, ...]
+    arms: ArmData
+    """Of the kind of `outcome`: only an Outcome of that kind can take it."""
+    note: str | None = None
+    """How `arms` differ from what the source reports (a design rule, a derived SD), as
+    the study's provenance states it once the Maintainer places them."""
 
 
 @dataclass(frozen=True)

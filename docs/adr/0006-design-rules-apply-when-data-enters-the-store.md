@@ -2,6 +2,8 @@
 
 The Cochrane Handbook rules for multi-arm, crossover and cluster trials are one pure function, `meta_project.extraction.apply_design_rules`. It runs when a study's data enters the evidence store, both for a daily-update extraction and for the Seed at launch, so study files hold arm counts that are ready to analyse. What the study itself reported stays traceable through its stored source text (daily updates) or the data point's provenance note (Seed). An Outcome that a design makes unusable is kept in the study file as reported-without-data with the reason, listed on the site, never pooled and never escalated.
 
+The rules below are written for binary counts; ADR-0016 extends them to a continuous Outcome's means, SDs and participants.
+
 The rules, per Outcome:
 
 - **Multi-arm:** arms not in the network are dropped, and arms on the same Treatment are combined. Arms on different Treatments stay together as one multi-arm study. The shared control is **not split**: both engines model the correlation between a multi-arm study's comparisons (`netmeta` and `gemtc` do too), and both Seeds analysed multi-arm trials that way. Splitting is the pairwise meta-analysis workaround, and in an NMA it would throw away part of the control's information and break Seed Reproduction. No patient is counted twice either way.
