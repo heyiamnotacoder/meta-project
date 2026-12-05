@@ -26,5 +26,7 @@ In `stats`, a `BinaryNetwork` or `ContinuousNetwork` holds arm-level studies and
 ## Consequences
 
 - `evidence.OutcomeData` is `ArmData | ContrastData`; code that needs arms (extraction agreement, Dummy Study expectations) treats contrast-level data as having none, and code that needs only the Treatments uses `evidence.treatments_of`.
-- The Bayesian engine refuses a network with a contrast-level study (`UnsupportedNetworkError`) until it adds `data.re` (#33, after the Bayesian continuous work of #31), so the Drucker Seed's continuous Outcomes still wait on that.
+- The Bayesian engine refuses a network with a contrast-level study (`UnsupportedNetworkError`) until it adds `data.re` (#33, part 3, after the Bayesian continuous work of #31), so the Drucker Seed's continuous Outcomes still wait on that. Part 3 merges before the extraction can write contrast-level data (part 2), so a daily run never gives a Bayesian Living Meta-analysis a study it can't fit.
 - The design rules still list a paired-only crossover or a cluster-adjusted-only cluster trial as `unusable-design` until the extraction asks for the estimate itself (#33, part 2).
+- The Cochrane topical Seed's 14 rows that give only a between-arm difference (docs/seed-dataset-audit.md) are still loaded as the Seed loader does today; loading them as contrast-level data changes the Seed Reproduction, so it is done with the topical Seed's sign-off work (#9), not here.
+- The network diagram's participant counts include a contrast-level study's participants only where the study file gives them.

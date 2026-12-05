@@ -86,7 +86,7 @@ def _set_up[S: (BinaryStudy, ContinuousStudy)](
     studies = []
     for study in pooled.studies:
         if isinstance(study, ContrastStudy):
-            studies.append(_reported(study, rank))
+            studies.append(_reported_vs_first(study, rank))
             continue
         ordered = replace(study, arms=tuple(sorted(study.arms, key=lambda a: rank[a.treatment])))
         estimates, covariance = arm_level(ordered)
@@ -95,7 +95,7 @@ def _set_up[S: (BinaryStudy, ContinuousStudy)](
     return SetUpNetwork(pooled.reference, pooled.treatments, tuple(studies), pooled.not_pooled)
 
 
-def _reported(study: ContrastStudy, rank: dict[str, int]) -> StudyContrasts:
+def _reported_vs_first(study: ContrastStudy, rank: dict[str, int]) -> StudyContrasts:
     arms = sorted(independent_arms(study), key=lambda a: rank[a.treatment])
     effects = np.array([arm.effect for arm in arms])
     variances = np.array([arm.variance for arm in arms])

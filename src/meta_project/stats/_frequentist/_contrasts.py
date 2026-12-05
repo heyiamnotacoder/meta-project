@@ -78,7 +78,7 @@ def _pairwise[S: (BinaryStudy, ContinuousStudy)](
 ) -> PairwiseNetwork:
     def contrasts(study: S | ContrastStudy) -> tuple[Contrast, ...]:
         if isinstance(study, ContrastStudy):
-            return _reported(study)
+            return _reported_pairs(study)
         return arm_level(study)
 
     return PairwiseNetwork(
@@ -148,7 +148,7 @@ def _mean_difference(arm: ContinuousArm, versus: ContinuousArm) -> tuple[float, 
     return arm.mean - versus.mean, arm.sd**2 / arm.total + versus.sd**2 / versus.total
 
 
-def _reported(study: ContrastStudy) -> tuple[Contrast, ...]:
+def _reported_pairs(study: ContrastStudy) -> tuple[Contrast, ...]:
     """Every pair of the study's arms, each later arm vs an earlier one (baseline first)."""
 
     def difference(arm: ArmEffect, versus: ArmEffect) -> tuple[float, float]:

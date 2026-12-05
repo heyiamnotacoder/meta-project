@@ -10,11 +10,17 @@ Layout of one Living Meta-analysis:
     <root>/<id>/update-notes/<version>.yaml  one Update Note per published version (ADR-0011)
     <root>/<id>/versions/<version>.json      the frozen site snapshot of that version
 
-A study file holds arm-level data under `outcomes`, one entry per arm, of the Outcome's
-kind:
+A study file holds each Outcome's data under `outcomes`: arm-level data, one entry per arm,
+of the Outcome's kind,
 
     binary:      {treatment: <id>, events: <int>, total: <int>}
     continuous:  {treatment: <id>, mean: <number>, sd: <number>, total: <int>}
+
+or contrast-level data (ADR-0017), estimates on the analysis scale vs a baseline arm, with
+the baseline's `se` required for two or more contrasts and every `total` optional:
+
+    baseline:  {treatment: <id>, se: <number>, total: <int>}
+    contrasts: [{treatment: <id>, estimate: <number>, se: <number>, total: <int>}, ...]
 
 It may list Outcomes it reports without usable data, each with one sentence for the reader:
 

@@ -17,7 +17,7 @@ from meta_project.stats._types import (
 )
 
 
-class Study(Protocol):
+class PoolableStudy(Protocol):
     """Any study an engine fits: arm-level or contrast-level."""
 
     @property
@@ -26,7 +26,7 @@ class Study(Protocol):
     def treatments(self) -> tuple[str, ...]: ...
 
 
-class _Network[S: Study](Protocol):
+class _Network[S: PoolableStudy](Protocol):
     @property
     def reference(self) -> str: ...
     @property
@@ -34,7 +34,7 @@ class _Network[S: Study](Protocol):
 
 
 @dataclass(frozen=True)
-class PooledNetwork[S: Study]:
+class PooledNetwork[S: PoolableStudy]:
     """The part of a network an engine fits: the reference's connected component."""
 
     reference: str
@@ -45,7 +45,7 @@ class PooledNetwork[S: Study]:
     """In input order."""
 
 
-def pooled_network[S: Study](
+def pooled_network[S: PoolableStudy](
     network: _Network[S], engine_rule: Callable[[S], NotPooledReason | None] | None = None
 ) -> PooledNetwork[S]:
     """Keep the studies an engine can pool, or raise `UnsupportedNetworkError`
@@ -89,7 +89,7 @@ def pooled_network[S: Study](
     )
 
 
-def _check_distinct_treatments(study: Study) -> None:
+def _check_distinct_treatments(study: PoolableStudy) -> None:
     treatments = study.treatments
     if len(set(treatments)) != len(treatments):
         raise UnsupportedNetworkError(
@@ -97,11 +97,11 @@ def _check_distinct_treatments(study: Study) -> None:
         )
 
 
-def _fewer_than_two_arms(study: Study) -> NotPooledReason | None:
+def _fewer_than_two_arms(study: PoolableStudy) -> NotPooledReason | None:
     return "fewer-than-two-arms" if len(study.treatments) < 2 else None
 
 
-def _reachable(reference: str, studies: Sequence[Study]) -> set[str]:
+def _reachable(reference: str, studies: Sequence[PoolableStudy]) -> set[str]:
     neighbours: dict[str, set[str]] = {}
     for study in studies:
         names = set(study.treatments)
