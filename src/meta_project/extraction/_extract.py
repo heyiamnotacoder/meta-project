@@ -5,7 +5,7 @@ means and SDs for a continuous one (ADR-0016)."""
 
 import re
 from collections.abc import Collection, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from typing import Any, cast
 
@@ -44,6 +44,7 @@ from meta_project.extraction._design_rules import (
     apply_design_rules,
     describe,
 )
+from meta_project.extraction._score_type import other_score
 from meta_project.extraction._spread import ReportedSpread, SdSource, describe_derived, sd_from
 from meta_project.llm import LlmClient, LlmError, LlmRequest
 from meta_project.retrieval import SourceText
@@ -118,9 +119,16 @@ def extract(
     parsed_outcomes: dict[str, _Parsed] = {}
     unusable: dict[str, ReportedWithoutData] = {}
     rob2: dict[str, RoB2Judgement] = {}
+    other_scores: list[dict[str, Any]] = []
     for outcome in definition.outcomes:  # definition order, the first answer for each
         raw = next((o for o in raw_outcomes if _get(o, "outcome") == outcome.id), None)
+        other = other_score(raw) if outcome.kind == "continuous" else None
+        if other is not None and outcome.effect_measure == "SMD":
+            other_scores.append(other.mismatch(outcome.id, _get(raw, "arms")))
+            continue
         parsed = None if raw is None else _reported_outcome(raw, outcome.kind, treatments)
+        if isinstance(parsed, _Parsed) and other is not None:
+            parsed = replace(parsed, score=(other.pooled(),))
         if isinstance(parsed, ReportedWithoutData):
             unusable[outcome.id] = parsed
         elif parsed is not None:
@@ -170,7 +178,10 @@ def extract(
         new_treatments=treatments.used_new(outcomes),
         unmapped_arms=tuple(str(a) for a in unmapped) if isinstance(unmapped, list) else (),
         mismatches=_mismatches(
-            data.get("outcome_mismatches"), definition, design, {*outcomes, *unusable}
+            [*_list(data.get("outcome_mismatches")), *other_scores],
+            definition,
+            design,
+            {*outcomes, *unusable},
         ),
     )
 
@@ -314,10 +325,13 @@ class _Parsed:
     """A clause for each kind of SD derived for `outcome.arms`, for the provenance."""
     first_period_derived: tuple[str, ...] = ()
     """The same for `outcome.first_period_arms`."""
+    score: tuple[str, ...] = ()
+    """A clause when an MD Outcome pools the other score type than its definition's."""
 
     def derived_for(self, adjustments: Sequence[Adjustment]) -> tuple[str, ...]:
         """The clauses for the arms the design rules used."""
-        return self.first_period_derived if FirstPeriodData() in adjustments else self.derived
+        used = self.first_period_derived if FirstPeriodData() in adjustments else self.derived
+        return (*self.score, *used)
 
 
 def _reported_outcome(
@@ -465,6 +479,10 @@ def _rob2(raw: object) -> RoB2Judgement | None:
 
 def _text(value: object) -> str | None:
     return value.strip() if isinstance(value, str) and value.strip() else None
+
+
+def _list(value: object) -> list[Any]:
+    return value if isinstance(value, list) else []
 
 
 def _get(value: object, key: str) -> Any:

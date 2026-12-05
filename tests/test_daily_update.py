@@ -735,6 +735,11 @@ def _mean_arm(
     }
 
 
+def _continuous(outcome: str, arms: list[dict[str, Any]]) -> dict[str, Any]:
+    """A continuous Outcome reported as the score its definition says."""
+    return {**_outcome(outcome, arms), "score": "change_from_baseline", "score_differs": False}
+
+
 def test_continuous_outcomes_enter_through_the_daily_update_with_the_handbook_rules(
     tmp_path: Path,
 ) -> None:
@@ -749,7 +754,7 @@ def test_continuous_outcomes_enter_through_the_daily_update_with_the_handbook_ru
         [],
         outcomes=[
             _outcome("responder", _arms([("placebo", 10, 100), ("alfadrug", 50, 200)])),
-            _outcome(
+            _continuous(
                 "itch",
                 [
                     _mean_arm("placebo", -1.0, None, 100),
@@ -765,7 +770,7 @@ def test_continuous_outcomes_enter_through_the_daily_update_with_the_handbook_ru
         [],
         design={"kind": "cluster", "mean_cluster_size": 21, "icc": None},
         outcomes=[
-            _outcome(
+            _continuous(
                 "itch",
                 [_mean_arm("placebo", -1.1, 2.4, 200), _mean_arm("betadrug", -3.2, 2.5, 210)],
             )
