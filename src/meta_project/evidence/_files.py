@@ -26,6 +26,7 @@ RoB 2 per Outcome (`rob2`).
 """
 
 import json
+import re
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import date
@@ -88,6 +89,8 @@ from meta_project.evidence._types import (
 )
 
 DEFINITION_FILE = "living-meta-analysis.yaml"
+PROSPERO_ID = re.compile(r"CRD\d{11,12}")
+"""A PROSPERO registration number: 11 digits on older records, 12 since 2025."""
 SEED_REPRODUCTION_FILE = "seed-reproduction.yaml"
 STUDIES_DIR = "studies"
 NO_DATA_KEYS: dict[str, NoDataReason] = {
@@ -353,6 +356,14 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         raise EvidenceError(
             "a Living Meta-analysis with a Search Strategy needs an eligibility_rule"
         )
+    if search is not None and seed is not None and search.seed_last_search != seed.last_search:
+        raise EvidenceError(
+            f"search.seed_last_search ({search.seed_last_search}) must be the Seed's last "
+            f"search ({seed.last_search}): the first window starts there"
+        )
+    prospero = data.get("prospero")
+    if prospero is not None and not PROSPERO_ID.fullmatch(str(prospero)):
+        raise EvidenceError(f"prospero: {prospero!r} is not a PROSPERO registration number")
     return LivingMetaAnalysisDefinition(
         id=str(data["id"]),
         title=str(data["title"]),
@@ -363,8 +374,9 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         outcomes=outcomes,
         eligibility_rule=None if eligibility_rule is None else str(eligibility_rule).strip(),
         search=search,
-        purpose=cast(Purpose, _one_of(data.get("purpose", "live"), PURPOSES, "purpose")),
+        purpose=cast(Purpose, _one_of(data.get("purpose", "real"), PURPOSES, "purpose")),
         seed=seed,
+        prospero=None if prospero is None else str(prospero),
     )
 
 

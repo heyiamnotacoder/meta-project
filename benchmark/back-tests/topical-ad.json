@@ -3,9 +3,6 @@
   "seed": "Lax SJ et al. Topical anti-inflammatory treatments for eczema: network meta-analysis. Cochrane Database Syst Rev 2024; CD015064.pub2",
   "asOf": "2021-06-29",
   "through": "2023-06-29",
-  "queries": {
-    "pubmed": "(\"Dermatitis, Atopic\"[mh] OR \"Eczema\"[mh] OR eczema*[tiab] OR \"atopic dermatitis\"[tiab] OR neurodermatitis[tiab]) AND (randomized controlled trial[pt] OR controlled clinical trial[pt] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab] OR randomly[tiab] OR trial[tiab] OR groups[tiab] OR drug therapy[sh]) NOT (animals[mh] NOT humans[mh]) NOT preprint[pt]"
-  },
   "studies": [
     {
       "label": "Cai 2023",

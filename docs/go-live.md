@@ -1,0 +1,34 @@
+# Going live
+
+How a pilot starts its daily updates (ticket #23, spec #1 launch procedure, ADR-0016). The daily workflow (`.github/workflows/daily-update.yml`, 05:17 UTC) already runs every day. It searches a Living Meta-analysis only once that one is **live**, and its log lists what each of the others still waits for:
+
+```
+topical-ad: not live yet (the Maintainer has not signed off the loaded Seed data; no PROSPERO registration is recorded)
+```
+
+## Once for the repository
+
+1. **Add the `ANTHROPIC_API_KEY` secret** (Settings → Secrets and variables → Actions → New repository secret). Screening and extraction can't run without it. `NCBI_API_KEY` is optional (faster PubMed).
+2. **Turn on GitHub Pages** (Settings → Pages → Source: GitHub Actions). Pages on a private repository needs a paid GitHub plan. The repository must stay private while restricted Seed copies are in it (ADR-0004).
+3. Optional: set the `LLM_MONTHLY_CAP_USD` variable. The default cap is $50 a month (ADR-0006).
+
+## For each pilot, in this order
+
+Each step is one line in `evidence/<id>/living-meta-analysis.yaml`, committed by the person who did it.
+
+1. **Check the loaded Seed data and sign it off.** Under `seed:` add
+   `data_signed_off: {by: <your name>, date: <YYYY-MM-DD>}`.
+   With Seed Reproduction already accounted for, this puts the pilot's page on the site, and the made-up Skeleton pages leave it.
+2. **Register on PROSPERO** (drafts in `docs/prospero/`), then add the number at the top level:
+   `prospero: CRD42…`. The page links it. Register before this step, not after: PROSPERO turns away reviews whose data extraction is finished.
+3. That is all. The next daily run starts from the Seed's last search date.
+
+## What the first runs do
+
+The first run catches up from the Seed's last search, 30 days of records at a time and at most 500 records a run, so a long backlog takes several days (ADR-0005). Every record goes into the Screening Ledger. Anything uncertain, a possible duplicate, or an Outcome mismatch becomes an Escalation with a `ready-for-human` issue. Eligible studies are included as dated versions with an Update Note.
+
+Topical AD (first window 2023-06-29): on 2026-12-05 the Search Strategy found about 4,000 PubMed records since then, 1,400 in Europe PMC (mostly the same ones) and 111 ClinicalTrials.gov studies with results. Expect about 4,300 records after duplicates are removed, so about 9 daily runs. If a run reaches the monthly cap, it stops, opens an issue and resumes next month (or when the cap is raised).
+
+## Systemic AD
+
+Systemic AD has no Living Meta-analysis yet: it waits for the choice of Drucker Seed file (#10). Its definition takes the same three queries as topical AD, with `search.seed_last_search` equal to the chosen Seed's last search (the parser refuses any other date).
