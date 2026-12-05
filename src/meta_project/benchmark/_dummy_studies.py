@@ -93,7 +93,7 @@ def run_dummy_studies(
 
 def _run(templates: EvidenceStore, study: DummyStudy, llm: LlmClient) -> DummyStudyResult:
     lma = study.living_meta_analysis
-    watched = _Watched(llm)
+    watched = _Watched(llm, subject=f"{DUMMY_SOURCE}:{study.id}")
     with TemporaryDirectory(prefix="meta-project-dummy-study-") as scratch:
         store = templates.copy(lma, Path(scratch))
         definition = store.load(lma).definition
@@ -128,7 +128,7 @@ def _run(templates: EvidenceStore, study: DummyStudy, llm: LlmClient) -> DummySt
             llm=watched,
             tracker=_ScratchTracker(),
             notices=finds,
-            retriever=Retriever([_SourceOf(study)]),
+            retriever=Retriever([_SourceOf(study.source)]),
         )
         observation = study.expected.observe(
             DummyStudyRun(store.load(lma), record.id, daily.waiting)
@@ -141,17 +141,21 @@ def _run(templates: EvidenceStore, study: DummyStudy, llm: LlmClient) -> DummySt
 
 
 class _Watched:
-    """Passes each call on, and notes every call the model gave no usable answer to."""
+    """Passes each call on, and notes every call about the Dummy Study (screening and
+    extraction) that the model gave no usable answer to. Other calls, such as the Update
+    Note, don't decide any rule, so their failures don't fail the study."""
 
-    def __init__(self, llm: LlmClient) -> None:
+    def __init__(self, llm: LlmClient, subject: str) -> None:
         self._llm = llm
+        self._subject = subject
         self.failures: list[str] = []
 
     def complete_json(self, request: LlmRequest) -> LlmReply:
         try:
             return self._llm.complete_json(request)
         except LlmError as error:
-            self.failures.append(str(error))
+            if request.subject == self._subject:
+                self.failures.append(str(error))
             raise
 
 
@@ -171,15 +175,14 @@ class _Finds:
 
 @dataclass(frozen=True)
 class _SourceOf:
-    """Retrieval's only provider: the Dummy Study's own source text."""
+    """Retrieval's only provider: the Dummy Study's own source text, if it has one."""
 
-    study: DummyStudy
+    source: DummySource | None
 
     def find(self, record: ScreenedRecord) -> SourceText | None:
-        source = self.study.source
-        if source is None:
+        if self.source is None:
             return None
-        return SourceText(source.kind, record.id, source.text)
+        return SourceText(self.source.kind, record.id, self.source.text)
 
 
 class _ScratchTracker:

@@ -29,6 +29,9 @@ class Observation:
     """Why, as the pipeline recorded it (such as the model's reason)."""
 
 
+_NOT_SCREENED = Observation(False, "not screened", "The record never reached screening.")
+
+
 @dataclass(frozen=True)
 class DummyStudyRun:
     """What one Dummy Study's run left behind."""
@@ -53,17 +56,23 @@ class DummyStudyRun:
             None,
         )
 
+    @staticmethod
+    def not_screened() -> Observation:
+        return _NOT_SCREENED
+
     def not_included(self) -> Observation:
         """The observation when the record never became an Included Study."""
         if self.record_id in self.waiting:
             return Observation(False, "not included (waiting)", self.waiting[self.record_id])
         entry = self.ledger_entry
         if entry is None:
-            return Observation(False, "not screened", "The record never reached screening.")
+            return self.not_screened()
         return Observation(False, f"not included ({entry.final_decision})", _reason(entry))
 
 
 class Expectation(Protocol):
+    """The known correct outcome of a Dummy Study, and how to read it off the run."""
+
     @property
     def expected(self) -> str: ...
 
@@ -85,7 +94,7 @@ class ScreenedAs:
     def observe(self, run: DummyStudyRun) -> Observation:
         entry = run.ledger_entry
         if entry is None:
-            return Observation(False, "not screened", "The record never reached screening.")
+            return run.not_screened()
         return Observation(
             entry.final_decision == self.decision, entry.final_decision, _reason(entry)
         )
@@ -104,7 +113,7 @@ class ExcludedByRule:
     def observe(self, run: DummyStudyRun) -> Observation:
         entry = run.ledger_entry
         if entry is None:
-            return Observation(False, "not screened", "The record never reached screening.")
+            return run.not_screened()
         if entry.rule_exclusion is None:
             return Observation(False, f"{entry.final_decision} by the models", _reason(entry))
         observed = f"excluded by rule: {entry.rule_exclusion.rule}"
@@ -132,7 +141,7 @@ class HeldForHuman:
             return Observation(False, f"held: {triggers}", raised[0].evidence_seen)
         entry = run.ledger_entry
         if entry is None:
-            return Observation(False, "not screened", "The record never reached screening.")
+            return run.not_screened()
         return Observation(False, f"not held ({entry.final_decision})", _reason(entry))
 
 

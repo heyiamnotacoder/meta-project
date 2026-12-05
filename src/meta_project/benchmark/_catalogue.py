@@ -238,6 +238,7 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
             "EASI-75: paired (within-patient) odds ratio dupilumab 300 mg every 2 weeks vs "
             "placebo 4.1 (95% CI 1.9 to 8.8). Counts by arm or by period are not reported.",
         ),
+        # Until paired estimates can be pooled (#33, ADR-0006); then this becomes pooled.
         expected=ListedNotPooled("easi-75", "unusable-design"),
     ),
     DummyStudy(
@@ -255,19 +256,19 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
         abstract=(
             "Methods: 20 community dermatology practices were randomised to upadacitinib "
             "15 mg daily or placebo for their adult patients with moderate-to-severe atopic "
-            "dermatitis, treated for 16 weeks; 410 participants were enrolled (mean 21 per "
+            "dermatitis, treated for 16 weeks; 420 participants were enrolled (mean 21 per "
             "practice). Results: EASI-75 at week 16 was reached by 41 of 210 participants "
-            "on upadacitinib and 20 of 200 on placebo. The analysis did not adjust for "
+            "on upadacitinib and 20 of 210 on placebo. The analysis did not adjust for "
             "clustering. Trial registration: NCT99900304."
         ),
         registry_ids=("NCT99900304",),
         source=DummySource(
             "abstract",
-            "UPCLUSTER. Cluster-randomised by practice: 20 practices, 410 participants, mean "
+            "UPCLUSTER. Cluster-randomised by practice: 20 practices, 420 participants, mean "
             "cluster size 21; intra-cluster correlation not reported. EASI-75 at week 16 "
-            "(unadjusted counts): upadacitinib 15 mg daily 41/210, placebo 20/200. No "
+            "(unadjusted counts): upadacitinib 15 mg daily 41/210, placebo 20/210. No "
             "estimate adjusted for clustering is reported.",
         ),
-        expected=AnalysedWithArms("easi-75", (("placebo", 10, 100), ("upadacitinib-15", 21, 105))),
+        expected=AnalysedWithArms("easi-75", (("placebo", 10, 105), ("upadacitinib-15", 21, 105))),
     ),
 )

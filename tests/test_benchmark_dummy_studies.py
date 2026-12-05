@@ -223,8 +223,8 @@ def test_the_report_names_its_pipeline_version_and_reaches_the_benchmark_page(
     assert (report["ranOn"], report["codeVersion"]) == ("2026-12-03", "abc1234")
     # Every catalogued Dummy Study is scored. The scripted model includes everything, so the
     # clearly eligible control passes, the preprint (no model judges it) and the trial sharing
-    # an Included Study's registry ID (held whatever the models say); the borderline ones fail, and so do the design-rule
-    # ones, whose extraction gets no usable answer.
+    # an Included Study's registry ID (held whatever the models say). The borderline ones
+    # fail, and so do the design-rule ones, whose extraction gets no usable answer.
     assert len(report["dummyStudies"]) == len(DUMMY_STUDIES)
     assert {s["id"] for s in report["dummyStudies"] if s["passed"]} == {
         "uncertain-eligibility-control-clearly-eligible",
