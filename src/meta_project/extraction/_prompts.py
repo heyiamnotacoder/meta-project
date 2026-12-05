@@ -4,6 +4,8 @@ prompt set: bump `PROMPT_SET` so every Included Study still names what extracted
 from typing import Any
 
 from meta_project.evidence import (
+    ROB2_LEVELS,
+    ROB2_PARALLEL_DOMAINS,
     STUDY_DESIGNS,
     LivingMetaAnalysisDefinition,
     Outcome,
@@ -12,7 +14,7 @@ from meta_project.evidence import (
 from meta_project.llm import Effort
 from meta_project.retrieval import SourceText
 
-PROMPT_SET = "extraction-4"
+PROMPT_SET = "extraction-6"
 EFFORT: Effort = "high"
 NOT_IN_NETWORK = "not_in_network"
 NEW_TREATMENT = "new_treatment"
@@ -77,7 +79,18 @@ for the Outcome. For other designs, first_period_arms is null and paired_estimat
 when the source reports an effect estimate for the Outcome adjusted for clustering; \
 otherwise, and for other designs, false.
 - study_label is the trial's acronym or name, as the source gives it, or "First author \
-year" when it has none."""
+year" when it has none.
+
+Risk of bias: for each Outcome in outcomes, judge its result with the Cochrane RoB 2 tool \
+for randomised parallel-group trials (a crossover trial is judged on its first-period \
+data, as a parallel trial). Judge each of the five domains by the tool's signalling \
+questions as "low", "some-concerns" or "high", and give its support: one or two sentences \
+on what the source says, or does not say, that decides it. When the source is silent on a \
+point the tool needs, judge it as the tool says to judge missing information. The overall \
+judgement follows the tool: "low" only when every domain is low, "high" when any domain is \
+high or several domains have some concerns that together substantially lower confidence \
+in the result, and "some-concerns" otherwise. Give the overall judgement's support too: \
+which domains decide it."""
 
 
 def extracted_outcomes(definition: LivingMetaAnalysisDefinition) -> tuple[Outcome, ...]:
@@ -114,6 +127,28 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
         "additionalProperties": False,
     }
     arms = {"type": "array", "items": arm}
+    level = {"type": "string", "enum": list(ROB2_LEVELS)}
+    domain = {
+        "type": "object",
+        "properties": {"level": level, "support": {"type": "string"}},
+        "required": ["level", "support"],
+        "additionalProperties": False,
+    }
+    rob2 = {
+        "type": "object",
+        "properties": {
+            "domains": {
+                "type": "object",
+                "properties": dict.fromkeys(ROB2_PARALLEL_DOMAINS, domain),
+                "required": list(ROB2_PARALLEL_DOMAINS),
+                "additionalProperties": False,
+            },
+            "overall": level,
+            "overall_support": {"type": "string"},
+        },
+        "required": ["domains", "overall", "overall_support"],
+        "additionalProperties": False,
+    }
     outcome = {
         "type": "object",
         "properties": {
@@ -122,6 +157,7 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
             "first_period_arms": {"anyOf": [arms, {"type": "null"}]},
             "paired_estimate": {"type": "boolean"},
             "cluster_adjusted_estimate": {"type": "boolean"},
+            "rob2": rob2,
         },
         "required": [
             "outcome",
@@ -129,6 +165,7 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
             "first_period_arms",
             "paired_estimate",
             "cluster_adjusted_estimate",
+            "rob2",
         ],
         "additionalProperties": False,
     }
@@ -155,7 +192,7 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
     mismatch = {
         "type": "object",
         "properties": {
-            "outcome": {"type": "string", "enum": [o.id for o in definition.outcomes]},
+            "outcome": {"type": "string", "enum": [o.id for o in extracted_outcomes(definition)]},
             "reported_as": {"type": "string"},
             "why": {"type": "string"},
             "arms": {"type": "array", "items": arm},

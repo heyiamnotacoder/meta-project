@@ -280,6 +280,10 @@ export interface StudyRob {
       | "measurement_of_the_outcome"
       | "selection_of_the_reported_result";
     level: RobLevel;
+    /**
+     * Why the domain was judged so, where the judge gave a reason (the pipeline always does).
+     */
+    support?: string | null;
   }[];
   assessedBy: "seed" | "pipeline";
   pipelineVersion: string | null;
