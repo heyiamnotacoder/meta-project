@@ -1,0 +1,106 @@
+id: kabashima-japan-2020
+label: Kabashima Japan 2020
+pmid: '32640132'
+registry_ids:
+- JapicCTI 173740
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: nemolizumab-60mg-q4w
+    events: 74
+    total: 143
+  - treatment: placebo
+    events: 29
+    total: 72
+  easi-75:
+  - treatment: nemolizumab-60mg-q4w
+    events: 37
+    total: 143
+  - treatment: placebo
+    events: 13
+    total: 72
+  easi-90:
+  - treatment: nemolizumab-60mg-q4w
+    events: 10
+    total: 143
+  - treatment: placebo
+    events: 3
+    total: 72
+  iga-success:
+  - treatment: nemolizumab-60mg-q4w
+    events: 8
+    total: 143
+  - treatment: placebo
+    events: 4
+    total: 72
+  serious-adverse-events:
+  - treatment: nemolizumab-60mg-q4w
+    events: 3
+    total: 143
+  - treatment: placebo
+    events: 2
+    total: 72
+  withdrawals-adverse-events:
+  - treatment: nemolizumab-60mg-q4w
+    events: 3
+    total: 143
+  - treatment: placebo
+    events: 0
+    total: 72
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1315
+    - 1316
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1317
+    - 1318
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1319
+    - 1320
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1321
+    - 1322
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 247
+    - 251
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 248
+    - 252
+rob1:
+  domains:
+    random_sequence_generation: unclear
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: Not enough details in protocol or paper
+    allocation_concealment: '"patients were randomly assigned in a 2:1 ratio through an interactive Web-response
+      system"'
+    blinding_of_participants_and_personnel: '"Placebo was formulated to be identical to nemolizumab but
+      without the active product"; "The investigational product randomization manager will keep the investigational
+      product randomization table (original) and the sponsor will keep the investigational product randomization
+      table (copy) in sealed envelopes until unblinding"'
+    blinding_of_outcome_assessment: '"Placebo was formulated to be identical to nemolizumab but without
+      the active product"; "The investigational product randomization manager will keep the investigational
+      product randomization table (original) and the sponsor will keep the investigational product randomization
+      table (copy) in sealed envelopes until unblinding"'
+    incomplete_outcome_data: Majority of patients completed the trial; "Modified intention-to-treat methods
+      were used for the analyses of the primary and secondary end points and included all randomly assigned
+      patients who received at least one dose of nemolizumab or placebo and had data available for evaluation."
+    selective_reporting: All prespecified outcomes reported; however, not all exploratory timepoints reported.
+    other_bias: No reason to suspect other bias

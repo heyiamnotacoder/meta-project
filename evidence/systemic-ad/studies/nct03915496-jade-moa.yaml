@@ -1,0 +1,129 @@
+id: nct03915496-jade-moa
+label: NCT03915496 (JADE MOA)
+registry_ids:
+- NCT03915496
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: abrocitinib-100mg-od
+    events: 11
+    total: 16
+  - treatment: abrocitinib-200mg-od
+    events: 13
+    total: 14
+  - treatment: placebo
+    events: 3
+    total: 16
+  easi-75:
+  - treatment: abrocitinib-100mg-od
+    events: 7
+    total: 16
+  - treatment: abrocitinib-200mg-od
+    events: 11
+    total: 14
+  - treatment: placebo
+    events: 0
+    total: 16
+  easi-90:
+  - treatment: abrocitinib-100mg-od
+    events: 6
+    total: 16
+  - treatment: abrocitinib-200mg-od
+    events: 7
+    total: 14
+  - treatment: placebo
+    events: 0
+    total: 16
+  iga-success:
+  - treatment: abrocitinib-100mg-od
+    events: 4
+    total: 16
+  - treatment: abrocitinib-200mg-od
+    events: 8
+    total: 14
+  - treatment: placebo
+    events: 0
+    total: 16
+  serious-adverse-events:
+  - treatment: abrocitinib-100mg-od
+    events: 0
+    total: 16
+  - treatment: abrocitinib-200mg-od
+    events: 0
+    total: 14
+  - treatment: placebo
+    events: 1
+    total: 16
+  withdrawals-adverse-events:
+  - treatment: abrocitinib-100mg-od
+    events: 2
+    total: 16
+  - treatment: abrocitinib-200mg-od
+    events: 1
+    total: 14
+  - treatment: placebo
+    events: 2
+    total: 16
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1798
+    - 1799
+    - 1800
+    note: 'events rounded as the Seed''s code does: 11.008 -> 11, 13.006 -> 13, 3.008 -> 3'
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1792
+    - 1793
+    - 1794
+    note: 'events rounded as the Seed''s code does: 7.008 -> 7, 11.004 -> 11'
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1795
+    - 1796
+    - 1797
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1789
+    - 1790
+    - 1791
+    note: 'events rounded as the Seed''s code does: 7.994 -> 8'
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1801
+    - 1802
+    - 1803
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1804
+    - 1805
+    - 1806
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Protocol: "A computer-generated randomization schedule will be used to
+      assign participants to the treatment groups using an Interactive Response Technology (IRT)."'
+    allocation_concealment: 'Protocol: "A computer-generated randomization schedule will be used to assign
+      participants to the treatment groups using an Interactive Response Technology (IRT)."'
+    blinding_of_participants_and_personnel: 'Protocol: "Investigators, participants and the sponsor study
+      team will be blinded as to treatment group. The study will be participant (including caregiver)
+      and investigator blinded."'
+    blinding_of_outcome_assessment: 'Protocol: "Investigators, participants and the sponsor study team
+      will be blinded as to treatment group. The study will be participant (including caregiver) and investigator
+      blinded."'
+    incomplete_outcome_data: Low dropout; similar between arms
+    selective_reporting: Prespecific outcomes reported
+    other_bias: No reason to suspect other bias

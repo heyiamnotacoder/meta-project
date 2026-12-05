@@ -1,0 +1,90 @@
+id: nct04626297-adopt-va
+label: NCT04626297 (ADopt-VA)
+registry_ids:
+- NCT04626297
+design: parallel
+outcomes:
+  easi-75:
+  - treatment: placebo
+    events: 40
+    total: 122
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 72
+    total: 125
+  easi-90:
+  - treatment: placebo
+    events: 23
+    total: 122
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 49
+    total: 125
+  iga-success:
+  - treatment: placebo
+    events: 23
+    total: 122
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 51
+    total: 125
+  serious-adverse-events:
+  - treatment: placebo
+    events: 1
+    total: 127
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 1
+    total: 127
+  withdrawals-adverse-events:
+  - treatment: placebo
+    events: 5
+    total: 127
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 3
+    total: 127
+sources:
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2150
+    - 2151
+    note: 'events rounded as the Seed''s code does: 39.894 -> 40, 72.5 -> 72'
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2152
+    - 2153
+    note: 'events rounded as the Seed''s code does: 23.058 -> 23'
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2148
+    - 2149
+    note: 'events rounded as the Seed''s code does: 23.058 -> 23, 50.75 -> 51'
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2154
+    - 2155
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2156
+    - 2157
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: high
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Protocol: "Assignment to treatment groups will be determined by a computer-generated
+      random sequence using an interactive web-response system (IWRS)."'
+    allocation_concealment: 'Protocol: "Assignment to treatment groups will be determined by a computer-generated
+      random sequence using an interactive web-response system (IWRS)."'
+    blinding_of_participants_and_personnel: 'Double blind; Protocol: "Placebo solution is identical in
+      appearance and content to the active solution except for lebrikizumab."'
+    blinding_of_outcome_assessment: Double blind
+    incomplete_outcome_data: Much higher dropout in placebo
+    selective_reporting: Prescpecified outcomes reported
+    other_bias: No reason to suspect other bias

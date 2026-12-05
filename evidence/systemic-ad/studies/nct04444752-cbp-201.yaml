@@ -1,0 +1,92 @@
+id: nct04444752-cbp-201
+label: NCT04444752 (CBP-201)
+registry_ids:
+- NCT04444752
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: cbp201-150mg-q2w
+    events: 9
+    total: 57
+  - treatment: cbp201-300mg-q2w
+    events: 16
+    total: 57
+  - treatment: cbp201-300mg-q4w
+    events: 11
+    total: 56
+  - treatment: placebo
+    events: 5
+    total: 56
+  serious-adverse-events:
+  - treatment: cbp201-150mg-q2w
+    events: 1
+    total: 57
+  - treatment: cbp201-300mg-q2w
+    events: 0
+    total: 57
+  - treatment: cbp201-300mg-q4w
+    events: 2
+    total: 56
+  - treatment: placebo
+    events: 2
+    total: 56
+  withdrawals-adverse-events:
+  - treatment: cbp201-150mg-q2w
+    events: 1
+    total: 57
+  - treatment: cbp201-300mg-q2w
+    events: 0
+    total: 57
+  - treatment: cbp201-300mg-q4w
+    events: 0
+    total: 56
+  - treatment: placebo
+    events: 2
+    total: 56
+sources:
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2204
+    - 2205
+    - 2206
+    - 2207
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2208
+    - 2209
+    - 2210
+    - 2211
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2212
+    - 2213
+    - 2214
+    - 2215
+rob1:
+  domains:
+    random_sequence_generation: unclear
+    allocation_concealment: unclear
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: Insufficient information in protocol
+    allocation_concealment: Insufficient information in protocol
+    blinding_of_participants_and_personnel: 'Protocol: "A placebo control will be used to establish the
+      frequency and magnitude of changes in clinical endpoints that may occur in the absence of active
+      treatment as well as to minimize subject and investigator bias. Double-blinded treatments will be
+      used to reduce potential bias of subjects and investigators during data collection and evaluation
+      of clinical endpoints."'
+    blinding_of_outcome_assessment: 'Protocol: "A placebo control will be used to establish the frequency
+      and magnitude of changes in clinical endpoints that may occur in the absence of active treatment
+      as well as to minimize subject and investigator bias. Double-blinded treatments will be used to
+      reduce potential bias of subjects and investigators during data collection and evaluation of clinical
+      endpoints."'
+    incomplete_outcome_data: Low dropout
+    selective_reporting: Prescpecified outcomes reported
+    other_bias: No reason to suspect other bias

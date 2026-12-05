@@ -1,0 +1,96 @@
+id: beck-usa-2014
+label: Beck USA 2014
+pmid: '25006719'
+registry_ids:
+- NCT01548404
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: dupilumab-300mg-q1w
+    events: 47
+    total: 55
+  - treatment: placebo
+    events: 19
+    total: 54
+  easi-75:
+  - treatment: dupilumab-300mg-q1w
+    events: 34
+    total: 55
+  - treatment: placebo
+    events: 8
+    total: 54
+  iga-success:
+  - treatment: dupilumab-300mg-q1w
+    events: 22
+    total: 55
+  - treatment: placebo
+    events: 4
+    total: 54
+  serious-adverse-events:
+  - treatment: dupilumab-300mg-q1w
+    events: 1
+    total: 55
+  - treatment: placebo
+    events: 7
+    total: 54
+  withdrawals-adverse-events:
+  - treatment: dupilumab-300mg-q1w
+    events: 1
+    total: 55
+  - treatment: placebo
+    events: 3
+    total: 54
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1183
+    - 1184
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1185
+    - 1186
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1187
+    - 1188
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 5
+    - 10
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 6
+    - 11
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "...a central randomisation scheme provided by an interactive
+      voice response system.." Comment: sufficiently described in protocol, page 28'
+    allocation_concealment: 'Quote: "Placebo matching REGN668 is prepared in the same formulation as REGN668
+      without the addition of protein". Comment: sufficiently described in protocol, page 27 Central randomisation
+      scheme provided by an interactive voice response system'
+    blinding_of_participants_and_personnel: 'Quote: "Study patients, the principal investigators, and
+      study site personnel (with the exception of the designated unblinded study pharmacist, or designee)
+      will remain blinded to all randomization assignments throughout the duration of the study."; "Quote:
+      "Placebo matching REGN668 is prepared in the same formulation as REGN668 without the addition of
+      protein." Comment: sufficiently described in study protocol'
+    blinding_of_outcome_assessment: 'Quote: "Study patients, the principal investigators, and study site
+      personnel (with the exception of the designated unblinded study pharmacist, or designee) will remain
+      blinded to all randomization assignments throughout the duration of the study." Comment: sufficiently
+      described in study protocol'
+    incomplete_outcome_data: 'According to protocol: last observation carried forward (LOCF) method used
+      to impute missing values'
+    selective_reporting: All outcomes were reported
+    other_bias: No reason to suspect other bias

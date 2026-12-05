@@ -1,0 +1,135 @@
+id: simpson-usa-2018-lebrikizumab
+label: Simpson USA 2018 Lebrikizumab
+pmid: '29353026'
+registry_ids:
+- NCT02340234
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: lebrikizumab-125mg-1x
+    events: 36
+    total: 52
+  - treatment: lebrikizumab-125mg-q4w
+    events: 42
+    total: 51
+  - treatment: lebrikizumab-250mg-1x
+    events: 37
+    total: 53
+  - treatment: placebo
+    events: 33
+    total: 53
+  easi-75:
+  - treatment: lebrikizumab-125mg-1x
+    events: 20
+    total: 52
+  - treatment: lebrikizumab-125mg-q4w
+    events: 28
+    total: 51
+  - treatment: lebrikizumab-250mg-1x
+    events: 26
+    total: 53
+  - treatment: placebo
+    events: 18
+    total: 53
+  iga-success:
+  - treatment: lebrikizumab-125mg-1x
+    events: 11
+    total: 52
+  - treatment: lebrikizumab-125mg-q4w
+    events: 17
+    total: 51
+  - treatment: lebrikizumab-250mg-1x
+    events: 15
+    total: 53
+  - treatment: placebo
+    events: 10
+    total: 53
+  serious-adverse-events:
+  - treatment: lebrikizumab-125mg-1x
+    events: 3
+    total: 54
+  - treatment: lebrikizumab-125mg-q4w
+    events: 2
+    total: 50
+  - treatment: lebrikizumab-250mg-1x
+    events: 0
+    total: 52
+  - treatment: placebo
+    events: 2
+    total: 53
+  withdrawals-adverse-events:
+  - treatment: lebrikizumab-125mg-1x
+    events: 1
+    total: 54
+  - treatment: lebrikizumab-125mg-q4w
+    events: 2
+    total: 50
+  - treatment: lebrikizumab-250mg-1x
+    events: 0
+    total: 52
+  - treatment: placebo
+    events: 1
+    total: 53
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1472
+    - 1473
+    - 1474
+    - 1475
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1476
+    - 1477
+    - 1478
+    - 1479
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1480
+    - 1481
+    - 1482
+    - 1483
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 501
+    - 506
+    - 511
+    - 516
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 502
+    - 507
+    - 512
+    - 517
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: unclear
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "Patients were randomized 1:1:1:1…", "A blocked randomization
+      scheme stratified by region was used with a block size of 4." Comment: sufficiently described in
+      publication and supplementary methods'
+    allocation_concealment: 'Comment: no sufficient information about allocation concealment'
+    blinding_of_participants_and_personnel: 'Quote: "To maintain blinding, a placebo arm was included,
+      and all patients were administered 2 prefilled syringes on day1. Placebo patients received…syringes
+      filled with placebo.", "Placebo was prepared with the same formulation as lebrikizumab without addition
+      of the active agent, and both formulations were identical in appearance." Comment: sufficiently
+      described in publication and supplementary methods Double blind'
+    blinding_of_outcome_assessment: Double blind
+    incomplete_outcome_data: 'Quote: "Primary and secondary efficacy analyses included all patients who
+      were randomized and received ≥1 dose of study drug and were analyzed according to the treament assigned
+      at randomization.", "...using a mixed-effects model...Missing data were implicitly imputed by the
+      model (assuming missing at random)." Comment: sufficiently described in supplementary methods Patients
+      missing an EASI score at week 12 were considered nonresponders.'
+    selective_reporting: All outcomes reported
+    other_bias: no reason to suspect other bias

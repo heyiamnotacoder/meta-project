@@ -1,0 +1,57 @@
+id: jang-korea-2000
+label: Jang Korea 2000
+pmid: '10827410'
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - treatment: inf-y-05-106-3xw
+    events: 0
+    total: 20
+  - treatment: inf-y-15-106-3xw
+    events: 0
+    total: 21
+  - treatment: placebo
+    events: 0
+    total: 10
+  withdrawals-adverse-events:
+  - treatment: inf-y-05-106-3xw
+    events: 2
+    total: 20
+  - treatment: inf-y-15-106-3xw
+    events: 1
+    total: 21
+  - treatment: placebo
+    events: 0
+    total: 10
+sources:
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 235
+    - 237
+    - 239
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 236
+    - 238
+    - 240
+rob1:
+  domains:
+    random_sequence_generation: unclear
+    allocation_concealment: unclear
+    blinding_of_participants_and_personnel: unclear
+    blinding_of_outcome_assessment: unclear
+    incomplete_outcome_data: unclear
+    selective_reporting: unclear
+    other_bias: unclear
+  support:
+    random_sequence_generation: Insufficient information available from publication or online supplements
+    allocation_concealment: Insufficient information available from publication or online supplements
+    blinding_of_participants_and_personnel: Insufficient information available from publication or online
+      supplements
+    blinding_of_outcome_assessment: Insufficient information available from publication or online supplements
+    incomplete_outcome_data: Unclear if patients dropped out, unclear if ITT was performed
+    selective_reporting: Not all outcomes, that were listed in the methods section, have been reported
+      protocol not cited
+    other_bias: No clear information on funding and conflict of interest

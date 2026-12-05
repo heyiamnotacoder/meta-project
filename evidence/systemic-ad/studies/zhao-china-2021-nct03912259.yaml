@@ -1,0 +1,106 @@
+id: zhao-china-2021-nct03912259
+label: Zhao China 2021 (NCT03912259)
+pmid: '34358343'
+registry_ids:
+- NCT03912259
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 58
+    total: 82
+  - treatment: placebo
+    events: 24
+    total: 83
+  easi-75:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 47
+    total: 82
+  - treatment: placebo
+    events: 12
+    total: 83
+  easi-90:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 33
+    total: 82
+  - treatment: placebo
+    events: 5
+    total: 83
+  iga-success:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 22
+    total: 82
+  - treatment: placebo
+    events: 4
+    total: 83
+  serious-adverse-events:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 1
+    total: 82
+  - treatment: placebo
+    events: 4
+    total: 83
+  withdrawals-adverse-events:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 4
+    total: 82
+  - treatment: placebo
+    events: 2
+    total: 83
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1624
+    - 1625
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1626
+    - 1627
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1628
+    - 1629
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1630
+    - 1631
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 744
+    - 745
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 746
+    - 747
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: '"Patients will be randomized to a treatment group according to a central
+      randomization scheme provided by an IRT to the designated site personnel or clinical staff members."'
+    allocation_concealment: '"Patients will be randomized to a treatment group according to a central
+      randomization scheme provided by an IRT to the designated site personnel or clinical staff members."'
+    blinding_of_participants_and_personnel: 'From protocol: "To protect the blind, each treatment kit
+      of 2 mL (dupilumab/placebo) glass prefilled syringes will be prepared such that the IMPs are identical
+      and indistinguishable, and will be labeled with a treatment kit number." "In accordance with the
+      double-blind design, study patients, Investigators, and study site personnel will remain blinded
+      to study treatment..."'
+    blinding_of_outcome_assessment: 'From protocol: "To protect the blind, each treatment kit of 2 mL
+      (dupilumab/placebo) glass prefilled syringes will be prepared such that the IMPs are identical and
+      indistinguishable, and will be labeled with a treatment kit number." "In accordance with the double-blind
+      design, study patients, Investigators, and study site personnel will remain blinded to study treatment..."'
+    incomplete_outcome_data: Low drop-outs; ITT analysis
+    selective_reporting: All outcomes reported
+    other_bias: No reason to suspect other bias

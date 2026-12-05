@@ -21,8 +21,9 @@ It may list Outcomes it reports without usable data, each with one sentence for 
     not_extractable: {<outcome>: <why>}     reported, but no numbers could be extracted
     unusable_design: {<outcome>: <why>}     e.g. a crossover trial without paired data
 
-It may also record its `design`, where each Outcome's numbers came from (`sources`) and
-RoB 2 per Outcome (`rob2`).
+It may also record its `design`, where each Outcome's numbers came from (`sources`),
+RoB 2 per Outcome (`rob2`) and, for a Seed that used the original tool, the study's RoB 1
+judgement (`rob1`).
 """
 
 import json
@@ -40,6 +41,8 @@ from meta_project.evidence._types import (
     EFFECT_MEASURES,
     PURPOSES,
     REPUBLISH,
+    ROB1_DOMAINS,
+    ROB1_LEVELS,
     ROB2_DOMAINS,
     ROB2_LEVELS,
     SOURCE_KINDS,
@@ -71,6 +74,8 @@ from meta_project.evidence._types import (
     ReportedWithoutData,
     ReproducedEstimate,
     Republish,
+    RoB1Judgement,
+    RoB1Level,
     RoB2Judgement,
     RoB2Level,
     SearchStrategy,
@@ -483,6 +488,7 @@ def _parse_study(
         else cast(StudyDesign, _one_of(design, STUDY_DESIGNS, "design")),
         sources=sources,
         rob2=rob2,
+        rob1=None if data.get("rob1") is None else _parse_rob1(data["rob1"]),
         doi=_optional(data.get("doi")),
         extraction=None if provenance is None else _parse_provenance(provenance),
     )
@@ -575,6 +581,22 @@ def _parse_rob2(data: dict[str, Any]) -> RoB2Judgement:
     )
 
 
+def _parse_rob1(data: dict[str, Any]) -> RoB1Judgement:
+    domains = {
+        _one_of(d, ROB1_DOMAINS, "rob1 domain"): cast(
+            RoB1Level, _one_of(v, ROB1_LEVELS, f"rob1.{d}")
+        )
+        for d, v in (data.get("domains") or {}).items()
+    }
+    support = {
+        str(d): _support(text, f"rob1.support.{d}")
+        for d, text in (data.get("support") or {}).items()
+    }
+    if unjudged := sorted(set(support) - set(domains)):
+        raise EvidenceError(f"rob1 support for domains without a judgement: {unjudged}")
+    return RoB1Judgement(domains=domains, support=support)
+
+
 def _support(text: object, field: str) -> str:
     if not isinstance(text, str) or not text.strip():
         raise EvidenceError(f"{field} must be a sentence for the reader")
@@ -644,6 +666,10 @@ def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
             | ({"overall_support": j.overall_support} if j.overall_support else {})
             for o, j in study.rob2.items()
         }
+    if study.rob1 is not None:
+        data["rob1"] = {"domains": dict(study.rob1.domains)} | (
+            {"support": dict(study.rob1.support)} if study.rob1.support else {}
+        )
     if (provenance := study.extraction) is not None:
         data["extraction"] = {
             "record": provenance.record,

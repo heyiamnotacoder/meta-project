@@ -1,0 +1,36 @@
+id: sowden-uk-1991
+label: Sowden UK 1991
+pmid: '1677063'
+design: crossover
+outcomes:
+  withdrawals-adverse-events:
+  - treatment: cyclosporine-5mg-od
+    events: 0
+    total: 17
+  - treatment: placebo
+    events: 0
+    total: 16
+sources:
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 569
+    - 570
+rob1:
+  domains:
+    random_sequence_generation: unclear
+    allocation_concealment: unclear
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: high
+    selective_reporting: unclear
+    other_bias: low
+  support:
+    random_sequence_generation: Insufficient information available from publication or online supplements
+    allocation_concealment: Insufficient information
+    blinding_of_participants_and_personnel: 'Quote: "...identical-looking placebo...",'
+    blinding_of_outcome_assessment: During the course of the study, the clinical investigators, research
+      nurses and patients were unaware of the specific drugs which the patients were taking.
+    incomplete_outcome_data: 25% of patients in the placebo group were crossed over prematurely and excluded
+    selective_reporting: protocol not cited
+    other_bias: No reason to suspect other bias

@@ -1,0 +1,73 @@
+id: nct03568162-2
+label: NCT03568162 - 2
+registry_ids:
+- NCT03568162
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: isb830-600mg-q2w
+    events: 33
+    total: 75
+  - treatment: placebo
+    events: 25
+    total: 74
+  easi-75:
+  - treatment: isb830-600mg-q2w
+    events: 19
+    total: 75
+  - treatment: placebo
+    events: 14
+    total: 74
+  iga-success:
+  - treatment: isb830-600mg-q2w
+    events: 9
+    total: 75
+  - treatment: placebo
+    events: 4
+    total: 74
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1078
+    - 1079
+    note: 'events rounded as the Seed''s code does: 25.012 -> 25'
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1066
+    - 1067
+    note: 'events rounded as the Seed''s code does: 18.975 -> 19, 13.986 -> 14'
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1072
+    - 1073
+    note: 'events rounded as the Seed''s code does: 3.996 -> 4'
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: unclear
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: '"Randomized subjects will be stratified by the IVRS/IWRS based on disease
+      severity, geographic region, and subjects consenting to rich PK sampling (Yes/No) to ensure balance
+      of treatment groups within each stratum."'
+    allocation_concealment: Interactive voice response system/interactive web response system
+    blinding_of_participants_and_personnel: '"Since ISB 830 and placebo are not indistinguishable, the
+      study drug will be handled/prepared by a designated unblinded study drug administrator (eg, unblinded
+      pharmacist or designee) at the site and will be administered by a designated unblinded study team
+      member who will not be involved in the management of study subjects."'
+    blinding_of_outcome_assessment: '"Since ISB 830 and placebo are not indistinguishable, the study drug
+      will be handled/prepared by a designated unblinded study drug administrator (eg, unblinded pharmacist
+      or designee) at the site and will be administered by a designated unblinded study team member who
+      will not be involved in the management of study subjects."'
+    incomplete_outcome_data: 'Substantial dropouts for some outcomes. Protocol: In section, "Missing primary
+      and Secondary Endpoints", "To test the robustness of Mixed-effect Model for Repeated Measures (MMRM)
+      model for the primary endpoint, sensitivity analyses using tipping point approach will be conducted."'
+    selective_reporting: Prespecific outcomes reported
+    other_bias: No reason to suspect other bias

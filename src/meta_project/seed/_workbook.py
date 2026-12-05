@@ -21,13 +21,17 @@ class Row:
         return "" if value is None else " ".join(str(value).split())
 
 
-def read_rows(path: Path) -> Iterator[Row]:
-    """Every row below the header of the first sheet."""
+def read_rows(path: Path, sheet: str | None = None, header_row: int = 1) -> Iterator[Row]:
+    """Every row below the header of `sheet` (the first sheet by default). Rows above the
+    header, such as a citation line, are skipped."""
     workbook = load_workbook(path, read_only=True, data_only=True)
     try:
-        rows = workbook.worksheets[0].iter_rows(values_only=True)
+        worksheet = workbook.worksheets[0] if sheet is None else workbook[sheet]
+        rows = worksheet.iter_rows(values_only=True)
+        for _ in range(header_row - 1):
+            next(rows)
         header = [str(c).strip() if c is not None else "" for c in next(rows)]
-        for number, values in enumerate(rows, start=2):
+        for number, values in enumerate(rows, start=header_row + 1):
             cells = {
                 name: _cell(value) for name, value in zip(header, values, strict=False) if name
             }
@@ -40,3 +44,15 @@ def _cell(value: object) -> Cell:
     if value is None or isinstance(value, str | int | float):
         return value
     return str(value)
+
+
+def read_values(path: Path, sheet: str, first_row: int) -> Iterator[tuple[int, tuple[Cell, ...]]]:
+    """Every row of `sheet` from `first_row` on, by position, with its spreadsheet number:
+    for sheets whose header repeats column names."""
+    workbook = load_workbook(path, read_only=True, data_only=True)
+    try:
+        rows = workbook[sheet].iter_rows(min_row=first_row, values_only=True)
+        for number, values in enumerate(rows, start=first_row):
+            yield number, tuple(_cell(v) for v in values)
+    finally:
+        workbook.close()

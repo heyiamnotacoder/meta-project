@@ -1,0 +1,134 @@
+id: simpson-usa-2016-solo2
+label: Simpson USA 2016 SOLO2
+pmid: '27690741'
+registry_ids:
+- NCT02277769
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 146
+    total: 239
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 152
+    total: 233
+  - treatment: placebo
+    events: 52
+    total: 236
+  easi-75:
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 115
+    total: 239
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 103
+    total: 233
+  - treatment: placebo
+    events: 28
+    total: 236
+  easi-90:
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 73
+    total: 239
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 70
+    total: 233
+  - treatment: placebo
+    events: 17
+    total: 236
+  iga-success:
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 87
+    total: 239
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 84
+    total: 233
+  - treatment: placebo
+    events: 20
+    total: 236
+  serious-adverse-events:
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 8
+    total: 237
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 4
+    total: 236
+  - treatment: placebo
+    events: 13
+    total: 234
+  withdrawals-adverse-events:
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 3
+    total: 237
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 2
+    total: 236
+  - treatment: placebo
+    events: 5
+    total: 234
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1454
+    - 1455
+    - 1456
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1457
+    - 1458
+    - 1459
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1460
+    - 1461
+    - 1462
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1463
+    - 1464
+    - 1465
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 481
+    - 482
+    - 483
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 484
+    - 485
+    - 486
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "Randomization was conducted by means of a central interactive
+      voiceresponse system and was stratified according to disease severity (IGA score, 3 vs. 4) and region."
+      Comment: sufficiently described in publication'
+    allocation_concealment: 'Quote: "Randomization was conducted by means of a central interactive voiceresponse
+      system and was stratified according to disease severity (IGA score, 3 vs. 4) and region." Comment:
+      sufficiently described in publication'
+    blinding_of_participants_and_personnel: 'Quote: "Masking: Triple (Participant, Investigator, outcomes
+      Assessor)","Blinded, coded kits containing dupilumab or placebo were used to mask the assigned treatment."
+      Comment: sufficiently described in trial register'
+    blinding_of_outcome_assessment: 'Quote: "Masking: Triple (Participant, Investigator, outcomes Assessor)"
+      Comment: sufficiently described in trial register Blinded, coded kits containing dupilumab or placebo
+      were used to mask the assigned treatment'
+    incomplete_outcome_data: 'Quote: "…missing values were imputed by means of the last-observation-carried-forward
+      method.", "We performed three prespecified sensitivity analyses…with various methods to handle missing
+      data." Comment: sufficiently described in publication For continuous end points, we treated data
+      that were collected after the use of rescue medication as missing, and subsequently we performed
+      multiple imputation of missing data using the Markov-chain Monte Carlo algorithm and a regression
+      model to generate multiple complete data sets at each time point.'
+    selective_reporting: all outcomes reported
+    other_bias: no reason to suspect other bias

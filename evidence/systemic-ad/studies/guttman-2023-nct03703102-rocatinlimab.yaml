@@ -1,0 +1,130 @@
+id: guttman-2023-nct03703102-rocatinlimab
+label: Guttman 2023 NCT03703102 Rocatinlimab
+pmid: '36509097'
+registry_ids:
+- NCT03703102
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: rocatinlimab-150mg-q4w
+    events: 30
+    total: 52
+  - treatment: rocatinlimab-600mg-q4w
+    events: 31
+    total: 52
+  - treatment: rocatinlimab-300mg-q2w
+    events: 36
+    total: 52
+  - treatment: rocatinlimab-600mg-q2w
+    events: 35
+    total: 54
+  - treatment: placebo
+    events: 17
+    total: 57
+  easi-75:
+  - treatment: rocatinlimab-150mg-q4w
+    events: 23
+    total: 52
+  - treatment: rocatinlimab-600mg-q4w
+    events: 21
+    total: 52
+  - treatment: rocatinlimab-300mg-q2w
+    events: 28
+    total: 52
+  - treatment: rocatinlimab-600mg-q2w
+    events: 21
+    total: 54
+  - treatment: placebo
+    events: 6
+    total: 57
+  easi-90:
+  - treatment: rocatinlimab-150mg-q4w
+    events: 10
+    total: 52
+  - treatment: rocatinlimab-600mg-q4w
+    events: 6
+    total: 52
+  - treatment: rocatinlimab-300mg-q2w
+    events: 19
+    total: 52
+  - treatment: rocatinlimab-600mg-q2w
+    events: 10
+    total: 54
+  - treatment: placebo
+    events: 2
+    total: 57
+  iga-success:
+  - treatment: rocatinlimab-150mg-q4w
+    events: 10
+    total: 52
+  - treatment: rocatinlimab-600mg-q4w
+    events: 8
+    total: 52
+  - treatment: rocatinlimab-300mg-q2w
+    events: 16
+    total: 52
+  - treatment: rocatinlimab-600mg-q2w
+    events: 10
+    total: 54
+  - treatment: placebo
+    events: 1
+    total: 57
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1097
+    - 1098
+    - 1099
+    - 1100
+    - 1101
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1102
+    - 1103
+    - 1104
+    - 1105
+    - 1106
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1107
+    - 1108
+    - 1109
+    - 1110
+    - 1111
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1112
+    - 1113
+    - 1114
+    - 1115
+    - 1116
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: '"...in a 1:1:1:1:1 ratio by the IWRS according to a dynamic allocation
+      procedure."'
+    allocation_concealment: Randomization will be performed through the IWRS in the order of enrollment.
+    blinding_of_participants_and_personnel: '"The study will be blinded to all study personnel/consultants,
+      investigative site personnel, and study subjects."'
+    blinding_of_outcome_assessment: '"The study will be blinded to all study personnel/consultants, investigative
+      site personnel, and study subjects."'
+    incomplete_outcome_data: Dropout low other than for placebo; "Any missing data of the primary endpoint
+      and other continuous endpoints at Week 16 will be imputed by the LOCF method. For dropout subjects
+      (including subjects who receive rescue treatment), data at the last assessment point will be defined
+      as data obtained prior to dropout or receiving rescue treatment, while Week 16 data will be used
+      for all other subjects. Subjects with any missing data of categorical endpoints at Week 16 will
+      be counted as non-responder. Sensitivity analysis such as complete case analysis and multiple imputation
+      will be performed to assess the robustness of primary endpoint analysis results"
+    selective_reporting: Prespecific outcomes reported
+    other_bias: No reason to suspect other bias

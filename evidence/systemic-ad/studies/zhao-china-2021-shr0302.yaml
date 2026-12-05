@@ -1,0 +1,128 @@
+id: zhao-china-2021-shr0302
+label: Zhao China 2021 (SHR0302)
+pmid: '34374027'
+registry_ids:
+- NCT04162899
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: shr0302-4mg-od
+    events: 24
+    total: 35
+  - treatment: shr0302-8mg-od
+    events: 29
+    total: 35
+  - treatment: placebo
+    events: 15
+    total: 35
+  easi-75:
+  - treatment: shr0302-4mg-od
+    events: 18
+    total: 35
+  - treatment: shr0302-8mg-od
+    events: 26
+    total: 35
+  - treatment: placebo
+    events: 8
+    total: 35
+  easi-90:
+  - treatment: shr0302-4mg-od
+    events: 11
+    total: 35
+  - treatment: shr0302-8mg-od
+    events: 16
+    total: 35
+  - treatment: placebo
+    events: 3
+    total: 35
+  iga-success:
+  - treatment: shr0302-4mg-od
+    events: 9
+    total: 35
+  - treatment: shr0302-8mg-od
+    events: 19
+    total: 35
+  - treatment: placebo
+    events: 2
+    total: 35
+  serious-adverse-events:
+  - treatment: shr0302-4mg-od
+    events: 2
+    total: 35
+  - treatment: shr0302-8mg-od
+    events: 1
+    total: 35
+  - treatment: placebo
+    events: 0
+    total: 35
+  withdrawals-adverse-events:
+  - treatment: shr0302-4mg-od
+    events: 3
+    total: 35
+  - treatment: shr0302-8mg-od
+    events: 1
+    total: 35
+  - treatment: placebo
+    events: 1
+    total: 35
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 916
+    - 917
+    - 918
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 919
+    - 920
+    - 921
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 922
+    - 923
+    - 924
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 925
+    - 926
+    - 927
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 928
+    - 929
+    - 930
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 931
+    - 932
+    - 933
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: unclear
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: '"Patients were randomly assigned to receive SHR0302 4 mg once daily,
+      SHR0302 8 mg once daily, or placebo in a ratio of 1:1:1 using a computer-generated randomization
+      table."'
+    allocation_concealment: '"Double-blind methodology was adopted for study drugs taken during the 12-week
+      treatment period, ensuring that patients, investigators, and sponsors were blinded to study treatment."'
+    blinding_of_participants_and_personnel: '"Double-blind methodology was adopted for study drugs taken
+      during the 12-week treatment period, ensuring that patients, investigators, and sponsors were blinded
+      to study treatment."'
+    blinding_of_outcome_assessment: '"Double-blind methodology was adopted for study drugs taken during
+      the 12-week treatment period, ensuring that patients, investigators, and sponsors were blinded to
+      study treatment."'
+    incomplete_outcome_data: Differential dropouts; more in placebo arm. Uses ITT analysis.
+    selective_reporting: Prescpecified outcomes reported
+    other_bias: No reason to suspect other bias

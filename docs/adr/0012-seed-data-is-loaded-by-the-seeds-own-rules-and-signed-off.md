@@ -14,6 +14,12 @@ The Seed Reproduction is a record in the evidence store (`seed-reproduction.yaml
 
 Where the Seed's choices could only be inferred, the loader follows the Seed's own files over a tidier rule. For example, the Seed dropped "LEO29102 0.10%" from NCT01037881 (its pairs file shows two arms), so node names are matched exactly and not normalised, even though normalising would look more correct.
 
+## The systemic Seed (Drucker 2024, #10)
+
+The systemic Seed published its whole analysis code (`gemtc`, in `seed-sources/drucker-living-nma/eczematherapies-website/`), so its loader follows that code instead of inferring rules: the adult networks up to 16 weeks the article reports, whole populations only, the preferred scale per arm by the `OutcomeCodes` priorities, and counts rounded as R's `round` does. The check is stronger too: `tests/fixtures/drucker/seed-data.R` runs the Seed's own data preparation on the workbook, and the loaded arms must equal what it produces for every binary Outcome.
+
+The Seed judged bias with the original Cochrane tool, once per study. Those judgements are kept as they are (`rob1` in the study file, the seven RoB 1 domains with the Seed's support text), not translated into RoB 2, which asks different questions per result. How they feed the certainty rules is decided with the Seed Reproduction (#10, part 2).
+
 ## Considered Options
 
 - **Extract the Seed's trials afresh with our own pipeline**: the daily update's rules from day one, but the result would not reproduce the Seed, and the reproduction is what shows our engine and data are right.

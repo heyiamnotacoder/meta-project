@@ -1,0 +1,139 @@
+id: ruzicka-germany-2017
+label: Ruzicka Germany 2017
+pmid: '28249150'
+registry_ids:
+- NCT01986933
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: nemolizumab-01mg-q4w
+    events: 20
+    total: 45
+  - treatment: nemolizumab-05mg-q4w
+    events: 24
+    total: 46
+  - treatment: nemolizumab-2mg-q4w
+    events: 21
+    total: 46
+  - treatment: placebo
+    events: 16
+    total: 43
+  easi-75:
+  - treatment: nemolizumab-01mg-q4w
+    events: 15
+    total: 45
+  - treatment: nemolizumab-05mg-q4w
+    events: 17
+    total: 46
+  - treatment: nemolizumab-2mg-q4w
+    events: 10
+    total: 46
+  - treatment: placebo
+    events: 8
+    total: 43
+  iga-success:
+  - treatment: nemolizumab-01mg-q4w
+    events: 5
+    total: 33
+  - treatment: nemolizumab-05mg-q4w
+    events: 13
+    total: 35
+  - treatment: nemolizumab-2mg-q4w
+    events: 8
+    total: 32
+  - treatment: placebo
+    events: 3
+    total: 26
+  serious-adverse-events:
+  - treatment: nemolizumab-01mg-q4w
+    events: 1
+    total: 53
+  - treatment: nemolizumab-05mg-q4w
+    events: 0
+    total: 54
+  - treatment: nemolizumab-2mg-q4w
+    events: 3
+    total: 52
+  - treatment: nemolizumab-2mg-q8w
+    events: 2
+    total: 52
+  - treatment: placebo
+    events: 1
+    total: 53
+  withdrawals-adverse-events:
+  - treatment: nemolizumab-01mg-q4w
+    events: 5
+    total: 53
+  - treatment: nemolizumab-05mg-q4w
+    events: 3
+    total: 54
+  - treatment: nemolizumab-2mg-q4w
+    events: 4
+    total: 52
+  - treatment: nemolizumab-2mg-q8w
+    events: 3
+    total: 52
+  - treatment: placebo
+    events: 1
+    total: 53
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1347
+    - 1348
+    - 1349
+    - 1350
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1351
+    - 1352
+    - 1353
+    - 1354
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1355
+    - 1356
+    - 1357
+    - 1358
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 321
+    - 325
+    - 329
+    - 331
+    - 335
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 322
+    - 326
+    - 330
+    - 332
+    - 336
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: high
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "Patients underwent randomization with the use of a centralized
+      interactive voice or online response system…in a 1:1:1:1:1 ratio, with treatment assignments stratified
+      according to geographic region." Comment: sufficiently described in publication'
+    allocation_concealment: 'Quote: "Patients underwent randomization with the use of a centralized interactive
+      voice or online response system…in a 1:1:1:1:1 ratio, with treatment assignments stratified according
+      to geographic region." Comment: sufficiently described in publication'
+    blinding_of_participants_and_personnel: Double blind
+    blinding_of_outcome_assessment: 'Quote: "The primary efficacy end point was the percentage improvement
+      between baseline and week 12 in the score on the pruritus visual-analogue scale,25 which was recorded
+      daily by patients who used an electronic reporting tool in a double-blind man- ner."'
+    incomplete_outcome_data: Per-protocol population used in analysis of outcomes
+    selective_reporting: all outcomes reported
+    other_bias: no reason to suspect other bias

@@ -1,0 +1,91 @@
+id: guttman-yassky-usa-2019-gbr-830
+label: Guttman-Yassky USA 2019 GBR 830
+pmid: '30738171'
+registry_ids:
+- NCT02683928
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: gbr-830
+    events: 20
+    total: 26
+  - treatment: placebo
+    events: 3
+    total: 8
+  easi-75:
+  - treatment: gbr-830
+    events: 11
+    total: 26
+  - treatment: placebo
+    events: 2
+    total: 8
+  iga-success:
+  - treatment: gbr-830
+    events: 6
+    total: 26
+  - treatment: placebo
+    events: 1
+    total: 8
+  serious-adverse-events:
+  - treatment: gbr-830
+    events: 1
+    total: 46
+  - treatment: placebo
+    events: 1
+    total: 16
+  withdrawals-adverse-events:
+  - treatment: gbr-830
+    events: 2
+    total: 46
+  - treatment: placebo
+    events: 1
+    total: 16
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1277
+    - 1278
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1279
+    - 1280
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1281
+    - 1282
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 179
+    - 183
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 180
+    - 184
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: high
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: " Eligible subjects were randomized 3:1 to receive intravenous
+      GBR 830 (10 mg/kg) or corresponding placebo by using a computer-generated scheme reviewed and approved
+      by an independent statistician." Comment: sufficiently described in publication'
+    allocation_concealment: 'Quote: " Eligible subjects were randomized 3:1 to receive intravenous GBR
+      830 (10 mg/kg) or corresponding placebo by using a computer-generated scheme reviewed and approved
+      by an independent statistician." Comment: sufficiently described in publication'
+    blinding_of_participants_and_personnel: 'Quote: " Subjects received 2 intravenous infusions of GBR
+      830 or placebo on days 1 and 29..." Comment: double-blind Study drugs were identical in appearance'
+    blinding_of_outcome_assessment: 'Comment: Quadruple masking (Participant, Care provider, Investigator,
+      Outcomes Assessor) described in trial registration Double blind'
+    incomplete_outcome_data: Intention to treat. mixed-models repeated measures approach
+    selective_reporting: DLQI not reported
+    other_bias: no reason to suspect other bias

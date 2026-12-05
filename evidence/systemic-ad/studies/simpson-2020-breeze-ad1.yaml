@@ -1,0 +1,152 @@
+id: simpson-2020-breeze-ad1
+label: Simpson 2020 BREEZE-AD1
+pmid: '31995838'
+registry_ids:
+- NCT03334396
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: baricitinib-1mg-od
+    events: 33
+    total: 127
+  - treatment: baricitinib-2mg-od
+    events: 37
+    total: 123
+  - treatment: baricitinib-4mg-od
+    events: 52
+    total: 125
+  - treatment: placebo
+    events: 38
+    total: 249
+  easi-75:
+  - treatment: baricitinib-1mg-od
+    events: 22
+    total: 127
+  - treatment: baricitinib-2mg-od
+    events: 23
+    total: 123
+  - treatment: baricitinib-4mg-od
+    events: 31
+    total: 125
+  - treatment: placebo
+    events: 12
+    total: 249
+  easi-90:
+  - treatment: baricitinib-1mg-od
+    events: 11
+    total: 127
+  - treatment: baricitinib-2mg-od
+    events: 13
+    total: 123
+  - treatment: baricitinib-4mg-od
+    events: 20
+    total: 125
+  - treatment: placebo
+    events: 12
+    total: 249
+  iga-success:
+  - treatment: baricitinib-1mg-od
+    events: 15
+    total: 127
+  - treatment: baricitinib-2mg-od
+    events: 14
+    total: 123
+  - treatment: baricitinib-4mg-od
+    events: 21
+    total: 125
+  - treatment: placebo
+    events: 12
+    total: 249
+  serious-adverse-events:
+  - treatment: baricitinib-1mg-od
+    events: 1
+    total: 127
+  - treatment: baricitinib-2mg-od
+    events: 0
+    total: 123
+  - treatment: baricitinib-4mg-od
+    events: 2
+    total: 125
+  - treatment: placebo
+    events: 6
+    total: 249
+  withdrawals-adverse-events:
+  - treatment: baricitinib-1mg-od
+    events: 2
+    total: 127
+  - treatment: baricitinib-2mg-od
+    events: 1
+    total: 123
+  - treatment: baricitinib-4mg-od
+    events: 1
+    total: 125
+  - treatment: placebo
+    events: 4
+    total: 249
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1410
+    - 1411
+    - 1412
+    - 1413
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1414
+    - 1415
+    - 1416
+    - 1417
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1418
+    - 1419
+    - 1420
+    - 1421
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1422
+    - 1423
+    - 1424
+    - 1425
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 407
+    - 413
+    - 419
+    - 425
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 408
+    - 414
+    - 420
+    - 426
+rob1:
+  domains:
+    random_sequence_generation: unclear
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: unclear
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: No details given
+    allocation_concealment: '"Treatment allocation was blinded to patients and investigators. At each
+      visit, double-blind investigational products, including identical matching placebo tablets, were
+      assigned by an interactive web response system."'
+    blinding_of_participants_and_personnel: '"Treatment allocation was blinded to patients and investigators.
+      At each visit, double-blind investigational products, including identical matching placebo tablets,
+      were assigned by an interactive web response system."'
+    blinding_of_outcome_assessment: Treatment allocation was blinded to patients and investigators. At
+      each visit, double-blind investigational products, including identical matching placebo tablets,
+      were assigned by an interactive web response system.
+    incomplete_outcome_data: Significant missing data at week 16 in clinicaltrials.gov and discrepant
+      from reporting in the paper.
+    selective_reporting: Prespecified outcomes reported
+    other_bias: No reason to suspect other bias

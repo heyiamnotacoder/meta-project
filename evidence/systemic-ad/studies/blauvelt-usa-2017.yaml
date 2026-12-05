@@ -1,0 +1,105 @@
+id: blauvelt-usa-2017
+label: Blauvelt USA 2017
+pmid: '28478972'
+registry_ids:
+- NCT02260986
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 85
+    total: 106
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 249
+    total: 319
+  - treatment: placebo
+    events: 118
+    total: 315
+  easi-75:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 73
+    total: 106
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 204
+    total: 319
+  - treatment: placebo
+    events: 73
+    total: 315
+  easi-90:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 42
+    total: 106
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 138
+    total: 319
+  - treatment: placebo
+    events: 35
+    total: 315
+  iga-success:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 41
+    total: 106
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 125
+    total: 319
+  - treatment: placebo
+    events: 39
+    total: 315
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1192
+    - 1193
+    - 1194
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1198
+    - 1199
+    - 1200
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1204
+    - 1205
+    - 1206
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1210
+    - 1211
+    - 1212
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "Patients were randomly assigned (3:1:3)…using a central randomisation
+      scheme provided by an interactive voice/web response system…" Comment: sufficiently described in
+      publication'
+    allocation_concealment: 'Quote: "Patients were randomly assigned (3:1:3)…using a central randomisation
+      scheme provided by an interactive voice/web response system…", The study remained blinded to all
+      individuals (including patients, investigators, and study personnel) until the time of prespecified
+      unblinding, except for the statistician who provided the randomisation sequence..." Comment: sufficiently
+      described in publication'
+    blinding_of_participants_and_personnel: 'Quote: Patients given dupilumab q2w received matching placebo
+      in the weeks when dupilumab was not given. Blinded study drug kits with a medication numbering system
+      was used. Placebo was provided in identical syringes. The study remained blinded to all individuals
+      (including patients, investigators, and study personnel) until the time of prespecified unblinding...
+      Comment: sufficiently described in publication'
+    blinding_of_outcome_assessment: 'Quote: "The study remained blinded to all individuals (including
+      patients, investigators, and study personnel) until the time of prespecified unblinding, except
+      for the statistician who provided the randomisation sequence..." Comment: sufficiently described
+      in publication Blinded study drug kits with a medication numbering system were used'
+    incomplete_outcome_data: Efficacy analyses for week 52 and timecourse over each study visit were done
+      in the subset of full analysis set patients (FAS-52) who were randomised by April 27, 2015, and
+      would have completed the week 52 visit by April 27, 2016 (cutoff date for data submission to the
+      US FDA).
+    selective_reporting: all outcomes reported
+    other_bias: no reason to suspect other bias

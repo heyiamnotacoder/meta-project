@@ -1,0 +1,115 @@
+id: saeki-japan-2017
+label: Saeki Japan 2017
+pmid: '28338223'
+registry_ids:
+- NCT01945086
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: placebo
+    events: 11
+    total: 27
+  - treatment: ustekinumab-45mg-2x
+    events: 9
+    total: 24
+  - treatment: ustekinumab-90mg-2x
+    events: 10
+    total: 28
+  easi-75:
+  - treatment: placebo
+    events: 4
+    total: 27
+  - treatment: ustekinumab-45mg-2x
+    events: 2
+    total: 24
+  - treatment: ustekinumab-90mg-2x
+    events: 5
+    total: 28
+  iga-success:
+  - treatment: placebo
+    events: 7
+    total: 27
+  - treatment: ustekinumab-45mg-2x
+    events: 7
+    total: 24
+  - treatment: ustekinumab-90mg-2x
+    events: 7
+    total: 28
+  serious-adverse-events:
+  - treatment: ustekinumab-45mg-2x
+    events: 0
+    total: 24
+  - treatment: ustekinumab-90mg-2x
+    events: 0
+    total: 28
+  - treatment: placebo
+    events: 0
+    total: 27
+  withdrawals-adverse-events:
+  - treatment: ustekinumab-45mg-2x
+    events: 1
+    total: 24
+  - treatment: ustekinumab-90mg-2x
+    events: 0
+    total: 28
+  - treatment: placebo
+    events: 0
+    total: 27
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1359
+    - 1360
+    - 1361
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1362
+    - 1363
+    - 1364
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1365
+    - 1366
+    - 1367
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 345
+    - 351
+    - 353
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 346
+    - 352
+    - 354
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "Eligible patients were randomized (1:1:1) to receive ustekinumab…or
+      placebo subcutaneously…The study randomization, based on a computer-generated randomization schedule,
+      was balanced using permuted blocks." Comment: sufficiently described in publication'
+    allocation_concealment: 'Quote: "Eligible patients were randomized (1:1:1) to receive ustekinumab…or
+      placebo subcutaneously…The study randomization, based on a computer-generated randomization schedule,
+      was balanced using permuted blocks." Comment: sufficiently described in publication'
+    blinding_of_participants_and_personnel: 'Quote: "All patients, investigators and the study sponsor
+      were blinded to treatment allocation and the blinding was maintained until all patients completed
+      the study and the database was locked." Comment: sufficiently described in publication'
+    blinding_of_outcome_assessment: 'Quote: "All patients, investigators and the study sponsor were blinded
+      to treatment allocation and the blinding was maintained until all patients completed the study and
+      the database was locked." Comment: sufficiently described in publication'
+    incomplete_outcome_data: 'Quote: "Missing data were imputed using last observation carried forward.
+      The full analysis set (for efficacy analyses) was based on all randomized patients who received
+      at least one administration of the study treatment…" Comment: sufficiently described in publication'
+    selective_reporting: all outcomes reported
+    other_bias: no reason to suspect other bias

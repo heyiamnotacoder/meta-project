@@ -1,0 +1,98 @@
+id: nct04587453-ecztra-8
+label: NCT04587453 (ECZTRA 8)
+registry_ids:
+- NCT04587453
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 45
+    total: 53
+  - treatment: placebo
+    events: 42
+    total: 53
+  easi-75:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 38
+    total: 53
+  - treatment: placebo
+    events: 30
+    total: 53
+  easi-90:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 24
+    total: 53
+  - treatment: placebo
+    events: 16
+    total: 53
+  iga-success:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 17
+    total: 53
+  - treatment: placebo
+    events: 14
+    total: 53
+  serious-adverse-events:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 0
+    total: 53
+  - treatment: placebo
+    events: 0
+    total: 53
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1671
+    - 1672
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1665
+    - 1666
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1669
+    - 1670
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1663
+    - 1664
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1679
+    - 1680
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Protocol: "The treatment assignment will be pre-planned according to
+      a computer-generated randomisation schedule in a 1:1 ratio stratified by baseline disease severity...The
+      IRT will be used to control randomisation and stratification factor,"'
+    allocation_concealment: 'Protocol: "The treatment assignment will be pre-planned according to a computer-generated
+      randomisation schedule in a 1:1 ratio stratified by baseline disease severity...The IRT will be
+      used to control randomisation and stratification factor,"'
+    blinding_of_participants_and_personnel: 'Protocol: "Since tralokinumab and placebo are visually distinct
+      from each other and not matched for viscosity, the IMP will be handled and administered by a qualified,
+      unblinded HCP (trained site staff) at the trial site who will neither be involved in the management
+      of the trial subjects nor perform any of the trial assessments. The packaging and labelling of the
+      IMPs will contain no evidence of their identity...The subjects, investigators involved in the treatment
+      or clinical evaluation, and LEO Pharma staff involved in monitoring of the trial subjects will not
+      be aware of the treatment received."'
+    blinding_of_outcome_assessment: The packaging and labelling of the IMPs will contain no evidence of
+      their identity. The IMP is packed in identical boxes, with non-sequential kit numbers to ensure
+      that unblinding does not occur during shipment and handling of the IMP.The subjects, investigators
+      involved in the treatment or clinical evaluation, and LEO Pharma staff involved in monitoring of
+      the trial subjects will not be aware of the treatment received
+    incomplete_outcome_data: Low dropout; similar between arms
+    selective_reporting: Prespecific outcomes reported
+    other_bias: No reason to suspect other bias

@@ -1,0 +1,113 @@
+id: reich-germany-2021-ad-up
+label: Reich Germany 2021 (AD Up)
+pmid: '34023009'
+registry_ids:
+- NCT03568318
+design: parallel
+outcomes:
+  easi-75:
+  - treatment: upadacitinib-15mg-od
+    events: 194
+    total: 300
+  - treatment: upadacitinib-30mg-od
+    events: 229
+    total: 297
+  - treatment: placebo
+    events: 80
+    total: 304
+  easi-90:
+  - treatment: upadacitinib-15mg-od
+    events: 128
+    total: 300
+  - treatment: upadacitinib-30mg-od
+    events: 187
+    total: 297
+  - treatment: placebo
+    events: 40
+    total: 304
+  iga-success:
+  - treatment: upadacitinib-15mg-od
+    events: 119
+    total: 300
+  - treatment: upadacitinib-30mg-od
+    events: 174
+    total: 297
+  - treatment: placebo
+    events: 33
+    total: 304
+  serious-adverse-events:
+  - treatment: placebo
+    events: 9
+    total: 303
+  - treatment: upadacitinib-15mg-od
+    events: 7
+    total: 300
+  - treatment: upadacitinib-30mg-od
+    events: 4
+    total: 297
+  withdrawals-adverse-events:
+  - treatment: placebo
+    events: 7
+    total: 303
+  - treatment: upadacitinib-15mg-od
+    events: 4
+    total: 300
+  - treatment: upadacitinib-30mg-od
+    events: 4
+    total: 297
+sources:
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1650
+    - 1651
+    - 1652
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1653
+    - 1654
+    - 1655
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1656
+    - 1657
+    - 1658
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 810
+    - 814
+    - 815
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 811
+    - 812
+    - 813
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: unclear
+    selective_reporting: unclear
+    other_bias: low
+  support:
+    random_sequence_generation: '"Interactive response technology system according to a schedule generated
+      by statisticians at AbbVie."'
+    allocation_concealment: '"Interactive response technology system according to a schedule generated
+      by statisticians at AbbVie."'
+    blinding_of_participants_and_personnel: '"Study investigators, study site personnel, and patients
+      remained masked to treatment allocation throughout the study: upadacitinib 15 mg, upadacitinib 30
+      mg, and placebo tablets were identical in appearance to maintain blinding."'
+    blinding_of_outcome_assessment: '"Study investigators, study site personnel, and patients remained
+      masked to treatment allocation throughout the study: upadacitinib 15 mg, upadacitinib 30 mg, and
+      placebo tablets were identical in appearance to maintain blinding."'
+    incomplete_outcome_data: For some outcomes (itch specifically), n is considerably lower than in the
+      CONSORT diagram.
+    selective_reporting: Key secondary outcomes all reported but DLQI, POEM not reported from core outcome
+      set
+    other_bias: No reason to suspect other bias

@@ -1,0 +1,89 @@
+id: merola-usa-2023-dupistad-nct04033367
+label: Merola USA 2023 (DUPISTAD; NCT04033367)
+pmid: '37562034'
+registry_ids:
+- NCT04033367
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 97
+    total: 109
+  - treatment: placebo
+    events: 28
+    total: 48
+  easi-75:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 66
+    total: 109
+  - treatment: placebo
+    events: 14
+    total: 48
+  easi-90:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 44
+    total: 109
+  - treatment: placebo
+    events: 7
+    total: 48
+  serious-adverse-events:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 2
+    total: 127
+  - treatment: placebo
+    events: 1
+    total: 61
+  withdrawals-adverse-events:
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 3
+    total: 127
+  - treatment: placebo
+    events: 1
+    total: 61
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1827
+    - 1828
+    note: 'events rounded as the Seed''s code does: 97.01 -> 97, 27.984 -> 28'
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1829
+    - 1830
+    note: 'events rounded as the Seed''s code does: 66.054 -> 66, 14.016 -> 14'
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2052
+    - 2053
+    note: 'events rounded as the Seed''s code does: 44.036 -> 44, 7.008 -> 7'
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1127
+    - 1128
+    note: 'events rounded as the Seed''s code does: 2.032 -> 2, 0.976 -> 1'
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1737
+    - 1738
+rob1:
+  domains:
+    random_sequence_generation: unclear
+    allocation_concealment: unclear
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: unclear
+    selective_reporting: unclear
+    other_bias: low
+  support:
+    random_sequence_generation: Insufficient detail given.
+    allocation_concealment: Insufficient detail given
+    blinding_of_participants_and_personnel: Double blind. Matching placebo.
+    blinding_of_outcome_assessment: Double blind. Matching placebo.
+    incomplete_outcome_data: Insuffucient detail given
+    selective_reporting: Abstract only published so far.
+    other_bias: No reason to suspect other bias

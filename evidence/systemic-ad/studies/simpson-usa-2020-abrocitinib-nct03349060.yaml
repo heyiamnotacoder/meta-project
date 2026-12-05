@@ -1,0 +1,125 @@
+id: simpson-usa-2020-abrocitinib-nct03349060
+label: Simpson USA 2020 Abrocitinib/ NCT03349060
+pmid: '32711801'
+registry_ids:
+- NCT03349060
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: abrocitinib-100mg-od
+    events: 90
+    total: 156
+  - treatment: abrocitinib-200mg-od
+    events: 116
+    total: 153
+  - treatment: placebo
+    events: 17
+    total: 76
+  easi-75:
+  - treatment: abrocitinib-100mg-od
+    events: 62
+    total: 156
+  - treatment: abrocitinib-200mg-od
+    events: 96
+    total: 153
+  - treatment: placebo
+    events: 9
+    total: 76
+  easi-90:
+  - treatment: abrocitinib-100mg-od
+    events: 29
+    total: 156
+  - treatment: abrocitinib-200mg-od
+    events: 59
+    total: 153
+  - treatment: placebo
+    events: 4
+    total: 76
+  iga-success:
+  - treatment: abrocitinib-100mg-od
+    events: 37
+    total: 156
+  - treatment: abrocitinib-200mg-od
+    events: 67
+    total: 153
+  - treatment: placebo
+    events: 6
+    total: 76
+  serious-adverse-events:
+  - treatment: abrocitinib-100mg-od
+    events: 5
+    total: 156
+  - treatment: abrocitinib-200mg-od
+    events: 5
+    total: 154
+  - treatment: placebo
+    events: 3
+    total: 77
+  withdrawals-adverse-events:
+  - treatment: abrocitinib-100mg-od
+    events: 9
+    total: 156
+  - treatment: abrocitinib-200mg-od
+    events: 9
+    total: 154
+  - treatment: placebo
+    events: 7
+    total: 77
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1490
+    - 1491
+    - 1492
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1493
+    - 1494
+    - 1495
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1496
+    - 1497
+    - 1498
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1499
+    - 1500
+    - 1501
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 531
+    - 538
+    - 545
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 532
+    - 539
+    - 546
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: '"A computer-generated randomization schedule will be used to assign subjects
+      to the treatment groups using an Interactive Response Technology (IRT)."'
+    allocation_concealment: '"A computer-generated randomization schedule will be used to assign subjects
+      to the treatment groups using an Interactive Response Technology (IRT)."'
+    blinding_of_participants_and_personnel: '"Investigators, subjects and the sponsor study team will
+      be blinded as to treatment group"'
+    blinding_of_outcome_assessment: '"Investigators, subjects and the sponsor study team will be blinded
+      as to treatment group"'
+    incomplete_outcome_data: No significant missing data.
+    selective_reporting: Prespecified outcomes reported
+    other_bias: No reason to suspect other bias

@@ -1,0 +1,127 @@
+id: reich-germany-2020-breeze-ad7
+label: Reich Germany 2020 (BREEZE-AD7)
+pmid: '33001140'
+registry_ids:
+- NCT03733301
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: baricitinib-2mg-od
+    events: 70
+    total: 109
+  - treatment: baricitinib-4mg-od
+    events: 78
+    total: 111
+  - treatment: placebo
+    events: 45
+    total: 109
+  easi-75:
+  - treatment: baricitinib-2mg-od
+    events: 47
+    total: 109
+  - treatment: baricitinib-4mg-od
+    events: 53
+    total: 111
+  - treatment: placebo
+    events: 25
+    total: 109
+  easi-90:
+  - treatment: baricitinib-2mg-od
+    events: 18
+    total: 109
+  - treatment: baricitinib-4mg-od
+    events: 27
+    total: 111
+  - treatment: placebo
+    events: 15
+    total: 109
+  iga-success:
+  - treatment: baricitinib-2mg-od
+    events: 26
+    total: 109
+  - treatment: baricitinib-4mg-od
+    events: 34
+    total: 111
+  - treatment: placebo
+    events: 16
+    total: 109
+  serious-adverse-events:
+  - treatment: baricitinib-2mg-od
+    events: 2
+    total: 109
+  - treatment: baricitinib-4mg-od
+    events: 4
+    total: 111
+  - treatment: placebo
+    events: 4
+    total: 108
+  withdrawals-adverse-events:
+  - treatment: baricitinib-2mg-od
+    events: 0
+    total: 109
+  - treatment: baricitinib-4mg-od
+    events: 5
+    total: 111
+  - treatment: placebo
+    events: 1
+    total: 108
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1335
+    - 1336
+    - 1337
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1338
+    - 1339
+    - 1340
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1341
+    - 1342
+    - 1343
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1344
+    - 1345
+    - 1346
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 305
+    - 311
+    - 317
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 306
+    - 312
+    - 318
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: '"Patients were randomly allocated 1:1:1 by computer-generated random
+      sequence"'
+    allocation_concealment: 'From protocol: "Assignment to treatment groups will be determined by a computer-generated
+      random sequence using an IWRS"'
+    blinding_of_participants_and_personnel: 'From protocol: "placebo tablets to match baricitinib 4-mg
+      tablets and 2-mg tablets. Patients are required to take 2 tablets daily from packages assigned by
+      the IWRS"'
+    blinding_of_outcome_assessment: 'From protocol: "All study assessments will be performed by study
+      personnel who are blinded to the patient’s treatment group."'
+    incomplete_outcome_data: '"Efficacy and health outcomes data were analyzed with the intention-to-treat
+      population, defined as all randomized patients." Very few dropouts.'
+    selective_reporting: Prespecified outcomes reported
+    other_bias: No reason to suspect other bias

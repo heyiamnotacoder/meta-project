@@ -1,0 +1,70 @@
+id: guttman-yassky-usa-2018-fezakinumab
+label: Guttman-Yassky USA 2018 Fezakinumab
+pmid: '29353025'
+registry_ids:
+- NCT01941537
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: fezakinumab-600mg-300mg-q2w
+    events: 6
+    total: 40
+  - treatment: placebo
+    events: 1
+    total: 20
+  serious-adverse-events:
+  - treatment: fezakinumab-600mg-300mg-q2w
+    events: 2
+    total: 40
+  - treatment: placebo
+    events: 0
+    total: 20
+  withdrawals-adverse-events:
+  - treatment: fezakinumab-600mg-300mg-q2w
+    events: 2
+    total: 40
+  - treatment: placebo
+    events: 0
+    total: 20
+sources:
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1267
+    - 1268
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 162
+    - 165
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 163
+    - 166
+rob1:
+  domains:
+    random_sequence_generation: unclear
+    allocation_concealment: unclear
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "Patients were randomly assigned to either intravenous fezakinumab
+      or placebo (2:1)…" Comment: not sufficiently described in publication and supplemental material;
+      no additional information about randomization are provided No details'
+    allocation_concealment: 'Quote: "Patients were randomly assigned to either intravenous fezakinumab
+      or placebo (2:1)…" Comment: not sufficiently described in publication and supplemental material;
+      no additional information about randomization and allocation concealment are provided No details'
+    blinding_of_participants_and_personnel: 'Quote: "...Patients were randomly assigned to either intrave-
+      nous fezakinumab or placebo…", Comment: double-blind From protocol: Triple (Participant, Care Provider,
+      Investigator)'
+    blinding_of_outcome_assessment: 'From protocol: Triple (Participant, Care Provider, Investigator)'
+    incomplete_outcome_data: 'Quote: "…efficacy variables were analyzed in the modified intention-to-treat
+      (ITT) population, where any patient that started treatment was included in the analysis, and patients
+      that stopped treatment earlier than 12 weeks (N=7, 11.6%) were defined as nonresponders." Comment:
+      sufficiently described in publication'
+    selective_reporting: all outcomes reported
+    other_bias: no reason to suspect other bias

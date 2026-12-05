@@ -259,6 +259,31 @@ ROB2_PARALLEL_DOMAINS: tuple[RoB2Domain, ...] = tuple(
 """The five domains of RoB 2 for parallel-group trials."""
 
 
+RoB1Level = Literal["low", "unclear", "high"]
+ROB1_LEVELS: tuple[RoB1Level, ...] = get_args(RoB1Level)
+RoB1Domain = Literal[
+    "random_sequence_generation",
+    "allocation_concealment",
+    "blinding_of_participants_and_personnel",
+    "blinding_of_outcome_assessment",
+    "incomplete_outcome_data",
+    "selective_reporting",
+    "other_bias",
+]
+"""The domains of the original Cochrane risk of bias tool (RoB 1), in the tool's order."""
+ROB1_DOMAINS: tuple[RoB1Domain, ...] = get_args(RoB1Domain)
+
+
+@dataclass(frozen=True)
+class RoB1Judgement:
+    """A Cochrane RoB 1 judgement for a whole study, per domain, as a Seed made it. Seeds
+    assessed with RoB 1 (Drucker 2024) judged each study once, not each result."""
+
+    domains: Mapping[str, RoB1Level]
+    support: Mapping[str, str] = field(default_factory=dict)
+    """The Seed's reason for each domain's judgement, keyed by domain, where it gave one."""
+
+
 @dataclass(frozen=True)
 class DataSource:
     """Where one Outcome's numbers in a study came from."""
@@ -333,6 +358,8 @@ class IncludedStudy:
     """Where each Outcome's arm-level data came from, keyed by Outcome id."""
     rob2: Mapping[str, RoB2Judgement] = field(default_factory=dict)
     """RoB 2 per Outcome, keyed by Outcome id. Seed studies carry the Seed's judgements."""
+    rob1: RoB1Judgement | None = None
+    """The study's RoB 1 judgement, for a Seed that assessed bias with RoB 1."""
     extraction: ExtractionProvenance | None = None
     """None for studies entered by hand, such as a Seed's."""
 

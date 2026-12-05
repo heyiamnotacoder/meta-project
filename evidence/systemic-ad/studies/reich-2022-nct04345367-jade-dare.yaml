@@ -1,0 +1,68 @@
+id: reich-2022-nct04345367-jade-dare
+label: Reich 2022 NCT04345367 (JADE DARE)
+pmid: '35871814'
+registry_ids:
+- NCT04345367
+design: parallel
+outcomes:
+  easi-75:
+  - treatment: abrocitinib-200mg-od
+    events: 276
+    total: 357
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 244
+    total: 360
+  easi-90:
+  - treatment: abrocitinib-200mg-od
+    events: 194
+    total: 357
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 151
+    total: 360
+  iga-success:
+  - treatment: abrocitinib-200mg-od
+    events: 198
+    total: 358
+  - treatment: dupilumab-600mg-300mg-q2w
+    events: 153
+    total: 360
+sources:
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1004
+    - 1005
+    note: 'events rounded as the Seed''s code does: 275.961 -> 276, 244.08 -> 244'
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1000
+    - 1001
+    note: 'events rounded as the Seed''s code does: 193.851 -> 194, 150.84 -> 151'
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1008
+    - 1009
+    note: 'events rounded as the Seed''s code does: 197.974 -> 198'
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Protocol: "Allocation of participants to treatment groups will proceed
+      through the use of an IRT system"'
+    allocation_concealment: 'Protocol: "Allocation of participants to treatment groups will proceed through
+      the use of an IRT system"'
+    blinding_of_participants_and_personnel: 'Protocol: "Investigators, participants and the sponsor study
+      team will be blinded as to treatment group." Matching placebo.'
+    blinding_of_outcome_assessment: 'Protocol: "Investigators, participants and the sponsor study team
+      will be blinded as to treatment group." Matching placebo.'
+    incomplete_outcome_data: Low dropout and low missing data for outcomes
+    selective_reporting: Prescpecified outcomes reported
+    other_bias: No reason to suspect other bias

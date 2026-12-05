@@ -1,0 +1,111 @@
+id: bieber-germany-2022-nct03428100-breeze-ad4
+label: Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)
+pmid: '35484697'
+registry_ids:
+- NCT03428100
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: placebo
+    events: 33
+    total: 93
+  - treatment: baricitinib-1mg-od
+    events: 42
+    total: 93
+  - treatment: baricitinib-2mg-od
+    events: 95
+    total: 185
+  - treatment: baricitinib-4mg-od
+    events: 48
+    total: 92
+  easi-75:
+  - treatment: placebo
+    events: 16
+    total: 93
+  - treatment: baricitinib-1mg-od
+    events: 21
+    total: 93
+  - treatment: baricitinib-2mg-od
+    events: 51
+    total: 185
+  - treatment: baricitinib-4mg-od
+    events: 29
+    total: 92
+  easi-90:
+  - treatment: placebo
+    events: 6
+    total: 93
+  - treatment: baricitinib-1mg-od
+    events: 8
+    total: 93
+  - treatment: baricitinib-2mg-od
+    events: 19
+    total: 185
+  - treatment: baricitinib-4mg-od
+    events: 13
+    total: 92
+  iga-success:
+  - treatment: placebo
+    events: 9
+    total: 93
+  - treatment: baricitinib-1mg-od
+    events: 12
+    total: 93
+  - treatment: baricitinib-2mg-od
+    events: 28
+    total: 185
+  - treatment: baricitinib-4mg-od
+    events: 20
+    total: 92
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1580
+    - 1581
+    - 1582
+    - 1583
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1584
+    - 1585
+    - 1586
+    - 1587
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1588
+    - 1589
+    - 1590
+    - 1591
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1592
+    - 1593
+    - 1594
+    - 1595
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: unclear
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: '"Assignment to treatment groups will be determined by a computer-generated
+      random sequence using an IWRS"'
+    allocation_concealment: '"Assignment to treatment groups will be determined by a computer-generated
+      random sequence using an IWRS"'
+    blinding_of_participants_and_personnel: '"blister packs of double-blind investigational product tablets"'
+    blinding_of_outcome_assessment: '"All study assessments will be performed by study personnel who are
+      blinded to the patient’s treatment group"'
+    incomplete_outcome_data: Missing data for POEM and DLQI outcomes, (ex. 62/80 with outcomes for 1 mg
+      bari);"...the efficacy and health outcome analyses will be conducted on the intent-to-treat population,
+      defined as all randomized patients, even if the patient does not receive the correct treatment,
+      or otherwise did not follow the protocol."
+    selective_reporting: All prespecified outcomes reported
+    other_bias: No reason to suspect other bias

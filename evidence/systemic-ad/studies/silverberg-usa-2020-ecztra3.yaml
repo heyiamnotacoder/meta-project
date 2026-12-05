@@ -1,0 +1,105 @@
+id: silverberg-usa-2020-ecztra3
+label: Silverberg USA 2020 (ECZTRA3)
+pmid: '33000503'
+registry_ids:
+- NCT03363854
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: placebo
+    events: 73
+    total: 126
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 200
+    total: 252
+  easi-75:
+  - treatment: placebo
+    events: 45
+    total: 126
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 141
+    total: 252
+  easi-90:
+  - treatment: placebo
+    events: 27
+    total: 126
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 83
+    total: 252
+  iga-success:
+  - treatment: placebo
+    events: 33
+    total: 126
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 98
+    total: 252
+  serious-adverse-events:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 2
+    total: 252
+  - treatment: placebo
+    events: 4
+    total: 126
+  withdrawals-adverse-events:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 6
+    total: 252
+  - treatment: placebo
+    events: 1
+    total: 126
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1402
+    - 1403
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1404
+    - 1405
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1406
+    - 1407
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1408
+    - 1409
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 399
+    - 401
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 400
+    - 402
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: '"Randomization was performed using a using a computer-generated randomisation
+      schedule stratified by region (Europe and North America) and baseline disease severity"'
+    allocation_concealment: '"Randomization was performed using a using a computer-generated randomisation
+      schedule stratified by region (Europe and North America) and baseline disease severity"'
+    blinding_of_participants_and_personnel: '"Identical, blinded, study drug kits were used with a nonsequential
+      medication numbering system. The study remained blinded to all individuals (including patients,
+      investigators and study personnel)", "Treatment allocation was blinded to patients and investigators."'
+    blinding_of_outcome_assessment: '"Identical, blinded, study drug kits were used with a nonsequential
+      medication numbering system. The study remained blinded to all individuals (including patients,
+      investigators and study personnel)", "Treatment allocation was blinded to patients and investigators."'
+    incomplete_outcome_data: Few dropouts. Patients who received rescue medication were considered to
+      be nonresponders and missing data were imputed as nonresponse. Multiple sensitivity analyses handling
+      missing data in different ways.
+    selective_reporting: Prespecified outcomes reported
+    other_bias: No reason to suspect other bias

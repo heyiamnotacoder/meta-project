@@ -1,0 +1,167 @@
+# The systemic atopic dermatitis pilot, rebuilt from its Seed (#10): Drucker et al.,
+# JAMA Dermatol 2024, Supplement 1 (searches to 2023-11-03; CC BY 4.0, so its arm-level
+# data may be shown, with attribution). This is the Seed's main network: adults (and
+# mixed adult/adolescent trials of mostly adults), treated up to 16 weeks. Treatments are
+# the Seed's dose-level nodes (TreatmentCodes sheet) found in that network; Seed loading
+# matches the workbook's node codes to Treatment ids (`treatment_id`: lower case, words
+# joined by "-"). Study files under studies/ were loaded by
+# `meta-project seed-load systemic-ad`.
+# Still to come: the four continuous Outcomes (EASI, POEM, DLQI, PP-NRS, mean
+# differences) once the Bayesian engine fits continuous data (#31), the Seed's own
+# priors, and the Search Strategy (daily updates start at go-live, #23).
+id: systemic-ad
+title: Systemic immunomodulatory treatments for atopic dermatitis
+condition: Moderate-to-severe atopic dermatitis (atopic eczema)
+framework: bayesian
+model:
+  effects: random
+  random_seed: 1000  # the Seed's set.seed(1000); NumPyro's random numbers differ from R's
+eligibility_rule: >
+  Randomised controlled trials of systemic immunomodulatory medications (biologics, JAK
+  inhibitors, conventional immunosuppressants and other systemic immunomodulators), given
+  for 8 weeks or longer, against any comparator including placebo, in adults with
+  moderate-to-severe atopic dermatitis, or in mixed adult and adolescent populations
+  that are mostly adults. Parallel-group trials, and the first randomised period of
+  crossover or re-randomised trials. Excluded: trials in children only, phototherapy,
+  topical treatments, preprints.
+reference_treatment: placebo
+seed:
+  citation: >
+    Drucker AM, Lam M, Prieto-Merino D, et al. Systemic Immunomodulatory Treatments
+    for Atopic Dermatitis: Living Systematic Review and Network Meta-Analysis Update.
+    JAMA Dermatol. 2024;160(9):936-944.
+  doi: 10.1001/jamadermatol.2024.2192
+  pmid: "39018058"
+  data: https://pmc.ncbi.nlm.nih.gov/articles/PMC11255974/
+  last_search: 2023-11-03
+  republish: arm-level
+treatments:
+  - {id: placebo, name: "Placebo"}
+  - {id: asn002-40mg-od, name: "ASN002 40mg OD"}
+  - {id: asn002-60mg-od, name: "ASN002 60mg OD"}
+  - {id: asn002-80mg-od, name: "ASN002 80mg OD"}
+  - {id: abrocitinib-100mg-od, name: "Abrocitinib 100mg OD"}
+  - {id: abrocitinib-10mg-od, name: "Abrocitinib 10mg OD"}
+  - {id: abrocitinib-200mg-od, name: "Abrocitinib 200mg OD"}
+  - {id: abrocitinib-30mg-od, name: "Abrocitinib 30mg OD"}
+  - {id: amlitelimab-200mg-100mg-q4w, name: "Amlitelimab 200mg 100mg q4w"}
+  - {id: amlitelimab-500mg-250mg-q4w, name: "Amlitelimab 500mg 250mg q4w"}
+  - {id: apremilast-30mg-bid, name: "Apremilast 30mg BID"}
+  - {id: apremilast-40mg-bid, name: "Apremilast 40mg BID"}
+  - {id: astegolimab-245mg-490mg-q4w, name: "Astegolimab 245mg 490mg q4w"}
+  - {id: azathioprine-15-25-od, name: "Azathioprine 15 25 OD"}
+  - {id: azathioprine-25-od, name: "Azathioprine 25 OD"}
+  - {id: azathioprine-tpmt, name: "Azathioprine TPMT"}
+  - {id: baricitinib-1mg-od, name: "Baricitinib 1mg OD"}
+  - {id: baricitinib-2mg-od, name: "Baricitinib 2mg OD"}
+  - {id: baricitinib-4mg-od, name: "Baricitinib 4mg OD"}
+  - {id: bermekimab-800mg-400mg-q2w, name: "Bermekimab 800mg 400mg q2w"}
+  - {id: bermekimab-800mg-400mg-qw, name: "Bermekimab 800mg 400mg qw"}
+  - {id: cbp201-150mg-q2w, name: "CBP201 150mg Q2W"}
+  - {id: cbp201-300mg-q2w, name: "CBP201 300mg Q2W"}
+  - {id: cbp201-300mg-q4w, name: "CBP201 300mg Q4W"}
+  - {id: cm310-300mg-150mg-q2w, name: "CM310 300mg 150mg q2w"}
+  - {id: cm310-600mg-300mg-q2w, name: "CM310 600mg 300mg q2w"}
+  - {id: cyclosporine-150mg-od, name: "Cyclosporine 150mg OD"}
+  - {id: cyclosporine-25mg-od, name: "Cyclosporine 25mg OD"}
+  - {id: cyclosporine-300mg-od, name: "Cyclosporine 300mg OD"}
+  - {id: cyclosporine-4mg-od, name: "Cyclosporine 4mg OD"}
+  - {id: cyclosporine-5mg-od, name: "Cyclosporine 5mg OD"}
+  - {id: ds107-2g-od, name: "DS107 2g OD"}
+  - {id: dupilumab-300mg-q1w, name: "Dupilumab 300mg q1w"}
+  - {id: dupilumab-400mg-100mg-q4w, name: "Dupilumab 400mg 100mg q4w"}
+  - {id: dupilumab-400mg-200mg-q1w, name: "Dupilumab 400mg 200mg q1w"}
+  - {id: dupilumab-400mg-200mg-q2w, name: "Dupilumab 400mg 200mg q2w"}
+  - {id: dupilumab-600mg-300mg-q1w, name: "Dupilumab 600mg 300mg q1w"}
+  - {id: dupilumab-600mg-300mg-q2w, name: "Dupilumab 600mg 300mg q2w"}
+  - {id: dupilumab-600mg-300mg-q4w, name: "Dupilumab 600mg 300mg q4w"}
+  - {id: etokimab-20mg-q4w, name: "Etokimab 20mg q4w"}
+  - {id: etokimab-300mg-150mg-q4w, name: "Etokimab 300mg 150mg q4w"}
+  - {id: etokimab-300mg-150mg-q8w, name: "Etokimab 300mg 150mg q8w"}
+  - {id: etokimab-600mg-300mg-q4w, name: "Etokimab 600mg 300mg q4w"}
+  - {id: etrasimod-1mg-od, name: "Etrasimod 1mg OD"}
+  - {id: etrasimod-2mg-od, name: "Etrasimod 2mg OD"}
+  - {id: fevipiprant-450mg-od, name: "Fevipiprant 450mg OD"}
+  - {id: fezakinumab-600mg-300mg-q2w, name: "Fezakinumab 600mg 300mg q2w"}
+  - {id: gbr-830, name: "GBR 830"}
+  - {id: inf-y-05-106-3xw, name: "INF Y 05 106 3xw"}
+  - {id: inf-y-15-106-3xw, name: "INF Y 15 106 3xw"}
+  - {id: inf-y-50-od, name: "INF Y 50 OD"}
+  - {id: isb830-300mg-q2w, name: "ISB830 300mg Q2W"}
+  - {id: isb830-300mg-q4w, name: "ISB830 300mg Q4W"}
+  - {id: isb830-600mg-q2w, name: "ISB830 600mg q2w"}
+  - {id: isb830-75mg-q4w, name: "ISB830 75mg Q4W"}
+  - {id: leo138559-450mg-q2w, name: "LEO138559 450mg Q2w"}
+  - {id: lebrikizumab-125mg-1x, name: "Lebrikizumab 125mg 1x"}
+  - {id: lebrikizumab-125mg-q4w, name: "Lebrikizumab 125mg q4w"}
+  - {id: lebrikizumab-250mg-125mg-q4w, name: "Lebrikizumab 250mg 125mg q4w"}
+  - {id: lebrikizumab-250mg-1x, name: "Lebrikizumab 250mg 1x"}
+  - {id: lebrikizumab-500mg-250mg-q2w, name: "Lebrikizumab 500mg 250mg q2w"}
+  - {id: lebrikizumab-500mg-250mg-q4w, name: "Lebrikizumab 500mg 250mg q4w"}
+  - {id: medi3506-dose1-q4w, name: "MEDI3506 Dose1 q4w"}
+  - {id: medi3506-dose2-q4w, name: "MEDI3506 Dose2 q4w"}
+  - {id: medi3506-dose3-q4w, name: "MEDI3506 Dose3 q4w"}
+  - {id: methotrexate-10-225mg-q1w, name: "Methotrexate 10 225mg q1w"}
+  - {id: methotrexate-15mg-q1w, name: "Methotrexate 15mg q1w"}
+  - {id: nemolizumab-01mg-q4w, name: "Nemolizumab 01mg q4w"}
+  - {id: nemolizumab-05mg-q4w, name: "Nemolizumab 05mg q4w"}
+  - {id: nemolizumab-20mg-10mg-q4w, name: "Nemolizumab 20mg 10mg q4w"}
+  - {id: nemolizumab-2mg-q4w, name: "Nemolizumab 2mg q4w"}
+  - {id: nemolizumab-2mg-q8w, name: "Nemolizumab 2mg q8w"}
+  - {id: nemolizumab-60mg-30mg-q4w, name: "Nemolizumab 60mg 30mg q4w"}
+  - {id: nemolizumab-60mg-q4w, name: "Nemolizumab 60mg q4w"}
+  - {id: nemolizumab-90mg-90mg-q4w, name: "Nemolizumab 90mg 90mg q4w"}
+  - {id: pf06817024-600mg-300mg-q4w, name: "PF06817024 600mg 300mg q4w"}
+  - {id: risankizumab-150mg-wk-0-4, name: "Risankizumab 150mg wk 0 4"}
+  - {id: risankizumab-300mg-wk-0-4, name: "Risankizumab 300mg wk 0 4"}
+  - {id: rocatinlimab-150mg-q4w, name: "Rocatinlimab 150mg Q4W"}
+  - {id: rocatinlimab-300mg-q2w, name: "Rocatinlimab 300mg Q2W"}
+  - {id: rocatinlimab-600mg-q2w, name: "Rocatinlimab 600mg Q2W"}
+  - {id: rocatinlimab-600mg-q4w, name: "Rocatinlimab 600mg Q4W"}
+  - {id: shr0302-4mg-od, name: "SHR0302 4mg OD"}
+  - {id: shr0302-8mg-od, name: "SHR0302 8mg OD"}
+  - {id: spesolimab-600mg-q4w, name: "Spesolimab 600mg q4w"}
+  - {id: tezepelumab-280mg-q2w, name: "Tezepelumab 280mg q2w"}
+  - {id: tralokinumab-150mg-q2w, name: "Tralokinumab 150mg q2w"}
+  - {id: tralokinumab-300mg-q2w, name: "Tralokinumab 300mg q2w"}
+  - {id: tralokinumab-45mg-q2w, name: "Tralokinumab 45mg q2w"}
+  - {id: tralokinumab-600mg-300mg-q2w, name: "Tralokinumab 600mg 300mg q2w"}
+  - {id: uvab-phototherapy, name: "UVAB Phototherapy"}
+  - {id: upadacitinib-15mg-od, name: "Upadacitinib 15mg OD"}
+  - {id: upadacitinib-30mg-od, name: "Upadacitinib 30mg OD"}
+  - {id: upadacitinib-75mg-od, name: "Upadacitinib 75mg OD"}
+  - {id: ustekinumab-45-90mg-3x, name: "Ustekinumab 45 90mg 3x"}
+  - {id: ustekinumab-45mg-2x, name: "Ustekinumab 45mg 2x"}
+  - {id: ustekinumab-90mg-2x, name: "Ustekinumab 90mg 2x"}
+  - {id: zpl3893787-30mg-od, name: "ZPL3893787 30mg OD"}
+outcomes:
+  - id: easi-50
+    name: EASI-50 (at least 50% improvement in EASI)
+    kind: binary
+    effect_measure: OR
+    better: higher
+  - id: easi-75
+    name: EASI-75 (at least 75% improvement in EASI)
+    kind: binary
+    effect_measure: OR
+    better: higher
+  - id: easi-90
+    name: EASI-90 (at least 90% improvement in EASI)
+    kind: binary
+    effect_measure: OR
+    better: higher
+  - id: iga-success
+    name: Investigator Global Assessment success
+    kind: binary
+    effect_measure: OR
+    better: higher
+  - id: serious-adverse-events
+    name: Serious adverse events
+    kind: binary
+    effect_measure: OR
+    better: lower
+  - id: withdrawals-adverse-events
+    name: Withdrawal due to adverse events
+    kind: binary
+    effect_measure: OR
+    better: lower

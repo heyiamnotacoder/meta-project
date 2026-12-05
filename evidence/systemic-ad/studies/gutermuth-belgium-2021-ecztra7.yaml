@@ -1,0 +1,92 @@
+id: gutermuth-belgium-2021-ecztra7
+label: Gutermuth Belgium 2021 (ECZTRA7)
+pmid: '34698371'
+registry_ids:
+- NCT03761537
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: placebo
+    events: 95
+    total: 137
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 110
+    total: 138
+  easi-75:
+  - treatment: placebo
+    events: 69
+    total: 137
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 89
+    total: 138
+  easi-90:
+  - treatment: placebo
+    events: 40
+    total: 137
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 57
+    total: 138
+  iga-success:
+  - treatment: placebo
+    events: 36
+    total: 137
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 56
+    total: 138
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 860
+    - 861
+    note: 'events rounded as the Seed''s code does: 95.3 -> 95, 110.4 -> 110'
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 864
+    - 865
+    note: 'events rounded as the Seed''s code does: 69.2 -> 69, 88.6 -> 89'
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 868
+    - 869
+    note: 'events rounded as the Seed''s code does: 40.2 -> 40, 56.7 -> 57'
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 872
+    - 873
+    note: 'events rounded as the Seed''s code does: 35.62 -> 36, 56.442 -> 56'
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Appendix: "Randomization was performed using the interactive response
+      technology stratified by prior cyclosporine A (CSA) use (yes/no), country (Germany: yes/no), and
+      baseline disease severity (Investigator’s Global Assessment [IGA] score: 3/4). The blinded study
+      drug was provided in coded kits in a non-sequential numbering system to ensure unblinding did not
+      occur. "'
+    allocation_concealment: '"Treatment allocation was blinded to patients and investigators." Appendix:
+      "Randomization was performed using the interactive response technology stratified by prior cyclosporine
+      A (CSA) use (yes/no), country (Germany: yes/no), and baseline disease severity (Investigator’s Global
+      Assessment [IGA] score: 3/4). The blinded study drug was provided in coded kits in a non-sequential
+      numbering system to ensure unblinding did not occur. "'
+    blinding_of_participants_and_personnel: 'Appendix: "As tralokinumab and the placebo are visually distinct,
+      they were handled and administered by a qualified, unblinded healthcare professional at the site,
+      who was not involved in the management or assessment of trial patients. Treatment allocation was
+      blinded to patients and investigators."'
+    blinding_of_outcome_assessment: 'Appendix: "As tralokinumab and the placebo are visually distinct,
+      they were handled and administered by a qualified, unblinded healthcare professional at the site,
+      who was not involved in the management or assessment of trial patients. Treatment allocation was
+      blinded to patients and investigators."'
+    incomplete_outcome_data: Similar dropout between arms, ITT analysis (2 patients who didn't receive
+      drugs were not included)
+    selective_reporting: Prescpecified outcomes reported
+    other_bias: No reason to suspect other bias
