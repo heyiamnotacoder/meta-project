@@ -3,7 +3,7 @@ import { BenchmarkSection } from "./components/BenchmarkSection";
 import { IncludedStudies } from "./components/IncludedStudies";
 import { OutcomeSection } from "./components/OutcomeSection";
 import { PrismaFlow } from "./components/PrismaFlow";
-import { UpdateNotes } from "./components/UpdateNotes";
+import { ConclusionFlipMarker, UpdateNotes } from "./components/UpdateNotes";
 import type { BenchmarkResults } from "./generated/benchmark";
 import type { LivingMetaAnalysis, SiteSnapshot } from "./generated/snapshot";
 import { loadBenchmark } from "./benchmark";
@@ -104,6 +104,7 @@ function LivingMetaAnalysisSection({ analysis }: { analysis: LivingMetaAnalysis 
           <a href={CURRENT_HREF}>current version</a>.
         </p>
       )}
+      {analysis.updates[0]?.pendingHumanCheck && <ConclusionFlipMarker latest />}
       {analysis.outcomes.map((outcome) => (
         <OutcomeSection key={outcome.id} outcome={outcome} headingId={`outcome-${analysis.id}-${outcome.id}`} />
       ))}

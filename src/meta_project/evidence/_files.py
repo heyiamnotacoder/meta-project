@@ -573,6 +573,7 @@ def _parse_note(data: dict[str, Any]) -> UpdateNote:
         prose=str(data["prose"]),
         prose_by=str(data["prose_by"]),
         pipeline_version=str(data["pipeline_version"]),
+        pending_human_check=_flag(data.get("pending_human_check", False)),
     )
 
 
@@ -584,7 +585,15 @@ def _serialise_note(note: UpdateNote) -> dict[str, Any]:
         "prose": note.prose,
         "prose_by": note.prose_by,
         "pipeline_version": note.pipeline_version,
+        # Written only when set, so notes from before the check read as they always did.
+        **({"pending_human_check": True} if note.pending_human_check else {}),
     }
+
+
+def _flag(value: object) -> bool:
+    if not isinstance(value, bool):
+        raise EvidenceError(f"expected true or false, got {value!r}")
+    return value
 
 
 def _optional(value: object) -> str | None:

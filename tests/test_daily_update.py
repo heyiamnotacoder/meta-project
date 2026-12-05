@@ -109,9 +109,12 @@ class FakePubMed:
 
 
 class NoIssues:
-    """No Escalation is expected here; one would fail the test."""
+    """No Escalation is expected here; one would fail the test. A Conclusion Flip's issue
+    (a soft check, #18) is allowed: a new drug can take the top rank, for example."""
 
     def open(self, issue: Issue) -> IssueRef:
+        if issue.title.startswith("Conclusion Flip"):
+            return IssueRef(0, "https://example.test/issues/0")
         raise AssertionError(f"unexpected issue: {issue.title}")
 
     def comments(self, number: int) -> list[IssueComment]:

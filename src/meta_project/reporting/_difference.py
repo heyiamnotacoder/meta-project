@@ -6,10 +6,13 @@ that isn't in the analysis.
 
 from dataclasses import dataclass
 
-from meta_project.evidence import Escalation, IncludedStudy, SourceKind
+from meta_project import stats
+from meta_project.evidence import EffectMeasure, Escalation, IncludedStudy, SourceKind
 from meta_project.reporting._outcome import OutcomeAnalysis, UnpooledReason
+from meta_project.reporting._review import UpdateReview, review_update
 from meta_project.reporting._scale import shown
 from meta_project.reporting._snapshot import AnalysedLivingMetaAnalysis
+from meta_project.stats import NetworkFit
 
 
 @dataclass(frozen=True)
@@ -29,6 +32,15 @@ class Interval:
     estimate: float
     lower: float
     upper: float
+
+    @classmethod
+    def shown(
+        cls, measure: EffectMeasure, value: stats.Interval | stats.RelativeEffect
+    ) -> "Interval":
+        """`value`, on the analysis scale, as readers see it (odds ratios as ratios)."""
+        return cls(
+            shown(measure, value.estimate), shown(measure, value.lower), shown(measure, value.upper)
+        )
 
 
 @dataclass(frozen=True)
@@ -98,11 +110,18 @@ class VersionDifference:
     rank_changes: tuple[RankChange, ...]
     """Every Treatment whose place changed, in every Outcome a new or newly pooled study
     entered."""
+    review: UpdateReview
+    """Conclusion Flips (the update publishes, marked) and new inconsistency (it is held)."""
 
 
 def difference(
-    before: AnalysedLivingMetaAnalysis, after: AnalysedLivingMetaAnalysis
+    before: AnalysedLivingMetaAnalysis,
+    after: AnalysedLivingMetaAnalysis,
+    accepted: AnalysedLivingMetaAnalysis | None = None,
 ) -> VersionDifference:
+    """The difference from `before` to `after`. `accepted` is `before` plus only the new
+    studies the Maintainer let in despite the inconsistency they bring (see `review_update`).
+    """
     old_ids = {study.id for study in before.studies}
     added = tuple(study for study in after.studies if study.id not in old_ids)
     outcome_order = [o.id for o in after.definition.outcomes]
@@ -127,7 +146,14 @@ def difference(
         escalated=_escalated(before, after, added, pooling),
         estimate_changes=tuple(estimates),
         rank_changes=tuple(ranks),
+        review=review_update(
+            _fits(before), _fits(after), None if accepted is None else _fits(accepted)
+        ),
     )
+
+
+def _fits(analysis: AnalysedLivingMetaAnalysis) -> dict[str, NetworkFit]:
+    return {o.outcome.id: o.fit for o in analysis.outcomes if o.fit is not None}
 
 
 def _treatments_added(
@@ -254,10 +280,7 @@ def _interval(analysis: OutcomeAnalysis, treatment: str) -> Interval | None:
     effect = next((e for e in analysis.fit.effects if e.treatment == treatment), None)
     if effect is None:
         return None
-    measure = analysis.outcome.effect_measure
-    return Interval(
-        shown(measure, effect.estimate), shown(measure, effect.lower), shown(measure, effect.upper)
-    )
+    return Interval.shown(analysis.outcome.effect_measure, effect)
 
 
 def _rank_changes(
