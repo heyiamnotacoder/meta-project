@@ -6,20 +6,25 @@ from typing import Any
 from meta_project.evidence import (
     ROB2_LEVELS,
     ROB2_PARALLEL_DOMAINS,
+    STUDY_DESIGNS,
     LivingMetaAnalysisDefinition,
     ScreenedRecord,
 )
 from meta_project.llm import Effort
 from meta_project.retrieval import SourceText
 
-PROMPT_SET = "extraction-2"
+PROMPT_SET = "extraction-4"
 EFFORT: Effort = "high"
 NOT_IN_NETWORK = "not_in_network"
+NEW_TREATMENT = "new_treatment"
 
 SYSTEM = """\
 You extract arm-level results of one randomised controlled trial for a living network \
 meta-analysis: {title}. The trial has already been judged eligible. Its numbers will be \
 pooled without a human checking them, so copy only what the source states.
+
+Eligibility rule of the meta-analysis:
+{eligibility_rule}
 
 The network's Treatments (id: definition):
 {treatments}
@@ -31,20 +36,48 @@ participants with the outcome and `total` the number of participants analysed in
 Rules:
 - Report an Outcome only when the source gives, for at least two arms, both the number \
 of participants with the outcome and the number analysed (or a percentage and a \
-denominator you can turn into a count: round to the nearest whole participant). Leave \
-out every other Outcome.
+denominator you can turn into a count: round to the nearest whole participant).
+- An Outcome the source reports without those numbers (for example only a p-value, a \
+total across arms, or "no difference") goes in reported_without_numbers, with one \
+sentence saying what the source gives instead. Leave out Outcomes the source doesn't \
+report at all. The exception is an Outcome for which a crossover trial gives only a \
+paired estimate or a cluster trial only a cluster-adjusted estimate: it goes in \
+outcomes, with the counts it has (possibly none) and paired_estimate or \
+cluster_adjusted_estimate set.
 - Use the primary timepoint of the Outcome as the trial defines it, and the analysis of \
 all randomised participants when the source gives more than one.
-- Map each arm to the Treatment it matches at the same level of detail (drug and dose). \
-Use "{not_in_network}" for an arm whose drug or dose is not in the list, and name that \
-arm in unmapped_arms.
-- `arm` is the arm's name as the source gives it.
+- Map each arm to the Treatment it matches at the same level of detail as the list (for \
+example drug and dose). Leave new_treatment_name empty for those arms.
+- An arm whose drug meets the eligibility rule but is not in the list is a new \
+Treatment: use "{new_treatment}" and give new_treatment_name at the same level of \
+detail as the list, in the same style (for example "Drugname 250 mg"). Give arms of the \
+same new Treatment the same name.
+- Use "{not_in_network}" for an arm whose drug doesn't meet the eligibility rule, and \
+name that arm in unmapped_arms.
+- `arm` is the arm's name as the source gives it. List every randomised arm, even two \
+that map to the same Treatment: they are combined later, by rule.
+- design: "parallel" when participants are randomised to one treatment each (any number \
+of arms); "crossover" when each participant receives the treatments in turn; \
+"within-participant" when each participant's body sides (or eyes, or lesions) are \
+randomised to different treatments at the same time, a split-body trial, whose arms \
+count sides, not participants; "cluster" when groups (wards, practices, schools) are \
+randomised. For a cluster trial, give the mean number of participants per cluster (the \
+source's own, or participants divided by clusters when it gives both) and the \
+intra-cluster correlation (ICC) as a proportion between 0 and 1 (5% is 0.05) only if \
+the source states it; otherwise null. For other designs, both are null.
+- For a crossover trial, `arms` holds the data over all periods, and first_period_arms \
+the first period's data when the source reports it separately (otherwise null). Set \
+paired_estimate when the source reports a within-participant (paired) effect estimate \
+for the Outcome. For other designs, first_period_arms is null and paired_estimate false.
+- For a cluster trial, `arms` holds the counts as reported. Set cluster_adjusted_estimate \
+when the source reports an effect estimate for the Outcome adjusted for clustering; \
+otherwise, and for other designs, false.
 - study_label is the trial's acronym or name, as the source gives it, or "First author \
 year" when it has none.
 
-Risk of bias: for each Outcome you report, judge the result you extracted with the Cochrane \
-RoB 2 tool for randomised parallel-group trials (a crossover trial's first-period data are \
-analysed as a parallel trial). Judge each of the five domains by the tool's signalling \
+Risk of bias: for each Outcome in outcomes, judge its result with the Cochrane RoB 2 tool \
+for randomised parallel-group trials (a crossover trial is judged on its first-period \
+data, as a parallel trial). Judge each of the five domains by the tool's signalling \
 questions as "low", "some-concerns" or "high", and give its support: one or two sentences \
 on what the source says, or does not say, that decides it. When the source is silent on a \
 point the tool needs, judge it as the tool says to judge missing information. The overall \
@@ -57,9 +90,11 @@ which domains decide it."""
 def system(definition: LivingMetaAnalysisDefinition) -> str:
     return SYSTEM.format(
         title=definition.title,
+        eligibility_rule=definition.eligibility_rule or "Any drug in the list below.",
         treatments="\n".join(f"- {t.id}: {t.name}" for t in definition.treatments),
         outcomes="\n".join(f"- {o.id}: {o.name}" for o in definition.outcomes),
         not_in_network=NOT_IN_NETWORK,
+        new_treatment=NEW_TREATMENT,
     )
 
 
@@ -70,14 +105,16 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
             "arm": {"type": "string"},
             "treatment": {
                 "type": "string",
-                "enum": [*(t.id for t in definition.treatments), NOT_IN_NETWORK],
+                "enum": [*(t.id for t in definition.treatments), NEW_TREATMENT, NOT_IN_NETWORK],
             },
+            "new_treatment_name": {"type": "string"},
             "events": {"type": "integer"},
             "total": {"type": "integer"},
         },
-        "required": ["arm", "treatment", "events", "total"],
+        "required": ["arm", "treatment", "new_treatment_name", "events", "total"],
         "additionalProperties": False,
     }
+    arms = {"type": "array", "items": arm}
     level = {"type": "string", "enum": list(ROB2_LEVELS)}
     domain = {
         "type": "object",
@@ -104,20 +141,58 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
         "type": "object",
         "properties": {
             "outcome": {"type": "string", "enum": [o.id for o in definition.outcomes]},
-            "arms": {"type": "array", "items": arm},
+            "arms": arms,
+            "first_period_arms": {"anyOf": [arms, {"type": "null"}]},
+            "paired_estimate": {"type": "boolean"},
+            "cluster_adjusted_estimate": {"type": "boolean"},
             "rob2": rob2,
         },
-        "required": ["outcome", "arms", "rob2"],
+        "required": [
+            "outcome",
+            "arms",
+            "first_period_arms",
+            "paired_estimate",
+            "cluster_adjusted_estimate",
+            "rob2",
+        ],
+        "additionalProperties": False,
+    }
+    number_or_null = {"anyOf": [{"type": "number"}, {"type": "null"}]}
+    design = {
+        "type": "object",
+        "properties": {
+            "kind": {"type": "string", "enum": list(STUDY_DESIGNS)},
+            "mean_cluster_size": number_or_null,
+            "icc": number_or_null,
+        },
+        "required": ["kind", "mean_cluster_size", "icc"],
+        "additionalProperties": False,
+    }
+    without_numbers = {
+        "type": "object",
+        "properties": {
+            "outcome": {"type": "string", "enum": [o.id for o in definition.outcomes]},
+            "why": {"type": "string"},
+        },
+        "required": ["outcome", "why"],
         "additionalProperties": False,
     }
     return {
         "type": "object",
         "properties": {
             "study_label": {"type": "string"},
+            "design": design,
             "outcomes": {"type": "array", "items": outcome},
+            "reported_without_numbers": {"type": "array", "items": without_numbers},
             "unmapped_arms": {"type": "array", "items": {"type": "string"}},
         },
-        "required": ["study_label", "outcomes", "unmapped_arms"],
+        "required": [
+            "study_label",
+            "design",
+            "outcomes",
+            "reported_without_numbers",
+            "unmapped_arms",
+        ],
         "additionalProperties": False,
     }
 

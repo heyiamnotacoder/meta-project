@@ -34,6 +34,7 @@ from meta_project.evidence._types import (
     ROB2_LEVELS,
     ROB2_PARALLEL_DOMAINS,
     SOURCE_KINDS,
+    STUDY_DESIGNS,
     STUDY_REPORTS,
     TRIAGE_DECISIONS,
     ArmCount,
@@ -72,9 +73,11 @@ from meta_project.evidence._types import (
     StudyDesign,
     StudyReport,
     Treatment,
+    TreatmentAddition,
     TriageDecision,
     TriageJudgement,
     UpdateNote,
+    treatment_name_key,
 )
 
 __all__ = [
@@ -89,6 +92,7 @@ __all__ = [
     "ROB2_LEVELS",
     "ROB2_PARALLEL_DOMAINS",
     "SOURCE_KINDS",
+    "STUDY_DESIGNS",
     "STUDY_REPORTS",
     "TRIAGE_DECISIONS",
     "ArmCount",
@@ -128,9 +132,11 @@ __all__ = [
     "StudyDesign",
     "StudyReport",
     "Treatment",
+    "TreatmentAddition",
     "TriageDecision",
     "TriageJudgement",
     "UpdateNote",
+    "treatment_name_key",
 ]
 
 

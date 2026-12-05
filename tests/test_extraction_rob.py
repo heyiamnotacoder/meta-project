@@ -65,15 +65,26 @@ def test_an_unusable_rob_2_answer_leaves_only_that_outcome_unassessed(
     (tmp_path / "lma").mkdir()
     (tmp_path / "lma" / "living-meta-analysis.yaml").write_text(DEFINITION)
     definition = EvidenceStore(tmp_path).load("lma").definition
-    response = {"outcome": "response", "arms": ARMS, "rob2": GOOD}
-    sae = {"outcome": "sae", "arms": ARMS} | ({} if bad is None else {"rob2": bad})
+    as_reported = {"first_period_arms": None, "paired_estimate": False}
+    as_reported |= {"cluster_adjusted_estimate": False}
+    response = {"outcome": "response", "arms": ARMS, "rob2": GOOD} | as_reported
+    sae = {"outcome": "sae", "arms": ARMS} | as_reported | ({} if bad is None else {"rob2": bad})
+    parallel = {"kind": "parallel", "mean_cluster_size": None, "icc": None}
     record = ScreenedRecord("pubmed:1", "pubmed", "A trial", date(2026, 12, 1), "1", None, ())
 
     study = extraction.extract(
         record,
         SourceText("abstract", "pubmed:1", "Abstract."),
         definition,
-        OneReply({"study_label": "T1", "outcomes": [response, sae], "unmapped_arms": []}),
+        OneReply(
+            {
+                "study_label": "T1",
+                "design": parallel,
+                "outcomes": [response, sae],
+                "reported_without_numbers": [],
+                "unmapped_arms": [],
+            }
+        ),
         date(2026, 12, 4),
     ).study
 

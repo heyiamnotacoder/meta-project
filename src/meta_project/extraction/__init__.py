@@ -1,11 +1,11 @@
 """`extraction`: per-arm data for each Outcome a new study reports (ADR-0003).
 
 Opus reads the best available source text and maps the study's arms to the Living
-Meta-analysis's Treatments and Outcomes. In the same call it judges each extracted
-Outcome's risk of bias with RoB 2 (ADR-0012). The design rules (multi-arm, crossover,
-cluster) live here too, in `apply_design_rules`; `extract` does not apply them yet
-(#16 part 2 wires them in). Every Included Study it makes
-records the Pipeline Version (model plus prompt set) that extracted it.
+Meta-analysis's Treatments and Outcomes, then `apply_design_rules` (multi-arm,
+crossover, cluster; ADR-0006) turns the reported arms into analysable ones. In the same
+call it judges each extracted Outcome's risk of bias with RoB 2 (ADR-0012). Every
+Included Study it makes records the Pipeline Version (model plus prompt set) that
+extracted it.
 """
 
 from meta_project.extraction._design_rules import (
@@ -32,9 +32,11 @@ from meta_project.extraction._extract import (
     ExtractionVersion,
     extract,
 )
+from meta_project.extraction._prompts import NEW_TREATMENT
 
 __all__ = [
     "DEFAULT_ICC",
+    "NEW_TREATMENT",
     "PIPELINE_VERSION",
     "Adjustment",
     "AppliedDesign",

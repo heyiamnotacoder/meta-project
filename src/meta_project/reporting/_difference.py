@@ -8,7 +8,7 @@ import math
 from dataclasses import dataclass
 
 from meta_project.evidence import IncludedStudy, SourceKind
-from meta_project.reporting._outcome import OutcomeAnalysis
+from meta_project.reporting._outcome import OutcomeAnalysis, UnpooledReason
 from meta_project.reporting._snapshot import AnalysedLivingMetaAnalysis
 
 
@@ -54,12 +54,37 @@ class RankChange:
 
 
 @dataclass(frozen=True)
+class AddedTreatment:
+    """A Treatment the update created for an eligible drug new to the network."""
+
+    name: str
+    study_label: str
+    """The study it was created for."""
+
+
+@dataclass(frozen=True)
+class PoolingChange:
+    """An Included Study that left or joined one Outcome's pooled estimate."""
+
+    outcome: str
+    study_id: str
+    study_label: str
+    not_pooled: UnpooledReason | None
+    """Why it is not pooled now, or None when it is pooled now and wasn't before."""
+
+
+@dataclass(frozen=True)
 class VersionDifference:
+    treatments_added: tuple[AddedTreatment, ...]
     studies_added: tuple[AddedStudy, ...]
+    pooling_changes: tuple[PoolingChange, ...]
+    """Included Studies newly listed as not pooled, or newly pooled, Outcome by Outcome."""
     estimate_changes: tuple[EstimateChange, ...]
-    """Each Treatment of a new study vs the reference, in every Outcome the study entered."""
+    """Each Treatment of a new or newly pooled study vs the reference, in every Outcome
+    that study entered, where either version has an estimate."""
     rank_changes: tuple[RankChange, ...]
-    """Every Treatment whose place changed, in every Outcome a new study entered."""
+    """Every Treatment whose place changed, in every Outcome a new or newly pooled study
+    entered."""
 
 
 def difference(
@@ -68,18 +93,60 @@ def difference(
     old_ids = {study.id for study in before.studies}
     added = tuple(study for study in after.studies if study.id not in old_ids)
     outcome_order = [o.id for o in after.definition.outcomes]
-    entered = {outcome for study in added for outcome in study.outcomes}
+    labels = {study.id: study.label for study in after.studies}
+    pooling: list[PoolingChange] = []
     estimates: list[EstimateChange] = []
     ranks: list[RankChange] = []
-    for outcome_id in (o for o in outcome_order if o in entered):
+    for outcome_id in outcome_order:
         old, new = _find(before, outcome_id), _find(after, outcome_id)
-        estimates += _estimate_changes(outcome_id, old, new, added)
-        ranks += _rank_changes(outcome_id, old, new)
+        changes = _pooling_changes(old, new, labels)
+        newly_pooled = {c.study_id for c in changes if c.not_pooled is None}
+        moved = (*added, *(s for s in after.studies if s.id in newly_pooled))
+        pooling += changes
+        if any(outcome_id in study.outcomes for study in moved):
+            estimates += _estimate_changes(outcome_id, old, new, moved)
+            ranks += _rank_changes(outcome_id, old, new)
     return VersionDifference(
+        treatments_added=_treatments_added(before, after, labels),
         studies_added=tuple(_added(study, outcome_order) for study in added),
+        pooling_changes=tuple(pooling),
         estimate_changes=tuple(estimates),
         rank_changes=tuple(ranks),
     )
+
+
+def _treatments_added(
+    before: AnalysedLivingMetaAnalysis,
+    after: AnalysedLivingMetaAnalysis,
+    labels: dict[str, str],
+) -> tuple[AddedTreatment, ...]:
+    old = {t.id for t in before.definition.treatments}
+    return tuple(
+        AddedTreatment(t.name, labels.get(t.added.study, t.added.study))
+        for t in after.definition.treatments
+        if t.id not in old and t.added is not None
+    )
+
+
+def _pooling_changes(
+    old: OutcomeAnalysis | None, new: OutcomeAnalysis | None, labels: dict[str, str]
+) -> list[PoolingChange]:
+    """In the order of the new list of unpooled studies, then the newly pooled ones."""
+    if new is None:
+        return []
+    was = {} if old is None else {u.study_id: u.reason for u in old.unpooled}
+    now = {u.study_id: u.reason for u in new.unpooled}
+    in_network = {s.study_id for s in new.network.studies}
+    outcome = new.outcome.id
+    return [
+        PoolingChange(outcome, study, labels[study], reason)
+        for study, reason in now.items()
+        if was.get(study) != reason
+    ] + [
+        PoolingChange(outcome, study, labels[study], None)
+        for study in was
+        if study not in now and study in in_network
+    ]
 
 
 def _added(study: IncludedStudy, outcome_order: list[str]) -> AddedStudy:
@@ -101,17 +168,17 @@ def _estimate_changes(
     outcome_id: str,
     old: OutcomeAnalysis | None,
     new: OutcomeAnalysis | None,
-    added: tuple[IncludedStudy, ...],
+    moved: tuple[IncludedStudy, ...],
 ) -> list[EstimateChange]:
     if new is None or new.fit is None:
         return []
     reference = new.fit.reference
-    in_new_studies: list[str] = []
-    for study in added:
+    treatments: list[str] = []
+    for study in moved:
         for arm in study.outcomes.get(outcome_id, ()):
-            if arm.treatment != reference and arm.treatment not in in_new_studies:
-                in_new_studies.append(arm.treatment)
-    return [
+            if arm.treatment != reference and arm.treatment not in treatments:
+                treatments.append(arm.treatment)
+    changes = [
         EstimateChange(
             outcome=outcome_id,
             treatment=treatment,
@@ -121,8 +188,10 @@ def _estimate_changes(
             else None,
             after=_interval(new, treatment),
         )
-        for treatment in in_new_studies
+        for treatment in treatments
     ]
+    # A Treatment with no estimate in either version (e.g. not yet connected) didn't move.
+    return [c for c in changes if c.before is not None or c.after is not None]
 
 
 def _interval(analysis: OutcomeAnalysis, treatment: str) -> Interval | None:

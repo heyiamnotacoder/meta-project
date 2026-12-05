@@ -1,5 +1,6 @@
 """The evidence state of one Living Meta-analysis, as read from the evidence store."""
 
+import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field, replace
 from datetime import date
@@ -24,9 +25,31 @@ class EvidenceError(ValueError):
 
 
 @dataclass(frozen=True)
+class TreatmentAddition:
+    """When the pipeline created a Treatment for an eligible drug new to the network."""
+
+    version: str
+    """The version that added it."""
+    study: str
+    """The Included Study whose arm it was created for."""
+
+
+@dataclass(frozen=True)
 class Treatment:
     id: str
     name: str
+    added: TreatmentAddition | None = None
+    """None for a Treatment of the definition (the Seed's); set for one the pipeline
+    created automatically, at the Seed's level of detail (spec #1, story 49)."""
+
+    @property
+    def name_key(self) -> str:
+        """The name with case, spaces and punctuation ignored: "Drug 5mg" is "drug 5 mg"."""
+        return treatment_name_key(self.name)
+
+
+def treatment_name_key(name: str) -> str:
+    return re.sub(r"[\W_]+", "", name.casefold())
 
 
 @dataclass(frozen=True)
@@ -110,6 +133,18 @@ class LivingMetaAnalysisDefinition:
 
     def treatment(self, treatment_id: str) -> Treatment:
         return next(t for t in self.treatments if t.id == treatment_id)
+
+    def with_treatments(self, treatments: Iterable[Treatment]) -> "LivingMetaAnalysisDefinition":
+        """The definition with Treatments the pipeline added for drugs new to the network.
+        An id or name already in the network raises `EvidenceError`."""
+        current = list(self.treatments)
+        for treatment in treatments:
+            if treatment.added is None:
+                raise EvidenceError(f"Treatment {treatment.id} was not added by an update")
+            if any(t.id == treatment.id or t.name_key == treatment.name_key for t in current):
+                raise EvidenceError(f"Treatment {treatment.id} ({treatment.name}) already exists")
+            current.append(treatment)
+        return replace(self, treatments=tuple(current))
 
 
 @dataclass(frozen=True)
@@ -209,6 +244,9 @@ class ExtractionProvenance:
     pipeline_version: str
     model: str
     """The model that actually answered, as the API reported it."""
+    notes: Mapping[str, str] = field(default_factory=dict)
+    """How a design rule changed an Outcome's numbers from what the source reports, keyed
+    by Outcome id, such as the design effect and the ICC it assumed (ADR-0006)."""
 
 
 @dataclass(frozen=True)
@@ -426,6 +464,8 @@ class EvidenceUpdate:
     note: UpdateNote
     snapshot: Mapping[str, object]
     """The frozen site snapshot of the new version, already checked against the schema."""
+    treatments: tuple[Treatment, ...] = ()
+    """Treatments created by this update for drugs new to the network (ADR-0012)."""
 
 
 @dataclass(frozen=True)
@@ -490,6 +530,10 @@ class EvidenceState:
             for s in self.studies
             if outcome_id in s.reported_without_data
         )
+
+    def with_treatments(self, treatments: Iterable[Treatment]) -> "EvidenceState":
+        """The state after adding Treatments for drugs new to the network (ADR-0012)."""
+        return replace(self, definition=self.definition.with_treatments(treatments))
 
     def with_studies(self, studies: Iterable[IncludedStudy]) -> "EvidenceState":
         """The state after including `studies`, in order, so that no trial's patients are
