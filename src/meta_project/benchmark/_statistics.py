@@ -188,11 +188,18 @@ def _network(reference: Mapping[str, Any]) -> stats.BinaryNetwork:
     )
 
 
+def _frequentist(fit: stats.NetworkFit) -> stats.FrequentistDiagnostics:
+    """The diagnostics of a frequentist fit; the frequentist suites only fit those."""
+    if not isinstance(fit.diagnostics, stats.FrequentistDiagnostics):
+        raise TypeError("expected a frequentist fit")
+    return fit.diagnostics
+
+
 def _netmeta_checks(
     reference: Mapping[str, Any], effects: str, fit: stats.NetworkFit
 ) -> tuple[Check, ...]:
     expected = reference[effects]
-    diagnostics = fit.diagnostics
+    diagnostics = _frequentist(fit)
     dbt, want_dbt = diagnostics.design_by_treatment, expected["design_by_treatment"]
     return (
         _league(expected["league"], fit.league),
@@ -219,7 +226,7 @@ def _stata_checks(reference: Mapping[str, Any], fit: stats.NetworkFit) -> tuple[
     """Stata's consistency model (effects vs the reference, τ), its global inconsistency
     test and its side-splits. Stata gives each side's standard error, not its interval."""
     consistency, inconsistency = reference["consistency"], reference["inconsistency"]
-    dbt = fit.diagnostics.design_by_treatment
+    dbt = _frequentist(fit).design_by_treatment
     splits = [
         {
             "treatment": s["treatment"],

@@ -6,8 +6,10 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "anthropic>=2.17.0",
+    "jax>=0.12",
     "jsonschema>=4.23",
     "numpy>=2.1",
+    "numpyro>=0.22",
     "openpyxl>=3.1.5",
     "pyyaml>=6.0",
     "scipy>=1.14",
@@ -43,6 +45,11 @@ addopts = "-ra"
 [tool.mypy]
 strict = true
 files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+# NumPyro ships no type information; it is confined to `stats/_mcmc.py` and `_posterior.py`.
+module = ["numpyro", "numpyro.*"]
+ignore_missing_imports = true
 
 [tool.ruff]
 line-length = 100
