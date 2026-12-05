@@ -98,10 +98,12 @@ def _model(
                     dist.Binomial(total_count=jnp.asarray(totals), logits=linear),
                     obs=jnp.asarray(events),
                 )
-            case NormalArms(means=means, standard_errors=standard_errors, scale=scale):
+            case NormalArms(means=means, standard_errors=standard_errors, multiplier=multiplier):
                 numpyro.sample(
                     "m",
-                    dist.Normal(linear * jnp.asarray(scale)[:, None], jnp.asarray(standard_errors)),
+                    dist.Normal(
+                        linear * jnp.asarray(multiplier)[:, None], jnp.asarray(standard_errors)
+                    ),
                     obs=jnp.asarray(means),
                 )
 

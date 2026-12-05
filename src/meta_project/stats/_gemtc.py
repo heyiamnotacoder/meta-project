@@ -74,11 +74,11 @@ class BinomialArms:
 @dataclass(frozen=True)
 class NormalArms:
     """Each arm's mean and its standard error; the linear predictor of study s is
-    multiplied by `scale[s]` (1 for the identity link, s_pooled / J for the smd link)."""
+    multiplied by `multiplier[s]` (1 for the identity link, s_pooled / J for the smd link)."""
 
     means: NDArray[np.float64]  # (studies, max_arms)
     standard_errors: NDArray[np.float64]  # (studies, max_arms)
-    scale: NDArray[np.float64]  # (studies,)
+    multiplier: NDArray[np.float64]  # (studies,)
 
 
 @dataclass(frozen=True)
@@ -244,14 +244,14 @@ def _normal_arms(
     predictor is scaled by s_pooled / J, so that delta is Hedges' g (gemtc's `ll.normal.smd`)."""
     means = np.zeros(shape)
     standard_errors = np.ones(shape)
-    scale = np.ones(shape[0])
+    multiplier = np.ones(shape[0])
     for s, study in enumerate(studies):
         for k, arm in enumerate(study.arms):
             means[s, k], standard_errors[s, k] = arm.mean, arm.sd / math.sqrt(arm.total)
         if standardised:
             sd, df = pooled_sd([a.sd for a in study.arms], [a.total for a in study.arms])
-            scale[s] = sd / hedges_j_approximate(df)
-    return NormalArms(means, standard_errors, scale)
+            multiplier[s] = sd / hedges_j_approximate(df)
+    return NormalArms(means, standard_errors, multiplier)
 
 
 def _only[S: (BinaryStudy, ContinuousStudy)](

@@ -32,20 +32,11 @@ from meta_project.stats import (
 
 FIXTURES = Path(__file__).parent / "fixtures" / "gemtc"
 # Spec #1, Seed Reproduction tolerance (Bayesian): each posterior median and 95% CrI bound
-# within ±0.02 on the log-OR scale, or a multiple of the Monte Carlo standard error if
-# larger; SUCRA within ±3 percentage points. The Parkinson's network's differences are of
-# the same size as the smoking network's log odds ratios, so the same tolerance applies.
+# within ±0.02 on the log-OR scale, or 2x the Monte Carlo standard error if larger;
+# SUCRA within ±3 percentage points. The smoking network is checked against it as is.
 TOLERANCE = 0.02
-# This module checks about a hundred bounds against gemtc at once, so it allows 3 Monte
-# Carlo standard errors rather than 2: at 2, a few would miss by chance alone. (A long run
-# of the common-effect MD model, whose exact posterior is known, misses it by 2.4 MCSE at
-# the test's seed and by less than 1 at others.)
-MCSE_MULTIPLE = 3
-# Node-split CrI bounds have no Monte Carlo standard error of their own. The Parkinson's
-# random-effects node-splits are 1 to 6 units wide, and even 160,000 draws leave their
-# bounds up to 0.075 from gemtc's (whose own SMD run has a heterogeneity R-hat of 1.03),
-# so the check allows 3% of the interval's width.
-NODE_SPLIT_WIDTH_SHARE = 0.03
+SEED_REPRODUCTION = 2
+"""Monte Carlo standard errors a CrI bound may miss by, under spec #1."""
 SUCRA_TOLERANCE = 0.03
 # Node-split p-values are tail probabilities from two separate MCMC runs, so they get a
 # looser check: they must agree on whether the comparison is inconsistent.
@@ -96,6 +87,10 @@ class Case:
     effects: Effects
     expected: dict[str, Any]
     sampler: SamplerSettings
+    mcse_multiple: float = SEED_REPRODUCTION
+    """Monte Carlo standard errors a posterior CrI bound may miss gemtc's by."""
+    node_split_width_share: float = 0.0
+    """Share of gemtc's node-split CrI width a bound may miss by (it has no MCSE)."""
     relative_effects: dict[str, Any] | None = None
     """gemtc's fit of the same data given as relative effects (`data.re`), for MD only."""
 
@@ -107,12 +102,26 @@ def _case(name: str) -> Case:
         return Case(_smoking(), effects, _load("smoking")[effects], SamplerSettings())
     reference = _load("parkinson")
     relative_effects = reference["MD_relative_effects"][effects] if measure == "MD" else None
-    # Seven studies barely inform the heterogeneity SD, whose long tail then sets the
-    # random-effects CrI bounds. At the default run length their Monte Carlo error is about
-    # 0.05, too coarse to check against gemtc, so these runs are four times longer.
+    # A check of the normal-likelihood model, not a Seed Reproduction (the MD tolerance is
+    # #10's to set), on a network sparser than any Seed's (ADR-0015):
+    # - Seven studies barely inform the heterogeneity SD, whose long tail then sets the
+    #   random-effects CrI bounds. At the default run length their Monte Carlo error is about
+    #   0.05, so the random-effects runs are four times longer.
+    # - About sixty bounds are checked at once, so a bound may miss by 3 MCSE, not 2: the
+    #   common-effect MD model, whose exact posterior is known, misses it by 2.4 MCSE at
+    #   this seed and by less than 1 at four others.
+    # - Node-split bounds have no MCSE of their own; even 160,000 draws leave them up to
+    #   0.075 from gemtc's (whose own SMD heterogeneity SD has R-hat 1.03) on intervals 1 to
+    #   6 units wide, so they may miss by 3% of the width.
     sampler = SamplerSettings(draws=10000) if effects == "random" else SamplerSettings()
     return Case(
-        _parkinson(measure), effects, reference[measure][effects], sampler, relative_effects
+        _parkinson(measure),
+        effects,
+        reference[measure][effects],
+        sampler,
+        mcse_multiple=3,
+        node_split_width_share=0.03,
+        relative_effects=relative_effects,
     )
 
 
@@ -134,43 +143,40 @@ def fitted_case(request: pytest.FixtureRequest) -> tuple[NetworkFit, Case]:
     return network_fit, case
 
 
-@pytest.fixture
-def fitted(fitted_case: tuple[NetworkFit, Case]) -> tuple[NetworkFit, dict[str, Any]]:
-    network_fit, case = fitted_case
-    return network_fit, case.expected
-
-
 def _diagnostics(network_fit: NetworkFit) -> BayesianDiagnostics:
     assert isinstance(network_fit.diagnostics, BayesianDiagnostics)
     return network_fit.diagnostics
 
 
 def test_posterior_medians_and_credible_intervals_match_gemtc(
-    fitted: tuple[NetworkFit, dict[str, Any]],
+    fitted_case: tuple[NetworkFit, Case],
 ) -> None:
-    network_fit, expected = fitted
-    _assert_effects_match(network_fit, expected)
+    network_fit, case = fitted_case
+    _assert_effects_match(network_fit, case.expected, case.mcse_multiple)
 
 
 def test_a_mean_difference_from_arms_matches_gemtc_fed_relative_effects(
     fitted_case: tuple[NetworkFit, Case],
 ) -> None:
-    """The Drucker Seed feeds its continuous Outcomes to gemtc as relative effects built
-    from arm means (`data.re`); with gemtc's vague priors that is the same model."""
+    """gemtc also takes an MD as relative effects built from arm means (`data.re`); with
+    its vague priors that is the same model, so our arm-level fit must match both."""
     network_fit, case = fitted_case
     if case.relative_effects is None:
         pytest.skip("only mean differences have a relative-effects form in gemtc")
 
-    _assert_effects_match(network_fit, case.relative_effects)
+    _assert_effects_match(network_fit, case.relative_effects, case.mcse_multiple)
 
 
-def test_om_scale_matches_gemtc(fitted: tuple[NetworkFit, dict[str, Any]]) -> None:
-    network_fit, expected = fitted
+def test_om_scale_matches_gemtc(fitted_case: tuple[NetworkFit, Case]) -> None:
+    network_fit, case = fitted_case
+    expected = case.expected
 
     assert _diagnostics(network_fit).om_scale == pytest.approx(expected["om_scale"], abs=1e-12)
 
 
-def _assert_effects_match(network_fit: NetworkFit, expected: dict[str, Any]) -> None:
+def _assert_effects_match(
+    network_fit: NetworkFit, expected: dict[str, Any], mcse_multiple: float
+) -> None:
     mcse = {e.treatment: e for e in _diagnostics(network_fit).monte_carlo_error}
     assert {e.treatment for e in network_fit.effects} == {
         e["treatment"] for e in expected["effects"]
@@ -183,18 +189,20 @@ def _assert_effects_match(network_fit: NetworkFit, expected: dict[str, Any]) -> 
             (ours.lower, want["lower"], error.lower),
             (ours.upper, want["upper"], error.upper),
         ]:
-            assert value == pytest.approx(theirs, abs=max(TOLERANCE, MCSE_MULTIPLE * se))
+            assert value == pytest.approx(theirs, abs=max(TOLERANCE, mcse_multiple * se))
 
 
-def test_heterogeneity_matches_gemtc(fitted: tuple[NetworkFit, dict[str, Any]]) -> None:
-    network_fit, expected = fitted
+def test_heterogeneity_matches_gemtc(fitted_case: tuple[NetworkFit, Case]) -> None:
+    network_fit, case = fitted_case
+    expected = case.expected
     tau = expected["sd"]["median"] if "sd" in expected else 0.0
 
     assert math.sqrt(network_fit.tau2) == pytest.approx(tau, abs=TOLERANCE)
 
 
-def test_sucra_matches_gemtc(fitted: tuple[NetworkFit, dict[str, Any]]) -> None:
-    network_fit, expected = fitted
+def test_sucra_matches_gemtc(fitted_case: tuple[NetworkFit, Case]) -> None:
+    network_fit, case = fitted_case
+    expected = case.expected
 
     assert network_fit.ranking.method == "SUCRA"
     ours = {s.treatment: s.score for s in network_fit.ranking.scores}
@@ -205,8 +213,10 @@ def test_sucra_matches_gemtc(fitted: tuple[NetworkFit, dict[str, Any]]) -> None:
     assert scores == sorted(scores, reverse=True), "rankings are listed best first"
 
 
-def test_node_splits_match_gemtc(fitted: tuple[NetworkFit, dict[str, Any]]) -> None:
-    network_fit, expected = fitted
+def test_node_splits_match_gemtc(fitted_case: tuple[NetworkFit, Case]) -> None:
+    network_fit, case = fitted_case
+    expected = case.expected
+    node_split_width_share = case.node_split_width_share
 
     ours = {frozenset((s.treatment, s.versus)): s for s in network_fit.node_splits}
     assert set(ours) == {frozenset((s["t1"], s["t2"])) for s in expected["node_splits"]}
@@ -227,15 +237,15 @@ def test_node_splits_match_gemtc(fitted: tuple[NetworkFit, dict[str, Any]]) -> N
             width = theirs["upper"] - theirs["lower"]
             assert ours_bounds == pytest.approx(
                 [theirs["lower"], theirs["upper"]],
-                abs=max(3 * TOLERANCE, NODE_SPLIT_WIDTH_SHARE * width),
+                abs=max(3 * TOLERANCE, node_split_width_share * width),
             )
         assert split.p_value == pytest.approx(want["p_value"], abs=P_VALUE_TOLERANCE)
 
 
 def test_league_table_holds_every_ordered_pair_consistently(
-    fitted: tuple[NetworkFit, dict[str, Any]],
+    fitted_case: tuple[NetworkFit, Case],
 ) -> None:
-    network_fit, _ = fitted
+    network_fit, _ = fitted_case
     league = {(c.treatment, c.versus): c for c in network_fit.league}
     treatments = [network_fit.reference, *(e.treatment for e in network_fit.effects)]
 

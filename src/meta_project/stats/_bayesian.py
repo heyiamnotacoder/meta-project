@@ -58,6 +58,7 @@ __all__ = ["fit_bayesian"]
 
 
 def fit_bayesian(network: Network, model: BayesianModel) -> NetworkFit:
+    # Two identical arms, so the type checker sees one study type per call of `_fit`.
     match network:
         case BinaryNetwork():
             return _fit(pooled_network(network), network.better, link(network), model)

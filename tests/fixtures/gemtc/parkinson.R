@@ -8,8 +8,9 @@
 # - MD:  link "identity": theta = mu + delta, se = the arm's standard error.
 # - SMD: link "smd": theta = (mu + delta) * s_pooled / J, se = sd / sqrt(n), with the SD
 #        pooled over the study's arms and J = 1 - 3 / (4 * (N - arms) - 1).
-# - MD as relative effects: the same data as gemtc's `parkinson_diff` (`data.re`), the form
-#   in which the Drucker Seed feeds its continuous Outcomes to gemtc. Consistency model only.
+# - MD as relative effects: the same data as gemtc's `parkinson_diff` (`data.re`), built from
+#   the arm means. With gemtc's vague priors it is the same model as the arm-level MD, so the
+#   arm-level fit is checked against both. Consistency model only.
 # Long chains keep gemtc's own Monte Carlo error far below the test tolerance.
 library(gemtc)
 library(jsonlite)
