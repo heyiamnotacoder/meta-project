@@ -15,6 +15,18 @@ dependencies = [
     "scipy>=1.14",
 ]
 
+[project.optional-dependencies]
+# Docling for open-access PDFs (#14, ADR-0015): only the PDF converter and its layout and
+# table models, with no OCR engine installed at all. Torch comes from the CPU-only index
+# (below), so the daily workflow doesn't download the CUDA libraries.
+pdf = [
+    "docling-slim[convert-core,format-pdf,models-local]>=2.156.0",
+    # The table model needs OpenCV; the headless build has no GUI libraries.
+    "opencv-python-headless>=4.6.0.66",
+    "torch>=2.2.2",
+    "torchvision>=0.17",
+]
+
 [dependency-groups]
 dev = [
     "import-linter>=2.1",
@@ -30,6 +42,15 @@ dev = [
 [project.scripts]
 meta-project = "meta_project.pipeline:main"
 meta-project-benchmark = "meta_project.benchmark:main"
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", extra = "pdf", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cpu", extra = "pdf", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [build-system]
 requires = ["hatchling"]
@@ -49,6 +70,11 @@ files = ["src", "tests"]
 [[tool.mypy.overrides]]
 # NumPyro ships no type information; it is confined to `stats/_mcmc.py` and `_posterior.py`.
 module = ["numpyro", "numpyro.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# Docling is the optional `pdf` extra; without it, only `retrieval/_docling.py` loses types.
+module = ["docling.*"]
 ignore_missing_imports = true
 
 [tool.ruff]
@@ -138,4 +164,25 @@ source_modules = [
     "meta_project.retrieval",
 ]
 forbidden_modules = ["openpyxl"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Only the retrieval module converts PDFs (ADR-0015)"
+type = "forbidden"
+source_modules = [
+    "meta_project.benchmark",
+    "meta_project.pipeline",
+    "meta_project.reporting",
+    "meta_project.stats",
+    "meta_project.certainty",
+    "meta_project.evidence",
+    "meta_project.search",
+    "meta_project.screening",
+    "meta_project.extraction",
+    "meta_project.llm",
+    "meta_project.issues",
+    "meta_project.escalations",
+    "meta_project.seed",
+]
+forbidden_modules = ["docling"]
 allow_indirect_imports = true

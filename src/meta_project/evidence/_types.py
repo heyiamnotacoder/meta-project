@@ -371,8 +371,9 @@ class RoB2Judgement:
     """The reason for the overall judgement, where the judge gave one."""
 
 
-SourceKind = Literal["registry_results", "abstract"]
-"""Where the text an extraction read came from. Full text (#14) adds kinds here."""
+SourceKind = Literal["registry_results", "pmc_xml", "open_access_pdf", "abstract"]
+"""Where the text an extraction read came from, best first (#14): posted registry
+results, PubMed Central's open-access XML, an open-access PDF, the abstract."""
 SOURCE_KINDS: tuple[SourceKind, ...] = get_args(SourceKind)
 
 
@@ -668,6 +669,9 @@ class EvidenceUpdate:
     """The frozen site snapshot of the new version, already checked against the schema."""
     treatments: tuple[Treatment, ...] = ()
     """Treatments created by this update for drugs new to the network (ADR-0012)."""
+    source_texts: Mapping[str, str] = field(default_factory=dict)
+    """The text each new extracted study was read from, by study id (#14). Every study
+    with extraction provenance needs one."""
 
 
 @dataclass(frozen=True)
