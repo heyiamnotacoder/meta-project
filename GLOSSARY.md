@@ -47,6 +47,10 @@ The saved database queries for one Living Meta-analysis, one per searched databa
 The permanent record of every search hit ever screened for a Living Meta-analysis and the decision made on it. It is the source of the PRISMA flow, and no hit is screened twice.
 _Avoid_: search log, history
 
+**Source Text**:
+The text an Included Study's data was extracted from, kept beside it in the evidence store: the trial's posted registry results, its open-access full text (PubMed Central XML or an open-access PDF), or else its abstract, whichever was best (ADR-0015). Paywalled text is never fetched.
+_Avoid_: full text (when the abstract was all there was), paper
+
 **Pipeline Version**:
 The model IDs plus the prompt-set version that made an automated decision. Every Screening Ledger entry, extraction, RoB judgement and Update Note records the part that made it (screening's, extraction's or the Update Note's), so each decision can be scored against that version's Benchmark. A Benchmark report names the whole Pipeline Version it scored: screening and extraction together.
 _Avoid_: model version, prompt version (alone)
