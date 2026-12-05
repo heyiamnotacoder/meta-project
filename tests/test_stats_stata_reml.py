@@ -16,6 +16,7 @@ from meta_project.stats import (
     BinaryArm,
     BinaryNetwork,
     BinaryStudy,
+    FrequentistDiagnostics,
     FrequentistModel,
     NetworkFit,
     NotPooled,
@@ -87,6 +88,7 @@ def test_global_inconsistency_test_matches_stata(
     reference, network_fit = smoking
     expected = reference["inconsistency"]
 
+    assert isinstance(network_fit.diagnostics, FrequentistDiagnostics)
     test = network_fit.diagnostics.design_by_treatment
     assert test is not None
     assert test.df == expected["df"]
@@ -153,6 +155,8 @@ def test_common_effects_model_is_the_netmeta_one() -> None:
         assert ours.estimate == pytest.approx(theirs.estimate, abs=1e-9)
         assert ours.upper == pytest.approx(theirs.upper, abs=1e-9)
     # Cochran's Q, its df and I² describe the data, not the heterogeneity estimator.
+    assert isinstance(stata.diagnostics, FrequentistDiagnostics)
+    assert isinstance(netmeta.diagnostics, FrequentistDiagnostics)
     assert stata.diagnostics.q == pytest.approx(netmeta.diagnostics.q, abs=1e-9)
     assert stata.diagnostics.df == netmeta.diagnostics.df
 
@@ -198,6 +202,7 @@ def test_a_side_with_no_indirect_evidence_is_not_split() -> None:
     network_fit = fit(BinaryNetwork("placebo", (lone_trial,), "higher"), STATA_REML)
 
     assert network_fit.node_splits == ()
+    assert isinstance(network_fit.diagnostics, FrequentistDiagnostics)
     assert network_fit.diagnostics.design_by_treatment is None
 
 

@@ -3,13 +3,16 @@
 Every engine sits behind `fit` and returns the same `NetworkFit`: estimates vs the
 reference, the league table, rankings, heterogeneity, consistency diagnostics and the
 studies that could not be pooled. The network is binary (odds ratios) or continuous (mean
-or standardised mean differences). There is one engine so far, the frequentist one,
-in two styles (`netmeta` or Stata-REML); when the Bayesian engine (#8) arrives, the model
-specification picks the engine.
+or standardised mean differences). The model specification's type picks the engine:
+`FrequentistModel` (`netmeta`-style or Stata-REML-style) or `BayesianModel` (`gemtc`,
+binary networks only so far).
 """
 
+from meta_project.stats._bayesian import fit_bayesian
 from meta_project.stats._frequentist import comparison_evidence, fit_frequentist
 from meta_project.stats._types import (
+    BayesianDiagnostics,
+    BayesianModel,
     BinaryArm,
     BinaryNetwork,
     BinaryStudy,
@@ -28,21 +31,27 @@ from meta_project.stats._types import (
     GlobalInconsistencyTest,
     Interval,
     ModelSpec,
+    MonteCarloStandardErrors,
     Network,
     NetworkFit,
     NoConnectedEvidenceError,
     NodeSplit,
+    NotConvergedError,
     NotPooled,
     NotPooledReason,
+    ParameterConvergence,
     Ranking,
     RankScore,
     RelativeEffect,
+    SamplerSettings,
     StudyEstimate,
     UnsupportedNetworkError,
     global_inconsistency_test,
 )
 
 __all__ = [
+    "BayesianDiagnostics",
+    "BayesianModel",
     "BinaryArm",
     "BinaryNetwork",
     "BinaryStudy",
@@ -61,15 +70,19 @@ __all__ = [
     "GlobalInconsistencyTest",
     "Interval",
     "ModelSpec",
+    "MonteCarloStandardErrors",
     "Network",
     "NetworkFit",
     "NoConnectedEvidenceError",
     "NodeSplit",
+    "NotConvergedError",
     "NotPooled",
     "NotPooledReason",
+    "ParameterConvergence",
     "RankScore",
     "Ranking",
     "RelativeEffect",
+    "SamplerSettings",
     "StudyEstimate",
     "UnsupportedNetworkError",
     "comparison_evidence",
@@ -79,12 +92,17 @@ __all__ = [
 
 
 def fit(network: Network, model: ModelSpec) -> NetworkFit:
-    """Fit `network` with `model`, or raise `UnsupportedNetworkError`.
-
-    `NoConnectedEvidenceError` (a subclass) means no poolable study includes the
-    reference yet; it lists every study and why it was not pooled.
+    """Fit `network` with `model`.
 
     Studies that cannot be pooled (fewer than two arms, not connected to the reference,
     or engine-specific reasons) are left out and listed in `NetworkFit.not_pooled`.
+    Raises `UnsupportedNetworkError` if nothing can be fitted faithfully;
+    `NoConnectedEvidenceError` (a subclass) means no poolable study includes the
+    reference yet, and lists every study and why it was not pooled. Raises
+    `NotConvergedError` if a Bayesian run does not converge.
     """
-    return fit_frequentist(network, model)
+    match model:
+        case BayesianModel():
+            return fit_bayesian(network, model)
+        case FrequentistModel():
+            return fit_frequentist(network, model)
