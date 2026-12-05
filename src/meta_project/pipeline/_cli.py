@@ -45,8 +45,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     commands.add_parser(
         "daily-update",
         help=(
-            "Search and screen each Living Meta-analysis with a Search Strategy, then include "
-            "its eligible records as a new dated version, one Living Meta-analysis at a time."
+            "Search and screen each live Living Meta-analysis, then include its eligible "
+            "records as a new dated version, one Living Meta-analysis at a time."
         ),
     )
     seed = commands.add_parser(
@@ -120,6 +120,8 @@ def _daily_update_all(evidence_root: Path, spend_log: Path) -> bool:
         notices=pubmed,
         run_url=_run_url(),
     )
+    for living_meta_analysis_id, blockers in report.not_live.items():
+        print(f"{living_meta_analysis_id}: not live yet ({'; '.join(blockers)})")
     for living_meta_analysis_id, screened in report.screened.items():
         print(f"{living_meta_analysis_id}: {screened} new record(s) screened")
     for living_meta_analysis_id, version in report.published.items():

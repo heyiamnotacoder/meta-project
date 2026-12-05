@@ -11,7 +11,7 @@ Effects = Literal["common", "random"]
 FrequentistStyle = Literal["netmeta", "stata-reml"]
 """The Seed's frequentist model: R `netmeta` or Stata `network`/`mvmeta` REML (ADR-0002)."""
 Direction = Literal["higher", "lower"]
-Purpose = Literal["live", "benchmark"]
+Purpose = Literal["live", "skeleton", "benchmark"]
 PURPOSES: tuple[Purpose, ...] = get_args(Purpose)
 
 DUMMY_SOURCE = "dummy"
@@ -163,8 +163,14 @@ class LivingMetaAnalysisDefinition:
     search: SearchStrategy | None = None
     """None until the Living Meta-analysis is searched daily."""
     purpose: Purpose = "live"
-    """`benchmark` for the made-up Living Meta-analyses the Benchmark runs Dummy Studies
-    through. Every other Living Meta-analysis is `live`, and refuses Dummy Studies."""
+    """`skeleton` for the made-up Living Meta-analyses that test the plumbing end to end,
+    `benchmark` for the made-up ones the Benchmark runs Dummy Studies through. Every other
+    Living Meta-analysis is `live`. Only a `benchmark` one takes Dummy Studies, and only a
+    `live` one is ever searched daily."""
+    prospero: str | None = None
+    """The PROSPERO registration number (`CRD` and 11 or 12 digits), once registered. A
+    `live` Living Meta-analysis is searched daily only once it has one (spec #1, launch
+    procedure step 5)."""
     seed: SeedMetaAnalysis | None = None
     """None for a Living Meta-analysis without a Seed (the Skeleton)."""
 
@@ -684,6 +690,31 @@ class EvidenceState:
             and reproduction is not None
             and reproduction.accounted_for
         )
+
+    @property
+    def go_live_blockers(self) -> tuple[str, ...]:
+        """What still stands before the first daily run, in launch order (spec #1, launch
+        procedure): the Seed data checked by hand and signed off, Seed Reproduction passed,
+        the PROSPERO registration, and a Search Strategy to run. Empty once live (ADR-0016).
+        Made-up Living Meta-analyses are never live."""
+        definition = self.definition
+        if definition.purpose == "skeleton":
+            return ("it is a Skeleton Living Meta-analysis, made up to test the plumbing",)
+        if definition.purpose == "benchmark":
+            return ("it is a Benchmark Living Meta-analysis, made up for Dummy Studies",)
+        blockers = []
+        if definition.seed is not None:
+            if definition.seed.data_signed_off is None:
+                blockers.append("the Maintainer has not signed off the loaded Seed data")
+            if self.seed_reproduction is None:
+                blockers.append("Seed Reproduction has not been run")
+            elif not self.seed_reproduction.accounted_for:
+                blockers.append("Seed Reproduction has mismatches that are not traced")
+        if definition.prospero is None:
+            blockers.append("no PROSPERO registration is recorded")
+        if definition.search is None:
+            blockers.append("it has no Search Strategy")
+        return tuple(blockers)
 
     @property
     def awaiting_inclusion(self) -> tuple[LedgerEntry, ...]:
