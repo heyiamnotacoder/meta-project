@@ -1,4 +1,5 @@
-"""Loading a Seed's data into the evidence store, for the Maintainer to check and sign off."""
+"""Loading a Seed's data into the evidence store, for the Maintainer to check and sign off,
+and reproducing the Seed's published estimates from it (Seed Reproduction)."""
 
 from datetime import date
 from pathlib import Path
@@ -45,6 +46,11 @@ def reproduce_seed(
     """Fit every Outcome from the loaded data, compare with the Seed's published pooled
     estimates, and record the result in the evidence store."""
     state = store.load(living_meta_analysis_id)
+    if state.update_notes:
+        raise EvidenceError(
+            f"{living_meta_analysis_id}: the Seed Reproduction compares the Seed's own data "
+            "with its results, and this Living Meta-analysis has been updated since."
+        )
     fits = {o.outcome.id: o.fit for o in analyse(state).outcomes}
     reproduction = reproduce(state.definition, fits, seed_sources, today)
     store.write_seed_reproduction(living_meta_analysis_id, reproduction)

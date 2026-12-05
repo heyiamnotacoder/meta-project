@@ -21,7 +21,7 @@ export function SeedSection({
         {seed.pmid && <> · PMID {seed.pmid}</>}
       </p>
       <p className="meta">
-        Searched up to {seed.lastSearch}; the daily search starts from there.{" "}
+        Searched up to {seed.lastSearch}. New trials will be added from that date once daily updates start.{" "}
         {seed.licence}
       </p>
       <table>

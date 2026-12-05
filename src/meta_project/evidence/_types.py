@@ -509,22 +509,45 @@ class ReproducedEstimate:
 
 
 @dataclass(frozen=True)
+class Trace:
+    """Why some of an Outcome's estimates do not reproduce the Seed's: what was found, with
+    its evidence. It explains only the Treatments it names, so an estimate that stops
+    matching later is not covered by an old trace."""
+
+    why: str
+    treatments: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class OutcomeReproduction:
     outcome: str
     source: str
     """The Seed's results file, relative to the repository root."""
     estimates: tuple[ReproducedEstimate, ...]
-    trace: str | None = None
-    """Why the estimates that do not match differ: what was found, with its evidence."""
+    trace: Trace | None = None
 
     @property
     def matched(self) -> int:
         return sum(e.matches for e in self.estimates)
 
     @property
+    def total(self) -> int:
+        return len(self.estimates)
+
+    @property
+    def untraced(self) -> tuple[str, ...]:
+        """The Treatments whose estimates do not match and that no trace explains."""
+        traced = set(self.trace.treatments) if self.trace else set()
+        return tuple(
+            e.published.treatment
+            for e in self.estimates
+            if not e.matches and e.published.treatment not in traced
+        )
+
+    @property
     def accounted_for(self) -> bool:
-        """Every estimate matches, or the mismatches are traced."""
-        return self.matched == len(self.estimates) or self.trace is not None
+        """Every estimate matches, or its mismatch is traced."""
+        return not self.untraced
 
 
 @dataclass(frozen=True)

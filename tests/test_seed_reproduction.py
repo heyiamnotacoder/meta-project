@@ -6,7 +6,13 @@ from pathlib import Path
 
 import pytest
 
-from meta_project.evidence import EvidenceStore
+from meta_project.evidence import (
+    EvidenceStore,
+    OutcomeReproduction,
+    PublishedEstimate,
+    ReproducedEstimate,
+    Trace,
+)
 from meta_project.pipeline import build_site_data, main
 from meta_project.seed import matches
 
@@ -62,10 +68,29 @@ def test_the_seeds_estimates_are_reproduced_or_their_mismatches_traced(reproduce
     assert reproduction.accounted_for
 
 
+def test_a_mismatch_no_trace_names_is_not_accounted_for() -> None:
+    def estimate(treatment: str, matches: bool) -> ReproducedEstimate:
+        return ReproducedEstimate(
+            PublishedEstimate(treatment, "1.50", "1.20", "1.90"), 1.6, 1.2, 1.9, matches
+        )
+
+    outcome = OutcomeReproduction(
+        outcome="itch",
+        source="seed-sources/x/SoF.xlsx",
+        estimates=(estimate("a", False), estimate("b", False), estimate("c", True)),
+        trace=Trace(why="a's trials differ", treatments=("a",)),
+    )
+
+    assert outcome.untraced == ("b",)
+    assert not outcome.accounted_for
+
+
 def test_a_signed_off_and_reproduced_seed_goes_live_with_its_citation_and_no_arm_data(
     reproduced: Path, tmp_path: Path
 ) -> None:
-    definition = reproduced / TOPICAL / "living-meta-analysis.yaml"
+    evidence = tmp_path / "evidence"
+    shutil.copytree(reproduced, evidence)
+    definition = evidence / TOPICAL / "living-meta-analysis.yaml"
     definition.write_text(
         definition.read_text().replace(
             "  republish: derived-estimates-only\n",
@@ -73,11 +98,17 @@ def test_a_signed_off_and_reproduced_seed_goes_live_with_its_citation_and_no_arm
         )
     )
 
-    build_site_data(reproduced, tmp_path)
+    build_site_data(evidence, tmp_path / "site")
 
-    snapshot = (tmp_path / "snapshot.json").read_text()
-    [topical] = json.loads(snapshot)["livingMetaAnalyses"]
+    [topical] = json.loads((tmp_path / "site" / "snapshot.json").read_text())["livingMetaAnalyses"]
     assert topical["seed"]["doi"] == "10.1002/14651858.CD015064.pub2"
     assert "derived estimates" in topical["seed"]["licence"]
     assert len(topical["seed"]["reproduction"]) == 7
-    assert '"events"' not in snapshot
+    # The licence allows derived estimates and citations only: studies are listed by
+    # citation, never with their arm counts.
+    assert {key for study in topical["studies"] for key in study} == {
+        "id",
+        "label",
+        "report",
+        "registryIds",
+    }

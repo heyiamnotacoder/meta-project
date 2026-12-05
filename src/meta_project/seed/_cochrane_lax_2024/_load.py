@@ -147,15 +147,14 @@ def load_cochrane_lax_2024(seed_folder: Path, definition: LivingMetaAnalysisDefi
     missing = [o.id for o in definition.outcomes if o.id not in OUTCOMES]
     if missing:
         raise EvidenceError(f"no Seed workbook for Outcomes {missing}")
-    folder = seed_folder
     treatments = {t.name: t.id for t in definition.treatments}
-    designs = _designs(read_rows(folder / CHARACTERISTICS))
+    designs = _designs(read_rows(seed_folder / CHARACTERISTICS))
 
     studies: dict[str, _Study] = {}
     set_aside: list[SetAside] = []
     for outcome in definition.outcomes:
         source = OUTCOMES[outcome.id]
-        blocks = _blocks(read_rows(folder / source.path))
+        blocks = _blocks(read_rows(seed_folder / source.path))
         for label, study_blocks in _by_study(b for b in blocks if _wanted(b, source)).items():
             loaded = _load_outcome(
                 outcome.id, label, study_blocks, source, treatments, _design(designs, label)

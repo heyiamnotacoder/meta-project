@@ -29,7 +29,7 @@ The recent, most complete published meta-analysis that a Living Meta-analysis is
 _Avoid_: base paper, source review
 
 **Seed Reproduction**:
-Recreating the Seed Meta-analysis's pooled results from its own per-study data tables. A Living Meta-analysis goes live only once its Seed Reproduction matches the published results.
+Recreating the Seed Meta-analysis's pooled results from its own per-study data tables. A Living Meta-analysis goes live only once its Seed Reproduction matches the published results, or every estimate that does not match is traced: what explains the difference is recorded, with its evidence, for the Maintainer to accept.
 _Avoid_: baseline, initial analysis
 
 **Search Strategy**:

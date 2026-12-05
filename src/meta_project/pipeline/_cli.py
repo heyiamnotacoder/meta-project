@@ -88,10 +88,11 @@ def main(argv: Sequence[str] | None = None) -> None:
             _now().date(),
         )
         for outcome in reproduction.outcomes:
-            traced = " (mismatches traced)" if outcome.trace else ""
-            print(f"{outcome.outcome}: {outcome.matched}/{len(outcome.estimates)} match{traced}")
+            untraced = f"; not traced: {', '.join(outcome.untraced)}" if outcome.untraced else ""
+            print(f"{outcome.outcome}: {outcome.matched}/{outcome.total} match{untraced}")
         if not reproduction.accounted_for:
-            print("Some mismatches are not traced yet: the Seed cannot go live.")
+            print("Some mismatches are not traced: the Seed cannot go live.")
+            sys.exit(1)
     elif not _daily_update_all(args.evidence, args.spend_log):
         sys.exit(1)
 

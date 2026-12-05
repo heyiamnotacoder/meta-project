@@ -2,11 +2,12 @@
 Seed Reproduction (#9). Only pooled estimates and citations reach the site, never the
 Seed's trial-level data."""
 
+from collections.abc import Mapping
 from typing import NotRequired, TypedDict
 
-from meta_project.evidence import SeedMetaAnalysis, SeedReproduction
+from meta_project.evidence import Republish, SeedMetaAnalysis, SeedReproduction
 
-LICENCE = {
+LICENCE: Mapping[Republish, str] = {
     "derived-estimates-only": (
         "The Seed's licence allows derived estimates and citations only. Its trial-level "
         "data are analysed here but not shown."
@@ -38,10 +39,10 @@ def seed_json(seed: SeedMetaAnalysis, reproduction: SeedReproduction) -> SeedJso
         entry: OutcomeReproductionJson = {
             "outcomeId": o.outcome,
             "matched": o.matched,
-            "total": len(o.estimates),
+            "total": o.total,
         }
-        if o.trace and o.matched < len(o.estimates):
-            entry["trace"] = o.trace
+        if o.trace and o.matched < o.total:
+            entry["trace"] = o.trace.why
         outcomes.append(entry)
     result: SeedJson = {
         "citation": seed.citation,

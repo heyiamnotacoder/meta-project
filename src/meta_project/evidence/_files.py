@@ -70,6 +70,7 @@ from meta_project.evidence._types import (
     SourceKind,
     StudyDesign,
     StudyReport,
+    Trace,
     Treatment,
     TreatmentAddition,
     UpdateNote,
@@ -183,7 +184,14 @@ def _read_seed_reproduction(path: Path) -> SeedReproduction | None:
             OutcomeReproduction(
                 outcome=str(o["outcome"]),
                 source=str(o["source"]),
-                trace=_optional(o.get("trace")),
+                trace=(
+                    Trace(
+                        why=str(o["trace"]["why"]),
+                        treatments=tuple(str(t) for t in o["trace"]["treatments"]),
+                    )
+                    if o.get("trace")
+                    else None
+                ),
                 estimates=tuple(
                     ReproducedEstimate(
                         published=PublishedEstimate(
@@ -221,7 +229,11 @@ def write_seed_reproduction(
             "tolerance": reproduction.tolerance,
             "outcomes": [
                 {"outcome": o.outcome, "source": o.source}
-                | ({"trace": o.trace} if o.trace else {})
+                | (
+                    {"trace": {"why": o.trace.why, "treatments": list(o.trace.treatments)}}
+                    if o.trace
+                    else {}
+                )
                 | {
                     "estimates": [
                         {

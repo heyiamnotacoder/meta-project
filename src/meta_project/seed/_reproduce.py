@@ -18,7 +18,8 @@ from meta_project.seed._load import dataset
 
 TOLERANCE = (
     "Each estimate and 95% CI bound within 0.01 of the Seed's, on the ratio scale. Where the "
-    "Seed printed fewer than two decimals (35.9), within one unit of the last printed digit."
+    "Seed printed fewer than two decimals (35.9), within one unit of the last printed digit. "
+    "The Seed did not publish I² or the between-trial variance, so they are not compared."
 )
 
 

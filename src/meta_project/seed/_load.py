@@ -4,7 +4,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
-from meta_project.evidence import EvidenceError, LivingMetaAnalysisDefinition
+from meta_project.evidence import EvidenceError, LivingMetaAnalysisDefinition, Trace
 from meta_project.seed._cochrane_lax_2024 import (
     DATASET,
     TRACES,
@@ -22,7 +22,7 @@ class SeedDataset:
     """Reads the folder's data tables as Included Studies."""
     published: Callable[[Path, LivingMetaAnalysisDefinition], Mapping[str, Published]]
     """Reads the folder's published pooled estimates, by Outcome."""
-    traces: Mapping[str, str]
+    traces: Mapping[str, Trace]
     """Outcome id -> why its mismatched estimates differ, with the evidence."""
 
 
