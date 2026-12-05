@@ -11,7 +11,7 @@ from typing import Any
 
 import jsonschema
 
-from meta_project import screening
+from meta_project import pipeline, screening
 from meta_project.benchmark import (
     DECISION_RULES,
     DUMMY_STUDIES,
@@ -31,7 +31,7 @@ from meta_project.benchmark import (
 from meta_project.llm import LlmRefusalError, LlmReply, LlmRequest
 
 REPO = Path(__file__).resolve().parent.parent
-VERSION = screening.PIPELINE_VERSION
+VERSION = screening.SCREENING_VERSION
 NOT_IN_NETWORK = "not_in_network"  # the extraction prompt's answer for such an arm
 
 
@@ -313,7 +313,7 @@ def test_the_report_names_its_pipeline_version_and_reaches_the_benchmark_page(
 
     jsonschema.validate(data, json.loads((REPO / "schema" / "benchmark.schema.json").read_text()))
     [report] = data["benchmarkRuns"]
-    assert report["pipelineVersion"]["label"] == VERSION.label
+    assert report["pipelineVersion"]["label"] == pipeline.PIPELINE_VERSION.label
     assert report["pipelineVersion"]["eligibilityModel"] == VERSION.eligibility_model
     assert (report["ranOn"], report["codeVersion"]) == ("2026-12-03", "abc1234")
     # Every catalogued Dummy Study is scored. The scripted model includes everything, so the

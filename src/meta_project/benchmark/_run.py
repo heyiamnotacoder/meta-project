@@ -6,7 +6,7 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import date
 
-from meta_project import screening
+from meta_project import pipeline
 from meta_project.benchmark._catalogue import DUMMY_STUDIES
 from meta_project.benchmark._dummy_studies import DummyStudy, DummyStudyResult, run_dummy_studies
 from meta_project.benchmark._rules import RuleCoverage, rule_coverage
@@ -17,7 +17,7 @@ from meta_project.llm import LlmClient
 @dataclass(frozen=True)
 class BenchmarkRun:
     ran_on: date
-    pipeline_version: screening.PipelineVersion
+    pipeline_version: pipeline.PipelineVersion
     code_version: str | None
     """The git commit the run used, when known. Seam 2 results depend on the code, not the
     models."""
@@ -36,7 +36,7 @@ def run_benchmark(
     """Run with the real models by hand (`meta-project-benchmark run`); tests pass a fake."""
     return BenchmarkRun(
         ran_on=ran_on,
-        pipeline_version=screening.PIPELINE_VERSION,
+        pipeline_version=pipeline.PIPELINE_VERSION,
         code_version=code_version,
         dummy_studies=run_dummy_studies(dummy_studies, llm),
         rule_coverage=rule_coverage(dummy_studies),

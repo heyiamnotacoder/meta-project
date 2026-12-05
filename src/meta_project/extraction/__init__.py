@@ -27,7 +27,7 @@ from meta_project.extraction._design_rules import (
     describe,
 )
 from meta_project.extraction._extract import (
-    PIPELINE_VERSION,
+    EXTRACTION_VERSION,
     Extraction,
     ExtractionVersion,
     extract,
@@ -36,8 +36,8 @@ from meta_project.extraction._prompts import NEW_TREATMENT
 
 __all__ = [
     "DEFAULT_ICC",
+    "EXTRACTION_VERSION",
     "NEW_TREATMENT",
-    "PIPELINE_VERSION",
     "Adjustment",
     "AppliedDesign",
     "ArmsOutsideNetwork",

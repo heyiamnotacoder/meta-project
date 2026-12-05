@@ -24,8 +24,9 @@ from meta_project.search import Record
 
 
 @dataclass(frozen=True)
-class PipelineVersion:
-    """The model IDs plus the prompt-set version that make screening decisions."""
+class ScreeningVersion:
+    """The model IDs plus the prompt-set version that make screening decisions: the screening
+    part of the Pipeline Version (`pipeline.SCREENING_VERSION` is the whole of it)."""
 
     prompt_set: str
     triage_model: str
@@ -40,7 +41,7 @@ class PipelineVersion:
 
 PREPRINT_REASON = "A preprint. Preprints are never evidence, so no model judged it."
 
-PIPELINE_VERSION = PipelineVersion(
+SCREENING_VERSION = ScreeningVersion(
     prompt_set=_prompts.PROMPT_SET,
     triage_model="claude-haiku-5-5",
     eligibility_model="claude-opus-5-5",
@@ -69,7 +70,7 @@ def screen(
 def _screen_one(
     record: Record, rule: str, llm: LlmClient, today: date, search_window: DateRange
 ) -> LedgerEntry:
-    version = PIPELINE_VERSION
+    version = SCREENING_VERSION
     screened = ScreenedRecord(
         id=record.id,
         source=record.source,

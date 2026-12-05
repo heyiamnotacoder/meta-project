@@ -8,9 +8,11 @@ const run: BenchmarkRun = {
   codeVersion: "abc1234",
   pipelineVersion: {
     label: "screening-1 (triage claude-haiku-5-5, eligibility claude-opus-5-5)",
-    promptSet: "screening-1",
+    screeningPromptSet: "screening-1",
     triageModel: "claude-haiku-5-5",
     eligibilityModel: "claude-opus-5-5",
+    extractionPromptSet: "extraction-5",
+    extractionModel: "claude-opus-5-5",
   },
   dummyStudies: [
     {
