@@ -109,9 +109,12 @@ class FakePubMed:
 
 
 class NoIssues:
-    """No Escalation is expected here; one would fail the test."""
+    """No Escalation is expected here; one would fail the test. A Conclusion Flip's issue
+    (a soft check, #18) is allowed: a new drug can take the top rank, for example."""
 
     def open(self, issue: Issue) -> IssueRef:
+        if issue.title.startswith("Conclusion Flip"):
+            return IssueRef(0, "https://example.test/issues/0")
         raise AssertionError(f"unexpected issue: {issue.title}")
 
     def comments(self, number: int) -> list[IssueComment]:
@@ -178,6 +181,21 @@ def _extracted(
     }
 
 
+OPEN_LABEL = "Open label, and the analysis excluded participants who switched arms."
+ROB2_ANSWER = {
+    "overall": "some-concerns",
+    "overall_support": "Some concerns from deviations only.",
+    "domains": {
+        "randomisation": {"level": "low", "support": "Central computer randomisation."},
+        "deviations_from_intended_interventions": {"level": "some-concerns", "support": OPEN_LABEL},
+        "missing_outcome_data": {"level": "low", "support": "98% of participants analysed."},
+        "measurement_of_the_outcome": {"level": "low", "support": "Blinded outcome assessors."},
+        "selection_of_the_reported_result": {"level": "low", "support": "As registered."},
+    },
+}
+"""Every scripted Outcome's RoB 2 judgement, as the extraction call gives it."""
+
+
 def _outcome(
     outcome: str,
     arms: list[dict[str, Any]],
@@ -191,6 +209,7 @@ def _outcome(
         "first_period_arms": first_period,
         "paired_estimate": paired_estimate,
         "cluster_adjusted_estimate": cluster_adjusted_estimate,
+        "rob2": ROB2_ANSWER,
     }
 
 
@@ -304,6 +323,13 @@ def test_an_eligible_record_is_included_refitted_and_published_as_a_dated_versio
     assert "Posted results of NCT00000501" in llm.prompts[(EXTRACTOR, record.id)]
     assert state.awaiting_inclusion == ()
 
+    # Its RoB 2 judgement, from the same extraction call, for the Outcome it entered.
+    judgement = study.rob2["responder"]
+    assert (judgement.overall, judgement.overall_derived) == ("some-concerns", False)
+    assert judgement.domains["deviations_from_intended_interventions"] == "some-concerns"
+    assert judgement.support["deviations_from_intended_interventions"] == OPEN_LABEL
+    assert set(study.rob2) == {"responder"}
+
     # The Update Note: facts from code, prose from the model, both naming this version.
     [note] = state.update_notes
     assert (note.version, note.date) == ("2026-12-03", date(2026, 12, 3))
@@ -324,6 +350,12 @@ def test_an_eligible_record_is_included_refitted_and_published_as_a_dated_versio
     outcomes = {o["id"]: o for o in analysis["outcomes"]}
     assert outcomes["responder"]["studyCount"] == 4
     assert outcomes["sae"]["studyCount"] == 3
+    # The site names the Pipeline Version that judged the new study's risk of bias.
+    rob = {r["study"]["id"]: r for r in outcomes["responder"]["riskOfBias"]}
+    assert rob[study.id]["assessedBy"] == "pipeline"
+    assert rob[study.id]["pipelineVersion"] == extraction.PIPELINE_VERSION.label
+    domains = {d["domain"]: d for d in rob[study.id]["domains"]}
+    assert domains["deviations_from_intended_interventions"]["support"] == OPEN_LABEL
     assert [u["version"] for u in analysis["updates"]] == ["2026-12-03"]
 
 

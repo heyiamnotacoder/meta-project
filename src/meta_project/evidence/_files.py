@@ -506,14 +506,32 @@ def _parse_rob2(data: dict[str, Any]) -> RoB2Judgement:
     def level(value: object, field: str) -> RoB2Level:
         return cast(RoB2Level, _one_of(value, ROB2_LEVELS, field))
 
+    domains = {
+        _one_of(d, ROB2_DOMAINS, "rob2 domain"): level(v, f"rob2.{d}")
+        for d, v in (data.get("domains") or {}).items()
+    }
+    support = {
+        str(d): _support(text, f"rob2.support.{d}")
+        for d, text in (data.get("support") or {}).items()
+    }
+    if unjudged := sorted(set(support) - set(domains)):
+        raise EvidenceError(f"rob2 support for domains without a judgement: {unjudged}")
+    overall_support = data.get("overall_support")
     return RoB2Judgement(
         overall=level(data["overall"], "rob2.overall"),
-        domains={
-            _one_of(d, ROB2_DOMAINS, "rob2 domain"): level(v, f"rob2.{d}")
-            for d, v in (data.get("domains") or {}).items()
-        },
+        domains=domains,
         overall_derived=data.get("overall_derived") is True,
+        support=support,
+        overall_support=None
+        if overall_support is None
+        else _support(overall_support, "rob2.overall_support"),
     )
+
+
+def _support(text: object, field: str) -> str:
+    if not isinstance(text, str) or not text.strip():
+        raise EvidenceError(f"{field} must be a sentence for the reader")
+    return text.strip()
 
 
 def _parse_provenance(data: dict[str, Any]) -> ExtractionProvenance:
@@ -575,6 +593,8 @@ def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
             o: {"overall": j.overall}
             | ({"overall_derived": True} if j.overall_derived else {})
             | {"domains": dict(j.domains)}
+            | ({"support": dict(j.support)} if j.support else {})
+            | ({"overall_support": j.overall_support} if j.overall_support else {})
             for o, j in study.rob2.items()
         }
     if (provenance := study.extraction) is not None:
@@ -600,6 +620,7 @@ def _parse_note(data: dict[str, Any]) -> UpdateNote:
         prose=str(data["prose"]),
         prose_by=str(data["prose_by"]),
         pipeline_version=str(data["pipeline_version"]),
+        pending_human_check=_flag(data.get("pending_human_check", False)),
     )
 
 
@@ -611,7 +632,15 @@ def _serialise_note(note: UpdateNote) -> dict[str, Any]:
         "prose": note.prose,
         "prose_by": note.prose_by,
         "pipeline_version": note.pipeline_version,
+        # Written only when set, so notes from before the check read as they always did.
+        **({"pending_human_check": True} if note.pending_human_check else {}),
     }
+
+
+def _flag(value: object) -> bool:
+    if not isinstance(value, bool):
+        raise EvidenceError(f"expected true or false, got {value!r}")
+    return value
 
 
 def _optional(value: object) -> str | None:

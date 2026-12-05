@@ -201,8 +201,14 @@ class FakeIssue:
 @dataclass
 class FakeIssueTracker:
     issues: dict[int, FakeIssue] = field(default_factory=dict)
+    """Escalation issues, numbered from 1."""
+    flip_checks: list[Issue] = field(default_factory=list)
+    """Conclusion Flip issues (#18): a held or excluded study can flip a conclusion."""
 
     def open(self, issue: Issue) -> IssueRef:
+        if issue.title.startswith("Conclusion Flip"):
+            self.flip_checks.append(issue)
+            return IssueRef(1000 + len(self.flip_checks), "https://example.test/flip")
         number = len(self.issues) + 1
         self.issues[number] = FakeIssue(issue.title, issue.body)
         return IssueRef(number, f"https://example.test/issues/{number}")
