@@ -130,6 +130,10 @@ _Avoid_: retrospective test, replay
 The reference standard of a Back-test: the Seed's studies whose reports appeared in the window, with their identifiers, the Seed's decision on each and its reason for each exclusion. The window runs from the **as-of date** to the Seed's last search.
 _Avoid_: gold standard, labels
 
+**Record Snapshot**:
+Every record a Living Meta-analysis's Search Strategy found over its Proof of Concept window (the Seed's last search to the snapshot date), searched once and frozen, so every screening run that tunes the prompts (#89) sees the same records. It keeps each record's identifiers, title, dates and a hash of its abstract; the abstract is fetched again when needed.
+_Avoid_: search dump, record set, corpus
+
 **Dummy Study**:
 A synthetic trial record written to test one specific decision, such as an Escalation trigger or a design rule. It never enters a Living Meta-analysis.
 _Avoid_: fake study, mock study

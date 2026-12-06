@@ -9,7 +9,7 @@ Included Studies (#17).
 from meta_project.search._clinicaltrials import ClinicalTrialsGovSource
 from meta_project.search._duplicates import SeenRecords
 from meta_project.search._europepmc import EuropePmcSource
-from meta_project.search._find import find_new_records
+from meta_project.search._find import find_all_records, find_new_records
 from meta_project.search._pubmed import PubMedSource
 from meta_project.search._types import (
     RECORD_KINDS,
@@ -17,6 +17,7 @@ from meta_project.search._types import (
     NoticeSource,
     PublicationNotice,
     Record,
+    RecordFetcher,
     RecordIdentity,
     RecordKind,
     SearchSource,
@@ -35,12 +36,14 @@ __all__ = [
     "PubMedSource",
     "PublicationNotice",
     "Record",
+    "RecordFetcher",
     "RecordIdentity",
     "RecordKind",
     "SearchSource",
     "SearchWindow",
     "SeenRecords",
     "SourceError",
+    "find_all_records",
     "find_new_records",
     "search_windows",
 ]
