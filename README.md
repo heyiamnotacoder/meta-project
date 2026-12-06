@@ -48,7 +48,7 @@ search:
       ("Dermatitis, Atopic"[mh] OR ...) AND (...)
 ```
 
-Each screening decision records the pipeline version (`meta_project.screening.SCREENING_VERSION`: model IDs plus prompt set). Changing a prompt, schema or effort level in `screening/_prompts.py` means bumping `PROMPT_SET`.
+Each screening decision and extraction records the Pipeline Version: the Prompt Set (models, effort levels, prompts and schemas) that made it. Prompt Sets live one per file in `src/meta_project/screening/prompt_sets/` and `src/meta_project/extraction/prompt_sets/`, and a released one is locked (`lock.json`) and never edited: a change is a new file, made live by changing `LIVE` in that package (ADR-0023).
 
 After changing `schema/snapshot.schema.json`, run `npm run generate:types` in `site/` and commit the result. The site build fails while the generated types are out of date.
 

@@ -20,4 +20,7 @@ class PipelineVersion:
         return f"{self.screening.label}; extraction {self.extraction.label}"
 
 
-PIPELINE_VERSION = PipelineVersion(screening.SCREENING_VERSION, extraction.EXTRACTION_VERSION)
+PIPELINE_VERSION = PipelineVersion(
+    screening.LIVE_PROMPT_SET.version, extraction.LIVE_PROMPT_SET.version
+)
+"""The live Prompt Sets' version, chosen in each stage's `prompt_sets.LIVE` (ADR-0023)."""
