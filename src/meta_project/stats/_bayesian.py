@@ -37,6 +37,7 @@ from meta_project.stats._posterior import interval, interval_mcse, sucra, tail_p
 from meta_project.stats._types import (
     BayesianDiagnostics,
     BayesianModel,
+    BayesianPriors,
     BinaryNetwork,
     BinaryStudy,
     Comparison,
@@ -76,13 +77,20 @@ def fit_bayesian(network: Network, model: BayesianModel) -> NetworkFit:
 def _fit[S: (BinaryStudy, ContinuousStudy)](
     pooled: PooledNetwork[S], better: Direction, gemtc_link: Link, model: BayesianModel
 ) -> NetworkFit:
-    scale = om_scale(pooled)
+    guessed = om_scale(pooled)
+    scale = _scale(model.priors, guessed)
     consistency = _fit_consistency(
         consistency_design(pooled, gemtc_link), pooled.treatments, model, scale
     )
+    node_split_model = replace(model, priors=model.node_split_priors)
     splits = tuple(
         _fit_node_split(
-            node_split_design(pooled, gemtc_link, t1, t2), pooled.reference, model, scale, t1, t2
+            node_split_design(pooled, gemtc_link, t1, t2),
+            pooled.reference,
+            node_split_model,
+            _scale(model.node_split_priors, guessed),
+            t1,
+            t2,
         )
         for t1, t2 in splittable_comparisons(pooled)
     )
@@ -103,6 +111,11 @@ def _fit[S: (BinaryStudy, ContinuousStudy)](
         ),
         not_pooled=pooled.not_pooled,
     )
+
+
+def _scale(priors: BayesianPriors, guessed: float) -> float:
+    """gemtc's `om.scale`: the priors' fixed one, or else `guess.scale` from the data."""
+    return guessed if priors.om_scale is None else priors.om_scale
 
 
 @dataclass(frozen=True)
@@ -239,7 +252,9 @@ def _converged_run(
     """
     settings = model.sampler
     while True:
-        posterior = sample(design, model.effects, scale, model.random_seed, settings)
+        posterior = sample(
+            design, model.effects, scale, model.priors.heterogeneity, model.random_seed, settings
+        )
         parameters = reported(posterior)
         if posterior.sd is not None:
             parameters["sd"] = posterior.sd

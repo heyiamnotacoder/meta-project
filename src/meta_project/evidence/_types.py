@@ -96,11 +96,34 @@ class FrequentistAnalysis:
 
 
 @dataclass(frozen=True)
+class LogNormalVariance:
+    """The between-study variance ~ log-normal(`meanlog`, `sdlog`²): gemtc's
+    `mtc.hy.prior("var", "dlnorm", meanlog, 1 / sdlog^2)`."""
+
+    meanlog: float
+    sdlog: float
+
+
+@dataclass(frozen=True)
+class BayesianPriors:
+    """A Seed's own gemtc priors for one kind of Outcome, as it set them in `mtc.model`
+    (`model.priors` in the definition). What it leaves out stays gemtc's default, and its
+    node-splits are fitted with gemtc's defaults, as `mtc.nodesplit` without priors."""
+
+    om_scale: float | None = None
+    """gemtc's `om.scale`, fixed; None to work it out from the data as gemtc does."""
+    heterogeneity: LogNormalVariance | None = None
+    """None for gemtc's default, the between-study SD ~ U(0, om.scale)."""
+
+
+@dataclass(frozen=True)
 class BayesianAnalysis:
     """Analysed like a Bayesian Seed (`gemtc`), with a fixed random seed (ADR-0002)."""
 
     effects: Effects
     random_seed: int
+    priors: Mapping[OutcomeKind, BayesianPriors] = field(default_factory=dict)
+    """The Seed's own priors by Outcome kind, where it set any."""
 
     @property
     def framework(self) -> Literal["bayesian"]:

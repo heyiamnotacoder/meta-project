@@ -17,6 +17,14 @@ framework: bayesian
 model:
   effects: random
   random_seed: 1000  # the Seed's set.seed(1000); NumPyro's random numbers differ from R's
+  # The Seed's own gemtc priors for its binary Outcomes (its published code, `fnma`):
+  #   mtc.model(net, hy.prior = mtc.hy.prior("var", "dlnorm", -2.99, 1/1.74^2),
+  #             om.scale = (log(30)/1.96)^2/15)
+  # Its continuous Outcomes keep gemtc's defaults.
+  priors:
+    binary:
+      om_scale: 0.20075218015107427
+      heterogeneity: {variance: lognormal, meanlog: -2.99, sdlog: 1.74}
 eligibility_rule: >
   Randomised controlled trials of systemic immunomodulatory medications (biologics, JAK
   inhibitors, conventional immunosuppressants and other systemic immunomodulators), given

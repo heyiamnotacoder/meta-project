@@ -8,6 +8,12 @@ Three choices differ from running gemtc by hand:
 - **Short runs are extended before they fail.** Every reported parameter must reach R̂ < 1.01 and an effective sample size > 1000 (spec #1). A run that falls short is repeated with twice the draws, up to `SamplerSettings.max_draws`, as an analyst would do by hand; every attempt uses the same seed, so the result is still reproducible. If the longest run still falls short, `NotConvergedError` is raised and there are no estimates.
 - **No global inconsistency test.** gemtc has none for this model, so a Bayesian fit reports node-splits only and the inconsistency gate uses those.
 
+## A Seed's own priors
+
+A Seed that set its own gemtc priors is fitted with them, so that its Seed Reproduction compares like with like. The definition records them by Outcome kind (`model.priors`), as the Seed passed them to `mtc.model`: a fixed `om.scale`, and a log-normal prior on the between-study variance in place of `sd ~ U(0, om.scale)`, as gemtc's `mtc.hy.prior("var", "dlnorm", meanlog, 1/sdlog²)`. The systemic Seed sets both for its binary Outcomes (#10). `stats.BayesianModel` takes the consistency model's priors (`priors`) and the node-splits' (`node_split_priors`) apart, as gemtc's `mtc.model` and `mtc.nodesplit` do; the systemic Seed ran `mtc.nodesplit` without priors, so its node-splits keep gemtc's defaults. `tests/fixtures/gemtc/smoking-seed-priors.R` is the reference.
+
+With an effect prior as tight as this Seed's (SD 3.0), where the prior sits (the first choice above) starts to matter. On the smoking network the consistency estimates still match gemtc's within the Seed Reproduction tolerance, but a node-split's wide indirect estimate under these priors missed gemtc's by about 0.06 on the log-OR scale. That case does not arise with the Seed's own node-split settings. The Seed Reproduction on the Seed's much larger networks is the check that the placement still holds there.
+
 ## Considered Options
 
 - **PyMC**: also fine statistically, but compiles through a C toolchain at run time; NumPyro (JAX) is lighter and reproducible from a single PRNG key.

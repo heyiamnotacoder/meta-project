@@ -2,12 +2,14 @@
 
 Three gemtc models: binomial likelihood with logit link on the smoking network (odds
 ratios), and normal likelihood on the Parkinson's network with identity link (mean
-differences) and smd link (standardised mean differences), #31.
+differences) and smd link (standardised mean differences), #31. The smoking network is also
+fitted with a Seed's own priors: a fixed om.scale and a log-normal prior on the
+between-study variance, as the systemic Seed set them (#10).
 """
 
 import json
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -16,6 +18,7 @@ import pytest
 from meta_project.stats import (
     BayesianDiagnostics,
     BayesianModel,
+    BayesianPriors,
     BinaryArm,
     BinaryNetwork,
     BinaryStudy,
@@ -23,6 +26,7 @@ from meta_project.stats import (
     ContinuousNetwork,
     ContinuousStudy,
     Effects,
+    LogNormalVariance,
     Network,
     NetworkFit,
     NotConvergedError,
@@ -42,6 +46,11 @@ SUCRA_TOLERANCE = 0.03
 # looser check: they must agree on whether the comparison is inconsistent.
 P_VALUE_TOLERANCE = 0.05
 RANDOM_SEED = 20261203
+SEED_PRIORS = BayesianPriors(
+    om_scale=(math.log(30) / 1.96) ** 2 / 15,
+    heterogeneity=LogNormalVariance(meanlog=-2.99, sdlog=1.74),
+)
+"""The systemic Seed's priors for its binary Outcomes (Drucker 2024's gemtc code)."""
 
 
 def _load(name: str) -> dict[str, Any]:
@@ -91,9 +100,13 @@ class Case:
     """Monte Carlo standard errors a posterior CrI bound may miss gemtc's by."""
     relative_effects: dict[str, Any] | None = None
     """gemtc's fit of the same data given as relative effects (`data.re`), for MD only."""
+    priors: BayesianPriors = field(default_factory=BayesianPriors)
 
 
 def _case(name: str) -> Case:
+    if name == "smoking-OR-seed-priors":
+        expected = _load("smoking-seed-priors")["random"]
+        return Case(_smoking(), "random", expected, SamplerSettings(), priors=SEED_PRIORS)
     dataset, measure, effects_name = name.split("-")
     effects: Effects = "common" if effects_name == "common" else "random"
     if dataset == "smoking":
@@ -122,6 +135,7 @@ def _case(name: str) -> Case:
 CASES = [
     "smoking-OR-common",
     "smoking-OR-random",
+    "smoking-OR-seed-priors",
     "parkinson-MD-common",
     "parkinson-MD-random",
     "parkinson-SMD-common",
@@ -132,7 +146,9 @@ CASES = [
 @pytest.fixture(scope="module", params=CASES)
 def fitted_case(request: pytest.FixtureRequest) -> tuple[NetworkFit, Case]:
     case = _case(request.param)
-    model = BayesianModel(effects=case.effects, random_seed=RANDOM_SEED, sampler=case.sampler)
+    model = BayesianModel(
+        effects=case.effects, random_seed=RANDOM_SEED, sampler=case.sampler, priors=case.priors
+    )
     network_fit = fit(case.network, model)
     return network_fit, case
 
