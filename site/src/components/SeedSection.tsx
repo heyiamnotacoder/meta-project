@@ -29,7 +29,7 @@ export function SeedSection({
         <thead>
           <tr>
             <th scope="col">Outcome</th>
-            <th scope="col">Published estimates reproduced</th>
+            <th scope="col">Published results reproduced</th>
             <th scope="col">Why the others differ</th>
           </tr>
         </thead>
@@ -40,9 +40,11 @@ export function SeedSection({
                 {outcomeNames[outcome.outcomeId] ?? outcome.outcomeId}
               </th>
               <td>
-                {outcome.matched} of {outcome.total}
+                {outcome.notPublished
+                  ? "Not published"
+                  : `${outcome.matched} of ${outcome.total}`}
               </td>
-              <td>{outcome.trace ?? ""}</td>
+              <td>{outcome.notPublished ?? outcome.trace ?? ""}</td>
             </tr>
           ))}
         </tbody>

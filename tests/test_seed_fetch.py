@@ -66,3 +66,18 @@ def test_reading_a_seed_whose_files_were_not_fetched_says_how_to_fetch_them(
 
     with pytest.raises(SeedSourcesError, match="seed-fetch"):
         require_seed_sources(folder, REMOTE)
+
+
+def test_a_failed_download_stops_the_ones_not_yet_started(tmp_path: Path) -> None:
+    """A rate-limited publisher should not be asked for every remaining file."""
+    folder = folder_with(tmp_path, {"a.xlsx": b"one", "b.xlsx": b"two", "c.xlsx": b"three"})
+    asked: list[str] = []
+
+    def download(url: str) -> bytes:
+        asked.append(url)
+        raise SeedSourcesError(f"{url} answered HTTP 429")
+
+    with pytest.raises(SeedSourcesError, match="429"):
+        fetch_seed_sources(folder, REMOTE, download, workers=1)
+
+    assert asked == ["https://osf.example/a.xlsx"]

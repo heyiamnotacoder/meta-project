@@ -6,7 +6,7 @@ studies that could not be pooled. The network is binary (odds ratios) or continu
 or standardised mean differences); each study gives arm-level data or contrast-level data
 (estimates vs a baseline arm with standard errors, ADR-0017). The model specification's
 type picks the engine: `FrequentistModel` (`netmeta`-style or Stata-REML-style) or
-`BayesianModel` (`gemtc`, arm-level binary networks only so far).
+`BayesianModel` (`gemtc`, arm-level networks only so far).
 """
 
 from meta_project.stats._bayesian import fit_bayesian
@@ -33,12 +33,14 @@ from meta_project.stats._types import (
     FrequentistStyle,
     GlobalInconsistencyTest,
     Interval,
+    IntervalErrors,
     ModelSpec,
     MonteCarloStandardErrors,
     Network,
     NetworkFit,
     NoConnectedEvidenceError,
     NodeSplit,
+    NodeSplitMonteCarloErrors,
     NotConvergedError,
     NotPooled,
     NotPooledReason,
@@ -74,12 +76,14 @@ __all__ = [
     "FrequentistStyle",
     "GlobalInconsistencyTest",
     "Interval",
+    "IntervalErrors",
     "ModelSpec",
     "MonteCarloStandardErrors",
     "Network",
     "NetworkFit",
     "NoConnectedEvidenceError",
     "NodeSplit",
+    "NodeSplitMonteCarloErrors",
     "NotConvergedError",
     "NotPooled",
     "NotPooledReason",

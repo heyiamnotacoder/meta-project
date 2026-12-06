@@ -65,9 +65,10 @@
       "required": ["outcomeId", "matched", "total"],
       "properties": {
         "outcomeId": { "type": "string", "minLength": 1 },
-        "matched": { "description": "Published estimates reproduced with both 95% CI bounds.", "type": "integer", "minimum": 0 },
+        "matched": { "description": "Published results reproduced: estimates with both 95% interval bounds, and rankings where the Seed printed them.", "type": "integer", "minimum": 0 },
         "total": { "type": "integer", "minimum": 0 },
-        "trace": { "description": "Why the others differ, with the evidence.", "type": "string", "minLength": 1 }
+        "trace": { "description": "Why the others differ, with the evidence.", "type": "string", "minLength": 1 },
+        "notPublished": { "description": "Present when the Seed published no results for the Outcome: what it says instead. Nothing is then compared (total is 0).", "type": "string", "minLength": 1 }
       }
     },
     "Version": {
@@ -120,18 +121,30 @@
         "registryIds": { "type": "array", "items": { "type": "string", "minLength": 1 } }
       }
     },
-    "RobLevel": { "enum": ["low", "some-concerns", "high"] },
+    "RobLevel": {
+      "description": "RoB 2's levels: low, some concerns, high.",
+      "enum": ["low", "some-concerns", "high"]
+    },
+    "Rob1Level": {
+      "description": "RoB 1's levels: low, unclear, high.",
+      "enum": ["low", "unclear", "high"]
+    },
     "StudyRob": {
-      "description": "One study's RoB 2 judgement for this Outcome. A Seed study keeps the Seed's own judgement; a study the pipeline included was judged by the Pipeline Version named.",
+      "description": "One study's risk of bias judgement for this Outcome: RoB 2 for the Outcome, or, for a Seed that used the original Cochrane tool, the Seed's RoB 1 for the whole study. A Seed study keeps the Seed's own judgement; a study the pipeline included was judged by the Pipeline Version named.",
+      "oneOf": [
+        { "$ref": "#/$defs/StudyRob2" },
+        { "$ref": "#/$defs/StudyRob1" },
+        { "$ref": "#/$defs/StudyRobNotAssessed" }
+      ]
+    },
+    "StudyRob2": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["study", "overall", "overallDerived", "domains", "assessedBy", "pipelineVersion"],
+      "required": ["study", "tool", "overall", "overallDerived", "domains", "assessedBy", "pipelineVersion"],
       "properties": {
         "study": { "$ref": "#/$defs/Study" },
-        "overall": {
-          "description": "Null until the study has been assessed for this Outcome.",
-          "enum": ["low", "some-concerns", "high", null]
-        },
+        "tool": { "const": "rob2" },
+        "overall": { "$ref": "#/$defs/RobLevel" },
         "overallDerived": {
           "description": "True when the source gave only the domains and the overall judgement was worked out from them by the source's own rule.",
           "type": "boolean"
@@ -155,16 +168,70 @@
                 ]
               },
               "level": { "$ref": "#/$defs/RobLevel" },
-              "support": {
-                "description": "Why the domain was judged so, where the judge gave a reason (the pipeline always does).",
-                "type": ["string", "null"]
-              }
+              "support": { "$ref": "#/$defs/RobSupport" }
             }
           }
         },
         "assessedBy": { "enum": ["seed", "pipeline"] },
         "pipelineVersion": { "type": ["string", "null"], "minLength": 1 }
       }
+    },
+    "StudyRob1": {
+      "description": "A Seed's RoB 1 for the whole study. The overall is always worked out from the domains, by the Cochrane rule: high if any domain is high, low if all are low, otherwise unclear.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["study", "tool", "overall", "overallDerived", "domains", "assessedBy", "pipelineVersion"],
+      "properties": {
+        "study": { "$ref": "#/$defs/Study" },
+        "tool": { "const": "rob1" },
+        "overall": { "$ref": "#/$defs/Rob1Level" },
+        "overallDerived": { "const": true },
+        "domains": {
+          "description": "In the tool's order.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["domain", "level"],
+            "properties": {
+              "domain": {
+                "enum": [
+                  "random_sequence_generation",
+                  "allocation_concealment",
+                  "blinding_of_participants_and_personnel",
+                  "blinding_of_outcome_assessment",
+                  "incomplete_outcome_data",
+                  "selective_reporting",
+                  "other_bias"
+                ]
+              },
+              "level": { "$ref": "#/$defs/Rob1Level" },
+              "support": { "$ref": "#/$defs/RobSupport" }
+            }
+          }
+        },
+        "assessedBy": { "const": "seed" },
+        "pipelineVersion": { "type": "null" }
+      }
+    },
+    "StudyRobNotAssessed": {
+      "description": "A study not yet assessed for this Outcome.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["study", "tool", "overall", "overallDerived", "domains", "assessedBy", "pipelineVersion"],
+      "properties": {
+        "study": { "$ref": "#/$defs/Study" },
+        "tool": { "type": "null" },
+        "overall": { "type": "null" },
+        "overallDerived": { "const": false },
+        "domains": { "type": "array", "maxItems": 0 },
+        "assessedBy": { "enum": ["seed", "pipeline"] },
+        "pipelineVersion": { "type": ["string", "null"], "minLength": 1 }
+      }
+    },
+    "RobSupport": {
+      "description": "Why the domain was judged so, where the judge gave a reason (the pipeline always does).",
+      "type": ["string", "null"]
     },
     "Screening": {
       "description": "The daily search so far, counted from the Screening Ledger. Present once the Living Meta-analysis is searched.",
