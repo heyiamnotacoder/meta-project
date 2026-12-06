@@ -14,11 +14,17 @@ from meta_project.pipeline._site import model_for
 DEMO = Path(__file__).resolve().parent.parent / "evidence" / "skeleton-demo"
 
 
-def _store_with_model(tmp_path: Path, model_lines: str) -> EvidenceStore:
+def _store_with_model(
+    tmp_path: Path, model_lines: str, framework: str = "frequentist"
+) -> EvidenceStore:
     root = tmp_path / "evidence"
     shutil.copytree(DEMO, root / "skeleton-demo")
     definition = root / "skeleton-demo" / "living-meta-analysis.yaml"
-    text = definition.read_text().replace("model:\n  effects: random\n", model_lines)
+    text = (
+        definition.read_text()
+        .replace("model:\n  effects: random\n", model_lines)
+        .replace("framework: frequentist", f"framework: {framework}")
+    )
     definition.write_text(text)
     return EvidenceStore(root)
 
@@ -67,11 +73,7 @@ model:
 def test_a_bayesian_definition_can_set_the_seeds_own_priors_by_outcome_kind(
     tmp_path: Path,
 ) -> None:
-    store = _store_with_model(tmp_path, SEED_PRIORS)
-    text = (tmp_path / "evidence/skeleton-demo/living-meta-analysis.yaml").read_text()
-    (tmp_path / "evidence/skeleton-demo/living-meta-analysis.yaml").write_text(
-        text.replace("framework: frequentist", "framework: bayesian")
-    )
+    store = _store_with_model(tmp_path, SEED_PRIORS, framework="bayesian")
     definition = store.load("skeleton-demo").definition
     binary = next(o for o in definition.outcomes if o.kind == "binary")
 
@@ -80,7 +82,7 @@ def test_a_bayesian_definition_can_set_the_seeds_own_priors_by_outcome_kind(
     assert model == stats.BayesianModel(
         "random",
         1,
-        priors=stats.GemtcPriors(0.2, stats.LogNormalVariance(meanlog=-2.99, sdlog=1.74)),
+        priors=stats.BayesianPriors(0.2, stats.LogNormalVariance(meanlog=-2.99, sdlog=1.74)),
     )
 
 
@@ -95,26 +97,29 @@ def test_the_systemic_seeds_priors_are_its_published_code_s() -> None:
     for outcome in (o for o in definition.outcomes if o.kind == "binary"):
         model = model_for(definition.analysis, outcome)
         assert isinstance(model, stats.BayesianModel)
-        assert model.priors == stats.GemtcPriors(
+        assert model.priors == stats.BayesianPriors(
             pytest.approx((math.log(30) / 1.96) ** 2 / 15, abs=1e-12),  # type: ignore[arg-type]
             stats.LogNormalVariance(-2.99, 1.74),
         )
 
 
 @pytest.mark.parametrize(
-    "priors",
+    ("framework", "priors"),
     [
-        "  priors: {binary: {om_scale: 0.2}}\n",
-        "  random_seed: 1\n  priors: {dichotomous: {om_scale: 0.2}}\n",
-        "  random_seed: 1\n  priors: {binary: {heterogeneity: {variance: gamma}}}\n",
+        ("frequentist", "  priors: {binary: {om_scale: 0.2}}\n"),
+        ("bayesian", "  random_seed: 1\n  priors: {dichotomous: {om_scale: 0.2}}\n"),
+        ("bayesian", "  random_seed: 1\n  priors: {binary: {heterogeneity: {variance: gamma}}}\n"),
+        ("bayesian", "  random_seed: 1\n  priors: {binary: 0.2}\n"),
+        (
+            "bayesian",
+            "  random_seed: 1\n  priors: {binary: {heterogeneity:"
+            " {variance: lognormal, meanlog: -2.99, sdlog: 0}}}\n",
+        ),
     ],
-    ids=["frequentist", "unknown-kind", "unknown-prior"],
+    ids=["frequentist", "unknown-kind", "unknown-prior", "not-a-mapping", "zero-sdlog"],
 )
-def test_malformed_priors_are_refused(tmp_path: Path, priors: str) -> None:
-    framework = "frequentist" if "random_seed" not in priors else "bayesian"
-    store = _store_with_model(tmp_path, "model:\n  effects: random\n" + priors)
-    path = tmp_path / "evidence/skeleton-demo/living-meta-analysis.yaml"
-    path.write_text(path.read_text().replace("framework: frequentist", f"framework: {framework}"))
+def test_malformed_priors_are_refused(tmp_path: Path, framework: str, priors: str) -> None:
+    store = _store_with_model(tmp_path, "model:\n  effects: random\n" + priors, framework)
 
     with pytest.raises(EvidenceError, match=r"model\."):
         store.load("skeleton-demo")

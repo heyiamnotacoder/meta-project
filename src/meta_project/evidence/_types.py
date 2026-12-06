@@ -96,7 +96,7 @@ class FrequentistAnalysis:
 
 
 @dataclass(frozen=True)
-class LogNormalVariancePrior:
+class LogNormalVariance:
     """The between-study variance ~ log-normal(`meanlog`, `sdlog`²): gemtc's
     `mtc.hy.prior("var", "dlnorm", meanlog, 1 / sdlog^2)`."""
 
@@ -106,12 +106,13 @@ class LogNormalVariancePrior:
 
 @dataclass(frozen=True)
 class BayesianPriors:
-    """A Seed's own gemtc priors for one kind of Outcome (`model.priors` in the
-    definition). What it leaves out stays gemtc's default."""
+    """A Seed's own gemtc priors for one kind of Outcome, as it set them in `mtc.model`
+    (`model.priors` in the definition). What it leaves out stays gemtc's default, and its
+    node-splits are fitted with gemtc's defaults, as `mtc.nodesplit` without priors."""
 
     om_scale: float | None = None
     """gemtc's `om.scale`, fixed; None to work it out from the data as gemtc does."""
-    heterogeneity: LogNormalVariancePrior | None = None
+    heterogeneity: LogNormalVariance | None = None
     """None for gemtc's default, the between-study SD ~ U(0, om.scale)."""
 
 

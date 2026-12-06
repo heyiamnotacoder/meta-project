@@ -37,13 +37,13 @@ from meta_project.stats._posterior import interval, interval_mcse, sucra, tail_p
 from meta_project.stats._types import (
     BayesianDiagnostics,
     BayesianModel,
+    BayesianPriors,
     BinaryNetwork,
     BinaryStudy,
     Comparison,
     ContinuousNetwork,
     ContinuousStudy,
     Direction,
-    GemtcPriors,
     IntervalErrors,
     MonteCarloStandardErrors,
     Network,
@@ -78,19 +78,17 @@ def _fit[S: (BinaryStudy, ContinuousStudy)](
     pooled: PooledNetwork[S], better: Direction, gemtc_link: Link, model: BayesianModel
 ) -> NetworkFit:
     guessed = om_scale(pooled)
-    scale = guessed if model.priors.om_scale is None else model.priors.om_scale
+    scale = _scale(model.priors, guessed)
     consistency = _fit_consistency(
         consistency_design(pooled, gemtc_link), pooled.treatments, model, scale
     )
-    # A Seed's own priors are for its consistency model: the systemic Seed ran
-    # `mtc.nodesplit` with gemtc's defaults (ADR-0013), so node-splits keep them.
-    default_priors = replace(model, priors=GemtcPriors())
+    node_split_model = replace(model, priors=model.node_split_priors)
     splits = tuple(
         _fit_node_split(
             node_split_design(pooled, gemtc_link, t1, t2),
             pooled.reference,
-            default_priors,
-            guessed,
+            node_split_model,
+            _scale(model.node_split_priors, guessed),
             t1,
             t2,
         )
@@ -113,6 +111,11 @@ def _fit[S: (BinaryStudy, ContinuousStudy)](
         ),
         not_pooled=pooled.not_pooled,
     )
+
+
+def _scale(priors: BayesianPriors, guessed: float) -> float:
+    """gemtc's `om.scale`: the priors' fixed one, or else `guess.scale` from the data."""
+    return guessed if priors.om_scale is None else priors.om_scale
 
 
 @dataclass(frozen=True)

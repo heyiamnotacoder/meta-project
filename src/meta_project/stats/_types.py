@@ -253,7 +253,7 @@ HeterogeneityPrior = UniformSD | LogNormalVariance
 
 
 @dataclass(frozen=True)
-class GemtcPriors:
+class BayesianPriors:
     """gemtc's priors, as `mtc.model`'s `om.scale` and `hy.prior` set them. The defaults
     are gemtc's own; a Seed that set others is reproduced with its own (ADR-0013)."""
 
@@ -276,9 +276,11 @@ class BayesianModel:
     effects: Effects
     random_seed: int
     sampler: SamplerSettings = SamplerSettings()
-    priors: GemtcPriors = GemtcPriors()
-    """For the consistency model. Node-split models keep gemtc's defaults, as the systemic
-    Seed ran them (ADR-0013)."""
+    priors: BayesianPriors = BayesianPriors()
+    """For the consistency model, as `mtc.model` takes them."""
+    node_split_priors: BayesianPriors = BayesianPriors()
+    """For each node-split model, as `mtc.nodesplit` takes them: set apart, since a Seed may
+    have run its node-splits with other priors than its consistency model (ADR-0013)."""
 
 
 ModelSpec = FrequentistModel | BayesianModel

@@ -18,6 +18,7 @@ import pytest
 from meta_project.stats import (
     BayesianDiagnostics,
     BayesianModel,
+    BayesianPriors,
     BinaryArm,
     BinaryNetwork,
     BinaryStudy,
@@ -25,7 +26,6 @@ from meta_project.stats import (
     ContinuousNetwork,
     ContinuousStudy,
     Effects,
-    GemtcPriors,
     LogNormalVariance,
     Network,
     NetworkFit,
@@ -46,7 +46,7 @@ SUCRA_TOLERANCE = 0.03
 # looser check: they must agree on whether the comparison is inconsistent.
 P_VALUE_TOLERANCE = 0.05
 RANDOM_SEED = 20261203
-SEED_PRIORS = GemtcPriors(
+SEED_PRIORS = BayesianPriors(
     om_scale=(math.log(30) / 1.96) ** 2 / 15,
     heterogeneity=LogNormalVariance(meanlog=-2.99, sdlog=1.74),
 )
@@ -100,7 +100,7 @@ class Case:
     """Monte Carlo standard errors a posterior CrI bound may miss gemtc's by."""
     relative_effects: dict[str, Any] | None = None
     """gemtc's fit of the same data given as relative effects (`data.re`), for MD only."""
-    priors: GemtcPriors = field(default_factory=GemtcPriors)
+    priors: BayesianPriors = field(default_factory=BayesianPriors)
 
 
 def _case(name: str) -> Case:

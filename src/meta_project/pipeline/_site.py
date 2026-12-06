@@ -83,17 +83,17 @@ def model_for(analysis: Analysis, outcome: Outcome) -> stats.ModelSpec:
             return stats.BayesianModel(
                 effects=effects,
                 random_seed=random_seed,
-                priors=_gemtc_priors(priors.get(outcome.kind)),
+                priors=_engine_priors(priors.get(outcome.kind)),
             )
         case FrequentistAnalysis(effects=effects, style=style):
             return stats.FrequentistModel(effects=effects, style=style)
 
 
-def _gemtc_priors(priors: BayesianPriors | None) -> stats.GemtcPriors:
+def _engine_priors(priors: BayesianPriors | None) -> stats.BayesianPriors:
     if priors is None:
-        return stats.GemtcPriors()
+        return stats.BayesianPriors()
     heterogeneity = priors.heterogeneity
-    return stats.GemtcPriors(
+    return stats.BayesianPriors(
         om_scale=priors.om_scale,
         heterogeneity=stats.UniformSD()
         if heterogeneity is None

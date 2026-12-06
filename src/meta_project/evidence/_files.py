@@ -77,7 +77,7 @@ from meta_project.evidence._types import (
     FrequentistStyle,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
-    LogNormalVariancePrior,
+    LogNormalVariance,
     NoDataReason,
     Outcome,
     OutcomeData,
@@ -501,30 +501,49 @@ def _parse_analysis(framework: Any, model: dict[str, Any]) -> Analysis:
 def _parse_priors(model: dict[str, Any]) -> dict[OutcomeKind, BayesianPriors]:
     """`model.priors`: a Seed's own gemtc priors, by Outcome kind."""
     priors: dict[OutcomeKind, BayesianPriors] = {}
-    for kind, data in (model.get("priors") or {}).items():
+    for kind, data in _mapping(model.get("priors") or {}, "model.priors").items():
         where = f"model.priors.{kind}"
         _one_of(kind, tuple(EFFECT_MEASURES), "model.priors")
-        unknown = set(data) - {"om_scale", "heterogeneity"}
-        if unknown:
-            raise EvidenceError(f"{where}: unknown keys {sorted(unknown)}")
-        heterogeneity = data.get("heterogeneity")
-        if heterogeneity is not None:
-            if heterogeneity.get("variance") != "lognormal" or set(heterogeneity) != {
-                "variance",
-                "meanlog",
-                "sdlog",
-            }:
-                raise EvidenceError(
-                    f"{where}.heterogeneity: only {{variance: lognormal, meanlog, sdlog}}"
-                )
-            heterogeneity = LogNormalVariancePrior(
-                float(heterogeneity["meanlog"]), float(heterogeneity["sdlog"])
-            )
+        data = _mapping(data, where)
+        _only_keys(data, {"om_scale", "heterogeneity"}, where)
         om_scale = data.get("om_scale")
+        heterogeneity = data.get("heterogeneity")
         priors[cast(OutcomeKind, kind)] = BayesianPriors(
-            om_scale=None if om_scale is None else float(om_scale), heterogeneity=heterogeneity
+            om_scale=None if om_scale is None else _positive(om_scale, f"{where}.om_scale"),
+            heterogeneity=None
+            if heterogeneity is None
+            else _parse_heterogeneity(heterogeneity, f"{where}.heterogeneity"),
         )
     return priors
+
+
+def _parse_heterogeneity(data: Any, where: str) -> LogNormalVariance:
+    data = _mapping(data, where)
+    _only_keys(data, {"variance", "meanlog", "sdlog"}, where)
+    if data.get("variance") != "lognormal" or not {"meanlog", "sdlog"} <= set(data):
+        raise EvidenceError(f"{where}: only {{variance: lognormal, meanlog, sdlog}}")
+    meanlog = data["meanlog"]
+    if not isinstance(meanlog, int | float) or isinstance(meanlog, bool):
+        raise EvidenceError(f"{where}.meanlog: a number")
+    return LogNormalVariance(float(meanlog), _positive(data["sdlog"], f"{where}.sdlog"))
+
+
+def _mapping(value: Any, where: str) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise EvidenceError(f"{where}: a mapping")
+    return value
+
+
+def _only_keys(data: dict[str, Any], allowed: set[str], where: str) -> None:
+    unknown = set(data) - allowed
+    if unknown:
+        raise EvidenceError(f"{where}: unknown keys {sorted(unknown)}")
+
+
+def _positive(value: Any, where: str) -> float:
+    if not isinstance(value, int | float) or isinstance(value, bool) or value <= 0:
+        raise EvidenceError(f"{where}: a positive number")
+    return float(value)
 
 
 def _parse_search(data: dict[str, Any]) -> SearchStrategy:
