@@ -101,7 +101,7 @@ def _case(name: str) -> Case:
     reference = _load("parkinson")
     relative_effects = reference["MD_relative_effects"][effects] if measure == "MD" else None
     # A check of the normal-likelihood model, not a Seed Reproduction (the MD tolerance is
-    # #10's to set), on a network sparser than any Seed's (ADR-0018):
+    # #10's to set), on a network sparser than any Seed's (ADR-0019):
     # - Seven studies barely inform the heterogeneity SD, whose long tail then sets the
     #   random-effects CrI bounds. At the default run length their Monte Carlo error is about
     #   0.05, so the random-effects runs are four times longer.

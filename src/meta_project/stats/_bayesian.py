@@ -7,7 +7,7 @@ fails with `NotConvergedError`; there is no silent result.
 
 The likelihood and link follow the Outcome, as gemtc's: binomial with a logit link for odds
 ratios; normal with an identity link for mean differences and with gemtc's `smd` link
-(Hedges' g) for standardised mean differences (ADR-0018).
+(Hedges' g) for standardised mean differences (ADR-0019).
 
 Unlike the frequentist engine, no study is left out for having no events: the arm-based
 binomial likelihood fits zero cells as they are, as gemtc does.

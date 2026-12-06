@@ -232,7 +232,7 @@ class SamplerSettings:
     target_accept: float = 0.95
     """NUTS's target acceptance rate. Above NumPyro's 0.8, so the step size stays small
     enough for the heterogeneity SD's tail in sparse random-effects networks; at 0.8 some
-    credible interval bounds of the Parkinson's network were 0.13 off (ADR-0018)."""
+    credible interval bounds of the Parkinson's network were 0.13 off (ADR-0019)."""
 
 
 @dataclass(frozen=True)
