@@ -61,6 +61,15 @@ export interface LivingMetaAnalysis {
    * The PROSPERO registration number, once registered (spec story 73).
    */
   prospero?: string;
+  /**
+   * Present while the daily runs go on before PROSPERO registration, to test the automation first (ADR-0021). The page says the analysis is unregistered.
+   */
+  proofOfConcept?: {
+    /**
+     * When the Maintainer started the proof of concept.
+     */
+    since: string;
+  };
 }
 /**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema

@@ -15,6 +15,9 @@ Direction = Literal["higher", "lower"]
 Purpose = Literal["real", "skeleton", "benchmark"]
 PURPOSES: tuple[Purpose, ...] = get_args(Purpose)
 
+Registration = Literal["registered", "proof-of-concept", "unregistered"]
+"""Where a Living Meta-analysis stands with PROSPERO (ADR-0016, ADR-0021)."""
+
 DUMMY_SOURCE = "dummy"
 """The search source of every Dummy Study's record. Only a Living Meta-analysis whose
 purpose is `benchmark` may hold one (spec #1: a Dummy Study never enters a Living
@@ -194,10 +197,21 @@ class LivingMetaAnalysisDefinition:
     Living Meta-analysis is `real`. Only a `benchmark` one takes Dummy Studies, and only a
     `real` one can go Live (`EvidenceState.go_live_blockers`)."""
     prospero: str | None = None
-    """The PROSPERO registration number (`CRD` and 11 or 12 digits), once registered. A
-    Living Meta-analysis goes Live only once it has one (spec #1, launch procedure step 5)."""
+    """The PROSPERO registration number (`CRD` and 11 or 12 digits), once registered."""
+    proof_of_concept: SignOff | None = None
+    """Set when the Maintainer starts the daily runs before registering on PROSPERO, to see
+    the pilot add a trial newer than its Seed first (ADR-0021). It stays as the record of
+    when the unregistered runs began once `prospero` is added."""
     seed: SeedMetaAnalysis | None = None
     """None for a Living Meta-analysis without a Seed (the Skeleton)."""
+
+    @property
+    def registration(self) -> Registration:
+        """Registered once there is a PROSPERO number; before that, a proof of concept if
+        the Maintainer started one. Either lets a Living Meta-analysis go Live."""
+        if self.prospero is not None:
+            return "registered"
+        return "proof-of-concept" if self.proof_of_concept is not None else "unregistered"
 
     @property
     def framework(self) -> Literal["frequentist", "bayesian"]:
@@ -858,14 +872,16 @@ class EvidenceState:
     def ready_to_publish(self) -> bool:
         """A Living Meta-analysis built from a Seed goes on the site only once the
         Maintainer has signed off the loaded Seed data and its Seed Reproduction accounts
-        for every published estimate (#9, ADR-0012)."""
-        return not self._seed_blockers
+        for every published estimate (#9, ADR-0012). A proof of concept stays off the site
+        until it is registered on PROSPERO (ADR-0021)."""
+        return not self._seed_blockers and self.definition.registration != "proof-of-concept"
 
     @property
     def go_live_blockers(self) -> tuple[str, ...]:
         """What still stands before the first daily run, in launch order (spec #1, launch
         procedure): the Seed data checked by hand and signed off, Seed Reproduction passed,
-        the PROSPERO registration, and a Search Strategy to run. Empty once Live (ADR-0016).
+        the PROSPERO registration (or a proof-of-concept start, ADR-0021), and a Search
+        Strategy to run. Empty once Live (ADR-0016).
         Made-up Living Meta-analyses are never Live."""
         definition = self.definition
         if definition.purpose == "skeleton":
@@ -873,8 +889,8 @@ class EvidenceState:
         if definition.purpose == "benchmark":
             return ("it is a Benchmark Living Meta-analysis, made up for Dummy Studies",)
         blockers = list(self._seed_blockers)
-        if definition.prospero is None:
-            blockers.append("no PROSPERO registration is recorded")
+        if definition.registration == "unregistered":
+            blockers.append("no PROSPERO registration or proof-of-concept start is recorded")
         if definition.search is None:
             blockers.append("it has no Search Strategy")
         return tuple(blockers)

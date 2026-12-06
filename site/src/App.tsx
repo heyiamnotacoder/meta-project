@@ -100,7 +100,7 @@ function LivingMetaAnalysisSection({ analysis }: { analysis: LivingMetaAnalysis 
       <p className="meta">
         {analysis.condition} · {analysis.framework} network meta-analysis
       </p>
-      {analysis.prospero && <Registration prospero={analysis.prospero} />}
+      <Registration prospero={analysis.prospero} proofOfConcept={analysis.proofOfConcept} />
       {analysis.version && (
         <p className="version-banner" role="note">
           This is the version of {analysis.version.id}, frozen as it was published. See the{" "}

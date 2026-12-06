@@ -6,8 +6,9 @@
 # `meta-project seed-load topical-ad`; the Seed's data may not be republished
 # (docs/seed-dataset-audit.md), so the site shows only derived estimates and citations.
 # Daily updates start only once it is live (ADR-0016, docs/go-live.md): the Maintainer has
-# signed off the Seed data (`seed.data_signed_off`) and the PROSPERO number is recorded here
-# as `prospero: CRD...`. The Search Strategy is the one registered on PROSPERO
+# signed off the Seed data (`seed.data_signed_off`) and either a proof of concept is started
+# (`proof_of_concept: {by, date}`, kept off the site, ADR-0021) or the PROSPERO number is
+# recorded here as `prospero: CRD...`. The Search Strategy is the one registered on PROSPERO
 # (docs/prospero/search-strategy.md); each source's adapter adds the date window itself. The
 # ClinicalTrials.gov query searches `ConditionSearch`, the area `query.cond` searches, so it
 # finds what the registered `query.cond` does (532 = 532 trials, 2023-06-29 to 2026-12-05).
