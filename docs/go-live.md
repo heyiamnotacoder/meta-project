@@ -31,4 +31,4 @@ Topical AD (first window 2023-06-29): on 2026-12-05 the Search Strategy found ab
 
 ## Systemic AD
 
-Systemic AD has no Living Meta-analysis yet: it waits for the choice of Drucker Seed file (#10). Its definition takes the same three queries as topical AD, with `search.seed_last_search` equal to the chosen Seed's last search (the parser refuses any other date).
+Systemic AD's Seed is Drucker et al., JAMA Dermatol 2024 (Supplement 1, #10). Its definition takes the same three queries as topical AD, with `search.seed_last_search` 2023-11-03, the Seed's last search (the parser refuses any other date). Before it goes live, the Maintainer signs off the loaded data, the Seed Reproduction is run (it needs the Seed's own priors in the Bayesian engine, #10) and the PROSPERO registration is recorded.
