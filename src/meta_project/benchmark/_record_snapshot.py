@@ -1,4 +1,4 @@
-"""Record Snapshot (#91, ADR-0023): every record a Living Meta-analysis's Search Strategy
+"""Record Snapshot (#91, ADR-0024): every record a Living Meta-analysis's Search Strategy
 finds over its Proof of Concept window, frozen once, so every screening run that tunes the
 prompts (#89) sees the same records.
 
