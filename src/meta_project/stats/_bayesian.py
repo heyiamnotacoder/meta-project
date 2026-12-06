@@ -34,7 +34,7 @@ from meta_project.stats._gemtc import (
     om_scale,
     splittable_comparisons,
 )
-from meta_project.stats._mcmc import Posterior, convergence, sample
+from meta_project.stats._mcmc import Posterior, convergence, release_compiled_models, sample
 from meta_project.stats._network import PooledNetwork, pooled_network
 from meta_project.stats._posterior import interval, interval_mcse, sucra, tail_p_value
 from meta_project.stats._types import (
@@ -61,7 +61,10 @@ __all__ = ["fit_bayesian"]
 
 def fit_bayesian(network: Network, model: BayesianModel) -> NetworkFit:
     pooled: PooledNetwork[GemtcStudy] = pooled_network(network)
-    return _fit(pooled, network.better, link(network), model)
+    try:
+        return _fit(pooled, network.better, link(network), model)
+    finally:
+        release_compiled_models()
 
 
 def _fit(

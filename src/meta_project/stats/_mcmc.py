@@ -84,6 +84,17 @@ def sample(
     )
 
 
+def release_compiled_models() -> None:
+    """Drop every model XLA has compiled, once a network's fit is done.
+
+    XLA keeps each compiled program mapped into memory: about 5,000 memory maps for one
+    network (its consistency model and node-splits, which reuse each other's programs).
+    Linux allows 65,530 per process by default, so a process that fits a dozen networks
+    would otherwise fail with "Failed to materialize symbols".
+    """
+    jax.clear_caches()  # type: ignore[no-untyped-call]
+
+
 def convergence(name: str, draws: NDArray[np.float64]) -> ParameterConvergence:
     """Split R-hat and effective sample size of one parameter's (chains, draws) array."""
     return ParameterConvergence(

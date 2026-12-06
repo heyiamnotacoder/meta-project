@@ -142,7 +142,10 @@ def _case(name: str) -> Case:
         return Case(_smoking(), effects, _load("smoking")[effects], SamplerSettings())
     if dataset == "mixed":
         # The base networks plus contrast-level studies (gemtc data.ab + data.re). The MD and
-        # SMD ones are as sparse as the Parkinson's network itself, so they get its run lengths.
+        # SMD ones are as sparse as the Parkinson's network itself, so they get its run lengths,
+        # and about sixty medians and bounds are checked per fit: at 3 MCSE one of them misses
+        # by chance in about one run in seven (GitHub's machines draw differently from ours),
+        # at 3.5 in about one in thirty-five.
         mixed = _load(f"contrast-level-{measure.lower()}")
         base = _smoking() if measure == "OR" else _parkinson(measure)
         long_run = measure == "MD" and effects == "random"
@@ -151,7 +154,7 @@ def _case(name: str) -> Case:
             effects,
             mixed[effects],
             SamplerSettings(draws=10000) if long_run else SamplerSettings(),
-            mcse_multiple=SEED_REPRODUCTION if measure == "OR" else 3,
+            mcse_multiple=SEED_REPRODUCTION if measure == "OR" else 3.5,
         )
     reference = _load("parkinson")
     relative_effects = reference["MD_relative_effects"][effects] if measure == "MD" else None
