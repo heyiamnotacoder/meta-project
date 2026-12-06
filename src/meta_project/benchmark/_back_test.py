@@ -2,6 +2,7 @@
 keeps, and score both against the Seed (ADR-0008)."""
 
 import sys
+from collections import Counter
 from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import date
@@ -121,6 +122,11 @@ def _seed_data(real: EvidenceState, back_test: BackTestSet) -> dict[str, Include
     return found
 
 
+_JOINT_REPORT = (
+    "Only a joint report of several trials was included, and extraction gives one study per record."
+)
+
+
 def _extract_kept_studies(
     blind: "_BlindStore",
     back_test: BackTestSet,
@@ -133,12 +139,19 @@ def _extract_kept_studies(
     run would. Records held for a human ("uncertain") are not extracted until a human decides,
     so they aren't here either."""
     by_study, _ = match_records(blind.ledger, back_test)
+    trials_reported = Counter(e.record.id for entries in by_study.values() for e in entries)
     definition = blind.load(back_test.living_meta_analysis_id).definition
     pairs, not_extracted = [], []
     for label, seed in seed_data.items():
-        entry = next((e for e in by_study.get(label, ()) if e.final_decision == "include"), None)
-        if entry is None:
+        included = [e for e in by_study.get(label, ()) if e.final_decision == "include"]
+        if not included:
             continue  # Lost at screening: already a screening disagreement.
+        # Extraction gives one study per record, so a joint report of several trials can't
+        # be scored against one trial's Seed data: use a report of this trial alone.
+        entry = next((e for e in included if trials_reported[e.record.id] == 1), None)
+        if entry is None:
+            not_extracted.append(NotExtracted(label, included[0].record.id, _JOINT_REPORT))
+            continue
         try:
             source = retriever.retrieve(entry.record)
             found = extraction.extract(entry.record, source, definition, llm, today)
