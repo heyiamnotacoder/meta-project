@@ -9,11 +9,14 @@ The Cochrane Handbook prefers a crossover trial's paired (within-participant) es
 - its measure is not the Outcome's (a risk ratio for an OR Outcome, an MD for an SMD Outcome);
 - its numbers are missing, not finite, or inconsistent (an odds ratio at or below 0, a CI that doesn't hold the value, an SE at or below 0, neither SE nor CI);
 - a Treatment is outside the network, or both are the same Treatment;
+- the trial reports arms on another Treatment of the network: pooling the estimate alone would drop that arm's data;
 - it is a crossover's paired SMD, which is standardised by the within-participant SD and so is on a different scale from every parallel trial's SMD.
 
-Then the trial falls back to the existing rule (first-period data, or the design effect), and if that has no data either, the Outcome is unusable with both reasons ("Crossover trial's paired estimate can't be used (it is another measure, not an odds ratio), and it reports no first-period data.").
+Then the trial falls back to the existing rule (first-period data, or the design effect), and the provenance note says why the estimate was passed over ("Paired estimate not used (it is another measure, not an odds ratio); first-period data used."). If the fallback has no data either, the Outcome is unusable with both reasons ("Crossover trial's paired estimate can't be used (it is another measure, not an odds ratio), and it doesn't report first-period data.").
 
-**One estimate of two Treatments.** A crossover or cluster trial of three or more Treatments that reports adjusted estimates for each pair is rare; the model gives null and the trial falls back to its arms. Supporting it needs the estimates' covariance, which trials almost never report.
+An arm with impossible numbers makes an Outcome "data not extractable", except when the Outcome also has an estimate that converted cleanly: then the bad arms are left out and the design rules decide. A crossover's all-period arms are never pooled, so a typo there must not cost its paired estimate.
+
+**One estimate of two Treatments.** A crossover or cluster trial of three or more Treatments that reports adjusted estimates for each pair is rare; the model gives null, or the rules pass over a single estimate that leaves a Treatment out, and the trial falls back to its arms. Supporting it needs the estimates' covariance, which trials almost never report.
 
 ## Considered Options
 

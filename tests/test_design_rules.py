@@ -21,6 +21,7 @@ from meta_project.extraction import (
     CombinedArms,
     CrossoverDesign,
     DesignEffect,
+    EstimateNotUsed,
     EstimateUsed,
     FirstPeriodData,
     ParallelDesign,
@@ -178,10 +179,34 @@ def test_an_estimate_that_cannot_be_used_falls_back_to_the_arms(
         CrossoverDesign(), {"easi75": ReportedOutcome(arms=(), estimate=estimate)}
     )
 
-    assert fallback.adjustments == {"easi75": (FirstPeriodData(),)}
+    skipped, first = fallback.adjustments["easi75"]
+    assert first == FirstPeriodData()
+    # The provenance says why the preferred estimate was passed over.
+    assert isinstance(skipped, EstimateNotUsed)
+    assert describe(skipped).startswith("paired estimate not used (")
+    assert reason in describe(skipped)
     assert nothing.outcomes == {}
     assert reason in nothing.unusable["easi75"]
     assert "paired estimate" in nothing.unusable["easi75"]
+
+
+def test_an_estimate_that_leaves_out_one_of_the_trials_treatments_is_not_used() -> None:
+    # A three-period crossover of a, b and placebo reporting only a vs placebo paired:
+    # pooling that alone would drop b's data, so its first-period arms are used.
+    first_period = (arm("a", "a", 10, 20), arm("b", "b", 8, 20), arm("pbo", "pbo", 4, 20))
+
+    applied = apply_design_rules(
+        CrossoverDesign(),
+        {"easi75": ReportedOutcome(arms=(), first_period_arms=first_period, estimate=PAIRED)},
+    )
+
+    assert applied.outcomes["easi75"] == (
+        ArmCount("a", 10, 20),
+        ArmCount("b", 8, 20),
+        ArmCount("pbo", 4, 20),
+    )
+    skipped, _ = applied.adjustments["easi75"]
+    assert "leaves out the trial's other Treatments (b)" in describe(skipped)
 
 
 @pytest.mark.parametrize(

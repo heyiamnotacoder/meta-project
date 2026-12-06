@@ -66,12 +66,12 @@ RULES: Mapping[DecisionRule, RuleInfo] = {
     "crossover": RuleInfo(
         "Design rule",
         "Crossover: paired estimate, else first-period data, else unusable",
-        "#16, #33",
+        "#16",
     ),
     "cluster-rct": RuleInfo(
         "Design rule",
         "Cluster RCT: adjusted estimate, else design effect, else unusable",
-        "#16, #33",
+        "#16",
     ),
     "partial-reporting": RuleInfo(
         "Network growth", "A study enters only the Outcomes it reports", "#15"

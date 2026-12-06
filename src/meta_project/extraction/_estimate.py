@@ -7,11 +7,11 @@ difference's SE is its 95% CI's width over 3.92, a ratio's the same on the log s
 """
 
 import math
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Literal, get_args
 
 from meta_project.evidence import EffectMeasure
-from meta_project.extraction._design_rules import ReportedContrast, UnusableEstimate
 
 EstimateMeasure = Literal["odds_ratio", "mean_difference", "standardised_mean_difference", "other"]
 ESTIMATE_MEASURES: tuple[EstimateMeasure, ...] = get_args(EstimateMeasure)
@@ -28,6 +28,30 @@ _NAME: dict[EstimateMeasure, str] = {
     "other": "another measure",
 }
 _CI95_WIDTH = 2 * 1.96
+
+
+@dataclass(frozen=True)
+class ReportedContrast:
+    """An effect estimate a study reports for `treatment` vs `versus`, on the Outcome's
+    analysis scale (log odds ratio, MD or SMD), with its standard error."""
+
+    treatment: str | None
+    """The Treatment it is the effect of, or None when it isn't in the network."""
+    versus: str | None
+    """The Treatment it is compared with, or None when it isn't in the network."""
+    measure: EffectMeasure
+    estimate: float
+    standard_error: float
+    as_reported: str
+    """The estimate as the source gives it, e.g. "odds ratio 4.1 (95% CI 1.9 to 8.8)"."""
+
+
+@dataclass(frozen=True)
+class UnusableEstimate:
+    """A reported estimate that can't be used, and why: a clause such as "it is a risk
+    ratio, not an odds ratio"."""
+
+    reason: str
 
 
 @dataclass(frozen=True)
@@ -59,62 +83,53 @@ def on_analysis_scale(
     numbers = (estimate.value, estimate.ci_lower, estimate.ci_upper, estimate.standard_error)
     if not all(math.isfinite(x) for x in numbers if x is not None):
         return UnusableEstimate("its numbers are not all finite")
-    shown = f"{_NAME[estimate.measure]} {estimate.value:g}"
-    ci = _ci(estimate)
     if measure == "OR":
-        if estimate.value <= 0 or (ci is not None and ci[0] <= 0):
+        if estimate.value <= 0 or (estimate.ci_lower is not None and estimate.ci_lower <= 0):
             return UnusableEstimate("an odds ratio and its CI must be above 0")
-        if ci is None:
-            return UnusableEstimate("it has no 95% confidence interval")
-        if not ci[0] <= estimate.value <= ci[1] or ci[0] == ci[1]:
-            return UnusableEstimate("its confidence interval does not hold it")
-        log_width = math.log(ci[1]) - math.log(ci[0])
-        return _contrast(
-            estimate,
-            measure,
-            math.log(estimate.value),
-            log_width / _CI95_WIDTH,
-            f"{shown} (95% CI {ci[0]:g} to {ci[1]:g})",
-        )
+        return _from_ci(estimate, measure, math.log, "it has no 95% confidence interval")
     if estimate.standard_error is not None:
-        if not (math.isfinite(estimate.standard_error) and estimate.standard_error > 0):
+        if estimate.standard_error <= 0:
             return UnusableEstimate("its standard error must be above 0")
-        return _contrast(
-            estimate,
+        return ReportedContrast(
+            estimate.treatment,
+            estimate.versus,
             measure,
             estimate.value,
             estimate.standard_error,
-            f"{shown} (SE {estimate.standard_error:g})",
+            f"{_shown(estimate)} (SE {estimate.standard_error:g})",
         )
-    if ci is None:
-        return UnusableEstimate("it has neither a standard error nor a 95% confidence interval")
-    if not ci[0] <= estimate.value <= ci[1] or ci[0] == ci[1]:
-        return UnusableEstimate("its confidence interval does not hold it")
-    return _contrast(
+    return _from_ci(
         estimate,
         measure,
-        estimate.value,
-        (ci[1] - ci[0]) / _CI95_WIDTH,
-        f"{shown} (95% CI {ci[0]:g} to {ci[1]:g})",
+        lambda x: x,
+        "it has neither a standard error nor a 95% confidence interval",
     )
 
 
-def _ci(estimate: ReportedEstimate) -> tuple[float, float] | None:
-    if estimate.ci_lower is None or estimate.ci_upper is None:
-        return None
-    return estimate.ci_lower, estimate.ci_upper
-
-
-def _contrast(
+def _from_ci(
     estimate: ReportedEstimate,
     measure: EffectMeasure,
-    value: float,
-    standard_error: float,
-    as_reported: str,
-) -> ReportedContrast:
+    scale: Callable[[float], float],
+    missing: str,
+) -> ReportedContrast | UnusableEstimate:
+    """The estimate on `scale`, its standard error its 95% CI's width there over 3.92."""
+    if estimate.ci_lower is None or estimate.ci_upper is None:
+        return UnusableEstimate(missing)
+    lower, upper = estimate.ci_lower, estimate.ci_upper
+    if not lower <= estimate.value <= upper or lower == upper:
+        return UnusableEstimate("its confidence interval does not hold it")
     return ReportedContrast(
-        estimate.treatment, estimate.versus, measure, value, standard_error, as_reported
+        estimate.treatment,
+        estimate.versus,
+        measure,
+        scale(estimate.value),
+        (scale(upper) - scale(lower)) / _CI95_WIDTH,
+        f"{_shown(estimate)} (95% CI {lower:g} to {upper:g})",
     )
+
+
+def _shown(estimate: ReportedEstimate) -> str:
+    return f"{_NAME[estimate.measure]} {estimate.value:g}"
 
 
 def _article(measure: EstimateMeasure) -> str:

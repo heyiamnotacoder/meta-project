@@ -36,7 +36,6 @@ from pathlib import Path
 
 from meta_project.evidence import (
     ArmCount,
-    ContrastData,
     DataSource,
     EvidenceError,
     IncludedStudy,
@@ -207,9 +206,7 @@ def _load_outcome(
     if outcome_id in applied.unusable:
         return set_aside(applied.unusable[outcome_id].rstrip("."), "unusable-design")
     notes.extend(describe(adjustment) for adjustment in applied.adjustments.get(outcome_id, ()))
-    pooled = applied.outcomes[outcome_id]
-    assert not isinstance(pooled, ContrastData)  # the Seed's rows are arms, never an estimate
-    counts = tuple(a for a in pooled if isinstance(a, ArmCount))
+    counts = tuple(a for a in applied.arms(outcome_id) if isinstance(a, ArmCount))
     return _Loaded(counts, DataSource(SOURCE_FILE, numbers, "; ".join(notes) or None))
 
 

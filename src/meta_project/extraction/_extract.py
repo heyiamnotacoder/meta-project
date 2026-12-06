@@ -45,11 +45,9 @@ from meta_project.extraction._design_rules import (
     ParallelDesign,
     ReportedArm,
     ReportedArms,
-    ReportedContrast,
     ReportedMeanArm,
     ReportedOutcome,
     StudyDesign,
-    UnusableEstimate,
     WithinParticipantDesign,
     apply_design_rules,
     describe,
@@ -57,7 +55,9 @@ from meta_project.extraction._design_rules import (
 from meta_project.extraction._estimate import (
     ESTIMATE_MEASURES,
     EstimateMeasure,
+    ReportedContrast,
     ReportedEstimate,
+    UnusableEstimate,
     on_analysis_scale,
 )
 from meta_project.extraction._score_type import OtherScore, other_score
@@ -368,27 +368,25 @@ def _reported_outcome(
     raw: object, outcome: Outcome, treatments: _TreatmentMap
 ) -> _Parsed | ReportedWithoutData | None:
     """One Outcome as the source reports it; "data not extractable" when its numbers can't
-    be used; None when it has no list of arms."""
+    be used; None when it has neither a list of arms nor an estimate. Arms with impossible
+    numbers are left out, rather than the Outcome lost, when a usable-looking estimate
+    could stand in for them: the design rules decide whether it does."""
     kind = outcome.kind
+    estimate = _estimate(_get(raw, "estimate"), outcome.effect_measure, treatments)
+    tolerant = isinstance(estimate, ReportedContrast)
     parsed = _reported_arms(_get(raw, "arms"), kind, treatments)
-    if parsed is None or isinstance(parsed, ReportedWithoutData):
-        return parsed
-    arms, derived = parsed
-    first_period = _get(raw, "first_period_arms")
-    first_period_arms: ReportedArms | None = None
-    first_period_derived: _Derived = {}
-    if first_period is not None:
-        parsed_first = _reported_arms(first_period, kind, treatments)
-        if isinstance(parsed_first, ReportedWithoutData):
-            return parsed_first
-        if parsed_first is not None:
-            first_period_arms, first_period_derived = parsed_first
+    parsed_first = _reported_arms(_get(raw, "first_period_arms"), kind, treatments)
+    for lists in (parsed, parsed_first):
+        if isinstance(lists, ReportedWithoutData) and not tolerant:
+            return lists
+    if parsed is None and estimate is None:
+        return None
+    arms, derived = parsed if isinstance(parsed, tuple) else ((), {})
+    first_period_arms, first_period_derived = (
+        parsed_first if isinstance(parsed_first, tuple) else (None, {})
+    )
     return _Parsed(
-        ReportedOutcome(
-            arms=arms,
-            first_period_arms=first_period_arms,
-            estimate=_estimate(_get(raw, "estimate"), outcome.effect_measure, treatments),
-        ),
+        ReportedOutcome(arms=arms, first_period_arms=first_period_arms, estimate=estimate),
         _clauses(derived),
         _clauses(first_period_derived),
     )

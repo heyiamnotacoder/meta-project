@@ -165,6 +165,20 @@ def test_a_crossover_trial_uses_its_paired_estimate_over_its_first_period_data()
     assert study.design == "crossover"
 
 
+def test_a_usable_paired_estimate_is_not_lost_to_impossible_arm_counts() -> None:
+    # A crossover's all-period arms are never pooled; a bad count there must not cost
+    # the paired estimate that is.
+    study = _extract(
+        {"kind": "crossover", "mean_cluster_size": None, "icc": None},
+        {
+            "arms": _arms(("vehicle", 70, 60), ("cream", 30, 60)),
+            "estimate": _estimate("odds_ratio", 4.1, (1.9, 8.8)),
+        },
+    )
+
+    assert _contrast(study)[:3] == pytest.approx(("vehicle", "cream", math.log(4.1)))
+
+
 def test_an_estimate_the_outcome_cannot_take_is_listed_not_lost() -> None:
     study = _extract(
         {"kind": "cluster", "mean_cluster_size": 30, "icc": None},

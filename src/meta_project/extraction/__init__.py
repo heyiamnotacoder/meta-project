@@ -2,11 +2,11 @@
 
 Opus reads the best available source text and maps the study's arms to the Living
 Meta-analysis's Treatments and Outcomes, then `apply_design_rules` (multi-arm,
-crossover, cluster; ADR-0006) turns the reported arms into analysable ones, preferring a
-crossover trial's paired estimate and a cluster trial's cluster-adjusted one (ADR-0020). In the same
-call it judges each extracted Outcome's risk of bias with RoB 2 (ADR-0012). Every
-Included Study it makes records the Pipeline Version (model plus prompt set) that
-extracted it.
+crossover, cluster; ADR-0006) turns the reported arms into analysable ones, preferring
+a crossover trial's paired estimate and a cluster trial's cluster-adjusted one
+(ADR-0020). In the same call it judges each extracted Outcome's risk of bias with RoB 2
+(ADR-0012). Every Included Study it makes records the Pipeline Version (model plus
+prompt set) that extracted it.
 """
 
 from meta_project.extraction._design_rules import (
@@ -19,15 +19,14 @@ from meta_project.extraction._design_rules import (
     CrossoverDesign,
     DesignEffect,
     EstimateKind,
+    EstimateNotUsed,
     EstimateUsed,
     FirstPeriodData,
     ParallelDesign,
     ReportedArm,
-    ReportedContrast,
     ReportedMeanArm,
     ReportedOutcome,
     StudyDesign,
-    UnusableEstimate,
     WithinParticipantDesign,
     apply_design_rules,
     describe,
@@ -35,7 +34,9 @@ from meta_project.extraction._design_rules import (
 from meta_project.extraction._estimate import (
     ESTIMATE_MEASURES,
     EstimateMeasure,
+    ReportedContrast,
     ReportedEstimate,
+    UnusableEstimate,
     on_analysis_scale,
 )
 from meta_project.extraction._extract import (
@@ -61,6 +62,7 @@ __all__ = [
     "DesignEffect",
     "EstimateKind",
     "EstimateMeasure",
+    "EstimateNotUsed",
     "EstimateUsed",
     "Extraction",
     "ExtractionVersion",
