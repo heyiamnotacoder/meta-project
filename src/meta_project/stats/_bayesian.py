@@ -7,7 +7,9 @@ fails with `NotConvergedError`; there is no silent result.
 
 The likelihood and link follow the Outcome, as gemtc's: binomial with a logit link for odds
 ratios; normal with an identity link for mean differences and with gemtc's `smd` link
-(Hedges' g) for standardised mean differences (ADR-0019).
+(Hedges' g) for standardised mean differences (ADR-0019). A contrast-level study enters
+as gemtc's `data.re`: its reported effects vs its baseline arm, multivariate normal around
+the study's deltas (ADR-0017).
 
 Unlike the frequentist engine, no study is left out for having no events: the arm-based
 binomial likelihood fits zero cells as they are, as gemtc does.
@@ -23,6 +25,7 @@ from numpy.typing import NDArray
 from meta_project.stats._gemtc import (
     DIRECT,
     Design,
+    GemtcStudy,
     Link,
     consistency_design,
     effect_parameter,
@@ -37,11 +40,7 @@ from meta_project.stats._posterior import interval, interval_mcse, sucra, tail_p
 from meta_project.stats._types import (
     BayesianDiagnostics,
     BayesianModel,
-    BinaryNetwork,
-    BinaryStudy,
     Comparison,
-    ContinuousNetwork,
-    ContinuousStudy,
     Direction,
     IntervalErrors,
     MonteCarloStandardErrors,
@@ -54,27 +53,20 @@ from meta_project.stats._types import (
     Ranking,
     RankScore,
     RelativeEffect,
-    UnsupportedNetworkError,
 )
 
 __all__ = ["fit_bayesian"]
 
 
 def fit_bayesian(network: Network, model: BayesianModel) -> NetworkFit:
-    # Two identical arms, so the type checker sees one study type per call of `_fit`.
-    match network:
-        case BinaryNetwork():
-            studies = _arm_level_studies(network.studies, BinaryStudy)
-            return _fit(_pooled(network.reference, studies), network.better, link(network), model)
-        case ContinuousNetwork():
-            continuous = _arm_level_studies(network.studies, ContinuousStudy)
-            return _fit(
-                _pooled(network.reference, continuous), network.better, link(network), model
-            )
+    pooled: PooledNetwork[GemtcStudy] = pooled_network(
+        _Studies(network.reference, tuple(network.studies))
+    )
+    return _fit(pooled, network.better, link(network), model)
 
 
-def _fit[S: (BinaryStudy, ContinuousStudy)](
-    pooled: PooledNetwork[S], better: Direction, gemtc_link: Link, model: BayesianModel
+def _fit(
+    pooled: PooledNetwork[GemtcStudy], better: Direction, gemtc_link: Link, model: BayesianModel
 ) -> NetworkFit:
     scale = om_scale(pooled)
     consistency = _fit_consistency(
@@ -106,27 +98,9 @@ def _fit[S: (BinaryStudy, ContinuousStudy)](
 
 
 @dataclass(frozen=True)
-class _ArmLevel[S: (BinaryStudy, ContinuousStudy)]:
+class _Studies:
     reference: str
-    studies: tuple[S, ...]
-
-
-def _pooled[S: (BinaryStudy, ContinuousStudy)](
-    reference: str, studies: tuple[S, ...]
-) -> PooledNetwork[S]:
-    return pooled_network(_ArmLevel(reference, studies))
-
-
-def _arm_level_studies[S: (BinaryStudy, ContinuousStudy)](
-    studies: tuple[object, ...], kind: type[S]
-) -> tuple[S, ...]:
-    arm_level = tuple(s for s in studies if isinstance(s, kind))
-    if len(arm_level) < len(studies):
-        raise UnsupportedNetworkError(
-            "the Bayesian engine fits arm-level studies only so far; contrast-level ones "
-            "(gemtc's data.re) are #33"
-        )
-    return arm_level
+    studies: tuple[GemtcStudy, ...]
 
 
 @dataclass(frozen=True)

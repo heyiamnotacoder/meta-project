@@ -2,7 +2,8 @@
 
 Three gemtc models: binomial likelihood with logit link on the smoking network (odds
 ratios), and normal likelihood on the Parkinson's network with identity link (mean
-differences) and smd link (standardised mean differences), #31.
+differences) and smd link (standardised mean differences), #31. Both networks again with
+made-up contrast-level studies added (gemtc's `data.re` beside `data.ab`), #33.
 """
 
 import json
@@ -14,6 +15,7 @@ from typing import Any
 import pytest
 
 from meta_project.stats import (
+    ArmContrast,
     BayesianDiagnostics,
     BayesianModel,
     BinaryArm,
@@ -22,6 +24,7 @@ from meta_project.stats import (
     ContinuousArm,
     ContinuousNetwork,
     ContinuousStudy,
+    ContrastStudy,
     Effects,
     Network,
     NetworkFit,
@@ -78,6 +81,32 @@ def _parkinson(measure: str) -> ContinuousNetwork:
     )
 
 
+def _contrast_studies(reference: dict[str, Any]) -> tuple[ContrastStudy, ...]:
+    return tuple(
+        ContrastStudy(
+            s["study"],
+            s["baseline"],
+            tuple(ArmContrast(c["treatment"], c["estimate"], c["se"]) for c in s["contrasts"]),
+            baseline_standard_error=s["baseline_se"],
+        )
+        for s in reference["contrast_studies"]
+    )
+
+
+def _with_contrast_studies(network: Network, reference: dict[str, Any]) -> Network:
+    """`network` with the fixture's contrast-level studies added after its own."""
+    if isinstance(network, BinaryNetwork):
+        return BinaryNetwork(
+            network.reference, (*network.studies, *_contrast_studies(reference)), network.better
+        )
+    return ContinuousNetwork(
+        network.reference,
+        (*network.studies, *_contrast_studies(reference)),
+        network.better,
+        network.measure,
+    )
+
+
 @dataclass(frozen=True)
 class Case:
     """One gemtc reference fit: the network, the effects model, our run length and gemtc's
@@ -98,6 +127,19 @@ def _case(name: str) -> Case:
     effects: Effects = "common" if effects_name == "common" else "random"
     if dataset == "smoking":
         return Case(_smoking(), effects, _load("smoking")[effects], SamplerSettings())
+    if dataset == "mixed":
+        # The base networks plus contrast-level studies (gemtc data.ab + data.re). The MD
+        # one is as sparse as the Parkinson's network itself, so it gets its run lengths.
+        mixed = _load(f"contrast-level-{measure.lower()}")
+        base = _smoking() if measure == "OR" else _parkinson("MD")
+        long_run = measure == "MD" and effects == "random"
+        return Case(
+            _with_contrast_studies(base, mixed),
+            effects,
+            mixed[effects],
+            SamplerSettings(draws=10000) if long_run else SamplerSettings(),
+            mcse_multiple=SEED_REPRODUCTION if measure == "OR" else 3,
+        )
     reference = _load("parkinson")
     relative_effects = reference["MD_relative_effects"][effects] if measure == "MD" else None
     # A check of the normal-likelihood model, not a Seed Reproduction (the MD tolerance is
@@ -126,6 +168,10 @@ CASES = [
     "parkinson-MD-random",
     "parkinson-SMD-common",
     "parkinson-SMD-random",
+    "mixed-OR-common",
+    "mixed-OR-random",
+    "mixed-MD-common",
+    "mixed-MD-random",
 ]
 
 
@@ -159,6 +205,49 @@ def test_a_mean_difference_from_arms_matches_gemtc_fed_relative_effects(
         pytest.skip("only mean differences have a relative-effects form in gemtc")
 
     _assert_effects_match(network_fit, case.relative_effects, case.mcse_multiple)
+
+
+def test_a_network_of_contrast_level_studies_only_matches_gemtc() -> None:
+    """The Parkinson's network given only as relative effects (`data.re`), as gemtc fitted
+    it: no arm-level study at all."""
+    reference = _load("parkinson")
+    studies: dict[str, list[dict[str, Any]]] = {}
+    for arm in reference["arms"]:
+        studies.setdefault(arm["study"], []).append(arm)
+
+    def as_contrasts(study_id: str, arms: list[dict[str, Any]]) -> ContrastStudy:
+        base, *others = arms
+        base_variance = base["sd"] ** 2 / base["total"]
+        return ContrastStudy(
+            study_id,
+            base["treatment"],
+            tuple(
+                ArmContrast(
+                    arm["treatment"],
+                    arm["mean"] - base["mean"],
+                    math.sqrt(arm["sd"] ** 2 / arm["total"] + base_variance),
+                )
+                for arm in others
+            ),
+            baseline_standard_error=math.sqrt(base_variance) if len(others) > 1 else None,
+        )
+
+    network = ContinuousNetwork(
+        reference["reference"],
+        tuple(as_contrasts(s, arms) for s, arms in studies.items()),
+        reference["better"],
+        "MD",
+    )
+    expected = reference["MD_relative_effects"]["common"]
+
+    # Longer runs: at the default length this seed's upper limits sit 3.4 MCSE from gemtc's.
+    network_fit = fit(
+        network,
+        BayesianModel("common", random_seed=RANDOM_SEED, sampler=SamplerSettings(draws=10000)),
+    )
+
+    _assert_effects_match(network_fit, expected, 3)
+    assert _diagnostics(network_fit).om_scale == pytest.approx(expected["om_scale"], abs=1e-12)
 
 
 def test_om_scale_matches_gemtc(fitted_case: tuple[NetworkFit, Case]) -> None:

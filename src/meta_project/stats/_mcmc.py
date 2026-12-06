@@ -1,7 +1,8 @@
 """Sampling the `gemtc` model with NumPyro's NUTS, with fixed seeds and convergence checks.
 
 The likelihood follows the design's arm data: binomial with a logit link, or normal with
-an identity or smd link (`_gemtc`).
+an identity or smd link (`_gemtc`). Contrast-level studies add a multivariate normal
+likelihood on their reported effects (gemtc's `data.re`), with their own random effects.
 
 Random effects are sampled non-centred: delta = mean + sd * L z, where L L' is gemtc's
 multi-arm correlation (1 on the diagonal, 1/2 off it). L is lower triangular, so a study
@@ -20,7 +21,13 @@ from numpy.typing import NDArray
 from numpyro.diagnostics import effective_sample_size, split_gelman_rubin
 from numpyro.infer import MCMC, NUTS
 
-from meta_project.stats._gemtc import BinomialArms, Design, NormalArms, re_prior_sd
+from meta_project.stats._gemtc import (
+    BinomialArms,
+    Design,
+    NormalArms,
+    RelativeEffects,
+    re_prior_sd,
+)
 from meta_project.stats._types import Effects, ParameterConvergence, SamplerSettings
 
 
@@ -52,6 +59,7 @@ def sample(
         arms=design.arms,
         observed=jnp.asarray(design.observed),
         contrast=jnp.asarray(design.contrast),
+        relative=design.relative,
         prior_sd=re_prior_sd(scale),
         om_scale=scale,
         random=effects == "random",
@@ -76,19 +84,64 @@ def _model(
     arms: BinomialArms | NormalArms,
     observed: jax.Array,
     contrast: jax.Array,
+    relative: RelativeEffects,
     prior_sd: float,
     om_scale: float,
     random: bool,
 ) -> None:
-    studies, max_arms, parameters = contrast.shape
+    studies, _, parameters = contrast.shape
+    # Sites in the order an arm-level-only model has always had (theta, mu, sd, z), so a
+    # seed gives the same draws for it as before contrast-level studies were added.
     theta = numpyro.sample("theta", dist.Normal(0.0, prior_sd).expand([parameters]).to_event(1))
-    mu = numpyro.sample("mu", dist.Normal(0.0, prior_sd).expand([studies]).to_event(1))
-    mean = contrast @ theta  # (studies, max_arms); arm 0 is 0
-    if random:
-        sd = numpyro.sample("sd", dist.Uniform(0.0, om_scale))
-        z = numpyro.sample("z", dist.Normal(0.0, 1.0).expand([studies, max_arms - 1]).to_event(2))
-        delta = mean[:, 1:] + sd * z @ _multi_arm_cholesky(max_arms - 1).T
-        mean = jnp.concatenate([jnp.zeros((studies, 1)), delta], axis=1)
+    mu = (
+        numpyro.sample("mu", dist.Normal(0.0, prior_sd).expand([studies]).to_event(1))
+        if studies > 0
+        else None
+    )
+    sd = numpyro.sample("sd", dist.Uniform(0.0, om_scale)) if random else None
+    if mu is not None:
+        _arm_level_likelihood(arms, observed, contrast, theta, mu, sd)
+    if relative.count > 0:
+        _relative_effects_likelihood(relative, theta, sd)
+
+
+def _deltas(name: str, contrast: jax.Array, theta: jax.Array, sd: jax.Array | None) -> jax.Array:
+    """Each study's arms vs its first arm, (studies, max_arms - 1): the mean effects, plus
+    gemtc's correlated random effects when `sd` is sampled."""
+    studies, max_arms, _ = contrast.shape
+    mean = (contrast @ theta)[:, 1:]
+    if sd is None:
+        return mean
+    z = numpyro.sample(name, dist.Normal(0.0, 1.0).expand([studies, max_arms - 1]).to_event(2))
+    delta: jax.Array = mean + sd * z @ _multi_arm_cholesky(max_arms - 1).T
+    return delta
+
+
+def _relative_effects_likelihood(
+    relative: RelativeEffects, theta: jax.Array, sd: jax.Array | None
+) -> None:
+    """gemtc's `releffect` likelihood: a study's reported effects vs its baseline arm are
+    multivariate normal around its deltas. Padding predicts its own 0 exactly."""
+    delta = _deltas("z_relative", jnp.asarray(relative.contrast), theta, sd)
+    predicted = jnp.where(jnp.asarray(relative.observed), delta, 0.0)
+    numpyro.sample(
+        "y",
+        dist.MultivariateNormal(predicted, covariance_matrix=jnp.asarray(relative.covariance)),
+        obs=jnp.asarray(relative.estimates),
+    )
+
+
+def _arm_level_likelihood(
+    arms: BinomialArms | NormalArms,
+    observed: jax.Array,
+    contrast: jax.Array,
+    theta: jax.Array,
+    mu: jax.Array,
+    sd: jax.Array | None,
+) -> None:
+    studies = contrast.shape[0]
+    delta = _deltas("z", contrast, theta, sd)
+    mean = jnp.concatenate([jnp.zeros((studies, 1)), delta], axis=1)  # arm 0 is 0
     linear = mu[:, None] + mean
     with numpyro.handlers.mask(mask=observed):
         match arms:
