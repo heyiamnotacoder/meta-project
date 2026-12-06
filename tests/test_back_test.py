@@ -275,6 +275,49 @@ def test_a_back_test_set_must_give_the_seeds_reason_for_each_exclusion(tmp_path:
         load_back_test_set(path)
 
 
+def test_a_back_test_set_may_give_two_trials_the_report_they_share(tmp_path: Path) -> None:
+    path = tmp_path / "set.json"
+    path.write_text(
+        json.dumps(
+            {
+                "livingMetaAnalysis": LMA,
+                "seed": "Test Seed 2024",
+                "asOf": "2021-06-29",
+                "through": "2023-06-29",
+                "studies": [
+                    {"label": "Trial one", "seedDecision": "include", "pmids": ["9"]},
+                    {"label": "Trial two", "seedDecision": "include", "pmids": ["9"]},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    assert len(load_back_test_set(path).studies) == 2
+
+
+def test_a_back_test_set_gives_each_registration_to_one_trial(tmp_path: Path) -> None:
+    path = tmp_path / "set.json"
+    path.write_text(
+        json.dumps(
+            {
+                "livingMetaAnalysis": LMA,
+                "seed": "Test Seed 2024",
+                "asOf": "2021-06-29",
+                "through": "2023-06-29",
+                "studies": [
+                    {"label": "Trial one", "seedDecision": "include", "registryIds": ["NCT1"]},
+                    {"label": "Trial two", "seedDecision": "include", "registryIds": ["nct1"]},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(BenchmarkError, match="NCT1"):
+        load_back_test_set(path)
+
+
 def test_each_kept_seed_study_is_extracted_blind_and_scored_against_the_seeds_data(
     tmp_path: Path,
 ) -> None:
@@ -324,6 +367,35 @@ def test_a_kept_seed_study_with_no_source_text_is_listed_as_not_extracted(
     [missing] = result.not_extracted
     assert (missing.study, missing.record) == ("Found 2022", "pubmed:2")
     assert "no source text" in missing.reason
+
+
+def test_a_joint_report_of_two_trials_is_not_extracted_for_either(tmp_path: Path) -> None:
+    # Extraction gives one study per record, so a paper reporting two trials can't be scored
+    # against either trial's Seed data; it is listed instead.
+    twins = replace(
+        BACK_TEST,
+        studies=(
+            SeedStudy("Found 2022", "include", None, pmids=("2",), evidence_study="found-2022"),
+            SeedStudy("Twin 2022", "include", None, pmids=("2",), evidence_study="found-2022"),
+        ),
+    )
+
+    result = run_back_test(
+        _store(tmp_path),
+        twins,
+        {"pubmed": FakePubMed([_record("2", AS_OF)])},
+        FakeLlm(),
+        _retriever(),
+        date(2026, 12, 5),
+    )
+
+    assert result.score.sensitivity.overall.agreed == 2
+    assert result.extraction.studies == 0
+    assert [(n.study, n.record) for n in result.not_extracted] == [
+        ("Found 2022", "pubmed:2"),
+        ("Twin 2022", "pubmed:2"),
+    ]
+    assert all("several trials" in n.reason for n in result.not_extracted)
 
 
 def test_a_living_meta_analysis_not_yet_searched_daily_is_back_tested_with_the_sets_queries(
