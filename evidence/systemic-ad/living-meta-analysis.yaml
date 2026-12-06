@@ -60,6 +60,7 @@ seed:
   data: https://pmc.ncbi.nlm.nih.gov/articles/PMC11255974/
   last_search: 2023-11-03
   republish: arm-level
+  data_signed_off: {by: Dhruvik, date: 2026-12-06}
 treatments:
   - {id: placebo, name: "Placebo"}
   - {id: asn002-40mg-od, name: "ASN002 40 mg OD"}
