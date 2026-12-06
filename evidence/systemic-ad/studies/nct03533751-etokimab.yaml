@@ -199,11 +199,11 @@ sources:
     - 1968
     - 1969
     - 1970
-    note: 'Placebo: SE from the percentage change; change from the percentage change; Etokimab_20mg_q4w:
-      SE from the percentage change; change from the percentage change; Etokimab_300mg_150mg_q8w: SE from
-      the percentage change; change from the percentage change; Etokimab_300mg_150mg_q4w: SE from the
-      percentage change; change from the percentage change; Etokimab_600mg_300mg_q4w: SE from the percentage
-      change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Placebo: SE from the percentage change; change
+      from the percentage change; Etokimab_20mg_q4w: SE from the percentage change; change from the percentage
+      change; Etokimab_300mg_150mg_q8w: SE from the percentage change; change from the percentage change;
+      Etokimab_300mg_150mg_q4w: SE from the percentage change; change from the percentage change; Etokimab_600mg_300mg_q4w:
+      SE from the percentage change; change from the percentage change'
   dlqi:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -212,6 +212,7 @@ sources:
     - 1993
     - 1994
     - 1995
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

@@ -9,7 +9,8 @@ for the main analyses, the adult networks up to 16 weeks the article reports:
 1. Binary rows are those with both `n` and `cases`; events are `cases` rounded as R's
    `round` does (half to even), since a few arms give a percentage of `n`. Continuous
    rows are the others: each arm's change from baseline and its SE, worked out as the
-   Seed's code does (`_changes`), with the SD as SE * sqrt(n).
+   Seed's code does (`_changes`), with the SD as SE * sqrt(n). Where an SE leans on
+   other rows (the study's other arms, its reference arms), they are recorded too.
 2. Adults: the row's `include` contains "A" (R's `grepl("A", include)`, case and all, so
    "BC" and "Not Found!" are left out), and the study's label doesn't contain
    "Adolescents".
@@ -58,7 +59,7 @@ from meta_project.extraction import (
     apply_design_rules,
     describe,
 )
-from meta_project.seed._drucker_2024._changes import Change, changes
+from meta_project.seed._drucker_2024._changes import Change, changes, is_continuous, number
 from meta_project.seed._drucker_2024._outcomes import ANALYSES, WORKBOOK
 from meta_project.seed._drucker_2024._rob import judgements
 from meta_project.seed._ids import slug
@@ -78,6 +79,18 @@ _NOT_IN_CONTINUOUS = ("Pacor Italy 2004",)
 
 _ArmReader = Callable[[Row, list[str]], ReportedArm | ReportedMeanArm | str]
 """Reads one row as an arm, noting anything worth noting, or says why it cannot."""
+
+
+@dataclass(frozen=True)
+class _Kind:
+    """How the rows of one kind of Outcome (binary, continuous) are read."""
+
+    rows: list[Row]
+    read_arm: _ArmReader
+    note: str | None = None
+    """True of every arm read, for the study file's sources."""
+    leans_on: Callable[[Row], tuple[int, ...]] = lambda _row: ()
+    """Other rows a row's numbers were worked out from."""
 
 
 @dataclass(frozen=True)
@@ -111,30 +124,37 @@ def load_drucker_2024(seed_folder: Path, definition: LivingMetaAnalysisDefinitio
         if r.cells.get("ref") == 1
     }
     changed = changes(all_rows, references)
-    binary = [r for r in all_rows if _binary(r) and _main_analysis(r)]
-    continuous = [
-        r
-        for r in all_rows
-        if r.number in changed and _main_analysis(r) and r.text("study") not in _NOT_IN_CONTINUOUS
-    ]
-    readers: Mapping[str, _ArmReader] = {
-        "binary": lambda row, notes: _count_arm(row, treatments, notes),
-        "continuous": lambda row, notes: _mean_arm(row, changed[row.number], treatments, notes),
+    by_kind: Mapping[str, _Kind] = {
+        "binary": _Kind(
+            [r for r in all_rows if _binary(r) and _main_analysis(r)],
+            lambda row, notes: _count_arm(row, treatments, notes),
+        ),
+        "continuous": _Kind(
+            [
+                r
+                for r in all_rows
+                if r.number in changed
+                and _main_analysis(r)
+                and r.text("study") not in _NOT_IN_CONTINUOUS
+            ],
+            lambda row, notes: _mean_arm(row, changed[row.number], treatments, notes),
+            note="changes from baseline; each SD = SE x sqrt(n)",
+            leans_on=lambda row: changed[row.number].rows,
+        ),
     }
 
     studies: defaultdict[str, _Study] = defaultdict(_Study)
     set_aside: list[SetAside] = []
     for outcome in definition.outcomes:
         scales = priorities[ANALYSES[outcome.id]]
+        kind = by_kind[outcome.kind]
         by_study: defaultdict[str, list[Row]] = defaultdict(list)
-        for row in binary if outcome.kind == "binary" else continuous:
+        for row in kind.rows:
             if row.text("outcome") in scales:
                 by_study[row.text("study")].append(row)
         for label, study_rows in sorted(by_study.items()):
             design = _design(rows_by_label, label)
-            loaded = _load_outcome(
-                outcome.id, label, _preferred(study_rows, scales), readers[outcome.kind], design
-            )
+            loaded = _load_outcome(outcome.id, label, _preferred(study_rows, scales), kind, design)
             if isinstance(loaded, _Loaded):
                 studies[label].outcomes[outcome.id] = loaded
                 continue
@@ -161,7 +181,7 @@ def _design(rows_by_label: Mapping[str, Row], label: str) -> StudyDesign | None:
 
 
 def _binary(row: Row) -> bool:
-    return row.cells.get("n") is not None and row.cells.get("cases") is not None
+    return not is_continuous(row) and number(row, "n") is not None
 
 
 def _main_analysis(row: Row) -> bool:
@@ -206,20 +226,20 @@ def _load_outcome(
     outcome_id: str,
     label: str,
     rows: list[Row],
-    read_arm: _ArmReader,
+    kind: _Kind,
     design: StudyDesign | None,
 ) -> _Loaded | SetAside:
     notes: list[str] = []
     arms: list[ReportedArm | ReportedMeanArm] = []
     unreadable = False
     for row in rows:
-        read = read_arm(row, notes)
+        read = kind.read_arm(row, notes)
         if not isinstance(read, str):
             arms.append(read)
         else:
             notes.append(read)
             unreadable = True
-    numbers = tuple(r.number for r in rows)
+    numbers = tuple(sorted({r.number for r in rows}.union(*(kind.leans_on(r) for r in rows))))
 
     def set_aside(why: str, recorded_as: NoDataReason | None) -> SetAside:
         reason = f"{why}: {'; '.join(notes)}." if notes else f"{why}."
@@ -235,6 +255,8 @@ def _load_outcome(
     if outcome_id in applied.unusable:
         return set_aside(applied.unusable[outcome_id].rstrip("."), "unusable-design")
     notes.extend(describe(adjustment) for adjustment in applied.adjustments.get(outcome_id, ()))
+    if kind.note:
+        notes.insert(0, kind.note)
     return _Loaded(
         applied.outcomes[outcome_id], DataSource(SOURCE_FILE, numbers, "; ".join(notes) or None)
     )
@@ -273,13 +295,19 @@ def _count_arm(row: Row, treatments: set[str], notes: list[str]) -> ReportedArm 
 def _mean_arm(
     row: Row, change: Change, treatments: set[str], notes: list[str]
 ) -> ReportedMeanArm | str:
-    """The row's arm: its change from baseline, with SD = SE * sqrt(n)."""
+    """The row's arm: its change from baseline, with SD = SE * sqrt(n), since the Seed
+    analysed the SE (ADR-0016: a derived SD is named in the provenance). How the change
+    was worked out, and from which other rows, is noted."""
     node = row.text("treatment")
-    total = row.cells.get("n")
-    if not isinstance(total, int | float) or total != int(total) or total < 1:
+    total = number(row, "n")
+    if total is None or total != int(total) or total < 2:
         return f"row {row.number} ({node}): n is not a number of participants"
-    if change.how is not None:
-        notes.append(f"{node}: {change.how}")
+    if change.how:
+        with_rows = ""
+        if change.rows:
+            word = "row" if len(change.rows) == 1 else "rows"
+            with_rows = f" (with {word} {', '.join(map(str, change.rows))})"
+        notes.append(f"{node}: {change.how}{with_rows}")
     treatment = slug(node)
     return ReportedMeanArm(
         f"{node} (row {row.number})",

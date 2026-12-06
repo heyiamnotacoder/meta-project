@@ -110,19 +110,21 @@ sources:
     rows:
     - 245
     - 249
-    note: 'Nemolizumab_60mg_q4w: SE from baseline and follow-up, correlation 0.35; change as follow-up
-      minus baseline; Placebo: SE from baseline and follow-up, correlation 0.35; change as follow-up minus
-      baseline'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Nemolizumab_60mg_q4w: SE from baseline and follow-up,
+      correlation 0.35; change as follow-up minus baseline; Placebo: SE from baseline and follow-up, correlation
+      0.35; change as follow-up minus baseline'
   poem:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1855
     - 1856
+    note: changes from baseline; each SD = SE x sqrt(n)
   dlqi:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1853
     - 1854
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: unclear

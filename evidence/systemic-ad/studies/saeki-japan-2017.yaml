@@ -118,15 +118,17 @@ sources:
     - 340
     - 344
     - 350
-    note: 'Placebo: SE from the percentage change; change from the percentage change; Ustekinumab_45mg_2x:
-      SE from the percentage change; change from the percentage change; Ustekinumab_90mg_2x: SE from the
-      percentage change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Placebo: SE from the percentage change; change
+      from the percentage change; Ustekinumab_45mg_2x: SE from the percentage change; change from the
+      percentage change; Ustekinumab_90mg_2x: SE from the percentage change; change from the percentage
+      change'
   dlqi:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 339
     - 343
     - 349
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

@@ -89,10 +89,10 @@ sources:
     - 2201
     - 2202
     - 2203
-    note: 'CBP201_150mg_Q2W: SE from the percentage change; change from the percentage change; CBP201_300mg_Q2W:
-      SE from the percentage change; change from the percentage change; CBP201_300mg_Q4W: SE from the
-      percentage change; change from the percentage change; Placebo: SE from the percentage change; change
-      from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); CBP201_150mg_Q2W: SE from the percentage change;
+      change from the percentage change; CBP201_300mg_Q2W: SE from the percentage change; change from
+      the percentage change; CBP201_300mg_Q4W: SE from the percentage change; change from the percentage
+      change; Placebo: SE from the percentage change; change from the percentage change'
 rob1:
   domains:
     random_sequence_generation: unclear

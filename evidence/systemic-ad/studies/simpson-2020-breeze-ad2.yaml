@@ -201,10 +201,10 @@ sources:
     - 434
     - 440
     - 446
-    note: 'Baricitinib_1mg_OD: SE from the percentage change; change from the percentage change; Baricitinib_2mg_OD:
-      SE from the percentage change; change from the percentage change; Baricitinib_4mg_OD: SE from the
-      percentage change; change from the percentage change; Placebo: SE from the percentage change; change
-      from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Baricitinib_1mg_OD: SE from the percentage change;
+      change from the percentage change; Baricitinib_2mg_OD: SE from the percentage change; change from
+      the percentage change; Baricitinib_4mg_OD: SE from the percentage change; change from the percentage
+      change; Placebo: SE from the percentage change; change from the percentage change'
   poem:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -212,6 +212,7 @@ sources:
     - 435
     - 441
     - 447
+    note: changes from baseline; each SD = SE x sqrt(n)
   dlqi:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -219,6 +220,7 @@ sources:
     - 433
     - 439
     - 445
+    note: changes from baseline; each SD = SE x sqrt(n)
   pp-nrs:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -226,10 +228,10 @@ sources:
     - 436
     - 442
     - 448
-    note: 'Baricitinib_1mg_OD: SE from the percentage change; change from the percentage change; Baricitinib_2mg_OD:
-      SE from the percentage change; change from the percentage change; Baricitinib_4mg_OD: SE from the
-      percentage change; change from the percentage change; Placebo: SE from the percentage change; change
-      from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Baricitinib_1mg_OD: SE from the percentage change;
+      change from the percentage change; Baricitinib_2mg_OD: SE from the percentage change; change from
+      the percentage change; Baricitinib_4mg_OD: SE from the percentage change; change from the percentage
+      change; Placebo: SE from the percentage change; change from the percentage change'
 rob1:
   domains:
     random_sequence_generation: unclear

@@ -159,21 +159,24 @@ sources:
     - 940
     - 941
     - 942
-    note: 'Placebo: SE from the percentage change; change from the percentage change; Risankizumab_150mg_wk_0_4:
-      SE from the percentage change; change from the percentage change; Risankizumab_300mg_wk_0_4: SE
-      from the percentage change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Placebo: SE from the percentage change; change
+      from the percentage change; Risankizumab_150mg_wk_0_4: SE from the percentage change; change from
+      the percentage change; Risankizumab_300mg_wk_0_4: SE from the percentage change; change from the
+      percentage change'
   dlqi:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 949
     - 950
     - 951
+    note: changes from baseline; each SD = SE x sqrt(n)
   pp-nrs:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 955
     - 956
     - 957
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

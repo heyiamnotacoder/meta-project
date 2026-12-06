@@ -77,18 +77,21 @@ sources:
     rows:
     - 1060
     - 1061
-    note: 'ISB830_600mg_q2w: SE from the percentage change; change from the percentage change; Placebo:
-      SE from the percentage change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); ISB830_600mg_q2w: SE from the percentage change;
+      change from the percentage change; Placebo: SE from the percentage change; change from the percentage
+      change'
   poem:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1090
     - 1091
+    note: changes from baseline; each SD = SE x sqrt(n)
   dlqi:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1084
     - 1085
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

@@ -89,9 +89,9 @@ sources:
     - 487
     - 491
     - 495
-    note: 'Apremilast_30mg_BID: SE from the percentage change; change from the percentage change; Apremilast_40mg_BID:
-      SE from the percentage change; change from the percentage change; Placebo: SE from the percentage
-      change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Apremilast_30mg_BID: SE from the percentage
+      change; change from the percentage change; Apremilast_40mg_BID: SE from the percentage change; change
+      from the percentage change; Placebo: SE from the percentage change; change from the percentage change'
 rob1:
   domains:
     random_sequence_generation: low

@@ -242,11 +242,11 @@ sources:
     - 111
     - 117
     - 123
-    note: 'Abrocitinib_100mg_OD: SE from the percentage change; change from the percentage change; Abrocitinib_10mg_OD:
-      SE from the percentage change; change from the percentage change; Abrocitinib_200mg_OD: SE from
-      the percentage change; change from the percentage change; Abrocitinib_30mg_OD: SE from the percentage
-      change; change from the percentage change; Placebo: SE from the percentage change; change from the
-      percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Abrocitinib_100mg_OD: SE from the percentage
+      change; change from the percentage change; Abrocitinib_10mg_OD: SE from the percentage change; change
+      from the percentage change; Abrocitinib_200mg_OD: SE from the percentage change; change from the
+      percentage change; Abrocitinib_30mg_OD: SE from the percentage change; change from the percentage
+      change; Placebo: SE from the percentage change; change from the percentage change'
   poem:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -255,6 +255,7 @@ sources:
     - 113
     - 119
     - 125
+    note: changes from baseline; each SD = SE x sqrt(n)
   dlqi:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -263,6 +264,7 @@ sources:
     - 110
     - 116
     - 122
+    note: changes from baseline; each SD = SE x sqrt(n)
   pp-nrs:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -271,6 +273,7 @@ sources:
     - 112
     - 118
     - 124
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

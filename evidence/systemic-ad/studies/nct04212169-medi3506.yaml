@@ -200,10 +200,10 @@ sources:
     - 2057
     - 2058
     - 2059
-    note: 'Placebo: SE from the percentage change; change from the percentage change; MEDI3506_Dose1_q4w:
-      SE from the percentage change; change from the percentage change; MEDI3506_Dose2_q4w: SE from the
-      percentage change; change from the percentage change; MEDI3506_Dose3_q4w: SE from the percentage
-      change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Placebo: SE from the percentage change; change
+      from the percentage change; MEDI3506_Dose1_q4w: SE from the percentage change; change from the percentage
+      change; MEDI3506_Dose2_q4w: SE from the percentage change; change from the percentage change; MEDI3506_Dose3_q4w:
+      SE from the percentage change; change from the percentage change'
   poem:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -211,6 +211,7 @@ sources:
     - 2085
     - 2086
     - 2087
+    note: changes from baseline; each SD = SE x sqrt(n)
   dlqi:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -218,6 +219,7 @@ sources:
     - 2081
     - 2082
     - 2083
+    note: changes from baseline; each SD = SE x sqrt(n)
   pp-nrs:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -225,6 +227,7 @@ sources:
     - 2077
     - 2078
     - 2079
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

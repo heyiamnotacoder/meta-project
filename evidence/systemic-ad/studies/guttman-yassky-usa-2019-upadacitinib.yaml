@@ -167,10 +167,10 @@ sources:
     - 188
     - 193
     - 198
-    note: 'Placebo: SE from the percentage change; change from the percentage change; Upadacitinib_15mg_OD:
-      SE from the percentage change; change from the percentage change; Upadacitinib_30mg_OD: SE from
-      the percentage change; change from the percentage change; Upadacitinib_75mg_OD: SE from the percentage
-      change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Placebo: SE from the percentage change; change
+      from the percentage change; Upadacitinib_15mg_OD: SE from the percentage change; change from the
+      percentage change; Upadacitinib_30mg_OD: SE from the percentage change; change from the percentage
+      change; Upadacitinib_75mg_OD: SE from the percentage change; change from the percentage change'
   poem:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -178,6 +178,7 @@ sources:
     - 189
     - 194
     - 199
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

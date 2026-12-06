@@ -160,33 +160,37 @@ sources:
     - 668
     - 674
     - 680
-    note: 'Baricitinib_1mg_OD: SE from the percentage change; change from the percentage change; Baricitinib_2mg_OD:
-      SE from the percentage change; change from the percentage change; Placebo: SE from the percentage
-      change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Baricitinib_1mg_OD: SE from the percentage change;
+      change from the percentage change (with rows 674, 680); Baricitinib_2mg_OD: SE from the percentage
+      change; change from the percentage change (with rows 668, 680); Placebo: SE from the percentage
+      change; change from the percentage change (with rows 668, 674)'
   poem:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 669
     - 675
     - 681
-    note: 'Baricitinib_1mg_OD: SE from the SE of the difference in change; Baricitinib_2mg_OD: SE from
-      the SE of the difference in change; Placebo: SE from the SE of the difference in change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Baricitinib_1mg_OD: SE from the SE of the difference
+      in change (with rows 675, 681); Baricitinib_2mg_OD: SE from the SE of the difference in change (with
+      rows 669, 681); Placebo: SE from the SE of the difference in change (with rows 669, 675)'
   dlqi:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 667
     - 673
     - 679
-    note: 'Baricitinib_1mg_OD: SE from the SE of the difference in change; Baricitinib_2mg_OD: SE from
-      the SE of the difference in change; Placebo: SE from the SE of the difference in change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Baricitinib_1mg_OD: SE from the SE of the difference
+      in change (with rows 673, 679); Baricitinib_2mg_OD: SE from the SE of the difference in change (with
+      rows 667, 679); Placebo: SE from the SE of the difference in change (with rows 667, 673)'
   pp-nrs:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 670
     - 676
     - 682
-    note: 'Baricitinib_1mg_OD: SE from the SE of the difference in change; Baricitinib_2mg_OD: SE from
-      the SE of the difference in change; Placebo: SE from the SE of the difference in change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Baricitinib_1mg_OD: SE from the SE of the difference
+      in change (with rows 676, 682); Baricitinib_2mg_OD: SE from the SE of the difference in change (with
+      rows 670, 682); Placebo: SE from the SE of the difference in change (with rows 670, 676)'
 rob1:
   domains:
     random_sequence_generation: low

@@ -147,24 +147,27 @@ sources:
     - 2273
     - 2274
     - 2275
-    note: 'CM310_600mg_300mg_q2w: SE from the percentage change; change from the percentage change; CM310_300mg_150mg_q2w:
-      SE from the percentage change; change from the percentage change; Placebo: SE from the percentage
-      change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); CM310_600mg_300mg_q2w: SE from the percentage
+      change; change from the percentage change; CM310_300mg_150mg_q2w: SE from the percentage change;
+      change from the percentage change; Placebo: SE from the percentage change; change from the percentage
+      change'
   dlqi:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 2276
     - 2277
     - 2278
+    note: changes from baseline; each SD = SE x sqrt(n)
   pp-nrs:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 2270
     - 2271
     - 2272
-    note: 'CM310_600mg_300mg_q2w: SE from the percentage change; change from the percentage change; CM310_300mg_150mg_q2w:
-      SE from the percentage change; change from the percentage change; Placebo: SE from the percentage
-      change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); CM310_600mg_300mg_q2w: SE from the percentage
+      change; change from the percentage change; CM310_300mg_150mg_q2w: SE from the percentage change;
+      change from the percentage change; Placebo: SE from the percentage change; change from the percentage
+      change'
 rob1:
   domains:
     random_sequence_generation: low

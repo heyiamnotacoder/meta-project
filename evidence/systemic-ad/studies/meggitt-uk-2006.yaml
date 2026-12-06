@@ -44,8 +44,8 @@ sources:
     rows:
     - 259
     - 264
-    note: 'Azathioprine_TPMT: SE from the SE of the difference in change; Placebo: SE from the SE of the
-      difference in change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Azathioprine_TPMT: SE from the SE of the difference
+      in change (with row 264); Placebo: SE from the SE of the difference in change (with row 259)'
 rob1:
   domains:
     random_sequence_generation: low

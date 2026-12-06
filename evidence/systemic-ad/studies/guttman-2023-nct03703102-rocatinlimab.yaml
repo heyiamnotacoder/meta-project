@@ -173,6 +173,7 @@ sources:
     - 1094
     - 1095
     - 1096
+    note: changes from baseline; each SD = SE x sqrt(n)
   dlqi:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -181,6 +182,7 @@ sources:
     - 1124
     - 1125
     - 1126
+    note: changes from baseline; each SD = SE x sqrt(n)
   pp-nrs:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -189,6 +191,7 @@ sources:
     - 1119
     - 1120
     - 1121
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

@@ -13,7 +13,8 @@
 # - `fpd()`, called with the arguments of the main analyses: TIM = "s", AGE = "A".
 #
 # What this file adds is only how Supplement 1 is read: its STUDIES and ARMS sheets start
-# with a citation row (skip = 1).
+# with a citation row (skip = 1), and OUTCOMES is read with the column types the Seed's
+# code gives it (its third column as text).
 #
 # Run from the repository root:
 #   Rscript tests/fixtures/drucker/seed-data.R [path to the docx]

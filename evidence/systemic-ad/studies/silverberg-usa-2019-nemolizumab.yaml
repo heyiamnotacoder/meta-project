@@ -144,10 +144,10 @@ sources:
     - 374
     - 380
     - 386
-    note: 'Nemolizumab_20mg_10mg_q4w: SE from the percentage change; change from the percentage change;
-      Nemolizumab_60mg_30mg_q4w: SE from the percentage change; change from the percentage change; Nemolizumab_90mg_90mg_q4w:
-      SE from the percentage change; change from the percentage change; Placebo: SE from the percentage
-      change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Nemolizumab_20mg_10mg_q4w: SE from the percentage
+      change; change from the percentage change; Nemolizumab_60mg_30mg_q4w: SE from the percentage change;
+      change from the percentage change; Nemolizumab_90mg_90mg_q4w: SE from the percentage change; change
+      from the percentage change; Placebo: SE from the percentage change; change from the percentage change'
   dlqi:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -155,6 +155,7 @@ sources:
     - 1858
     - 1859
     - 1860
+    note: changes from baseline; each SD = SE x sqrt(n)
   pp-nrs:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -162,10 +163,10 @@ sources:
     - 376
     - 382
     - 388
-    note: 'Nemolizumab_20mg_10mg_q4w: SE from the percentage change; change from the percentage change;
-      Nemolizumab_60mg_30mg_q4w: SE from the percentage change; change from the percentage change; Nemolizumab_90mg_90mg_q4w:
-      SE from the percentage change; change from the percentage change; Placebo: SE from the percentage
-      change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Nemolizumab_20mg_10mg_q4w: SE from the percentage
+      change; change from the percentage change; Nemolizumab_60mg_30mg_q4w: SE from the percentage change;
+      change from the percentage change; Nemolizumab_90mg_90mg_q4w: SE from the percentage change; change
+      from the percentage change; Placebo: SE from the percentage change; change from the percentage change'
 rob1:
   domains:
     random_sequence_generation: low

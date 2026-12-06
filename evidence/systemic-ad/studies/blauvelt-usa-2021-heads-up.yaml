@@ -68,8 +68,9 @@ sources:
     rows:
     - 830
     - 831
-    note: 'Dupilumab_600mg_300mg_q2w: SE from the percentage change; change from the percentage change;
-      Upadacitinib_30mg_OD: SE from the percentage change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Dupilumab_600mg_300mg_q2w: SE from the percentage
+      change; change from the percentage change; Upadacitinib_30mg_OD: SE from the percentage change;
+      change from the percentage change'
 rob1:
   domains:
     random_sequence_generation: low

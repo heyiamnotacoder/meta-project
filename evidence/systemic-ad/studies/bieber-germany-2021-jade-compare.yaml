@@ -184,10 +184,10 @@ sources:
     - 716
     - 717
     - 718
-    note: 'Abrocitinib_200mg_OD: SE from the percentage change; change from the percentage change; Abrocitinib_100mg_OD:
-      SE from the percentage change; change from the percentage change; Dupilumab_600mg_300mg_q2w: SE
-      from the percentage change; change from the percentage change; Placebo: SE from the percentage change;
-      change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Abrocitinib_200mg_OD: SE from the percentage
+      change; change from the percentage change; Abrocitinib_100mg_OD: SE from the percentage change;
+      change from the percentage change; Dupilumab_600mg_300mg_q2w: SE from the percentage change; change
+      from the percentage change; Placebo: SE from the percentage change; change from the percentage change'
   poem:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -195,6 +195,7 @@ sources:
     - 708
     - 712
     - 714
+    note: changes from baseline; each SD = SE x sqrt(n)
   dlqi:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -202,6 +203,7 @@ sources:
     - 707
     - 711
     - 713
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

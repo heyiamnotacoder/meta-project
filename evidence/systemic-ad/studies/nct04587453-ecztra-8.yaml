@@ -106,23 +106,27 @@ sources:
     rows:
     - 1673
     - 1674
-    note: 'Tralokinumab_600mg_300mg_q2w: SE from the percentage change; change from the percentage change;
-      Placebo: SE from the percentage change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Tralokinumab_600mg_300mg_q2w: SE from the percentage
+      change; change from the percentage change; Placebo: SE from the percentage change; change from the
+      percentage change'
   poem:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1677
     - 1678
+    note: changes from baseline; each SD = SE x sqrt(n)
   dlqi:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1667
     - 1668
+    note: changes from baseline; each SD = SE x sqrt(n)
   pp-nrs:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1675
     - 1676
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

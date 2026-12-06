@@ -65,11 +65,13 @@ sources:
     rows:
     - 355
     - 361
+    note: changes from baseline; each SD = SE x sqrt(n)
   poem:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 356
     - 362
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

@@ -31,6 +31,7 @@ sources:
     rows:
     - 273
     - 275
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: unclear

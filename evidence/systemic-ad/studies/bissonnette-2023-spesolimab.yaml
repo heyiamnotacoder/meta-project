@@ -84,8 +84,9 @@ sources:
     rows:
     - 1777
     - 1778
-    note: 'Spesolimab_600mg_q4w: SE from the percentage change; change from the percentage change; Placebo:
-      SE from the percentage change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Spesolimab_600mg_q4w: SE from the percentage
+      change; change from the percentage change; Placebo: SE from the percentage change; change from the
+      percentage change'
 rob1:
   domains:
     random_sequence_generation: low

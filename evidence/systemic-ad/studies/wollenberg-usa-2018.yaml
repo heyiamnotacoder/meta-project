@@ -144,6 +144,7 @@ sources:
     - 646
     - 652
     - 658
+    note: changes from baseline; each SD = SE x sqrt(n)
   dlqi:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -151,11 +152,11 @@ sources:
     - 645
     - 651
     - 657
-    note: 'Placebo: SE from baseline and follow-up, correlation 0.35; change as follow-up minus baseline;
-      Tralokinumab_150mg_q2w: SE from baseline and follow-up, correlation 0.35; change as follow-up minus
-      baseline; Tralokinumab_300mg_q2w: SE from baseline and follow-up, correlation 0.35; change as follow-up
-      minus baseline; Tralokinumab_45mg_q2w: SE from baseline and follow-up, correlation 0.35; change
-      as follow-up minus baseline'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Placebo: SE from baseline and follow-up, correlation
+      0.35; change as follow-up minus baseline; Tralokinumab_150mg_q2w: SE from baseline and follow-up,
+      correlation 0.35; change as follow-up minus baseline; Tralokinumab_300mg_q2w: SE from baseline and
+      follow-up, correlation 0.35; change as follow-up minus baseline; Tralokinumab_45mg_q2w: SE from
+      baseline and follow-up, correlation 0.35; change as follow-up minus baseline'
   pp-nrs:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -163,6 +164,7 @@ sources:
     - 648
     - 654
     - 660
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

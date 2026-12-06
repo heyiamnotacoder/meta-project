@@ -89,15 +89,17 @@ sources:
     rows:
     - 2
     - 7
-    note: 'Dupilumab_300mg_q1w: SE from the percentage change; change from the percentage change; Placebo:
-      SE from the percentage change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Dupilumab_300mg_q1w: SE from the percentage
+      change; change from the percentage change; Placebo: SE from the percentage change; change from the
+      percentage change'
   pp-nrs:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 3
     - 8
-    note: 'Dupilumab_300mg_q1w: SE from the percentage change; change from the percentage change; Placebo:
-      SE from the percentage change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Dupilumab_300mg_q1w: SE from the percentage
+      change; change from the percentage change; Placebo: SE from the percentage change; change from the
+      percentage change'
 rob1:
   domains:
     random_sequence_generation: low

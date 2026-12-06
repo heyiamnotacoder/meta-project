@@ -283,13 +283,13 @@ sources:
     - 588
     - 592
     - 598
-    note: 'Dupilumab_400mg_100mg_q4w: SE from baseline and follow-up, correlation 0.35; change as follow-up
-      minus baseline; Dupilumab_400mg_200mg_q2w: SE from baseline and follow-up, correlation 0.35; change
-      as follow-up minus baseline; Dupilumab_600mg_300mg_q1w: SE from baseline and follow-up, correlation
-      0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q2w: SE from baseline and follow-up,
-      correlation 0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q4w: SE from baseline
-      and follow-up, correlation 0.35; change as follow-up minus baseline; Placebo: SE from baseline and
-      follow-up, correlation 0.35; change as follow-up minus baseline'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Dupilumab_400mg_100mg_q4w: SE from baseline
+      and follow-up, correlation 0.35; change as follow-up minus baseline; Dupilumab_400mg_200mg_q2w:
+      SE from baseline and follow-up, correlation 0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q1w:
+      SE from baseline and follow-up, correlation 0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q2w:
+      SE from baseline and follow-up, correlation 0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q4w:
+      SE from baseline and follow-up, correlation 0.35; change as follow-up minus baseline; Placebo: SE
+      from baseline and follow-up, correlation 0.35; change as follow-up minus baseline'
   poem:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -299,6 +299,7 @@ sources:
     - 590
     - 594
     - 600
+    note: changes from baseline; each SD = SE x sqrt(n)
   dlqi:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -308,13 +309,13 @@ sources:
     - 587
     - 591
     - 597
-    note: 'Dupilumab_400mg_100mg_q4w: SE from baseline and follow-up, correlation 0.35; change as follow-up
-      minus baseline; Dupilumab_400mg_200mg_q2w: SE from baseline and follow-up, correlation 0.35; change
-      as follow-up minus baseline; Dupilumab_600mg_300mg_q1w: SE from baseline and follow-up, correlation
-      0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q2w: SE from baseline and follow-up,
-      correlation 0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q4w: SE from baseline
-      and follow-up, correlation 0.35; change as follow-up minus baseline; Placebo: SE from baseline and
-      follow-up, correlation 0.35; change as follow-up minus baseline'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Dupilumab_400mg_100mg_q4w: SE from baseline
+      and follow-up, correlation 0.35; change as follow-up minus baseline; Dupilumab_400mg_200mg_q2w:
+      SE from baseline and follow-up, correlation 0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q1w:
+      SE from baseline and follow-up, correlation 0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q2w:
+      SE from baseline and follow-up, correlation 0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q4w:
+      SE from baseline and follow-up, correlation 0.35; change as follow-up minus baseline; Placebo: SE
+      from baseline and follow-up, correlation 0.35; change as follow-up minus baseline'
   pp-nrs:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
@@ -324,13 +325,13 @@ sources:
     - 589
     - 593
     - 599
-    note: 'Dupilumab_400mg_100mg_q4w: SE from baseline and follow-up, correlation 0.35; change as follow-up
-      minus baseline; Dupilumab_400mg_200mg_q2w: SE from baseline and follow-up, correlation 0.35; change
-      as follow-up minus baseline; Dupilumab_600mg_300mg_q1w: SE from baseline and follow-up, correlation
-      0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q2w: SE from baseline and follow-up,
-      correlation 0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q4w: SE from baseline
-      and follow-up, correlation 0.35; change as follow-up minus baseline; Placebo: SE from baseline and
-      follow-up, correlation 0.35; change as follow-up minus baseline'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Dupilumab_400mg_100mg_q4w: SE from baseline
+      and follow-up, correlation 0.35; change as follow-up minus baseline; Dupilumab_400mg_200mg_q2w:
+      SE from baseline and follow-up, correlation 0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q1w:
+      SE from baseline and follow-up, correlation 0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q2w:
+      SE from baseline and follow-up, correlation 0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q4w:
+      SE from baseline and follow-up, correlation 0.35; change as follow-up minus baseline; Placebo: SE
+      from baseline and follow-up, correlation 0.35; change as follow-up minus baseline'
 rob1:
   domains:
     random_sequence_generation: low

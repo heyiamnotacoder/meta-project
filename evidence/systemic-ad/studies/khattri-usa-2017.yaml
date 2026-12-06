@@ -46,9 +46,10 @@ sources:
     rows:
     - 253
     - 254
-    note: 'Placebo: SE from baseline and follow-up, correlation 0.35; change as follow-up minus baseline;
-      Ustekinumab_45_90mg_3x: SE from baseline and follow-up, correlation 0.35; change as follow-up minus
-      baseline; crossover trial: data used as the Seed extracted them (first period)'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Placebo: SE from baseline and follow-up, correlation
+      0.35; change as follow-up minus baseline; Ustekinumab_45_90mg_3x: SE from baseline and follow-up,
+      correlation 0.35; change as follow-up minus baseline; crossover trial: data used as the Seed extracted
+      them (first period)'
 rob1:
   domains:
     random_sequence_generation: low

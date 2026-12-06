@@ -41,17 +41,17 @@ sources:
     rows:
     - 130
     - 136
-    note: 'Cyclosporine_25mg_OD: SE from baseline and follow-up, correlation 0.35; change as follow-up
-      minus baseline; Methotrexate_15mg_q1w: SE from baseline and follow-up, correlation 0.35; change
-      as follow-up minus baseline'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Cyclosporine_25mg_OD: SE from baseline and follow-up,
+      correlation 0.35; change as follow-up minus baseline; Methotrexate_15mg_q1w: SE from baseline and
+      follow-up, correlation 0.35; change as follow-up minus baseline'
   dlqi:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 128
     - 134
-    note: 'Cyclosporine_25mg_OD: SE from baseline and follow-up, correlation 0.35; change as follow-up
-      minus baseline; Methotrexate_15mg_q1w: SE from baseline and follow-up, correlation 0.35; change
-      as follow-up minus baseline'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Cyclosporine_25mg_OD: SE from baseline and follow-up,
+      correlation 0.35; change as follow-up minus baseline; Methotrexate_15mg_q1w: SE from baseline and
+      follow-up, correlation 0.35; change as follow-up minus baseline'
 rob1:
   domains:
     random_sequence_generation: low

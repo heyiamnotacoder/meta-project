@@ -2,6 +2,7 @@
 Outcome the Seed published no results for."""
 
 import math
+from collections.abc import Callable
 from datetime import date
 from pathlib import Path
 
@@ -142,33 +143,12 @@ def test_the_systemic_seed_is_judged_by_the_bayesian_tolerance() -> None:
     """A fit equal to the Seed's printed IGA table, with our Monte Carlo error, reproduces
     all of it; Outcomes without a fit reproduce nothing; SAE has nothing to reproduce."""
     definition = EvidenceStore(EVIDENCE).load("systemic-ad").definition
-    published = published_drucker_2024(Path(), definition)["iga-success"]
-    assert isinstance(published, Published)
-    effects = tuple(
-        stats.RelativeEffect(
-            e.treatment,
-            math.log(float(e.estimate)),
-            0.1,
-            math.log(float(e.lower)) - 0.03,  # Outside 0.02, inside twice the MCSE.
-            math.log(float(e.upper)),
-        )
-        for e in published.estimates
-    )
-    sucra = tuple(stats.RankScore(t, float(p) + 0.02) for t, p in published.sucra.items())
-    mcse = tuple(stats.MonteCarloStandardErrors(e.treatment, 0.0, 0.02, 0.0) for e in effects)
-    fit = stats.NetworkFit(
-        reference="placebo",
-        effects=effects,
-        league=(),
-        ranking=stats.Ranking("SUCRA", sucra),
-        node_splits=(),
-        tau2=0.0,
-        diagnostics=stats.BayesianDiagnostics(1000, stats.SamplerSettings(), 1.0, (), mcse, ()),
-        not_pooled=(),
-    )
+    published = published_drucker_2024(Path(), definition)
     fits = {o.id: None for o in definition.outcomes} | {
-        "iga-success": fit,
-        "easi": _fit_on(published_drucker_2024(Path(), definition)["easi"]),
+        # Outside 0.02 at the lower bound, inside twice the MCSE.
+        "iga-success": _fit_like(published["iga-success"], math.log, 0.03, sucra_off=0.02),
+        # Outside the printed rounding (0.05), inside it plus twice the MCSE.
+        "easi": _fit_like(published["easi"], float, 0.08),
     }
 
     reproduction = reproduce(definition, fits, SEED_SOURCES, date(2026, 12, 5))
@@ -184,18 +164,28 @@ def test_the_systemic_seed_is_judged_by_the_bayesian_tolerance() -> None:
     assert reproduction.tolerance == BAYESIAN_TOLERANCE
 
 
-def _fit_on(published: Published | NotPublished) -> stats.NetworkFit:
-    """A fit of mean differences equal to what the Seed printed, a little off at the lower
-    bound but within twice the Monte Carlo error."""
+def _fit_like(
+    published: Published | NotPublished,
+    scale: Callable[[float], float],
+    lower_off: float,
+    sucra_off: float = 0.0,
+) -> stats.NetworkFit:
+    """A fit equal to what the Seed printed, on the model's `scale`, but `lower_off` below
+    each printed lower bound and `sucra_off` above each SUCRA, with a Monte Carlo error of
+    0.02 on the lower bounds."""
     assert isinstance(published, Published)
     effects = tuple(
         stats.RelativeEffect(
-            e.treatment, float(e.estimate), 0.5, float(e.lower) - 0.08, float(e.upper)
+            e.treatment,
+            scale(float(e.estimate)),
+            0.1,
+            scale(float(e.lower)) - lower_off,
+            scale(float(e.upper)),
         )
         for e in published.estimates
     )
     mcse = tuple(stats.MonteCarloStandardErrors(e.treatment, 0.0, 0.02, 0.0) for e in effects)
-    sucra = tuple(stats.RankScore(t, float(p)) for t, p in published.sucra.items())
+    sucra = tuple(stats.RankScore(t, float(p) + sucra_off) for t, p in published.sucra.items())
     return stats.NetworkFit(
         reference="placebo",
         effects=effects,

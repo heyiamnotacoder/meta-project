@@ -17,7 +17,9 @@ C3. The change's SE, in order: its own, from the variance of C1, from the percen
 C4. The change: its own, from the percentage change (times the baseline mean / 100), or
     follow-up minus baseline.
 
-Rows without both a change and its SE are not used. A missing number in any step leaves
+Rows without both a change and its SE are not used. An SE from C1 leans on other rows
+(the study's other arms and its reference arms): `Change.rows` names them, for the study
+file's sources. A missing number in any step leaves
 the result missing, as R's NA does, and so does an impossible one (the square root of a
 negative variance), as R's NaN does. A number written as text is read as R's
 `as.numeric` reads it.
@@ -43,12 +45,22 @@ class Change:
     standard_error: float
     how: str | None
     """How the change or its SE was worked out, when the row does not give both."""
+    rows: tuple[int, ...] = ()
+    """The other rows the SE was worked out from (C1), in order."""
+
+
+@dataclass(frozen=True)
+class _Derived:
+    """A number worked out from several rows, and the rows it came from."""
+
+    value: float | None
+    rows: frozenset[int] = frozenset()
 
 
 def changes(rows: Iterable[Row], reference_arms: set[tuple[str, str]]) -> dict[int, Change]:
     """Each continuous row's change and its SE, by row number. `reference_arms` holds
     the (study, node) of every reference arm (ARMS `ref` = 1)."""
-    rows = [r for r in rows if r.text("study") and _number(r, "cases") is None]
+    rows = [r for r in rows if r.text("study") and is_continuous(r)]
     reference_size = _reference_sizes(rows, reference_arms)
     dc_variance = _difference_variances(rows, reference_size, "DC")
     dp_variance = _difference_variances(rows, reference_size, "DP")
@@ -60,110 +72,135 @@ def changes(rows: Iterable[Row], reference_arms: set[tuple[str, str]]) -> dict[i
     return result
 
 
-def _reference_sizes(
-    rows: list[Row], reference_arms: set[tuple[str, str]]
-) -> dict[int, float | None]:
+def is_continuous(row: Row) -> bool:
+    """A row without `cases`, as R reads it, is continuous."""
+    return number(row, "cases") is None
+
+
+def _reference_sizes(rows: list[Row], reference_arms: set[tuple[str, str]]) -> dict[int, _Derived]:
     """C1: the mean size of the reference arms per study, `include`, Outcome and time."""
     groups: defaultdict[tuple[str, ...], list[Row]] = defaultdict(list)
     for row in rows:
         groups[_key(row, "study", "include", "outcome", "time")].append(row)
-    result: dict[int, float | None] = {}
+    result: dict[int, _Derived] = {}
     for group in groups.values():
-        sizes = [
-            n
+        sizes = {
+            r.number: n
             for r in group
             if (r.text("study"), r.text("treatment")) in reference_arms
-            and (n := _number(r, "n")) is not None
-        ]
-        size = sum(sizes) / len(sizes) if sizes else None
+            and (n := number(r, "n")) is not None
+        }
+        size = (
+            _Derived(sum(sizes.values()) / len(sizes), frozenset(sizes))
+            if sizes
+            else _Derived(None)
+        )
         result.update(dict.fromkeys((r.number for r in group), size))
     return result
 
 
 def _difference_variances(
-    rows: list[Row], reference_size: Mapping[int, float | None], prefix: str
-) -> dict[int, float | None]:
+    rows: list[Row], reference_size: Mapping[int, _Derived], prefix: str
+) -> dict[int, _Derived]:
     """C1: the variance of the changes from the SE of differences against the reference
     arm, averaged per study, Outcome and time, then refined for arms with their own."""
-    se = {r.number: _se_from_ci(r, prefix) for r in rows}
-    own: dict[int, float | None] = {}
+    inputs = {
+        r.number: (number(r, "n"), reference_size[r.number].value, _difference_se(r, prefix))
+        for r in rows
+    }
+    own: dict[int, float] = {}
     for row in rows:
-        n, rn, s = _number(row, "n"), reference_size[row.number], se[row.number]
-        own[row.number] = None if n is None or rn is None or s is None else s**2 / (1 / n + 1 / rn)
+        n, rn, s = inputs[row.number]
+        if n is not None and rn is not None and s is not None:
+            own[row.number] = s**2 / (1 / n + 1 / rn)
     groups: defaultdict[tuple[str, ...], list[Row]] = defaultdict(list)
     for row in rows:
         groups[_key(row, "study", "outcome", "time")].append(row)
-    result: dict[int, float | None] = {}
+    result: dict[int, _Derived] = {}
     for group in groups.values():
-        known = [v for r in group if (v := own[r.number]) is not None]
-        average = sum(known) / len(known) if known else None
+        known = [r.number for r in group if r.number in own]
+        average = sum(own[k] for k in known) / len(known) if known else None
+        averaged_from = frozenset(known).union(*(reference_size[k].rows for k in known))
         for row in group:
-            n, rn, s = _number(row, "n"), reference_size[row.number], se[row.number]
+            n, rn, s = inputs[row.number]
             if s is None:
-                result[row.number] = average
+                result[row.number] = _Derived(average, averaged_from)
+            elif n is None or rn is None or average is None:
+                result[row.number] = _Derived(None)
             else:
-                result[row.number] = (
-                    None
-                    if n is None or rn is None or average is None
-                    else n * (s**2 - average / rn)
+                result[row.number] = _Derived(
+                    n * (s**2 - average / rn), averaged_from | reference_size[row.number].rows
                 )
     return result
 
 
-def _change(row: Row, dc_variance: float | None, dp_variance: float | None) -> Change | None:
-    n = _number(row, "n")
-    baseline_mean = _number(row, "B.mean")
+def _difference_se(row: Row, prefix: str) -> float | None:
+    """C1: the SE of an arm's difference against the reference arm, or from its CI."""
+    return _first(number(row, f"{prefix}.se"), lambda: _from_ci(row, prefix))
+
+
+def _change(row: Row, dc_variance: _Derived, dp_variance: _Derived) -> Change | None:
+    n = number(row, "n")
+    baseline_mean = number(row, "B.mean")
     baseline_se = _own_se(row, "B", n)
     follow_up_se = _own_se(row, "F", n)
-    percent_se = _first(_own_se(row, "P", n), lambda: _sqrt(_ratio(dp_variance, n)))
-    how: list[str] = []
+    own_percent_se = _own_se(row, "P", n)
+    percent_se = (
+        _Derived(own_percent_se)
+        if own_percent_se is not None
+        else _Derived(_sqrt(_ratio(dp_variance.value, n)), dp_variance.rows)
+    )
 
-    se = _first(
-        lambda: _own_se(row, "C", n),
-        _noted(
-            how, "SE from the SE of the difference in change", lambda: _sqrt(_ratio(dc_variance, n))
+    se, se_how = _first_of(
+        (None, lambda: _Derived(_own_se(row, "C", n))),
+        (
+            "SE from the SE of the difference in change",
+            lambda: _Derived(_sqrt(_ratio(dc_variance.value, n)), dc_variance.rows),
         ),
-        _noted(how, "SE from the percentage change", lambda: _product(baseline_mean, percent_se)),
-        _noted(
-            how,
+        (
+            "SE from the percentage change",
+            lambda: _Derived(_percent_of(baseline_mean, percent_se.value), percent_se.rows),
+        ),
+        (
             f"SE from baseline and follow-up, correlation {BEFORE_AFTER_CORRELATION}",
-            lambda: _change_se(baseline_se, follow_up_se),
+            lambda: _Derived(_change_se(baseline_se, follow_up_se)),
         ),
     )
-    mean = _first(
-        lambda: _number(row, "C.mean"),
-        _noted(
-            how,
+    mean, mean_how = _first_of(
+        (None, lambda: _Derived(number(row, "C.mean"))),
+        (
             "change from the percentage change",
-            lambda: _product(baseline_mean, _number(row, "P.mean")),
+            lambda: _Derived(_percent_of(baseline_mean, number(row, "P.mean"))),
         ),
-        _noted(
-            how,
+        (
             "change as follow-up minus baseline",
-            lambda: _difference(_number(row, "F.mean"), baseline_mean),
+            lambda: _Derived(_difference(number(row, "F.mean"), baseline_mean)),
         ),
     )
-    if mean is None or se is None:
+    if mean.value is None or se.value is None:
         return None
-    return Change(mean, se, "; ".join(how) or None)
+    return Change(
+        mean.value,
+        se.value,
+        "; ".join(h for h in (se_how, mean_how) if h) or None,
+        tuple(sorted(se.rows - {row.number})),
+    )
 
 
 def _own_se(row: Row, prefix: str, n: float | None) -> float | None:
     """C2: a row's SE for `prefix` from its own SE, SD or CI."""
     return _first(
-        lambda: _number(row, f"{prefix}.se"),
+        number(row, f"{prefix}.se"),
         lambda: (
-            None if (sd := _number(row, f"{prefix}.sd")) is None or n is None else sd / math.sqrt(n)
+            None if (sd := number(row, f"{prefix}.sd")) is None or n is None else sd / math.sqrt(n)
         ),
-        lambda: _se_from_ci(row, prefix),
+        lambda: _from_ci(row, prefix),
     )
 
 
-def _se_from_ci(row: Row, prefix: str) -> float | None:
-    se = _number(row, f"{prefix}.se")
-    if se is not None:
-        return se
-    lower, upper, level = (_number(row, f"{prefix}.{c}") for c in ("lo", "up", "ci"))
+def _from_ci(row: Row, prefix: str) -> float | None:
+    """An SE from the row's CI for `prefix`: its width / 2z."""
+    lower, upper, level = (number(row, f"{prefix}.{c}") for c in ("lo", "up", "ci"))
     if lower is None or upper is None or level is None or not 0 < level < 1:
         return None
     return abs(upper - lower) / (2 * NormalDist().inv_cdf((1 + level) / 2))
@@ -184,16 +221,15 @@ def _first(*steps: Callable[[], float | None] | float | None) -> float | None:
     return None
 
 
-def _noted(
-    how: list[str], note: str, step: Callable[[], float | None]
-) -> Callable[[], float | None]:
-    def noted() -> float | None:
-        value = step()
-        if value is not None:
-            how.append(note)
-        return value
-
-    return noted
+def _first_of(
+    *steps: tuple[str | None, Callable[[], _Derived]],
+) -> tuple[_Derived, str | None]:
+    """The first step's value that is not missing, with that step's note."""
+    for note, step in steps:
+        derived = step()
+        if derived.value is not None:
+            return derived, note
+    return _Derived(None), None
 
 
 def _ratio(variance: float | None, n: float | None) -> float | None:
@@ -204,7 +240,7 @@ def _sqrt(value: float | None) -> float | None:
     return None if value is None or value < 0 else math.sqrt(value)
 
 
-def _product(baseline_mean: float | None, percent: float | None) -> float | None:
+def _percent_of(baseline_mean: float | None, percent: float | None) -> float | None:
     return None if baseline_mean is None or percent is None else baseline_mean * percent / 100
 
 
@@ -216,7 +252,7 @@ def _key(row: Row, *columns: str) -> tuple[str, ...]:
     return tuple(row.text(c) for c in columns)
 
 
-def _number(row: Row, column: str) -> float | None:
+def number(row: Row, column: str) -> float | None:
     """The cell as R's `as.numeric` reads it: text that is a number counts."""
     value = row.cells.get(column)
     if isinstance(value, bool) or value is None:

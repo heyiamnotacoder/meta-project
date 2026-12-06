@@ -160,11 +160,6 @@ class _BayesianComparison(_Comparison):
 
     def __init__(self, outcome: Outcome, fit: stats.NetworkFit | None) -> None:
         super().__init__(outcome, fit)
-        if outcome.effect_measure not in ("OR", "MD"):
-            raise EvidenceError(
-                f"{outcome.id}: no Bayesian Seed Reproduction tolerance for "
-                f"{outcome.effect_measure}"
-            )
         self._mcse: dict[str, tuple[float, float, float]] = {}
         if fit is not None:
             if not isinstance(fit.diagnostics, stats.BayesianDiagnostics):

@@ -119,25 +119,29 @@ sources:
     rows:
     - 1813
     - 1814
-    note: 'Placebo: SE from the percentage change; change from the percentage change; Lebrikizumab_500mg_250mg_q2w:
-      SE from the percentage change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Placebo: SE from the percentage change; change
+      from the percentage change; Lebrikizumab_500mg_250mg_q2w: SE from the percentage change; change
+      from the percentage change'
   poem:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1819
     - 1820
+    note: changes from baseline; each SD = SE x sqrt(n)
   dlqi:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1817
     - 1818
+    note: changes from baseline; each SD = SE x sqrt(n)
   pp-nrs:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1815
     - 1816
-    note: 'Placebo: SE from the percentage change; change from the percentage change; Lebrikizumab_500mg_250mg_q2w:
-      SE from the percentage change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); Placebo: SE from the percentage change; change
+      from the percentage change; Lebrikizumab_500mg_250mg_q2w: SE from the percentage change; change
+      from the percentage change'
 rob1:
   domains:
     random_sequence_generation: low

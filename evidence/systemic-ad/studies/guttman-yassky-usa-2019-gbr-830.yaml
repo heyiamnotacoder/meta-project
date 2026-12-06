@@ -80,8 +80,8 @@ sources:
     rows:
     - 177
     - 181
-    note: 'GBR_830: SE from the percentage change; change from the percentage change; Placebo: SE from
-      the percentage change; change from the percentage change'
+    note: 'changes from baseline; each SD = SE x sqrt(n); GBR_830: SE from the percentage change; change
+      from the percentage change; Placebo: SE from the percentage change; change from the percentage change'
 rob1:
   domains:
     random_sequence_generation: low

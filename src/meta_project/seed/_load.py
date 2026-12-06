@@ -17,7 +17,9 @@ from meta_project.seed._drucker_2024 import (
     DATASET as DRUCKER_2024,
 )
 from meta_project.seed._drucker_2024 import (
-    DRUCKER_TRACES,
+    TRACES as DRUCKER_TRACES,
+)
+from meta_project.seed._drucker_2024 import (
     load_drucker_2024,
     published_drucker_2024,
 )
