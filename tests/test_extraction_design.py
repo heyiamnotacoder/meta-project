@@ -5,6 +5,7 @@ model reports decides which rule applies, a value outside its range counts as no
 reported rather than losing the study, and what a rule did is kept with the study.
 """
 
+import math
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
@@ -62,8 +63,7 @@ def _extract(design: Mapping[str, Any], outcome: Mapping[str, Any]) -> IncludedS
             {
                 "outcome": "clear",
                 "first_period_arms": None,
-                "paired_estimate": False,
-                "cluster_adjusted_estimate": False,
+                "estimate": None,
                 **outcome,
             }
         ],
@@ -116,14 +116,79 @@ def test_a_cluster_size_or_icc_out_of_range_counts_as_not_reported() -> None:
     assert study.reported_without_data["clear"].reason == "unusable-design"
 
 
-def test_an_outcome_with_only_a_cluster_adjusted_estimate_is_listed_not_lost() -> None:
+def _estimate(measure: str, value: float, ci: tuple[float, float]) -> dict[str, Any]:
+    return {
+        "treatment": "cream",
+        "new_treatment_name": "",
+        "versus": "vehicle",
+        "versus_new_treatment_name": "",
+        "measure": measure,
+        "value": value,
+        "ci_lower": ci[0],
+        "ci_upper": ci[1],
+        "standard_error": None,
+    }
+
+
+def _contrast(study: IncludedStudy) -> tuple[str, str, float, float]:
+    data = study.outcomes["clear"]
+    assert isinstance(data, ContrastData)
+    [contrast] = data.contrasts
+    return data.baseline.treatment, contrast.treatment, contrast.estimate, contrast.standard_error
+
+
+def test_a_cluster_trial_with_only_a_cluster_adjusted_estimate_is_pooled() -> None:
+    study = _extract(
+        {"kind": "cluster", "mean_cluster_size": None, "icc": None},
+        {"arms": [], "estimate": _estimate("odds_ratio", 2.0, (1.2, 3.4))},
+    )
+
+    log_se = (math.log(3.4) - math.log(1.2)) / 3.92
+    assert _contrast(study) == pytest.approx(("vehicle", "cream", math.log(2.0), log_se))
+    assert study.extraction is not None
+    assert study.extraction.notes["clear"] == (
+        "Cluster-adjusted estimate used: odds ratio 2 (95% CI 1.2 to 3.4)."
+    )
+
+
+def test_a_crossover_trial_uses_its_paired_estimate_over_its_first_period_data() -> None:
+    study = _extract(
+        {"kind": "crossover", "mean_cluster_size": None, "icc": None},
+        {
+            "arms": _arms(("vehicle", 12, 60), ("cream", 30, 60)),
+            "first_period_arms": _arms(("vehicle", 5, 30), ("cream", 14, 30)),
+            "estimate": _estimate("odds_ratio", 4.1, (1.9, 8.8)),
+        },
+    )
+
+    assert _contrast(study)[:3] == pytest.approx(("vehicle", "cream", math.log(4.1)))
+    assert study.design == "crossover"
+
+
+def test_a_usable_paired_estimate_is_not_lost_to_impossible_arm_counts() -> None:
+    # A crossover's all-period arms are never pooled; a bad count there must not cost
+    # the paired estimate that is.
+    study = _extract(
+        {"kind": "crossover", "mean_cluster_size": None, "icc": None},
+        {
+            "arms": _arms(("vehicle", 70, 60), ("cream", 30, 60)),
+            "estimate": _estimate("odds_ratio", 4.1, (1.9, 8.8)),
+        },
+    )
+
+    assert _contrast(study)[:3] == pytest.approx(("vehicle", "cream", math.log(4.1)))
+
+
+def test_an_estimate_the_outcome_cannot_take_is_listed_not_lost() -> None:
     study = _extract(
         {"kind": "cluster", "mean_cluster_size": 30, "icc": None},
-        {"arms": [], "cluster_adjusted_estimate": True},
+        {"arms": [], "estimate": _estimate("other", 1.8, (1.1, 2.9))},
     )
 
     assert study.outcomes == {}
-    assert "cluster-adjusted" in study.reported_without_data["clear"].detail
+    detail = study.reported_without_data["clear"].detail
+    assert "cluster-adjusted estimate can't be used" in detail
+    assert "not an odds ratio" in detail
 
 
 def test_an_unknown_design_includes_nothing() -> None:

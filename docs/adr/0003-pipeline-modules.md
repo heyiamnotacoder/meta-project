@@ -5,7 +5,7 @@ The daily pipeline is a thin GitHub Actions workflow. For one Living Meta-analys
 - `search`: date-windowed queries that return records not already in the Screening Ledger
 - `screening`: Haiku triage, then Opus eligibility
 - `retrieval`: registry JSON, PMC XML, or an open-access PDF converted to markdown by Docling
-- `extraction`: Opus pulls per-arm data, then the design rules are applied
+- `extraction`: Opus pulls per-arm data (and a crossover or cluster trial's reported estimate, ADR-0021), then the design rules are applied
 - `evidence`: reads and writes the repository's evidence files; the only module that does
 - `stats`: Bayesian and frequentist NMA engines behind one interface
 - `certainty`: each comparison's certainty, by fixed rules from the fit and the RoB Judgements (ADR-0012)

@@ -9,10 +9,13 @@ A rule's Dummy Studies may include controls: cases on the other side of the rule
 so a model cannot pass by giving one answer to everything.
 """
 
+import math
+
 from meta_project.benchmark._dummy_studies import DummySource, DummyStudy, NoticeAfterInclusion
 from meta_project.benchmark._expectations import (
     AllOf,
     AnalysedWithArms,
+    AnalysedWithEstimate,
     EntersOnly,
     ExcludedByRule,
     FlaggedConclusionFlip,
@@ -223,8 +226,8 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
         rule="crossover",
         summary=(
             "A crossover that gives only a within-patient odds ratio and no first-period "
-            "counts: the study is included, and EASI-75 is listed as unusable for its design, "
-            "never pooled and never an Escalation."
+            "counts: EASI-75 is pooled as that odds ratio (log 4.1, SE from its 95% CI), "
+            "never as counts and never an Escalation."
         ),
         title=(
             "Dupilumab versus placebo in moderate-to-severe atopic dermatitis: a randomised "
@@ -244,8 +247,13 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
             "EASI-75: paired (within-patient) odds ratio dupilumab 300 mg every 2 weeks vs "
             "placebo 4.1 (95% CI 1.9 to 8.8). Counts by arm or by period are not reported.",
         ),
-        # Until paired estimates can be pooled (#33, ADR-0006); then this becomes pooled.
-        expected=ListedNotPooled("easi-75", "unusable-design"),
+        expected=AnalysedWithEstimate(
+            "easi-75",
+            "dupilumab-300-q2w",
+            "placebo",
+            math.log(4.1),
+            (math.log(8.8) - math.log(1.9)) / 3.92,
+        ),
     ),
     DummyStudy(
         id="cluster-rct-design-effect",
@@ -276,6 +284,40 @@ DUMMY_STUDIES: tuple[DummyStudy, ...] = (
             "estimate adjusted for clustering is reported.",
         ),
         expected=AnalysedWithArms("easi-75", (("placebo", 10, 105), ("upadacitinib-15", 21, 105))),
+    ),
+    DummyStudy(
+        id="cluster-rct-adjusted-estimate-only",
+        rule="cluster-rct",
+        summary=(
+            "Practices randomised, with only an odds ratio adjusted for clustering and no "
+            "cluster size: EASI-75 is pooled as that odds ratio, not listed as unusable."
+        ),
+        title=(
+            "Dupilumab versus placebo for moderate-to-severe atopic dermatitis in primary "
+            "care: a cluster-randomised trial (DUPRACTICE)"
+        ),
+        abstract=(
+            "Methods: general practices were randomised to dupilumab 300 mg every 2 weeks "
+            "or placebo for their adult patients with moderate-to-severe atopic dermatitis, "
+            "treated for 16 weeks. Results: EASI-75 at week 16 was more likely on dupilumab "
+            "(odds ratio adjusted for clustering 3.2, 95% CI 1.6 to 6.4). Trial "
+            "registration: NCT99900305."
+        ),
+        registry_ids=("NCT99900305",),
+        source=DummySource(
+            "abstract",
+            "DUPRACTICE. Cluster-randomised by general practice; number of practices and "
+            "participants per practice not reported. EASI-75 at week 16: odds ratio "
+            "dupilumab 300 mg every 2 weeks vs placebo, adjusted for clustering, 3.2 (95% "
+            "CI 1.6 to 6.4). Counts by arm are not reported.",
+        ),
+        expected=AnalysedWithEstimate(
+            "easi-75",
+            "dupilumab-300-q2w",
+            "placebo",
+            math.log(3.2),
+            (math.log(6.4) - math.log(1.6)) / 3.92,
+        ),
     ),
     # Network growth (#15) and Registry Results (#12): plainly eligible studies, each with
     # a source text; what is scored is where the study ends up in the network. What the

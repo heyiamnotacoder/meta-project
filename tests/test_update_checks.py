@@ -194,8 +194,7 @@ class World:
                         for t, e, n in arms
                     ],
                     "first_period_arms": None,
-                    "paired_estimate": False,
-                    "cluster_adjusted_estimate": False,
+                    "estimate": None,
                 }
             ],
             "outcome_mismatches": [],

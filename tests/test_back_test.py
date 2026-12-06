@@ -141,8 +141,7 @@ class FakeLlm:
 
 
 def _extraction_reply() -> dict[str, object]:
-    as_reported = {"first_period_arms": None, "paired_estimate": False}
-    as_reported |= {"cluster_adjusted_estimate": False}
+    as_reported = {"first_period_arms": None, "estimate": None}
     arms = [
         {"arm": "Alfadrug", "treatment": "alfa", "events": 31, "total": 100},
         {"arm": "Vehicle", "treatment": "placebo", "events": 10, "total": 100},

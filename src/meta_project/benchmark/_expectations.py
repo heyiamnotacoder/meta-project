@@ -191,6 +191,45 @@ class AnalysedWithArms:
 
 
 @dataclass(frozen=True)
+class AnalysedWithEstimate:
+    """The record is included, and `outcome` is analysed with one reported estimate of
+    `treatment` vs `versus`, on the analysis scale (a log odds ratio), with its standard
+    error: a crossover trial's paired estimate or a cluster trial's cluster-adjusted one.
+    Both match to `tolerance`, the rounding of the source's own numbers."""
+
+    outcome: str
+    treatment: str
+    versus: str
+    estimate: float
+    standard_error: float
+    tolerance: float = 1e-3
+
+    @property
+    def expected(self) -> str:
+        return (
+            f"{self.outcome}: {self.treatment} vs {self.versus} {self.estimate:.3g} "
+            f"(SE {self.standard_error:.3g})"
+        )
+
+    def observe(self, run: DummyStudyRun) -> Observation:
+        study = run.included_study
+        if study is None:
+            return run.not_included()
+        data = study.outcomes.get(self.outcome)
+        observed = _outcome_text(study, self.outcome)
+        notes = _notes(study, self.outcome)
+        if not isinstance(data, ContrastData) or len(data.contrasts) != 1:
+            return Observation(False, observed, notes)
+        [contrast] = data.contrasts
+        passed = (
+            (contrast.treatment, data.baseline.treatment) == (self.treatment, self.versus)
+            and abs(contrast.estimate - self.estimate) <= self.tolerance
+            and abs(contrast.standard_error - self.standard_error) <= self.tolerance
+        )
+        return Observation(passed, observed, notes)
+
+
+@dataclass(frozen=True)
 class ListedNotPooled:
     """The record is included, and the published analysis lists it under `outcome` as
     reported but not pooled, for `reason`."""
@@ -373,7 +412,7 @@ def _arms_text(outcome: str, arms: tuple[Arm, ...]) -> str:
 
 def _contrasts_text(outcome: str, data: ContrastData) -> str:
     return f"{outcome}: " + ", ".join(
-        f"{c.treatment} vs {data.baseline.treatment} {c.estimate:g} (SE {c.standard_error:g})"
+        f"{c.treatment} vs {data.baseline.treatment} {c.estimate:.3g} (SE {c.standard_error:.3g})"
         for c in data.contrasts
     )
 

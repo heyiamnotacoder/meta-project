@@ -3,6 +3,7 @@ real ones by hand) and is scored against its known correct outcome (ticket #21).
 
 import hashlib
 import json
+import math
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import date
@@ -16,10 +17,10 @@ from meta_project.benchmark import (
     DECISION_RULES,
     DUMMY_STUDIES,
     AnalysedWithArms,
+    AnalysedWithEstimate,
     DummySource,
     DummyStudy,
     HeldForHuman,
-    ListedNotPooled,
     NetmetaSuite,
     PendingSuite,
     build_benchmark_site_data,
@@ -94,8 +95,7 @@ def _extracted(
                 "outcome": outcome,
                 "arms": [_arm(*arm) for arm in arms],
                 "first_period_arms": None,
-                "paired_estimate": False,
-                "cluster_adjusted_estimate": False,
+                "estimate": None,
                 **fields,
             }
         ],
@@ -143,6 +143,20 @@ def test_each_dummy_study_runs_through_seam_1_and_is_scored_against_its_known_ou
     assert (_digest(REPO / "evidence"), _digest(REPO / "benchmark")) == before
 
 
+PAIRED_ODDS_RATIO = {
+    "treatment": "dupilumab-300-q2w",
+    "new_treatment_name": "",
+    "versus": "placebo",
+    "versus_new_treatment_name": "",
+    "measure": "odds_ratio",
+    "value": 4.1,
+    "ci_lower": 1.9,
+    "ci_upper": 8.8,
+    "standard_error": None,
+}
+PAIRED_LOG_SE = (math.log(8.8) - math.log(1.9)) / 3.92
+
+
 def test_a_design_rule_dummy_study_is_scored_on_what_its_data_becomes() -> None:
     source = DummySource("abstract", "Placebo, dupilumab alone, dupilumab + TCS, NB-UVB...")
     multi_arm = DummyStudy(
@@ -163,7 +177,9 @@ def test_a_design_rule_dummy_study_is_scored_on_what_its_data_becomes() -> None:
         title="Trial paired-only",
         abstract="Adults with moderate-to-severe atopic dermatitis, crossover.",
         source=source,
-        expected=ListedNotPooled("easi-75", "unusable-design"),
+        expected=AnalysedWithEstimate(
+            "easi-75", "dupilumab-300-q2w", "placebo", math.log(4.1), PAIRED_LOG_SE
+        ),
     )
     dupilumab, plus_tcs, uvb = (
         ("Dupilumab", "dupilumab-300-q2w", 54, 150),
@@ -174,7 +190,7 @@ def test_a_design_rule_dummy_study_is_scored_on_what_its_data_becomes() -> None:
     right = ScriptedLlm(
         extractions={
             "dummy:multi-arm": _extracted("parallel", [placebo, dupilumab, plus_tcs, uvb]),
-            "dummy:paired-only": _extracted("crossover", [], paired_estimate=True),
+            "dummy:paired-only": _extracted("crossover", [], estimate=PAIRED_ODDS_RATIO),
         }
     )
     # The model mistakes the add-on arm for a treatment outside the network.
@@ -188,14 +204,15 @@ def test_a_design_rule_dummy_study_is_scored_on_what_its_data_becomes() -> None:
         }
     )
 
-    combined, unusable = (r.observation for r in run_dummy_studies((multi_arm, paired_only), right))
+    combined, paired = (r.observation for r in run_dummy_studies((multi_arm, paired_only), right))
     one_arm, pooled = (r.observation for r in run_dummy_studies((multi_arm, paired_only), wrong))
 
     assert combined.passed, combined
     assert combined.observed == "easi-75: placebo 20/150, dupilumab-300-q2w 126/300"
     assert "arms on one Treatment combined" in combined.detail
-    assert unusable.passed, unusable
-    assert unusable.observed == "easi-75 listed, not pooled: unusable-design"
+    assert paired.passed, paired
+    assert paired.observed == "easi-75: dupilumab-300-q2w vs placebo 1.41 (SE 0.391)"
+    assert "Paired estimate used: odds ratio 4.1 (95% CI 1.9 to 8.8)" in paired.detail
     assert (one_arm.passed, one_arm.observed) == (
         False,
         "easi-75: placebo 20/150, dupilumab-300-q2w 54/150",

@@ -206,7 +206,7 @@ def _load_outcome(
     if outcome_id in applied.unusable:
         return set_aside(applied.unusable[outcome_id].rstrip("."), "unusable-design")
     notes.extend(describe(adjustment) for adjustment in applied.adjustments.get(outcome_id, ()))
-    counts = tuple(a for a in applied.outcomes[outcome_id] if isinstance(a, ArmCount))
+    counts = tuple(a for a in applied.arms(outcome_id) if isinstance(a, ArmCount))
     return _Loaded(counts, DataSource(SOURCE_FILE, numbers, "; ".join(notes) or None))
 
 

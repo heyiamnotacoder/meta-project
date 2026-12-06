@@ -13,11 +13,12 @@ from meta_project.evidence import (
     OutcomeKind,
     ScreenedRecord,
 )
+from meta_project.extraction._estimate import ESTIMATE_MEASURES
 from meta_project.extraction._score_type import SCORES
 from meta_project.llm import Effort
 from meta_project.retrieval import SourceText
 
-PROMPT_SET = "extraction-8"
+PROMPT_SET = "extraction-9"
 EFFORT: Effort = "high"
 NOT_IN_NETWORK = "not_in_network"
 NEW_TREATMENT = "new_treatment"
@@ -64,8 +65,7 @@ total across arms, or "no difference") goes in reported_without_numbers, with on
 sentence saying what the source gives instead. Leave out Outcomes the source doesn't \
 report at all. The exception is an Outcome for which a crossover trial gives only a \
 paired estimate or a cluster trial only a cluster-adjusted estimate: it goes in \
-outcomes, with the arm data it has (possibly none) and paired_estimate or \
-cluster_adjusted_estimate set.
+outcomes, with the arm data it has (possibly none) and the estimate.
 - Use the primary timepoint of the Outcome as the trial defines it, and the analysis of \
 all randomised participants when the source gives more than one.
 - When the source's measure differs from the Outcome's definition above (for example \
@@ -93,12 +93,19 @@ source's own, or participants divided by clusters when it gives both) and the \
 intra-cluster correlation (ICC) as a proportion between 0 and 1 (5% is 0.05) only if \
 the source states it; otherwise null. For other designs, both are null.
 - For a crossover trial, `arms` holds the data over all periods, and first_period_arms \
-the first period's data when the source reports it separately (otherwise null). Set \
-paired_estimate when the source reports a within-participant (paired) effect estimate \
-for the Outcome. For other designs, first_period_arms is null and paired_estimate false.
-- For a cluster trial, `arms` holds the arm data as reported. Set cluster_adjusted_estimate \
-when the source reports an effect estimate for the Outcome adjusted for clustering; \
-otherwise, and for other designs, false.
+the first period's data when the source reports it separately (otherwise null). For \
+other designs, first_period_arms is null.
+- For a cluster trial, `arms` holds the arm data as reported, not adjusted for clustering.
+- estimate: for a crossover trial, the within-participant (paired) effect estimate the \
+source reports for the Outcome; for a cluster trial, the effect estimate adjusted for \
+clustering. Give it only when it compares two Treatments, mapped as arms are: the effect \
+of treatment versus versus (an odds ratio above 1 means higher odds on treatment; a \
+difference is treatment minus versus). measure is "odds_ratio", "mean_difference" or \
+"standardised_mean_difference", or "other" for any other measure (a risk ratio, a hazard \
+ratio). Copy value and its 95% confidence interval (ci_lower, ci_upper) and standard \
+error as the source gives them, null for what it doesn't give; never compute one from \
+another. Otherwise, for other designs, and when the trial gives estimates for more than \
+two Treatments, estimate is null.
 - study_label is the trial's acronym or name, as the source gives it, or "First author \
 year" when it has none.
 
@@ -155,8 +162,7 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
                     "outcome": {"type": "string", "enum": ids[kind]},
                     "arms": arms[kind],
                     "first_period_arms": {"anyOf": [arms[kind], {"type": "null"}]},
-                    "paired_estimate": {"type": "boolean"},
-                    "cluster_adjusted_estimate": {"type": "boolean"},
+                    "estimate": {"anyOf": [_estimate(definition), {"type": "null"}]},
                     "rob2": _ROB2,
                     **(_SCORE if kind == "continuous" else {}),
                 },
@@ -164,8 +170,7 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
                     "outcome",
                     "arms",
                     "first_period_arms",
-                    "paired_estimate",
-                    "cluster_adjusted_estimate",
+                    "estimate",
                     "rob2",
                     *(_SCORE_FIELDS if kind == "continuous" else ()),
                 ],
@@ -233,6 +238,33 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
     }
 
 
+def _treatment(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
+    return {
+        "type": "string",
+        "enum": [*(t.id for t in definition.treatments), NEW_TREATMENT, NOT_IN_NETWORK],
+    }
+
+
+def _estimate(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
+    properties = {
+        "treatment": _treatment(definition),
+        "new_treatment_name": {"type": "string"},
+        "versus": _treatment(definition),
+        "versus_new_treatment_name": {"type": "string"},
+        "measure": {"type": "string", "enum": list(ESTIMATE_MEASURES)},
+        "value": {"type": "number"},
+        "ci_lower": _NUMBER_OR_NULL,
+        "ci_upper": _NUMBER_OR_NULL,
+        "standard_error": _NUMBER_OR_NULL,
+    }
+    return {
+        "type": "object",
+        "properties": properties,
+        "required": list(properties),
+        "additionalProperties": False,
+    }
+
+
 def _arm(definition: LivingMetaAnalysisDefinition, kind: OutcomeKind) -> dict[str, Any]:
     data: dict[str, Any] = (
         {"events": {"type": "integer"}}
@@ -247,10 +279,7 @@ def _arm(definition: LivingMetaAnalysisDefinition, kind: OutcomeKind) -> dict[st
     )
     properties = {
         "arm": {"type": "string"},
-        "treatment": {
-            "type": "string",
-            "enum": [*(t.id for t in definition.treatments), NEW_TREATMENT, NOT_IN_NETWORK],
-        },
+        "treatment": _treatment(definition),
         "new_treatment_name": {"type": "string"},
         **data,
         "total": {"type": "integer"},
