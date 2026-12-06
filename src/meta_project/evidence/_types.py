@@ -381,6 +381,15 @@ class RoB1Judgement:
     source: DataSource | None = None
     """Where the judgements and their reasons were read."""
 
+    @property
+    def overall(self) -> RoB1Level:
+        """The study's overall risk of bias by the Cochrane Handbook's rule (v5.1, 8.7): high
+        if any domain is high, low only if every domain is judged low, otherwise unclear."""
+        levels = [self.domains.get(d) for d in ROB1_DOMAINS]
+        if "high" in levels:
+            return "high"
+        return "low" if all(level == "low" for level in levels) else "unclear"
+
 
 @dataclass(frozen=True)
 class RoB2Judgement:
@@ -397,6 +406,9 @@ class RoB2Judgement:
     overall_support: str | None = None
     """The reason for the overall judgement, where the judge gave one."""
 
+
+RoBJudgement = RoB2Judgement | RoB1Judgement
+"""A risk of bias judgement by either tool."""
 
 SourceKind = Literal["registry_results", "pmc_xml", "open_access_pdf", "abstract"]
 """Where the text an extraction read came from, best first (#14): posted registry
@@ -449,6 +461,12 @@ class IncludedStudy:
     """The study's RoB 1 judgement, for a Seed that assessed bias with RoB 1."""
     extraction: ExtractionProvenance | None = None
     """None for studies entered by hand, such as a Seed's."""
+
+    def risk_of_bias(self, outcome_id: str) -> "RoBJudgement | None":
+        """The judgement for the study's result on the Outcome: its RoB 2 for that Outcome,
+        which is specific to the result, else the Seed's RoB 1 for the whole study; None
+        until it is assessed."""
+        return self.rob2.get(outcome_id, self.rob1)
 
     @property
     def record(self) -> str | None:
