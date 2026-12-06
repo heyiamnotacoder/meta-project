@@ -20,6 +20,8 @@ The systemic Seed published its whole analysis code (`gemtc`, in `seed-sources/d
 
 The Seed judged bias with the original Cochrane tool, once per study. Those judgements are kept as they are (`rob1` in the study file, the seven RoB 1 domains with the Seed's support text), not translated into RoB 2, which asks different questions per result. How they feed the certainty rules is decided with the Seed Reproduction (#10, part 2).
 
+A Bayesian Seed is reproduced with a tolerance of its own, since two MCMC runs differ by Monte Carlo error alone (spec #1): each posterior median and 95% CrI bound must lie in the interval that rounds to the printed value, widened by 0.02 on the log scale for odds ratios (on the outcome's scale for mean differences) or by twice our Monte Carlo error where that is larger; and each printed SUCRA must be within 3 percentage points of ours. A SUCRA mismatch counts like an estimate mismatch, and needs a trace. The definition's `framework` picks the tolerance. This Seed printed odds ratios for its ten approved doses and their SUCRAs (Supplement 2, eTables 9-12), which its PDF gives only as tables, so they are transcribed in the loader. It published nothing for serious adverse events or withdrawals due to adverse events ("available from the authors on request"): the reproduction records that, with nothing to compare, and the page says so.
+
 ## Considered Options
 
 - **Extract the Seed's trials afresh with our own pipeline**: the daily update's rules from day one, but the result would not reproduce the Seed, and the reproduction is what shows our engine and data are right.
