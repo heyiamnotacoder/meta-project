@@ -7,7 +7,7 @@ fails with `NotConvergedError`; there is no silent result.
 
 The likelihood and link follow the Outcome, as gemtc's: binomial with a logit link for odds
 ratios; normal with an identity link for mean differences and with gemtc's `smd` link
-(Hedges' g) for standardised mean differences (ADR-0015).
+(Hedges' g) for standardised mean differences (ADR-0018).
 
 Unlike the frequentist engine, no study is left out for having no events: the arm-based
 binomial likelihood fits zero cells as they are, as gemtc does.
@@ -43,10 +43,12 @@ from meta_project.stats._types import (
     ContinuousNetwork,
     ContinuousStudy,
     Direction,
+    IntervalErrors,
     MonteCarloStandardErrors,
     Network,
     NetworkFit,
     NodeSplit,
+    NodeSplitMonteCarloErrors,
     NotConvergedError,
     ParameterConvergence,
     Ranking,
@@ -97,6 +99,7 @@ def _fit[S: (BinaryStudy, ContinuousStudy)](
             om_scale=scale,
             convergence=consistency.convergence + tuple(c for s in splits for c in s.convergence),
             monte_carlo_error=consistency.monte_carlo_error,
+            node_split_monte_carlo_error=tuple(s.monte_carlo_error for s in splits),
         ),
         not_pooled=pooled.not_pooled,
     )
@@ -141,6 +144,7 @@ class _Consistency:
 class _NodeSplitRun:
     result: NodeSplit
     convergence: tuple[ParameterConvergence, ...]
+    monte_carlo_error: NodeSplitMonteCarloErrors
 
 
 def _fit_consistency(
@@ -212,6 +216,12 @@ def _fit_node_split(
             p_value=tail_p_value(split["direct"], split["indirect"]),
         ),
         convergence=tuple(replace(c, name=f"{label}: {c.name}") for c in checks),
+        monte_carlo_error=NodeSplitMonteCarloErrors(
+            treatment=t2,
+            versus=t1,
+            direct=IntervalErrors(*interval_mcse(split["direct"])),
+            indirect=IntervalErrors(*interval_mcse(split["indirect"])),
+        ),
     )
 
 

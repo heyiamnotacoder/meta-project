@@ -89,8 +89,6 @@ class Case:
     sampler: SamplerSettings
     mcse_multiple: float = SEED_REPRODUCTION
     """Monte Carlo standard errors a posterior CrI bound may miss gemtc's by."""
-    node_split_width_share: float = 0.0
-    """Share of gemtc's node-split CrI width a bound may miss by (it has no MCSE)."""
     relative_effects: dict[str, Any] | None = None
     """gemtc's fit of the same data given as relative effects (`data.re`), for MD only."""
 
@@ -103,16 +101,13 @@ def _case(name: str) -> Case:
     reference = _load("parkinson")
     relative_effects = reference["MD_relative_effects"][effects] if measure == "MD" else None
     # A check of the normal-likelihood model, not a Seed Reproduction (the MD tolerance is
-    # #10's to set), on a network sparser than any Seed's (ADR-0015):
+    # #10's to set), on a network sparser than any Seed's (ADR-0018):
     # - Seven studies barely inform the heterogeneity SD, whose long tail then sets the
     #   random-effects CrI bounds. At the default run length their Monte Carlo error is about
     #   0.05, so the random-effects runs are four times longer.
     # - About sixty bounds are checked at once, so a bound may miss by 3 MCSE, not 2: the
     #   common-effect MD model, whose exact posterior is known, misses it by 2.4 MCSE at
     #   this seed and by less than 1 at four others.
-    # - Node-split bounds have no MCSE of their own; even 160,000 draws leave them up to
-    #   0.075 from gemtc's (whose own SMD heterogeneity SD has R-hat 1.03) on intervals 1 to
-    #   6 units wide, so they may miss by 3% of the width.
     sampler = SamplerSettings(draws=10000) if effects == "random" else SamplerSettings()
     return Case(
         _parkinson(measure),
@@ -120,7 +115,6 @@ def _case(name: str) -> Case:
         reference[measure][effects],
         sampler,
         mcse_multiple=3,
-        node_split_width_share=0.03,
         relative_effects=relative_effects,
     )
 
@@ -216,29 +210,33 @@ def test_sucra_matches_gemtc(fitted_case: tuple[NetworkFit, Case]) -> None:
 def test_node_splits_match_gemtc(fitted_case: tuple[NetworkFit, Case]) -> None:
     network_fit, case = fitted_case
     expected = case.expected
-    node_split_width_share = case.node_split_width_share
+    errors = {
+        frozenset((e.treatment, e.versus)): e
+        for e in _diagnostics(network_fit).node_split_monte_carlo_error
+    }
 
     ours = {frozenset((s.treatment, s.versus)): s for s in network_fit.node_splits}
     assert set(ours) == {frozenset((s["t1"], s["t2"])) for s in expected["node_splits"]}
+    assert set(errors) == set(ours)
     for want in expected["node_splits"]:
-        split = ours[frozenset((want["t1"], want["t2"]))]
-        # gemtc reports d.t1.t2, the effect of t2 vs t1.
+        pair = frozenset((want["t1"], want["t2"]))
+        split, error = ours[pair], errors[pair]
+        # gemtc reports d.t1.t2, the effect of t2 vs t1. Turning ours round swaps its bounds.
         sign = 1.0 if (split.versus, split.treatment) == (want["t1"], want["t2"]) else -1.0
-        for interval, theirs in [
-            (split.direct, want["direct"]),
-            (split.indirect, want["indirect"]),
+        for interval, se, theirs in [
+            (split.direct, error.direct, want["direct"]),
+            (split.indirect, error.indirect, want["indirect"]),
         ]:
-            ours_median, ours_bounds = (
-                sign * interval.estimate,
-                (sorted((sign * interval.lower, sign * interval.upper))),
-            )
-            # Node-split posteriors are wider than the network's, so allow twice the tolerance.
-            assert ours_median == pytest.approx(theirs["median"], abs=2 * TOLERANCE)
-            width = theirs["upper"] - theirs["lower"]
-            assert ours_bounds == pytest.approx(
-                [theirs["lower"], theirs["upper"]],
-                abs=max(3 * TOLERANCE, node_split_width_share * width),
-            )
+            bounds = [(sign * interval.lower, se.lower), (sign * interval.upper, se.upper)]
+            (lower, lower_se), (upper, upper_se) = sorted(bounds)
+            # Node-split posteriors are wider than the network's, so allow twice the tolerance
+            # for the median and three times for the bounds, or the Monte Carlo error.
+            for value, value_se, target, floor in [
+                (sign * interval.estimate, se.estimate, theirs["median"], 2 * TOLERANCE),
+                (lower, lower_se, theirs["lower"], 3 * TOLERANCE),
+                (upper, upper_se, theirs["upper"], 3 * TOLERANCE),
+            ]:
+                assert value == pytest.approx(target, abs=max(floor, case.mcse_multiple * value_se))
         assert split.p_value == pytest.approx(want["p_value"], abs=P_VALUE_TOLERANCE)
 
 

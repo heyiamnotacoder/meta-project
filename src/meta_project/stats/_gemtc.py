@@ -1,7 +1,7 @@
 """The `gemtc` model specification, as arrays the sampler can use (ADR-0002).
 
 R `gemtc` (consistency and node-split models) on arm-level data, with the likelihood and
-link that fit the Outcome (ADR-0013, ADR-0015):
+link that fit the Outcome (ADR-0013, ADR-0018):
 
     binary, OR:  r[i,k] ~ Binomial(n[i,k], p[i,k]),  logit p[i,k] = mu[i] + delta[i,k]
     MD:          m[i,k] ~ N(mu[i] + delta[i,k], sd[i,k]^2 / n[i,k])                (identity)

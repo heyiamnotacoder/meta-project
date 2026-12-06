@@ -232,7 +232,7 @@ class SamplerSettings:
     target_accept: float = 0.95
     """NUTS's target acceptance rate. Above NumPyro's 0.8, so the step size stays small
     enough for the heterogeneity SD's tail in sparse random-effects networks; at 0.8 some
-    credible interval bounds of the Parkinson's network were 0.13 off (ADR-0015)."""
+    credible interval bounds of the Parkinson's network were 0.13 off (ADR-0018)."""
 
 
 @dataclass(frozen=True)
@@ -363,6 +363,26 @@ class MonteCarloStandardErrors:
 
 
 @dataclass(frozen=True)
+class IntervalErrors:
+    """Monte Carlo standard errors of a posterior median and its 95% CrI bounds."""
+
+    estimate: float
+    lower: float
+    upper: float
+
+
+@dataclass(frozen=True)
+class NodeSplitMonteCarloErrors:
+    """Monte Carlo standard errors of one node-split's direct and indirect estimates, for
+    `treatment` vs `versus` as in its `NodeSplit`."""
+
+    treatment: str
+    versus: str
+    direct: IntervalErrors
+    indirect: IntervalErrors
+
+
+@dataclass(frozen=True)
 class BayesianDiagnostics:
     random_seed: int
     sampler: SamplerSettings
@@ -371,6 +391,8 @@ class BayesianDiagnostics:
     convergence: tuple[ParameterConvergence, ...]
     """Every reported parameter of the consistency model and of each node-split model."""
     monte_carlo_error: tuple[MonteCarloStandardErrors, ...]
+    node_split_monte_carlo_error: tuple[NodeSplitMonteCarloErrors, ...]
+    """Spec #1 allows a reproduced bound to miss by 2 of these where that exceeds ±0.02."""
 
 
 class NotConvergedError(RuntimeError):

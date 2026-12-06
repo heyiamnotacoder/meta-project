@@ -10,7 +10,7 @@ each as its Seed's software does (ADR-0014):
 - Stata-REML style (`network setup`): Hedges' g = J(df) · d, with
   Var(g) = 1/n₁ + 1/n₂ + K(df) · g² (White & Thomas 2005, equations 9 and 14).
 - Bayesian (`gemtc`'s normal likelihood with its `smd` link): Hedges' g with the
-  approximate J, fitted from the arms' means rather than from contrasts (ADR-0015).
+  approximate J, fitted from the arms' means rather than from contrasts (ADR-0018).
 """
 
 import math
