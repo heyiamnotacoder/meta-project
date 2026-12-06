@@ -21,3 +21,5 @@ Skeleton Living Meta-analyses (`purpose: skeleton`) are never live. The site sho
 The Benchmark's back-test and Dummy Studies call `daily_search` and `daily_run` directly, not `run_daily_update`, so the gate does not apply to them.
 
 A pilot is not searched until all four steps are done, even if its page is already on the site. Signing off the Seed data puts its page on the site; adding the PROSPERO number then starts the daily run, which catches up on everything since the Seed's last search, at most 500 records a day (ADR-0005).
+
+Amended by ADR-0021: a recorded Proof of Concept can stand in for the PROSPERO number, so the daily runs can start before registration, off the site.

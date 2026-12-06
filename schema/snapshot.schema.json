@@ -41,6 +41,15 @@
           "description": "The PROSPERO registration number, once registered (spec story 73).",
           "type": "string",
           "pattern": "^CRD\\d{11,12}$"
+        },
+        "proofOfConcept": {
+          "description": "Present while the daily runs go on before PROSPERO registration, to test the automation first (ADR-0021). The page says the analysis is unregistered.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["since"],
+          "properties": {
+            "since": { "description": "When the Maintainer started the proof of concept.", "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+          }
         }
       }
     },
