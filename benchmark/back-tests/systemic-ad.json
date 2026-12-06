@@ -227,7 +227,7 @@
     {
       "label": "Paller USA 2022 (LIBERTY AD PRE-SCHOOL; NCT03346434)",
       "seedDecision": "exclude",
-      "seedReason": "Children aged 6 months to 5 years only: the Seed reviewed this trial but left it out of its adult network (its include code is C).",
+      "seedReason": "Not in the Seed's adult network: its STUDIES sheet codes this trial C (not adults), and the trial enrolled children aged 6 months to 5 years only.",
       "pmids": [
         "36116481"
       ],
@@ -241,7 +241,7 @@
     {
       "label": "Torrelo 2023 (BREEZE-AD PEDS)",
       "seedDecision": "exclude",
-      "seedReason": "Children and adolescents aged 2 to 17 years only: the Seed reviewed this trial but left it out of its adult network (its include code is C).",
+      "seedReason": "Not in the Seed's adult network: its STUDIES sheet codes this trial C (not adults), and the trial enrolled children and adolescents aged 2 to 17 years only.",
       "pmids": [
         "36999560"
       ],
@@ -255,7 +255,7 @@
     {
       "label": "Paller 2023 NCT03526861 (ECZTRA6)",
       "seedDecision": "exclude",
-      "seedReason": "Adolescents aged 12 to 17 years only: the Seed reviewed this trial but left it out of its adult network (its include code is BC).",
+      "seedReason": "Not in the Seed's adult network: its STUDIES sheet codes this trial BC (not adults), and the trial enrolled adolescents aged 12 to 17 years only.",
       "pmids": [
         "37074705"
       ],
@@ -269,7 +269,7 @@
     {
       "label": "Igarashi 2023 (Nemo Peds)",
       "seedDecision": "exclude",
-      "seedReason": "Children aged 6 to 12 years only: the Seed reviewed this trial but left it out of its adult network (its include code is C).",
+      "seedReason": "Not in the Seed's adult network: its STUDIES sheet codes this trial C (not adults), and the trial enrolled children aged 6 to 12 years only.",
       "pmids": [
         "37522351"
       ],
@@ -283,7 +283,7 @@
     {
       "label": "Flohr 2023 (TREAT)",
       "seedDecision": "exclude",
-      "seedReason": "Children and young people aged 2 to 16 years only: the Seed reviewed this trial but left it out of its adult network (its include code is C).",
+      "seedReason": "Not in the Seed's adult network: its STUDIES sheet codes this trial C (not adults), and the trial enrolled children and young people aged 2 to 16 years only.",
       "pmids": [
         "37722926"
       ],

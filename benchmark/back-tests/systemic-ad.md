@@ -25,13 +25,13 @@ Running that query over the window on 2026-12-06 returned 2,047 records. It retr
 The Seed's main analyses are its adult network: a study is Seed-included here when its `include` code contains "A", the rule its own code (and our Seed loading, #10) uses. 16 such studies have a report in the window.
 
 - `evidenceStudy` names the study file in `evidence/systemic-ad/studies/` holding the Seed's data, loaded by `meta-project seed-load systemic-ad`. Those studies' extraction and RoB are scored. Vyas 2023 has no Seed data loaded, so it is scored for screening only.
-- **ADvocate1 and ADvocate2** share one report (PMID 36920778, NEJM 2023). The record counts for both trials: a joint report is a record of every trial it reports, so keeping it keeps both (ADR-0008).
+- **ADvocate1 and ADvocate2** share one report (PMID 36920778, NEJM 2023). The record counts for both trials: a joint report is a record of every trial it reports, so keeping it keeps both (ADR-0008). Extraction gives one study per record, so neither trial's extraction is scored from that report; if no report of one trial alone is kept, the back-test lists it as not extracted.
 - **Astegolimab (NCT03747575):** the Seed took this trial from ClinicalTrials.gov. Its report (Maurer 2022, PMID 36041655) names no registration, so PubMed does not link the two. It was matched by drug, sponsor, design and size (a 16-week phase 2 placebo-controlled trial of 65 adults, as registered).
 - **Danto 2023 (NCT02743871):** the Seed gives no PMID. Its report is the one the Seed names (J Clin Pharmacol, PMID 37772436), which ClinicalTrials.gov links to the trial.
 
 ## Excluded studies
 
-The supplement has no list of studies the Seed excluded, so the set gives no exclusions from its screening. What it does give is the population of each reviewed trial: five trials of children or adolescents only, with a report in the window, are in the Seed's review but outside its adult network, which is what the systemic Living Meta-analysis covers (its eligibility rule excludes trials in children only). They are listed as excluded, with that as the `seedReason`: Paller 2022 (LIBERTY AD PRE-SCHOOL), Torrelo 2023 (BREEZE-AD PEDS), Paller 2023 (ECZTRA 6), Igarashi 2023 (nemolizumab in children) and Flohr 2023 (TREAT).
+The supplement has no list of studies the Seed excluded at screening, so the set has none of those. What it does record is each reviewed trial's population, in the `include` code of its `STUDIES` sheet. Five trials with a report in the window are coded C or BC: children, or adolescents, only. The Seed reviewed them but analysed them apart from its adult network, and the systemic Living Meta-analysis, like that network, covers adults (and mixed populations that are mostly adults). They are listed as excluded, and their `seedReason` gives that code and the trial's age range: Paller 2022 (LIBERTY AD PRE-SCHOOL), Torrelo 2023 (BREEZE-AD PEDS), Paller 2023 (ECZTRA 6, adolescents only), Igarashi 2023 (nemolizumab in children) and Flohr 2023 (TREAT). Reading "included" as "in the adult network" is ours, not a decision the supplement states; it is the rule the Seed's own analysis code applies, and the one Seed loading uses (#10).
 
 The Seed gives TREAT's registration as `ISRCTN1583774`, a digit short. The set uses the registry's number, ISRCTN15837754, which the report also names.
 
@@ -45,4 +45,5 @@ The Seed gives TREAT's registration as `ISRCTN1583774`, a digit short. The set u
 ## Known limits
 
 - Specificity counts every retrieved record that belongs to no study in the set. That includes secondary reports in the window of trials published before it (for example pooled analyses of SOLO 1 and 2, the BREEZE-AD and JADE trials, or ECZTRA 1 to 3), which carry those trials' registrations but are not in the set. Keeping one counts against specificity, so read those disagreements with that in mind. It also includes any trial the Seed's team excluded on reading it, since the supplement does not list them.
+- A kept pooled analysis that names the registrations of several trials in the set counts as a kept record of each, as ADR-0008 counts any kept record of a study.
 - A trial's own registration matches all its reports, so a later report of a trial in the set (for example the 52-week ADvocate report, PMID 36994947) counts as one of its records.

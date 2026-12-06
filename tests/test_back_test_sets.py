@@ -37,10 +37,14 @@ def test_committed_back_test_set_ties_each_study_to_its_own_seed_data(path: Path
     for seed_study in back_test.studies:
         if seed_study.evidence_study is not None:
             loaded = studies[seed_study.evidence_study]
-            if _ids(loaded):
-                assert _ids(loaded) & _set_ids(seed_study), seed_study.label
+            if _identifiers_on_file(loaded):
+                assert _identifiers_on_file(loaded) & _identifiers_in_set(seed_study), (
+                    seed_study.label
+                )
         elif seed_study.seed_decision == "include":
-            unnamed = [s.id for s in studies.values() if _trials(s) & set(seed_study.registry_ids)]
+            unnamed = [
+                s.id for s in studies.values() if _registrations(s) & set(seed_study.registry_ids)
+            ]
             assert not unnamed, f"{seed_study.label} has Seed data: {unnamed}"
 
 
@@ -55,13 +59,13 @@ def test_each_living_meta_analysis_with_a_seed_has_a_back_test_set() -> None:
     assert with_seed == {load_back_test_set(p).living_meta_analysis_id for p in SETS}
 
 
-def _ids(study: IncludedStudy) -> set[str]:
-    return {*([study.pmid] if study.pmid else []), *_trials(study)}
+def _identifiers_on_file(study: IncludedStudy) -> set[str]:
+    return {*([study.pmid] if study.pmid else []), *_registrations(study)}
 
 
-def _trials(study: IncludedStudy) -> set[str]:
+def _registrations(study: IncludedStudy) -> set[str]:
     return set(study.registry_ids)
 
 
-def _set_ids(study: SeedStudy) -> set[str]:
+def _identifiers_in_set(study: SeedStudy) -> set[str]:
     return {*study.pmids, *study.registry_ids}
