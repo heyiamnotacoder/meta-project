@@ -275,6 +275,27 @@ def test_a_back_test_set_must_give_the_seeds_reason_for_each_exclusion(tmp_path:
         load_back_test_set(path)
 
 
+def test_a_back_test_set_may_give_two_trials_the_report_they_share(tmp_path: Path) -> None:
+    path = tmp_path / "set.json"
+    path.write_text(
+        json.dumps(
+            {
+                "livingMetaAnalysis": LMA,
+                "seed": "Test Seed 2024",
+                "asOf": "2021-06-29",
+                "through": "2023-06-29",
+                "studies": [
+                    {"label": "Trial one", "seedDecision": "include", "pmids": ["9"]},
+                    {"label": "Trial two", "seedDecision": "include", "pmids": ["9"]},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    assert len(load_back_test_set(path).studies) == 2
+
+
 def test_each_kept_seed_study_is_extracted_blind_and_scored_against_the_seeds_data(
     tmp_path: Path,
 ) -> None:

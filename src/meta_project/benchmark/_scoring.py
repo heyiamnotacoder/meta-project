@@ -98,18 +98,22 @@ def match_records(
 ) -> tuple[dict[str, list[LedgerEntry]], list[tuple[LedgerEntry, SeedStudy | None]]]:
     """Each Seed-included study's records, by its label, in ledger order; and every other
     record, with the Seed-excluded study it belongs to, if any. A record matches a study when
-    any identifier matches."""
-    owners = {
-        identifier: study for study in back_test.studies for identifier in study_identifiers(study)
-    }
+    any identifier matches. A joint report of several Seed-included trials is a record of
+    each of them."""
+    owners: dict[str, list[SeedStudy]] = {}
+    for study in back_test.studies:
+        for identifier in study_identifiers(study):
+            owners.setdefault(identifier, []).append(study)
     by_study: dict[str, list[LedgerEntry]] = {}
     others: list[tuple[LedgerEntry, SeedStudy | None]] = []
     for entry in ledger:
-        matches = [owners[i] for i in _record_identifiers(entry.record) if i in owners]
-        included = next((s for s in matches if s.seed_decision == "include"), None)
-        if included is not None:
-            by_study.setdefault(included.label, []).append(entry)
-        else:
+        matches = list(
+            dict.fromkeys(s for i in _record_identifiers(entry.record) for s in owners.get(i, ()))
+        )
+        included = [s for s in matches if s.seed_decision == "include"]
+        for study in included:
+            by_study.setdefault(study.label, []).append(entry)
+        if not included:
             others.append((entry, matches[0] if matches else None))
     return by_study, others
 

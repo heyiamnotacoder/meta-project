@@ -150,3 +150,27 @@ def test_every_disagreement_is_listed_with_the_automations_reason() -> None:
             [("pubmed:110", "included", "Topical RCT in AD.")],
         ),
     ]
+
+
+def test_a_joint_report_is_a_record_of_every_trial_it_reports() -> None:
+    # One paper reporting two Seed-included trials (as ADvocate1 and ADvocate2 share theirs):
+    # keeping it keeps both, and it is no record "the Seed did not include".
+    joint = BackTestSet(
+        living_meta_analysis_id="systemic-ad",
+        seed="Test Seed 2024",
+        as_of=WINDOW.start,
+        through=WINDOW.end,
+        studies=(
+            _included("Trial one 2023", "201", registry_ids=("NCT00000201",)),
+            _included("Trial two 2023", "201", registry_ids=("NCT00000202",)),
+        ),
+    )
+    ledger = (
+        _assessed("201", "include", "Two RCTs.", registry_ids=("NCT00000201", "NCT00000202")),
+    )
+
+    score = score_screening(ledger, joint)
+
+    assert score.sensitivity.overall == Rate(agreed=2, total=2)
+    assert score.specificity.overall == Rate(agreed=0, total=0)
+    assert score.disagreements == ()
