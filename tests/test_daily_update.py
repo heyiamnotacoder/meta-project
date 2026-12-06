@@ -7,6 +7,7 @@ providers, the LLM client (scripted answers keyed by model and subject) and the 
 """
 
 import json
+import math
 import subprocess
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
@@ -18,8 +19,10 @@ import jsonschema
 
 from meta_project import extraction, reporting, screening
 from meta_project.evidence import (
+    ArmContrast,
     ArmCount,
     ArmMean,
+    BaselineArm,
     ContrastData,
     EvidenceStore,
     ScreenedRecord,
@@ -236,15 +239,13 @@ def _outcome(
     outcome: str,
     arms: list[dict[str, Any]],
     first_period: list[dict[str, Any]] | None = None,
-    paired_estimate: bool = False,
-    cluster_adjusted_estimate: bool = False,
+    estimate: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     return {
         "outcome": outcome,
         "arms": arms,
         "first_period_arms": first_period,
-        "paired_estimate": paired_estimate,
-        "cluster_adjusted_estimate": cluster_adjusted_estimate,
+        "estimate": estimate,
         "rob2": ROB2_ANSWER,
     }
 
@@ -727,7 +728,21 @@ def test_design_rules_turn_reported_arms_into_data_that_counts_no_patient_twice(
                 _arms([("placebo", 12, 60), ("alfadrug", 30, 60)]),
                 first_period=_arms([("placebo", 5, 30), ("alfadrug", 14, 30)]),
             ),
-            _outcome("sae", _arms([("placebo", 2, 60), ("alfadrug", 3, 60)]), paired_estimate=True),
+            _outcome(
+                "sae",
+                _arms([("placebo", 2, 60), ("alfadrug", 3, 60)]),
+                estimate={
+                    "treatment": "alfadrug",
+                    "new_treatment_name": "",
+                    "versus": "placebo",
+                    "versus_new_treatment_name": "",
+                    "measure": "odds_ratio",
+                    "value": 1.5,
+                    "ci_lower": 0.5,
+                    "ci_upper": 4.5,
+                    "standard_error": None,
+                },
+            ),
         ],
     )
     # Mean cluster size 21 and the default ICC 0.05: a design effect of 2.
@@ -766,21 +781,27 @@ def test_design_rules_turn_reported_arms_into_data_that_counts_no_patient_twice(
     assert "design effect 2 (assumed ICC 0.05)" in cluster_provenance.notes["responder"]
     assert new["CLUSTER-1"].design == "cluster"
 
-    # The crossover's sae has only a paired estimate: included, listed, never pooled, and
-    # not an Escalation (NoIssues fails the test on any issue).
-    assert set(new["CROSS-1"].outcomes) == {"responder"}
-    unusable = new["CROSS-1"].reported_without_data["sae"]
-    assert unusable.reason == "unusable-design"
-    assert "paired" in unusable.detail
+    # The crossover's sae has no first-period data but a paired odds ratio (#33): it is
+    # pooled as that estimate, its all-period counts never, and it is not an Escalation
+    # (NoIssues fails the test on any issue).
+    sae = new["CROSS-1"].outcomes["sae"]
+    assert sae == ContrastData(
+        BaselineArm("placebo"),
+        (ArmContrast("alfadrug", math.log(1.5), (math.log(4.5) - math.log(0.5)) / 3.92),),
+    )
+    crossover_provenance = new["CROSS-1"].extraction
+    assert crossover_provenance is not None
+    assert (
+        "Paired estimate used: odds ratio 1.5 (95% CI 0.5 to 4.5)"
+        in (crossover_provenance.notes["sae"])
+    )
     assert state.escalations == ()
 
     out = tmp_path / "site"
     build_site_data(tmp_path / "evidence", out)
     [analysis] = json.loads((out / "snapshot.json").read_text())["livingMetaAnalyses"]
-    sae = next(o for o in analysis["outcomes"] if o["id"] == "sae")
-    assert [(e["study"]["label"], e["reason"]) for e in sae["notPooled"]] == [
-        ("CROSS-1", "unusable-design")
-    ]
+    sae_analysis = next(o for o in analysis["outcomes"] if o["id"] == "sae")
+    assert "CROSS-1" not in [e["study"]["label"] for e in sae_analysis["notPooled"]]
 
 
 def _mean_arm(

@@ -287,7 +287,7 @@ def _finish(
         return set_aside(applied.unusable[outcome_id].rstrip("."), "unusable-design")
     notes.extend(describe(adjustment) for adjustment in applied.adjustments.get(outcome_id, ()))
     return _Loaded(
-        arms=applied.outcomes[outcome_id],
+        arms=applied.arms(outcome_id),
         source=DataSource(data_source.file, data_source.rows, "; ".join(notes) or None),
         rob2=_rob2(chosen[0].head),
     )

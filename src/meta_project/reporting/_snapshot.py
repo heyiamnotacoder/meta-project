@@ -63,6 +63,10 @@ class IncludedStudyJson(TypedDict):
     registryIds: list[str]
 
 
+class ProofOfConceptJson(TypedDict):
+    since: str
+
+
 class LivingMetaAnalysisJson(TypedDict):
     id: str
     title: str
@@ -75,6 +79,7 @@ class LivingMetaAnalysisJson(TypedDict):
     version: NotRequired[VersionJson]
     seed: NotRequired[SeedJson]
     prospero: NotRequired[str]
+    proofOfConcept: NotRequired[ProofOfConceptJson]
 
 
 class Snapshot(TypedDict):
@@ -184,6 +189,8 @@ def _living_meta_analysis(analysis: AnalysedLivingMetaAnalysis) -> LivingMetaAna
     }
     if definition.prospero is not None:
         result["prospero"] = definition.prospero
+    elif definition.proof_of_concept is not None:
+        result["proofOfConcept"] = {"since": definition.proof_of_concept.on.isoformat()}
     if definition.seed is not None and analysis.seed_reproduction is not None:
         result["seed"] = seed_json(definition.seed, analysis.seed_reproduction)
     # Shown once the Living Meta-analysis is searched, or has a ledger to show.

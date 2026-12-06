@@ -459,6 +459,7 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         purpose=cast(Purpose, _one_of(data.get("purpose", "real"), PURPOSES, "purpose")),
         seed=seed,
         prospero=None if prospero is None else str(prospero),
+        proof_of_concept=_sign_off(data.get("proof_of_concept"), "proof_of_concept"),
     )
 
 
@@ -557,7 +558,6 @@ def _parse_search(data: dict[str, Any]) -> SearchStrategy:
 
 
 def _parse_seed(data: dict[str, Any]) -> SeedMetaAnalysis:
-    signed = data.get("data_signed_off")
     return SeedMetaAnalysis(
         citation=str(data["citation"]).strip(),
         doi=str(data["doi"]),
@@ -568,10 +568,17 @@ def _parse_seed(data: dict[str, Any]) -> SeedMetaAnalysis:
             Republish,
             _one_of(data["republish"], REPUBLISH, "seed.republish"),
         ),
-        data_signed_off=None
-        if signed is None
-        else SignOff(by=str(signed["by"]), on=_date(signed["date"], "seed.data_signed_off.date")),
+        data_signed_off=_sign_off(data.get("data_signed_off"), "seed.data_signed_off"),
     )
+
+
+def _sign_off(data: object, field: str) -> SignOff | None:
+    """`{by: <name>, date: YYYY-MM-DD}`, written by the person who did the step."""
+    if data is None:
+        return None
+    if not isinstance(data, dict) or not {"by", "date"} <= data.keys():
+        raise EvidenceError(f"{field} must be {{by: <name>, date: YYYY-MM-DD}}")
+    return SignOff(by=str(data["by"]), on=_date(data["date"], f"{field}.date"))
 
 
 def _date(value: object, field: str) -> date:

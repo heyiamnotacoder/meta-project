@@ -7,9 +7,14 @@ name: Daily update
 # cap or fails opens one ready-for-human issue (ADR-0006). Pushes made with the workflow
 # token don't trigger other workflows, so after a commit this run starts CI on main
 # itself, which rebuilds and deploys the site.
+#
+# The daily run itself now runs on the Maintainer's Claude subscription from a Claude
+# Project's scheduled task (ADR-0020, docs/daily-run.md). This workflow is the API-key
+# fallback, run by hand; to make it the daily run again, add back
+#   schedule:
+#     - cron: "17 5 * * *"
+# and delete the scheduled task, so that only one of them writes each day.
 on:
-  schedule:
-    - cron: "17 5 * * *"
   workflow_dispatch:
 
 # Never two updates at once (ADR-0001): a queued run waits rather than cancelling.

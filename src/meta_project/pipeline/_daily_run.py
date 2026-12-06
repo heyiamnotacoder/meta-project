@@ -2,9 +2,9 @@
 search and screening, then the retraction check, then issues for any new Escalation, then
 the inclusion of every eligible record, published with every other change since the last
 version (a study held, excluded or returned by an Escalation) as one dated version
-(ADR-0011). A failing search
-skips the retraction check until the next run, which catches up: a notice, once
-published, stays linked to its article."""
+(ADR-0011), and, during a Proof of Concept, reports for the Maintainer (ADR-0021).
+A failing search skips the retraction check until the next run, which catches up: a
+notice, once published, stays linked to its article."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -17,6 +17,7 @@ from meta_project.llm import LlmClient
 from meta_project.pipeline._daily_search import daily_search
 from meta_project.pipeline._escalate import check_publication_notices, open_issues, record_decisions
 from meta_project.pipeline._include import include_eligible
+from meta_project.pipeline._proof_of_concept import report_proof_of_concept
 from meta_project.retrieval import Retriever
 
 
@@ -46,6 +47,7 @@ def daily_run(
     notices: search.NoticeSource,
     retriever: Retriever,
 ) -> DailyRun:
+    before = store.load(living_meta_analysis_id)
     resolved = record_decisions(store, living_meta_analysis_id, tracker, today)
     try:
         screened = daily_search(store, living_meta_analysis_id, today, sources, llm)
@@ -61,4 +63,7 @@ def daily_run(
     finally:
         # Outcome definition mismatches and a held update reach the Maintainer today.
         open_issues(store, living_meta_analysis_id, tracker)
+    if before.definition.registration == "proof-of-concept":
+        after = store.load(living_meta_analysis_id)
+        report_proof_of_concept(before, after, version, today, tracker)
     return DailyRun(resolved=resolved, screened=screened, version=version, waiting=waiting)

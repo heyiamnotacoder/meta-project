@@ -152,8 +152,7 @@ def _outcome(
         "outcome": outcome,
         "arms": arms,
         "first_period_arms": None,
-        "paired_estimate": False,
-        "cluster_adjusted_estimate": False,
+        "estimate": None,
         "rob2": ROB2,
         **({"score": score, "score_differs": score_differs} if outcome in CONTINUOUS else {}),
     }

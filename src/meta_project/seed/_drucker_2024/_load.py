@@ -258,7 +258,7 @@ def _load_outcome(
     if kind.note:
         notes.insert(0, kind.note)
     return _Loaded(
-        applied.outcomes[outcome_id], DataSource(SOURCE_FILE, numbers, "; ".join(notes) or None)
+        applied.arms(outcome_id), DataSource(SOURCE_FILE, numbers, "; ".join(notes) or None)
     )
 
 

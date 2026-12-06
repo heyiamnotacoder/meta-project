@@ -30,6 +30,7 @@ from meta_project.benchmark._dummy_studies import (
 from meta_project.benchmark._expectations import (
     AllOf,
     AnalysedWithArms,
+    AnalysedWithEstimate,
     DummyStudyRun,
     EntersOnly,
     ExcludedByRule,
@@ -97,6 +98,7 @@ __all__ = [
     "Agreement",
     "AllOf",
     "AnalysedWithArms",
+    "AnalysedWithEstimate",
     "BackTestResult",
     "BackTestSet",
     "BenchmarkError",

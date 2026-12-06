@@ -141,8 +141,7 @@ def _extraction(
                 "outcome": "responder",
                 "arms": responder,
                 "first_period_arms": None,
-                "paired_estimate": False,
-                "cluster_adjusted_estimate": False,
+                "estimate": None,
             }
         ]
     )
@@ -589,8 +588,7 @@ def test_map_is_offered_only_to_outcomes_the_study_has_no_data_for(world: World)
             "outcome": "sae",
             "arms": _arms((3, 90), (4, 90)),
             "first_period_arms": None,
-            "paired_estimate": False,
-            "cluster_adjusted_estimate": False,
+            "estimate": None,
         }
     ]
     world.llm.extractions = {"pubmed:90000005": extracted}

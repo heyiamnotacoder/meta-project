@@ -15,8 +15,12 @@ A network meta-analysis of many treatments for one condition, kept current by a 
 _Avoid_: meta project (for a single topic), living review, topic
 
 **Live**:
-A Living Meta-analysis is live once it is searched daily. It goes live only after every launch step: the Maintainer has signed off its loaded Seed data, its Seed Reproduction accounts for every published result, its PROSPERO registration is recorded, and it has a Search Strategy (ADR-0016). Being on the site needs only the first two.
+A Living Meta-analysis is live once it is searched daily. It goes live only after every launch step: the Maintainer has signed off its loaded Seed data, its Seed Reproduction accounts for every published result, its PROSPERO registration (or the start of its Proof of Concept) is recorded, and it has a Search Strategy (ADR-0016). Being on the site needs only the first two, and registration.
 _Avoid_: launched, switched on, enabled
+
+**Proof of Concept**:
+A Live Living Meta-analysis that is not yet registered on PROSPERO, run so the Maintainer can check the automation on trials newer than its Seed before registering. Nothing from it is on the site until it is registered; the versions it wrote are then published, marked as a Proof of Concept (ADR-0021).
+_Avoid_: dry run, beta, pilot run
 
 **Outcome**:
 One endpoint inside a Living Meta-analysis, with its own treatment network and pooled estimates. Binary (events per arm, pooled as odds ratios) or continuous (mean, SD and n per arm, pooled as a mean difference, or a standardised mean difference when trials use different scales) (ADR-0014). The daily update extracts both kinds; an SD a trial gives only as a standard error or a 95% CI is derived by the Cochrane Handbook's formulas (ADR-0016). A continuous Outcome is defined as change-from-baseline scores or as follow-up scores (the score at the timepoint); an MD Outcome pools a trial that gives the other type, an SMD Outcome escalates it (ADR-0016).
@@ -68,7 +72,7 @@ An Included Study that reports an Outcome but adds nothing to its pooled estimat
 _Avoid_: excluded (it is still an Included Study), dropped
 
 **Design Rule**:
-A Cochrane Handbook rule that turns a multi-arm, crossover, cluster or split-body trial's reported arms into data that counts no patient twice: arms on one Treatment combined, a crossover trial's first-period data, a cluster trial divided by its design effect, a split-body (within-participant) trial divided by the design effect of a pair, 1 + ICC (ADR-0006).
+A Cochrane Handbook rule that turns a multi-arm, crossover, cluster or split-body trial's reported arms into data that counts no patient twice: arms on one Treatment combined, a crossover trial's paired estimate or else its first-period data, a cluster trial's cluster-adjusted estimate or else its arms divided by its design effect, a split-body (within-participant) trial divided by the design effect of a pair, 1 + ICC (ADR-0006).
 _Avoid_: design adjustment, unit-of-analysis fix
 
 **Unusable Design**:
@@ -105,7 +109,7 @@ _Avoid_: alert, flag, review request
 An update that moves any Treatment-vs-placebo interval across the null, reverses an effect's direction, or changes the top-ranked Treatment. It is a soft Escalation: the update still publishes, marked as pending a human check.
 
 **Spending Cap**:
-The most the pipeline may spend on language models in one calendar month (UTC). A call that could take the month's spend over it is not made, and the run stops and raises an issue for a human. It is not an Escalation: no study is held, and the next month's runs catch up.
+The most the pipeline may spend on language models in one calendar month (UTC). A call that could take the month's spend over it is not made, and the run stops and raises an issue for a human. It is not an Escalation: no study is held, and the next month's runs catch up. On a Claude subscription it counts what the calls would have cost on the API (ADR-0020).
 _Avoid_: budget, quota
 
 ### Validation
