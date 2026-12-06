@@ -34,7 +34,6 @@ from meta_project.evidence import (
     treatments_of,
 )
 from meta_project.evidence import StudyDesign as DesignKind
-from meta_project.extraction import _prompts
 from meta_project.extraction._design_rules import (
     DEFAULT_WITHIN_PARTICIPANT_ICC,
     Adjustment,
@@ -60,25 +59,16 @@ from meta_project.extraction._estimate import (
     UnusableEstimate,
     on_analysis_scale,
 )
+from meta_project.extraction._prompt_set import NEW_TREATMENT, PromptSet
 from meta_project.extraction._score_type import OtherScore, other_score
 from meta_project.extraction._spread import ReportedSpread, SdSource, describe_derived, sd_from
-from meta_project.llm import LlmClient, LlmError, LlmRequest
+from meta_project.extraction.prompt_sets import PROMPT_SETS
+from meta_project.llm import LlmClient, LlmError
 from meta_project.retrieval import SourceText
 
-
-@dataclass(frozen=True)
-class ExtractionVersion:
-    """The model ID plus the prompt-set version that extract arm-level data."""
-
-    prompt_set: str
-    model: str
-
-    @property
-    def label(self) -> str:
-        return f"{self.prompt_set} ({self.model})"
-
-
-EXTRACTION_VERSION = ExtractionVersion(prompt_set=_prompts.PROMPT_SET, model="claude-opus-5-5")
+LIVE_PROMPT_SET = PROMPT_SETS.live
+EXTRACTION_VERSION = LIVE_PROMPT_SET.version
+"""The live set's version: what the daily run's Included Studies name."""
 
 
 @dataclass(frozen=True)
@@ -100,8 +90,12 @@ def extract(
     definition: LivingMetaAnalysisDefinition,
     llm: LlmClient,
     today: date,
+    *,
+    prompt_set: PromptSet = LIVE_PROMPT_SET,
 ) -> Extraction:
-    """Extract `record`'s arm-level data from `source`, then apply the design rules.
+    """Extract `record`'s arm-level data from `source` with `prompt_set` (the live one
+    unless a Tuning Run names another), then apply the design rules. The study's
+    provenance names the set's version.
 
     Binary Outcomes get counts and continuous ones means, SDs and participants per arm; an
     SD the source gives only as a standard error or 95% CI is derived, and said so in the
@@ -114,17 +108,8 @@ def extract(
     Outcome is kept apart, on the Network's own Treatments only. Raises `LlmError` when the
     model declines or gives no usable answer, so nothing is included from it.
     """
-    version = EXTRACTION_VERSION
-    reply = llm.complete_json(
-        LlmRequest(
-            model=version.model,
-            system=_prompts.system(definition),
-            prompt=_prompts.describe(record, source),
-            output_schema=_prompts.schema(definition),
-            effort=_prompts.EFFORT,
-            subject=record.id,
-        )
-    )
+    version = prompt_set.version
+    reply = llm.complete_json(prompt_set.request(record, source, definition))
     data = reply.data
     raw_outcomes = data.get("outcomes")
     if not isinstance(raw_outcomes, list):
@@ -274,7 +259,7 @@ class _TreatmentMap:
         """The Treatment id of one arm, or None when it is outside the network."""
         if treatment in self._ids:
             return str(treatment)
-        if treatment != _prompts.NEW_TREATMENT or not isinstance(new_name, str):
+        if treatment != NEW_TREATMENT or not isinstance(new_name, str):
             return None
         name = " ".join(new_name.split())
         if not name:

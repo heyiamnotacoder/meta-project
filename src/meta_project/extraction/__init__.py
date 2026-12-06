@@ -6,7 +6,8 @@ crossover, cluster; ADR-0006) turns the reported arms into analysable ones, pref
 a crossover trial's paired estimate and a cluster trial's cluster-adjusted one
 (ADR-0022). In the same call it judges each extracted Outcome's risk of bias with RoB 2
 (ADR-0012). Every Included Study it makes records the Pipeline Version (model plus
-prompt set) that extracted it.
+Prompt Set) that extracted it. Prompt Sets are named values in `prompt_sets`, one module
+each, and `extract` takes any of them, the live one by default (ADR-0023).
 """
 
 from meta_project.extraction._design_rules import (
@@ -41,18 +42,27 @@ from meta_project.extraction._estimate import (
 )
 from meta_project.extraction._extract import (
     EXTRACTION_VERSION,
+    LIVE_PROMPT_SET,
     Extraction,
-    ExtractionVersion,
     extract,
 )
-from meta_project.extraction._prompts import NEW_TREATMENT
+from meta_project.extraction._prompt_set import (
+    NEW_TREATMENT,
+    NOT_IN_NETWORK,
+    ExtractionVersion,
+    PromptSet,
+)
 from meta_project.extraction._spread import ReportedSpread, SdSource, describe_derived, sd_from
+from meta_project.extraction.prompt_sets import PROMPT_SETS
 
 __all__ = [
     "DEFAULT_ICC",
     "ESTIMATE_MEASURES",
     "EXTRACTION_VERSION",
+    "LIVE_PROMPT_SET",
     "NEW_TREATMENT",
+    "NOT_IN_NETWORK",
+    "PROMPT_SETS",
     "Adjustment",
     "AppliedDesign",
     "ArmsOutsideNetwork",
@@ -68,6 +78,7 @@ __all__ = [
     "ExtractionVersion",
     "FirstPeriodData",
     "ParallelDesign",
+    "PromptSet",
     "ReportedArm",
     "ReportedContrast",
     "ReportedEstimate",

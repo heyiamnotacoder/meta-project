@@ -12,7 +12,7 @@ from typing import Any
 
 import jsonschema
 
-from meta_project import pipeline, screening
+from meta_project import extraction, pipeline, screening
 from meta_project.benchmark import (
     DECISION_RULES,
     DUMMY_STUDIES,
@@ -33,7 +33,7 @@ from meta_project.llm import LlmRefusalError, LlmReply, LlmRequest
 
 REPO = Path(__file__).resolve().parent.parent
 VERSION = screening.SCREENING_VERSION
-NOT_IN_NETWORK = "not_in_network"  # the extraction prompt's answer for such an arm
+NOT_IN_NETWORK = extraction.NOT_IN_NETWORK
 
 
 @dataclass

@@ -1,7 +1,6 @@
 """Two-stage screening of search records into Screening Ledger entries."""
 
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
 from datetime import date
 from typing import Any, cast
 
@@ -19,33 +18,15 @@ from meta_project.evidence import (
     TriageJudgement,
 )
 from meta_project.llm import LlmClient, LlmError, LlmRequest
-from meta_project.screening import _prompts
+from meta_project.screening._prompt_set import PromptSet
+from meta_project.screening.prompt_sets import PROMPT_SETS
 from meta_project.search import Record
-
-
-@dataclass(frozen=True)
-class ScreeningVersion:
-    """The model IDs plus the prompt-set version that make screening decisions: the screening
-    part of the Pipeline Version (`pipeline.SCREENING_VERSION` is the whole of it)."""
-
-    prompt_set: str
-    triage_model: str
-    eligibility_model: str
-
-    @property
-    def label(self) -> str:
-        return (
-            f"{self.prompt_set} (triage {self.triage_model}, eligibility {self.eligibility_model})"
-        )
-
 
 PREPRINT_REASON = "A preprint. Preprints are never evidence, so no model judged it."
 
-SCREENING_VERSION = ScreeningVersion(
-    prompt_set=_prompts.PROMPT_SET,
-    triage_model="claude-haiku-5-5",
-    eligibility_model="claude-opus-5-5",
-)
+LIVE_PROMPT_SET = PROMPT_SETS.live
+SCREENING_VERSION = LIVE_PROMPT_SET.version
+"""The live set's version: what the daily run's ledger entries name."""
 
 
 def screen(
@@ -54,23 +35,33 @@ def screen(
     llm: LlmClient,
     today: date,
     search_window: DateRange,
+    *,
+    prompt_set: PromptSet = LIVE_PROMPT_SET,
 ) -> tuple[LedgerEntry, ...]:
-    """Screen each record found by the search over `search_window`: triage first, then
-    eligibility for every record triage passes. Preprints are rejected by rule before
-    either, since they are never evidence (ADR-0007).
+    """Screen each record found by the search over `search_window` with `prompt_set` (the
+    live one unless a Tuning Run names another): triage first, then eligibility for every
+    record triage passes. Preprints are rejected by rule before either, since they are
+    never evidence (ADR-0007). Each entry names the set's version.
 
     A model that declines or gives no usable answer never excludes a record: at triage the
     record goes on to eligibility, and at eligibility it is held for a human ("uncertain").
     Failures to reach the API at all are not caught; the run stops and nothing is recorded
     for these records.
     """
-    return tuple(_screen_one(r, eligibility_rule, llm, today, search_window) for r in records)
+    return tuple(
+        _screen_one(r, eligibility_rule, llm, today, search_window, prompt_set) for r in records
+    )
 
 
 def _screen_one(
-    record: Record, rule: str, llm: LlmClient, today: date, search_window: DateRange
+    record: Record,
+    rule: str,
+    llm: LlmClient,
+    today: date,
+    search_window: DateRange,
+    prompt_set: PromptSet,
 ) -> LedgerEntry:
-    version = SCREENING_VERSION
+    version = prompt_set.version
     screened = ScreenedRecord(
         id=record.id,
         source=record.source,
@@ -91,9 +82,9 @@ def _screen_one(
             eligibility=None,
             rule_exclusion=RuleExclusion("preprint", PREPRINT_REASON),
         )
-    triage = _triage(record, rule, llm, version.triage_model)
+    triage = _triage(prompt_set.triage_request(record, rule), record, llm)
     eligibility = (
-        _eligibility(record, rule, llm, version.eligibility_model)
+        _eligibility(prompt_set.eligibility_request(record, rule), record, llm)
         if triage.decision == "pass"
         else None
     )
@@ -107,15 +98,8 @@ def _screen_one(
     )
 
 
-def _triage(record: Record, rule: str, llm: LlmClient, model: str) -> TriageJudgement:
-    request = LlmRequest(
-        model=model,
-        system=_prompts.TRIAGE_SYSTEM.format(rule=rule),
-        prompt=_prompts.describe(record),
-        output_schema=_prompts.TRIAGE_SCHEMA,
-        effort=_prompts.TRIAGE_EFFORT,
-        subject=record.id,
-    )
+def _triage(request: LlmRequest, record: Record, llm: LlmClient) -> TriageJudgement:
+    model = request.model
     try:
         reply = llm.complete_json(request)
         decision = _field(reply.data, "decision", TRIAGE_DECISIONS, record)
@@ -128,15 +112,8 @@ def _triage(record: Record, rule: str, llm: LlmClient, model: str) -> TriageJudg
     )
 
 
-def _eligibility(record: Record, rule: str, llm: LlmClient, model: str) -> EligibilityJudgement:
-    request = LlmRequest(
-        model=model,
-        system=_prompts.ELIGIBILITY_SYSTEM.format(rule=rule),
-        prompt=_prompts.describe(record),
-        output_schema=_prompts.ELIGIBILITY_SCHEMA,
-        effort=_prompts.ELIGIBILITY_EFFORT,
-        subject=record.id,
-    )
+def _eligibility(request: LlmRequest, record: Record, llm: LlmClient) -> EligibilityJudgement:
+    model = request.model
     try:
         reply = llm.complete_json(request)
         decision = cast(

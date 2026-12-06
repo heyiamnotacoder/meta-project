@@ -1,13 +1,14 @@
-"""The screening prompts. Changing any text here, a schema or an effort level is a new
-prompt set: bump `PROMPT_SET` so every ledger entry still names what produced it."""
+"""screening-2: the screening Prompt Set the pipeline has run since #13.
+
+Released and locked (ADR-0023): nothing here may change, since ledger entries name it. A
+new set is a new file in this package."""
 
 from typing import Any
 
 from meta_project.evidence import ELIGIBILITY_DECISIONS, EXCLUSION_CATEGORIES, TRIAGE_DECISIONS
 from meta_project.llm import Effort
+from meta_project.screening._prompt_set import PromptSet
 from meta_project.search import Record
-
-PROMPT_SET = "screening-2"
 
 TRIAGE_EFFORT: Effort = "medium"
 ELIGIBILITY_EFFORT: Effort = "high"
@@ -84,3 +85,17 @@ def describe(record: Record) -> str:
     if record.registry_ids:
         lines.append(f"Trial registry IDs: {', '.join(record.registry_ids)}")
     return "\n\n".join(lines)
+
+
+PROMPT_SET = PromptSet(
+    id="screening-2",
+    triage_model="claude-haiku-5-5",
+    triage_effort=TRIAGE_EFFORT,
+    triage_system=TRIAGE_SYSTEM,
+    triage_schema=TRIAGE_SCHEMA,
+    eligibility_model="claude-opus-5-5",
+    eligibility_effort=ELIGIBILITY_EFFORT,
+    eligibility_system=ELIGIBILITY_SYSTEM,
+    eligibility_schema=ELIGIBILITY_SCHEMA,
+    describe=describe,
+)
