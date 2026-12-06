@@ -1,0 +1,7 @@
+id: smitt-1993
+label: Smitt 1993
+design: parallel
+outcomes: {}
+not_extractable:
+  patient-symptoms-continuous: 'Numbers could not be read: row 283: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'

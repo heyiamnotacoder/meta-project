@@ -1,0 +1,6 @@
+id: smith-2005
+label: Smith 2005
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 88: not a number: ''not stated''.'

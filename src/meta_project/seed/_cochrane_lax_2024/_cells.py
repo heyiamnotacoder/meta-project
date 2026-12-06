@@ -9,7 +9,7 @@ from meta_project.seed._workbook import Cell
 
 
 class Unusable(ValueError):
-    """A cell the Seed's analysis could not have used as a count. The message says why."""
+    """A cell the Seed's analysis could not have used. The message says why."""
 
 
 @dataclass(frozen=True)
@@ -21,6 +21,7 @@ class Count:
 
 _COUNT_AND_PERCENT = re.compile(r"(\d+)\s*\(\s*[\d.]+\s*%\s*\)")
 _PERCENT_ONLY = re.compile(r"([\d.]+)\s*(?:\(\s*%\s*\)|%)")
+_MEASUREMENT = re.compile(r"(-?\d+(?:\.\d+)?)\s*(?:\(\s*%\s*\)|%)?")
 
 
 def count(cell: Cell, denominator: int | None = None) -> Count:
@@ -50,6 +51,17 @@ def count(cell: Cell, denominator: int | None = None) -> Count:
         return count(float(text))
     except ValueError:
         raise Unusable(f"not a count: {text!r}") from None
+
+
+def measurement(cell: Cell) -> float:
+    """A mean, SD or bound of a continuous score: a finite number, or text such as "-27.7"
+    or "-27.7 (%)" (a percentage change, whose unit the row's statistic names)."""
+    if isinstance(cell, int | float) and not isinstance(cell, bool):
+        if math.isfinite(cell):
+            return float(cell)
+    elif cell is not None and (match := _MEASUREMENT.fullmatch(str(cell).strip())):
+        return float(match.group(1))
+    raise Unusable(f"not a number: {cell!r}")
 
 
 def round_half_up(value: float) -> int:

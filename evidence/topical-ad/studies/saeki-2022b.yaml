@@ -16,6 +16,24 @@ outcomes:
   - treatment: placebo
     events: 24
     total: 182
+  clinician-signs-continuous:
+  - treatment: difamilast-1pct
+    mean: 5.09
+    sd: 5.411321465224553
+    total: 166
+  - treatment: placebo
+    mean: 10.1135
+    sd: 5.88631306506883
+    total: 134
+  patient-symptoms-continuous:
+  - treatment: difamilast-1pct
+    mean: 8.87
+    sd: 5.736652191855137
+    total: 166
+  - treatment: placebo
+    mean: 12.799999999999999
+    sd: 5.41290478906514
+    total: 134
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -27,6 +45,25 @@ sources:
       outcome/20230724_Clinician_signs_bin.xlsx
     rows:
     - 222
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 278
+    - 280
+    note: 'SD derived from the standard error for difamilast 1% (row 278), placebo/vehicle (row 278) (Cochrane
+      Handbook 6.5.2.2); row 278: mean percentage change turned into end-of-treatment scores (correlation
+      0.5); SD derived from the standard error for difamilast 1% (row 279), placebo/vehicle (row 279)
+      (Cochrane Handbook 6.5.2.2); row 279: mean change turned into end-of-treatment scores (correlation
+      0.5); row 279 not used: the same arms again'
+  patient-symptoms-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_cont.xlsx
+    rows:
+    - 270
+    - 271
+    note: 'SD derived from the standard error for difamilast 1% (row 270), placebo/vehicle (row 270) (Cochrane
+      Handbook 6.5.2.2); row 270: mean difference turned into end-of-treatment scores (correlation 0.5)'
 rob2:
   iga-success:
     overall: high
@@ -38,6 +75,24 @@ rob2:
       measurement_of_the_outcome: low
       selection_of_the_reported_result: some-concerns
   clinician-signs-binary:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-continuous:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-continuous:
     overall: high
     overall_derived: true
     domains:

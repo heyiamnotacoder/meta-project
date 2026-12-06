@@ -6,3 +6,5 @@ not_extractable:
   iga-success: 'Numbers could not be read: ''pimecrolimus 1% (row 449)'' left out: a percentage without
     a denominator: ''19 (%)''; ''placebo/vehicle (row 449)'' left out: a percentage without a denominator:
     ''8 (%)''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 505: not a number: ''Not stated''.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 478: not a number: ''not stated''.'

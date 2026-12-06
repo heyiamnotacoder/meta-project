@@ -16,6 +16,24 @@ outcomes:
   - treatment: tcs-moderate
     events: 0
     total: 30
+  clinician-signs-continuous:
+  - treatment: tcs-potent
+    mean: 1.1
+    sd: 1.3
+    total: 30
+  - treatment: tcs-moderate
+    mean: 2.4
+    sd: 1.2
+    total: 30
+  patient-symptoms-continuous:
+  - treatment: tcs-potent
+    mean: 0.35
+    sd: 0.47
+    total: 30
+  - treatment: tcs-moderate
+    mean: 0.8
+    sd: 0.47
+    total: 30
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -28,6 +46,16 @@ sources:
       outcome/20230724_Local AE.xlsx
     rows:
     - 73
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 80
+  patient-symptoms-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_cont.xlsx
+    rows:
+    - 76
 rob2:
   iga-success:
     overall: high
@@ -39,6 +67,24 @@ rob2:
       measurement_of_the_outcome: low
       selection_of_the_reported_result: some-concerns
   skin-thinning:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-continuous:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-continuous:
     overall: high
     overall_derived: true
     domains:

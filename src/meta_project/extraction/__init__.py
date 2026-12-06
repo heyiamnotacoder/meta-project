@@ -34,6 +34,7 @@ from meta_project.extraction._extract import (
     extract,
 )
 from meta_project.extraction._prompts import NEW_TREATMENT
+from meta_project.extraction._spread import ReportedSpread, SdSource, describe_derived, sd_from
 
 __all__ = [
     "DEFAULT_ICC",
@@ -53,9 +54,13 @@ __all__ = [
     "ReportedArm",
     "ReportedMeanArm",
     "ReportedOutcome",
+    "ReportedSpread",
+    "SdSource",
     "StudyDesign",
     "WithinParticipantDesign",
     "apply_design_rules",
     "describe",
+    "describe_derived",
     "extract",
+    "sd_from",
 ]

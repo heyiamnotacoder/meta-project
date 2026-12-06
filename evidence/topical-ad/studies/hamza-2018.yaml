@@ -22,6 +22,11 @@ outcomes:
   - treatment: ds107-5pct
     events: 4
     total: 111
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 406: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 392: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

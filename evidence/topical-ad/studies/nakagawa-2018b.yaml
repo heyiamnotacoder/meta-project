@@ -1,0 +1,7 @@
+id: nakagawa-2018b
+label: Nakagawa 2018b
+design: parallel
+outcomes: {}
+not_extractable:
+  patient-symptoms-continuous: 'Numbers could not be read: row 518: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'

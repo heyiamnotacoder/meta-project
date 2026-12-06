@@ -20,6 +20,7 @@ not_extractable:
   patient-symptoms-binary: 'Numbers could not be read: ''TCS potent (row 193)'' left out: a percentage
     without a denominator: ''92.3 (%)''; ''TCS mild (row 193)'' left out: a percentage without a denominator:
     ''80 (%)''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 237: not a number: None.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

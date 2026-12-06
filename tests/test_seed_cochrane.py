@@ -12,6 +12,7 @@ import pytest
 
 from meta_project.evidence import (
     ArmCount,
+    ArmMean,
     ContrastData,
     EvidenceError,
     EvidenceStore,
@@ -132,7 +133,7 @@ def test_every_loaded_arm_is_a_treatment_of_the_definition() -> None:
     for s in seed().studies:
         for outcome_arms in s.outcomes.values():
             assert not isinstance(outcome_arms, ContrastData)
-            assert all(isinstance(a, ArmCount) and a.treatment in treatments for a in outcome_arms)
+            assert all(a.treatment in treatments for a in outcome_arms)
 
 
 def test_seed_load_writes_every_study_and_refuses_to_leave_stale_files(tmp_path: Path) -> None:
@@ -175,3 +176,19 @@ def _studies(folder: str, names: list[str]) -> list[str]:
 
 def _id(study: IncludedStudy) -> str:
     return study.id
+
+
+def test_continuous_outcomes_load_end_of_treatment_scores_as_the_seed_counted_them() -> None:
+    """Saeki 2019 reports POEM change from baseline (SE) with baseline means and SDs: its
+    arms become end-of-treatment scores. The Seed's Summary of findings counts it among
+    difamilast's trials against placebo, with the participants analysed (46 + 47 + 53)."""
+    data = study("Saeki 2019").outcomes["patient-symptoms-continuous"]
+    assert not isinstance(data, ContrastData)
+    assert all(isinstance(a, ArmMean) for a in data)
+    by_treatment = {a.treatment: a for a in data if isinstance(a, ArmMean)}
+    assert {t: a.total for t, a in by_treatment.items()} == {
+        "placebo": 46,
+        "difamilast-0-3pct": 47,
+        "difamilast-1pct": 53,
+    }
+    assert by_treatment["placebo"].mean == pytest.approx(11.8 - 0.83)

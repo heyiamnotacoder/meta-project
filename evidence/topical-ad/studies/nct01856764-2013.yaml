@@ -1,0 +1,9 @@
+id: nct01856764-2013
+label: NCT01856764 2013
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 204: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 202: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'

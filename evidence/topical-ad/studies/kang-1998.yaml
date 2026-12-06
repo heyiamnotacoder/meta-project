@@ -11,3 +11,5 @@ not_extractable:
     a count: ''see narrative''; ''tacrolimus 0.1% (row 362)'' left out: not a count: ''see narrative'';
     ''tacrolimus 0.03% (row 363)'' left out: not a count: ''see narrative''; ''placebo/vehicle (row 364)''
     left out: not a count: ''see narrative''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 333: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'

@@ -1,0 +1,31 @@
+id: lee-2014
+label: Lee 2014
+design: parallel
+outcomes:
+  clinician-signs-continuous:
+  - treatment: pimecrolimus-1pct
+    mean: 6.3
+    sd: 4.904531623473096
+    total: 27
+  - treatment: tcs-mild
+    mean: 3.0
+    sd: 2.518543266107806
+    total: 27
+sources:
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 176
+    note: SD derived from the 95% CI of the mean for pimecrolimus 1% (row 176), TCS mild (row 176) (Cochrane
+      Handbook 6.5.2.2)
+rob2:
+  clinician-signs-continuous:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

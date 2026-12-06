@@ -12,6 +12,32 @@ outcomes:
   - treatment: difamilast-1pct
     events: 34
     total: 67
+  clinician-signs-continuous:
+  - treatment: placebo
+    mean: 7.6
+    sd: 6.590542892079318
+    total: 46
+  - treatment: difamilast-0-3pct
+    mean: 7.4
+    sd: 6.464191668403146
+    total: 47
+  - treatment: difamilast-1pct
+    mean: 5.65
+    sd: 6.895484491429823
+    total: 53
+  patient-symptoms-continuous:
+  - treatment: placebo
+    mean: 10.97
+    sd: 5.004625947528804
+    total: 46
+  - treatment: difamilast-0-3pct
+    mean: 11.98
+    sd: 4.76579701695479
+    total: 47
+  - treatment: difamilast-1pct
+    mean: 10.5
+    sd: 5.893773089081426
+    total: 53
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -20,6 +46,32 @@ sources:
     - 230
     - 231
     - 232
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 266
+    - 267
+    - 268
+    - 269
+    - 270
+    - 271
+    note: 'SD derived from the standard error for placebo/vehicle (row 266), difamilast 0.3% (row 267),
+      difamilast 1% (row 268) (Cochrane Handbook 6.5.2.2); row 266: mean change turned into end-of-treatment
+      scores (correlation 0.5)'
+  patient-symptoms-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_cont.xlsx
+    rows:
+    - 258
+    - 259
+    - 260
+    - 261
+    - 262
+    - 263
+    note: 'SD derived from the standard error for placebo/vehicle (row 258), difamilast 0.3% (row 259),
+      difamilast 1% (row 260) (Cochrane Handbook 6.5.2.2); row 258: mean change turned into end-of-treatment
+      scores (correlation 0.5)'
 rob2:
   iga-success:
     overall: high
@@ -27,6 +79,24 @@ rob2:
     domains:
       randomisation: low
       deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  clinician-signs-continuous:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  patient-symptoms-continuous:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: high
       missing_outcome_data: high
       measurement_of_the_outcome: low
       selection_of_the_reported_result: low

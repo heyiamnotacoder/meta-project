@@ -26,6 +26,8 @@ outcomes:
 not_extractable:
   application-site-reactions: 'Numbers could not be read: ''TCS moderate (row 40)'' left out: not a count:
     ''not reported''; ''TCS mild (row 40)'' left out: not a count: ''not reported''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 46: no SD (dispersion ''not reported''):
+    no SD, standard error or 95% CI of the mean.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

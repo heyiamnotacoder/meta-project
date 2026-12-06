@@ -30,6 +30,15 @@ outcomes:
   - treatment: placebo
     events: 0
     total: 73
+  clinician-signs-continuous:
+  - treatment: tcs-moderate
+    mean: 2.67
+    sd: 3.08
+    total: 93
+  - treatment: placebo
+    mean: 6.69
+    sd: 3.55
+    total: 54
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -52,6 +61,11 @@ sources:
       outcome/20230724_Withdrawals.xlsx
     rows:
     - 67
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 84
 rob2:
   iga-success:
     overall: high
@@ -83,5 +97,13 @@ rob2:
       randomisation: some-concerns
       deviations_from_intended_interventions: low
       missing_outcome_data: low
+      measurement_of_the_outcome: some-concerns
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-continuous:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
       measurement_of_the_outcome: some-concerns
       selection_of_the_reported_result: some-concerns

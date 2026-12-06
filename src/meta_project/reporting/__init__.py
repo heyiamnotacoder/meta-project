@@ -22,6 +22,7 @@ from meta_project.reporting._review import (
     UpdateReview,
     review_update,
 )
+from meta_project.reporting._scale import shown
 from meta_project.reporting._snapshot import (
     AnalysedLivingMetaAnalysis,
     Snapshot,
@@ -69,6 +70,7 @@ __all__ = [
     "difference",
     "numbers_in",
     "review_update",
+    "shown",
     "update_note_facts",
     "write_snapshot",
     "write_update_note",

@@ -1,0 +1,7 @@
+id: torok-2003
+label: Torok 2003
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 516: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'

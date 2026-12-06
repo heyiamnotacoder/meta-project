@@ -13,10 +13,11 @@ from meta_project.evidence import (
     OutcomeKind,
     ScreenedRecord,
 )
+from meta_project.extraction._score_type import SCORES
 from meta_project.llm import Effort
 from meta_project.retrieval import SourceText
 
-PROMPT_SET = "extraction-7"
+PROMPT_SET = "extraction-8"
 EFFORT: Effort = "high"
 NOT_IN_NETWORK = "not_in_network"
 NEW_TREATMENT = "new_treatment"
@@ -50,11 +51,14 @@ interval of the arm's mean (ci_lower and ci_upper). Copy the measure the source 
 exactly as given, and set the other measures to null; never compute one from another. \
 A spread of the difference between arms is not a spread of an arm. A median, a range \
 or an interquartile range is not a mean or a spread.
-- A continuous Outcome is either the score at the timepoint or the change from baseline \
-to it, as its definition says, on the scale it names (MD) or on any scale that measures it (SMD). \
-When the source gives only the other one of these, a scale other than the one an MD \
-Outcome names, or a scale on which a higher score means the opposite of what it means \
-for the Outcome, its numbers are a mismatch (see outcome_mismatches below).
+- A continuous Outcome is either the score at the timepoint (follow_up) or the change \
+from baseline to it (change_from_baseline), as its definition says, on the scale it \
+names (MD) or on any scale that measures it (SMD). Give the score its definition says \
+when the source gives it. When the source gives only the other one, report that in \
+outcomes all the same: score is always the one the numbers are, and score_differs is \
+true when the definition says the other one. A scale other than the one an MD Outcome \
+names, or a scale on which a higher score means the opposite of what it means for the \
+Outcome, makes its numbers a mismatch (see outcome_mismatches below).
 - An Outcome the source reports without those numbers (for example only a p-value, a \
 total across arms, or "no difference") goes in reported_without_numbers, with one \
 sentence saying what the source gives instead. Leave out Outcomes the source doesn't \
@@ -154,6 +158,7 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
                     "paired_estimate": {"type": "boolean"},
                     "cluster_adjusted_estimate": {"type": "boolean"},
                     "rob2": _ROB2,
+                    **(_SCORE if kind == "continuous" else {}),
                 },
                 "required": [
                     "outcome",
@@ -162,6 +167,7 @@ def schema(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
                     "paired_estimate",
                     "cluster_adjusted_estimate",
                     "rob2",
+                    *(_SCORE_FIELDS if kind == "continuous" else ()),
                 ],
                 "additionalProperties": False,
             }
@@ -266,6 +272,12 @@ def _one_per_kind(schemas: dict[OutcomeKind, dict[str, Any]]) -> dict[str, Any]:
     return {"anyOf": list(schemas.values())}
 
 
+_SCORE = {
+    "score": {"type": "string", "enum": list(SCORES)},
+    "score_differs": {"type": "boolean"},
+}
+"""What a continuous Outcome's numbers are, and whether its definition asks for the other."""
+_SCORE_FIELDS = tuple(_SCORE)
 _NUMBER_OR_NULL = {"anyOf": [{"type": "number"}, {"type": "null"}]}
 _LEVEL = {"type": "string", "enum": list(ROB2_LEVELS)}
 _DOMAIN = {

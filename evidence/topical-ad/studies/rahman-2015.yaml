@@ -9,14 +9,37 @@ outcomes:
   - treatment: tcs-mild
     events: 1
     total: 30
+  clinician-signs-continuous:
+  - treatment: tacrolimus-0-03pct
+    mean: 4.86
+    sd: 1.01
+    total: 30
+  - treatment: tcs-mild
+    mean: 7.97
+    sd: 1.8
+    total: 30
 sources:
   application-site-reactions:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Local AE.xlsx
     rows:
     - 502
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 480
 rob2:
   application-site-reactions:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: high
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-continuous:
     overall: high
     overall_derived: true
     domains:
