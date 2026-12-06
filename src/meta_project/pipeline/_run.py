@@ -8,11 +8,12 @@ from datetime import date
 from meta_project import search
 from meta_project.evidence import EvidenceStore
 from meta_project.issues import Issue, IssueRef, IssueTracker
-from meta_project.llm import LlmClient, SpendingCapReached
+from meta_project.llm import LlmCallsExhausted, LlmClient, SpendingCapReached, UsageLimitReached
 from meta_project.pipeline._daily_run import daily_run
 from meta_project.retrieval import Retriever
 
 FAILURE_TITLE = "Daily run failed"
+USAGE_LIMIT_TITLE = "Claude usage limit reached"
 
 
 @dataclass(frozen=True)
@@ -27,8 +28,8 @@ class RunReport:
     failures: Mapping[str, str]
     """The traceback of each Living Meta-analysis that failed."""
     issues: tuple[IssueRef, ...]
-    """What was raised for a human: the failures, then the cap stop. Empty if the run
-    finished."""
+    """What was raised for a human: the failures, then the stop (the spending cap or the
+    subscription's usage limit). Empty if the run finished."""
     not_live: Mapping[str, tuple[str, ...]]
     """Each Living Meta-analysis not searched because it is not live yet, with what still
     stands before its first daily run (ADR-0016)."""
@@ -50,9 +51,10 @@ def run_daily_update(
     new dated version (`daily_run`, ADR-0011). One that is not live yet is not touched
     (ADR-0016).
 
-    Any failure stops only that Living Meta-analysis, and the run goes on. Reaching the
-    spending cap stops the whole run. Each kind of problem raises one issue: one listing
-    every failure, and one for the cap. What a Living Meta-analysis screened before it
+    Any failure stops only that Living Meta-analysis, and the run goes on. Running out of
+    model calls (the spending cap, or the Claude subscription's usage limit, ADR-0020)
+    stops the whole run. Each kind of problem raises one issue: one listing every failure,
+    and one for the stop. What a Living Meta-analysis screened before it
     stopped is already in its ledger, and an update is written only once complete, so the
     next run picks up the missed days and waiting records on its own (ADR-0005, 0006, 0011).
     """
@@ -61,7 +63,7 @@ def run_daily_update(
     waiting: dict[str, str] = {}
     failures: dict[str, str] = {}
     not_live: dict[str, tuple[str, ...]] = {}
-    cap_stop: SpendingCapReached | None = None
+    stop: LlmCallsExhausted | None = None
     for living_meta_analysis_id in store.living_meta_analysis_ids():
         try:
             blockers = store.load(living_meta_analysis_id).go_live_blockers
@@ -75,17 +77,35 @@ def run_daily_update(
             if run.version is not None:
                 published[living_meta_analysis_id] = run.version
             waiting.update(run.waiting)
-        except SpendingCapReached as stop:
-            cap_stop = stop
+        except LlmCallsExhausted as exhausted:
+            stop = exhausted
             break
         except Exception as error:
             failures[living_meta_analysis_id] = "".join(traceback.format_exception(error))
     raised = []
     if failures:
         raised.append(issues.open(_failure_issue(today, failures, run_url)))
-    if cap_stop is not None:
-        raised.append(issues.open(_cap_issue(cap_stop, run_url)))
+    if stop is not None:
+        raised.append(issues.open(_stop_issue(stop, run_url)))
     return RunReport(screened, published, waiting, failures, tuple(raised), not_live)
+
+
+def _stop_issue(stop: LlmCallsExhausted, run_url: str | None) -> Issue:
+    if isinstance(stop, SpendingCapReached):
+        return _cap_issue(stop, run_url)
+    if isinstance(stop, UsageLimitReached):
+        return _usage_limit_issue(stop, run_url)
+    raise TypeError(f"no issue for {type(stop).__name__}") from stop
+
+
+def _usage_limit_issue(stop: UsageLimitReached, run_url: str | None) -> Issue:
+    body = (
+        "The daily run stopped because the Claude subscription it runs on has used up its "
+        f"usage limit (ADR-0020). Claude Code said:\n\n> {stop}\n\n"
+        "The limit resets on its own, and the next run catches up on what this one missed. "
+        "Your own Claude use counts against the same limit."
+    )
+    return Issue(USAGE_LIMIT_TITLE, _with_run(body, run_url))
 
 
 def _cap_issue(stop: SpendingCapReached, run_url: str | None) -> Issue:
