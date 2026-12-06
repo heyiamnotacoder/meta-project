@@ -35,6 +35,8 @@ eligibility_rule: >
   crossover or re-randomised trials. Excluded: trials in children only, phototherapy,
   topical treatments, preprints.
 reference_treatment: placebo
+# Daily runs before PROSPERO registration, kept off the site (ADR-0021); chosen 2026-12-06.
+proof_of_concept: {by: Dhruvik, date: 2026-12-06}
 search:
   seed_last_search: 2023-11-03  # the Seed's last search: the first window starts here
   queries:
