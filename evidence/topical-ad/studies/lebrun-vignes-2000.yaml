@@ -9,7 +9,7 @@ outcomes:
     total: 14
   - treatment: tcs-potent
     mean: 3.1900000000000004
-    sd: 4.28790419030455
+    sd: 4.287904190304551
     total: 13
 sources:
   clinician-signs-continuous:
@@ -18,7 +18,8 @@ sources:
     rows:
     - 172
     - 173
-    note: 'row 172: mean change turned into end-of-treatment scores (correlation 0.5)'
+    note: 'SD derived from the 95% CI of the mean for TCS mild (row 172), TCS potent (row 172) (Cochrane
+      Handbook 6.5.2.2); row 172: mean change turned into end-of-treatment scores (correlation 0.5)'
 rob2:
   clinician-signs-continuous:
     overall: high

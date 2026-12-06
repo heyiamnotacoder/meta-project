@@ -23,8 +23,9 @@ outcomes:
     events: 20
     total: 32
 not_extractable:
-  clinician-signs-continuous: 'Numbers could not be read: row 394: not a number: None; row 395: not a
-    number: None.'
+  clinician-signs-continuous: 'Numbers could not be read: row 394: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score; row 395: a change from baseline, with no baseline to turn
+    it into an end-of-treatment score.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

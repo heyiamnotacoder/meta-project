@@ -29,6 +29,8 @@ sources:
       outcome/20230724_Clinician_signs_cont.xlsx
     rows:
     - 6
+    note: SD derived from the standard error for pimecrolimus 1% (row 6), placebo/vehicle (row 6) (Cochrane
+      Handbook 6.5.2.2)
 rob2:
   iga-success:
     overall: high

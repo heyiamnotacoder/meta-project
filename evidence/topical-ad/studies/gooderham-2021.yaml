@@ -91,8 +91,9 @@ sources:
     - 391
     - 392
     - 393
-    note: 'row 388: mean change turned into end-of-treatment scores (correlation 0.5); left out, not Treatments
-      of the network: roflumilast 0.05% (row 390)'
+    note: 'SD derived from the standard error for placebo/vehicle (row 388), roflumilast 0.15% (row 389),
+      roflumilast 0.05% (row 390) (Cochrane Handbook 6.5.2.2); row 388: mean change turned into end-of-treatment
+      scores (correlation 0.5); left out, not Treatments of the network: roflumilast 0.05% (row 390)'
   patient-symptoms-continuous:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Patient_symptoms_cont.xlsx
@@ -103,8 +104,9 @@ sources:
     - 380
     - 381
     - 382
-    note: 'row 377: mean change turned into end-of-treatment scores (correlation 0.5); left out, not Treatments
-      of the network: roflumilast 0.05% (row 379)'
+    note: 'SD derived from the standard error for placebo/vehicle (row 377), roflumilast 0.15% (row 378),
+      roflumilast 0.05% (row 379) (Cochrane Handbook 6.5.2.2); row 377: mean change turned into end-of-treatment
+      scores (correlation 0.5); left out, not Treatments of the network: roflumilast 0.05% (row 379)'
 rob2:
   iga-success:
     overall: some-concerns

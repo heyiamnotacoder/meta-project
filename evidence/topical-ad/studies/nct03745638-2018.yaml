@@ -25,12 +25,12 @@ outcomes:
     total: 78
   clinician-signs-continuous:
   - treatment: ruxolitinib-1-5pct
-    mean: 1.8138399999999995
+    mean: 1.81384
     sd: 2.9961974553089794
     total: 232
   - treatment: placebo
     mean: 4.59688
-    sd: 2.7665297609821584
+    sd: 2.766529760982159
     total: 101
   patient-symptoms-continuous:
   - treatment: ruxolitinib-1-5pct
@@ -82,8 +82,10 @@ sources:
     - 565
     - 566
     - 567
-    note: 'row 559: mean percentage change turned into end-of-treatment scores (correlation 0.5); left
-      out, not Treatments of the network: ruxolitinib 0.75% (row 561)'
+    note: 'SD derived from the standard error for ruxolitinib 1.5% (row 559), placebo/vehicle (row 560),
+      ruxolitinib 0.75% (row 561) (Cochrane Handbook 6.5.2.2); row 559: mean percentage change turned
+      into end-of-treatment scores (correlation 0.5); left out, not Treatments of the network: ruxolitinib
+      0.75% (row 561)'
   patient-symptoms-continuous:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Patient_symptoms_cont.xlsx
@@ -94,8 +96,9 @@ sources:
     - 527
     - 528
     - 529
-    note: 'row 524: mean change turned into end-of-treatment scores (correlation 0.5); left out, not Treatments
-      of the network: ruxolitinib 0.75% (row 526)'
+    note: 'SD derived from the standard error for ruxolitinib 1.5% (row 524), placebo/vehicle (row 525),
+      ruxolitinib 0.75% (row 526) (Cochrane Handbook 6.5.2.2); row 524: mean change turned into end-of-treatment
+      scores (correlation 0.5); left out, not Treatments of the network: ruxolitinib 0.75% (row 526)'
 rob2:
   iga-success:
     overall: high

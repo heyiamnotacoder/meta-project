@@ -6,18 +6,16 @@ continuous (standardised mean differences).
 
 from dataclasses import dataclass
 
+from meta_project.seed._cochrane_lax_2024._blocks import Block
+
 WORKBOOKS = "osf/Data extraction files/Included studies data summarised by outcome"
 CHARACTERISTICS = f"{WORKBOOKS}/20230724_Characteristics.xlsx"
 
 
 @dataclass(frozen=True)
-class OutcomeSource:
+class _Workbook:
     workbook: str
     """File name in `WORKBOOKS`."""
-    count: str
-    """The count columns are "Intervention <count>" and "Comparator <count>"."""
-    adverse_events: frozenset[str] | None = None
-    """For the Local AE workbook: the "Adverse event" labels that belong to this Outcome."""
 
     @property
     def path(self) -> str:
@@ -25,19 +23,35 @@ class OutcomeSource:
 
 
 @dataclass(frozen=True)
-class MeanSource:
+class OutcomeSource(_Workbook):
+    """A binary Outcome: the arms' counts."""
+
+    count: str
+    """The count columns are "Intervention <count>" and "Comparator <count>"."""
+    adverse_events: frozenset[str] | None = None
+    """For the Local AE workbook: the "Adverse event" labels that belong to this Outcome."""
+
+    def wants(self, block: Block) -> bool:
+        """Short-term rows, and for adverse events only this Outcome's."""
+        if block.timepoint != "short-term":
+            return False
+        if self.adverse_events is None:
+            return True
+        return block.head.text("Adverse event").lower() in self.adverse_events
+
+
+@dataclass(frozen=True)
+class MeanSource(_Workbook):
     """A continuous Outcome: the arms' means and their dispersion."""
 
-    workbook: str
-    """File name in `WORKBOOKS`."""
     instruments: tuple[str, ...]
     """The Seed's instruments for this Outcome, most preferred first, as the start of the
     workbook's "Instrument" text (Lax 2024, Types of outcome measures). Any other
     instrument comes last."""
 
-    @property
-    def path(self) -> str:
-        return f"{WORKBOOKS}/{self.workbook}"
+    def wants(self, block: Block) -> bool:
+        """Every row: the baseline rows turn changes into end scores (M4)."""
+        return True
 
 
 SITE_REACTIONS = frozenset(

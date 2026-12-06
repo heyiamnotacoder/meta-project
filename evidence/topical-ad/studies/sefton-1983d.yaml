@@ -3,4 +3,5 @@ label: Sefton 1983d
 design: within-participant
 outcomes: {}
 not_extractable:
-  clinician-signs-continuous: 'Numbers could not be read: row 291: no SD: dispersion ''not reported''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 291: no SD (dispersion ''not reported''):
+    no SD, standard error or 95% CI of the mean.'

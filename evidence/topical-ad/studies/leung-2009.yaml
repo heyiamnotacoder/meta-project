@@ -22,7 +22,7 @@ outcomes:
     sd: 10.9755
     total: 46
   - treatment: placebo
-    mean: 18.400499999999997
+    mean: 18.4005
     sd: 14.470999999999998
     total: 26
 sources:

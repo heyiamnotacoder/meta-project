@@ -52,13 +52,17 @@ sources:
       outcome/20230724_Clinician_signs_cont.xlsx
     rows:
     - 520
-    note: participants divided by the design effect 1.5 (assumed ICC 0.5); means and SDs unchanged
+    note: SD derived from the standard error for TCS moderate (row 520), TCS potent (row 520) (Cochrane
+      Handbook 6.5.2.2); participants divided by the design effect 1.5 (assumed ICC 0.5); means and SDs
+      unchanged
   patient-symptoms-continuous:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Patient_symptoms_cont.xlsx
     rows:
     - 490
-    note: participants divided by the design effect 1.5 (assumed ICC 0.5); means and SDs unchanged
+    note: SD derived from the standard error for TCS moderate (row 490), TCS potent (row 490) (Cochrane
+      Handbook 6.5.2.2); participants divided by the design effect 1.5 (assumed ICC 0.5); means and SDs
+      unchanged
 rob2:
   iga-success:
     overall: high

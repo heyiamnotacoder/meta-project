@@ -24,7 +24,8 @@ outcomes:
     events: 0
     total: 19
 not_extractable:
-  patient-symptoms-continuous: 'Numbers could not be read: row 27: no SD: dispersion ''not stated''.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 27: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

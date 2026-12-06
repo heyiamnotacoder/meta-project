@@ -17,7 +17,8 @@ outcomes:
     events: 76
     total: 307
 not_extractable:
-  clinician-signs-continuous: 'Numbers could not be read: row 372: not a number: None.'
+  clinician-signs-continuous: 'Numbers could not be read: row 372: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
   patient-symptoms-continuous: 'Numbers could not be read: row 363: not a number: None.'
 sources:
   iga-success:

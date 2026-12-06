@@ -1,19 +1,20 @@
 """Seed Reproduction: compare our fits of the loaded Seed data with the Seed's published
 pooled estimates (#9)."""
 
-import math
 from collections.abc import Mapping
 from datetime import date
 from pathlib import Path
 
 from meta_project import stats
 from meta_project.evidence import (
+    EffectMeasure,
     LivingMetaAnalysisDefinition,
     OutcomeReproduction,
     PublishedEstimate,
     ReproducedEstimate,
     SeedReproduction,
 )
+from meta_project.reporting import shown
 from meta_project.seed._load import dataset
 
 TOLERANCE = (
@@ -49,7 +50,7 @@ def reproduce(
                 outcome=outcome.id,
                 source=f"seed-sources/{found.folder}/{published[outcome.id].source}",
                 estimates=tuple(
-                    _compare(estimate, fits[outcome.id], ratio=outcome.kind == "binary")
+                    _compare(estimate, fits[outcome.id], outcome.effect_measure)
                     for estimate in published[outcome.id].estimates
                 ),
                 trace=found.traces.get(outcome.id),
@@ -60,17 +61,20 @@ def reproduce(
 
 
 def _compare(
-    published: PublishedEstimate, fit: stats.NetworkFit | None, ratio: bool
+    published: PublishedEstimate, fit: stats.NetworkFit | None, measure: EffectMeasure
 ) -> ReproducedEstimate:
-    """`ratio`: the fit is on the log scale, and the Seed printed ratios."""
+    """Ours on the scale the Seed printed (`measure`'s)."""
     ours = next(
         (e for e in fit.effects if e.treatment == published.treatment) if fit else iter(()),
         None,
     )
     if ours is None:
         return ReproducedEstimate(published, None, None, None, matches=False)
-    scale = math.exp if ratio else float
-    values = (scale(ours.estimate), scale(ours.lower), scale(ours.upper))
+    values = (
+        shown(measure, ours.estimate),
+        shown(measure, ours.lower),
+        shown(measure, ours.upper),
+    )
     printed = (published.estimate, published.lower, published.upper)
     return ReproducedEstimate(
         published,

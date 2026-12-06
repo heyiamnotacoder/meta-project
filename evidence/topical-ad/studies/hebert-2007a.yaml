@@ -28,8 +28,10 @@ not_extractable:
     ''See narrative''; ''placebo/vehicle (row 34)'' left out: empty.'
   skin-thinning: 'Numbers could not be read: ''TCS moderate (row 33)'' left out: not a count: ''See narrative'';
     ''placebo/vehicle (row 33)'' left out: empty.'
-  clinician-signs-continuous: 'Numbers could not be read: row 42: not a number: None.'
-  patient-symptoms-continuous: 'Numbers could not be read: row 35: not a number: None.'
+  clinician-signs-continuous: 'Numbers could not be read: row 42: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 35: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

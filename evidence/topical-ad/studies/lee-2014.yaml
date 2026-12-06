@@ -17,6 +17,8 @@ sources:
       outcome/20230724_Clinician_signs_cont.xlsx
     rows:
     - 176
+    note: SD derived from the 95% CI of the mean for pimecrolimus 1% (row 176), TCS mild (row 176) (Cochrane
+      Handbook 6.5.2.2)
 rob2:
   clinician-signs-continuous:
     overall: high

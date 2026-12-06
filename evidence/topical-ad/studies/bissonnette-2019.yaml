@@ -71,16 +71,18 @@ sources:
     rows:
     - 13
     - 14
-    note: 'row 13: mean change turned into end-of-treatment scores (correlation 0.5); participants divided
-      by the design effect 1.5 (assumed ICC 0.5); means and SDs unchanged'
+    note: 'SD derived from the standard error for crisaborole 2% (row 13), placebo/vehicle (row 13) (Cochrane
+      Handbook 6.5.2.2); row 13: mean change turned into end-of-treatment scores (correlation 0.5); participants
+      divided by the design effect 1.5 (assumed ICC 0.5); means and SDs unchanged'
   patient-symptoms-continuous:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Patient_symptoms_cont.xlsx
     rows:
     - 12
     - 13
-    note: 'row 12: mean change turned into end-of-treatment scores (correlation 0.5); participants divided
-      by the design effect 1.5 (assumed ICC 0.5); means and SDs unchanged'
+    note: 'SD derived from the standard error for crisaborole 2% (row 12), placebo/vehicle (row 12) (Cochrane
+      Handbook 6.5.2.2); row 12: mean change turned into end-of-treatment scores (correlation 0.5); participants
+      divided by the design effect 1.5 (assumed ICC 0.5); means and SDs unchanged'
 rob2:
   iga-success:
     overall: some-concerns

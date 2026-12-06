@@ -1,0 +1,9 @@
+id: nct03645057-2018
+label: NCT03645057 2018
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 74: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 69: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'

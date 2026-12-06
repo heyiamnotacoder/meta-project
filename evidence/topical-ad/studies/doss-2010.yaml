@@ -16,7 +16,8 @@ not_extractable:
   clinician-signs-binary: 'Numbers could not be read: ''tacrolimus 0.03% (row 97)'' left out: a percentage
     without a denominator: ''84.3 (%)''; ''TCS potent (row 97)'' left out: a percentage without a denominator:
     ''89.5 (%)''.'
-  patient-symptoms-continuous: 'Numbers could not be read: row 111: not a number: None.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 111: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
 sources:
   application-site-reactions:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

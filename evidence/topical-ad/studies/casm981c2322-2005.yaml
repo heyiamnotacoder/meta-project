@@ -17,7 +17,8 @@ outcomes:
     events: 4
     total: 168
 not_extractable:
-  clinician-signs-continuous: 'Numbers could not be read: row 371: not a number: ''unclear''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 371: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
   patient-symptoms-continuous: 'Numbers could not be read: row 362: not a number: ''not stated''.'
 sources:
   iga-success:

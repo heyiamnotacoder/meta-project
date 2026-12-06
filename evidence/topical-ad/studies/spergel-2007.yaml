@@ -10,7 +10,8 @@ outcomes:
     events: 11
     total: 30
 not_extractable:
-  clinician-signs-continuous: 'Numbers could not be read: row 513: no SD: dispersion ''sd''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 513: no SD (dispersion ''sd''): no SD, standard
+    error or 95% CI of the mean.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

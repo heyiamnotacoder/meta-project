@@ -19,7 +19,8 @@ outcomes:
     sd: 1.0
     total: 16
 not_extractable:
-  clinician-signs-continuous: 'Numbers could not be read: row 128: not a number: None.'
+  clinician-signs-continuous: 'Numbers could not be read: row 128: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
 sources:
   application-site-reactions:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

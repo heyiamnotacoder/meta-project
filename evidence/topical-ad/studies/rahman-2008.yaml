@@ -39,11 +39,15 @@ sources:
       outcome/20230724_Clinician_signs_cont.xlsx
     rows:
     - 238
+    note: SD derived from the standard error for tacrolimus 0.03% (row 238), placebo/vehicle (row 238)
+      (Cochrane Handbook 6.5.2.2)
   patient-symptoms-continuous:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Patient_symptoms_cont.xlsx
     rows:
     - 231
+    note: SD derived from the standard error for tacrolimus 0.03% (row 231), placebo/vehicle (row 231)
+      (Cochrane Handbook 6.5.2.2)
 rob2:
   application-site-reactions:
     overall: high

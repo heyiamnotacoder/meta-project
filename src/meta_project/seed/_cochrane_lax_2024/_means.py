@@ -1,50 +1,59 @@
 """The topical Seed's continuous Outcomes: arm means and SDs as its SMD analyses used them.
 
 Lax 2024 (Methods) analysed end-of-treatment scores as standardised mean differences. Its
-analysis datasets were not published; these rules reproduce the number of trials and of
-participants it printed for nearly every Treatment (Summary of findings, "direct
-evidence"):
+analysis datasets were not published. These rules reproduce the number of trials it
+printed for every Treatment against placebo but two (Summary of findings, "direct
+evidence"), and the evidence for each is given with it:
 
 M1. Short-term rows, whole population. Only when a study reports nothing but subgroups
     (by dosing schedule) are they all used, and the design rules combine their arms.
 M2. The Seed's preferred instrument (`MeanSource.instruments`), then the first row for
     each set of arms.
-M3. A mean, a median or an unlabelled statistic is an end-of-treatment score. Its SD is
-    the SD (or an unlabelled dispersion), SE times √n, or derived from a 90% or 95% CI.
+M3. A mean, a median or an unlabelled statistic is an end-of-treatment score: without
+    medians, two Treatments lose a trial the Seed counted. The SD is the dispersion when
+    the workbook calls it an SD or leaves its kind blank, "unclear", "not stated" or
+    "unknown": Rafanelli 1993 ("unclear") is one of the 49 trials of the Seed's
+    clinician-signs network, which has 43 here with it and 42 without. Otherwise the SD
+    is derived from the SE or the 95% CI by the Handbook's formulas
+    (`extraction.sd_from`), but with 1.96 for every arm, not the t distribution for small
+    ones: with t, patient-reported tacrolimus 0.1% moves 0.08 from the Seed's SMD, with
+    1.96 under 0.015. No usable row gives only a 90% CI, so none is read.
 M4. A change from baseline is used only when the study gives a baseline mean and SD for
-    the same instrument: the end score is baseline + change, and its SD is solved from
-    the SDs of the change and of the baseline with correlation 0.5 (the Seed's stated
-    correlation), or is the baseline SD when they admit no solution. A percentage change
-    is first put on the baseline scale (times the baseline mean / 100, its SD likewise), and
-    that SD is the end score's.
+    the same instrument: the Seed counted no trial that reports changes alone. The end
+    score is baseline + change (a fall reported as a positive number is subtracted).
+    Its SD is solved from the SDs of the change and of the baseline with correlation
+    0.5 (the Seed's stated correlation), or is the baseline SD when they admit no
+    solution. A percentage change is put on the baseline scale (times the baseline mean
+    / 100, its SD likewise) and that SD is the end score's, without the correlation:
+    with it, tofacitinib 2% (Bissonnette 2016) moves from 0.02 to 0.41 off the Seed's
+    SMD, and ruxolitinib 1.5% from 0.10 to 0.26.
 M5. An arm shared by several comparisons, with the same numbers, is taken once.
 """
 
 import math
-import re
+from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Literal
 
-from meta_project.extraction import ReportedMeanArm
+from meta_project.extraction import (
+    ReportedMeanArm,
+    ReportedSpread,
+    SdSource,
+    describe_derived,
+    sd_from,
+)
 from meta_project.seed._cochrane_lax_2024._blocks import Arm, Block
-from meta_project.seed._cochrane_lax_2024._cells import Unusable, node
-from meta_project.seed._workbook import Cell
+from meta_project.seed._cochrane_lax_2024._cells import Unusable, measurement, node
 
 BASELINE_CORRELATION = 0.5
 """The Seed's correlation between baseline and end-of-treatment scores (Lax 2024)."""
 
-Kind = Literal["final", "change", "decrease", "percent"]
+ScoreKind = Literal["end", "change", "percentage change"]
 
-_KINDS: tuple[tuple[str, Kind], ...] = (
-    ("percent", "percent"),
-    ("decrease", "decrease"),
-    ("reduction", "decrease"),
-    ("change", "change"),
-    ("difference", "change"),
-)
+_FALLS = ("decrease", "reduction", "improvement")
+_CHANGES = ("change", "difference", *_FALLS)
 _SD_LABELS = ("sd", "", "unclear", "not stated", "unknown")
-_NUMBER = re.compile(r"(-?\d+(?:\.\d+)?)\s*(?:\(\s*%\s*\)|%)?")
 
 
 @dataclass(frozen=True)
@@ -58,6 +67,15 @@ class MeansRead:
     notes: tuple[str, ...]
     unreadable: bool
     """Some arm's numbers could not be used."""
+
+
+@dataclass(frozen=True)
+class _Statistic:
+    """What a row's statistic reports."""
+
+    kind: ScoreKind
+    falls: bool
+    """A fall is reported as a positive number ("mean reduction")."""
 
 
 @dataclass(frozen=True)
@@ -88,20 +106,19 @@ class _Reading:
 
 def read_means(
     blocks: Sequence[Block], instruments: tuple[str, ...], treatments: Mapping[str, str]
-) -> MeansRead:
+) -> MeansRead | None:
+    """None when the study has no short-term rows for this Outcome."""
     reading = _Reading()
     whole = [b for b in blocks if b.whole_population]
-    if not whole:
-        reading.notes.append("only subgroups reported; their arms are combined")
     population = whole or list(blocks)
     short = [b for b in population if b.timepoint == "short-term"]
     if not short:
-        return MeansRead((), (), (), ("no short-term data",), False)
+        return None
+    if not whole:
+        reading.notes.append("only subgroups reported; their arms are combined")
     best = min(_rank(b, instruments) for b in short)
     short = [b for b in short if _rank(b, instruments) == best]
-    baselines = _baselines(
-        [b for b in population if b.timepoint == "baseline" and _rank(b, instruments) == best]
-    )
+    baselines = _baselines([b for b in population if b.timepoint == "baseline"])
 
     chosen: dict[tuple[str, frozenset[str]], tuple[Block, list[_Value]]] = {}
     for block in short:
@@ -141,84 +158,98 @@ def read_means(
 
 
 def _rank(block: Block, instruments: tuple[str, ...]) -> int:
-    text = block.head.text("Instrument").lower()
+    text = _instrument(block).lower()
     for rank, instrument in enumerate(instruments):
         if text.startswith(instrument.lower()):
             return rank
     return len(instruments)
 
 
-def _kind(statistic: str) -> Kind | None:
-    text = statistic.lower()
-    for word, kind in _KINDS:
-        if word in text:
-            return kind
-    return "final" if text in ("mean", "median", "") else None
+def _instrument(block: Block) -> str:
+    return block.head.text("Instrument")
 
 
-def _baselines(blocks: Sequence[Block]) -> dict[tuple[str, str], _Baseline]:
-    """Each arm's baseline mean and SD, by subgroup and node (M4)."""
-    found: dict[tuple[str, str], _Baseline] = {}
+def _statistic(text: str) -> _Statistic | None:
+    lowered = text.lower()
+    falls = any(word in lowered for word in _FALLS)
+    if "percent" in lowered:
+        return _Statistic("percentage change", falls)
+    if any(word in lowered for word in _CHANGES):
+        return _Statistic("change", falls)
+    return _Statistic("end", False) if lowered in ("mean", "median", "") else None
+
+
+def _baselines(blocks: Sequence[Block]) -> dict[tuple[str, str, str], _Baseline]:
+    """Each arm's baseline mean and SD, by subgroup, instrument and node (M4)."""
+    found: dict[tuple[str, str, str], _Baseline] = {}
     for block in blocks:
-        if _kind(block.head.text("Statistic")) != "final":
+        statistic = _statistic(block.head.text("Statistic"))
+        if statistic is None or statistic.kind != "end":
             continue
         for arm in block.arms:
             try:
                 name = _node(arm)
-                mean = _number(arm.cell("statistic"))
-                sd = _sd(arm, block, _optional_total(arm))
+                mean = measurement(arm.cell("statistic"))
+                sd, _ = _sd(arm, block, mean, _optional_total(arm))
             except Unusable:
                 continue
-            found.setdefault((block.subgroup, name), _Baseline(mean, sd, block.rows))
+            key = (block.subgroup, _instrument(block), name)
+            found.setdefault(key, _Baseline(mean, sd, block.rows))
     return found
 
 
 def _end_scores(
-    block: Block, baselines: Mapping[tuple[str, str], _Baseline], reading: _Reading
+    block: Block, baselines: Mapping[tuple[str, str, str], _Baseline], reading: _Reading
 ) -> list[_Value] | None:
-    statistic = block.head.text("Statistic")
-    kind = _kind(statistic)
-    if kind is None:
-        reading.problem(f"row {block.head.number}: statistic {statistic!r} not usable")
+    text = block.head.text("Statistic")
+    statistic = _statistic(text)
+    if statistic is None:
+        reading.problem(f"row {block.head.number}: statistic {text!r} not usable")
         return None
     values = []
+    derived: dict[SdSource, list[str]] = defaultdict(list)
     for arm in block.arms:
         try:
             name = _node(arm)
-            total = _total(arm)
-            value = _Value(name, _number(arm.cell("statistic")), _sd(arm, block, total), total)
-        except Unusable as problem:
-            reading.problem(f"row {arm.row.number}: {problem}")
-            return None
-        if kind != "final":
-            baseline = baselines.get((block.subgroup, name))
-            if baseline is None:
-                reading.notes.append(
+            baseline = baselines.get((block.subgroup, _instrument(block), name))
+            if statistic.kind != "end" and baseline is None:
+                reading.problem(
                     f"row {arm.row.number}: a change from baseline, with no baseline to "
                     "turn it into an end-of-treatment score"
                 )
                 return None
-            value = _from_change(kind, value, baseline.mean, baseline.sd)
+            total = _total(arm)
+            mean = measurement(arm.cell("statistic"))
+            sd, source = _sd(arm, block, mean, total)
+        except Unusable as problem:
+            reading.problem(f"row {arm.row.number}: {problem}")
+            return None
+        value = _Value(name, mean, sd, total)
+        if baseline is not None and statistic.kind != "end":
+            value = _from_change(statistic, value, baseline)
             reading.baseline_rows.update(baseline.rows)
+        if source != "sd":
+            derived[source].append(f"{name} (row {arm.row.number})")
         values.append(value)
-    if kind != "final":
+    reading.notes.extend(describe_derived(source, names) for source, names in derived.items())
+    if statistic.kind != "end":
         reading.notes.append(
-            f"row {block.head.number}: {statistic} turned into end-of-treatment scores "
+            f"row {block.head.number}: {text} turned into end-of-treatment scores "
             f"(correlation {BASELINE_CORRELATION})"
         )
     return values
 
 
-def _from_change(kind: Kind, change: _Value, mean: float, sd: float) -> _Value:
+def _from_change(statistic: _Statistic, change: _Value, baseline: _Baseline) -> _Value:
     """M4: the end-of-treatment score from a change and the baseline."""
-    if kind == "percent":
-        return _Value(
-            change.name, mean * (1 + change.mean / 100), mean * change.sd / 100, change.total
-        )
-    end = mean - change.mean if kind == "decrease" else mean + change.mean
+    scale = baseline.mean / 100 if statistic.kind == "percentage change" else 1.0
+    end = baseline.mean + change.mean * scale * (-1 if statistic.falls else 1)
+    if statistic.kind == "percentage change":
+        return _Value(change.name, end, change.sd * abs(scale), change.total)
+    # SD_change² = SD_base² + SD_end² - 2r·SD_base·SD_end, solved for SD_end
     r = BASELINE_CORRELATION
-    unexplained = change.sd**2 - (1 - r * r) * sd**2
-    end_sd = r * sd + math.sqrt(unexplained) if unexplained >= 0 else sd
+    unexplained = change.sd**2 - (1 - r * r) * baseline.sd**2
+    end_sd = r * baseline.sd + math.sqrt(unexplained) if unexplained >= 0 else baseline.sd
     return _Value(change.name, end, end_sd, change.total)
 
 
@@ -226,47 +257,47 @@ def _node(arm: Arm) -> str:
     return node(arm.text("node"), arm.text("potency (CSR141)"))
 
 
-def _number(cell: Cell) -> float:
-    if isinstance(cell, int | float) and not isinstance(cell, bool):
-        if math.isfinite(cell):
-            return float(cell)
-    elif cell is not None and (match := _NUMBER.fullmatch(str(cell).strip())):
-        return float(match.group(1))
-    raise Unusable(f"not a number: {cell!r}")
-
-
 def _total(arm: Arm) -> int:
-    total = _number(arm.cell("denominator"))
+    total = measurement(arm.cell("denominator"))
     if total != int(total) or total < 2:
         raise Unusable(f"not a number of participants: {arm.text('denominator')!r}")
     return int(total)
 
 
 def _optional_total(arm: Arm) -> int | None:
+    """A baseline row often leaves the number of participants out."""
     try:
         return _total(arm)
     except Unusable:
         return None
 
 
-def _sd(arm: Arm, block: Block, total: int | None) -> float:
-    """M3: the SD, from the SD, the SE or a confidence interval."""
+def _sd(arm: Arm, block: Block, mean: float, total: int | None) -> tuple[float, SdSource]:
+    """M3: the SD, or one derived from the SE or the 95% CI, and where it came from. Without
+    a number of participants only a given SD can be used."""
     label = block.head.text("Dispersion (1)").lower()
     dispersion = arm.cell("dispersion (1)")
-    if dispersion is not None and label in _SD_LABELS:
-        sd = _number(dispersion)
-    elif dispersion is not None and label in ("se", "sem") and total is not None:
-        sd = _number(dispersion) * math.sqrt(total)
-    else:
-        interval = block.head.text("Dispersion (lower-upper)").lower()
-        if not interval.startswith("ci") or total is None:
-            raise Unusable(f"no SD: dispersion {label or 'not given'!r}")
-        z = 1.645 if "90" in interval else 1.96
-        lower, upper = (
-            _number(arm.cell("dispersion (lower)")),
-            _number(arm.cell("dispersion (upper)")),
-        )
-        sd = (upper - lower) / (2 * z) * math.sqrt(total)
+    given = dispersion is not None and dispersion != ""
+    sd = measurement(dispersion) if given and label in _SD_LABELS else None
+    se = measurement(dispersion) if given and label in ("se", "sem") else None
+    interval = block.head.text("Dispersion (lower-upper)").lower()
+    ci95 = sd is None and se is None and interval.startswith("ci") and "95" in interval
+    spread = ReportedSpread(
+        sd=sd,
+        se=se,
+        ci_lower=measurement(arm.cell("dispersion (lower)")) if ci95 else None,
+        ci_upper=measurement(arm.cell("dispersion (upper)")) if ci95 else None,
+    )
+    source: SdSource = "sd"
+    try:
+        if total is None:
+            if spread.sd is None:
+                raise ValueError("no number of participants to derive it from")
+            sd = spread.sd
+        else:
+            sd, source = sd_from(spread, mean, total, t_below=0)
+    except ValueError as problem:
+        raise Unusable(f"no SD (dispersion {label or 'not given'!r}): {problem}") from None
     if sd <= 0:
         raise Unusable(f"SD not above zero: {sd}")
-    return sd
+    return sd, source

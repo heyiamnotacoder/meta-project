@@ -28,7 +28,7 @@ outcomes:
     sd: 3.9042409725323046
     total: 41
   - treatment: tcs-potent
-    mean: 3.5263199999999997
+    mean: 3.52632
     sd: 3.822724362127094
     total: 43
   - treatment: ruxolitinib-1-5pct
@@ -89,10 +89,15 @@ sources:
     - 256
     - 257
     - 258
-    note: 'row 241: mean percentage change turned into end-of-treatment scores (correlation 0.5); row
-      247: mean percentage change turned into end-of-treatment scores (correlation 0.5); row 247 not used:
-      the same arms again; left out, not Treatments of the network: ruxolitinib 0.15% (row 243), ruxolitinib
-      0.5% (row 244); arms on one Treatment combined (means and SDs by the Cochrane Handbook formula)'
+    note: 'SD derived from the standard error for placebo/vehicle (row 241), TCS potent (row 242), ruxolitinib
+      0.15% (row 243), ruxolitinib 0.5% (row 244), ruxolitinib 1.5% (row 245), ruxolitinib 1.5% (row 246)
+      (Cochrane Handbook 6.5.2.2); row 241: mean percentage change turned into end-of-treatment scores
+      (correlation 0.5); SD derived from the standard error for placebo/vehicle (row 247), TCS potent
+      (row 248), ruxolitinib 0.15% (row 249), ruxolitinib 0.5% (row 250), ruxolitinib 1.5% (row 251),
+      ruxolitinib 1.5% (row 252) (Cochrane Handbook 6.5.2.2); row 247: mean percentage change turned into
+      end-of-treatment scores (correlation 0.5); row 247 not used: the same arms again; left out, not
+      Treatments of the network: ruxolitinib 0.15% (row 243), ruxolitinib 0.5% (row 244); arms on one
+      Treatment combined (means and SDs by the Cochrane Handbook formula)'
   patient-symptoms-continuous:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Patient_symptoms_cont.xlsx

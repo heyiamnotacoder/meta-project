@@ -3,5 +3,6 @@ label: Thaci 2005
 design: within-participant
 outcomes: {}
 not_extractable:
-  clinician-signs-continuous: 'Numbers could not be read: row 94: not a number: None.'
+  clinician-signs-continuous: 'Numbers could not be read: row 94: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
   patient-symptoms-continuous: 'Numbers could not be read: row 86: not a number: None.'

@@ -56,7 +56,9 @@ sources:
     - 269
     - 270
     - 271
-    note: 'row 266: mean change turned into end-of-treatment scores (correlation 0.5)'
+    note: 'SD derived from the standard error for placebo/vehicle (row 266), difamilast 0.3% (row 267),
+      difamilast 1% (row 268) (Cochrane Handbook 6.5.2.2); row 266: mean change turned into end-of-treatment
+      scores (correlation 0.5)'
   patient-symptoms-continuous:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Patient_symptoms_cont.xlsx
@@ -67,7 +69,9 @@ sources:
     - 261
     - 262
     - 263
-    note: 'row 258: mean change turned into end-of-treatment scores (correlation 0.5)'
+    note: 'SD derived from the standard error for placebo/vehicle (row 258), difamilast 0.3% (row 259),
+      difamilast 1% (row 260) (Cochrane Handbook 6.5.2.2); row 258: mean change turned into end-of-treatment
+      scores (correlation 0.5)'
 rob2:
   iga-success:
     overall: high

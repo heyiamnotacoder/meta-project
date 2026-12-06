@@ -18,11 +18,11 @@ outcomes:
     total: 34
   clinician-signs-continuous:
   - treatment: tofacitinib-2pct
-    mean: 0.9881999999999997
-    sd: 1.9868385486495876
+    mean: 0.9882
+    sd: 1.9868385486495879
     total: 34
   - treatment: placebo
-    mean: 3.9957000000000007
+    mean: 3.9957000000000003
     sd: 2.0501621936812704
     total: 31
 sources:
@@ -42,7 +42,9 @@ sources:
     rows:
     - 11
     - 12
-    note: 'row 11: mean percentage change turned into end-of-treatment scores (correlation 0.5)'
+    note: 'SD derived from the standard error for tofacitinib 2% (row 11), placebo/vehicle (row 11) (Cochrane
+      Handbook 6.5.2.2); row 11: mean percentage change turned into end-of-treatment scores (correlation
+      0.5)'
 rob2:
   iga-success:
     overall: some-concerns

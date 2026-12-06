@@ -131,30 +131,15 @@ def load_cochrane_lax_2024(seed_folder: Path, definition: LivingMetaAnalysisDefi
     for outcome in definition.outcomes:
         source = OUTCOMES[outcome.id]
         for label, study_blocks in by_study(
-            b for b in blocks(read_rows(seed_folder / source.path)) if _wanted(b, source)
+            b for b in blocks(read_rows(seed_folder / source.path)) if source.wants(b)
         ).items():
             design = _design(designs, label)
             if isinstance(source, MeanSource):
-                if not any(b.timepoint == "short-term" for b in study_blocks):
-                    continue
-                read = read_means(study_blocks, source.instruments, treatments)
-                # With nothing chosen, the short-term rows looked at are the source.
-                looked_at = tuple(
-                    r for b in study_blocks if b.timepoint == "short-term" for r in b.rows
-                )
-                loaded = _finish(
-                    outcome.id,
-                    label,
-                    source.path,
-                    read.chosen,
-                    read.arms,
-                    read.baseline_rows if read.chosen else looked_at,
-                    list(read.notes),
-                    read.unreadable,
-                    design,
-                )
+                loaded = _load_means(outcome.id, label, study_blocks, source, treatments, design)
             else:
                 loaded = _load_outcome(outcome.id, label, study_blocks, source, treatments, design)
+            if loaded is None:
+                continue
             if isinstance(loaded, _Loaded):
                 studies.setdefault(label, _Study()).outcomes[outcome.id] = loaded
                 continue
@@ -206,16 +191,6 @@ def _designs(rows: Iterable[Row]) -> dict[str, StudyDesign]:
     return designs
 
 
-def _wanted(block: Block, source: OutcomeSource | MeanSource) -> bool:
-    if isinstance(source, MeanSource):
-        return True  # the baseline rows are needed too (M4)
-    if block.timepoint != "short-term":
-        return False
-    if source.adverse_events is None:
-        return True
-    return block.head.text("Adverse event").lower() in source.adverse_events
-
-
 def _load_outcome(
     outcome_id: str,
     study_label: str,
@@ -251,6 +226,33 @@ def _load_outcome(
         reported.extend(arms)
     return _finish(
         outcome_id, study_label, source.path, chosen, tuple(reported), (), notes, unreadable, design
+    )
+
+
+def _load_means(
+    outcome_id: str,
+    study_label: str,
+    blocks: Sequence[Block],
+    source: MeanSource,
+    treatments: Mapping[str, str],
+    design: StudyDesign | None,
+) -> _Loaded | SetAside | None:
+    """None when the study has no short-term rows for the Outcome."""
+    read = read_means(blocks, source.instruments, treatments)
+    if read is None:
+        return None
+    # With nothing chosen, the short-term rows looked at are the source.
+    looked_at = tuple(r for b in blocks if b.timepoint == "short-term" for r in b.rows)
+    return _finish(
+        outcome_id,
+        study_label,
+        source.path,
+        read.chosen,
+        read.arms,
+        read.baseline_rows if read.chosen else looked_at,
+        list(read.notes),
+        read.unreadable,
+        design,
     )
 
 

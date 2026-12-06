@@ -17,7 +17,8 @@ outcomes:
     events: 0
     total: 50
 not_extractable:
-  clinician-signs-continuous: 'Numbers could not be read: row 288: no SD: dispersion ''not reported''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 288: no SD (dispersion ''not reported''):
+    no SD, standard error or 95% CI of the mean.'
 sources:
   application-site-reactions:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

@@ -3,4 +3,5 @@ label: Guttman-Yassky 2017
 design: within-participant
 outcomes: {}
 not_extractable:
-  clinician-signs-continuous: 'Numbers could not be read: row 396: not a number: ''not stated''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 396: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'

@@ -11,6 +11,10 @@ outcomes:
     mean: 4.625925925925926
     sd: 2.41540790596282
     total: 54
+not_extractable:
+  patient-symptoms-continuous: 'Numbers could not be read: only subgroups reported; their arms are combined;
+    row 29: a change from baseline, with no baseline to turn it into an end-of-treatment score; row 31:
+    a change from baseline, with no baseline to turn it into an end-of-treatment score.'
 sources:
   clinician-signs-continuous:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -24,12 +28,17 @@ sources:
     - 37
     - 38
     - 39
-    note: 'only subgroups reported; their arms are combined; row 32: mean change turned into end-of-treatment
-      scores (correlation 0.5); row 33: mean change turned into end-of-treatment scores (correlation 0.5);
-      row 34: mean change turned into end-of-treatment scores (correlation 0.5); row 35: mean change turned
-      into end-of-treatment scores (correlation 0.5); arms on one Treatment combined (means and SDs by
-      the Cochrane Handbook formula); participants divided by the design effect 1.5 (assumed ICC 0.5);
-      means and SDs unchanged'
+    note: 'only subgroups reported; their arms are combined; SD derived from the standard error for crisaborole
+      2% (row 32), placebo/vehicle (row 32) (Cochrane Handbook 6.5.2.2); row 32: mean change turned into
+      end-of-treatment scores (correlation 0.5); SD derived from the standard error for crisaborole 2%
+      (row 33), placebo/vehicle (row 33) (Cochrane Handbook 6.5.2.2); row 33: mean change turned into
+      end-of-treatment scores (correlation 0.5); SD derived from the standard error for crisaborole 2%
+      (row 34), placebo/vehicle (row 34) (Cochrane Handbook 6.5.2.2); row 34: mean change turned into
+      end-of-treatment scores (correlation 0.5); SD derived from the standard error for crisaborole 2%
+      (row 35), placebo/vehicle (row 35) (Cochrane Handbook 6.5.2.2); row 35: mean change turned into
+      end-of-treatment scores (correlation 0.5); arms on one Treatment combined (means and SDs by the
+      Cochrane Handbook formula); participants divided by the design effect 1.5 (assumed ICC 0.5); means
+      and SDs unchanged'
 rob2:
   clinician-signs-continuous:
     overall: some-concerns

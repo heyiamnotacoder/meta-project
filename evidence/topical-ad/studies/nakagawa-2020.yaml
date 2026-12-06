@@ -11,16 +11,16 @@ outcomes:
     total: 52
   clinician-signs-continuous:
   - treatment: delgocitinib-0-5pct
-    mean: 7.7532000000000005
+    mean: 7.7532
     sd: 5.467
     total: 106
   - treatment: placebo
-    mean: 14.833499999999999
-    sd: 5.945
+    mean: 14.8335
+    sd: 5.944999999999999
     total: 52
   patient-symptoms-continuous:
   - treatment: delgocitinib-0-5pct
-    mean: 3.8319000000000005
+    mean: 3.8319
     sd: 1.9026999999999998
     total: 106
   - treatment: placebo

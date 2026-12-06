@@ -3,5 +3,7 @@ label: Lassus 1984
 design: parallel
 outcomes: {}
 not_extractable:
-  clinician-signs-continuous: 'Numbers could not be read: row 171: no SD: dispersion ''not reported''.'
-  patient-symptoms-continuous: 'Numbers could not be read: row 150: no SD: dispersion ''none''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 171: no SD (dispersion ''not reported''):
+    no SD, standard error or 95% CI of the mean.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 150: no SD (dispersion ''none''): no SD,
+    standard error or 95% CI of the mean.'

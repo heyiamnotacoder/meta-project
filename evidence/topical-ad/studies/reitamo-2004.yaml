@@ -34,8 +34,10 @@ outcomes:
     total: 204
 not_extractable:
   clinician-signs-continuous: 'Numbers could not be read: only subgroups reported; their arms are combined;
-    row 484: no SD: dispersion ''not reported''; row 485: no SD: dispersion ''not reported''; row 486:
-    no SD: dispersion ''not reported''; row 487: no SD: dispersion ''not reported''.'
+    row 484: a change from baseline, with no baseline to turn it into an end-of-treatment score; row 485:
+    a change from baseline, with no baseline to turn it into an end-of-treatment score; row 486: a change
+    from baseline, with no baseline to turn it into an end-of-treatment score; row 487: a change from
+    baseline, with no baseline to turn it into an end-of-treatment score.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

@@ -5,16 +5,16 @@ outcomes:
   clinician-signs-continuous:
   - treatment: tcs-potent
     mean: 3.1999999999999993
-    sd: 12.244897959183671
+    sd: 12.24489795918367
     total: 18
   - treatment: tacrolimus-0-1pct
     mean: 5.099999999999998
-    sd: 12.244897959183671
+    sd: 12.24489795918367
     total: 17
   patient-symptoms-continuous:
   - treatment: tcs-potent
     mean: 4.800000000000001
-    sd: 6.810443483851802
+    sd: 6.810443483851804
     total: 18
   - treatment: tacrolimus-0-1pct
     mean: 10.4
@@ -27,14 +27,18 @@ sources:
     rows:
     - 557
     - 558
-    note: 'row 557: mean change turned into end-of-treatment scores (correlation 0.5)'
+    note: 'SD derived from the 95% CI of the mean for TCS potent (row 557), tacrolimus 0.1% (row 557)
+      (Cochrane Handbook 6.5.2.2); row 557: mean change turned into end-of-treatment scores (correlation
+      0.5)'
   patient-symptoms-continuous:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Patient_symptoms_cont.xlsx
     rows:
     - 522
     - 523
-    note: 'row 522: mean change turned into end-of-treatment scores (correlation 0.5)'
+    note: 'SD derived from the 95% CI of the mean for TCS potent (row 522), tacrolimus 0.1% (row 522)
+      (Cochrane Handbook 6.5.2.2); row 522: mean change turned into end-of-treatment scores (correlation
+      0.5)'
 rob2:
   clinician-signs-continuous:
     overall: high

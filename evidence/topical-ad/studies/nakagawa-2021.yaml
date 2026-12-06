@@ -11,8 +11,8 @@ outcomes:
     total: 68
   clinician-signs-continuous:
   - treatment: delgocitinib-0-25pct
-    mean: 5.9278
-    sd: 5.103899999999999
+    mean: 5.9277999999999995
+    sd: 5.1039
     total: 69
   - treatment: placebo
     mean: 11.1936

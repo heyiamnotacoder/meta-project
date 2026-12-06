@@ -10,7 +10,8 @@ outcomes:
     events: 54
     total: 237
 not_extractable:
-  clinician-signs-continuous: 'Numbers could not be read: row 101: no SD: dispersion ''not given''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 101: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

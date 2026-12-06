@@ -1,4 +1,4 @@
-run_on: 2026-12-05
+run_on: 2026-12-06
 tolerance: 'Each estimate and 95% CI bound within 0.01 of the Seed''s: odds ratios on the ratio scale,
   standardised mean differences as they are. Where the Seed printed fewer than two decimals (35.9), within
   one unit of the last printed digit. The Seed did not publish I² or the between-trial variance, so they
@@ -1161,13 +1161,18 @@ outcomes:
   source: seed-sources/cochrane-lax-2024/osf/Meta-analysis results/Meta-analysis results by outcome/clinician
     reported signs of eczema - continuous/primary/SoF_primary_clin_rep_cont.xlsx
   trace:
-    why: 'The Seed''s network has 49 trials. The number of trials and participants it prints for each
-      Treatment against placebo is reproduced, except TCS mild (one of its two trials) and brepocitinib
-      1%: Landis 2022''s baseline row is labelled a percentage change, so its percentage changes can''t
-      be put on the baseline scale. Most point estimates are within 0.06. The largest differences (when
-      traced: ruxolitinib 1.5% -1.18 vs the Seed''s -1.08, tapinarof 1% -0.52 vs -0.64, roflumilast 0.15%
-      -0.32 vs -0.42) come from trials that report changes from baseline. The Seed''s Methods give only
-      the correlation (0.5) it used to turn them into end-of-treatment scores, not the rest of the conversion.'
+    why: 'The Seed''s network has 49 trials; 43 are pooled here. Against placebo, the number of trials
+      and of participants it prints is reproduced for every Treatment but two (it prints split-body trials''
+      participants before dividing by 1 + ICC). TCS mild has one of its two trials, and brepocitinib 1%
+      none: Landis 2022''s baseline row is labelled a percentage change with no SD, so its changes can''t
+      be put on the baseline scale. The rest is not explained by the Seed''s files, which leave out its
+      analysis dataset. Treatments with trials reporting changes from baseline differ most (when traced:
+      ruxolitinib 1.5% -1.18 vs the Seed''s -1.08, tapinarof 1% -0.52 vs -0.64, roflumilast 0.15% -0.32
+      vs -0.42): its Methods name only the correlation (0.5) used to convert them, and the other conversions
+      tried moved these further off. Treatments whose trials all report end-of-treatment scores are 0.03
+      to 0.08 larger in effect (the steroids, tacrolimus). Single split-body trials have wider intervals
+      (UR-1505 1% -1.39 to 0.81 vs -1.25 to 0.66, and AN2898 1%): the Seed analysed them as paired (Becker-Balagtas,
+      ICC 0.5), where the loader divides participants by 1 + ICC as ADR-0006 asks.'
     treatments:
     - an2898-1pct
     - azathioprine-4pct-and-tcs-potent
@@ -1425,13 +1430,13 @@ outcomes:
   source: seed-sources/cochrane-lax-2024/osf/Meta-analysis results/Meta-analysis results by outcome/patient
     reported symptoms of eczema - continuous/primary/SoF_primary_pt_rep_cont.xlsx
   trace:
-    why: 'The Seed''s network has 29 trials and 3,839 participants, and the number of trials and participants
-      it prints for every Treatment against placebo is reproduced. Point estimates are within 0.03, except
-      delgocitinib (when traced: 0.25% -0.71 vs the Seed''s -0.21, 0.5% -0.82 vs -0.41). In the workbooks
-      every delgocitinib trial (Nakagawa 2019, 2020 and 2021) favours delgocitinib by 0.6 to 0.8 SD, so
-      the Seed''s estimates imply that one of them entered its analysis the other way round; its files
-      don''t show which. That would also add between-trial variation, which fits our intervals being slightly
-      narrower than the Seed''s throughout.'
+    why: 'The Seed''s network has 29 trials, all pooled here, and the number of trials and of participants
+      it prints for every Treatment against placebo is reproduced. Point estimates are within 0.035, except
+      delgocitinib (when traced: 0.25% -0.71 vs the Seed''s -0.21, 0.5% -0.82 vs -0.41), which is not
+      explained: in the workbooks every delgocitinib trial (Nakagawa 2019, 2020 and 2021) favours delgocitinib
+      by 0.6 to 0.8 SD, so no pooling of them gives the Seed''s estimates. One trial entered the other
+      way round would fit, but that is a guess the Seed''s files can''t confirm. Our intervals are up
+      to 0.08 narrower than the Seed''s throughout, which fits less between-trial variation.'
     treatments:
     - delgocitinib-0-25pct
     - delgocitinib-0-5pct

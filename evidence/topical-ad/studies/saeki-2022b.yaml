@@ -51,16 +51,19 @@ sources:
     rows:
     - 278
     - 280
-    note: 'row 278: mean percentage change turned into end-of-treatment scores (correlation 0.5); row
-      279: mean change turned into end-of-treatment scores (correlation 0.5); row 279 not used: the same
-      arms again'
+    note: 'SD derived from the standard error for difamilast 1% (row 278), placebo/vehicle (row 278) (Cochrane
+      Handbook 6.5.2.2); row 278: mean percentage change turned into end-of-treatment scores (correlation
+      0.5); SD derived from the standard error for difamilast 1% (row 279), placebo/vehicle (row 279)
+      (Cochrane Handbook 6.5.2.2); row 279: mean change turned into end-of-treatment scores (correlation
+      0.5); row 279 not used: the same arms again'
   patient-symptoms-continuous:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Patient_symptoms_cont.xlsx
     rows:
     - 270
     - 271
-    note: 'row 270: mean difference turned into end-of-treatment scores (correlation 0.5)'
+    note: 'SD derived from the standard error for difamilast 1% (row 270), placebo/vehicle (row 270) (Cochrane
+      Handbook 6.5.2.2); row 270: mean difference turned into end-of-treatment scores (correlation 0.5)'
 rob2:
   iga-success:
     overall: high

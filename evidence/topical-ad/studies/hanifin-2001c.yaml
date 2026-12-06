@@ -15,10 +15,10 @@ outcomes:
 not_extractable:
   withdrawals-adverse-events: 'Numbers could not be read: ''placebo/vehicle (row 261)'' left out: empty;
     ''tacrolimus 0.03% (row 262)'' left out: empty; ''tacrolimus 0.1% (row 263)'' left out: empty.'
-  clinician-signs-continuous: 'Numbers could not be read: row 325: not a number: ''unclear but likely
-    to be less than 10% missing from those randomised''.'
-  patient-symptoms-continuous: 'Numbers could not be read: row 316: not a number: ''unclear but likely
-    to be less than 10% missing from those randomised''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 325: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 316: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

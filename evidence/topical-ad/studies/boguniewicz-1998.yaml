@@ -23,8 +23,10 @@ outcomes:
     events: 3
     total: 44
 not_extractable:
-  clinician-signs-continuous: 'Numbers could not be read: row 356: not a number: None.'
-  patient-symptoms-continuous: 'Numbers could not be read: row 347: no SD: dispersion ''not reported''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 356: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 347: no SD (dispersion ''not reported''):
+    no SD, standard error or 95% CI of the mean.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

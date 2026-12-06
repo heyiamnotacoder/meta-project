@@ -30,10 +30,13 @@ class ReportedSpread:
     ci_upper: float | None
 
 
-def sd_from(spread: ReportedSpread, mean: float, total: int) -> tuple[float, SdSource]:
+def sd_from(
+    spread: ReportedSpread, mean: float, total: int, t_below: int = T_DISTRIBUTION_BELOW
+) -> tuple[float, SdSource]:
     """The SD of an arm with mean `mean`, and where it came from: the SD when given, else
     the standard error, else the 95% CI. Raises `ValueError` when none of them gives a
-    usable SD, or the CI does not hold the mean."""
+    usable SD, or the CI does not hold the mean. `t_below` is the arm size below which a
+    CI is read with the t distribution; a Seed that used 1.96 throughout passes 0."""
     if total < 2:
         raise ValueError(f"an SD needs two participants, got {total}")
     if spread.sd is not None:
@@ -44,7 +47,7 @@ def sd_from(spread: ReportedSpread, mean: float, total: int) -> tuple[float, SdS
     if lower is not None and upper is not None:
         if not lower < mean < upper:
             raise ValueError(f"the 95% CI {lower} to {upper} does not hold the mean {mean}")
-        quantile = float(stats.t.ppf(0.975, total - 1)) if total < T_DISTRIBUTION_BELOW else 1.96
+        quantile = float(stats.t.ppf(0.975, total - 1)) if total < t_below else 1.96
         return math.sqrt(total) * (upper - lower) / (2 * quantile), "ci95"
     raise ValueError("no SD, standard error or 95% CI of the mean")
 

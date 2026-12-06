@@ -19,7 +19,7 @@ outcomes:
     total: 9
   - treatment: ur-1505-1pct
     mean: 3.8000000000000003
-    sd: 6.122448979591837
+    sd: 6.122448979591836
     total: 6
   - treatment: tacrolimus-0-1pct
     mean: 2.3
@@ -57,7 +57,9 @@ sources:
     - 530
     - 531
     - 532
-    note: 'row 523: mean change turned into end-of-treatment scores (correlation 0.5); left out, not Treatments
+    note: 'SD derived from the 95% CI of the mean for placebo/vehicle (row 523), UR-1505 0.5% (row 524),
+      UR-1505 1% (row 525), UR-1505 2% (row 526), tacrolimus 0.1% (row 527) (Cochrane Handbook 6.5.2.2);
+      row 523: mean change turned into end-of-treatment scores (correlation 0.5); left out, not Treatments
       of the network: UR-1505 0.5% (row 524), UR-1505 2% (row 526); participants divided by the design
       effect 1.5 (assumed ICC 0.5); means and SDs unchanged'
 rob2:
