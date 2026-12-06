@@ -27,8 +27,8 @@ import numpy as np
 from meta_project.stats._contrast_level import independent_arms
 from meta_project.stats._frequentist._contrasts import corrected_cells
 from meta_project.stats._frequentist._mvmeta import FloatArray, StudyData
-from meta_project.stats._frequentist._smd import hedges_j, hedges_k, pooled_sd
 from meta_project.stats._network import PooledNetwork, pooled_network
+from meta_project.stats._smd import hedges_j, hedges_k, pooled_sd
 from meta_project.stats._types import (
     BinaryNetwork,
     BinaryStudy,

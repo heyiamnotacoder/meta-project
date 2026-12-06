@@ -5,6 +5,10 @@ model per comparison with both direct and indirect evidence. Every run must conv
 (R-hat < 1.01 and effective sample size > 1000 for every reported parameter) or the fit
 fails with `NotConvergedError`; there is no silent result.
 
+The likelihood and link follow the Outcome, as gemtc's: binomial with a logit link for odds
+ratios; normal with an identity link for mean differences and with gemtc's `smd` link
+(Hedges' g) for standardised mean differences (ADR-0019).
+
 Unlike the frequentist engine, no study is left out for having no events: the arm-based
 binomial likelihood fits zero cells as they are, as gemtc does.
 """
@@ -19,8 +23,10 @@ from numpy.typing import NDArray
 from meta_project.stats._gemtc import (
     DIRECT,
     Design,
+    Link,
     consistency_design,
     effect_parameter,
+    link,
     node_split_design,
     om_scale,
     splittable_comparisons,
@@ -35,11 +41,14 @@ from meta_project.stats._types import (
     BinaryStudy,
     Comparison,
     ContinuousNetwork,
+    ContinuousStudy,
     Direction,
+    IntervalErrors,
     MonteCarloStandardErrors,
     Network,
     NetworkFit,
     NodeSplit,
+    NodeSplitMonteCarloErrors,
     NotConvergedError,
     ParameterConvergence,
     Ranking,
@@ -52,21 +61,36 @@ __all__ = ["fit_bayesian"]
 
 
 def fit_bayesian(network: Network, model: BayesianModel) -> NetworkFit:
-    if isinstance(network, ContinuousNetwork):
-        raise UnsupportedNetworkError(
-            "the Bayesian engine fits binary Outcomes only so far; continuous ones are #31"
-        )
-    pooled = pooled_network(_ArmLevel(network.reference, _arm_level_studies(network)))
+    # Two identical arms, so the type checker sees one study type per call of `_fit`.
+    match network:
+        case BinaryNetwork():
+            studies = _arm_level_studies(network.studies, BinaryStudy)
+            return _fit(_pooled(network.reference, studies), network.better, link(network), model)
+        case ContinuousNetwork():
+            continuous = _arm_level_studies(network.studies, ContinuousStudy)
+            return _fit(
+                _pooled(network.reference, continuous), network.better, link(network), model
+            )
+
+
+def _fit[S: (BinaryStudy, ContinuousStudy)](
+    pooled: PooledNetwork[S], better: Direction, gemtc_link: Link, model: BayesianModel
+) -> NetworkFit:
     scale = om_scale(pooled)
-    consistency = _fit_consistency(pooled, model, scale)
+    consistency = _fit_consistency(
+        consistency_design(pooled, gemtc_link), pooled.treatments, model, scale
+    )
     splits = tuple(
-        _fit_node_split(pooled, model, scale, t1, t2) for t1, t2 in splittable_comparisons(pooled)
+        _fit_node_split(
+            node_split_design(pooled, gemtc_link, t1, t2), pooled.reference, model, scale, t1, t2
+        )
+        for t1, t2 in splittable_comparisons(pooled)
     )
     return NetworkFit(
         reference=pooled.reference,
         effects=consistency.effects,
         league=consistency.league,
-        ranking=_ranking(pooled.treatments, consistency.draws, network.better),
+        ranking=_ranking(pooled.treatments, consistency.draws, better),
         node_splits=tuple(s.result for s in splits),
         tau2=consistency.tau2,
         diagnostics=BayesianDiagnostics(
@@ -75,31 +99,40 @@ def fit_bayesian(network: Network, model: BayesianModel) -> NetworkFit:
             om_scale=scale,
             convergence=consistency.convergence + tuple(c for s in splits for c in s.convergence),
             monte_carlo_error=consistency.monte_carlo_error,
+            node_split_monte_carlo_error=tuple(s.monte_carlo_error for s in splits),
         ),
         not_pooled=pooled.not_pooled,
     )
 
 
 @dataclass(frozen=True)
-class _ArmLevel:
+class _ArmLevel[S: (BinaryStudy, ContinuousStudy)]:
     reference: str
-    studies: tuple[BinaryStudy, ...]
+    studies: tuple[S, ...]
 
 
-def _arm_level_studies(network: BinaryNetwork) -> tuple[BinaryStudy, ...]:
-    studies = tuple(s for s in network.studies if isinstance(s, BinaryStudy))
-    if len(studies) < len(network.studies):
+def _pooled[S: (BinaryStudy, ContinuousStudy)](
+    reference: str, studies: tuple[S, ...]
+) -> PooledNetwork[S]:
+    return pooled_network(_ArmLevel(reference, studies))
+
+
+def _arm_level_studies[S: (BinaryStudy, ContinuousStudy)](
+    studies: tuple[object, ...], kind: type[S]
+) -> tuple[S, ...]:
+    arm_level = tuple(s for s in studies if isinstance(s, kind))
+    if len(arm_level) < len(studies):
         raise UnsupportedNetworkError(
             "the Bayesian engine fits arm-level studies only so far; contrast-level ones "
             "(gemtc's data.re) are #33"
         )
-    return studies
+    return arm_level
 
 
 @dataclass(frozen=True)
 class _Consistency:
     draws: NDArray[np.float64]
-    """(draws, treatments): each Treatment's log OR vs the reference, all chains pooled."""
+    """(draws, treatments): each Treatment's effect vs the reference, all chains pooled."""
     effects: tuple[RelativeEffect, ...]
     league: tuple[Comparison, ...]
     tau2: float
@@ -111,14 +144,16 @@ class _Consistency:
 class _NodeSplitRun:
     result: NodeSplit
     convergence: tuple[ParameterConvergence, ...]
+    monte_carlo_error: NodeSplitMonteCarloErrors
 
 
 def _fit_consistency(
-    pooled: PooledNetwork[BinaryStudy], model: BayesianModel, scale: float
+    design: Design, treatments: tuple[str, ...], model: BayesianModel, scale: float
 ) -> _Consistency:
-    others = pooled.treatments[1:]
+    """`treatments`: the reference first, then the Treatments of `design`'s parameters."""
+    reference, *others = treatments
     posterior, checks = _converged_run(
-        consistency_design(pooled),
+        design,
         model,
         scale,
         "the consistency model",
@@ -127,8 +162,8 @@ def _fit_consistency(
     # (chains, draws, treatments), the reference's column all zeros.
     by_chain = np.concatenate([np.zeros((*posterior.theta.shape[:2], 1)), posterior.theta], axis=2)
     draws = by_chain.reshape(-1, by_chain.shape[-1])
-    league = _league(pooled.treatments, draws)
-    vs_reference = {c.treatment: c for c in league if c.versus == pooled.reference}
+    league = _league(treatments, draws)
+    vs_reference = {c.treatment: c for c in league if c.versus == reference}
     return _Consistency(
         draws=draws,
         effects=tuple(
@@ -152,13 +187,12 @@ def _fit_consistency(
 
 
 def _fit_node_split(
-    pooled: PooledNetwork[BinaryStudy], model: BayesianModel, scale: float, t1: str, t2: str
+    design: Design, reference: str, model: BayesianModel, scale: float, t1: str, t2: str
 ) -> _NodeSplitRun:
-    design = node_split_design(pooled, t1, t2)
     column = {name: i for i, name in enumerate(design.parameters)}
 
     def vs_reference(posterior: Posterior, treatment: str) -> NDArray[np.float64]:
-        if treatment == pooled.reference:
+        if treatment == reference:
             return np.zeros(posterior.theta.shape[:2])
         return posterior.theta[:, :, column[effect_parameter(treatment)]]
 
@@ -182,6 +216,12 @@ def _fit_node_split(
             p_value=tail_p_value(split["direct"], split["indirect"]),
         ),
         convergence=tuple(replace(c, name=f"{label}: {c.name}") for c in checks),
+        monte_carlo_error=NodeSplitMonteCarloErrors(
+            treatment=t2,
+            versus=t1,
+            direct=IntervalErrors(*interval_mcse(split["direct"])),
+            indirect=IntervalErrors(*interval_mcse(split["indirect"])),
+        ),
     )
 
 

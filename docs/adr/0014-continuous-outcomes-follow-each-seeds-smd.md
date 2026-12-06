@@ -20,4 +20,4 @@ The MD is the same in both: each arm keeps its own SD (`meta`'s default, and Sta
 
 The reference fixtures are R `netmeta` 3.7-0 (with `meta` 9.0) on the Stowe 2010 Parkinson's network for both measures, and R `metafor` REML on contrasts built from `network_setup.ado`'s formulas (`tests/fixtures/stata/stowe-reml.R`); both styles match them to 1e-6. There is no Stata output for a continuous network yet: Seed Reproduction (#9) checks the Stata SMD against the Cochrane Seed's published numbers.
 
-The Bayesian engine (#8) takes continuous data as contrasts, as `gemtc`'s `data.re` does for the Drucker Seed's MD Outcomes; it adds that to `fit` for `ContinuousNetwork`. The daily update extracts continuous data and applies the design rules to it as ADR-0016 records.
+The Bayesian engine (#8) fits continuous Outcomes with gemtc's arm-based normal likelihood instead of contrasts, and its own SMD (ADR-0019). The daily update extracts continuous data and applies the design rules to it as ADR-0016 records.
