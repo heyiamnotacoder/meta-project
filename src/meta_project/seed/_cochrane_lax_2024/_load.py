@@ -45,6 +45,7 @@ from pathlib import Path
 
 from meta_project.evidence import (
     ArmData,
+    ContrastData,
     DataSource,
     EvidenceError,
     IncludedStudy,
@@ -286,8 +287,10 @@ def _finish(
     if outcome_id in applied.unusable:
         return set_aside(applied.unusable[outcome_id].rstrip("."), "unusable-design")
     notes.extend(describe(adjustment) for adjustment in applied.adjustments.get(outcome_id, ()))
+    arms = applied.outcomes[outcome_id]
+    assert not isinstance(arms, ContrastData)  # the Seed's rows are arms, never an estimate
     return _Loaded(
-        arms=applied.outcomes[outcome_id],
+        arms=arms,
         source=DataSource(data_source.file, data_source.rows, "; ".join(notes) or None),
         rob2=_rob2(chosen[0].head),
     )

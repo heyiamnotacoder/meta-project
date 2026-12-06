@@ -16,9 +16,13 @@ from meta_project.evidence import (
     ArmCount,
     ArmData,
     ArmMean,
+    ContrastData,
+    EffectMeasure,
     ExtractionProvenance,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
+    Outcome,
+    OutcomeData,
     OutcomeKind,
     OutcomeMismatch,
     ReportedWithoutData,
@@ -27,6 +31,7 @@ from meta_project.evidence import (
     ScreenedRecord,
     Treatment,
     treatment_name_key,
+    treatments_of,
 )
 from meta_project.evidence import StudyDesign as DesignKind
 from meta_project.extraction import _prompts
@@ -35,16 +40,25 @@ from meta_project.extraction._design_rules import (
     Adjustment,
     ClusterDesign,
     CrossoverDesign,
+    EstimateUsed,
     FirstPeriodData,
     ParallelDesign,
     ReportedArm,
     ReportedArms,
+    ReportedContrast,
     ReportedMeanArm,
     ReportedOutcome,
     StudyDesign,
+    UnusableEstimate,
     WithinParticipantDesign,
     apply_design_rules,
     describe,
+)
+from meta_project.extraction._estimate import (
+    ESTIMATE_MEASURES,
+    EstimateMeasure,
+    ReportedEstimate,
+    on_analysis_scale,
 )
 from meta_project.extraction._score_type import OtherScore, other_score
 from meta_project.extraction._spread import ReportedSpread, SdSource, describe_derived, sd_from
@@ -124,7 +138,7 @@ def extract(
     smd_other_score: dict[str, OtherScore] = {}
     for outcome in definition.outcomes:  # definition order, the first answer for each
         raw = next((o for o in raw_outcomes if _get(o, "outcome") == outcome.id), None)
-        parsed = None if raw is None else _reported_outcome(raw, outcome.kind, treatments)
+        parsed = None if raw is None else _reported_outcome(raw, outcome, treatments)
         other = other_score(raw) if outcome.kind == "continuous" else None
         if isinstance(parsed, _Parsed) and other is not None:
             if outcome.effect_measure == "MD":
@@ -139,7 +153,7 @@ def extract(
             if (judgement := _rob2(_get(raw, "rob2"))) is not None:
                 rob2[outcome.id] = judgement
     applied = apply_design_rules(design, reported)
-    analysable = {o: arms for o, arms in applied.outcomes.items() if len(arms) >= 2}
+    analysable = {o: d for o, d in applied.outcomes.items() if len(treatments_of(d)) >= 2}
     notes = {
         o: _note(
             parsed_outcomes[o].derived_for(applied.adjustments.get(o, ())),
@@ -156,8 +170,8 @@ def extract(
     for o, other in smd_other_score.items():
         if o not in analysable:
             continue
-        arms = analysable.pop(o)
-        in_network = _arms_on(arms, existing)
+        pooled = analysable.pop(o)
+        in_network = () if isinstance(pooled, ContrastData) else _arms_on(pooled, existing)
         if len(in_network) >= 2:
             other_score_mismatches.append(
                 OutcomeMismatch(o, other.reported_as, other.why, in_network, note=notes[o])
@@ -235,15 +249,9 @@ def _mismatches(
         if parsed is None or isinstance(parsed, ReportedWithoutData):
             continue
         arms, derived = parsed
-        flagged = ReportedOutcome(
-            arms=arms,
-            first_period_arms=None,
-            paired_estimate=False,
-            cluster_adjusted_estimate=False,
-        )
-        applied = apply_design_rules(design, {str(outcome): flagged})
+        applied = apply_design_rules(design, {str(outcome): ReportedOutcome(arms)})
         pooled = applied.outcomes.get(str(outcome), ())
-        if len(pooled) >= 2:
+        if not isinstance(pooled, ContrastData) and len(pooled) >= 2:
             found[str(outcome)] = OutcomeMismatch(
                 str(outcome),
                 reported_as.strip(),
@@ -279,9 +287,9 @@ class _TreatmentMap:
         self._by_name[new.name_key] = new.id
         return new.id
 
-    def used_new(self, outcomes: Mapping[str, ArmData]) -> tuple[Treatment, ...]:
-        """The new Treatments that an arm kept in `outcomes` uses, in order of creation."""
-        used = {arm.treatment for arms in outcomes.values() for arm in arms}
+    def used_new(self, outcomes: Mapping[str, OutcomeData]) -> tuple[Treatment, ...]:
+        """The new Treatments that data kept in `outcomes` uses, in order of creation."""
+        used = {treatment for data in outcomes.values() for treatment in treatments_of(data)}
         return tuple(t for t in self._new.values() if t.id in used)
 
     def _free_id(self, name: str) -> str:
@@ -349,16 +357,19 @@ class _Parsed:
     """A clause when an MD Outcome pools the other score type than its definition's."""
 
     def derived_for(self, adjustments: Sequence[Adjustment]) -> tuple[str, ...]:
-        """The clauses for the arms the design rules used."""
+        """The clauses for the arms the design rules used: none for a reported estimate."""
+        if any(isinstance(a, EstimateUsed) for a in adjustments):
+            return self.score_clause
         used = self.first_period_derived if FirstPeriodData() in adjustments else self.derived
         return (*self.score_clause, *used)
 
 
 def _reported_outcome(
-    raw: object, kind: OutcomeKind, treatments: _TreatmentMap
+    raw: object, outcome: Outcome, treatments: _TreatmentMap
 ) -> _Parsed | ReportedWithoutData | None:
     """One Outcome as the source reports it; "data not extractable" when its numbers can't
     be used; None when it has no list of arms."""
+    kind = outcome.kind
     parsed = _reported_arms(_get(raw, "arms"), kind, treatments)
     if parsed is None or isinstance(parsed, ReportedWithoutData):
         return parsed
@@ -376,12 +387,33 @@ def _reported_outcome(
         ReportedOutcome(
             arms=arms,
             first_period_arms=first_period_arms,
-            paired_estimate=_get(raw, "paired_estimate") is True,
-            cluster_adjusted_estimate=_get(raw, "cluster_adjusted_estimate") is True,
+            estimate=_estimate(_get(raw, "estimate"), outcome.effect_measure, treatments),
         ),
         _clauses(derived),
         _clauses(first_period_derived),
     )
+
+
+def _estimate(
+    raw: object, measure: EffectMeasure, treatments: _TreatmentMap
+) -> ReportedContrast | UnusableEstimate | None:
+    """The reported estimate on the Outcome's analysis scale, or why it can't be used;
+    None when the source reports none."""
+    if raw is None:
+        return None
+    value, reported_measure = _number(_get(raw, "value")), _get(raw, "measure")
+    if value is None or reported_measure not in ESTIMATE_MEASURES:
+        return UnusableEstimate("its value or measure is missing")
+    estimate = ReportedEstimate(
+        treatment=treatments.resolve(_get(raw, "treatment"), _get(raw, "new_treatment_name")),
+        versus=treatments.resolve(_get(raw, "versus"), _get(raw, "versus_new_treatment_name")),
+        measure=cast(EstimateMeasure, reported_measure),
+        value=value,
+        ci_lower=_number(_get(raw, "ci_lower")),
+        ci_upper=_number(_get(raw, "ci_upper")),
+        standard_error=_number(_get(raw, "standard_error")),
+    )
+    return on_analysis_scale(estimate, measure)
 
 
 _Derived = dict[SdSource, list[str]]

@@ -5,7 +5,15 @@ import statistics
 
 import pytest
 
-from meta_project.evidence import ArmCount, ArmData, ArmMean
+from meta_project.evidence import (
+    ArmContrast,
+    ArmCount,
+    ArmData,
+    ArmMean,
+    BaselineArm,
+    ContrastData,
+    OutcomeData,
+)
 from meta_project.extraction import (
     DEFAULT_ICC,
     ArmsOutsideNetwork,
@@ -13,11 +21,14 @@ from meta_project.extraction import (
     CombinedArms,
     CrossoverDesign,
     DesignEffect,
+    EstimateUsed,
     FirstPeriodData,
     ParallelDesign,
     ReportedArm,
+    ReportedContrast,
     ReportedMeanArm,
     ReportedOutcome,
+    UnusableEstimate,
     WithinParticipantDesign,
     apply_design_rules,
     describe,
@@ -28,8 +39,13 @@ def arm(label: str, treatment: str | None, events: int, total: int) -> ReportedA
     return ReportedArm(label=label, treatment=treatment, events=events, total=total)
 
 
-def participants(arms: ArmData) -> int:
-    return sum(a.total for a in arms)
+def participants(data: OutcomeData) -> int:
+    return sum(a.total for a in arms_of(data))
+
+
+def arms_of(data: OutcomeData) -> ArmData:
+    assert not isinstance(data, ContrastData)
+    return data
 
 
 def test_a_parallel_two_arm_trial_passes_through_unchanged() -> None:
@@ -102,19 +118,85 @@ def test_crossover_uses_first_period_data_and_never_the_pooled_periods() -> None
     assert applied.adjustments == {"easi75": (FirstPeriodData(),)}
 
 
+PAIRED = ReportedContrast("a", "pbo", "OR", 1.41, 0.39, "odds ratio 4.1 (95% CI 1.9 to 8.8)")
+
+
+def test_crossover_prefers_its_paired_estimate_to_first_period_data() -> None:
+    applied = apply_design_rules(
+        CrossoverDesign(),
+        {
+            "easi75": ReportedOutcome(
+                arms=(arm("drug", "a", 30, 60), arm("pbo", "pbo", 12, 60)),
+                first_period_arms=(arm("drug", "a", 14, 30), arm("pbo", "pbo", 5, 30)),
+                estimate=PAIRED,
+            )
+        },
+    )
+
+    assert applied.outcomes == {
+        "easi75": ContrastData(BaselineArm("pbo"), (ArmContrast("a", 1.41, 0.39),))
+    }
+    (used,) = applied.adjustments["easi75"]
+    assert used == EstimateUsed("paired", "odds ratio 4.1 (95% CI 1.9 to 8.8)")
+    assert describe(used) == "paired estimate used: odds ratio 4.1 (95% CI 1.9 to 8.8)"
+
+
+def test_a_cluster_trial_with_only_a_cluster_adjusted_estimate_is_pooled() -> None:
+    adjusted = ReportedContrast("a", "pbo", "MD", -1.2, 0.4, "mean difference -1.2 (SE 0.4)")
+
+    applied = apply_design_rules(
+        ClusterDesign(mean_cluster_size=None, icc=None),
+        {"itch": ReportedOutcome(arms=(), estimate=adjusted)},
+    )
+
+    assert applied.outcomes == {
+        "itch": ContrastData(BaselineArm("pbo"), (ArmContrast("a", -1.2, 0.4),))
+    }
+    assert applied.adjustments == {
+        "itch": (EstimateUsed("cluster-adjusted", "mean difference -1.2 (SE 0.4)"),)
+    }
+
+
 @pytest.mark.parametrize(
-    ("paired_estimate", "reason_mentions"),
-    [(False, "neither paired nor first-period"), (True, "paired")],
+    ("estimate", "reason"),
+    [
+        (ReportedContrast(None, "pbo", "OR", 1.41, 0.39, "odds ratio 4.1"), "outside the network"),
+        # A paired SMD is standardised by the SD of within-participant differences.
+        (ReportedContrast("a", "pbo", "SMD", 0.8, 0.2, "SMD 0.8"), "standardised"),
+        (UnusableEstimate("it is a risk ratio"), "it is a risk ratio"),
+    ],
+)
+def test_an_estimate_that_cannot_be_used_falls_back_to_the_arms(
+    estimate: ReportedContrast | UnusableEstimate, reason: str
+) -> None:
+    first_period = (arm("drug", "a", 14, 30), arm("pbo", "pbo", 5, 30))
+    fallback = apply_design_rules(
+        CrossoverDesign(),
+        {"easi75": ReportedOutcome(arms=(), first_period_arms=first_period, estimate=estimate)},
+    )
+    nothing = apply_design_rules(
+        CrossoverDesign(), {"easi75": ReportedOutcome(arms=(), estimate=estimate)}
+    )
+
+    assert fallback.adjustments == {"easi75": (FirstPeriodData(),)}
+    assert nothing.outcomes == {}
+    assert reason in nothing.unusable["easi75"]
+    assert "paired estimate" in nothing.unusable["easi75"]
+
+
+@pytest.mark.parametrize(
+    ("estimate", "reason_mentions"),
+    [(None, "neither a paired estimate nor first-period"), (UnusableEstimate("why"), "why")],
 )
 def test_crossover_without_first_period_data_is_unusable_for_that_outcome_only(
-    paired_estimate: bool, reason_mentions: str
+    estimate: UnusableEstimate | None, reason_mentions: str
 ) -> None:
     applied = apply_design_rules(
         CrossoverDesign(),
         {
             "easi75": ReportedOutcome(
                 arms=(arm("drug", "a", 30, 60), arm("pbo", "pbo", 12, 60)),
-                paired_estimate=paired_estimate,
+                estimate=estimate,
             ),
             "sae": ReportedOutcome(
                 arms=(arm("drug", "a", 2, 60), arm("pbo", "pbo", 1, 60)),
@@ -157,18 +239,21 @@ def test_cluster_trial_uses_its_own_reported_icc_over_the_default() -> None:
 
 
 @pytest.mark.parametrize(
-    ("adjusted_estimate", "reason_mentions"),
-    [(False, "neither a cluster-adjusted estimate nor"), (True, "cluster-adjusted")],
+    ("estimate", "reason_mentions"),
+    [
+        (None, "neither a cluster-adjusted estimate nor"),
+        (UnusableEstimate("it is a hazard ratio"), "cluster-adjusted estimate can't be used"),
+    ],
 )
 def test_cluster_trial_without_a_cluster_size_is_unusable(
-    adjusted_estimate: bool, reason_mentions: str
+    estimate: UnusableEstimate | None, reason_mentions: str
 ) -> None:
     applied = apply_design_rules(
         ClusterDesign(mean_cluster_size=None, icc=None),
         {
             "easi75": ReportedOutcome(
                 arms=(arm("drug", "a", 30, 300), arm("pbo", "pbo", 15, 300)),
-                cluster_adjusted_estimate=adjusted_estimate,
+                estimate=estimate,
             )
         },
     )
@@ -247,7 +332,7 @@ def test_continuous_arms_on_one_treatment_combine_into_the_summary_of_all_their_
 
     applied = apply_design_rules(ParallelDesign(), {"itch": ReportedOutcome(arms=reported)})
 
-    drug, placebo = applied.outcomes["itch"]
+    drug, placebo = arms_of(applied.outcomes["itch"])
     assert isinstance(drug, ArmMean) and isinstance(placebo, ArmMean)
     everyone = LOW + MID + HIGH
     assert (drug.treatment, drug.total) == ("a", len(everyone))
@@ -310,7 +395,10 @@ def test_a_crossover_trials_continuous_outcome_uses_first_period_means() -> None
         },
     )
 
-    assert [(a.treatment, a.total) for a in applied.outcomes["itch"]] == [("a", 4), ("pbo", 5)]
+    assert [(a.treatment, a.total) for a in arms_of(applied.outcomes["itch"])] == [
+        ("a", 4),
+        ("pbo", 5),
+    ]
 
 
 @pytest.mark.parametrize(

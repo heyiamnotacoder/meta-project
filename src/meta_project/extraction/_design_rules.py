@@ -3,16 +3,28 @@
 Cochrane Handbook rules for multi-arm, crossover and cluster trials (spec #1, stories
 51-53), applied per Outcome, because what a study reports can differ by Outcome. What
 each rule does, and why a shared control is never split, is in ADR-0006; how the rules
-treat a continuous Outcome's means and SDs, in ADR-0016.
+treat a continuous Outcome's means and SDs, in ADR-0016. A crossover trial's paired
+estimate and a cluster trial's cluster-adjusted estimate are preferred to its arms, and
+enter as contrast-level data (ADR-0020).
 """
 
 import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from functools import reduce
-from typing import TypeIs, assert_never
+from typing import Literal, TypeIs, assert_never
 
-from meta_project.evidence import ArmCount, ArmData, ArmMean, OutcomeKind
+from meta_project.evidence import (
+    ArmContrast,
+    ArmCount,
+    ArmData,
+    ArmMean,
+    BaselineArm,
+    ContrastData,
+    EffectMeasure,
+    OutcomeData,
+    OutcomeKind,
+)
 
 DEFAULT_ICC = 0.05
 """The intra-cluster correlation assumed when a cluster trial doesn't report its own."""
@@ -68,6 +80,30 @@ ReportedArms = tuple[ReportedArm, ...] | tuple[ReportedMeanArm, ...]
 
 
 @dataclass(frozen=True)
+class ReportedContrast:
+    """An effect estimate a study reports for `treatment` vs `versus`, on the Outcome's
+    analysis scale (log odds ratio, MD or SMD), with its standard error."""
+
+    treatment: str | None
+    """The Treatment it is the effect of, or None when it isn't in the network."""
+    versus: str | None
+    """The Treatment it is compared with, or None when it isn't in the network."""
+    measure: EffectMeasure
+    estimate: float
+    standard_error: float
+    as_reported: str
+    """The estimate as the source gives it, e.g. "odds ratio 4.1 (95% CI 1.9 to 8.8)"."""
+
+
+@dataclass(frozen=True)
+class UnusableEstimate:
+    """A reported estimate that can't be used, and why: a clause such as "it is a risk
+    ratio, not an odds ratio"."""
+
+    reason: str
+
+
+@dataclass(frozen=True)
 class ReportedOutcome:
     """What a study reports for one Outcome."""
 
@@ -76,10 +112,9 @@ class ReportedOutcome:
     periods. Cluster trial: data not adjusted for clustering."""
     first_period_arms: ReportedArms | None = None
     """Crossover trial only: the first period's data, when reported."""
-    paired_estimate: bool = False
-    """Crossover trial only: a within-patient (paired) effect estimate is reported."""
-    cluster_adjusted_estimate: bool = False
-    """Cluster trial only: an effect estimate adjusted for clustering is reported."""
+    estimate: ReportedContrast | UnusableEstimate | None = None
+    """Crossover trial: its paired (within-participant) estimate. Cluster trial: its
+    estimate adjusted for clustering. None when not reported, and for other designs."""
 
     def __post_init__(self) -> None:
         arms = (*self.arms, *(self.first_period_arms or ()))
@@ -165,7 +200,19 @@ class DesignEffect:
     kind: OutcomeKind = "binary"
 
 
-Adjustment = ArmsOutsideNetwork | CombinedArms | FirstPeriodData | DesignEffect
+EstimateKind = Literal["paired", "cluster-adjusted"]
+
+
+@dataclass(frozen=True)
+class EstimateUsed:
+    """A crossover trial's paired estimate, or a cluster trial's cluster-adjusted one, was
+    used instead of its arms."""
+
+    kind: EstimateKind
+    as_reported: str
+
+
+Adjustment = ArmsOutsideNetwork | CombinedArms | FirstPeriodData | DesignEffect | EstimateUsed
 """What a design rule changed, in order, for the Update Note to state."""
 
 
@@ -187,6 +234,8 @@ def describe(adjustment: Adjustment) -> str:
             if kind == "continuous":
                 return f"participants {divided}; means and SDs unchanged"
             return f"events and participants {divided}"
+        case EstimateUsed(kind=kind, as_reported=as_reported):
+            return f"{kind} estimate used: {as_reported}"
         case _:
             assert_never(adjustment)
 
@@ -195,9 +244,9 @@ def describe(adjustment: Adjustment) -> str:
 class AppliedDesign:
     """One study after the design rules, ready for the evidence store."""
 
-    outcomes: Mapping[str, ArmData]
+    outcomes: Mapping[str, OutcomeData]
     """Arm data for each Outcome with at least one arm in the network, of the reported
-    arms' kind. One with a single
+    arms' kind, or the contrast-level data of a reported estimate. One with a single
     Treatment adds no comparison; stats lists it as not pooled."""
     unusable: Mapping[str, str]
     """Outcomes reported but unusable because of the design, each with its reason as one
@@ -216,15 +265,15 @@ def apply_design_rules(
     """Apply the design rules to every Outcome a study reports."""
     if not 0 <= default_icc <= 1:
         raise ValueError(f"default_icc must be between 0 and 1, got {default_icc}")
-    analysable: dict[str, ArmData] = {}
+    analysable: dict[str, OutcomeData] = {}
     unusable: dict[str, str] = {}
     adjustments: dict[str, tuple[Adjustment, ...]] = {}
     for outcome_id, reported in outcomes.items():
         result = _apply_to_outcome(design, reported, default_icc)
         if isinstance(result, _Unusable):
             unusable[outcome_id] = result.reason
-        elif result.arms:
-            analysable[outcome_id] = result.arms
+        elif result.data:
+            analysable[outcome_id] = result.data
             if result.adjustments:
                 adjustments[outcome_id] = result.adjustments
     return AppliedDesign(outcomes=analysable, unusable=unusable, adjustments=adjustments)
@@ -237,47 +286,87 @@ class _Unusable:
 
 @dataclass(frozen=True)
 class _Analysable:
+    data: OutcomeData
+    adjustments: tuple[Adjustment, ...]
+
+
+@dataclass(frozen=True)
+class _Arms:
+    """Arm data after the rules applied so far."""
+
     arms: ArmData
     adjustments: tuple[Adjustment, ...]
+
+    def analysable(self) -> _Analysable:
+        return _Analysable(self.arms, self.adjustments)
 
 
 def _apply_to_outcome(
     design: StudyDesign, reported: ReportedOutcome, default_icc: float
 ) -> _Analysable | _Unusable:
-    result = _apply_rule(design, reported, default_icc)
-    if isinstance(result, _Analysable) and not result.arms:
-        # No arm counts in the network, but an estimate: listed, not silently lost.
-        if reported.cluster_adjusted_estimate:
-            return _Unusable(
-                "The trial reports only a cluster-adjusted estimate, which can't be pooled yet."
+    match design:
+        case CrossoverDesign() | ClusterDesign():
+            kind: EstimateKind = (
+                "paired" if isinstance(design, CrossoverDesign) else "cluster-adjusted"
             )
-        if reported.paired_estimate:
-            return _Unusable("The trial reports only a paired estimate, which can't be pooled yet.")
-    return result
+            estimate = _usable(reported.estimate, kind)
+            if isinstance(estimate, _Analysable):
+                return estimate
+            result = _apply_rule(design, reported, default_icc, estimate)
+            if isinstance(result, _Analysable) and not result.data and estimate is not None:
+                # No arm data in the network, but an estimate: listed, not silently lost.
+                return _Unusable(f"The trial's {kind} estimate can't be used ({estimate.reason}).")
+            return result
+        case _:
+            return _apply_rule(design, reported, default_icc, None)
+
+
+def _usable(
+    estimate: ReportedContrast | UnusableEstimate | None, kind: EstimateKind
+) -> _Analysable | UnusableEstimate | None:
+    """A reported estimate as contrast-level data, or why it can't be used."""
+    if not isinstance(estimate, ReportedContrast):
+        return estimate
+    if estimate.treatment is None or estimate.versus is None:
+        return UnusableEstimate("it compares a Treatment outside the network")
+    if estimate.treatment == estimate.versus:
+        return UnusableEstimate("it compares a Treatment with itself")
+    if estimate.measure == "SMD" and kind == "paired":
+        return UnusableEstimate(
+            "a paired SMD is standardised by the SD of within-participant differences, "
+            "so it can't be pooled with parallel trials' SMDs"
+        )
+    contrast = ArmContrast(estimate.treatment, estimate.estimate, estimate.standard_error)
+    return _Analysable(
+        ContrastData(BaselineArm(estimate.versus), (contrast,)),
+        (EstimateUsed(kind, estimate.as_reported),),
+    )
 
 
 def _apply_rule(
-    design: StudyDesign, reported: ReportedOutcome, default_icc: float
+    design: StudyDesign,
+    reported: ReportedOutcome,
+    default_icc: float,
+    estimate: UnusableEstimate | None,
 ) -> _Analysable | _Unusable:
     match design:
         case ParallelDesign():
-            return _combine_arms(reported.arms)
+            return _combine_arms(reported.arms).analysable()
         case CrossoverDesign():
             if not reported.first_period_arms:
                 return _Unusable(
-                    "Crossover trial reports only a paired estimate, which can't be "
-                    "pooled yet, and no first-period data."
-                    if reported.paired_estimate
-                    else "Crossover trial reports neither paired nor first-period data."
+                    "Crossover trial reports neither a paired estimate nor first-period data."
+                    if estimate is None
+                    else f"Crossover trial's paired estimate can't be used ({estimate.reason}), "
+                    "and it reports no first-period data."
                 )
-            return _combine_arms(reported.first_period_arms, FirstPeriodData())
+            return _combine_arms(reported.first_period_arms, FirstPeriodData()).analysable()
         case ClusterDesign(mean_cluster_size=None):
             return _Unusable(
-                "Cluster trial reports only a cluster-adjusted estimate, which can't be "
-                "pooled yet, and no mean cluster size."
-                if reported.cluster_adjusted_estimate
-                else "Cluster trial reports neither a cluster-adjusted estimate nor a "
-                "mean cluster size."
+                "Cluster trial reports neither a cluster-adjusted estimate nor a mean cluster size."
+                if estimate is None
+                else f"Cluster trial's cluster-adjusted estimate can't be used "
+                f"({estimate.reason}), and it reports no mean cluster size."
             )
         case ClusterDesign(mean_cluster_size=cluster_size, icc=icc):
             assert cluster_size is not None  # the case above took None
@@ -302,7 +391,7 @@ def _apply_rule(
             assert_never(design)
 
 
-def _combine_arms(arms: ReportedArms, *done: Adjustment) -> _Analysable:
+def _combine_arms(arms: ReportedArms, *done: Adjustment) -> _Arms:
     """Leave out arms outside the network and combine arms on one Treatment, in reported
     order: counts are summed, and means and SDs combined by the Handbook formula."""
     outside = tuple(arm.label for arm in arms if arm.treatment is None)
@@ -319,7 +408,7 @@ def _combine_arms(arms: ReportedArms, *done: Adjustment) -> _Analysable:
         )
     if len(combined) < len(arms) - len(outside):
         done = (*done, CombinedArms(_kind(arms)))
-    return _Analysable(combined, done)
+    return _Arms(combined, done)
 
 
 def _are_means(arms: ReportedArms) -> TypeIs[tuple[ReportedMeanArm, ...]]:
@@ -370,9 +459,7 @@ def _combine_means(a: ArmMean, b: ArmMean) -> ArmMean:
     return ArmMean(a.treatment, mean, math.sqrt((within + between) / (n - 1)), n)
 
 
-def _divide_by_design_effect(
-    analysable: _Analysable, effect: DesignEffect
-) -> _Analysable | _Unusable:
+def _divide_by_design_effect(analysable: _Arms, effect: DesignEffect) -> _Analysable | _Unusable:
     """Divide each arm's participants, and a binary arm's events, by the design effect.
     A continuous arm keeps its mean and SD (Cochrane Handbook section 23.1.4)."""
     arms: ArmData

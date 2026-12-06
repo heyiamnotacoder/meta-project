@@ -65,8 +65,7 @@ def test_an_unusable_rob_2_answer_leaves_only_that_outcome_unassessed(
     (tmp_path / "lma").mkdir()
     (tmp_path / "lma" / "living-meta-analysis.yaml").write_text(DEFINITION)
     definition = EvidenceStore(tmp_path).load("lma").definition
-    as_reported = {"first_period_arms": None, "paired_estimate": False}
-    as_reported |= {"cluster_adjusted_estimate": False}
+    as_reported = {"first_period_arms": None, "estimate": None}
     response = {"outcome": "response", "arms": ARMS, "rob2": GOOD} | as_reported
     sae = {"outcome": "sae", "arms": ARMS} | as_reported | ({} if bad is None else {"rob2": bad})
     parallel = {"kind": "parallel", "mean_cluster_size": None, "icc": None}
