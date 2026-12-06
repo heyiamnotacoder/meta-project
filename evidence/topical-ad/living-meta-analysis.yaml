@@ -55,6 +55,7 @@ seed:
   data: https://doi.org/10.17605/OSF.IO/6UJGA
   last_search: 2023-06-29
   republish: derived-estimates-only
+  data_signed_off: {by: Dhruvik, date: 2026-12-06}
 treatments:
   - {id: placebo, name: "placebo/vehicle"}
   - {id: ruxolitinib-1-5pct, name: "ruxolitinib 1.5%"}
