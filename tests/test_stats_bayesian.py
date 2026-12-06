@@ -2,9 +2,10 @@
 
 Three gemtc models: binomial likelihood with logit link on the smoking network (odds
 ratios), and normal likelihood on the Parkinson's network with identity link (mean
-differences) and smd link (standardised mean differences), #31. The smoking network is also
-fitted with a Seed's own priors: a fixed om.scale and a log-normal prior on the
-between-study variance, as the systemic Seed set them (#10).
+differences) and smd link (standardised mean differences), #31. Both networks again with
+made-up contrast-level studies added (gemtc's `data.re` beside `data.ab`), #33. The smoking
+network is also fitted with a Seed's own priors: a fixed om.scale and a log-normal prior on
+the between-study variance, as the systemic Seed set them (#10).
 """
 
 import json
@@ -16,6 +17,7 @@ from typing import Any
 import pytest
 
 from meta_project.stats import (
+    ArmContrast,
     BayesianDiagnostics,
     BayesianModel,
     BayesianPriors,
@@ -25,6 +27,7 @@ from meta_project.stats import (
     ContinuousArm,
     ContinuousNetwork,
     ContinuousStudy,
+    ContrastStudy,
     Effects,
     LogNormalVariance,
     Network,
@@ -87,6 +90,32 @@ def _parkinson(measure: str) -> ContinuousNetwork:
     )
 
 
+def _contrast_studies(reference: dict[str, Any]) -> tuple[ContrastStudy, ...]:
+    return tuple(
+        ContrastStudy(
+            s["study"],
+            s["baseline"],
+            tuple(ArmContrast(c["treatment"], c["estimate"], c["se"]) for c in s["contrasts"]),
+            baseline_standard_error=s["baseline_se"],
+        )
+        for s in reference["contrast_studies"]
+    )
+
+
+def _with_contrast_studies(network: Network, reference: dict[str, Any]) -> Network:
+    """`network` with the fixture's contrast-level studies added after its own."""
+    if isinstance(network, BinaryNetwork):
+        return BinaryNetwork(
+            network.reference, (*network.studies, *_contrast_studies(reference)), network.better
+        )
+    return ContinuousNetwork(
+        network.reference,
+        (*network.studies, *_contrast_studies(reference)),
+        network.better,
+        network.measure,
+    )
+
+
 @dataclass(frozen=True)
 class Case:
     """One gemtc reference fit: the network, the effects model, our run length and gemtc's
@@ -101,6 +130,8 @@ class Case:
     relative_effects: dict[str, Any] | None = None
     """gemtc's fit of the same data given as relative effects (`data.re`), for MD only."""
     priors: BayesianPriors = field(default_factory=BayesianPriors)
+    node_split_bound_floor: float = 3 * TOLERANCE
+    """How far a node-split CrI bound may miss gemtc's whatever its Monte Carlo error."""
 
 
 def _case(name: str) -> Case:
@@ -111,6 +142,28 @@ def _case(name: str) -> Case:
     effects: Effects = "common" if effects_name == "common" else "random"
     if dataset == "smoking":
         return Case(_smoking(), effects, _load("smoking")[effects], SamplerSettings())
+    if dataset == "mixed":
+        # The base networks plus contrast-level studies (gemtc data.ab + data.re). The MD and
+        # SMD ones are as sparse as the Parkinson's network itself, so they get its run lengths,
+        # and about sixty medians and bounds are checked per fit: at 3 MCSE one of them misses
+        # by chance in about one run in seven (GitHub's machines draw differently from ours),
+        # at 3.5 in about one in thirty-five.
+        # Under random effects the MD network's A-E direct estimate rests on one contrast-level
+        # study, so its CrI is the heterogeneity SD's tail. Its lower bound came out between
+        # -3.19 and -3.24 in six of our runs at 20,000 draws (MCSE 0.016) and at -3.24 and
+        # -3.26 in gemtc's two: about 0.03 apart (the SD's posterior median is 0.35 here and
+        # 0.36 in gemtc). Its node-split bounds may miss by 0.1.
+        mixed = _load(f"contrast-level-{measure.lower()}")
+        base = _smoking() if measure == "OR" else _parkinson(measure)
+        sparse_random = measure == "MD" and effects == "random"
+        return Case(
+            _with_contrast_studies(base, mixed),
+            effects,
+            mixed[effects],
+            SamplerSettings(draws=20000) if sparse_random else SamplerSettings(),
+            mcse_multiple=SEED_REPRODUCTION if measure == "OR" else 3.5,
+            node_split_bound_floor=5 * TOLERANCE if sparse_random else 3 * TOLERANCE,
+        )
     reference = _load("parkinson")
     relative_effects = reference["MD_relative_effects"][effects] if measure == "MD" else None
     # A check of the normal-likelihood model, not a Seed Reproduction (the MD tolerance is
@@ -140,6 +193,11 @@ CASES = [
     "parkinson-MD-random",
     "parkinson-SMD-common",
     "parkinson-SMD-random",
+    "mixed-OR-common",
+    "mixed-OR-random",
+    "mixed-MD-common",
+    "mixed-MD-random",
+    "mixed-SMD-common",
 ]
 
 
@@ -175,6 +233,49 @@ def test_a_mean_difference_from_arms_matches_gemtc_fed_relative_effects(
         pytest.skip("only mean differences have a relative-effects form in gemtc")
 
     _assert_effects_match(network_fit, case.relative_effects, case.mcse_multiple)
+
+
+def test_a_network_of_contrast_level_studies_only_matches_gemtc() -> None:
+    """The Parkinson's network given only as relative effects (`data.re`), as gemtc fitted
+    it: no arm-level study at all."""
+    reference = _load("parkinson")
+    studies: dict[str, list[dict[str, Any]]] = {}
+    for arm in reference["arms"]:
+        studies.setdefault(arm["study"], []).append(arm)
+
+    def as_contrasts(study_id: str, arms: list[dict[str, Any]]) -> ContrastStudy:
+        base, *others = arms
+        base_variance = base["sd"] ** 2 / base["total"]
+        return ContrastStudy(
+            study_id,
+            base["treatment"],
+            tuple(
+                ArmContrast(
+                    arm["treatment"],
+                    arm["mean"] - base["mean"],
+                    math.sqrt(arm["sd"] ** 2 / arm["total"] + base_variance),
+                )
+                for arm in others
+            ),
+            baseline_standard_error=math.sqrt(base_variance) if len(others) > 1 else None,
+        )
+
+    network = ContinuousNetwork(
+        reference["reference"],
+        tuple(as_contrasts(s, arms) for s, arms in studies.items()),
+        reference["better"],
+        "MD",
+    )
+    expected = reference["MD_relative_effects"]["common"]
+
+    # Longer runs: at the default length this seed's upper limits sit 3.4 MCSE from gemtc's.
+    network_fit = fit(
+        network,
+        BayesianModel("common", random_seed=RANDOM_SEED, sampler=SamplerSettings(draws=10000)),
+    )
+
+    _assert_effects_match(network_fit, expected, 3)
+    assert _diagnostics(network_fit).om_scale == pytest.approx(expected["om_scale"], abs=1e-12)
 
 
 def test_om_scale_matches_gemtc(fitted_case: tuple[NetworkFit, Case]) -> None:
@@ -246,11 +347,12 @@ def test_node_splits_match_gemtc(fitted_case: tuple[NetworkFit, Case]) -> None:
             bounds = [(sign * interval.lower, se.lower), (sign * interval.upper, se.upper)]
             (lower, lower_se), (upper, upper_se) = sorted(bounds)
             # Node-split posteriors are wider than the network's, so allow twice the tolerance
-            # for the median and three times for the bounds, or the Monte Carlo error.
+            # for the median and more for the bounds, or the Monte Carlo error.
+            bound_floor = case.node_split_bound_floor
             for value, value_se, target, floor in [
                 (sign * interval.estimate, se.estimate, theirs["median"], 2 * TOLERANCE),
-                (lower, lower_se, theirs["lower"], 3 * TOLERANCE),
-                (upper, upper_se, theirs["upper"], 3 * TOLERANCE),
+                (lower, lower_se, theirs["lower"], bound_floor),
+                (upper, upper_se, theirs["upper"], bound_floor),
             ]:
                 assert value == pytest.approx(target, abs=max(floor, case.mcse_multiple * value_se))
         assert split.p_value == pytest.approx(want["p_value"], abs=P_VALUE_TOLERANCE)
