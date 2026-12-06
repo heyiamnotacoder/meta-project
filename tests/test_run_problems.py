@@ -20,6 +20,7 @@ from meta_project.llm import (
     SpendEntry,
     SpendLog,
     Usage,
+    UsageLimitReached,
 )
 from meta_project.pipeline import run_daily_update
 from meta_project.retrieval import Retriever
@@ -215,3 +216,42 @@ def test_spend_from_last_month_does_not_count_and_each_call_is_logged(tmp_path: 
 
     assert inner.calls == 2, "November's $1.00 doesn't count against December"
     assert SpendLog(tmp_path).month_total("2026-12") == Decimal("0.014"), "read back from disk"
+
+
+@dataclass
+class LimitedLlm(FakeLlm):
+    """A Claude subscription whose usage limit runs out after `calls_left` calls."""
+
+    calls_left: int = 0
+
+    def complete_json(self, request: LlmRequest) -> LlmReply:
+        if self.calls_left == 0:
+            raise UsageLimitReached("Claude AI usage limit reached")
+        self.calls_left -= 1
+        return super().complete_json(request)
+
+
+def test_reaching_the_subscription_limit_stops_the_whole_run_and_opens_one_issue(
+    tmp_path: Path,
+) -> None:
+    store = _two_lma_store(tmp_path / "evidence")
+    llm = LimitedLlm(calls_left=2)
+    pubmed = FakeSource([_record("1", date(2026, 11, 20)), _record("2", date(2026, 11, 21))])
+    issues = FakeIssues()
+
+    report = run_daily_update(
+        store,
+        DECEMBER_3RD.date(),
+        sources={"pubmed": pubmed},
+        retriever=NO_SOURCES,
+        llm=llm,
+        issues=issues,
+        notices=pubmed,
+    )
+
+    assert [issue.title for issue in issues.opened] == ["Claude usage limit reached"]
+    assert "Claude AI usage limit reached" in issues.opened[0].body
+    assert len(report.issues) == 1
+    ledger = store.load(LMA).screening_ledger
+    assert [entry.record.id for entry in ledger] == ["pubmed:1"], "answered work is kept"
+    assert store.load(SECOND_LMA).screening_ledger == (), "the run stopped for every one"

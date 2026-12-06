@@ -1,6 +1,6 @@
 # Going live
 
-How a pilot starts its daily updates (ticket #23, spec #1 launch procedure, ADR-0016). The daily workflow (`.github/workflows/daily-update.yml`, 05:17 UTC) already runs every day. It searches a Living Meta-analysis only once that one is **live**, and its log lists what each of the others still waits for:
+How a pilot starts its daily updates (ticket #23, spec #1 launch procedure, ADR-0016). The daily update runs every day from a Claude Project scheduled task, on the Maintainer's Claude subscription ([daily-run.md](daily-run.md), ADR-0020). It searches a Living Meta-analysis only once that one is **live**, and its log lists what each of the others still waits for:
 
 ```
 topical-ad: not live yet (the Maintainer has not signed off the loaded Seed data; no PROSPERO registration or proof-of-concept start is recorded)
@@ -8,9 +8,9 @@ topical-ad: not live yet (the Maintainer has not signed off the loaded Seed data
 
 ## Once for the repository
 
-1. **Add the `ANTHROPIC_API_KEY` secret** (Settings → Secrets and variables → Actions → New repository secret). Screening and extraction can't run without it. `NCBI_API_KEY` is optional (faster PubMed).
+1. **Turn on the daily run.** Create a daily scheduled task in this Claude Project, starting a fresh session each time, with the prompt "Run today's daily update by following docs/daily-run.md". It runs on your Claude subscription, so no API key is needed (ADR-0020). To pay per use instead, add the `ANTHROPIC_API_KEY` secret and restore the workflow's schedule. `NCBI_API_KEY` is optional (faster PubMed).
 2. **Turn on GitHub Pages** (Settings → Pages → Source: GitHub Actions). The repository is public, so Pages is free. Restricted Seed source files are fetched, not committed (ADR-0018).
-3. Optional: set the `LLM_MONTHLY_CAP_USD` variable. The default cap is $50 a month (ADR-0006).
+3. Optional: set `LLM_MONTHLY_CAP_USD` in the Claude environment's variables (the repository variable is for the API-key workflow). The default cap is $50 a month at API prices (ADR-0006).
 
 ## For each pilot, in this order
 

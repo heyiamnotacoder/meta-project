@@ -33,6 +33,18 @@ class LlmRefusalError(LlmError):
     """The model declined to answer. Callers decide what a refusal means for them."""
 
 
+class LlmCallsExhausted(Exception):
+    """No more model calls can be made for now, so the whole run stops (ADR-0006, 0020).
+
+    Deliberately not an `LlmError`: callers that tolerate a bad answer must not swallow it.
+    """
+
+
+class UsageLimitReached(LlmCallsExhausted):
+    """The Claude subscription the Claude Code backend runs on has used up its usage limit
+    (ADR-0020). It resets on its own, so the next run carries on where this one stopped."""
+
+
 @dataclass(frozen=True)
 class LlmRequest:
     model: str
