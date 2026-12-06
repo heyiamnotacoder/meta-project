@@ -1,7 +1,8 @@
 """What loading a Seed's data produces, for the evidence store and for the Maintainer's check."""
 
 from collections import defaultdict
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 
 from meta_project.evidence import DataSource, IncludedStudy, NoDataReason, PublishedEstimate
 
@@ -28,6 +29,18 @@ class Published:
     source: str
     """The results file, relative to the Seed's folder in `seed-sources/`."""
     estimates: tuple[PublishedEstimate, ...]
+    sucra: Mapping[str, str] = field(default_factory=dict)
+    """Treatment -> its SUCRA as printed, where the Seed published rankings."""
+
+
+@dataclass(frozen=True)
+class NotPublished:
+    """An Outcome the Seed analysed but published no results for."""
+
+    source: str
+    """Where the Seed says so: its article's URL."""
+    statement: str
+    """What it says instead, for the page."""
 
 
 @dataclass(frozen=True)

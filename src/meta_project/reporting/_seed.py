@@ -21,6 +21,7 @@ class OutcomeReproductionJson(TypedDict):
     matched: int
     total: int
     trace: NotRequired[str]
+    notPublished: NotRequired[str]
 
 
 class SeedJson(TypedDict):
@@ -43,6 +44,8 @@ def seed_json(seed: SeedMetaAnalysis, reproduction: SeedReproduction) -> SeedJso
         }
         if o.trace and o.matched < o.total:
             entry["trace"] = o.trace.why
+        if o.not_published is not None:
+            entry["notPublished"] = o.not_published
         outcomes.append(entry)
     result: SeedJson = {
         "citation": seed.citation,

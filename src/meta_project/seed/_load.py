@@ -27,7 +27,7 @@ from meta_project.seed._fetch import (
     fetch_seed_sources,
     require_seed_sources,
 )
-from meta_project.seed._types import Published, SeedLoad
+from meta_project.seed._types import NotPublished, Published, SeedLoad
 
 
 @dataclass(frozen=True)
@@ -36,7 +36,9 @@ class SeedDataset:
     """The Seed's folder in `seed-sources/`."""
     load: Callable[[Path, LivingMetaAnalysisDefinition], SeedLoad]
     """Reads the folder's data tables as Included Studies."""
-    published: Callable[[Path, LivingMetaAnalysisDefinition], Mapping[str, Published]]
+    published: Callable[
+        [Path, LivingMetaAnalysisDefinition], Mapping[str, Published | NotPublished]
+    ]
     """Reads the folder's published pooled estimates, by Outcome."""
     traces: Mapping[str, Trace]
     """Outcome id -> why its mismatched estimates differ, with the evidence."""

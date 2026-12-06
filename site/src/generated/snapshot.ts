@@ -426,7 +426,7 @@ export interface Seed {
 export interface OutcomeReproduction {
   outcomeId: string;
   /**
-   * Published estimates reproduced with both 95% CI bounds.
+   * Published results reproduced: estimates with both 95% interval bounds, and rankings where the Seed printed them.
    */
   matched: number;
   total: number;
@@ -434,6 +434,10 @@ export interface OutcomeReproduction {
    * Why the others differ, with the evidence.
    */
   trace?: string;
+  /**
+   * Present when the Seed published no results for the Outcome: what it says instead. Nothing is then compared (total is 0).
+   */
+  notPublished?: string;
 }
 /**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
