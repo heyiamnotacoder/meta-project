@@ -30,6 +30,24 @@ outcomes:
   - treatment: roflumilast-0-15pct
     events: 0
     total: 45
+  clinician-signs-continuous:
+  - treatment: placebo
+    mean: 4.359999999999999
+    sd: 3.877
+    total: 44
+  - treatment: roflumilast-0-15pct
+    mean: 3.0599999999999996
+    sd: 4.097
+    total: 44
+  patient-symptoms-continuous:
+  - treatment: placebo
+    mean: 4.470000000000001
+    sd: 14.127477481843671
+    total: 44
+  - treatment: roflumilast-0-15pct
+    mean: 3.3699999999999997
+    sd: 13.745109857691208
+    total: 44
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -63,6 +81,32 @@ sources:
     - 425
     - 426
     note: 'left out, not Treatments of the network: roflumilast 0.05% (row 426)'
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 388
+    - 389
+    - 390
+    - 391
+    - 392
+    - 393
+    note: 'SD derived from the standard error for placebo/vehicle (row 388), roflumilast 0.15% (row 389),
+      roflumilast 0.05% (row 390) (Cochrane Handbook 6.5.2.2); row 388: mean change turned into end-of-treatment
+      scores (correlation 0.5); left out, not Treatments of the network: roflumilast 0.05% (row 390)'
+  patient-symptoms-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_cont.xlsx
+    rows:
+    - 377
+    - 378
+    - 379
+    - 380
+    - 381
+    - 382
+    note: 'SD derived from the standard error for placebo/vehicle (row 377), roflumilast 0.15% (row 378),
+      roflumilast 0.05% (row 379) (Cochrane Handbook 6.5.2.2); row 377: mean change turned into end-of-treatment
+      scores (correlation 0.5); left out, not Treatments of the network: roflumilast 0.05% (row 379)'
 rob2:
   iga-success:
     overall: some-concerns
@@ -92,6 +136,24 @@ rob2:
       measurement_of_the_outcome: low
       selection_of_the_reported_result: low
   application-site-reactions:
+    overall: some-concerns
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  clinician-signs-continuous:
+    overall: some-concerns
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  patient-symptoms-continuous:
     overall: some-concerns
     overall_derived: true
     domains:

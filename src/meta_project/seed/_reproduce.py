@@ -17,11 +17,13 @@ from meta_project.evidence import (
     ReproducedRank,
     SeedReproduction,
 )
+from meta_project.reporting import shown
 from meta_project.seed._load import dataset
 from meta_project.seed._types import NotPublished
 
 TOLERANCE = (
-    "Each estimate and 95% CI bound within 0.01 of the Seed's, on the ratio scale. Where the "
+    "Each estimate and 95% CI bound within 0.01 of the Seed's: odds ratios on the ratio "
+    "scale, standardised mean differences as they are. Where the "
     "Seed printed fewer than two decimals (35.9), within one unit of the last printed digit. "
     "The Seed did not publish I² or the between-trial variance, so they are not compared."
 )
@@ -75,7 +77,7 @@ def reproduce(
     model; None where nothing could be pooled. The tolerance follows the definition's
     framework: a Bayesian fit is judged allowing for its Monte Carlo error."""
     found = dataset(definition)
-    published = found.published(seed_sources / found.folder, definition)
+    published = found.published(found.checked_folder(seed_sources), definition)
     tolerance = _BayesianComparison if definition.framework == "bayesian" else _Comparison
     outcomes = []
     for outcome in definition.outcomes:
@@ -107,7 +109,7 @@ class _Comparison:
     text = TOLERANCE
 
     def __init__(self, outcome: Outcome, fit: stats.NetworkFit | None) -> None:
-        self._ratio = outcome.effect_measure == "OR"
+        self._measure = outcome.effect_measure
         self._effects = {e.treatment: e for e in fit.effects} if fit else {}
         self._ranking = fit.ranking if fit else None
 
@@ -115,8 +117,9 @@ class _Comparison:
         ours = self._effects.get(published.treatment)
         if ours is None:
             return ReproducedEstimate(published, None, None, None, matches=False)
+        # On the scale the Seed printed: odds ratios, mean differences as they are.
         estimate, lower, upper = (
-            math.exp(v) if self._ratio else v for v in (ours.estimate, ours.lower, ours.upper)
+            shown(self._measure, v) for v in (ours.estimate, ours.lower, ours.upper)
         )
         matched = self._matches(published, (estimate, lower, upper))
         return ReproducedEstimate(published, estimate, lower, upper, matches=matched)

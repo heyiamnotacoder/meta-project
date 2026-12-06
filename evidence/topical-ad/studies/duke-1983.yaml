@@ -1,0 +1,7 @@
+id: duke-1983
+label: Duke 1983
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 125: no SD (dispersion ''not given''): no
+    SD, standard error or 95% CI of the mean.'

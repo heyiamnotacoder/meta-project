@@ -11,11 +11,17 @@ Layout of one Living Meta-analysis:
     <root>/<id>/update-notes/<version>.yaml  one Update Note per published version (ADR-0011)
     <root>/<id>/versions/<version>.json      the frozen site snapshot of that version
 
-A study file holds arm-level data under `outcomes`, one entry per arm, of the Outcome's
-kind:
+A study file holds each Outcome's data under `outcomes`: arm-level data, one entry per arm,
+of the Outcome's kind,
 
     binary:      {treatment: <id>, events: <int>, total: <int>}
     continuous:  {treatment: <id>, mean: <number>, sd: <number>, total: <int>}
+
+or contrast-level data (ADR-0017), estimates on the analysis scale vs a baseline arm, with
+the baseline's `se` required for two or more contrasts and every `total` optional:
+
+    baseline:  {treatment: <id>, se: <number>, total: <int>}
+    contrasts: [{treatment: <id>, estimate: <number>, se: <number>, total: <int>}, ...]
 
 It may list Outcomes it reports without usable data, each with one sentence for the reader:
 
@@ -51,10 +57,13 @@ from meta_project.evidence._types import (
     STUDY_DESIGNS,
     STUDY_REPORTS,
     Analysis,
+    ArmContrast,
     ArmCount,
     ArmData,
     ArmMean,
+    BaselineArm,
     BayesianAnalysis,
+    ContrastData,
     DataSource,
     Direction,
     EffectMeasure,
@@ -69,6 +78,7 @@ from meta_project.evidence._types import (
     LivingMetaAnalysisDefinition,
     NoDataReason,
     Outcome,
+    OutcomeData,
     OutcomeKind,
     OutcomeReproduction,
     PublishedEstimate,
@@ -92,6 +102,7 @@ from meta_project.evidence._types import (
     Treatment,
     TreatmentAddition,
     UpdateNote,
+    treatments_of,
     without_superseded_registry_results,
 )
 
@@ -521,17 +532,17 @@ def _parse_study(
 ) -> IncludedStudy:
     treatment_ids = {t.id for t in definition.treatments}
     kinds = {o.id: o.kind for o in definition.outcomes}
-    outcomes: dict[str, ArmData] = {}
-    for outcome_id, arms in (data.get("outcomes") or {}).items():
+    outcomes: dict[str, OutcomeData] = {}
+    for outcome_id, outcome_data in (data.get("outcomes") or {}).items():
         if outcome_id not in kinds:
             raise EvidenceError(f"{path}: unknown Outcome {outcome_id!r}")
         try:
-            parsed = _parse_arms(kinds[outcome_id], arms)
+            parsed = _parse_outcome_data(kinds[outcome_id], outcome_data)
         except EvidenceError as error:
             raise EvidenceError(f"{path}: Outcome {outcome_id!r}: {error}") from error
-        for arm in parsed:
-            if arm.treatment not in treatment_ids:
-                raise EvidenceError(f"{path}: unknown Treatment {arm.treatment!r}")
+        for treatment in treatments_of(parsed):
+            if treatment not in treatment_ids:
+                raise EvidenceError(f"{path}: unknown Treatment {treatment!r}")
         outcomes[str(outcome_id)] = parsed
     provenance = data.get("extraction")
     pmid = data.get("pmid")
@@ -567,6 +578,65 @@ _ARM_FIELDS: dict[OutcomeKind, set[str]] = {
     "binary": {"treatment", "events", "total"},
     "continuous": {"treatment", "mean", "sd", "total"},
 }
+
+
+def _parse_outcome_data(kind: OutcomeKind, data: object) -> OutcomeData:
+    """A list of arms, or a mapping of contrast-level data (ADR-0017)."""
+    if isinstance(data, dict):
+        return _parse_contrasts(data)
+    if not isinstance(data, list):
+        raise EvidenceError("expected a list of arms or contrast-level data")
+    return _parse_arms(kind, data)
+
+
+_CONTRAST_FIELDS = {"baseline", "contrasts"}
+_BASELINE_FIELDS = {"treatment", "se", "total"}
+_ARM_CONTRAST_FIELDS = {"treatment", "estimate", "se", "total"}
+
+
+def _parse_contrasts(data: dict[str, Any]) -> ContrastData:
+    _exact_fields(data, _CONTRAST_FIELDS, _CONTRAST_FIELDS, "contrast-level data")
+    baseline = data["baseline"]
+    _exact_fields(baseline, {"treatment"}, _BASELINE_FIELDS, "the baseline")
+    contrasts = data["contrasts"]
+    if not isinstance(contrasts, list):
+        raise EvidenceError("contrasts must be a list")
+    for contrast in contrasts:
+        _exact_fields(contrast, {"treatment", "estimate", "se"}, _ARM_CONTRAST_FIELDS, "a contrast")
+    return ContrastData(
+        BaselineArm(
+            treatment=str(baseline["treatment"]),
+            standard_error=_optional_float(baseline.get("se")),
+            total=_optional_int(baseline.get("total")),
+        ),
+        tuple(
+            ArmContrast(
+                treatment=str(c["treatment"]),
+                estimate=float(c["estimate"]),
+                standard_error=float(c["se"]),
+                total=_optional_int(c.get("total")),
+            )
+            for c in contrasts
+        ),
+    )
+
+
+def _exact_fields(data: object, required: set[str], allowed: set[str], what: str) -> None:
+    if not isinstance(data, dict) or not required <= set(data) <= allowed:
+        fields = sorted(data) if isinstance(data, dict) else data
+        raise EvidenceError(
+            f"{what} has exactly {sorted(required)}"
+            + (f", and optionally {sorted(allowed - required)}" if allowed - required else "")
+            + f", got {fields}"
+        )
+
+
+def _optional_float(value: object) -> float | None:
+    return None if value is None else float(cast(float, value))
+
+
+def _optional_int(value: object) -> int | None:
+    return None if value is None else int(cast(int, value))
 
 
 def _parse_arms(kind: OutcomeKind, arms: list[dict[str, Any]]) -> ArmData:
@@ -607,7 +677,7 @@ def _registry_ids(value: object, path: Path) -> tuple[str, ...]:
 
 def _parse_without_data(
     data: dict[str, Any],
-    with_data: dict[str, ArmData],
+    with_data: dict[str, OutcomeData],
     outcome_ids: set[str],
     path: Path,
 ) -> dict[str, ReportedWithoutData]:
@@ -731,8 +801,8 @@ def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
     if study.design is not None:
         data["design"] = study.design
     data["outcomes"] = {
-        outcome_id: [_serialise_arm(arm) for arm in arms]
-        for outcome_id, arms in study.outcomes.items()
+        outcome_id: _serialise_outcome_data(outcome_data)
+        for outcome_id, outcome_data in study.outcomes.items()
     }
     for key, reason in NO_DATA_KEYS.items():
         if without := {
@@ -811,6 +881,26 @@ def _one_of(value: object, allowed: tuple[str, ...], field: str) -> str:
     if value not in allowed:
         raise EvidenceError(f"{field} must be one of {allowed}, got {value!r}")
     return str(value)
+
+
+def _serialise_outcome_data(data: OutcomeData) -> list[dict[str, Any]] | dict[str, Any]:
+    if not isinstance(data, ContrastData):
+        return [_serialise_arm(arm) for arm in data]
+    baseline = data.baseline
+    return {
+        "baseline": {"treatment": baseline.treatment}
+        | _when("se", baseline.standard_error)
+        | _when("total", baseline.total),
+        "contrasts": [
+            {"treatment": c.treatment, "estimate": c.estimate, "se": c.standard_error}
+            | _when("total", c.total)
+            for c in data.contrasts
+        ],
+    }
+
+
+def _when(key: str, value: object) -> dict[str, Any]:
+    return {} if value is None else {key: value}
 
 
 def _serialise_arm(arm: ArmCount | ArmMean) -> dict[str, Any]:

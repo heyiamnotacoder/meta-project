@@ -23,6 +23,11 @@ outcomes:
   - treatment: placebo
     events: 0
     total: 145
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 58: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 50: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

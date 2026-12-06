@@ -1,0 +1,7 @@
+id: leo-2004
+label: Leo 2004
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 53: statistic ''unclear'' not usable.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 45: statistic ''unknown'' not usable.'

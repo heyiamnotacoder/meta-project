@@ -1,0 +1,38 @@
+id: ohba-2016
+label: Ohba 2016
+design: parallel
+outcomes:
+  clinician-signs-continuous:
+  - treatment: placebo
+    mean: 14.27
+    sd: 9.25
+    total: 7
+  - treatment: e6005-0-01pct
+    mean: 25.7
+    sd: 12.26
+    total: 8
+  - treatment: e6005-0-2pct
+    mean: 9.93
+    sd: 5.69
+    total: 8
+sources:
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 459
+    - 460
+    - 461
+    - 462
+    - 463
+    note: 'left out, not Treatments of the network: E6005 0.03% (row 461), E6005 0.1% (row 462)'
+rob2:
+  clinician-signs-continuous:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

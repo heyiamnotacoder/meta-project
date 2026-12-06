@@ -19,7 +19,7 @@ A Living Meta-analysis is live once it is searched daily. It goes live only afte
 _Avoid_: launched, switched on, enabled
 
 **Outcome**:
-One endpoint inside a Living Meta-analysis, with its own treatment network and pooled estimates. Binary (events per arm, pooled as odds ratios) or continuous (mean, SD and n per arm, pooled as a mean difference, or a standardised mean difference when trials use different scales) (ADR-0014). The daily update extracts both kinds; an SD a trial gives only as a standard error or a 95% CI is derived by the Cochrane Handbook's formulas (ADR-0016).
+One endpoint inside a Living Meta-analysis, with its own treatment network and pooled estimates. Binary (events per arm, pooled as odds ratios) or continuous (mean, SD and n per arm, pooled as a mean difference, or a standardised mean difference when trials use different scales) (ADR-0014). The daily update extracts both kinds; an SD a trial gives only as a standard error or a 95% CI is derived by the Cochrane Handbook's formulas (ADR-0016). A continuous Outcome is defined as change-from-baseline scores or as follow-up scores (the score at the timepoint); an MD Outcome pools a trial that gives the other type, an SMD Outcome escalates it (ADR-0016).
 _Avoid_: endpoint (in prose), result
 
 **Effect measure**:
@@ -38,7 +38,7 @@ _Avoid_: base paper, source review
 
 **Seed Reproduction**:
 Recreating the Seed Meta-analysis's pooled results from its own per-study data tables. A Living Meta-analysis goes live only once its Seed Reproduction matches the published results (pooled estimates, and rankings where the Seed printed them), or every one that does not match is traced: what explains the difference is recorded, with its evidence, for the Maintainer to accept. An Outcome the Seed published no results for has nothing to reproduce, and the record says so.
-_Avoid_: baseline, initial analysis
+_Avoid_: baseline (a contrast-level study's baseline arm is another thing), initial analysis
 
 **Search Strategy**:
 The saved database queries for one Living Meta-analysis, one per searched database. The search window starts at the Seed Meta-analysis's last search date.
@@ -58,6 +58,10 @@ _Avoid_: model version, prompt version (alone)
 **Included Study**:
 A trial that meets a Living Meta-analysis's eligibility rule. It contributes to every Outcome it reports data for, and to no others.
 _Avoid_: added study, new RCT (once included)
+
+**Contrast-level data**:
+An Included Study's effect estimates for one Outcome instead of its arms: each arm's estimate vs a baseline arm on the analysis scale, with its standard error (and, for two or more contrasts, the baseline arm's standard error, their covariance). Pooled with arm-level studies as `gemtc`'s `data.re` is; used for a crossover trial's paired estimate, a cluster trial's cluster-adjusted estimate and Seed rows that give only a difference (ADR-0017).
+_Avoid_: summary data, aggregate data (both also describe arm-level data)
 
 **Included but not pooled**:
 An Included Study that reports an Outcome but adds nothing to its pooled estimate, listed on the site with the reason: reported but data not extractable, an unusable design, or not connected to the network (it joins once a linking trial arrives).

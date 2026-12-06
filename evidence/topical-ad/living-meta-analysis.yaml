@@ -146,3 +146,13 @@ outcomes:
     kind: binary
     effect_measure: OR
     better: lower
+  - id: clinician-signs-continuous
+    name: Clinician-reported signs of eczema (score, e.g. EASI)
+    kind: continuous
+    effect_measure: SMD
+    better: lower
+  - id: patient-symptoms-continuous
+    name: Patient-reported symptoms of eczema (score, e.g. POEM)
+    kind: continuous
+    effect_measure: SMD
+    better: lower

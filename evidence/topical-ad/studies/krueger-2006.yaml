@@ -1,0 +1,6 @@
+id: krueger-2006
+label: Krueger 2006
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 337: statistic ''not reported'' not usable.'

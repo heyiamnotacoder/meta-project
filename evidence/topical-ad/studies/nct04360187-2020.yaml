@@ -16,6 +16,11 @@ not_extractable:
   clinician-signs-binary: 'Numbers could not be read: ''crisaborole 2% (row 58)'' left out: a percentage
     without a denominator: ''46.4 (%)''; ''placebo/vehicle (row 58)'' left out: a percentage without a
     denominator: ''27.6 (%)''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 75: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
+  patient-symptoms-continuous: 'Numbers could not be read: only subgroups reported; their arms are combined;
+    row 70: a change from baseline, with no baseline to turn it into an end-of-treatment score; row 71:
+    a change from baseline, with no baseline to turn it into an end-of-treatment score.'
 sources:
   application-site-reactions:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

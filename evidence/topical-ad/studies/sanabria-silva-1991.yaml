@@ -1,0 +1,7 @@
+id: sanabria-silva-1991
+label: Sanabria-Silva 1991
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 283: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'

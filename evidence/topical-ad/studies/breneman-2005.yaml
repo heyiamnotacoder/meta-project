@@ -14,6 +14,7 @@ not_extractable:
   patient-symptoms-binary: 'Numbers could not be read: ''TCS very potent (row 295)'' left out: a percentage
     without a denominator: ''58.3 (%)''; ''TCS very potent (row 296)'' left out: not a count: ''Not reported'';
     ''placebo/vehicle (row 297)'' left out: a percentage without a denominator: ''15.2 (%)''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 360: not a number: None.'
 sources:
   skin-thinning:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

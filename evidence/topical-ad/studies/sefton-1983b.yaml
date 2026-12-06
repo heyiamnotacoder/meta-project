@@ -16,6 +16,9 @@ outcomes:
   - treatment: tcs-potent
     events: 0
     total: 26
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 289: no SD (dispersion ''not reported''):
+    no SD, standard error or 95% CI of the mean.'
 sources:
   application-site-reactions:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

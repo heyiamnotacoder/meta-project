@@ -1,0 +1,7 @@
+id: antiga-2010
+label: Antiga 2010
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 4: no SD (dispersion ''not given''): no
+    SD, standard error or 95% CI of the mean.'

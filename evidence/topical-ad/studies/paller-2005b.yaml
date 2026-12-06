@@ -13,6 +13,9 @@ not_extractable:
   iga-success: 'Numbers could not be read: ''tacrolimus 0.1% (row 203)'' left out: a percentage without
     a denominator: ''32.4 (%)''; ''pimecrolimus 1% (row 203)'' left out: a percentage without a denominator:
     ''17.7 (%)''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 232: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 225: not a number: ''not reported''.'
 sources:
   application-site-reactions:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

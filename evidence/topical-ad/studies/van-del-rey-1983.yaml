@@ -16,6 +16,15 @@ outcomes:
   - treatment: tcs-moderate
     events: 0
     total: 15
+  clinician-signs-continuous:
+  - treatment: tcs-potent
+    mean: 1.0
+    sd: 1.1537764081484765
+    total: 13
+  - treatment: tcs-moderate
+    mean: 0.92
+    sd: 1.7667201249773545
+    total: 13
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -27,6 +36,13 @@ sources:
       outcome/20230724_Local AE.xlsx
     rows:
     - 294
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 303
+    note: SD derived from the standard error for TCS potent (row 303), TCS moderate (row 303) (Cochrane
+      Handbook 6.5.2.2)
 rob2:
   iga-success:
     overall: high
@@ -38,6 +54,15 @@ rob2:
       measurement_of_the_outcome: low
       selection_of_the_reported_result: some-concerns
   skin-thinning:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-continuous:
     overall: high
     overall_derived: true
     domains:

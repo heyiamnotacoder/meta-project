@@ -17,7 +17,14 @@ from typing import Any
 import jsonschema
 
 from meta_project import extraction, reporting, screening
-from meta_project.evidence import ArmCount, ArmMean, EvidenceStore, ScreenedRecord
+from meta_project.evidence import (
+    ArmCount,
+    ArmMean,
+    ContrastData,
+    EvidenceStore,
+    ScreenedRecord,
+    treatments_of,
+)
 from meta_project.issues import Issue, IssueComment, IssueRef
 from meta_project.llm import LlmReply, LlmRequest
 from meta_project.pipeline import build_site_data, daily_run
@@ -616,7 +623,7 @@ def test_a_new_drug_becomes_a_new_treatment_and_is_announced(tmp_path: Path) -> 
     assert gamma.added is not None
     assert (gamma.added.version, gamma.added.study) == ("2026-12-03", "pubmed-911")
     [study] = [s for s in state.studies if s.id not in SEED_STUDIES]
-    assert [a.treatment for a in study.outcomes["responder"]] == ["placebo", gamma.id]
+    assert treatments_of(study.outcomes["responder"]) == ("placebo", gamma.id)
     [note] = state.update_notes
     assert "New Treatment: Gammadrug 5 mg, created for GAMMA-1." in note.facts
     assert any(f.startswith("Treatment response, Gammadrug 5 mg vs Placebo") for f in note.facts)
@@ -738,6 +745,7 @@ def test_design_rules_turn_reported_arms_into_data_that_counts_no_patient_twice(
 
     def arms(label: str, outcome: str) -> list[tuple[str, int, int]]:
         data = new[label].outcomes[outcome]
+        assert not isinstance(data, ContrastData)
         assert all(isinstance(a, ArmCount) for a in data)
         return [(a.treatment, a.events, a.total) for a in data if isinstance(a, ArmCount)]
 
@@ -792,6 +800,11 @@ def _mean_arm(
     }
 
 
+def _continuous(outcome: str, arms: list[dict[str, Any]]) -> dict[str, Any]:
+    """A continuous Outcome reported as the score its definition says."""
+    return {**_outcome(outcome, arms), "score": "change_from_baseline", "score_differs": False}
+
+
 def test_continuous_outcomes_enter_through_the_daily_update_with_the_handbook_rules(
     tmp_path: Path,
 ) -> None:
@@ -806,7 +819,7 @@ def test_continuous_outcomes_enter_through_the_daily_update_with_the_handbook_ru
         [],
         outcomes=[
             _outcome("responder", _arms([("placebo", 10, 100), ("alfadrug", 50, 200)])),
-            _outcome(
+            _continuous(
                 "itch",
                 [
                     _mean_arm("placebo", -1.0, None, 100),
@@ -822,7 +835,7 @@ def test_continuous_outcomes_enter_through_the_daily_update_with_the_handbook_ru
         [],
         design={"kind": "cluster", "mean_cluster_size": 21, "icc": None},
         outcomes=[
-            _outcome(
+            _continuous(
                 "itch",
                 [_mean_arm("placebo", -1.1, 2.4, 200), _mean_arm("betadrug", -3.2, 2.5, 210)],
             )
@@ -837,6 +850,7 @@ def test_continuous_outcomes_enter_through_the_daily_update_with_the_handbook_ru
 
     def means(label: str) -> list[tuple[str, float, float, int]]:
         data = new[label].outcomes["itch"]
+        assert not isinstance(data, ContrastData)
         assert all(isinstance(a, ArmMean) for a in data)
         return [
             (a.treatment, a.mean, round(a.sd, 4), a.total) for a in data if isinstance(a, ArmMean)

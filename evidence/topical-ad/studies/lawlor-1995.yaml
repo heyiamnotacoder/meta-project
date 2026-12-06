@@ -13,6 +13,8 @@ not_extractable:
   iga-success: 'Numbers could not be read: ''TCS moderate (row 42)'' left out: a percentage without a
     denominator: ''79 (%)''; ''placebo/vehicle (row 42)'' left out: a percentage without a denominator:
     ''37 (%)''.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 44: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
 sources:
   skin-thinning:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

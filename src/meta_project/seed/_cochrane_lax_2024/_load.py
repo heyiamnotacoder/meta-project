@@ -42,10 +42,8 @@ study adds nothing to that network, as in the Seed's own analysis.
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Literal
 
 from meta_project.evidence import (
-    ArmCount,
     ArmData,
     DataSource,
     EvidenceError,
@@ -60,10 +58,18 @@ from meta_project.evidence import (
 from meta_project.extraction import (
     ParallelDesign,
     ReportedArm,
+    ReportedMeanArm,
     ReportedOutcome,
     WithinParticipantDesign,
     apply_design_rules,
     describe,
+)
+from meta_project.seed._cochrane_lax_2024._blocks import (
+    Arm,
+    Block,
+    blocks,
+    by_study,
+    study_label,
 )
 from meta_project.seed._cochrane_lax_2024._cells import (
     ROB2_DOMAINS,
@@ -75,14 +81,16 @@ from meta_project.seed._cochrane_lax_2024._cells import (
     rob2_level,
     rob2_overall,
 )
+from meta_project.seed._cochrane_lax_2024._means import read_means
 from meta_project.seed._cochrane_lax_2024._outcomes import (
     CHARACTERISTICS,
     OUTCOMES,
+    MeanSource,
     OutcomeSource,
 )
 from meta_project.seed._ids import slug
 from meta_project.seed._types import SeedLoad, SetAside
-from meta_project.seed._workbook import Cell, Row, read_rows
+from meta_project.seed._workbook import Row, read_rows
 
 DATASET = "cochrane-lax-2024"
 """The Seed's folder in `seed-sources/` (ADR-0004)."""
@@ -93,45 +101,12 @@ WITHIN_PARTICIPANT_ICC = 0.5
 DESIGN_LABELS = {"Barba-Rubio 1976": "Barba-Rubio 1976 BC"}
 """Studies whose label in the Characteristics workbook differs from the outcome workbooks."""
 
-Side = Literal["Intervention", "Comparator"]
-
-
-@dataclass(frozen=True)
-class _Arm:
-    """One side of a workbook row: its columns are "<side> node", "<side> denominator"..."""
-
-    row: Row
-    side: Side
-
-    def text(self, column: str) -> str:
-        return self.row.text(f"{self.side} {column}")
-
-    def cell(self, column: str) -> Cell:
-        return self.row.cells.get(f"{self.side} {column}")
-
-    @property
-    def node_key(self) -> str:
-        return f"{self.side}:{self.text('node')}:{self.text('potency (CSR141)')}"
-
-
-@dataclass
-class _Block:
-    """One head row and the arms under it: one comparison, or one multi-arm table."""
-
-    study_label: str
-    head: Row
-    arms: list[_Arm] = field(default_factory=list)
-
-    @property
-    def rows(self) -> tuple[int, ...]:
-        return tuple(sorted({self.head.number, *(a.row.number for a in self.arms)}))
-
 
 @dataclass(frozen=True)
 class _Loaded:
     """One Outcome of one study, ready for its study file."""
 
-    arms: tuple[ArmCount, ...]
+    arms: ArmData
     source: DataSource
     rob2: RoB2Judgement | None
 
@@ -155,11 +130,16 @@ def load_cochrane_lax_2024(seed_folder: Path, definition: LivingMetaAnalysisDefi
     set_aside: list[SetAside] = []
     for outcome in definition.outcomes:
         source = OUTCOMES[outcome.id]
-        blocks = _blocks(read_rows(seed_folder / source.path))
-        for label, study_blocks in _by_study(b for b in blocks if _wanted(b, source)).items():
-            loaded = _load_outcome(
-                outcome.id, label, study_blocks, source, treatments, _design(designs, label)
-            )
+        for label, study_blocks in by_study(
+            b for b in blocks(read_rows(seed_folder / source.path)) if source.wants(b)
+        ).items():
+            design = _design(designs, label)
+            if isinstance(source, MeanSource):
+                loaded = _load_means(outcome.id, label, study_blocks, source, treatments, design)
+            else:
+                loaded = _load_outcome(outcome.id, label, study_blocks, source, treatments, design)
+            if loaded is None:
+                continue
             if isinstance(loaded, _Loaded):
                 studies.setdefault(label, _Study()).outcomes[outcome.id] = loaded
                 continue
@@ -189,10 +169,6 @@ def _design(designs: Mapping[str, StudyDesign], label: str) -> StudyDesign | Non
     return designs.get(DESIGN_LABELS.get(label, label))
 
 
-def _label(text: str) -> str:
-    return " ".join(text.replace(",", " ").split())
-
-
 _DESIGNS: dict[str, StudyDesign] = {
     "parallel-group": "parallel",
     "within-participant": "within-participant",
@@ -204,55 +180,23 @@ def _designs(rows: Iterable[Row]) -> dict[str, StudyDesign]:
     designs: dict[str, StudyDesign] = {}
     study = ""
     for row in rows:
-        study = _label(row.text("Study")) or study
+        study = study_label(row.text("Study")) or study
         design = _DESIGNS.get(row.text("Design (category)").lower())
         if study and design and study not in designs:
             designs[study] = design
     return designs
 
 
-def _blocks(rows: Iterable[Row]) -> list[_Block]:
-    blocks: list[_Block] = []
-    for row in rows:
-        if study := _label(row.text("Study")):
-            block = _Block(study, row, [_Arm(row, "Intervention")])
-            if row.text("Comparator node"):
-                block.arms.append(_Arm(row, "Comparator"))
-            blocks.append(block)
-        elif blocks and row.text("Intervention node"):
-            blocks[-1].arms.append(_Arm(row, "Intervention"))
-    return blocks
-
-
-def _wanted(block: _Block, source: OutcomeSource) -> bool:
-    if block.head.text("Timepoint (category)").lower() != "short-term":
-        return False
-    if source.adverse_events is None:
-        return True
-    return block.head.text("Adverse event").lower() in source.adverse_events
-
-
-def _by_study(blocks: Iterable[_Block]) -> dict[str, list[_Block]]:
-    by_study: dict[str, list[_Block]] = {}
-    for block in blocks:
-        by_study.setdefault(block.study_label, []).append(block)
-    return by_study
-
-
-def _whole_population(block: _Block) -> bool:
-    return block.head.text("Within-trial subgroup?").lower() in ("", "all")
-
-
 def _load_outcome(
     outcome_id: str,
     study_label: str,
-    blocks: Sequence[_Block],
+    blocks: Sequence[Block],
     source: OutcomeSource,
     treatments: Mapping[str, str],
     design: StudyDesign | None,
 ) -> _Loaded | SetAside:
     notes: list[str] = []
-    whole = [b for b in blocks if _whole_population(b)]
+    whole = [b for b in blocks if b.whole_population]
     if whole:
         chosen = _one_per_comparison(whole, notes)
     else:
@@ -276,10 +220,53 @@ def _load_outcome(
             arms = [a for a in arms if (_node(a), a.events, a.total) not in taken]
             taken.update((_node(a), a.events, a.total) for a in arms)
         reported.extend(arms)
+    return _finish(
+        outcome_id, study_label, source.path, chosen, tuple(reported), (), notes, unreadable, design
+    )
 
+
+def _load_means(
+    outcome_id: str,
+    study_label: str,
+    blocks: Sequence[Block],
+    source: MeanSource,
+    treatments: Mapping[str, str],
+    design: StudyDesign | None,
+) -> _Loaded | SetAside | None:
+    """None when the study has no short-term rows for the Outcome."""
+    read = read_means(blocks, source.instruments, treatments)
+    if read is None:
+        return None
+    # With nothing chosen, the short-term rows looked at are the source.
+    looked_at = tuple(r for b in blocks if b.timepoint == "short-term" for r in b.rows)
+    return _finish(
+        outcome_id,
+        study_label,
+        source.path,
+        read.chosen,
+        read.arms,
+        read.baseline_rows if read.chosen else looked_at,
+        list(read.notes),
+        read.unreadable,
+        design,
+    )
+
+
+def _finish(
+    outcome_id: str,
+    study_label: str,
+    path: str,
+    chosen: Sequence[Block],
+    reported: tuple[ReportedArm, ...] | tuple[ReportedMeanArm, ...],
+    other_rows: tuple[int, ...],
+    notes: list[str],
+    unreadable: bool,
+    design: StudyDesign | None,
+) -> _Loaded | SetAside:
+    """One study's Outcome through the design rules, or set aside with why."""
     data_source = DataSource(
-        file=f"seed-sources/{DATASET}/{source.path}",
-        rows=tuple(sorted({r for b in chosen for r in b.rows})),
+        file=f"seed-sources/{DATASET}/{path}",
+        rows=tuple(sorted({*(r for b in chosen for r in b.rows), *other_rows})),
     )
 
     def set_aside(why: str, recorded_as: NoDataReason | None) -> SetAside:
@@ -294,26 +281,16 @@ def _load_outcome(
             return set_aside("Numbers could not be read", "data-not-extractable")
         return set_aside("Fewer than two Treatments of the network", None)
     if design == "crossover":
-        notes.append("crossover trial: counts used as the Seed's workbook gives them")
-    applied = apply_design_rules(
-        _design_rule(design), {outcome_id: ReportedOutcome(arms=tuple(reported))}
-    )
+        notes.append("crossover trial: data used as the Seed's workbook gives them")
+    applied = apply_design_rules(_design_rule(design), {outcome_id: ReportedOutcome(arms=reported)})
     if outcome_id in applied.unusable:
         return set_aside(applied.unusable[outcome_id].rstrip("."), "unusable-design")
     notes.extend(describe(adjustment) for adjustment in applied.adjustments.get(outcome_id, ()))
     return _Loaded(
-        arms=_counts(applied.outcomes[outcome_id]),
+        arms=applied.outcomes[outcome_id],
         source=DataSource(data_source.file, data_source.rows, "; ".join(notes) or None),
         rob2=_rob2(chosen[0].head),
     )
-
-
-def _counts(arms: ArmData) -> tuple[ArmCount, ...]:
-    """The Seed's arms are counts, so the design rules give counts back."""
-    counts = tuple(a for a in arms if isinstance(a, ArmCount))
-    if len(counts) != len(arms):
-        raise AssertionError("the design rules turned the Seed's counts into means")
-    return counts
 
 
 def _node(arm: ReportedArm) -> str:
@@ -328,9 +305,9 @@ def _design_rule(design: StudyDesign | None) -> ParallelDesign | WithinParticipa
     return ParallelDesign()
 
 
-def _one_per_comparison(blocks: Sequence[_Block], notes: list[str]) -> list[_Block]:
+def _one_per_comparison(blocks: Sequence[Block], notes: list[str]) -> list[Block]:
     """Rule 6: one block for each set of arms (comparison)."""
-    groups: dict[frozenset[str], list[_Block]] = {}
+    groups: dict[frozenset[str], list[Block]] = {}
     for block in blocks:
         groups.setdefault(frozenset(a.node_key for a in block.arms), []).append(block)
     chosen = []
@@ -350,7 +327,7 @@ def _one_per_comparison(blocks: Sequence[_Block], notes: list[str]) -> list[_Blo
     return sorted(chosen, key=lambda b: b.head.number)
 
 
-def _one_of_several_rows(group: Sequence[_Block]) -> _Block:
+def _one_of_several_rows(group: Sequence[Block]) -> Block:
     """One comparison reported more than once at one timepoint (rule 6). The first row,
     except that of adverse event rows with one label the Seed used the last. Its own
     analysis file has NCT01037881's second "application site reactions" block, and its
@@ -363,7 +340,7 @@ def _one_of_several_rows(group: Sequence[_Block]) -> _Block:
 
 
 def _arm(
-    arm: _Arm, source: OutcomeSource, treatments: Mapping[str, str], derived: list[str]
+    arm: Arm, source: OutcomeSource, treatments: Mapping[str, str], derived: list[str]
 ) -> ReportedArm | str:
     """The arm, or why its node or numbers could not be read. How a count was derived is
     added to `derived`."""

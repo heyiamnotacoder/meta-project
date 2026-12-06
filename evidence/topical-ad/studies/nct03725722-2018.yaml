@@ -1,0 +1,8 @@
+id: nct03725722-2018
+label: NCT03725722 2018
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 213: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score; not Treatments of the NMA: delgocitinib 0.1% (row 219),
+    delgocitinib 0.3% (row 220), delgocitinib 0.8% (row 221), delgocitinib 2% (row 222).'

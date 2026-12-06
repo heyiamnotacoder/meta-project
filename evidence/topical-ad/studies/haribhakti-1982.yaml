@@ -5,3 +5,5 @@ outcomes: {}
 not_extractable:
   skin-thinning: 'Numbers could not be read: ''TCS moderate (row 158)'' left out: no denominator: '''';
     ''TCS mild (row 158)'' left out: no denominator: ''''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 141: statistic ''average (unspecified)''
+    not usable.'

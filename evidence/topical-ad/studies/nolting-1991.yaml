@@ -16,6 +16,8 @@ outcomes:
   - treatment: tcs-moderate
     events: 2
     total: 34
+not_extractable:
+  patient-symptoms-continuous: 'Numbers could not be read: row 221: not a number: None.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

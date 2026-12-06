@@ -9,14 +9,37 @@ outcomes:
   - treatment: tcs-potent
     events: 2
     total: 35
+  clinician-signs-continuous:
+  - treatment: azathioprine-4pct-and-tcs-potent
+    mean: 26.68
+    sd: 6.96
+    total: 35
+  - treatment: tcs-potent
+    mean: 28.17
+    sd: 7.57
+    total: 35
 sources:
   application-site-reactions:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
       outcome/20230724_Local AE.xlsx
     rows:
     - 444
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 414
 rob2:
   application-site-reactions:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: high
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-continuous:
     overall: high
     overall_derived: true
     domains:

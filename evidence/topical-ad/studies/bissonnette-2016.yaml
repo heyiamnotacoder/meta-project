@@ -16,6 +16,15 @@ outcomes:
   - treatment: placebo
     events: 0
     total: 34
+  clinician-signs-continuous:
+  - treatment: tofacitinib-2pct
+    mean: 0.9882
+    sd: 1.9868385486495879
+    total: 34
+  - treatment: placebo
+    mean: 3.9957000000000003
+    sd: 2.0501621936812704
+    total: 31
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -27,6 +36,15 @@ sources:
       outcome/20230724_Local AE.xlsx
     rows:
     - 12
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 11
+    - 12
+    note: 'SD derived from the standard error for tofacitinib 2% (row 11), placebo/vehicle (row 11) (Cochrane
+      Handbook 6.5.2.2); row 11: mean percentage change turned into end-of-treatment scores (correlation
+      0.5)'
 rob2:
   iga-success:
     overall: some-concerns
@@ -38,6 +56,15 @@ rob2:
       measurement_of_the_outcome: low
       selection_of_the_reported_result: some-concerns
   application-site-reactions:
+    overall: low
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  clinician-signs-continuous:
     overall: low
     overall_derived: true
     domains:

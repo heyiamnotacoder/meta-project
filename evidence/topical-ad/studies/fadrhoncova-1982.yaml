@@ -9,6 +9,18 @@ outcomes:
   - treatment: tcs-mild
     events: 1
     total: 17
+  patient-symptoms-continuous:
+  - treatment: tcs-potent
+    mean: 0.5
+    sd: 1.0
+    total: 16
+  - treatment: tcs-mild
+    mean: 0.5
+    sd: 1.0
+    total: 16
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 128: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
 sources:
   application-site-reactions:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -16,8 +28,24 @@ sources:
     rows:
     - 144
     note: events and participants divided by the design effect 1.5 (assumed ICC 0.5)
+  patient-symptoms-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_cont.xlsx
+    rows:
+    - 116
+    note: participants divided by the design effect 1.5 (assumed ICC 0.5); means and SDs unchanged
 rob2:
   application-site-reactions:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-continuous:
     overall: high
     overall_derived: true
     domains:

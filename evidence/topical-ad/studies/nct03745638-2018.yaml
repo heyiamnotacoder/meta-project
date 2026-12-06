@@ -23,6 +23,24 @@ outcomes:
   - treatment: placebo
     events: 12
     total: 78
+  clinician-signs-continuous:
+  - treatment: ruxolitinib-1-5pct
+    mean: 1.81384
+    sd: 2.9961974553089794
+    total: 232
+  - treatment: placebo
+    mean: 4.59688
+    sd: 2.766529760982159
+    total: 101
+  patient-symptoms-continuous:
+  - treatment: ruxolitinib-1-5pct
+    mean: 1.6700000000000004
+    sd: 1.9636525765384727
+    total: 203
+  - treatment: placebo
+    mean: 3.5599999999999996
+    sd: 1.8090169943749483
+    total: 80
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -54,6 +72,33 @@ sources:
     note: '''ruxolitinib 1.5%'' events are 52.2% of 161; ''placebo/vehicle'' events are 15.4% of 78; ''ruxolitinib
       0.75%'' events are 40.4% of 156; left out, not Treatments of the network: ruxolitinib 0.75% (row
       453)'
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 559
+    - 560
+    - 561
+    - 565
+    - 566
+    - 567
+    note: 'SD derived from the standard error for ruxolitinib 1.5% (row 559), placebo/vehicle (row 560),
+      ruxolitinib 0.75% (row 561) (Cochrane Handbook 6.5.2.2); row 559: mean percentage change turned
+      into end-of-treatment scores (correlation 0.5); left out, not Treatments of the network: ruxolitinib
+      0.75% (row 561)'
+  patient-symptoms-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_cont.xlsx
+    rows:
+    - 524
+    - 525
+    - 526
+    - 527
+    - 528
+    - 529
+    note: 'SD derived from the standard error for ruxolitinib 1.5% (row 524), placebo/vehicle (row 525),
+      ruxolitinib 0.75% (row 526) (Cochrane Handbook 6.5.2.2); row 524: mean change turned into end-of-treatment
+      scores (correlation 0.5); left out, not Treatments of the network: ruxolitinib 0.75% (row 526)'
 rob2:
   iga-success:
     overall: high
@@ -74,6 +119,24 @@ rob2:
       measurement_of_the_outcome: low
       selection_of_the_reported_result: low
   patient-symptoms-binary:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  clinician-signs-continuous:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+  patient-symptoms-continuous:
     overall: high
     overall_derived: true
     domains:

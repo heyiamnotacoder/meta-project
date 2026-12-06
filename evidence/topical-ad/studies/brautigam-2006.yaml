@@ -1,0 +1,7 @@
+id: brautigam-2006
+label: Brautigam 2006
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 17: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
