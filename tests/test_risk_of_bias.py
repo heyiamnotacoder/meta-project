@@ -1,5 +1,5 @@
-"""RoB 2 per study and Outcome, and certainty per comparison, from the evidence store to
-the schema-checked site snapshot (#19, ADR-0012).
+"""RoB 2 per study and Outcome (or a Seed's RoB 1 per study), and certainty per comparison,
+from the evidence store to the schema-checked site snapshot (#19, ADR-0012).
 
 A Seed study keeps the Seed's own judgement. A study the pipeline included carries the
 Pipeline Version that extracted and judged it. The certainty rules themselves are in
@@ -62,6 +62,19 @@ extraction:
   pipeline_version: extraction-v1 (claude-opus-5-5)
   model: claude-opus-5-5
 """
+SEED_ROB_1 = """\
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: unclear
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    allocation_concealment: Not described.
+"""
 DERIVED_OVERALL = """\
 rob2:
   response:
@@ -121,6 +134,7 @@ def test_each_study_shows_its_rob_2_judgement_for_the_outcome_and_who_made_it(
         ],
         "assessedBy": "seed",
         "pipelineVersion": None,
+        "tool": "rob2",
     }
     assert rob["S2"]["overallDerived"] is True
     # A study the pipeline included was judged by the Pipeline Version that extracted it.
@@ -157,6 +171,26 @@ def test_a_study_not_yet_assessed_leaves_the_comparisons_it_feeds_unrated(tmp_pa
     assert _rob(outcome)["S3"]["overall"] is None
     # S3 (the alfa-beta trial) is in every comparison of this closed loop.
     assert {c["level"] for c in outcome["certainty"]} == {None}
+
+
+def test_a_seed_study_judged_with_rob_1_shows_it_and_its_overall_feeds_certainty(
+    tmp_path: Path,
+) -> None:
+    # The user's decision (#10): the Seed's RoB 1 is kept as given; certainty reads an
+    # overall by the Cochrane rule, an unclear domain counting as some concerns.
+    studies = {**STUDIES, "S3": (STUDIES["S3"][0], SEED_ROB_1)}
+
+    [outcome] = _snapshot(_write(tmp_path / "evidence", studies))["outcomes"]
+
+    s3 = _rob(outcome)["S3"]
+    assert (s3["tool"], s3["overall"], s3["overallDerived"]) == ("rob1", "unclear", True)
+    assert s3["domains"][1] == {
+        "domain": "allocation_concealment",
+        "level": "unclear",
+        "support": "Not described.",
+    }
+    assert s3["domains"][0]["domain"] == "random_sequence_generation"
+    assert None not in {c["level"] for c in outcome["certainty"]}
 
 
 @pytest.mark.parametrize(

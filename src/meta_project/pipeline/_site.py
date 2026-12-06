@@ -104,7 +104,7 @@ def _analyse_outcome(
         risk_of_bias=tuple(
             StudyRob(
                 study.id,
-                study.rob2.get(outcome.id),
+                study.risk_of_bias(outcome.id),
                 None if study.extraction is None else study.extraction.pipeline_version,
             )
             for study in pooled
@@ -147,7 +147,7 @@ def _rate_certainty(
     return certainty.rate_certainty(
         fit,
         stats.comparison_evidence(fitted, model.effects),
-        {s.id: s.rob2[outcome.id].overall for s in studies if outcome.id in s.rob2},
+        {s.id: level for s in studies if (level := s.overall_risk_of_bias(outcome.id))},
     )
 
 

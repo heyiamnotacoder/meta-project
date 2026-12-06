@@ -1,5 +1,5 @@
-import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
 import type { StudyRob } from "../generated/snapshot";
 import { RiskOfBias } from "./RiskOfBias";
 
@@ -17,6 +17,7 @@ const studies: StudyRob[] = [
     ],
     assessedBy: "seed",
     pipelineVersion: null,
+    tool: "rob2",
   },
   {
     study: { id: "S2", label: "Trial S2" },
@@ -25,6 +26,7 @@ const studies: StudyRob[] = [
     domains: [{ domain: "missing_outcome_data", level: "high", support: "40% lost to follow-up." }],
     assessedBy: "pipeline",
     pipelineVersion: "extraction-v1 (claude-opus-5-5)",
+    tool: "rob2",
   },
   {
     study: { id: "S3", label: "Trial S3" },
@@ -33,16 +35,19 @@ const studies: StudyRob[] = [
     domains: [],
     assessedBy: "seed",
     pipelineVersion: null,
+    tool: "rob2",
   },
 ];
 
-const rows = () =>
-  within(screen.getByRole("table", { name: /Response: risk of bias/ }))
+const rows = (name: RegExp = /Response: risk of bias \(RoB 2\)/) =>
+  within(screen.getByRole("table", { name }))
     .getAllByRole("row")
     .slice(1)
     .map((row) => within(row).getAllByRole("cell").map((cell) => cell.textContent));
 
 describe("RiskOfBias", () => {
+  afterEach(cleanup);
+
   it("shows each study's RoB 2 domains and overall judgement for the Outcome, and who judged it", () => {
     render(<RiskOfBias studies={studies} outcomeName="Response" />);
 
@@ -53,6 +58,32 @@ describe("RiskOfBias", () => {
     ]);
     // The judge's reason for a domain shows on hover.
     expect(screen.getByText("High", { selector: "td[title]" }).getAttribute("title")).toBe("40% lost to follow-up.");
+  });
+
+  it("shows a Seed's RoB 1 judgements in a table of their own, beside RoB 2", () => {
+    const rob1: StudyRob = {
+      study: { id: "S4", label: "Trial S4" },
+      overall: "unclear",
+      overallDerived: true,
+      domains: [
+        { domain: "random_sequence_generation", level: "low" },
+        { domain: "allocation_concealment", level: "unclear", support: "Not described." },
+        { domain: "blinding_of_participants_and_personnel", level: "low" },
+        { domain: "blinding_of_outcome_assessment", level: "low" },
+        { domain: "incomplete_outcome_data", level: "low" },
+        { domain: "selective_reporting", level: "low" },
+        { domain: "other_bias", level: "low" },
+      ],
+      assessedBy: "seed",
+      pipelineVersion: null,
+      tool: "rob1",
+    };
+    render(<RiskOfBias studies={[...studies, rob1]} outcomeName="Response" />);
+
+    expect(rows(/Response: risk of bias \(RoB 1\)/)).toEqual([
+      ["Low", "Unclear", "Low", "Low", "Low", "Low", "Low", "Unclear*", "Seed"],
+    ]);
+    expect(rows()).toHaveLength(3);
   });
 
   it("shows nothing before any study has a judgement", () => {

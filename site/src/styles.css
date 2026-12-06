@@ -286,6 +286,7 @@ figcaption {
   background: color-mix(in srgb, #2e8b57 22%, transparent);
 }
 .rob-some-concerns,
+.rob-unclear,
 .concern-some-concerns,
 .certainty-moderate {
   background: color-mix(in srgb, #d4a017 26%, transparent);

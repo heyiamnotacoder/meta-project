@@ -20,7 +20,7 @@ For continuous Outcomes the Seed published neither its analysis datasets nor whi
 
 The systemic Seed published its whole analysis code (`gemtc`, on eczematherapies.com; our copy is kept outside the repository, ADR-0018), so its loader follows that code instead of inferring rules: the adult networks up to 16 weeks the article reports, whole populations only, the preferred scale per arm by the `OutcomeCodes` priorities, and counts rounded as R's `round` does. The check is stronger too: `tests/fixtures/drucker/seed-data.R` runs the Seed's own data preparation on the workbook, and the loaded arms must equal what it produces for every binary Outcome.
 
-The Seed judged bias with the original Cochrane tool, once per study. Those judgements are kept as they are (`rob1` in the study file, the seven RoB 1 domains with the Seed's support text), not translated into RoB 2, which asks different questions per result. How they feed the certainty rules is decided with the Seed Reproduction (#10, part 2).
+The Seed judged bias with the original Cochrane tool, once per study. Those judgements are kept as they are (`rob1` in the study file, the seven RoB 1 domains with the Seed's support text), not translated into RoB 2, which asks different questions per result. The certainty rules read an overall from them by the Cochrane Handbook's rule: high if any domain is high, low only if all seven are low, otherwise unclear, which counts as some concerns (the Maintainer's decision, #10). The page shows them in a RoB 1 table of their own, beside the RoB 2 table of any study the pipeline adds later.
 
 ## Considered Options
 

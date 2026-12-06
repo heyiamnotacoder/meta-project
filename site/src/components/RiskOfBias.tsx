@@ -1,26 +1,66 @@
 import type { RobLevel, StudyRob } from "../generated/snapshot";
 
+type Tool = StudyRob["tool"];
 type Domain = StudyRob["domains"][number]["domain"];
 
-const DOMAINS: { key: Domain; short: string; name: string }[] = [
-  { key: "randomisation", short: "D1", name: "Randomisation process" },
-  { key: "period_and_carryover", short: "DS", name: "Period and carryover effects (crossover trials)" },
-  { key: "deviations_from_intended_interventions", short: "D2", name: "Deviations from the intended interventions" },
-  { key: "missing_outcome_data", short: "D3", name: "Missing outcome data" },
-  { key: "measurement_of_the_outcome", short: "D4", name: "Measurement of the outcome" },
-  { key: "selection_of_the_reported_result", short: "D5", name: "Selection of the reported result" },
-];
+const TOOLS: Record<Tool, { name: string; derivedBy: string; domains: { key: Domain; short: string; name: string }[] }> = {
+  rob2: {
+    name: "RoB 2",
+    derivedBy: "Worked out from the domains by the Seed's own rule",
+    domains: [
+      { key: "randomisation", short: "D1", name: "Randomisation process" },
+      { key: "period_and_carryover", short: "DS", name: "Period and carryover effects (crossover trials)" },
+      { key: "deviations_from_intended_interventions", short: "D2", name: "Deviations from the intended interventions" },
+      { key: "missing_outcome_data", short: "D3", name: "Missing outcome data" },
+      { key: "measurement_of_the_outcome", short: "D4", name: "Measurement of the outcome" },
+      { key: "selection_of_the_reported_result", short: "D5", name: "Selection of the reported result" },
+    ],
+  },
+  rob1: {
+    name: "RoB 1",
+    derivedBy: "Worked out from the domains by the Cochrane rule: high if any domain is high, low only if all are low",
+    domains: [
+      { key: "random_sequence_generation", short: "D1", name: "Random sequence generation" },
+      { key: "allocation_concealment", short: "D2", name: "Allocation concealment" },
+      { key: "blinding_of_participants_and_personnel", short: "D3", name: "Blinding of participants and personnel" },
+      { key: "blinding_of_outcome_assessment", short: "D4", name: "Blinding of outcome assessment" },
+      { key: "incomplete_outcome_data", short: "D5", name: "Incomplete outcome data" },
+      { key: "selective_reporting", short: "D6", name: "Selective reporting" },
+      { key: "other_bias", short: "D7", name: "Other bias" },
+    ],
+  },
+};
 
-export const robLabel: Record<RobLevel, string> = { low: "Low", "some-concerns": "Some concerns", high: "High" };
+export const robLabel: Record<RobLevel, string> = {
+  low: "Low",
+  "some-concerns": "Some concerns",
+  unclear: "Unclear",
+  high: "High",
+};
 
-/** Each study's RoB 2 judgement for one Outcome, and whether the Seed or the pipeline made it (story 8). */
+/** Each study's risk of bias for one Outcome, and whether the Seed or the pipeline judged it
+ * (story 8): RoB 2, and a Seed's RoB 1 (judged once per study) in a table of its own. */
 export function RiskOfBias({ studies, outcomeName }: { studies: StudyRob[]; outcomeName: string }) {
   if (!studies.some((s) => s.overall)) return null;
-  const shown = DOMAINS.filter((d) => d.key !== "period_and_carryover" || studies.some((s) => has(s, d.key)));
+  return (
+    <>
+      {(Object.keys(TOOLS) as Tool[]).map((tool) => {
+        const judged = studies.filter((s) => s.tool === tool);
+        return judged.length > 0 && <RobTable key={tool} tool={tool} studies={judged} outcomeName={outcomeName} />;
+      })}
+    </>
+  );
+}
+
+function RobTable({ tool, studies, outcomeName }: { tool: Tool; studies: StudyRob[]; outcomeName: string }) {
+  const { name, derivedBy, domains } = TOOLS[tool];
+  const shown = domains.filter((d) => d.key !== "period_and_carryover" || studies.some((s) => has(s, d.key)));
   return (
     <div className="league-scroll">
       <table className="league rob">
-        <caption>{outcomeName}: risk of bias (RoB 2) of each study</caption>
+        <caption>
+          {outcomeName}: risk of bias ({name}) of each study
+        </caption>
         <thead>
           <tr>
             <td />
@@ -42,7 +82,7 @@ export function RiskOfBias({ studies, outcomeName }: { studies: StudyRob[]; outc
                   {shown.map((d) => level(d.key, s.domains.find((x) => x.domain === d.key)))}
                   <td className={`rob-${s.overall}`}>
                     {robLabel[s.overall]}
-                    {s.overallDerived && <span title="Worked out from the domains by the Seed's own rule">*</span>}
+                    {s.overallDerived && <span title={derivedBy}>*</span>}
                   </td>
                   <td>{s.assessedBy === "seed" ? "Seed" : `Pipeline ${s.pipelineVersion ?? ""}`}</td>
                 </>

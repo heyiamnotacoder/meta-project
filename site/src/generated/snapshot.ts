@@ -1,10 +1,12 @@
 /* Generated from schema/snapshot.schema.json by scripts/generate-types.mjs. Do not edit. */
 
 /**
+ * RoB 2 judges low, some concerns or high; RoB 1 judges low, unclear or high.
+ *
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
  * via the `definition` "RobLevel".
  */
-export type RobLevel = "low" | "some-concerns" | "high";
+export type RobLevel = "low" | "some-concerns" | "unclear" | "high";
 
 /**
  * Everything the site shows, produced by `reporting`. The site reads nothing else.
@@ -258,7 +260,7 @@ export interface DomainRating {
   reason: string;
 }
 /**
- * One study's RoB 2 judgement for this Outcome. A Seed study keeps the Seed's own judgement; a study the pipeline included was judged by the Pipeline Version named.
+ * One study's risk of bias judgement for this Outcome: RoB 2 for the Outcome, or, for a Seed that used the original Cochrane tool, the Seed's RoB 1 for the whole study. A Seed study keeps the Seed's own judgement; a study the pipeline included was judged by the Pipeline Version named.
  *
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
  * via the `definition` "StudyRob".
@@ -266,15 +268,19 @@ export interface DomainRating {
 export interface StudyRob {
   study: Study;
   /**
+   * rob2, or rob1 for a Seed's RoB 1. A study not yet assessed is rob2, the tool the pipeline uses.
+   */
+  tool: "rob2" | "rob1";
+  /**
    * Null until the study has been assessed for this Outcome.
    */
-  overall: "low" | "some-concerns" | "high" | null;
+  overall: "low" | "some-concerns" | "unclear" | "high" | null;
   /**
    * True when the source gave only the domains and the overall judgement was worked out from them by the source's own rule.
    */
   overallDerived: boolean;
   /**
-   * In the tool's order. Period and carryover appears for crossover trials only.
+   * In the tool's order. RoB 2's period and carryover appears for crossover trials only.
    */
   domains: {
     domain:
@@ -283,7 +289,14 @@ export interface StudyRob {
       | "deviations_from_intended_interventions"
       | "missing_outcome_data"
       | "measurement_of_the_outcome"
-      | "selection_of_the_reported_result";
+      | "selection_of_the_reported_result"
+      | "random_sequence_generation"
+      | "allocation_concealment"
+      | "blinding_of_participants_and_personnel"
+      | "blinding_of_outcome_assessment"
+      | "incomplete_outcome_data"
+      | "selective_reporting"
+      | "other_bias";
     level: RobLevel;
     /**
      * Why the domain was judged so, where the judge gave a reason (the pipeline always does).

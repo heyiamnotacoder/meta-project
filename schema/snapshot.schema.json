@@ -120,24 +120,31 @@
         "registryIds": { "type": "array", "items": { "type": "string", "minLength": 1 } }
       }
     },
-    "RobLevel": { "enum": ["low", "some-concerns", "high"] },
+    "RobLevel": {
+      "description": "RoB 2 judges low, some concerns or high; RoB 1 judges low, unclear or high.",
+      "enum": ["low", "some-concerns", "unclear", "high"]
+    },
     "StudyRob": {
-      "description": "One study's RoB 2 judgement for this Outcome. A Seed study keeps the Seed's own judgement; a study the pipeline included was judged by the Pipeline Version named.",
+      "description": "One study's risk of bias judgement for this Outcome: RoB 2 for the Outcome, or, for a Seed that used the original Cochrane tool, the Seed's RoB 1 for the whole study. A Seed study keeps the Seed's own judgement; a study the pipeline included was judged by the Pipeline Version named.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["study", "overall", "overallDerived", "domains", "assessedBy", "pipelineVersion"],
+      "required": ["study", "overall", "overallDerived", "domains", "assessedBy", "pipelineVersion", "tool"],
       "properties": {
         "study": { "$ref": "#/$defs/Study" },
+        "tool": {
+          "description": "rob2, or rob1 for a Seed's RoB 1. A study not yet assessed is rob2, the tool the pipeline uses.",
+          "enum": ["rob2", "rob1"]
+        },
         "overall": {
           "description": "Null until the study has been assessed for this Outcome.",
-          "enum": ["low", "some-concerns", "high", null]
+          "enum": ["low", "some-concerns", "unclear", "high", null]
         },
         "overallDerived": {
           "description": "True when the source gave only the domains and the overall judgement was worked out from them by the source's own rule.",
           "type": "boolean"
         },
         "domains": {
-          "description": "In the tool's order. Period and carryover appears for crossover trials only.",
+          "description": "In the tool's order. RoB 2's period and carryover appears for crossover trials only.",
           "type": "array",
           "items": {
             "type": "object",
@@ -151,7 +158,14 @@
                   "deviations_from_intended_interventions",
                   "missing_outcome_data",
                   "measurement_of_the_outcome",
-                  "selection_of_the_reported_result"
+                  "selection_of_the_reported_result",
+                  "random_sequence_generation",
+                  "allocation_concealment",
+                  "blinding_of_participants_and_personnel",
+                  "blinding_of_outcome_assessment",
+                  "incomplete_outcome_data",
+                  "selective_reporting",
+                  "other_bias"
                 ]
               },
               "level": { "$ref": "#/$defs/RobLevel" },

@@ -381,6 +381,24 @@ class RoB1Judgement:
     source: DataSource | None = None
     """Where the judgements and their reasons were read."""
 
+    @property
+    def overall(self) -> RoB1Level:
+        """The study's overall risk of bias by the Cochrane Handbook's rule (v5.1, 8.7): high
+        if any domain is high, low only if every domain is judged low, otherwise unclear."""
+        levels = [self.domains.get(d) for d in ROB1_DOMAINS]
+        if "high" in levels:
+            return "high"
+        return "low" if all(level == "low" for level in levels) else "unclear"
+
+
+_ROB1_ON_ROB2_LEVELS: Mapping[RoB1Level, RoB2Level] = {
+    "low": "low",
+    "unclear": "some-concerns",
+    "high": "high",
+}
+"""How a RoB 1 overall reads where RoB 2's levels are used, as in the certainty rules
+(ADR-0012): an unclear risk is some concerns."""
+
 
 @dataclass(frozen=True)
 class RoB2Judgement:
@@ -449,6 +467,19 @@ class IncludedStudy:
     """The study's RoB 1 judgement, for a Seed that assessed bias with RoB 1."""
     extraction: ExtractionProvenance | None = None
     """None for studies entered by hand, such as a Seed's."""
+
+    def risk_of_bias(self, outcome_id: str) -> "RoB2Judgement | RoB1Judgement | None":
+        """The judgement for the study's result on the Outcome: its RoB 2 for that Outcome,
+        else the Seed's RoB 1 for the whole study; None until it is assessed."""
+        return self.rob2.get(outcome_id, self.rob1)
+
+    def overall_risk_of_bias(self, outcome_id: str) -> RoB2Level | None:
+        """`risk_of_bias`'s overall judgement on RoB 2's levels, as the certainty rules
+        read it. A RoB 1 overall that is unclear counts as some concerns (ADR-0012)."""
+        judgement = self.risk_of_bias(outcome_id)
+        if isinstance(judgement, RoB1Judgement):
+            return _ROB1_ON_ROB2_LEVELS[judgement.overall]
+        return None if judgement is None else judgement.overall
 
     @property
     def record(self) -> str | None:

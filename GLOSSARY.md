@@ -80,7 +80,7 @@ Trial results posted on a trial registry (e.g. ClinicalTrials.gov) before any jo
 _Avoid_: unpublished data, grey literature
 
 **RoB Judgement**:
-An Included Study's RoB 2 judgement for one Outcome: overall and for each domain. A Seed study keeps the Seed's own judgements; a study the pipeline includes is judged by Opus when its data is extracted, under that extraction's Pipeline Version. A Seed that used the original Cochrane tool (RoB 1, once per study, as the systemic Seed did) keeps that judgement as it is.
+An Included Study's RoB 2 judgement for one Outcome: overall and for each domain. A Seed study keeps the Seed's own judgements; a study the pipeline includes is judged by Opus when its data is extracted, under that extraction's Pipeline Version. A Seed that used the original Cochrane tool (RoB 1, once per study, as the systemic Seed did) keeps that judgement as it is; its overall follows the Cochrane rule (any domain high is high, all low is low, otherwise unclear), and certainty counts unclear as some concerns.
 _Avoid_: quality score, bias rating
 
 **Certainty**:
