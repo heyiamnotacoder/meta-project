@@ -5,7 +5,7 @@ import argparse
 import os
 import subprocess
 from collections.abc import Sequence
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 
@@ -13,6 +13,10 @@ from meta_project.benchmark._back_test import run_back_test
 from meta_project.benchmark._back_test_set import load_back_test_set
 from meta_project.benchmark._checkpoint import Checkpoint
 from meta_project.benchmark._paths import REPO_ROOT
+from meta_project.benchmark._record_snapshot import (
+    read_record_snapshot,
+    snapshot_living_meta_analysis,
+)
 from meta_project.benchmark._report import (
     build_benchmark_site_data,
     write_back_test_report,
@@ -27,8 +31,10 @@ from meta_project.llm import (
     client_for_backend,
 )
 from meta_project.retrieval import ClinicalTrialsGovResults, PubMedAbstracts, Retriever
-from meta_project.search import PubMedSource
+from meta_project.search import ClinicalTrialsGovSource, EuropePmcSource, PubMedSource
 
+REFERENCE = Path("benchmark/reference")
+"""Where each pilot's Record Snapshot is committed (#91)."""
 CHECKPOINTS = Path("benchmark/checkpoints")
 """Where each back-test keeps what it has screened. It is kept after the report is written:
 running the same back-test again re-scores it without screening anything again."""
@@ -57,6 +63,30 @@ def main(argv: Sequence[str] | None = None) -> None:
         help="Folder that keeps the records screened, so a stopped run carries on where it "
         "stopped (default: benchmark/checkpoints/<back-test set>/, not committed).",
     )
+    snapshot = commands.add_parser(
+        "snapshot",
+        help="Search a Living Meta-analysis's whole Proof of Concept window in one sitting "
+        "and freeze the records found (a Record Snapshot). Writes nothing to the evidence.",
+    )
+    snapshot.add_argument("living_meta_analysis")
+    snapshot.add_argument(
+        "--through",
+        type=date.fromisoformat,
+        required=True,
+        help="The snapshot date: the last day searched (YYYY-MM-DD).",
+    )
+    snapshot.add_argument(
+        "--out",
+        type=Path,
+        default=REFERENCE,
+        help="Folder of Record Snapshots, one subfolder per Living Meta-analysis.",
+    )
+    check = commands.add_parser(
+        "check-snapshot",
+        help="Fetch every abstract of a Record Snapshot again and list those that changed "
+        "or are gone.",
+    )
+    check.add_argument("snapshot", type=Path, help="The snapshot's folder.")
     commands.add_parser(
         "run",
         help="Run every Dummy Study through the pipeline with the real models and every NMA "
@@ -70,6 +100,29 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     if args.command == "build-site":
         print(build_benchmark_site_data(args.results, args.out))
+        return
+    if args.command == "snapshot":
+        taken = snapshot_living_meta_analysis(
+            EvidenceStore(args.evidence),
+            args.living_meta_analysis,
+            sources=_search_sources(),
+            through=args.through,
+            taken_on=datetime.now(UTC).date(),
+            out=args.out,
+            code_version=_code_version(),
+        )
+        print(f"{len(taken.records)} records -> {args.out / args.living_meta_analysis}")
+        return
+    if args.command == "check-snapshot":
+        loaded = read_record_snapshot(args.snapshot).load(_search_sources())
+        print(
+            f"{len(loaded.records)} records; abstract changed: {len(loaded.changed)}; "
+            f"no longer found: {len(loaded.unavailable)}"
+        )
+        for key in loaded.changed:
+            print(f"changed\t{key}")
+        for key in loaded.unavailable:
+            print(f"gone\t{key}")
         return
     if args.command == "run":
         run = run_benchmark(_capped_llm(args.spend_log), datetime.now(UTC).date(), _code_version())
@@ -87,6 +140,15 @@ def main(argv: Sequence[str] | None = None) -> None:
         checkpoint=Checkpoint(args.checkpoint or CHECKPOINTS / args.back_test_set.stem),
     )
     print(write_back_test_report(result, args.results))
+
+
+def _search_sources() -> dict[str, PubMedSource | EuropePmcSource | ClinicalTrialsGovSource]:
+    """The daily search's sources (pipeline/_cli.py), which also fetch records by id."""
+    return {
+        "pubmed": PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None),
+        "europepmc": EuropePmcSource(),
+        "clinicaltrials.gov": ClinicalTrialsGovSource(),
+    }
 
 
 def _capped_llm(spend_log: Path) -> SpendCappedClient:

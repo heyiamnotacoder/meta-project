@@ -59,3 +59,22 @@ def test_searches_by_first_index_date_page_by_page_and_marks_preprints() -> None
             entry_date=date(2026, 12, 1),
         ),
     ]
+
+
+def test_looks_records_up_by_their_own_ids_for_a_snapshot() -> None:
+    requests: list[Mapping[str, str]] = []
+
+    def fetch(url: str, params: Mapping[str, str]) -> bytes:
+        requests.append(params)
+        page = "search-page-1.json" if params["cursorMark"] == "*" else "search-page-2.json"
+        return (FIXTURES / page).read_bytes()
+
+    source = EuropePmcSource(fetch=fetch, min_interval=0)
+
+    records = source.fetch(["PPR/PPR900004", "AGR/AGR900005"])
+
+    assert requests[0]["query"] == (
+        "(EXT_ID:PPR900004 AND SRC:PPR) OR (EXT_ID:AGR900005 AND SRC:AGR)"
+    )
+    # Only the records asked for, whatever else the answer holds.
+    assert sorted(r.native_id for r in records) == ["AGR/AGR900005", "PPR/PPR900004"]

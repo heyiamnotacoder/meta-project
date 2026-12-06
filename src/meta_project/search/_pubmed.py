@@ -45,11 +45,7 @@ class PubMedSource:
         )
 
     def search(self, query: str, window: SearchWindow) -> list[Record]:
-        pmids = self._search_ids(query, window)
-        records: list[Record] = []
-        for start in range(0, len(pmids), FETCH_BATCH):
-            records.extend(self.fetch(pmids[start : start + FETCH_BATCH]))
-        return records
+        return self.fetch(self._search_ids(query, window))
 
     def publication_notices(self, pmids: Sequence[str]) -> list[PublicationNotice]:
         notices: list[PublicationNotice] = []
@@ -83,9 +79,13 @@ class PubMedSource:
             )
         return ids
 
-    def fetch(self, pmids: Sequence[str]) -> list[Record]:
-        """The records with these PMIDs (at most `FETCH_BATCH` at a time)."""
-        return [parse_article(article) for article in self._fetch_articles(pmids)]
+    def fetch(self, native_ids: Sequence[str]) -> list[Record]:
+        """The records with these PMIDs, `FETCH_BATCH` at a time."""
+        return [
+            parse_article(article)
+            for start in range(0, len(native_ids), FETCH_BATCH)
+            for article in self._fetch_articles(native_ids[start : start + FETCH_BATCH])
+        ]
 
     def _fetch_articles(self, pmids: Sequence[str]) -> list[ElementTree.Element]:
         body = self._call("efetch.fcgi", {"db": "pubmed", "id": ",".join(pmids), "retmode": "xml"})

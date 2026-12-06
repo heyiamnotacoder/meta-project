@@ -6,6 +6,8 @@ paper and never as a CI gate (ADR-0003).
   data for each included study the pipeline kept.
 - RoB agreement with a Seed (`score_rob_agreement`, ADR-0012): raw agreement and Cohen's
   kappa, overall and per domain, with every disagreement and the pipeline's support for it.
+- Record Snapshots (#91, ADR-0023): each pilot's Proof of Concept search, frozen once so
+  every Tuning Run screens the same records; abstracts are fetched again, not committed.
 - Benchmark runs (#21, ADR-0010): every Dummy Study through Seam 1, scored against its
   known outcome, with each decision rule's coverage, and every NMA engine scored against
   its reference fixtures (Seam 2).
@@ -50,6 +52,13 @@ from meta_project.benchmark._extraction_agreement import (
     ExtractionPair,
     OutcomeComparison,
     score_extraction,
+)
+from meta_project.benchmark._record_snapshot import (
+    LoadedSnapshot,
+    RecordSnapshot,
+    SnapshotRecord,
+    read_record_snapshot,
+    snapshot_living_meta_analysis,
 )
 from meta_project.benchmark._report import (
     BENCHMARK_FILE,
@@ -122,6 +131,7 @@ __all__ = [
     "HeldForHuman",
     "IncludedAs",
     "ListedNotPooled",
+    "LoadedSnapshot",
     "NetmetaSuite",
     "NewTreatmentFor",
     "NotExtracted",
@@ -130,6 +140,7 @@ __all__ = [
     "OutcomeComparison",
     "PendingSuite",
     "Rate",
+    "RecordSnapshot",
     "RecordVerdict",
     "Replaces",
     "RobAgreementScore",
@@ -139,6 +150,7 @@ __all__ = [
     "ScreenedAs",
     "ScreeningScore",
     "SeedStudy",
+    "SnapshotRecord",
     "StageRates",
     "StataRemlSuite",
     "StatisticsSuite",
@@ -146,6 +158,7 @@ __all__ = [
     "build_benchmark_site_data",
     "load_back_test_set",
     "main",
+    "read_record_snapshot",
     "rule_coverage",
     "run_back_test",
     "run_benchmark",
@@ -154,6 +167,7 @@ __all__ = [
     "score_extraction",
     "score_rob_agreement",
     "score_screening",
+    "snapshot_living_meta_analysis",
     "write_back_test_report",
     "write_benchmark_run_report",
 ]

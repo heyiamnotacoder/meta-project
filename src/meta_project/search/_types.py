@@ -75,6 +75,13 @@ class SearchSource(Protocol):
         ...
 
 
+class RecordFetcher(Protocol):
+    def fetch(self, native_ids: Sequence[str]) -> list[Record]:
+        """The records with these ids (`Record.native_id`), as the source gives them now.
+        An id the source no longer has is left out."""
+        ...
+
+
 NoticeKind = Literal["retraction", "expression_of_concern"]
 
 

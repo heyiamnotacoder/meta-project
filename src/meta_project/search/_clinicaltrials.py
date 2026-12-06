@@ -1,7 +1,7 @@
 """ClinicalTrials.gov adapter over API v2: studies with posted results, by last update date."""
 
 import json
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import date
 from typing import Any
 
@@ -12,6 +12,8 @@ STUDIES_URL = "https://clinicaltrials.gov/api/v2/studies"
 PAGE_SIZE = 1000
 """The most API v2 returns per page."""
 MAX_PAGES = 10
+FETCH_BATCH = 100
+"""NCT ids looked up in one request (`filter.ids`, in the URL)."""
 FIELDS = (
     "NCTId",
     "BriefTitle",
@@ -48,6 +50,21 @@ class ClinicalTrialsGovSource:
                 f"{window.end.isoformat()}]"
             ),
             "aggFilters": "results:with",
+        }
+        return self._all_studies(params, f"in {window.start}..{window.end}")
+
+    def fetch(self, native_ids: Sequence[str]) -> list[Record]:
+        """The Registry Results with these NCT ids, `FETCH_BATCH` at a time. A study whose
+        results were taken down is left out."""
+        records: list[Record] = []
+        for start in range(0, len(native_ids), FETCH_BATCH):
+            batch = native_ids[start : start + FETCH_BATCH]
+            records.extend(self._all_studies({"filter.ids": ",".join(batch)}, "for a batch"))
+        return records
+
+    def _all_studies(self, search: Mapping[str, str], where: str) -> list[Record]:
+        params = {
+            **search,
             "fields": ",".join(FIELDS),
             "pageSize": str(PAGE_SIZE),
             "format": "json",
@@ -67,8 +84,8 @@ class ClinicalTrialsGovSource:
             if not token:
                 return records
         raise SourceError(
-            f"ClinicalTrials.gov found more than {MAX_PAGES * PAGE_SIZE} studies in "
-            f"{window.start}..{window.end}; check the query"
+            f"ClinicalTrials.gov found more than {MAX_PAGES * PAGE_SIZE} studies {where}; "
+            "check the query"
         )
 
     def _page(self, params: Mapping[str, str]) -> dict[str, Any]:

@@ -19,6 +19,20 @@ uv run meta-project-benchmark run
 
 It writes `results/benchmark-run--<pipeline-version>.json`, replacing the earlier report for the same Pipeline Version.
 
+## Record Snapshots (#91)
+
+Prompt tuning (#89) screens a frozen set of records: each pilot's Search Strategy run once over its whole Proof of Concept window, from the Seed's last search to a snapshot date, with every source the daily search uses (ADR-0023). Take one by hand (`NCBI_API_KEY` is optional); it calls no model and writes nothing to the evidence store:
+
+```sh
+uv run meta-project-benchmark snapshot <living-meta-analysis> --through <YYYY-MM-DD>
+```
+
+It writes `reference/<living-meta-analysis>/snapshot.json` (window, queries, date taken, commit, counts) and `records.jsonl` (each record's ledger key, ids, kind, title, entry date and the SHA-256 of its abstract), and refuses to replace a snapshot already there. Abstracts are not committed: the repository is public. `RecordSnapshot.load` fetches them again by id and lists any whose hash no longer matches, or that the source no longer has. To see that list:
+
+```sh
+uv run meta-project-benchmark check-snapshot benchmark/reference/<living-meta-analysis>
+```
+
 ## Back-tests (#22)
 
 A back-test runs the real daily search and screening blind over a past window, from an as-of date to the Seed's last search, and scores it against the Seed's own included and excluded studies.
