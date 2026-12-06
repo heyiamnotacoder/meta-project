@@ -6,3 +6,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 *.tsbuildinfo
+
+# Seed sources we may not redistribute (ADR-0018): fetched or kept locally, never committed.
+seed-sources/cochrane-lax-2024/osf/
+seed-sources/drucker-living-nma/eczematherapies-website/
