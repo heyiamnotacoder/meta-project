@@ -21,9 +21,9 @@ from meta_project.benchmark._run import run_benchmark
 from meta_project.evidence import EvidenceStore
 from meta_project.llm import (
     DEFAULT_MONTHLY_CAP_USD,
-    AnthropicClient,
     SpendCappedClient,
     SpendLog,
+    client_for_backend,
 )
 from meta_project.retrieval import ClinicalTrialsGovResults, PubMedAbstracts, Retriever
 from meta_project.search import PubMedSource
@@ -79,7 +79,7 @@ def main(argv: Sequence[str] | None = None) -> None:
 
 def _capped_llm(spend_log: Path) -> SpendCappedClient:
     return SpendCappedClient(
-        AnthropicClient(),
+        client_for_backend(os.environ.get("LLM_BACKEND")),
         SpendLog(spend_log),
         Decimal(os.environ.get("LLM_MONTHLY_CAP_USD") or DEFAULT_MONTHLY_CAP_USD),
         lambda: datetime.now(UTC),
