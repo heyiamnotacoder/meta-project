@@ -12,6 +12,14 @@ link that fit the Outcome (ADR-0013, ADR-0019):
     delta[i,k] = d[t_i1, t_ik]                                                (common)
     mu[i], basic parameters ~ N(0, (15 * om.scale)^2),  sd ~ U(0, om.scale)
 
+Contrast-level studies (`data.re`, ADR-0017) have no mu: their reported effects vs the
+study's baseline arm are the likelihood's data, on the analysis scale whatever the link
+(gemtc's `releffect` likelihoods):
+
+    y[i,2..] ~ MVN(delta[i,2..], diag(se[i,k]^2 - se[i,1]^2) + se[i,1]^2)
+
+with delta drawn as above. They sit in their own block of the design (`RelativeEffects`).
+
 For the SMD, s[i] is the SD pooled over study i's arms and J[i] = 1 - 3 / (4 df - 1) with
 df = N - arms, so delta is Hedges' g. `om.scale` is gemtc's `guess.scale`: the largest
 absolute difference between two arms of one study, in log odds (each arm corrected by
@@ -33,6 +41,7 @@ from typing import Literal
 import numpy as np
 from numpy.typing import NDArray
 
+from meta_project.stats._contrast_level import independent_arms, rebased
 from meta_project.stats._network import PooledNetwork
 from meta_project.stats._smd import hedges_j_approximate, pooled_sd
 from meta_project.stats._types import (
@@ -42,6 +51,7 @@ from meta_project.stats._types import (
     ContinuousArm,
     ContinuousNetwork,
     ContinuousStudy,
+    ContrastStudy,
     Network,
 )
 
@@ -82,8 +92,26 @@ class NormalArms:
 
 
 @dataclass(frozen=True)
+class RelativeEffects:
+    """Contrast-level studies (`data.re`): each one's effects vs its baseline arm (arm 0),
+    padded to `max_arms`, with their covariance and contrast coefficients. Padding has
+    estimate 0, variance 1 and no covariance, and the sampler predicts 0 for it, so it adds
+    only a constant to the likelihood."""
+
+    estimates: NDArray[np.float64]  # (studies, max_arms - 1)
+    covariance: NDArray[np.float64]  # (studies, max_arms - 1, max_arms - 1)
+    observed: NDArray[np.bool_]  # (studies, max_arms - 1): False for padding
+    contrast: NDArray[np.float64]  # (studies, max_arms, parameters); arm 0 is the baseline
+
+    @property
+    def count(self) -> int:
+        return int(self.estimates.shape[0])
+
+
+@dataclass(frozen=True)
 class Design:
-    """Arm-level data padded to `max_arms`, plus each arm's contrast coefficients.
+    """Arm-level data padded to `max_arms`, plus each arm's contrast coefficients, and the
+    contrast-level studies in their own block. Either block may hold no study.
 
     `contrast[s, k] @ theta` is the mean effect of arm k vs arm 0 of study s, on the
     analysis scale (log OR, MD or SMD).
@@ -93,24 +121,29 @@ class Design:
     observed: NDArray[np.bool_]  # (studies, max_arms): False for padding
     contrast: NDArray[np.float64]  # (studies, max_arms, parameters)
     parameters: tuple[str, ...]
+    relative: RelativeEffects
 
 
-type GemtcStudy = BinaryStudy | ContinuousStudy
+type ArmLevelStudy = BinaryStudy | ContinuousStudy
+type GemtcStudy = BinaryStudy | ContinuousStudy | ContrastStudy
 
 
-def om_scale[S: (BinaryStudy, ContinuousStudy)](network: PooledNetwork[S]) -> float:
+def om_scale(network: PooledNetwork[GemtcStudy]) -> float:
     """gemtc's `guess.scale`: the largest difference between two arms of one study, in
-    log odds for binary arms and in raw means for continuous ones (whatever the link)."""
-    return max(
-        abs(_arm_scale_value(second) - _arm_scale_value(first))
-        for study in network.studies
-        for first, second in combinations(study.arms, 2)
-    )
+    log odds for binary arms and in raw means for continuous ones (whatever the link); for a
+    contrast-level study, between any two of its arms' reported effects (`rel.mle.re`)."""
+    return max(_scale_range(study) for study in network.studies)
 
 
-def consistency_design[S: (BinaryStudy, ContinuousStudy)](
-    network: PooledNetwork[S], link: Link
-) -> Design:
+def _scale_range(study: GemtcStudy) -> float:
+    if isinstance(study, ContrastStudy):
+        values = [0.0, *(c.estimate for c in study.contrasts)]  # the baseline is 0
+    else:
+        values = [_arm_scale_value(arm) for arm in study.arms]
+    return max(abs(second - first) for first, second in combinations(values, 2))
+
+
+def consistency_design(network: PooledNetwork[GemtcStudy], link: Link) -> Design:
     """Parameters: each non-reference Treatment's effect vs the reference."""
     parameters = tuple(effect_parameter(t) for t in network.treatments[1:])
     column = {t: i for i, t in enumerate(network.treatments[1:])}
@@ -121,9 +154,7 @@ def consistency_design[S: (BinaryStudy, ContinuousStudy)](
     return _design(network.studies, link, parameters, coefficients)
 
 
-def splittable_comparisons[S: (BinaryStudy, ContinuousStudy)](
-    network: PooledNetwork[S],
-) -> tuple[tuple[str, str], ...]:
+def splittable_comparisons(network: PooledNetwork[GemtcStudy]) -> tuple[tuple[str, str], ...]:
     """gemtc's `mtc.nodesplit.comparisons`: pairs with both direct and indirect evidence.
 
     Direct: some study has both arms. Indirect: the two are still connected once every
@@ -131,9 +162,9 @@ def splittable_comparisons[S: (BinaryStudy, ContinuousStudy)](
     """
     order = {t: i for i, t in enumerate(network.treatments)}
     direct = {
-        tuple(sorted((a.treatment, b.treatment), key=order.__getitem__))
+        tuple(sorted(pair, key=order.__getitem__))
         for study in network.studies
-        for a, b in combinations(study.arms, 2)
+        for pair in combinations(study.treatments, 2)
     }
     return tuple(
         (t1, t2)
@@ -146,14 +177,13 @@ DIRECT = "direct"
 """The name of the node-split model's direct-evidence parameter in `Design.parameters`."""
 
 
-def node_split_design[S: (BinaryStudy, ContinuousStudy)](
-    network: PooledNetwork[S], link: Link, t1: str, t2: str
-) -> Design:
+def node_split_design(network: PooledNetwork[GemtcStudy], link: Link, t1: str, t2: str) -> Design:
     """gemtc's node-split model for `t2` vs `t1`.
 
     Studies with both arms are rewritten as gemtc does: a three-arm study keeps only the two
     split arms; a larger one becomes two studies, the split arms and the rest (for the smd
-    link, each then pools its SD over its own arms, as gemtc's rewritten data does). Their t2-vs-t1
+    link, each then pools its SD over its own arms, as gemtc's rewritten data does; a
+    contrast-level study is re-based on its kept arms). Their t2-vs-t1
     contrast gets its own parameter, `direct`; everything else follows consistency
     parameters, which only the indirect evidence then informs.
     """
@@ -200,27 +230,65 @@ def _difference(column: dict[str, int], size: int, base: str, arm: str) -> NDArr
     return row
 
 
-def _design[S: (BinaryStudy, ContinuousStudy)](
-    studies: tuple[S, ...],
+Coefficients = Callable[[str, str], NDArray[np.float64]]
+"""The parameters' weights giving one arm (second) vs its study's base arm (first)."""
+
+
+def _design(
+    studies: tuple[GemtcStudy, ...],
     link: Link,
     parameters: tuple[str, ...],
-    coefficients: Callable[[str, str], NDArray[np.float64]],
+    coefficients: Coefficients,
 ) -> Design:
-    max_arms = max(len(s.arms) for s in studies)
-    shape: tuple[int, int] = (len(studies), max_arms)
+    arm_level = tuple(s for s in studies if not isinstance(s, ContrastStudy))
+    contrast_level = tuple(s for s in studies if isinstance(s, ContrastStudy))
+    observed, contrast = _arm_contrasts(
+        tuple(s.treatments for s in arm_level), parameters, coefficients
+    )
+    return Design(
+        _arm_data(arm_level, link, observed.shape),
+        observed,
+        contrast,
+        parameters,
+        _relative_effects(contrast_level, parameters, coefficients),
+    )
+
+
+def _arm_contrasts(
+    studies: tuple[tuple[str, ...], ...], parameters: tuple[str, ...], coefficients: Coefficients
+) -> tuple[NDArray[np.bool_], NDArray[np.float64]]:
+    """Which padded arms are real, and each arm's coefficients vs its study's first arm."""
+    shape = (len(studies), max((len(s) for s in studies), default=2))
     observed = np.zeros(shape, dtype=np.bool_)
     contrast = np.zeros((*shape, len(parameters)))
-    for s, study in enumerate(studies):
-        base = study.arms[0].treatment
-        for k, arm in enumerate(study.arms):
+    for s, treatments in enumerate(studies):
+        base = treatments[0]
+        for k, treatment in enumerate(treatments):
             observed[s, k] = True
             if k > 0:
-                contrast[s, k] = coefficients(base, arm.treatment)
-    return Design(_arm_data(studies, link, shape), observed, contrast, parameters)
+                contrast[s, k] = coefficients(base, treatment)
+    return observed, contrast
+
+
+def _relative_effects(
+    studies: tuple[ContrastStudy, ...], parameters: tuple[str, ...], coefficients: Coefficients
+) -> RelativeEffects:
+    arms_observed, contrast = _arm_contrasts(
+        tuple(s.treatments for s in studies), parameters, coefficients
+    )
+    size = arms_observed.shape[1] - 1
+    estimates = np.zeros((len(studies), size))
+    covariance = np.tile(np.eye(size), (len(studies), 1, 1))
+    for s, study in enumerate(studies):
+        k = len(study.contrasts)
+        estimates[s, :k] = [c.estimate for c in study.contrasts]
+        own = [c.standard_error**2 - study.baseline_variance for c in study.contrasts]
+        covariance[s, :k, :k] = np.diag(own) + study.baseline_variance
+    return RelativeEffects(estimates, covariance, arms_observed[:, 1:], contrast)
 
 
 def _arm_data(
-    studies: tuple[GemtcStudy, ...], link: Link, shape: tuple[int, int]
+    studies: tuple[ArmLevelStudy, ...], link: Link, shape: tuple[int, int]
 ) -> BinomialArms | NormalArms:
     """The likelihood's data, padded with harmless values the sampler masks out."""
     if link == "logit":
@@ -255,7 +323,7 @@ def _normal_arms(
 
 
 def _only[S: (BinaryStudy, ContinuousStudy)](
-    kind: type[S], studies: tuple[GemtcStudy, ...]
+    kind: type[S], studies: tuple[ArmLevelStudy, ...]
 ) -> tuple[S, ...]:
     """`studies`, checked to be all of the kind the link fits."""
     if not all(isinstance(study, kind) for study in studies):
@@ -263,10 +331,19 @@ def _only[S: (BinaryStudy, ContinuousStudy)](
     return tuple(study for study in studies if isinstance(study, kind))
 
 
-def _split_study[S: (BinaryStudy, ContinuousStudy)](study: S, t1: str, t2: str) -> tuple[S, ...]:
-    names = {arm.treatment for arm in study.arms}
-    if not {t1, t2} <= names or len(study.arms) == 2:
+def _split_study(study: GemtcStudy, t1: str, t2: str) -> tuple[GemtcStudy, ...]:
+    if not {t1, t2} <= set(study.treatments) or len(study.treatments) == 2:
         return (study,)
+    if isinstance(study, ContrastStudy):
+        return _split_contrast_study(study, t1, t2)
+    if isinstance(study, BinaryStudy):  # one call per type, for the type checker
+        return _split_arm_study(study, t1, t2)
+    return _split_arm_study(study, t1, t2)
+
+
+def _split_arm_study[S: (BinaryStudy, ContinuousStudy)](
+    study: S, t1: str, t2: str
+) -> tuple[S, ...]:
     pair = tuple(a for a in study.arms if a.treatment in (t1, t2))
     rest = tuple(a for a in study.arms if a.treatment not in (t1, t2))
     if len(study.arms) == 3:
@@ -277,10 +354,21 @@ def _split_study[S: (BinaryStudy, ContinuousStudy)](study: S, t1: str, t2: str) 
     )
 
 
+def _split_contrast_study(study: ContrastStudy, t1: str, t2: str) -> tuple[ContrastStudy, ...]:
+    """As `_split_arm_study`, on the independent arms the contrasts stand for: each part is
+    re-based on its first arm, so its estimates and covariance are exactly the data's."""
+    arms = independent_arms(study)
+    pair = tuple(a for a in arms if a.treatment in (t1, t2))
+    rest = tuple(a for a in arms if a.treatment not in (t1, t2))
+    if len(arms) == 3:
+        return (rebased(study.study_id, pair),)
+    return (rebased(f"{study.study_id}*", pair), rebased(f"{study.study_id}**", rest))
+
+
 def _connected_without(studies: tuple[GemtcStudy, ...], t1: str, t2: str) -> bool:
     neighbours: dict[str, set[str]] = {}
     for study in studies:
-        names = {arm.treatment for arm in study.arms}
+        names = set(study.treatments)
         if {t1, t2} <= names:
             continue
         for name in names:
