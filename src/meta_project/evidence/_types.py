@@ -725,6 +725,17 @@ class ReproducedEstimate:
 
 
 @dataclass(frozen=True)
+class ReproducedRank:
+    """One Treatment's SUCRA as the Seed printed it, against ours."""
+
+    treatment: str
+    published: str
+    ours: float | None
+    """None when our network has no ranking for the Treatment."""
+    matches: bool
+
+
+@dataclass(frozen=True)
 class Trace:
     """Why some of an Outcome's estimates do not reproduce the Seed's: what was found, with
     its evidence. It explains only the Treatments it names, so an estimate that stops
@@ -741,28 +752,38 @@ class OutcomeReproduction:
     """The Seed's results file, relative to the repository root."""
     estimates: tuple[ReproducedEstimate, ...]
     trace: Trace | None = None
+    ranks: tuple[ReproducedRank, ...] = ()
+    """The Seed's printed rankings (SUCRA), where it published them."""
+    not_published: str | None = None
+    """Set when the Seed published no results for the Outcome: what it says instead. There
+    is then nothing to compare, and the Outcome rests on the loaded data alone."""
+
+    def __post_init__(self) -> None:
+        if self.not_published is not None and (self.estimates or self.ranks or self.trace):
+            raise EvidenceError(
+                f"{self.outcome}: the Seed published no results, so there is nothing to compare"
+            )
 
     @property
     def matched(self) -> int:
-        return sum(e.matches for e in self.estimates)
+        return sum(e.matches for e in self.estimates) + sum(r.matches for r in self.ranks)
 
     @property
     def total(self) -> int:
-        return len(self.estimates)
+        return len(self.estimates) + len(self.ranks)
 
     @property
     def untraced(self) -> tuple[str, ...]:
-        """The Treatments whose estimates do not match and that no trace explains."""
+        """The Treatments whose estimates or rankings do not match and that no trace
+        explains."""
         traced = set(self.trace.treatments) if self.trace else set()
-        return tuple(
-            e.published.treatment
-            for e in self.estimates
-            if not e.matches and e.published.treatment not in traced
-        )
+        differing = [e.published.treatment for e in self.estimates if not e.matches]
+        differing += [r.treatment for r in self.ranks if not r.matches]
+        return tuple(dict.fromkeys(t for t in differing if t not in traced))
 
     @property
     def accounted_for(self) -> bool:
-        """Every estimate matches, or its mismatch is traced."""
+        """Every estimate and ranking matches, or its mismatch is traced."""
         return not self.untraced
 
 
