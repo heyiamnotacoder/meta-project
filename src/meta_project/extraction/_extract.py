@@ -94,7 +94,7 @@ def extract(
     prompt_set: PromptSet = LIVE_PROMPT_SET,
 ) -> Extraction:
     """Extract `record`'s arm-level data from `source` with `prompt_set` (the live one
-    unless a Tuning Run names another), then apply the design rules. The study's
+    unless the caller names another, as tuning does), then apply the design rules. The study's
     provenance names the set's version.
 
     Binary Outcomes get counts and continuous ones means, SDs and participants per arm; an

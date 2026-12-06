@@ -5,7 +5,7 @@ import importlib
 import json
 import pkgutil
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Protocol
 
@@ -13,6 +13,11 @@ from meta_project.llm import LlmRequest
 
 LOCK_FILE = "lock.json"
 """The lock file's name, in the package that holds a stage's Prompt Sets."""
+
+
+_NOT_SENT = frozenset({"subject"})
+"""`LlmRequest` fields that only label a call and never reach the model. Every other field,
+including any added later, is part of the fingerprint."""
 
 
 class PromptSetLike(Protocol):
@@ -30,21 +35,11 @@ class UnknownPromptSet(KeyError):
 
 def fingerprint(prompt_set_id: str, requests: Iterable[LlmRequest]) -> str:
     """A hash of everything a Prompt Set sends the models: its id and the requests it makes
-    for a stage's fixed specimen inputs (model, effort, system text, prompt, output schema
-    and token limit). Two sets with the same fingerprint send the same calls."""
+    for a stage's fixed specimen inputs (every field of each request but its
+    `subject`). Two sets with the same fingerprint send the same calls."""
     payload = {
         "id": prompt_set_id,
-        "requests": [
-            {
-                "model": r.model,
-                "effort": r.effort,
-                "system": r.system,
-                "prompt": r.prompt,
-                "output_schema": r.output_schema,
-                "max_tokens": r.max_tokens,
-            }
-            for r in requests
-        ],
+        "requests": [{k: v for k, v in asdict(r).items() if k not in _NOT_SENT} for r in requests],
     }
     canonical = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()

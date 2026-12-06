@@ -39,9 +39,9 @@ def screen(
     prompt_set: PromptSet = LIVE_PROMPT_SET,
 ) -> tuple[LedgerEntry, ...]:
     """Screen each record found by the search over `search_window` with `prompt_set` (the
-    live one unless a Tuning Run names another): triage first, then eligibility for every
-    record triage passes. Preprints are rejected by rule before either, since they are
-    never evidence (ADR-0007). Each entry names the set's version.
+    live one unless the caller names another, as tuning does): triage first, then
+    eligibility for every record triage passes. Preprints are rejected by rule before
+    either, since they are never evidence (ADR-0007). Each entry names the set's version.
 
     A model that declines or gives no usable answer never excludes a record: at triage the
     record goes on to eligibility, and at eligibility it is held for a human ("uncertain").

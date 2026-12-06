@@ -7,7 +7,7 @@ from typing import Any
 
 from meta_project.evidence import ELIGIBILITY_DECISIONS, EXCLUSION_CATEGORIES, TRIAGE_DECISIONS
 from meta_project.llm import Effort
-from meta_project.screening._prompt_set import PromptSet
+from meta_project.screening._prompt_set import PromptSet, ScreeningCall
 from meta_project.search import Record
 
 TRIAGE_EFFORT: Effort = "medium"
@@ -89,13 +89,9 @@ def describe(record: Record) -> str:
 
 PROMPT_SET = PromptSet(
     id="screening-2",
-    triage_model="claude-haiku-5-5",
-    triage_effort=TRIAGE_EFFORT,
-    triage_system=TRIAGE_SYSTEM,
-    triage_schema=TRIAGE_SCHEMA,
-    eligibility_model="claude-opus-5-5",
-    eligibility_effort=ELIGIBILITY_EFFORT,
-    eligibility_system=ELIGIBILITY_SYSTEM,
-    eligibility_schema=ELIGIBILITY_SCHEMA,
+    triage=ScreeningCall("claude-haiku-5-5", TRIAGE_EFFORT, TRIAGE_SYSTEM, TRIAGE_SCHEMA),
+    eligibility=ScreeningCall(
+        "claude-opus-5-5", ELIGIBILITY_EFFORT, ELIGIBILITY_SYSTEM, ELIGIBILITY_SCHEMA
+    ),
     describe=describe,
 )

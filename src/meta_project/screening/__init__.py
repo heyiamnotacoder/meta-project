@@ -6,7 +6,7 @@ version's Benchmark. Prompt Sets are named values in `prompt_sets`, one module e
 `screen` takes any of them, the live one by default (ADR-0023).
 """
 
-from meta_project.screening._prompt_set import PromptSet, ScreeningVersion
+from meta_project.screening._prompt_set import PromptSet, ScreeningCall, ScreeningVersion
 from meta_project.screening._screen import LIVE_PROMPT_SET, SCREENING_VERSION, screen
 from meta_project.screening.prompt_sets import PROMPT_SETS
 
@@ -15,6 +15,7 @@ __all__ = [
     "PROMPT_SETS",
     "SCREENING_VERSION",
     "PromptSet",
+    "ScreeningCall",
     "ScreeningVersion",
     "screen",
 ]

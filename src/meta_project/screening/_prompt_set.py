@@ -2,11 +2,11 @@
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
-from datetime import date
 from typing import Any
 
 from meta_project import prompt_registry
 from meta_project.llm import Effort, LlmRequest
+from meta_project.screening._specimens import SPECIMEN_RECORDS, SPECIMEN_RULE
 from meta_project.search import Record
 
 
@@ -27,53 +27,54 @@ class ScreeningVersion:
 
 
 @dataclass(frozen=True)
-class PromptSet:
-    """One named screening Prompt Set (GLOSSARY): models, effort levels, system texts and
-    output schemas for triage and eligibility, and how a record is shown to the models.
+class ScreeningCall:
+    """One of a screening Prompt Set's two model calls (triage or eligibility): the model,
+    its effort level, its system text and the schema of its answer. The system text holds
+    `{rule}`, the Living Meta-analysis's eligibility rule."""
 
-    The system texts hold `{rule}`, the Living Meta-analysis's eligibility rule. The
-    answers must keep the shape `screen` reads: a `decision` and a `reason`, and at
+    model: str
+    effort: Effort
+    system: str
+    schema: Mapping[str, Any]
+
+
+@dataclass(frozen=True)
+class PromptSet:
+    """One named screening Prompt Set (GLOSSARY): the triage and eligibility calls, and how
+    a record is shown to the models.
+
+    The answers must keep the shape `screen` reads: a `decision` and a `reason`, and at
     eligibility an `exclusion_category`."""
 
     id: str
-    triage_model: str
-    triage_effort: Effort
-    triage_system: str
-    triage_schema: Mapping[str, Any]
-    eligibility_model: str
-    eligibility_effort: Effort
-    eligibility_system: str
-    eligibility_schema: Mapping[str, Any]
+    triage: ScreeningCall
+    eligibility: ScreeningCall
     describe: Callable[[Record], str]
     """The record as the models see it: the prompt of both calls."""
 
     @property
     def version(self) -> ScreeningVersion:
-        return ScreeningVersion(self.id, self.triage_model, self.eligibility_model)
+        return ScreeningVersion(self.id, self.triage.model, self.eligibility.model)
 
     def triage_request(self, record: Record, rule: str) -> LlmRequest:
-        return LlmRequest(
-            model=self.triage_model,
-            system=self.triage_system.format(rule=rule),
-            prompt=self.describe(record),
-            output_schema=self.triage_schema,
-            effort=self.triage_effort,
-            subject=record.id,
-        )
+        return self._request(self.triage, record, rule)
 
     def eligibility_request(self, record: Record, rule: str) -> LlmRequest:
+        return self._request(self.eligibility, record, rule)
+
+    def _request(self, call: ScreeningCall, record: Record, rule: str) -> LlmRequest:
         return LlmRequest(
-            model=self.eligibility_model,
-            system=self.eligibility_system.format(rule=rule),
+            model=call.model,
+            system=call.system.format(rule=rule),
             prompt=self.describe(record),
-            output_schema=self.eligibility_schema,
-            effort=self.eligibility_effort,
+            output_schema=call.schema,
+            effort=call.effort,
             subject=record.id,
         )
 
     def fingerprint(self) -> str:
         """The hash the lock file keeps (ADR-0023): every request this set makes for the
-        specimen records below. Changing the specimens changes every fingerprint."""
+        specimen records. Changing the specimens changes every fingerprint."""
         return prompt_registry.fingerprint(
             self.id,
             (
@@ -85,28 +86,3 @@ class PromptSet:
                 )
             ),
         )
-
-
-SPECIMEN_RULE = "Randomised controlled trials of any drug for the specimen condition."
-SPECIMEN_RECORDS = (
-    Record(
-        source="pubmed",
-        native_id="1",
-        title="A specimen trial",
-        abstract="Participants were randomised to drug or placebo.",
-        entry_date=date(2026, 1, 1),
-        pmid="1",
-        doi="10.0000/specimen",
-        registry_ids=("NCT00000001",),
-    ),
-    Record(
-        source="clinicaltrials",
-        native_id="NCT00000002",
-        title="A specimen registry entry",
-        abstract="",
-        entry_date=date(2026, 1, 1),
-        registry_ids=("NCT00000002",),
-        kind="registry_result",
-    ),
-)
-"""Fixed records that between them show every part of a screening request."""

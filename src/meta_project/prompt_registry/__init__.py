@@ -7,7 +7,6 @@ that a locked set never changes and the live set is locked.
 """
 
 from meta_project.prompt_registry._registry import (
-    LOCK_FILE,
     PromptRegistry,
     PromptSetLike,
     UnknownPromptSet,
@@ -16,7 +15,6 @@ from meta_project.prompt_registry._registry import (
 )
 
 __all__ = [
-    "LOCK_FILE",
     "PromptRegistry",
     "PromptSetLike",
     "UnknownPromptSet",

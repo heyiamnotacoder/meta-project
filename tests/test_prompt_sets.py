@@ -86,10 +86,16 @@ RECORD = Record(
 CANDIDATE = replace(
     screening.LIVE_PROMPT_SET,
     id="screening-test",
-    triage_model="claude-triage-candidate",
-    triage_system="Candidate triage. Rule: {rule}",
-    eligibility_model="claude-eligibility-candidate",
-    eligibility_system="Candidate eligibility. Rule: {rule}",
+    triage=replace(
+        screening.LIVE_PROMPT_SET.triage,
+        model="claude-triage-candidate",
+        system="Candidate triage. Rule: {rule}",
+    ),
+    eligibility=replace(
+        screening.LIVE_PROMPT_SET.eligibility,
+        model="claude-eligibility-candidate",
+        system="Candidate eligibility. Rule: {rule}",
+    ),
 )
 
 
