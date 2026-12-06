@@ -8,7 +8,6 @@ counts rounded as R's `round` does, changes from baseline worked out as its code
 
 import json
 import math
-import shutil
 from functools import cache
 from pathlib import Path
 
@@ -155,9 +154,17 @@ def test_every_outcome_of_the_seed_is_loaded(outcome: str) -> None:
 
 
 def test_seed_load_writes_every_study(tmp_path: Path) -> None:
+    # The definition as it stood before the sign-off: a signed-off Seed is not reloaded.
     folder = tmp_path / SYSTEMIC
     folder.mkdir()
-    shutil.copy(REPO / "evidence" / SYSTEMIC / "living-meta-analysis.yaml", folder)
+    definition = (REPO / "evidence" / SYSTEMIC / "living-meta-analysis.yaml").read_text()
+    (folder / "living-meta-analysis.yaml").write_text(
+        "".join(
+            line
+            for line in definition.splitlines(keepends=True)
+            if not line.startswith("  data_signed_off:")
+        )
+    )
     store = EvidenceStore(tmp_path)
 
     loaded = load_seed_into(store, SYSTEMIC, REPO / "seed-sources")
