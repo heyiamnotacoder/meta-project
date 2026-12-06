@@ -85,6 +85,7 @@ from meta_project.evidence._types import (
     Purpose,
     ReportedWithoutData,
     ReproducedEstimate,
+    ReproducedRank,
     Republish,
     RoB1Judgement,
     RoB1Level,
@@ -236,7 +237,19 @@ def _read_seed_reproduction(path: Path) -> SeedReproduction | None:
                         upper=number(e["ours"][2]),
                         matches=bool(e["matches"]),
                     )
-                    for e in o["estimates"]
+                    for e in o.get("estimates", ())
+                ),
+                ranks=tuple(
+                    ReproducedRank(
+                        treatment=str(r["treatment"]),
+                        published=str(r["published"]),
+                        ours=number(r["ours"]),
+                        matches=bool(r["matches"]),
+                    )
+                    for r in o.get("ranks", ())
+                ),
+                not_published=(
+                    str(o["not_published"]) if o.get("not_published") is not None else None
                 ),
             )
             for o in data["outcomes"]
@@ -265,6 +278,7 @@ def write_seed_reproduction(
                     if o.trace
                     else {}
                 )
+                | ({"not_published": o.not_published} if o.not_published is not None else {})
                 | {
                     "estimates": [
                         {
@@ -280,6 +294,21 @@ def write_seed_reproduction(
                         for e in o.estimates
                     ]
                 }
+                | (
+                    {
+                        "ranks": [
+                            {
+                                "treatment": r.treatment,
+                                "published": r.published,
+                                "ours": rounded(r.ours),
+                                "matches": r.matches,
+                            }
+                            for r in o.ranks
+                        ]
+                    }
+                    if o.ranks
+                    else {}
+                )
                 for o in reproduction.outcomes
             ],
         },

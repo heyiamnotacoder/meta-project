@@ -15,7 +15,7 @@ A network meta-analysis of many treatments for one condition, kept current by a 
 _Avoid_: meta project (for a single topic), living review, topic
 
 **Live**:
-A Living Meta-analysis is live once it is searched daily. It goes live only after every launch step: the Maintainer has signed off its loaded Seed data, its Seed Reproduction accounts for every published estimate, its PROSPERO registration is recorded, and it has a Search Strategy (ADR-0016). Being on the site needs only the first two.
+A Living Meta-analysis is live once it is searched daily. It goes live only after every launch step: the Maintainer has signed off its loaded Seed data, its Seed Reproduction accounts for every published result, its PROSPERO registration is recorded, and it has a Search Strategy (ADR-0016). Being on the site needs only the first two.
 _Avoid_: launched, switched on, enabled
 
 **Outcome**:
@@ -37,7 +37,7 @@ The recent, most complete published meta-analysis that a Living Meta-analysis is
 _Avoid_: base paper, source review
 
 **Seed Reproduction**:
-Recreating the Seed Meta-analysis's pooled results from its own per-study data tables. A Living Meta-analysis goes live only once its Seed Reproduction matches the published results, or every estimate that does not match is traced: what explains the difference is recorded, with its evidence, for the Maintainer to accept.
+Recreating the Seed Meta-analysis's pooled results from its own per-study data tables. A Living Meta-analysis goes live only once its Seed Reproduction matches the published results (pooled estimates, and rankings where the Seed printed them), or every one that does not match is traced: what explains the difference is recorded, with its evidence, for the Maintainer to accept. An Outcome the Seed published no results for has nothing to reproduce, and the record says so.
 _Avoid_: baseline (a contrast-level study's baseline arm is another thing), initial analysis
 
 **Search Strategy**:
@@ -80,7 +80,7 @@ Trial results posted on a trial registry (e.g. ClinicalTrials.gov) before any jo
 _Avoid_: unpublished data, grey literature
 
 **RoB Judgement**:
-An Included Study's RoB 2 judgement for one Outcome: overall and for each domain. A Seed study keeps the Seed's own judgements; a study the pipeline includes is judged by Opus when its data is extracted, under that extraction's Pipeline Version. A Seed that used the original Cochrane tool (RoB 1, once per study, as the systemic Seed did) keeps that judgement as it is.
+An Included Study's risk of bias judgement for one Outcome, overall and for each domain: RoB 2, or a Seed's RoB 1 for the whole study. A Seed study keeps the Seed's own judgements; a study the pipeline includes is judged by Opus when its data is extracted, under that extraction's Pipeline Version. A Seed that used the original Cochrane tool (RoB 1, once per study, as the systemic Seed did) keeps that judgement as it is; its overall follows the Cochrane rule (any domain high is high, all low is low, otherwise unclear), and certainty counts unclear as some concerns.
 _Avoid_: quality score, bias rating
 
 **Certainty**:

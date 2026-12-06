@@ -1,10 +1,33 @@
 /* Generated from schema/snapshot.schema.json by scripts/generate-types.mjs. Do not edit. */
 
 /**
+ * One study's risk of bias judgement for this Outcome: RoB 2 for the Outcome, or, for a Seed that used the original Cochrane tool, the Seed's RoB 1 for the whole study. A Seed study keeps the Seed's own judgement; a study the pipeline included was judged by the Pipeline Version named.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "StudyRob".
+ */
+export type StudyRob = StudyRob2 | StudyRob1 | StudyRobNotAssessed;
+/**
+ * RoB 2's levels: low, some concerns, high.
+ *
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
  * via the `definition` "RobLevel".
  */
 export type RobLevel = "low" | "some-concerns" | "high";
+/**
+ * Why the domain was judged so, where the judge gave a reason (the pipeline always does).
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "RobSupport".
+ */
+export type RobSupport = string | null;
+/**
+ * RoB 1's levels: low, unclear, high.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "Rob1Level".
+ */
+export type Rob1Level = "low" | "unclear" | "high";
 
 /**
  * Everything the site shows, produced by `reporting`. The site reads nothing else.
@@ -258,17 +281,13 @@ export interface DomainRating {
   reason: string;
 }
 /**
- * One study's RoB 2 judgement for this Outcome. A Seed study keeps the Seed's own judgement; a study the pipeline included was judged by the Pipeline Version named.
- *
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
- * via the `definition` "StudyRob".
+ * via the `definition` "StudyRob2".
  */
-export interface StudyRob {
+export interface StudyRob2 {
   study: Study;
-  /**
-   * Null until the study has been assessed for this Outcome.
-   */
-  overall: "low" | "some-concerns" | "high" | null;
+  tool: "rob2";
+  overall: RobLevel;
   /**
    * True when the source gave only the domains and the overall judgement was worked out from them by the source's own rule.
    */
@@ -285,11 +304,55 @@ export interface StudyRob {
       | "measurement_of_the_outcome"
       | "selection_of_the_reported_result";
     level: RobLevel;
-    /**
-     * Why the domain was judged so, where the judge gave a reason (the pipeline always does).
-     */
-    support?: string | null;
+    support?: RobSupport;
   }[];
+  assessedBy: "seed" | "pipeline";
+  pipelineVersion: string | null;
+}
+/**
+ * A Seed's RoB 1 for the whole study. The overall is always worked out from the domains, by the Cochrane rule: high if any domain is high, low if all are low, otherwise unclear.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "StudyRob1".
+ */
+export interface StudyRob1 {
+  study: Study;
+  tool: "rob1";
+  overall: Rob1Level;
+  overallDerived: true;
+  /**
+   * In the tool's order.
+   */
+  domains: {
+    domain:
+      | "random_sequence_generation"
+      | "allocation_concealment"
+      | "blinding_of_participants_and_personnel"
+      | "blinding_of_outcome_assessment"
+      | "incomplete_outcome_data"
+      | "selective_reporting"
+      | "other_bias";
+    level: Rob1Level;
+    support?: RobSupport;
+  }[];
+  assessedBy: "seed";
+  pipelineVersion: null;
+}
+/**
+ * A study not yet assessed for this Outcome.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "StudyRobNotAssessed".
+ */
+export interface StudyRobNotAssessed {
+  study: Study;
+  tool: null;
+  overall: null;
+  overallDerived: false;
+  /**
+   * @maxItems 0
+   */
+  domains: [];
   assessedBy: "seed" | "pipeline";
   pipelineVersion: string | null;
 }
@@ -426,7 +489,7 @@ export interface Seed {
 export interface OutcomeReproduction {
   outcomeId: string;
   /**
-   * Published estimates reproduced with both 95% CI bounds.
+   * Published results reproduced: estimates with both 95% interval bounds, and rankings where the Seed printed them.
    */
   matched: number;
   total: number;
@@ -434,6 +497,10 @@ export interface OutcomeReproduction {
    * Why the others differ, with the evidence.
    */
   trace?: string;
+  /**
+   * Present when the Seed published no results for the Outcome: what it says instead. Nothing is then compared (total is 0).
+   */
+  notPublished?: string;
 }
 /**
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
