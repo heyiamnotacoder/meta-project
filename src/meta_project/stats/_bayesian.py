@@ -59,9 +59,7 @@ __all__ = ["fit_bayesian"]
 
 
 def fit_bayesian(network: Network, model: BayesianModel) -> NetworkFit:
-    pooled: PooledNetwork[GemtcStudy] = pooled_network(
-        _Studies(network.reference, tuple(network.studies))
-    )
+    pooled: PooledNetwork[GemtcStudy] = pooled_network(network)
     return _fit(pooled, network.better, link(network), model)
 
 
@@ -95,12 +93,6 @@ def _fit(
         ),
         not_pooled=pooled.not_pooled,
     )
-
-
-@dataclass(frozen=True)
-class _Studies:
-    reference: str
-    studies: tuple[GemtcStudy, ...]
 
 
 @dataclass(frozen=True)

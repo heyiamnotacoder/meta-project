@@ -128,10 +128,10 @@ def _case(name: str) -> Case:
     if dataset == "smoking":
         return Case(_smoking(), effects, _load("smoking")[effects], SamplerSettings())
     if dataset == "mixed":
-        # The base networks plus contrast-level studies (gemtc data.ab + data.re). The MD
-        # one is as sparse as the Parkinson's network itself, so it gets its run lengths.
+        # The base networks plus contrast-level studies (gemtc data.ab + data.re). The MD and
+        # SMD ones are as sparse as the Parkinson's network itself, so they get its run lengths.
         mixed = _load(f"contrast-level-{measure.lower()}")
-        base = _smoking() if measure == "OR" else _parkinson("MD")
+        base = _smoking() if measure == "OR" else _parkinson(measure)
         long_run = measure == "MD" and effects == "random"
         return Case(
             _with_contrast_studies(base, mixed),
@@ -172,6 +172,7 @@ CASES = [
     "mixed-OR-random",
     "mixed-MD-common",
     "mixed-MD-random",
+    "mixed-SMD-common",
 ]
 
 

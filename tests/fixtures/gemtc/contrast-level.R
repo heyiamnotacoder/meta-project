@@ -8,10 +8,11 @@
 # likelihoods gemtc.releffect.likelihood.r2 and .rm). The contrast-level studies are made up
 # (labelled contrast-*); they are not from any trial.
 #
-# - OR: gemtc's smoking network (binomial likelihood, logit link) plus three contrast-level
-#   studies of log odds ratios.
+# - OR: gemtc's smoking network (binomial likelihood, logit link) plus four contrast-level
+#   studies of log odds ratios, one with four arms (node-splits then cut it in two).
 # - MD: gemtc's Parkinson's network (normal likelihood, identity link) plus two
 #   contrast-level studies of mean differences.
+# - SMD: the same arms with gemtc's smd link, plus two contrast-level studies of SMDs.
 # gemtc's default priors; om.scale from both kinds of data (guess.scale).
 # Long chains keep gemtc's own Monte Carlo error far below the test tolerance.
 library(gemtc)
@@ -48,7 +49,10 @@ contrast_studies <- list(
          contrasts = data.frame(treatment = "D", estimate = 0.20, se = 0.35)),
     list(study = "contrast-three-arm", baseline = "A", baseline_se = 0.18,
          contrasts = data.frame(treatment = c("C", "D"), estimate = c(0.75, 1.00),
-                                se = c(0.28, 0.32)))
+                                se = c(0.28, 0.32))),
+    list(study = "contrast-four-arm", baseline = "B", baseline_se = 0.15,
+         contrasts = data.frame(treatment = c("A", "C", "D"), estimate = c(-0.30, 0.40, 0.50),
+                                se = c(0.30, 0.26, 0.28)))
   ),
   MD = list(
     list(study = "contrast-paired", baseline = "A", baseline_se = NULL,
@@ -56,6 +60,13 @@ contrast_studies <- list(
     list(study = "contrast-three-arm", baseline = "C", baseline_se = 0.2,
          contrasts = data.frame(treatment = c("B", "D"), estimate = c(0.3, -0.5),
                                 se = c(0.42, 0.40)))
+  ),
+  SMD = list(
+    list(study = "contrast-paired", baseline = "A", baseline_se = NULL,
+         contrasts = data.frame(treatment = "E", estimate = -0.60, se = 0.25)),
+    list(study = "contrast-three-arm", baseline = "C", baseline_se = 0.10,
+         contrasts = data.frame(treatment = c("B", "D"), estimate = c(0.15, -0.20),
+                                se = c(0.22, 0.21)))
   )
 )
 
@@ -120,6 +131,10 @@ parkinson_arms <- parkinson$data.ab
 parkinson_arms$std.err <- parkinson_arms$std.dev / sqrt(parkinson_arms$sampleSize)
 md_network <- mtc.network(data.ab = parkinson_arms[, c("study", "treatment", "mean", "std.err")],
                           data.re = data_re(contrast_studies$MD))
+smd_network <- mtc.network(
+  data.ab = parkinson_arms[, c("study", "treatment", "mean", "std.dev", "sampleSize")],
+  data.re = data_re(contrast_studies$SMD)
+)
 
 source <- paste0("R ", R.version$major, ".", R.version$minor, ", gemtc ",
                  packageVersion("gemtc"), ", JAGS ", rjags::jags.version())
@@ -146,4 +161,17 @@ write_json(list(
   common = fit(md_network, "normal", "identity", "fixed", -1),
   random = fit(md_network, "normal", "identity", "random", -1)
 ), "tests/fixtures/gemtc/contrast-level-md.json", auto_unbox = TRUE, digits = NA,
+pretty = TRUE, dataframe = "rows", null = "null")
+
+# SMD: common effects only; the sparse random-effects SMD model is checked on Parkinson's
+# itself (parkinson.R) and the random-effects data.re block on the MD network above.
+write_json(list(
+  source = source, settings = settings, reference = "A", better = "lower",
+  arms = data.frame(study = as.character(parkinson_arms$study),
+                    treatment = as.character(parkinson_arms$treatment),
+                    mean = parkinson_arms$mean, sd = parkinson_arms$std.dev,
+                    total = parkinson_arms$sampleSize),
+  contrast_studies = contrast_studies$SMD,
+  common = fit(smd_network, "normal", "smd", "fixed", -1)
+), "tests/fixtures/gemtc/contrast-level-smd.json", auto_unbox = TRUE, digits = NA,
 pretty = TRUE, dataframe = "rows", null = "null")

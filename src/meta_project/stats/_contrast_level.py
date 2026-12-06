@@ -7,9 +7,10 @@ effects and variances can then take a contrast-level study the same way: a pair 
 estimate e_j - e_k and variance v_j + v_k, and contrasts sharing an arm share its variance.
 """
 
+import math
 from dataclasses import dataclass
 
-from meta_project.stats._types import ContrastStudy
+from meta_project.stats._types import ArmContrast, ContrastStudy
 
 
 @dataclass(frozen=True)
@@ -31,4 +32,19 @@ def independent_arms(study: ContrastStudy) -> tuple[ArmEffect, ...]:
             ArmEffect(c.treatment, c.estimate, c.standard_error**2 - shared)
             for c in study.contrasts
         ),
+    )
+
+
+def rebased(study_id: str, arms: tuple[ArmEffect, ...]) -> ContrastStudy:
+    """Independent arms as a contrast-level study on the first of them: the inverse of
+    `independent_arms`, from any baseline."""
+    base, *others = arms
+    return ContrastStudy(
+        study_id,
+        base.treatment,
+        tuple(
+            ArmContrast(a.treatment, a.effect - base.effect, math.sqrt(a.variance + base.variance))
+            for a in others
+        ),
+        baseline_standard_error=math.sqrt(base.variance) if len(others) > 1 else None,
     )

@@ -41,11 +41,10 @@ from typing import Literal
 import numpy as np
 from numpy.typing import NDArray
 
-from meta_project.stats._contrast_level import ArmEffect, independent_arms
+from meta_project.stats._contrast_level import independent_arms, rebased
 from meta_project.stats._network import PooledNetwork
 from meta_project.stats._smd import hedges_j_approximate, pooled_sd
 from meta_project.stats._types import (
-    ArmContrast,
     BinaryArm,
     BinaryNetwork,
     BinaryStudy,
@@ -123,10 +122,6 @@ class Design:
     contrast: NDArray[np.float64]  # (studies, max_arms, parameters)
     parameters: tuple[str, ...]
     relative: RelativeEffects
-
-    @property
-    def arm_level_count(self) -> int:
-        return int(self.observed.shape[0])
 
 
 type ArmLevelStudy = BinaryStudy | ContinuousStudy
@@ -365,24 +360,9 @@ def _split_contrast_study(study: ContrastStudy, t1: str, t2: str) -> tuple[Contr
     arms = independent_arms(study)
     pair = tuple(a for a in arms if a.treatment in (t1, t2))
     rest = tuple(a for a in arms if a.treatment not in (t1, t2))
-
-    def part(study_id: str, kept: tuple[ArmEffect, ...]) -> ContrastStudy:
-        base, *others = kept
-        return ContrastStudy(
-            study_id,
-            base.treatment,
-            tuple(
-                ArmContrast(
-                    a.treatment, a.effect - base.effect, math.sqrt(a.variance + base.variance)
-                )
-                for a in others
-            ),
-            baseline_standard_error=math.sqrt(base.variance) if len(others) > 1 else None,
-        )
-
     if len(arms) == 3:
-        return (part(study.study_id, pair),)
-    return (part(f"{study.study_id}*", pair), part(f"{study.study_id}**", rest))
+        return (rebased(study.study_id, pair),)
+    return (rebased(f"{study.study_id}*", pair), rebased(f"{study.study_id}**", rest))
 
 
 def _connected_without(studies: tuple[GemtcStudy, ...], t1: str, t2: str) -> bool:
