@@ -18,6 +18,7 @@ from meta_project.benchmark import (
     BENCHMARK_FILE,
     BackTestSet,
     BenchmarkError,
+    Checkpoint,
     SeedStudy,
     build_benchmark_site_data,
     load_back_test_set,
@@ -368,39 +369,63 @@ class StopsAt(FakeLlm):
 def test_a_back_test_stopped_partway_resumes_from_its_checkpoint(tmp_path: Path) -> None:
     store = _store(tmp_path)
     before = _digest(tmp_path / "evidence")
-    checkpoint = tmp_path / "checkpoint" / "ledger.jsonl"
+    checkpoint = tmp_path / "checkpoints" / "test"
     pubmed = FakePubMed([_record("2", AS_OF), _record("3", SEED_LAST_SEARCH)])
+    uninterrupted = run_back_test(
+        store, BACK_TEST, {"pubmed": pubmed}, FakeLlm(), _retriever(), date(2026, 12, 6)
+    )
 
     with pytest.raises(UsageLimitReached):
         run_back_test(
             store, BACK_TEST, {"pubmed": pubmed}, StopsAt("pubmed:3"), _retriever(),
-            date(2026, 12, 6), checkpoint=checkpoint,
+            date(2026, 12, 6), checkpoint=Checkpoint(checkpoint),
         )  # fmt: skip
     resumed = StopsAt()
     result = run_back_test(
         store, BACK_TEST, {"pubmed": pubmed}, resumed, _retriever(), date(2026, 12, 6),
-        checkpoint=checkpoint,
+        checkpoint=Checkpoint(checkpoint),
     )  # fmt: skip
 
     assert resumed.triaged == ["pubmed:3"]  # pubmed:2 was screened before the stop
-    assert [e.record.id for e in result.ledger] == ["pubmed:2", "pubmed:3"]
-    assert result.extraction.studies == 1
+    assert (result.score, result.extraction, result.rob) == (
+        uninterrupted.score,
+        uninterrupted.extraction,
+        uninterrupted.rob,
+    )
     assert _digest(tmp_path / "evidence") == before
 
 
-def test_a_checkpoint_from_another_pipeline_version_is_refused(tmp_path: Path) -> None:
+@pytest.mark.parametrize("changed", ["Pipeline Version", "window"])
+def test_a_checkpoint_from_another_back_test_is_refused(tmp_path: Path, changed: str) -> None:
     store = _store(tmp_path)
-    checkpoint = tmp_path / "ledger.jsonl"
+    checkpoint = tmp_path / "checkpoint"
     pubmed = FakePubMed([_record("2", AS_OF)])
     run_back_test(
         store, BACK_TEST, {"pubmed": pubmed}, FakeLlm(), _retriever(), date(2026, 12, 6),
-        checkpoint=checkpoint,
+        checkpoint=Checkpoint(checkpoint),
     )  # fmt: skip
-    label = screening.SCREENING_VERSION.label
-    checkpoint.write_text(checkpoint.read_text().replace(label, "an older prompt set"))
+    back_test = BACK_TEST
+    if changed == "window":
+        back_test = replace(BACK_TEST, as_of=date(2022, 1, 1))
+    else:
+        for file in checkpoint.iterdir():
+            label = screening.SCREENING_VERSION.label
+            file.write_text(file.read_text().replace(label, "an older prompt set"))
 
-    with pytest.raises(BenchmarkError, match="Pipeline Version"):
+    with pytest.raises(BenchmarkError, match="another back-test"):
         run_back_test(
-            store, BACK_TEST, {"pubmed": pubmed}, FakeLlm(), _retriever(), date(2026, 12, 6),
-            checkpoint=checkpoint,
+            store, back_test, {"pubmed": pubmed}, FakeLlm(), _retriever(), date(2026, 12, 6),
+            checkpoint=Checkpoint(checkpoint),
         )  # fmt: skip
+
+
+def test_a_folder_that_is_not_a_checkpoint_is_never_written(tmp_path: Path) -> None:
+    store = _store(tmp_path)
+    before = _digest(tmp_path / "evidence")
+
+    with pytest.raises(BenchmarkError, match="not a back-test checkpoint"):
+        run_back_test(
+            store, BACK_TEST, {"pubmed": FakePubMed([])}, FakeLlm(), _retriever(),
+            date(2026, 12, 6), checkpoint=Checkpoint(tmp_path / "evidence" / LMA),
+        )  # fmt: skip
+    assert _digest(tmp_path / "evidence") == before

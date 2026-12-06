@@ -32,7 +32,7 @@ Run one with the real models (needs `ANTHROPIC_API_KEY`, or `LLM_BACKEND=claude-
 uv run meta-project-benchmark back-test benchmark/back-tests/<living-meta-analysis>.json
 ```
 
-Every record screened is saved in `checkpoints/<back-test set>.jsonl` (not committed) as it is screened. A run stopped by the plan's usage limit or the spending cap carries on from there when you run the same command again; delete the file to start over. It belongs to one Pipeline Version, and a run under another refuses it.
+The records screened are saved after each search window in `checkpoints/<back-test set>/` (not committed). A run stopped by the plan's usage limit or the Spending Cap carries on from there when you run the same command again, so it loses at most the window it was in. The checkpoint belongs to one back-test (window, queries, eligibility rule and screening version): a run that differs in any of them is refused, so delete the folder to start over. It is kept after the report is written, so running the same back-test again only re-scores it.
 
 To run it on the Maintainer's Claude subscription instead of an API key (ADR-0020), set `LLM_BACKEND=claude-code`. Back-tests count against the same Spending Cap as the daily run, so commit the `llm-spend/` lines it writes along with the report.
 

@@ -5,10 +5,10 @@ import sys
 from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import date
-from pathlib import Path
 
 from meta_project import extraction, pipeline, search
 from meta_project.benchmark._back_test_set import BackTestSet, BenchmarkError
+from meta_project.benchmark._checkpoint import Checkpoint
 from meta_project.benchmark._extraction_agreement import (
     ExtractionAgreementScore,
     ExtractionPair,
@@ -24,8 +24,6 @@ from meta_project.evidence import (
     LedgerEntry,
     LivingMetaAnalysisDefinition,
     SearchStrategy,
-    append_to_ledger,
-    read_ledger,
 )
 from meta_project.llm import LlmClient, LlmError
 from meta_project.retrieval import NoSourceTextError, RetrievalError, Retriever
@@ -68,16 +66,16 @@ def run_back_test(
     llm: LlmClient,
     retriever: Retriever,
     ran_on: date,
-    checkpoint: Path | None = None,
+    checkpoint: Checkpoint | None = None,
 ) -> BackTestResult:
     """Run `pipeline.daily_search` as if today were the Seed's last search and the Seed had
     been searched only up to the back-test's as-of date, then extract each Seed-included
     study it kept whose Seed data is in the evidence store, and score both.
 
-    With a `checkpoint` file, every record screened is saved there as it is screened, and a
-    run that finds the file carries on from it, as the daily run carries on from its ledger:
-    a run stopped by the plan's usage limit or the spending cap loses nothing it paid for.
-    The file belongs to one back-test set and Pipeline Version; delete it to start over."""
+    With a `checkpoint`, the records screened are saved there after each search window, and
+    a run that finds it carries on from it, as the daily run carries on from its ledger: a
+    run stopped by the plan's usage limit or the Spending Cap loses only the window it was
+    in. Extraction (a few calls) is not checkpointed and is redone."""
     real = store.load(back_test.living_meta_analysis_id)
     seed_data = _seed_data(real, back_test)
     blind = _BlindStore(real, back_test, searched=sources.keys(), checkpoint=checkpoint)
@@ -172,7 +170,7 @@ class _BlindStore:
         real: EvidenceState,
         back_test: BackTestSet,
         searched: Collection[str],
-        checkpoint: Path | None = None,
+        checkpoint: Checkpoint | None = None,
     ) -> None:
         self._id = back_test.living_meta_analysis_id
         self.queries = _queries(real.definition, back_test, searched)
@@ -185,7 +183,18 @@ class _BlindStore:
             search=SearchStrategy(seed_last_search=back_test.as_of, queries=self.queries),
         )
         self._checkpoint = checkpoint
-        self.ledger: tuple[LedgerEntry, ...] = () if checkpoint is None else _resume(checkpoint)
+        self.ledger: tuple[LedgerEntry, ...] = ()
+        if checkpoint is not None:
+            self.ledger = checkpoint.resume(
+                {
+                    "livingMetaAnalysis": self._id,
+                    "asOf": back_test.as_of.isoformat(),
+                    "through": back_test.through.isoformat(),
+                    "queries": dict(self.queries),
+                    "eligibilityRule": real.definition.eligibility_rule,
+                    "screeningVersion": pipeline.PIPELINE_VERSION.screening.label,
+                }
+            )
         self.escalations: tuple[Escalation, ...] = ()
 
     def load(self, living_meta_analysis_id: str) -> EvidenceState:
@@ -202,8 +211,7 @@ class _BlindStore:
     ) -> None:
         self._check(living_meta_analysis_id)
         if self._checkpoint is not None:
-            self._checkpoint.parent.mkdir(parents=True, exist_ok=True)
-            append_to_ledger(self._checkpoint, entries)
+            self._checkpoint.append(entries)
         self.ledger = (*self.ledger, *entries)
 
     def add_escalations(
@@ -216,18 +224,6 @@ class _BlindStore:
     def _check(self, living_meta_analysis_id: str) -> None:
         if living_meta_analysis_id != self._id:
             raise BenchmarkError(f"the blind copy holds {self._id}, not {living_meta_analysis_id}")
-
-
-def _resume(checkpoint: Path) -> tuple[LedgerEntry, ...]:
-    """The records an earlier run of this back-test screened, if any. Ones screened under
-    another Pipeline Version would mix two versions in one report, so they are refused."""
-    entries = read_ledger(checkpoint)
-    current = pipeline.PIPELINE_VERSION.screening.label
-    if any(e.pipeline_version != current for e in entries):
-        raise BenchmarkError(
-            f"{checkpoint} was screened under another Pipeline Version; delete it to start over"
-        )
-    return entries
 
 
 def _queries(

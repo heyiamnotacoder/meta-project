@@ -19,6 +19,7 @@ from meta_project.benchmark._back_test_set import (
     load_back_test_set,
 )
 from meta_project.benchmark._catalogue import DUMMY_STUDIES
+from meta_project.benchmark._checkpoint import Checkpoint
 from meta_project.benchmark._cli import main
 from meta_project.benchmark._dummy_studies import (
     DummySource,
@@ -104,6 +105,7 @@ __all__ = [
     "BenchmarkError",
     "BenchmarkRun",
     "BenchmarkSchemaError",
+    "Checkpoint",
     "DecisionRule",
     "Disagreement",
     "DummySource",
