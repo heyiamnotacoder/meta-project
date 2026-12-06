@@ -1,5 +1,6 @@
-"""Record Snapshot (#91, ADR-0023): every record a pilot's Search Strategy finds over its
-Proof of Concept window, frozen once, so every Tuning Run screens the same records.
+"""Record Snapshot (#91, ADR-0023): every record a Living Meta-analysis's Search Strategy
+finds over its Proof of Concept window, frozen once, so every screening run that tunes the
+prompts (#89) sees the same records.
 
 The repository is public, so a snapshot commits each record's identifiers, title, dates
 and a hash of its abstract, never the abstract. Loading fetches each abstract again by
@@ -116,14 +117,14 @@ class RecordSnapshot:
         return LoadedSnapshot(tuple(records), tuple(changed), tuple(unavailable))
 
 
-class Definitions(Protocol):
+class EvidenceReader(Protocol):
     """Where the Search Strategy is read from: the evidence store, read only."""
 
     def load(self, living_meta_analysis_id: str) -> EvidenceState: ...
 
 
 def snapshot_living_meta_analysis(
-    store: Definitions,
+    store: EvidenceReader,
     living_meta_analysis_id: str,
     sources: Mapping[str, SearchSource],
     through: date,
@@ -133,7 +134,7 @@ def snapshot_living_meta_analysis(
 ) -> RecordSnapshot:
     """Run the Living Meta-analysis's Search Strategy from the Seed's last search through
     `through`, in one sitting, and write the snapshot to `out/<id>/`. A snapshot already
-    there is never replaced: Reference Sets and Tuning Runs are built on it."""
+    there is never replaced: the prompt-tuning stage (#89) is built on it."""
     folder = out / living_meta_analysis_id
     if (folder / SNAPSHOT_FILE).exists():
         raise BenchmarkError(
@@ -142,6 +143,11 @@ def snapshot_living_meta_analysis(
     strategy = store.load(living_meta_analysis_id).definition.search
     if strategy is None:
         raise BenchmarkError(f"{living_meta_analysis_id} has no Search Strategy")
+    if through >= taken_on:
+        raise BenchmarkError(
+            f"--through {through} is not before the day the snapshot is taken, {taken_on}: "
+            "a snapshot freezes only days the sources have finished"
+        )
     if through < strategy.seed_last_search:
         raise BenchmarkError(
             f"--through {through} is before the Seed's last search, {strategy.seed_last_search}"
@@ -177,12 +183,13 @@ def read_record_snapshot(folder: Path) -> RecordSnapshot:
             records=records,
             code_version=about.get("code_version"),
         )
+        expected = int(about["records"])
     except (OSError, KeyError, TypeError, ValueError) as error:
         raise BenchmarkError(f"{folder} is not a readable Record Snapshot: {error!r}") from error
-    if len(records) != about["records"]:
+    if len(records) != expected:
         raise BenchmarkError(
-            f"{folder}: {RECORDS_FILE} holds {len(records)} records, "
-            f"{SNAPSHOT_FILE} says {about['records']}"
+            f"{folder}: {RECORDS_FILE} holds {len(records)} records, {SNAPSHOT_FILE} says "
+            f"{expected}"
         )
     return snapshot
 
@@ -242,8 +249,12 @@ def _record(line: Mapping[str, Any]) -> SnapshotRecord:
         kind=kind,
         title=str(line["title"]),
         entry_date=date.fromisoformat(line["entry_date"]),
-        pmid=line["pmid"],
-        doi=line["doi"],
+        pmid=_optional(line["pmid"]),
+        doi=_optional(line["doi"]),
         registry_ids=tuple(str(i) for i in line["registry_ids"]),
         abstract_sha256=str(line["abstract_sha256"]),
     )
+
+
+def _optional(value: object) -> str | None:
+    return None if value is None else str(value)

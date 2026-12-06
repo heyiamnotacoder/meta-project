@@ -1,4 +1,5 @@
-"""Record Snapshot (#91): a pilot's search over its whole Proof of Concept window, frozen.
+"""Record Snapshot (#91): a Living Meta-analysis's search over its whole Proof of Concept
+window, frozen.
 
 The search sources and the abstract lookups are in-memory fakes; the evidence store is a
 real one in a temporary folder, to show the snapshot never writes to it.
@@ -241,3 +242,15 @@ def test_loading_fetches_every_abstract_again_and_flags_any_that_changed_or_went
     assert by_id["pubmed:2"].abstract == ""
     assert loaded.changed == ("pubmed:1",)
     assert loaded.unavailable == ("pubmed:2",)
+
+
+def test_a_snapshot_cannot_reach_past_the_day_it_is_taken(tmp_path: Path) -> None:
+    with pytest.raises(BenchmarkError, match="before the day"):
+        snapshot_living_meta_analysis(
+            _store(tmp_path),
+            LMA,
+            _sources(),
+            through=THROUGH,
+            taken_on=date(2026, 3, 30),
+            out=tmp_path / "reference",
+        )

@@ -127,7 +127,7 @@ The reference standard of a Back-test: the Seed's studies whose reports appeared
 _Avoid_: gold standard, labels
 
 **Record Snapshot**:
-Every record a Living Meta-analysis's Search Strategy found over its Proof of Concept window (the Seed's last search to the snapshot date), searched once and frozen, so every Tuning Run screens the same records. It keeps each record's identifiers, title, dates and a hash of its abstract; the abstract is fetched again when needed.
+Every record a Living Meta-analysis's Search Strategy found over its Proof of Concept window (the Seed's last search to the snapshot date), searched once and frozen, so every screening run that tunes the prompts (#89) sees the same records. It keeps each record's identifiers, title, dates and a hash of its abstract; the abstract is fetched again when needed.
 _Avoid_: search dump, record set, corpus
 
 **Dummy Study**:

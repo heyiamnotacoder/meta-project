@@ -21,7 +21,7 @@ It writes `results/benchmark-run--<pipeline-version>.json`, replacing the earlie
 
 ## Record Snapshots (#91)
 
-Prompt tuning (#89) screens a frozen set of records: each pilot's Search Strategy run once over its whole Proof of Concept window, from the Seed's last search to a snapshot date, with every source the daily search uses (ADR-0023). Take one by hand (`NCBI_API_KEY` is optional); it calls no model and writes nothing to the evidence store:
+Prompt tuning (#89) screens a frozen set of records: each Living Meta-analysis's Search Strategy run once over its whole Proof of Concept window, from the Seed's last search to a snapshot date, with every source the daily search uses (ADR-0023). Take one by hand (`NCBI_API_KEY` is optional); it calls no model and writes nothing to the evidence store:
 
 ```sh
 uv run meta-project-benchmark snapshot <living-meta-analysis> --through <YYYY-MM-DD>

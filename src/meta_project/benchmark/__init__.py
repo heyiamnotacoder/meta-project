@@ -6,8 +6,9 @@ paper and never as a CI gate (ADR-0003).
   data for each included study the pipeline kept.
 - RoB agreement with a Seed (`score_rob_agreement`, ADR-0012): raw agreement and Cohen's
   kappa, overall and per domain, with every disagreement and the pipeline's support for it.
-- Record Snapshots (#91, ADR-0023): each pilot's Proof of Concept search, frozen once so
-  every Tuning Run screens the same records; abstracts are fetched again, not committed.
+- Record Snapshots (#91, ADR-0023): each Living Meta-analysis's Proof of Concept search,
+  frozen once so prompt tuning (#89) screens the same records; abstracts are fetched
+  again, not committed.
 - Benchmark runs (#21, ADR-0010): every Dummy Study through Seam 1, scored against its
   known outcome, with each decision rule's coverage, and every NMA engine scored against
   its reference fixtures (Seam 2).

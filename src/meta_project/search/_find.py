@@ -1,10 +1,17 @@
 """Run a Search Strategy's queries and keep each record once."""
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import replace
 
 from meta_project.search._duplicates import SeenRecords
-from meta_project.search._types import Record, RecordKind, SearchSource, SearchWindow, SourceError
+from meta_project.search._types import (
+    Record,
+    RecordIdentity,
+    RecordKind,
+    SearchSource,
+    SearchWindow,
+    SourceError,
+)
 
 PRECEDENCE: tuple[RecordKind, ...] = ("journal_article", "preprint", "registry_result")
 """Which report of a trial is kept when one window finds several: its article first."""
@@ -22,14 +29,7 @@ def find_new_records(
     Journal articles come first, then preprints, then Registry Results, each in the order
     the sources returned them; so a trial found in every source is kept as its article.
     """
-    hits = _run(queries, sources, window)
-    seen = already_screened.copy()
-    found: list[Record] = []
-    for record in sorted(hits, key=lambda r: PRECEDENCE.index(r.kind)):
-        if not seen.has_seen(record):
-            found.append(record)
-            seen.add(record.identity)
-    return tuple(found)
+    return _keep_once(_run(queries, sources, window), already_screened.copy())
 
 
 def find_all_records(
@@ -49,14 +49,8 @@ def find_all_records(
     daily run could come to screen.
     """
     hits = [record for window in windows for record in _run(queries, sources, window)]
-    seen = SeenRecords()
-    found: list[Record] = []
-    for record in sorted(hits, key=lambda r: PRECEDENCE.index(r.kind)):
-        if not seen.has_seen(record):
-            found.append(record)
-            # An article's registry IDs say which trials it names, not which it reports.
-            seen.add(replace(record.identity, registry_ids=()))
-    return tuple(found)
+    # An article's registry IDs say which trials it names, not which it reports.
+    return _keep_once(hits, SeenRecords(), lambda r: replace(r.identity, registry_ids=()))
 
 
 def _run(
@@ -69,3 +63,18 @@ def _run(
             raise SourceError(f"no search adapter for source {source_name!r}")
         hits.extend(source.search(query, window))
     return hits
+
+
+def _keep_once(
+    hits: Sequence[Record],
+    seen: SeenRecords,
+    identity: Callable[[Record], RecordIdentity] = lambda r: r.identity,
+) -> tuple[Record, ...]:
+    """`hits` that repeat nothing in `seen` nor each other, articles first; each record
+    kept is remembered by `identity`."""
+    found: list[Record] = []
+    for record in sorted(hits, key=lambda r: PRECEDENCE.index(r.kind)):
+        if not seen.has_seen(record):
+            found.append(record)
+            seen.add(identity(record))
+    return tuple(found)

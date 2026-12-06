@@ -4,6 +4,7 @@ import json
 import xml.etree.ElementTree as ElementTree
 from collections.abc import Mapping, Sequence
 from datetime import date
+from itertools import batched
 
 from meta_project.search._http import Fetch, Throttle, http_post
 from meta_project.search._types import (
@@ -49,8 +50,8 @@ class PubMedSource:
 
     def publication_notices(self, pmids: Sequence[str]) -> list[PublicationNotice]:
         notices: list[PublicationNotice] = []
-        for start in range(0, len(pmids), FETCH_BATCH):
-            for article in self._fetch_articles(pmids[start : start + FETCH_BATCH]):
+        for batch in batched(pmids, FETCH_BATCH):
+            for article in self._fetch_articles(batch):
                 notices.extend(parse_notices(article))
         return notices
 
@@ -83,8 +84,8 @@ class PubMedSource:
         """The records with these PMIDs, `FETCH_BATCH` at a time."""
         return [
             parse_article(article)
-            for start in range(0, len(native_ids), FETCH_BATCH)
-            for article in self._fetch_articles(native_ids[start : start + FETCH_BATCH])
+            for batch in batched(native_ids, FETCH_BATCH)
+            for article in self._fetch_articles(batch)
         ]
 
     def _fetch_articles(self, pmids: Sequence[str]) -> list[ElementTree.Element]:

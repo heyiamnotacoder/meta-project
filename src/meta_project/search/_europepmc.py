@@ -5,6 +5,7 @@ import json
 import re
 from collections.abc import Mapping, Sequence
 from datetime import date
+from itertools import batched
 from typing import Any
 
 from meta_project.search._http import Fetch, Throttle, http_get
@@ -50,8 +51,7 @@ class EuropePmcSource:
         `FETCH_BATCH` at a time."""
         wanted = set(native_ids)
         records: list[Record] = []
-        for start in range(0, len(native_ids), FETCH_BATCH):
-            batch = native_ids[start : start + FETCH_BATCH]
+        for batch in batched(native_ids, FETCH_BATCH):
             query = " OR ".join(_by_id(native_id) for native_id in batch)
             records.extend(self._all_results(query, "for a batch of ids"))
         return [r for r in records if r.native_id in wanted]

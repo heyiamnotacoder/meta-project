@@ -34,7 +34,7 @@ from meta_project.retrieval import ClinicalTrialsGovResults, PubMedAbstracts, Re
 from meta_project.search import ClinicalTrialsGovSource, EuropePmcSource, PubMedSource
 
 REFERENCE = Path("benchmark/reference")
-"""Where each pilot's Record Snapshot is committed (#91)."""
+"""Where each Living Meta-analysis's Record Snapshot is committed (#91)."""
 CHECKPOINTS = Path("benchmark/checkpoints")
 """Where each back-test keeps what it has screened. It is kept after the report is written:
 running the same back-test again re-scores it without screening anything again."""

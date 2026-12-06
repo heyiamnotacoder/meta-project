@@ -3,6 +3,7 @@
 import json
 from collections.abc import Mapping, Sequence
 from datetime import date
+from itertools import batched
 from typing import Any
 
 from meta_project.search._http import Fetch, Throttle, http_get
@@ -57,8 +58,7 @@ class ClinicalTrialsGovSource:
         """The Registry Results with these NCT ids, `FETCH_BATCH` at a time. A study whose
         results were taken down is left out."""
         records: list[Record] = []
-        for start in range(0, len(native_ids), FETCH_BATCH):
-            batch = native_ids[start : start + FETCH_BATCH]
+        for batch in batched(native_ids, FETCH_BATCH):
             records.extend(self._all_studies({"filter.ids": ",".join(batch)}, "for a batch"))
         return records
 
