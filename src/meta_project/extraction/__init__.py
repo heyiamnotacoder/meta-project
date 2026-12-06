@@ -4,7 +4,7 @@ Opus reads the best available source text and maps the study's arms to the Livin
 Meta-analysis's Treatments and Outcomes, then `apply_design_rules` (multi-arm,
 crossover, cluster; ADR-0006) turns the reported arms into analysable ones, preferring
 a crossover trial's paired estimate and a cluster trial's cluster-adjusted one
-(ADR-0021). In the same call it judges each extracted Outcome's risk of bias with RoB 2
+(ADR-0022). In the same call it judges each extracted Outcome's risk of bias with RoB 2
 (ADR-0012). Every Included Study it makes records the Pipeline Version (model plus
 prompt set) that extracted it.
 """
