@@ -17,6 +17,7 @@ import pytest
 from meta_project.llm import (
     AnthropicClient,
     ClaudeCodeClient,
+    ClaudeCodeFailed,
     LlmError,
     LlmRefusalError,
     LlmRequest,
@@ -132,22 +133,32 @@ def test_a_refusal_is_a_refusal_and_still_carries_its_usage() -> None:
     [
         _result(structured_output=None, stop_reason="max_tokens"),
         _result(structured_output=["not", "an", "object"]),
-        _result(is_error=True, subtype="error_during_execution", result="API Error: 500"),
-        "not json at all",
     ],
 )
-def test_no_usable_answer_is_an_llm_error(printed: str) -> None:
+def test_no_usable_answer_from_the_model_is_an_llm_error(printed: str) -> None:
     with pytest.raises(LlmError) as failed:
         ClaudeCodeClient(run=FakeClaude(printed)).complete_json(REQUEST)
 
     assert not isinstance(failed.value, LlmRefusalError)
 
 
-def test_a_command_that_hangs_is_an_llm_error() -> None:
-    claude = FakeClaude(raises=subprocess.TimeoutExpired(["claude"], 900))
-
-    with pytest.raises(LlmError):
+@pytest.mark.parametrize(
+    "claude",
+    [
+        FakeClaude(
+            _result(is_error=True, subtype="error_during_execution", result="API Error: 500")
+        ),
+        FakeClaude("Not logged in. Please run /login", returncode=1),
+        FakeClaude(raises=subprocess.TimeoutExpired(["claude"], 900)),
+    ],
+)
+def test_a_broken_command_fails_the_run_not_the_record(claude: FakeClaude) -> None:
+    """Callers treat an `LlmError` as the model's answer (an excluded or uncertain record),
+    so a signed-out or failing `claude` must not look like one, as an API outage doesn't."""
+    with pytest.raises(ClaudeCodeFailed) as failed:
         ClaudeCodeClient(run=claude).complete_json(REQUEST)
+
+    assert not isinstance(failed.value, LlmError)
 
 
 @pytest.mark.parametrize(
@@ -156,6 +167,7 @@ def test_a_command_that_hangs_is_an_llm_error() -> None:
         _result(is_error=True, api_error_status=429, result="API Error: 429 rate_limit_error"),
         _result(is_error=True, result="Claude AI usage limit reached|1765000000"),
         _result(is_error=True, result="You've hit your limit · resets 4pm (UTC)"),
+        _result(is_error=True, result="Claude AI usage limit reached|1765000000", usage=None),
     ],
 )
 def test_the_plans_usage_limit_stops_the_run_rather_than_failing_one_record(
@@ -165,6 +177,26 @@ def test_the_plans_usage_limit_stops_the_run_rather_than_failing_one_record(
         ClaudeCodeClient(run=FakeClaude(printed, returncode=1)).complete_json(REQUEST)
 
     assert not isinstance(stopped.value, LlmError), "callers that tolerate bad answers go on"
+
+
+def test_the_usage_limit_is_recognised_even_when_no_result_is_printed() -> None:
+    claude = FakeClaude("Claude AI usage limit reached|1765000000", returncode=1)
+
+    with pytest.raises(UsageLimitReached) as stopped:
+        ClaudeCodeClient(run=claude).complete_json(REQUEST)
+
+    assert not isinstance(stopped.value, LlmError), "callers that tolerate bad answers go on"
+
+
+def test_an_api_key_in_the_environment_is_not_passed_on(monkeypatch: pytest.MonkeyPatch) -> None:
+    """With it, `claude` would bill the API instead of the subscription (ADR-0020)."""
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test")
+    claude = FakeClaude(_result(structured_output={"decision": "pass"}))
+
+    ClaudeCodeClient(run=claude).complete_json(REQUEST)
+
+    [(_, _, env)] = claude.calls
+    assert "ANTHROPIC_API_KEY" not in env
 
 
 def test_the_backend_is_chosen_by_name_and_defaults_to_the_api() -> None:

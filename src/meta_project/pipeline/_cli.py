@@ -12,7 +12,6 @@ from meta_project.evidence import EvidenceStore
 from meta_project.issues import GitHubIssues, Issue, IssueComment, IssueRef, IssueTracker
 from meta_project.llm import (
     DEFAULT_MONTHLY_CAP_USD,
-    LlmClient,
     SpendCappedClient,
     SpendLog,
     client_for_backend,
@@ -144,7 +143,10 @@ def _daily_update_all(evidence_root: Path, spend_log: Path) -> bool:
     # Override the cap with LLM_MONTHLY_CAP_USD. On the Claude Code backend it counts what
     # the calls would have cost on the API (ADR-0020).
     cap = Decimal(os.environ.get("LLM_MONTHLY_CAP_USD") or DEFAULT_MONTHLY_CAP_USD)
-    llm = SpendCappedClient(_model_client(), SpendLog(spend_log), cap, _now)
+    # The Anthropic API, or with LLM_BACKEND=claude-code the Claude subscription that the
+    # `claude` command line is signed in to (ADR-0020).
+    model = client_for_backend(os.environ.get("LLM_BACKEND"))
+    llm = SpendCappedClient(model, SpendLog(spend_log), cap, _now)
     report = run_daily_update(
         store,
         _now().date(),
@@ -168,12 +170,6 @@ def _daily_update_all(evidence_root: Path, spend_log: Path) -> bool:
     for issue in report.issues:
         print(f"the run did not finish; see {issue.url}", file=sys.stderr)
     return not report.issues
-
-
-def _model_client() -> LlmClient:
-    """The Anthropic API (`ANTHROPIC_API_KEY`), or with `LLM_BACKEND=claude-code` the
-    Claude subscription the `claude` command line is signed in to (ADR-0020)."""
-    return client_for_backend(os.environ.get("LLM_BACKEND"))
 
 
 def _now() -> datetime:

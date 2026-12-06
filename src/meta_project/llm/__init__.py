@@ -15,7 +15,7 @@ from meta_project.llm._budget import (
     SpendingCapReached,
     SpendLog,
 )
-from meta_project.llm._claude_code import ClaudeCodeClient
+from meta_project.llm._claude_code import ClaudeCodeClient, ClaudeCodeFailed
 from meta_project.llm._pricing import UnpricedModelError
 from meta_project.llm._types import (
     Effort,
@@ -34,6 +34,7 @@ __all__ = [
     "DEFAULT_MONTHLY_CAP_USD",
     "AnthropicClient",
     "ClaudeCodeClient",
+    "ClaudeCodeFailed",
     "Effort",
     "LlmCallsExhausted",
     "LlmClient",

@@ -26,11 +26,26 @@ Run = Callable[[Sequence[str], str, Mapping[str, str]], subprocess.CompletedProc
 """Runs a command with this stdin and environment, and returns what it printed."""
 
 TIMEOUT_SECONDS = 15 * 60
-"""Longer than any one extraction takes. Claude Code may wait out a short rate limit
-itself, but a call that hangs past this fails that record rather than the whole day."""
+"""Longer than any one extraction takes. A call that hangs past this fails the run."""
 
-_USAGE_LIMIT_SIGNS = ("usage limit", "hit your limit", "limit reached", "rate_limit")
-"""How Claude Code words the plan's limit in a failed run's `result`."""
+_USAGE_LIMIT_SIGNS = ("usage limit", "hit your limit")
+"""How Claude Code words the plan's limit in what a failed run prints. A 429 that is
+still failing after Claude Code's own retries counts as the limit too."""
+
+_NOT_INHERITED = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")
+"""With either set, `claude` would bill the API instead of the subscription."""
+
+_CHILD_ENV = {
+    # Report the plan's limit at once instead of waiting it out (hours) call by call.
+    "CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS": "0",
+}
+
+
+class ClaudeCodeFailed(RuntimeError):
+    """The `claude` command itself failed: not signed in, an API error after its retries,
+    no result printed, or it hung. Like an API outage on the API backend, this fails the
+    Living Meta-analysis, never one record, so it is deliberately not an `LlmError`, which
+    callers read as the model's own (non-)answer."""
 
 
 class ClaudeCodeClient:
@@ -59,32 +74,35 @@ class ClaudeCodeClient:
                 "--disable-slash-commands",
                 "--no-session-persistence",
             ]  # fmt: skip
-            env = {**os.environ, "CLAUDE_CODE_MAX_OUTPUT_TOKENS": str(request.max_tokens)}
+            env = {
+                **{k: v for k, v in os.environ.items() if k not in _NOT_INHERITED},
+                **_CHILD_ENV,
+                "CLAUDE_CODE_MAX_OUTPUT_TOKENS": str(request.max_tokens),
+            }
             try:
                 done = self._run(args, request.prompt, env)
             except subprocess.TimeoutExpired as error:
-                raise LlmError(f"Claude Code timed out on {request.subject}") from error
+                raise ClaudeCodeFailed(f"Claude Code timed out on {request.subject}") from error
         return _reply(request, done)
 
 
 def _reply(request: LlmRequest, done: subprocess.CompletedProcess[str]) -> LlmReply:
     try:
         printed: Any = json.loads(done.stdout)
-    except json.JSONDecodeError as error:
-        raise LlmError(
-            f"Claude Code printed no result on {request.subject} "
-            f"(exit {done.returncode}): {done.stderr.strip()[:500]}"
-        ) from error
+    except json.JSONDecodeError:
+        printed = None
     if not isinstance(printed, dict):
-        raise LlmError(f"Claude Code printed no result on {request.subject}")
+        said = f"{done.stdout}\n{done.stderr}".strip()
+        _stop_at_usage_limit(said, status=None)
+        raise ClaudeCodeFailed(
+            f"Claude Code printed no result on {request.subject} "
+            f"(exit {done.returncode}): {said[:500]}"
+        )
     usage = _usage(printed.get("usage"))
     said = str(printed.get("result") or "")
     if printed.get("is_error") or done.returncode != 0:
-        if printed.get("api_error_status") == 429 or any(
-            sign in said.lower() for sign in _USAGE_LIMIT_SIGNS
-        ):
-            raise UsageLimitReached(said or "Claude usage limit reached")
-        raise LlmError(f"Claude Code failed on {request.subject}: {said[:500]}", usage)
+        _stop_at_usage_limit(said, status=printed.get("api_error_status"))
+        raise ClaudeCodeFailed(f"Claude Code failed on {request.subject}: {said[:500]}")
     if printed.get("stop_reason") == "refusal":
         raise LlmRefusalError(f"{request.model} declined to answer about {request.subject}", usage)
     data = printed.get("structured_output")
@@ -93,6 +111,11 @@ def _reply(request: LlmRequest, done: subprocess.CompletedProcess[str]) -> LlmRe
     if not isinstance(data, dict):
         raise LlmError(f"{request.model} returned no JSON object on {request.subject}", usage)
     return LlmReply(data=data, model=_answered_by(request.model, printed), usage=usage)
+
+
+def _stop_at_usage_limit(said: str, status: object) -> None:
+    if status == 429 or any(sign in said.lower() for sign in _USAGE_LIMIT_SIGNS):
+        raise UsageLimitReached(said.strip() or "Claude usage limit reached")
 
 
 def _usage(reported: object) -> Usage:
@@ -112,7 +135,12 @@ def _answered_by(requested: str, printed: Mapping[str, Any]) -> str:
     by_model = printed.get("modelUsage")
     if not isinstance(by_model, dict) or not by_model or requested in by_model:
         return requested
-    return str(max(by_model, key=lambda model: by_model[model].get("outputTokens", 0)))
+
+    def wrote(model: str) -> int:
+        counts = by_model[model]
+        return int(counts.get("outputTokens") or 0) if isinstance(counts, dict) else 0
+
+    return str(max(by_model, key=wrote))
 
 
 def _run_in_empty_folder(
