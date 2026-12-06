@@ -142,7 +142,7 @@ Rows with numeric data:
 
 - The repository has no licence file.
 - The BMJ article is CC BY 4.0, and its data availability statement says "The full dataset … [is] freely available online at GitHub".
-- Verdict: **using the data as a test fixture in this private repository is fine.** It is never shown on the site. If this repository is made public, this copy can stay (the authors call it freely available), with the attribution in `SOURCE.md`. Asking the authors to add a licence would remove any doubt.
+- Verdict: **using the data as a test fixture in this repository is fine.** It is never shown on the site. If this repository is made public, this copy can stay (the authors call it freely available), with the attribution in `SOURCE.md`. Asking the authors to add a licence would remove any doubt.
 
 ### Structure
 

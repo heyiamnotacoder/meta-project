@@ -6,7 +6,7 @@ Two sets of files may not be redistributed, so they are not committed (ADR-0018)
 
 | Folder | Dataset | Used for |
 | --- | --- | --- |
-| [`drucker-living-nma/`](drucker-living-nma/SOURCE.md) | Drucker living NMA: website Excel and JAMA Dermatol 2024 supplement | Systemic AD Seed |
+| [`drucker-living-nma/`](drucker-living-nma/SOURCE.md) | Drucker living NMA: JAMA Dermatol 2024 supplement (the website files are not committed) | Systemic AD Seed |
 | [`cochrane-lax-2024/`](cochrane-lax-2024/SOURCE.md) | Cochrane topical AD NMA, OSF project 6UJGA | Topical AD Seed |
 | [`migraine-bmj-2024/`](migraine-bmj-2024/SOURCE.md) | BMJ 2024 acute migraine NMA, GitHub `EGOstinelli/NMA-on-migraine` | `netmeta` reference fixture |
 
