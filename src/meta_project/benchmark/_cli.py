@@ -11,6 +11,7 @@ from pathlib import Path
 
 from meta_project.benchmark._back_test import run_back_test
 from meta_project.benchmark._back_test_set import load_back_test_set
+from meta_project.benchmark._checkpoint import Checkpoint
 from meta_project.benchmark._paths import REPO_ROOT
 from meta_project.benchmark._report import (
     build_benchmark_site_data,
@@ -27,6 +28,10 @@ from meta_project.llm import (
 )
 from meta_project.retrieval import ClinicalTrialsGovResults, PubMedAbstracts, Retriever
 from meta_project.search import PubMedSource
+
+CHECKPOINTS = Path("benchmark/checkpoints")
+"""Where each back-test keeps what it has screened. It is kept after the report is written:
+running the same back-test again re-scores it without screening anything again."""
 
 
 def main(argv: Sequence[str] | None = None) -> None:
@@ -46,6 +51,12 @@ def main(argv: Sequence[str] | None = None) -> None:
         "and write the scored report.",
     )
     back_test.add_argument("back_test_set", type=Path)
+    back_test.add_argument(
+        "--checkpoint",
+        type=Path,
+        help="Folder that keeps the records screened, so a stopped run carries on where it "
+        "stopped (default: benchmark/checkpoints/<back-test set>/, not committed).",
+    )
     commands.add_parser(
         "run",
         help="Run every Dummy Study through the pipeline with the real models and every NMA "
@@ -73,6 +84,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         # The daily run's providers, in its order (pipeline/_cli.py).
         retriever=Retriever([ClinicalTrialsGovResults(), PubMedAbstracts(pubmed)]),
         ran_on=datetime.now(UTC).date(),
+        checkpoint=Checkpoint(args.checkpoint or CHECKPOINTS / args.back_test_set.stem),
     )
     print(write_back_test_report(result, args.results))
 

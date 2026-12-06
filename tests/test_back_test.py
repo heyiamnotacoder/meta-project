@@ -18,6 +18,7 @@ from meta_project.benchmark import (
     BENCHMARK_FILE,
     BackTestSet,
     BenchmarkError,
+    Checkpoint,
     SeedStudy,
     build_benchmark_site_data,
     load_back_test_set,
@@ -25,7 +26,7 @@ from meta_project.benchmark import (
     write_back_test_report,
 )
 from meta_project.evidence import EvidenceStore, ScreenedRecord
-from meta_project.llm import LlmReply, LlmRequest
+from meta_project.llm import LlmReply, LlmRequest, UsageLimitReached
 from meta_project.retrieval import Retriever, SourceText
 from meta_project.search import Record, SearchWindow
 
@@ -347,3 +348,84 @@ def test_a_living_meta_analysis_not_yet_searched_daily_is_back_tested_with_the_s
             _retriever(),
             date(2026, 12, 5),
         )
+
+
+class StopsAt(FakeLlm):
+    """Answers like FakeLlm until it is asked about `record`, then hits the plan's limit.
+    Records which records it triaged."""
+
+    def __init__(self, record: str | None = None) -> None:
+        self.record = record
+        self.triaged: list[str] = []
+
+    def complete_json(self, request: LlmRequest) -> LlmReply:
+        if request.subject == self.record:
+            raise UsageLimitReached("usage limit reached")
+        if request.model == screening.SCREENING_VERSION.triage_model:
+            self.triaged.append(request.subject)
+        return super().complete_json(request)
+
+
+def test_a_back_test_stopped_partway_resumes_from_its_checkpoint(tmp_path: Path) -> None:
+    store = _store(tmp_path)
+    before = _digest(tmp_path / "evidence")
+    checkpoint = tmp_path / "checkpoints" / "test"
+    pubmed = FakePubMed([_record("2", AS_OF), _record("3", SEED_LAST_SEARCH)])
+    uninterrupted = run_back_test(
+        store, BACK_TEST, {"pubmed": pubmed}, FakeLlm(), _retriever(), date(2026, 12, 6)
+    )
+
+    with pytest.raises(UsageLimitReached):
+        run_back_test(
+            store, BACK_TEST, {"pubmed": pubmed}, StopsAt("pubmed:3"), _retriever(),
+            date(2026, 12, 6), checkpoint=Checkpoint(checkpoint),
+        )  # fmt: skip
+    resumed = StopsAt()
+    result = run_back_test(
+        store, BACK_TEST, {"pubmed": pubmed}, resumed, _retriever(), date(2026, 12, 6),
+        checkpoint=Checkpoint(checkpoint),
+    )  # fmt: skip
+
+    assert resumed.triaged == ["pubmed:3"]  # pubmed:2 was screened before the stop
+    assert (result.score, result.extraction, result.rob) == (
+        uninterrupted.score,
+        uninterrupted.extraction,
+        uninterrupted.rob,
+    )
+    assert _digest(tmp_path / "evidence") == before
+
+
+@pytest.mark.parametrize("changed", ["Pipeline Version", "window"])
+def test_a_checkpoint_from_another_back_test_is_refused(tmp_path: Path, changed: str) -> None:
+    store = _store(tmp_path)
+    checkpoint = tmp_path / "checkpoint"
+    pubmed = FakePubMed([_record("2", AS_OF)])
+    run_back_test(
+        store, BACK_TEST, {"pubmed": pubmed}, FakeLlm(), _retriever(), date(2026, 12, 6),
+        checkpoint=Checkpoint(checkpoint),
+    )  # fmt: skip
+    back_test = BACK_TEST
+    if changed == "window":
+        back_test = replace(BACK_TEST, as_of=date(2022, 1, 1))
+    else:
+        for file in checkpoint.iterdir():
+            label = screening.SCREENING_VERSION.label
+            file.write_text(file.read_text().replace(label, "an older prompt set"))
+
+    with pytest.raises(BenchmarkError, match="another back-test"):
+        run_back_test(
+            store, back_test, {"pubmed": pubmed}, FakeLlm(), _retriever(), date(2026, 12, 6),
+            checkpoint=Checkpoint(checkpoint),
+        )  # fmt: skip
+
+
+def test_a_folder_that_is_not_a_checkpoint_is_never_written(tmp_path: Path) -> None:
+    store = _store(tmp_path)
+    before = _digest(tmp_path / "evidence")
+
+    with pytest.raises(BenchmarkError, match="not a back-test checkpoint"):
+        run_back_test(
+            store, BACK_TEST, {"pubmed": FakePubMed([])}, FakeLlm(), _retriever(),
+            date(2026, 12, 6), checkpoint=Checkpoint(tmp_path / "evidence" / LMA),
+        )  # fmt: skip
+    assert _digest(tmp_path / "evidence") == before
