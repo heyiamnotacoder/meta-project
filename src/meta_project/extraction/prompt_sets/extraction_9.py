@@ -1,5 +1,7 @@
-"""The extraction prompt. Changing any text here, the schema or the effort level is a new
-prompt set: bump `PROMPT_SET` so every Included Study still names what extracted it."""
+"""extraction-9: the extraction Prompt Set the pipeline has run since #33.
+
+Released and locked (ADR-0023): nothing here may change, since Included Studies name it.
+A new set is a new file in this package."""
 
 from typing import Any
 
@@ -14,14 +16,12 @@ from meta_project.evidence import (
     ScreenedRecord,
 )
 from meta_project.extraction._estimate import ESTIMATE_MEASURES
+from meta_project.extraction._prompt_set import NEW_TREATMENT, NOT_IN_NETWORK, PromptSet
 from meta_project.extraction._score_type import SCORES
 from meta_project.llm import Effort
 from meta_project.retrieval import SourceText
 
-PROMPT_SET = "extraction-9"
 EFFORT: Effort = "high"
-NOT_IN_NETWORK = "not_in_network"
-NEW_TREATMENT = "new_treatment"
 
 SYSTEM = """\
 You extract arm-level results of one randomised controlled trial for a living network \
@@ -335,3 +335,13 @@ _ROB2 = {
 def describe(record: ScreenedRecord, source: SourceText) -> str:
     """The study as the model sees it."""
     return f"Record: {record.title}\n\nSource ({source.kind}, {source.ref}):\n\n{source.text}"
+
+
+PROMPT_SET = PromptSet(
+    id="extraction-9",
+    model="claude-opus-5-5",
+    effort=EFFORT,
+    system=system,
+    schema=schema,
+    describe=describe,
+)

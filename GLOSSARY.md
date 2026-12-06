@@ -56,8 +56,12 @@ The text an Included Study's data was extracted from, kept beside it in the evid
 _Avoid_: full text (when the abstract was all there was), paper
 
 **Pipeline Version**:
-The model IDs plus the prompt-set version that made an automated decision. Every Screening Ledger entry, extraction, RoB judgement and Update Note records the part that made it (screening's, extraction's or the Update Note's), so each decision can be scored against that version's Benchmark. A Benchmark report names the whole Pipeline Version it scored: screening and extraction together.
+The model IDs plus the Prompt Set that made an automated decision. Every Screening Ledger entry, extraction, RoB judgement and Update Note records the part that made it (screening's, extraction's or the Update Note's), so each decision can be scored against that version's Benchmark. A Benchmark report names the whole Pipeline Version it scored: screening and extraction together.
 _Avoid_: model version, prompt version (alone)
+
+**Prompt Set**:
+One named, complete version of what a scored pipeline stage sends its models: for screening, the triage and eligibility models, effort levels, system texts and output schemas; for extraction, the model, effort level, system text and output schema. Its id (such as `screening-2` or `extraction-9`) is the prompt-set part of the Pipeline Version. A released Prompt Set is locked and never changes: a change, even of only a model or an effort level, is a new Prompt Set. Each stage has one live Prompt Set, which the daily run, the Dummy Studies and the back-test use; a candidate is run only by naming it (ADR-0023).
+_Avoid_: prompt, prompt version, prompt template
 
 **Included Study**:
 A trial that meets a Living Meta-analysis's eligibility rule. It contributes to every Outcome it reports data for, and to no others.
