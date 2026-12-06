@@ -27,13 +27,20 @@ class Published:
     """One Outcome's pooled estimates as the Seed published them."""
 
     source: str
-    """The results file, relative to the Seed's folder in `seed-sources/`; a URL where the
-    results are not in a file there (an Outcome the article says it did not publish)."""
+    """The results file, relative to the Seed's folder in `seed-sources/`."""
     estimates: tuple[PublishedEstimate, ...]
     sucra: Mapping[str, str] = field(default_factory=dict)
     """Treatment -> its SUCRA as printed, where the Seed published rankings."""
-    not_published: str | None = None
-    """What the Seed says instead, where it published no results for the Outcome."""
+
+
+@dataclass(frozen=True)
+class NotPublished:
+    """An Outcome the Seed analysed but published no results for."""
+
+    source: str
+    """Where the Seed says so: its article's URL."""
+    statement: str
+    """What it says instead, for the page."""
 
 
 @dataclass(frozen=True)

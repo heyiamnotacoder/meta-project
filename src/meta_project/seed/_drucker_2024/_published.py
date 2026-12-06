@@ -21,7 +21,7 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from meta_project.evidence import EvidenceError, LivingMetaAnalysisDefinition, PublishedEstimate
-from meta_project.seed._types import Published
+from meta_project.seed._types import NotPublished, Published
 
 SUPPLEMENT = "jama-dermatol-2024-supplement/jamadermatol-e242192-s002.pdf"
 ARTICLE = "https://doi.org/10.1001/jamadermatol.2024.2192"
@@ -31,20 +31,23 @@ NOT_PUBLISHED = (
     "for complete networks and other outcomes are available from the authors on request."
 )
 
-_DOSES = (
+_COLUMNS = (
     "abrocitinib-100mg-od",
     "abrocitinib-200mg-od",
     "baricitinib-2mg-od",
     "baricitinib-4mg-od",
     "dupilumab-600mg-300mg-q2w",
     "lebrikizumab-500mg-250mg-q2w",
+    "placebo",
     "tralokinumab-600mg-300mg-q2w",
     "upadacitinib-15mg-od",
     "upadacitinib-30mg-od",
 )
-"""The approved doses other than placebo, in the tables' column order."""
+"""The ten approved doses, in the tables' column order."""
 
-_PLACEBO = "placebo"
+_REFERENCE = "placebo"
+
+_NOT_PUBLISHED_OUTCOMES = ("serious-adverse-events", "withdrawals-adverse-events")
 
 _TABLES: Mapping[str, tuple[str, str, str]] = {
     "easi-50": (
@@ -72,20 +75,19 @@ _TABLES: Mapping[str, tuple[str, str, str]] = {
         "0.72 0.89 0.50 0.61 0.79 0.69 0.17 0.42 0.89 0.96",
     ),
 }
-"""Outcome -> its table, the Placebo row's odds ratios (estimate, lower, upper per dose)
-and the SUCRA row, in the table's column order (placebo's SUCRA between lebrikizumab's and
-tralokinumab's)."""
+"""Outcome -> its table, then its Placebo row's odds ratios (estimate, lower, upper for
+each column but placebo's own) and its SUCRA row, in the tables' column order."""
 
 
 def published_drucker_2024(
     folder: Path, definition: LivingMetaAnalysisDefinition
-) -> Mapping[str, Published]:
-    """Every Outcome of `definition`, with what the Seed published for it."""
-    del folder  # The tables are transcribed above.
-    result: dict[str, Published] = {}
+) -> Mapping[str, Published | NotPublished]:
+    """Every Outcome of `definition`, with what the Seed published for it. `folder` is
+    not read: the tables are transcribed above."""
+    result: dict[str, Published | NotPublished] = {}
     for outcome in definition.outcomes:
-        if outcome.id in ("serious-adverse-events", "withdrawals-adverse-events"):
-            result[outcome.id] = Published(ARTICLE, (), not_published=NOT_PUBLISHED)
+        if outcome.id in _NOT_PUBLISHED_OUTCOMES:
+            result[outcome.id] = NotPublished(ARTICLE, NOT_PUBLISHED)
         elif outcome.id in _TABLES:
             result[outcome.id] = _table(*_TABLES[outcome.id])
         else:
@@ -94,11 +96,10 @@ def published_drucker_2024(
 
 
 def _table(name: str, placebo_row: str, sucra_row: str) -> Published:
+    doses = [c for c in _COLUMNS if c != _REFERENCE]
     cells = [cell.split() for cell in placebo_row.split("|")]
-    sucra = sucra_row.split()
-    ranked = (*_DOSES[:6], _PLACEBO, *_DOSES[6:])
     return Published(
         f"{SUPPLEMENT} ({name})",
-        tuple(PublishedEstimate(dose, *cell) for dose, cell in zip(_DOSES, cells, strict=True)),
-        sucra=dict(zip(ranked, sucra, strict=True)),
+        tuple(PublishedEstimate(dose, *cell) for dose, cell in zip(doses, cells, strict=True)),
+        sucra=dict(zip(_COLUMNS, sucra_row.split(), strict=True)),
     )

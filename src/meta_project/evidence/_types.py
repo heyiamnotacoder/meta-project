@@ -679,6 +679,12 @@ class OutcomeReproduction:
     """Set when the Seed published no results for the Outcome: what it says instead. There
     is then nothing to compare, and the Outcome rests on the loaded data alone."""
 
+    def __post_init__(self) -> None:
+        if self.not_published is not None and (self.estimates or self.ranks or self.trace):
+            raise EvidenceError(
+                f"{self.outcome}: the Seed published no results, so there is nothing to compare"
+            )
+
     @property
     def matched(self) -> int:
         return sum(e.matches for e in self.estimates) + sum(r.matches for r in self.ranks)

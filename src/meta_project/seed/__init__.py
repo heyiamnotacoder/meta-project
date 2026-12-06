@@ -6,15 +6,13 @@ It never writes them; what it loads reaches the evidence store through `evidence
 """
 
 from meta_project.seed._load import load_seed
-from meta_project.seed._reproduce import bayesian_matches, matches, reproduce, sucra_matches
+from meta_project.seed._reproduce import matches, reproduce
 from meta_project.seed._types import SeedLoad, SetAside
 
 __all__ = [
     "SeedLoad",
     "SetAside",
-    "bayesian_matches",
     "load_seed",
     "matches",
     "reproduce",
-    "sucra_matches",
 ]

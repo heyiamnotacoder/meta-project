@@ -9,6 +9,7 @@ import pytest
 
 from meta_project import stats
 from meta_project.evidence import (
+    EvidenceError,
     EvidenceStore,
     OutcomeReproduction,
     PublishedEstimate,
@@ -16,9 +17,10 @@ from meta_project.evidence import (
     ReproducedRank,
     SeedReproduction,
 )
-from meta_project.seed import bayesian_matches, reproduce, sucra_matches
+from meta_project.seed import reproduce
 from meta_project.seed._drucker_2024 import published_drucker_2024
-from meta_project.seed._reproduce import BAYESIAN_TOLERANCE
+from meta_project.seed._reproduce import BAYESIAN_TOLERANCE, bayesian_matches, sucra_matches
+from meta_project.seed._types import Published
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "evidence"
@@ -43,12 +45,7 @@ SEED_SOURCES = ROOT / "seed-sources"
 def test_a_bayesian_match_allows_the_printed_rounding_plus_0_02_or_twice_the_mcse(
     printed: str, ours: float, mcse: float, expected: bool
 ) -> None:
-    assert bayesian_matches(printed, ours, mcse, ratio=True) is expected
-
-
-def test_a_mean_difference_is_compared_on_its_own_scale() -> None:
-    assert bayesian_matches("-8.5", -8.53, 0.0, ratio=False)
-    assert not bayesian_matches("-8.5", -8.6, 0.0, ratio=False)
+    assert bayesian_matches(printed, ours, mcse) is expected
 
 
 @pytest.mark.parametrize(
@@ -59,6 +56,17 @@ def test_sucra_matches_within_3_percentage_points_of_what_was_printed(
     printed: str, ours: float, expected: bool
 ) -> None:
     assert sucra_matches(printed, ours) is expected
+
+
+def test_an_unpublished_outcome_has_nothing_to_compare() -> None:
+    with pytest.raises(EvidenceError):
+        OutcomeReproduction(
+            "sae",
+            "x",
+            estimates=(),
+            ranks=(ReproducedRank("a", "0.4", 0.4, True),),
+            not_published="n",
+        )
 
 
 def test_a_sucra_mismatch_counts_like_an_estimate_mismatch() -> None:
@@ -78,14 +86,15 @@ def test_a_sucra_mismatch_counts_like_an_estimate_mismatch() -> None:
     assert outcome.untraced == ("a",)
 
 
-def test_an_outcome_without_published_results_is_recorded_as_such(tmp_path) -> None:  # type: ignore[no-untyped-def]
+def test_rankings_and_unpublished_outcomes_are_kept_in_the_store(tmp_path) -> None:  # type: ignore[no-untyped-def]
     folder = tmp_path / "demo"
     (folder / "studies").mkdir(parents=True)
     (folder / "living-meta-analysis.yaml").write_text(
         "id: demo\ntitle: Demo\ncondition: C\nframework: bayesian\n"
         "model: {effects: random, random_seed: 1}\nreference_treatment: placebo\n"
         "treatments: [{id: placebo, name: Placebo}, {id: a, name: A}]\n"
-        "outcomes: [{id: sae, name: SAE, kind: binary, effect_measure: OR, better: lower}]\n"
+        "outcomes: [{id: sae, name: SAE, kind: binary, effect_measure: OR, better: lower},\n"
+        "  {id: iga, name: IGA, kind: binary, effect_measure: OR, better: higher}]\n"
     )
     store = EvidenceStore(tmp_path)
     reproduction = SeedReproduction(
@@ -97,6 +106,12 @@ def test_an_outcome_without_published_results_is_recorded_as_such(tmp_path) -> N
                 source="x.pdf",
                 estimates=(),
                 not_published="Not published; available from the authors on request.",
+            ),
+            OutcomeReproduction(
+                outcome="iga",
+                source="x.pdf",
+                estimates=(),
+                ranks=(ReproducedRank("a", "0.40", 0.4123, True),),
             ),
         ),
     )
@@ -111,6 +126,7 @@ def test_the_systemic_seed_is_judged_by_the_bayesian_tolerance() -> None:
     all of it; Outcomes without a fit reproduce nothing; SAE has nothing to reproduce."""
     definition = EvidenceStore(EVIDENCE).load("systemic-ad").definition
     published = published_drucker_2024(Path(), definition)["iga-success"]
+    assert isinstance(published, Published)
     effects = tuple(
         stats.RelativeEffect(
             e.treatment,

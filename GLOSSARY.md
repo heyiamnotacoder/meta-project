@@ -15,7 +15,7 @@ A network meta-analysis of many treatments for one condition, kept current by a 
 _Avoid_: meta project (for a single topic), living review, topic
 
 **Live**:
-A Living Meta-analysis is live once it is searched daily. It goes live only after every launch step: the Maintainer has signed off its loaded Seed data, its Seed Reproduction accounts for every published estimate, its PROSPERO registration is recorded, and it has a Search Strategy (ADR-0016). Being on the site needs only the first two.
+A Living Meta-analysis is live once it is searched daily. It goes live only after every launch step: the Maintainer has signed off its loaded Seed data, its Seed Reproduction accounts for every published result, its PROSPERO registration is recorded, and it has a Search Strategy (ADR-0016). Being on the site needs only the first two.
 _Avoid_: launched, switched on, enabled
 
 **Outcome**:
@@ -37,7 +37,7 @@ The recent, most complete published meta-analysis that a Living Meta-analysis is
 _Avoid_: base paper, source review
 
 **Seed Reproduction**:
-Recreating the Seed Meta-analysis's pooled results from its own per-study data tables. A Living Meta-analysis goes live only once its Seed Reproduction matches the published results, or every estimate that does not match is traced: what explains the difference is recorded, with its evidence, for the Maintainer to accept.
+Recreating the Seed Meta-analysis's pooled results from its own per-study data tables. A Living Meta-analysis goes live only once its Seed Reproduction matches the published results (pooled estimates, and rankings where the Seed printed them), or every one that does not match is traced: what explains the difference is recorded, with its evidence, for the Maintainer to accept. An Outcome the Seed published no results for has nothing to reproduce, and the record says so.
 _Avoid_: baseline, initial analysis
 
 **Search Strategy**:
