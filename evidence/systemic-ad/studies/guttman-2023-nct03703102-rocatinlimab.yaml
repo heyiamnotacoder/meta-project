@@ -69,6 +69,69 @@ outcomes:
   - treatment: placebo
     events: 1
     total: 57
+  easi:
+  - treatment: rocatinlimab-150mg-q4w
+    mean: -22.5
+    sd: 14.7
+    total: 52
+  - treatment: rocatinlimab-600mg-q4w
+    mean: -20.7
+    sd: 14.3
+    total: 52
+  - treatment: rocatinlimab-300mg-q2w
+    mean: -23.3
+    sd: 9.0
+    total: 52
+  - treatment: rocatinlimab-600mg-q2w
+    mean: -19.9
+    sd: 11.8
+    total: 54
+  - treatment: placebo
+    mean: -9.8
+    sd: 13.0
+    total: 57
+  dlqi:
+  - treatment: rocatinlimab-150mg-q4w
+    mean: -2.59
+    sd: 7.8918873478026486
+    total: 52
+  - treatment: rocatinlimab-600mg-q4w
+    mean: -4.66
+    sd: 8.204619480466155
+    total: 52
+  - treatment: rocatinlimab-300mg-q2w
+    mean: -6.28
+    sd: 7.726323277569028
+    total: 52
+  - treatment: rocatinlimab-600mg-q2w
+    mean: -4.93
+    sd: 7.817265246689877
+    total: 54
+  - treatment: placebo
+    mean: 0.19
+    sd: 7.9929562873386875
+    total: 57
+  pp-nrs:
+  - treatment: rocatinlimab-150mg-q4w
+    mean: -2.04
+    sd: 3.1641133422425534
+    total: 52
+  - treatment: rocatinlimab-600mg-q4w
+    mean: -3.02
+    sd: 3.2193013656537603
+    total: 52
+  - treatment: rocatinlimab-300mg-q2w
+    mean: -3.6
+    sd: 3.108925318831347
+    total: 52
+  - treatment: rocatinlimab-600mg-q2w
+    mean: -2.81
+    sd: 3.1306553865640527
+    total: 54
+  - treatment: placebo
+    mean: -1.31
+    sd: 3.1394021080390506
+    total: 57
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -102,6 +165,33 @@ sources:
     - 1114
     - 1115
     - 1116
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1092
+    - 1093
+    - 1094
+    - 1095
+    - 1096
+    note: changes from baseline; each SD = SE x sqrt(n)
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1122
+    - 1123
+    - 1124
+    - 1125
+    - 1126
+    note: changes from baseline; each SD = SE x sqrt(n)
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1117
+    - 1118
+    - 1119
+    - 1120
+    - 1121
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

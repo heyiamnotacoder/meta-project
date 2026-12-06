@@ -40,6 +40,15 @@ outcomes:
   - treatment: placebo
     events: 1
     total: 16
+  easi:
+  - treatment: gbr-830
+    mean: -13.5410735
+    sd: 7.595100670148058
+    total: 46
+  - treatment: placebo
+    mean: -8.019976500000002
+    sd: 6.994194
+    total: 16
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -66,6 +75,13 @@ sources:
     rows:
     - 180
     - 184
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 177
+    - 181
+    note: 'changes from baseline; each SD = SE x sqrt(n); GBR_830: SE from the percentage change; change
+      from the percentage change; Placebo: SE from the percentage change; change from the percentage change'
 rob1:
   domains:
     random_sequence_generation: low

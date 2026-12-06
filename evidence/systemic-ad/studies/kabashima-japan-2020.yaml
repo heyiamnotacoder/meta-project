@@ -47,6 +47,33 @@ outcomes:
   - treatment: placebo
     events: 0
     total: 72
+  easi:
+  - treatment: nemolizumab-60mg-q4w
+    mean: -12.900000000000002
+    sd: 14.198591479439079
+    total: 140
+  - treatment: placebo
+    mean: -7.399999999999999
+    sd: 15.285548730745653
+    total: 68
+  poem:
+  - treatment: nemolizumab-60mg-q4w
+    mean: -8.4
+    sd: 7.0992957397195395
+    total: 140
+  - treatment: placebo
+    mean: -2.8
+    sd: 7.42159012611179
+    total: 68
+  dlqi:
+  - treatment: nemolizumab-60mg-q4w
+    mean: -5.7
+    sd: 4.6475800154489
+    total: 135
+  - treatment: placebo
+    mean: -3.2
+    sd: 5.686826883245172
+    total: 66
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -78,6 +105,26 @@ sources:
     rows:
     - 248
     - 252
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 245
+    - 249
+    note: 'changes from baseline; each SD = SE x sqrt(n); Nemolizumab_60mg_q4w: SE from baseline and follow-up,
+      correlation 0.35; change as follow-up minus baseline; Placebo: SE from baseline and follow-up, correlation
+      0.35; change as follow-up minus baseline'
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1855
+    - 1856
+    note: changes from baseline; each SD = SE x sqrt(n)
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1853
+    - 1854
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: unclear

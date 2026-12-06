@@ -3,10 +3,11 @@ workbook, by the rules of the Seed's own R code (#10).
 
 The checks are against the workbook's rows and the Seed's `gemtc` code
 (`AD-NMA-Nov-2023-statistical-code.docx`): adults, up to 16 weeks, whole populations,
-counts rounded as R's `round` does.
+counts rounded as R's `round` does, changes from baseline worked out as its code does.
 """
 
 import json
+import math
 import shutil
 from functools import cache
 from pathlib import Path
@@ -15,6 +16,7 @@ import pytest
 
 from meta_project.evidence import (
     ArmCount,
+    ArmMean,
     ContrastData,
     EvidenceStore,
     IncludedStudy,
@@ -142,9 +144,13 @@ def test_the_seed_load_is_what_the_evidence_store_holds() -> None:
         "easi-90",
         "serious-adverse-events",
         "withdrawals-adverse-events",
+        "easi",
+        "poem",
+        "dlqi",
+        "pp-nrs",
     ],
 )
-def test_every_binary_outcome_of_the_seed_is_loaded(outcome: str) -> None:
+def test_every_outcome_of_the_seed_is_loaded(outcome: str) -> None:
     assert sum(outcome in s.outcomes for s in seed().studies) > 20
 
 
@@ -187,6 +193,37 @@ def test_each_outcome_holds_exactly_the_arms_the_seeds_own_code_prepares(
         if isinstance(a, ArmCount)
     )
     assert loaded == seeds_arms
+
+
+CONTINUOUS = {"easi": "easi", "poem": "poem", "dlqi": "qol", "pp-nrs": "itch"}
+
+
+@pytest.mark.parametrize(("outcome", "analysis"), CONTINUOUS.items())
+def test_each_continuous_outcome_holds_the_changes_the_seeds_own_code_works_out(
+    outcome: str, analysis: str
+) -> None:
+    # The Seed's code works out each arm's change from baseline and its SE from whatever
+    # the row gives (SDs, CIs, percentage changes, differences against the reference
+    # arm, baseline and follow-up). Studies with arms on one Treatment are not loaded:
+    # gemtc drops them too (Vyas 2023, one apremilast arm).
+    rows = json.loads((REPO / "tests/fixtures/drucker/seed-data.json").read_text())[analysis]
+    by_study: dict[str, list[dict[str, object]]] = {}
+    for row in rows:
+        by_study.setdefault(" ".join(str(row["study"]).split()), []).append(row)
+    seeds_arms = sorted(
+        (label, slug(str(r["treatment"])), r["mean"], r["std.err"], r["n"])
+        for label, study_rows in by_study.items()
+        if len(study_rows) > 1
+        for r in study_rows
+    )
+    loaded = sorted(
+        (s.label, a.treatment, a.mean, a.sd / math.sqrt(a.total), a.total)
+        for s in seed().studies
+        for a in _arms(s.outcomes.get(outcome, ()))
+        if isinstance(a, ArmMean)
+    )
+    assert [a[:2] for a in loaded] == [a[:2] for a in seeds_arms]
+    assert [a[2:] for a in loaded] == [pytest.approx(a[2:]) for a in seeds_arms]
 
 
 def _arms(data: OutcomeData) -> tuple[object, ...]:

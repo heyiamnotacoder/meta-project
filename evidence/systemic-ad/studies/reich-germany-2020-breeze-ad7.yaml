@@ -65,6 +65,58 @@ outcomes:
   - treatment: placebo
     events: 1
     total: 108
+  easi:
+  - treatment: baricitinib-2mg-od
+    mean: -17.0526
+    sd: 11.318336286309929
+    total: 109
+  - treatment: baricitinib-4mg-od
+    mean: -20.7648
+    sd: 12.045412935636536
+    total: 111
+  - treatment: placebo
+    mean: -12.853500000000002
+    sd: 11.306851949150126
+    total: 109
+  poem:
+  - treatment: baricitinib-2mg-od
+    mean: -8.5
+    sd: 7.308214556237385
+    total: 109
+  - treatment: baricitinib-4mg-od
+    mean: -10.8
+    sd: 7.374957626996916
+    total: 111
+  - treatment: placebo
+    mean: -5.6
+    sd: 8.35224520712844
+    total: 109
+  dlqi:
+  - treatment: baricitinib-2mg-od
+    mean: -7.5
+    sd: 6.26418390534633
+    total: 109
+  - treatment: baricitinib-4mg-od
+    mean: -8.9
+    sd: 6.321392251711643
+    total: 111
+  - treatment: placebo
+    mean: -5.6
+    sd: 6.26418390534633
+    total: 109
+  pp-nrs:
+  - treatment: baricitinib-2mg-od
+    mean: -3.2
+    sd: 2.08806130178211
+    total: 109
+  - treatment: baricitinib-4mg-od
+    mean: -3.7
+    sd: 2.1071307505705477
+    total: 111
+  - treatment: placebo
+    mean: -2.0
+    sd: 2.08806130178211
+    total: 109
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -102,6 +154,36 @@ sources:
     - 306
     - 312
     - 318
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 302
+    - 308
+    - 314
+    note: 'changes from baseline; each SD = SE x sqrt(n); Baricitinib_2mg_OD: SE from the percentage change;
+      change from the percentage change; Baricitinib_4mg_OD: SE from the percentage change; change from
+      the percentage change; Placebo: SE from the percentage change; change from the percentage change'
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 303
+    - 309
+    - 315
+    note: changes from baseline; each SD = SE x sqrt(n)
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 301
+    - 307
+    - 313
+    note: changes from baseline; each SD = SE x sqrt(n)
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 304
+    - 310
+    - 316
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

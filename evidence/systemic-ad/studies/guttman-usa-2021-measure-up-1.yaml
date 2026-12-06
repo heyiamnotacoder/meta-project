@@ -55,6 +55,32 @@ outcomes:
   - treatment: upadacitinib-30mg-od
     events: 11
     total: 285
+  easi:
+  - treatment: upadacitinib-15mg-od
+    mean: -24.541200000000003
+    sd: 9.14533284672174
+    total: 244
+  - treatment: upadacitinib-30mg-od
+    mean: -25.433000000000003
+    sd: 8.6914583506418
+    total: 259
+  - treatment: placebo
+    mean: -11.7216
+    sd: 7.481038595780692
+    total: 128
+  pp-nrs:
+  - treatment: upadacitinib-15mg-od
+    mean: -4.521599999999999
+    sd: 4.849068694611912
+    total: 225
+  - treatment: upadacitinib-30mg-od
+    mean: -5.256
+    sd: 4.9493353150872785
+    total: 236
+  - treatment: placebo
+    mean: -1.9053
+    sd: 4.378579002651173
+    total: 123
 sources:
   easi-75:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -86,6 +112,26 @@ sources:
     - 787
     - 788
     - 789
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 792
+    - 793
+    - 794
+    note: 'changes from baseline; each SD = SE x sqrt(n); Upadacitinib_15mg_OD: SE from the percentage
+      change; change from the percentage change; Upadacitinib_30mg_OD: SE from the percentage change;
+      change from the percentage change; Placebo: SE from the percentage change; change from the percentage
+      change'
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 795
+    - 796
+    - 797
+    note: 'changes from baseline; each SD = SE x sqrt(n); Upadacitinib_15mg_OD: SE from the percentage
+      change; change from the percentage change; Upadacitinib_30mg_OD: SE from the percentage change;
+      change from the percentage change; Placebo: SE from the percentage change; change from the percentage
+      change'
 rob1:
   domains:
     random_sequence_generation: low

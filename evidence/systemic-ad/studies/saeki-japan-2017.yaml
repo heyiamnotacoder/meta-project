@@ -55,6 +55,32 @@ outcomes:
   - treatment: placebo
     events: 0
     total: 27
+  easi:
+  - treatment: placebo
+    mean: -14.025
+    sd: 13.564659822524117
+    total: 27
+  - treatment: ustekinumab-45mg-2x
+    mean: -14.516000000000002
+    sd: 13.77593031341259
+    total: 24
+  - treatment: ustekinumab-90mg-2x
+    mean: -14.526999999999997
+    sd: 13.249393415549259
+    total: 28
+  dlqi:
+  - treatment: placebo
+    mean: -0.7
+    sd: 3.585345171667576
+    total: 27
+  - treatment: ustekinumab-45mg-2x
+    mean: -1.7
+    sd: 3.5762550244634395
+    total: 24
+  - treatment: ustekinumab-90mg-2x
+    mean: -1.6
+    sd: 3.5982217830478436
+    total: 28
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -86,6 +112,23 @@ sources:
     - 346
     - 352
     - 354
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 340
+    - 344
+    - 350
+    note: 'changes from baseline; each SD = SE x sqrt(n); Placebo: SE from the percentage change; change
+      from the percentage change; Ustekinumab_45mg_2x: SE from the percentage change; change from the
+      percentage change; Ustekinumab_90mg_2x: SE from the percentage change; change from the percentage
+      change'
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 339
+    - 343
+    - 349
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

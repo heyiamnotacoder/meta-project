@@ -39,6 +39,42 @@ outcomes:
   - treatment: placebo
     events: 0
     total: 53
+  easi:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    mean: -28.87936
+    sd: 9.998794126333435
+    total: 53
+  - treatment: placebo
+    mean: -23.740499999999997
+    sd: 8.501359999999998
+    total: 49
+  poem:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    mean: -14.4
+    sd: 5.969690109210024
+    total: 53
+  - treatment: placebo
+    mean: -11.2
+    sd: 5.81
+    total: 49
+  dlqi:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    mean: -10.0
+    sd: 4.0768615379970905
+    total: 53
+  - treatment: placebo
+    mean: -8.8
+    sd: 4.0768615379970905
+    total: 53
+  pp-nrs:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    mean: -4.6
+    sd: 1.8928285712129347
+    total: 53
+  - treatment: placebo
+    mean: -4.6
+    sd: 1.8900000000000001
+    total: 49
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -65,6 +101,32 @@ sources:
     rows:
     - 1679
     - 1680
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1673
+    - 1674
+    note: 'changes from baseline; each SD = SE x sqrt(n); Tralokinumab_600mg_300mg_q2w: SE from the percentage
+      change; change from the percentage change; Placebo: SE from the percentage change; change from the
+      percentage change'
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1677
+    - 1678
+    note: changes from baseline; each SD = SE x sqrt(n)
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1667
+    - 1668
+    note: changes from baseline; each SD = SE x sqrt(n)
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1675
+    - 1676
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

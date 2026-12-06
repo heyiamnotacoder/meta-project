@@ -7,9 +7,10 @@
 # matches the workbook to Treatments; each name is the Seed's own description of the arm
 # (ARMS sheet; the shortest where trials describe it differently). Study files under
 # studies/ were loaded by `meta-project seed-load systemic-ad`.
-# Still to come: the four continuous Outcomes (EASI, POEM, DLQI, PP-NRS, mean
-# differences) once the Bayesian engine fits continuous data (#31), the Seed's own
-# priors, and the Search Strategy (daily updates start at go-live, #23).
+# Its Outcomes are the article's: four binary (odds ratios) and four continuous (mean
+# differences in change from baseline, which the Seed analysed arm by arm), plus serious
+# adverse events and withdrawals, for which it published no results. Daily updates start
+# at go-live (#23).
 id: systemic-ad
 title: Systemic immunomodulatory treatments for atopic dermatitis
 condition: Moderate-to-severe atopic dermatitis (atopic eczema)
@@ -188,4 +189,24 @@ outcomes:
     name: Withdrawal due to adverse events
     kind: binary
     effect_measure: OR
+    better: lower
+  - id: easi
+    name: Change in EASI (Eczema Area and Severity Index)
+    kind: continuous
+    effect_measure: MD
+    better: lower
+  - id: poem
+    name: Change in POEM (Patient-Oriented Eczema Measure)
+    kind: continuous
+    effect_measure: MD
+    better: lower
+  - id: dlqi
+    name: Change in DLQI (Dermatology Life Quality Index)
+    kind: continuous
+    effect_measure: MD
+    better: lower
+  - id: pp-nrs
+    name: Change in itch (peak pruritus numeric rating scale)
+    kind: continuous
+    effect_measure: MD
     better: lower

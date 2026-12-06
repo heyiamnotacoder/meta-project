@@ -70,6 +70,40 @@ outcomes:
   - treatment: placebo
     events: 1
     total: 53
+  easi:
+  - treatment: lebrikizumab-125mg-1x
+    mean: -14.391000000000002
+    sd: 9.508271379551596
+    total: 52
+  - treatment: lebrikizumab-125mg-q4w
+    mean: -18.964499999999997
+    sd: 10.469691147665245
+    total: 51
+  - treatment: lebrikizumab-250mg-1x
+    mean: -15.175100000000002
+    sd: 10.071158418632882
+    total: 53
+  - treatment: placebo
+    mean: -12.531600000000001
+    sd: 9.24340992422169
+    total: 53
+  dlqi:
+  - treatment: lebrikizumab-125mg-1x
+    mean: -3.4642999999999997
+    sd: 4.998499999989997
+    total: 51
+  - treatment: lebrikizumab-125mg-q4w
+    mean: -5.430600000000001
+    sd: 6.316736273614722
+    total: 51
+  - treatment: lebrikizumab-250mg-1x
+    mean: -4.4363
+    sd: 5.258408091162191
+    total: 52
+  - treatment: placebo
+    mean: -4.0656
+    sd: 6.046725822029638
+    total: 52
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -106,6 +140,28 @@ sources:
     - 507
     - 512
     - 517
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 499
+    - 504
+    - 509
+    - 514
+    note: 'changes from baseline; each SD = SE x sqrt(n); Lebrikizumab_125mg_1x: SE from the percentage
+      change; change from the percentage change; Lebrikizumab_125mg_q4w: SE from the percentage change;
+      change from the percentage change; Lebrikizumab_250mg_1x: SE from the percentage change; change
+      from the percentage change; Placebo: SE from the percentage change; change from the percentage change'
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 498
+    - 503
+    - 508
+    - 513
+    note: 'changes from baseline; each SD = SE x sqrt(n); Lebrikizumab_125mg_1x: SE from the percentage
+      change; change from the percentage change; Lebrikizumab_125mg_q4w: SE from the percentage change;
+      change from the percentage change; Lebrikizumab_250mg_1x: SE from the percentage change; change
+      from the percentage change; Placebo: SE from the percentage change; change from the percentage change'
 rob1:
   domains:
     random_sequence_generation: low

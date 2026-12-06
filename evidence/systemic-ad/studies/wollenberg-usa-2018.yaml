@@ -57,6 +57,57 @@ outcomes:
   - treatment: placebo
     events: 5
     total: 51
+  easi:
+  - treatment: placebo
+    mean: -10.78
+    sd: 9.99799979995999
+    total: 51
+  - treatment: tralokinumab-150mg-q2w
+    mean: -15.14
+    sd: 9.712342662818278
+    total: 51
+  - treatment: tralokinumab-300mg-q2w
+    mean: -15.72
+    sd: 9.590766392734212
+    total: 52
+  - treatment: tralokinumab-45mg-q2w
+    mean: -13.67
+    sd: 9.82878425849301
+    total: 50
+  dlqi:
+  - treatment: placebo
+    mean: -5.4
+    sd: 8.15867636323442
+    total: 39
+  - treatment: tralokinumab-150mg-q2w
+    mean: -5.5
+    sd: 6.613017465575
+    total: 45
+  - treatment: tralokinumab-300mg-q2w
+    mean: -7.2
+    sd: 7.092954250522133
+    total: 46
+  - treatment: tralokinumab-45mg-q2w
+    mean: -6.2
+    sd: 6.69477408132642
+    total: 44
+  pp-nrs:
+  - treatment: placebo
+    mean: -1.03
+    sd: 1.9281856757065698
+    total: 51
+  - treatment: tralokinumab-150mg-q2w
+    mean: -1.59
+    sd: 1.8567713914211412
+    total: 51
+  - treatment: tralokinumab-300mg-q2w
+    mean: -2.17
+    sd: 1.8460422530375624
+    total: 52
+  - treatment: tralokinumab-45mg-q2w
+    mean: -1.8
+    sd: 1.8809040379562165
+    total: 50
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -86,6 +137,34 @@ sources:
     - 656
     - 662
     - 664
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 642
+    - 646
+    - 652
+    - 658
+    note: changes from baseline; each SD = SE x sqrt(n)
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 641
+    - 645
+    - 651
+    - 657
+    note: 'changes from baseline; each SD = SE x sqrt(n); Placebo: SE from baseline and follow-up, correlation
+      0.35; change as follow-up minus baseline; Tralokinumab_150mg_q2w: SE from baseline and follow-up,
+      correlation 0.35; change as follow-up minus baseline; Tralokinumab_300mg_q2w: SE from baseline and
+      follow-up, correlation 0.35; change as follow-up minus baseline; Tralokinumab_45mg_q2w: SE from
+      baseline and follow-up, correlation 0.35; change as follow-up minus baseline'
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 644
+    - 648
+    - 654
+    - 660
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

@@ -2,5 +2,6 @@
 
 from meta_project.seed._drucker_2024._load import DATASET, load_drucker_2024
 from meta_project.seed._drucker_2024._published import published_drucker_2024
+from meta_project.seed._drucker_2024._traces import TRACES
 
-__all__ = ["DATASET", "load_drucker_2024", "published_drucker_2024"]
+__all__ = ["DATASET", "TRACES", "load_drucker_2024", "published_drucker_2024"]

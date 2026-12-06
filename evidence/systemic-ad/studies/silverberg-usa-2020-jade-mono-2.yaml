@@ -65,6 +65,58 @@ outcomes:
   - treatment: abrocitinib-200mg-od
     events: 5
     total: 155
+  easi:
+  - treatment: abrocitinib-100mg-od
+    mean: -17.04
+    sd: 11.747853095995739
+    total: 158
+  - treatment: abrocitinib-200mg-od
+    mean: -21.256999999999998
+    sd: 11.789509315544706
+    total: 155
+  - treatment: placebo
+    mean: -8.008000000000001
+    sd: 12.364692416983727
+    total: 78
+  poem:
+  - treatment: abrocitinib-100mg-od
+    mean: -8.7
+    sd: 7.647076841400942
+    total: 156
+  - treatment: abrocitinib-200mg-od
+    mean: -11.0
+    sd: 7.281319863761933
+    total: 154
+  - treatment: placebo
+    mean: -3.6
+    sd: 7.660341511979715
+    total: 78
+  dlqi:
+  - treatment: abrocitinib-100mg-od
+    mean: -8.3
+    sd: 6.036927035154628
+    total: 140
+  - treatment: abrocitinib-200mg-od
+    mean: -9.8
+    sd: 5.714561545401253
+    total: 139
+  - treatment: placebo
+    mean: -3.9
+    sd: 6.18969046392504
+    total: 70
+  pp-nrs:
+  - treatment: abrocitinib-100mg-od
+    mean: -3.26
+    sd: 2.612751254145321
+    total: 156
+  - treatment: abrocitinib-200mg-od
+    mean: -3.97
+    sd: 2.9030562848263872
+    total: 153
+  - treatment: placebo
+    mean: -1.58
+    sd: 3.0468373907656807
+    total: 76
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -102,6 +154,37 @@ sources:
     - 724
     - 731
     - 738
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 727
+    - 734
+    - 741
+    note: 'changes from baseline; each SD = SE x sqrt(n); Abrocitinib_100mg_OD: SE from the percentage
+      change; change from the percentage change; Abrocitinib_200mg_OD: SE from the percentage change;
+      change from the percentage change; Placebo: SE from the percentage change; change from the percentage
+      change'
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 728
+    - 735
+    - 742
+    note: changes from baseline; each SD = SE x sqrt(n)
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 726
+    - 733
+    - 740
+    note: changes from baseline; each SD = SE x sqrt(n)
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 729
+    - 736
+    - 743
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

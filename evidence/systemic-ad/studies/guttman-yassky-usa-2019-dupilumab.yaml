@@ -47,6 +47,33 @@ outcomes:
   - treatment: placebo
     events: 4
     total: 27
+  easi:
+  - treatment: dupilumab-400mg-200mg-q1w
+    mean: -25.2
+    sd: 13.769803920172574
+    total: 27
+  - treatment: placebo
+    mean: -3.7
+    sd: 13.769803920172574
+    total: 27
+  poem:
+  - treatment: dupilumab-400mg-200mg-q1w
+    mean: -13.1
+    sd: 7.118728819108086
+    total: 27
+  - treatment: placebo
+    mean: -2.6
+    sd: 6.962844246426887
+    total: 27
+  pp-nrs:
+  - treatment: dupilumab-400mg-200mg-q1w
+    mean: -3.6
+    sd: 2.3382685902179845
+    total: 27
+  - treatment: placebo
+    mean: -1.2
+    sd: 2.286307065990918
+    total: 27
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -78,6 +105,24 @@ sources:
     rows:
     - 171
     - 176
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 167
+    - 172
+    note: changes from baseline; each SD = SE x sqrt(n)
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 169
+    - 174
+    note: changes from baseline; each SD = SE x sqrt(n)
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 168
+    - 173
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low
