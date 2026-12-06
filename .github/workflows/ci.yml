@@ -34,13 +34,29 @@ jobs:
       - name: Module boundaries (ADR-0001, ADR-0003, ADR-0015)
         run: uv run --no-sync lint-imports
       # The topical Seed's OSF workbooks are not committed (ADR-0018): fetch them, checked
-      # against their audited hashes, so the Seed tests run instead of being skipped.
-      - uses: actions/cache@v4
+      # against their audited hashes, so the Seed tests run instead of being skipped. OSF
+      # rate-limits shared runners, so a cold cache may take several runs to fill: each run
+      # restores the latest copy, fetches what is missing and saves what it got.
+      - uses: actions/cache/restore@v4
         with:
           path: seed-sources/cochrane-lax-2024/osf
-          key: seed-sources-osf-${{ hashFiles('seed-sources/cochrane-lax-2024/SHA256SUMS') }}
+          key: seed-sources-osf-${{ hashFiles('seed-sources/cochrane-lax-2024/SHA256SUMS') }}-${{ github.run_id }}
+          restore-keys: seed-sources-osf-${{ hashFiles('seed-sources/cochrane-lax-2024/SHA256SUMS') }}-
       - name: Fetch the topical Seed's OSF workbooks
-        run: uv run --no-sync meta-project seed-fetch topical-ad
+        id: osf
+        run: |
+          set +e
+          uv run --no-sync meta-project seed-fetch topical-ad 2>&1 | tee fetch.log
+          status=${PIPESTATUS[0]}
+          grep -q '^Fetched 0 ' fetch.log || echo "changed=true" >> "$GITHUB_OUTPUT"
+          if [ "$status" -ne 0 ]; then
+            echo "::warning::Not every OSF workbook could be fetched (see the step log); the Seed tests that read them are skipped in this run."
+          fi
+      - if: always() && steps.osf.outputs.changed == 'true' && hashFiles('seed-sources/cochrane-lax-2024/osf/**') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: seed-sources/cochrane-lax-2024/osf
+          key: seed-sources-osf-${{ hashFiles('seed-sources/cochrane-lax-2024/SHA256SUMS') }}-${{ github.run_id }}
       - name: Tests (Seam 2 and Seam 3, and Docling on a real PDF)
         run: uv run --no-sync pytest
 
