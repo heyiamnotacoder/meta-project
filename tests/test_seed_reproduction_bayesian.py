@@ -146,7 +146,7 @@ def test_the_systemic_seed_is_judged_by_the_bayesian_tolerance() -> None:
         ranking=stats.Ranking("SUCRA", sucra),
         node_splits=(),
         tau2=0.0,
-        diagnostics=stats.BayesianDiagnostics(1000, stats.SamplerSettings(), 1.0, (), mcse),
+        diagnostics=stats.BayesianDiagnostics(1000, stats.SamplerSettings(), 1.0, (), mcse, ()),
         not_pooled=(),
     )
     fits = {o.id: None for o in definition.outcomes} | {"iga-success": fit}
