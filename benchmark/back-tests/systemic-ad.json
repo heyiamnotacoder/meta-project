@@ -1,0 +1,298 @@
+{
+  "livingMetaAnalysis": "systemic-ad",
+  "seed": "Drucker AM et al. Systemic Immunomodulatory Treatments for Atopic Dermatitis: Living Systematic Review and Network Meta-Analysis Update. JAMA Dermatol 2024;160(9):936-944",
+  "asOf": "2021-11-03",
+  "through": "2023-11-03",
+  "studies": [
+    {
+      "label": "Katoh 2022 (Rising Up)",
+      "seedDecision": "include",
+      "pmids": [
+        "34988493"
+      ],
+      "dois": [
+        "10.1016/j.jdin.2021.11.001"
+      ],
+      "registryIds": [
+        "NCT03661138"
+      ],
+      "evidenceStudy": "katoh-2022-rising-up"
+    },
+    {
+      "label": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "seedDecision": "include",
+      "pmids": [
+        "35484697"
+      ],
+      "dois": [
+        "10.1111/bjd.21630"
+      ],
+      "registryIds": [
+        "NCT03428100"
+      ],
+      "evidenceStudy": "bieber-germany-2022-nct03428100-breeze-ad4"
+    },
+    {
+      "label": "Reich 2022 NCT04345367 (JADE DARE)",
+      "seedDecision": "include",
+      "pmids": [
+        "35871814"
+      ],
+      "dois": [
+        "10.1016/S0140-6736(22)01199-0"
+      ],
+      "registryIds": [
+        "NCT04345367"
+      ],
+      "evidenceStudy": "reich-2022-nct04345367-jade-dare"
+    },
+    {
+      "label": "NCT03747575 (astegolimab)",
+      "seedDecision": "include",
+      "pmids": [
+        "36041655"
+      ],
+      "dois": [
+        "10.1016/j.jaci.2022.08.015"
+      ],
+      "registryIds": [
+        "NCT03747575"
+      ],
+      "evidenceStudy": "nct03747575-astegolimab"
+    },
+    {
+      "label": "Bissonnette 2023 (Spesolimab)",
+      "seedDecision": "include",
+      "pmids": [
+        "36376738"
+      ],
+      "dois": [
+        "10.1111/jdv.18727"
+      ],
+      "registryIds": [
+        "NCT03822832"
+      ],
+      "evidenceStudy": "bissonnette-2023-spesolimab"
+    },
+    {
+      "label": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "seedDecision": "include",
+      "pmids": [
+        "36509097"
+      ],
+      "dois": [
+        "10.1016/S0140-6736(22)02037-2"
+      ],
+      "registryIds": [
+        "NCT03703102"
+      ],
+      "evidenceStudy": "guttman-2023-nct03703102-rocatinlimab"
+    },
+    {
+      "label": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "seedDecision": "include",
+      "pmids": [
+        "36588137"
+      ],
+      "dois": [
+        "10.1007/s13555-022-00876-x"
+      ],
+      "registryIds": [
+        "NCT03706040"
+      ],
+      "evidenceStudy": "tyring-2023-nct03706040-risankizumab"
+    },
+    {
+      "label": "Simpson 2023 (ADhere)",
+      "seedDecision": "include",
+      "pmids": [
+        "36630140"
+      ],
+      "dois": [
+        "10.1001/jamadermatol.2022.5534"
+      ],
+      "registryIds": [
+        "NCT04250337"
+      ],
+      "evidenceStudy": "simpson-2023-adhere"
+    },
+    {
+      "label": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "seedDecision": "include",
+      "pmids": [
+        "36695074"
+      ],
+      "dois": [
+        "10.1111/jdv.18914"
+      ],
+      "registryIds": [
+        "NCT04162769"
+      ],
+      "evidenceStudy": "silverberg-2023-nct04162769-advise"
+    },
+    {
+      "label": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "seedDecision": "include",
+      "pmids": [
+        "36920778"
+      ],
+      "dois": [
+        "10.1056/NEJMoa2206714"
+      ],
+      "registryIds": [
+        "NCT04146363"
+      ],
+      "evidenceStudy": "silverberg-2023-nct04146363-advocate1"
+    },
+    {
+      "label": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "seedDecision": "include",
+      "pmids": [
+        "36920778"
+      ],
+      "dois": [
+        "10.1056/NEJMoa2206714"
+      ],
+      "registryIds": [
+        "NCT04178967"
+      ],
+      "evidenceStudy": "silverberg-2023-nct04178967-advocate2"
+    },
+    {
+      "label": "Weidinger 2023 (Amlitelimab)",
+      "seedDecision": "include",
+      "pmids": [
+        "37463508"
+      ],
+      "dois": [
+        "10.1093/bjd/ljad240"
+      ],
+      "registryIds": [
+        "NCT03754309"
+      ],
+      "evidenceStudy": "weidinger-2023-amlitelimab"
+    },
+    {
+      "label": "Zhao 2023 (CM310)",
+      "seedDecision": "include",
+      "pmids": [
+        "37482623"
+      ],
+      "dois": [
+        "10.1097/CM9.0000000000002747"
+      ],
+      "registryIds": [
+        "NCT04805411"
+      ],
+      "evidenceStudy": "zhao-2023-cm310"
+    },
+    {
+      "label": "Vyas 2023",
+      "seedDecision": "include",
+      "pmids": [
+        "37488939"
+      ],
+      "dois": [
+        "10.1111/ajd.14134"
+      ]
+    },
+    {
+      "label": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+      "seedDecision": "include",
+      "pmids": [
+        "37562034"
+      ],
+      "dois": [
+        "10.1093/bjd/ljad284"
+      ],
+      "registryIds": [
+        "NCT04033367"
+      ],
+      "evidenceStudy": "merola-usa-2023-dupistad-nct04033367"
+    },
+    {
+      "label": "Danto 2023 (PF-06817024; NCT02743871)",
+      "seedDecision": "include",
+      "pmids": [
+        "37772436"
+      ],
+      "dois": [
+        "10.1002/jcph.2360"
+      ],
+      "registryIds": [
+        "NCT02743871"
+      ],
+      "evidenceStudy": "danto-2023-pf-06817024-nct02743871"
+    },
+    {
+      "label": "Paller USA 2022 (LIBERTY AD PRE-SCHOOL; NCT03346434)",
+      "seedDecision": "exclude",
+      "seedReason": "Not in the Seed's adult network: its STUDIES sheet codes this trial C (not adults), and the trial enrolled children aged 6 months to 5 years only.",
+      "pmids": [
+        "36116481"
+      ],
+      "dois": [
+        "10.1016/S0140-6736(22)01539-2"
+      ],
+      "registryIds": [
+        "NCT03346434"
+      ]
+    },
+    {
+      "label": "Torrelo 2023 (BREEZE-AD PEDS)",
+      "seedDecision": "exclude",
+      "seedReason": "Not in the Seed's adult network: its STUDIES sheet codes this trial C (not adults), and the trial enrolled children and adolescents aged 2 to 17 years only.",
+      "pmids": [
+        "36999560"
+      ],
+      "dois": [
+        "10.1093/bjd/ljad096"
+      ],
+      "registryIds": [
+        "NCT03952559"
+      ]
+    },
+    {
+      "label": "Paller 2023 NCT03526861 (ECZTRA6)",
+      "seedDecision": "exclude",
+      "seedReason": "Not in the Seed's adult network: its STUDIES sheet codes this trial BC (not adults), and the trial enrolled adolescents aged 12 to 17 years only.",
+      "pmids": [
+        "37074705"
+      ],
+      "dois": [
+        "10.1001/jamadermatol.2023.0627"
+      ],
+      "registryIds": [
+        "NCT03526861"
+      ]
+    },
+    {
+      "label": "Igarashi 2023 (Nemo Peds)",
+      "seedDecision": "exclude",
+      "seedReason": "Not in the Seed's adult network: its STUDIES sheet codes this trial C (not adults), and the trial enrolled children aged 6 to 12 years only.",
+      "pmids": [
+        "37522351"
+      ],
+      "dois": [
+        "10.1093/bjd/ljad268"
+      ],
+      "registryIds": [
+        "jRCT2080225289"
+      ]
+    },
+    {
+      "label": "Flohr 2023 (TREAT)",
+      "seedDecision": "exclude",
+      "seedReason": "Not in the Seed's adult network: its STUDIES sheet codes this trial C (not adults), and the trial enrolled children and young people aged 2 to 16 years only.",
+      "pmids": [
+        "37722926"
+      ],
+      "dois": [
+        "10.1093/bjd/ljad281"
+      ],
+      "registryIds": [
+        "ISRCTN15837754"
+      ]
+    }
+  ]
+}

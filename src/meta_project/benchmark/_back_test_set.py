@@ -70,7 +70,7 @@ def load_back_test_set(path: Path) -> BackTestSet:
         raise BenchmarkError(f"{path}: malformed back-test set ({error!r})") from error
     if back_test.as_of >= back_test.through:
         raise BenchmarkError(f"{path}: asOf must be before through")
-    _check_identifiers_are_unique(back_test, path)
+    _check_studies_are_distinct(back_test, path)
     return back_test
 
 
@@ -105,18 +105,19 @@ def study_identifiers(study: SeedStudy) -> frozenset[str]:
     return frozenset(identifier_keys(study.pmids, study.dois, study.registry_ids))
 
 
-def _check_identifiers_are_unique(back_test: BackTestSet, path: Path) -> None:
-    """Labels name studies in the report, and identifiers tie search hits to them, so each
-    must point to one study only."""
+def _check_studies_are_distinct(back_test: BackTestSet, path: Path) -> None:
+    """Labels name studies in the report, and a registration names one trial. A report's
+    PMID or DOI may be shared: one paper can publish several trials, and it is then a
+    record of each (ADR-0008)."""
     labels = [s.label for s in back_test.studies]
     if duplicates := sorted({label for label in labels if labels.count(label) > 1}):
         raise BenchmarkError(f"{path}: study labels must be unique: {', '.join(duplicates)}")
     owner: dict[str, str] = {}
     for study in back_test.studies:
-        for identifier in study_identifiers(study):
-            if identifier in owner:
+        for registration in identifier_keys((), (), study.registry_ids):
+            if registration in owner:
                 raise BenchmarkError(
-                    f"{path}: {identifier} belongs to both {owner[identifier]!r} "
+                    f"{path}: {registration} belongs to both {owner[registration]!r} "
                     f"and {study.label!r}"
                 )
-            owner[identifier] = study.label
+            owner[registration] = study.label
