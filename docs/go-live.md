@@ -19,10 +19,10 @@ Each step is one line in `evidence/<id>/living-meta-analysis.yaml`, committed by
 1. **Check the loaded Seed data and sign it off.** Under `seed:` add
    `data_signed_off: {by: <your name>, date: <YYYY-MM-DD>}`.
    With Seed Reproduction already accounted for, this puts the pilot's page on the site, and the made-up Skeleton pages leave it.
-2. **Start the proof of concept** (ADR-0021). At the top level add
+2. **Start the Proof of Concept** (ADR-0021). At the top level add
    `proof_of_concept: {by: <your name>, date: <YYYY-MM-DD>}`.
-   The next daily run starts from the Seed's last search date and catches up to today. Nothing from it is on the site, and the pilot's page leaves the site meanwhile. The evidence files are committed to this public repository as usual. When the first new trial is included, an issue named "Proof of concept: <id> included its first new trial" asks you to check it.
-3. **Register on PROSPERO** once you are satisfied (drafts in `docs/prospero/`; say that a proof-of-concept run came first: PROSPERO turns away reviews whose data extraction is finished). Then add the number at the top level: `prospero: CRD42…`. The page comes back with the PROSPERO link, and every version written during the proof of concept is published, marked as such. Keep the `proof_of_concept` line as the record of when it began.
+   The next daily run starts from the Seed's last search date and catches up to today. Nothing from it is on the site, and the pilot's page leaves the site meanwhile. The evidence files are committed to this public repository as usual. Instead, each run that adds trials reports them, with the Update Note and the study files to check, on the issue "Proof of Concept: <id> included new trials", and the issue "Proof of Concept: <id> has searched up to today" says when the catch-up is done and it is time to recheck everything.
+3. **Register on PROSPERO** once you are satisfied (drafts in `docs/prospero/`; say that a Proof of Concept came first: PROSPERO turns away reviews whose data extraction is finished). Then add the number at the top level: `prospero: CRD42…`. The page comes back with the PROSPERO link, and every version written during the Proof of Concept is published, marked as such. Keep the `proof_of_concept` line as the record of when it began.
 
 Skipping step 2 and registering first also works: the daily runs then start at step 3.
 

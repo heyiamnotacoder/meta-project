@@ -1,10 +1,11 @@
-"""Seam 1: a pilot run as a proof of concept before its PROSPERO registration (#23).
+"""Seam 1: a pilot as a Proof of Concept before its PROSPERO registration (#23).
 
 The Maintainer registers on PROSPERO only once the pilot has found and added trials
 newer than its Seed and they have checked the results. Until then nothing from it is on
-the site, the first new trial the pipeline includes opens one issue asking the Maintainer
-to look, and every version written meanwhile says it was a proof of concept. Fakes as
-in test_daily_update.
+the site; instead each new trial the pipeline includes is reported on one issue, with
+the version's Update Note, and the issue says when the search has caught up to today.
+Every version written meanwhile says it was a Proof of Concept. Fakes as in
+test_daily_update.
 """
 
 import json
@@ -31,7 +32,8 @@ from meta_project.search import Record
 
 REPO = Path(__file__).resolve().parent.parent
 PROOF_OF_CONCEPT = "proof_of_concept: {by: Maintainer, date: 2026-12-01}\n"
-FIRST_NEW_TRIAL = f"Proof of concept: {LMA} included its first new trial"
+NEW_TRIALS = f"Proof of Concept: {LMA} included new trials"
+CAUGHT_UP = f"Proof of Concept: {LMA} has searched up to today"
 
 
 class RecordedIssues:
@@ -79,9 +81,10 @@ def _include(
     ).version
 
 
-def test_the_first_new_trial_of_a_proof_of_concept_opens_one_issue_for_the_maintainer(
+def test_each_new_trial_of_a_proof_of_concept_is_reported_with_its_update_note(
     tmp_path: Path,
 ) -> None:
+    """One title, so the issue tracker keeps them on one issue (comments after the first)."""
     store = _pilot(tmp_path, PROOF_OF_CONCEPT)
     issues = RecordedIssues()
 
@@ -89,10 +92,32 @@ def test_the_first_new_trial_of_a_proof_of_concept_opens_one_issue_for_the_maint
     second = _include(store, date(2026, 12, 4), _record("502", date(2026, 12, 2)), "ALFA-4", issues)
 
     assert (first, second) == ("2026-12-03", "2026-12-04")
-    [issue] = issues.titled(FIRST_NEW_TRIAL)
-    assert "ALFA-3" in issue.body
-    assert "2026-12-03" in issue.body, "it names the version to look at"
-    assert "prospero:" in issue.body, "it says how to approve: register, then record it"
+    reports = issues.titled(NEW_TRIALS)
+    assert len(reports) == 2
+    assert "ALFA-3" in reports[0].body and "ALFA-4" not in reports[0].body
+    assert "ALFA-4" in reports[1].body
+    note = store.load(LMA).update_notes[0]
+    assert note.version == "2026-12-03"
+    assert all(fact in reports[0].body for fact in note.facts), "what changed, for checking"
+    assert f"evidence/{LMA}/studies/" in reports[0].body, "where the extracted numbers are"
+    assert "prospero:" in reports[0].body, "it says how to approve: register, then record it"
+
+
+def test_a_proof_of_concept_says_when_its_search_has_caught_up_to_today(
+    tmp_path: Path,
+) -> None:
+    """The catch-up from the Seed's last search takes several runs (ADR-0005); reaching
+    today is when the Maintainer rechecks everything before registering."""
+    store = _pilot(tmp_path, PROOF_OF_CONCEPT)
+    issues = RecordedIssues()
+
+    _include(store, date(2026, 12, 3), _record("501", date(2026, 12, 2)), "ALFA-3", issues)
+
+    _include(store, date(2026, 12, 4), _record("502", date(2026, 12, 4)), "ALFA-4", issues)
+
+    [caught_up] = issues.titled(CAUGHT_UP)
+    assert "2026-10-01" in caught_up.body and "2026-12-03" in caught_up.body
+    assert "1 record" in caught_up.body, "the next day's run, already current, says nothing"
 
 
 def test_a_registered_pilot_raises_no_proof_of_concept_issue(tmp_path: Path) -> None:
@@ -101,7 +126,7 @@ def test_a_registered_pilot_raises_no_proof_of_concept_issue(tmp_path: Path) -> 
 
     _include(store, date(2026, 12, 3), _record("501", date(2026, 11, 20)), "ALFA-3", issues)
 
-    assert issues.titled(FIRST_NEW_TRIAL) == []
+    assert issues.titled(NEW_TRIALS) == issues.titled(CAUGHT_UP) == []
 
 
 def test_a_proof_of_concept_stays_off_the_site_until_registered_then_its_versions_say_so(

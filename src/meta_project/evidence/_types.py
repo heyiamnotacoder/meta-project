@@ -207,7 +207,7 @@ class LivingMetaAnalysisDefinition:
 
     @property
     def registration(self) -> Registration:
-        """Registered once there is a PROSPERO number; before that, a proof of concept if
+        """Registered once there is a PROSPERO number; before that, a Proof of Concept if
         the Maintainer started one. Either lets a Living Meta-analysis go Live."""
         if self.prospero is not None:
             return "registered"
@@ -872,9 +872,9 @@ class EvidenceState:
     def ready_to_publish(self) -> bool:
         """A Living Meta-analysis built from a Seed goes on the site only once the
         Maintainer has signed off the loaded Seed data and its Seed Reproduction accounts
-        for every published estimate (#9, ADR-0012). A proof of concept stays off the site
+        for every published estimate (#9, ADR-0012). A Proof of Concept stays off the site
         until it is registered on PROSPERO (ADR-0021)."""
-        return not self._seed_blockers and self.definition.registration != "proof-of-concept"
+        return self.seed_checked and self.definition.registration != "proof-of-concept"
 
     @property
     def go_live_blockers(self) -> tuple[str, ...]:
@@ -909,6 +909,19 @@ class EvidenceState:
         elif not self.seed_reproduction.accounted_for:
             blockers.append("Seed Reproduction has mismatches that are not traced")
         return tuple(blockers)
+
+    @property
+    def studies_found_by_search(self) -> tuple[IncludedStudy, ...]:
+        """The Included Studies the pipeline extracted from records its search found, as
+        opposed to the Seed's own studies."""
+        return tuple(study for study in self.studies if study.extraction is not None)
+
+    @property
+    def seed_checked(self) -> bool:
+        """The Maintainer has signed off the loaded Seed data and its Seed Reproduction
+        accounts for every published estimate (launch procedure steps 3 and 4). True for a
+        Living Meta-analysis without a Seed."""
+        return not self._seed_blockers
 
     @property
     def awaiting_inclusion(self) -> tuple[LedgerEntry, ...]:

@@ -49,16 +49,11 @@ def build_site_data(evidence_root: Path, out_dir: Path) -> Path:
 
 
 def _on_site(states: Sequence[EvidenceState]) -> tuple[EvidenceState, ...]:
-    """Every Living Meta-analysis ready to publish, except that the made-up Skeletons are
-    taken off the site for good once a real one is on it or Live, even while that one is
-    kept off as a proof of concept (GLOSSARY, ADR-0016, ADR-0021)."""
+    """Every Living Meta-analysis ready to publish, except that the made-up Skeletons leave
+    the site once any real one has its Seed checked: its page is then on the site, or it is
+    kept off as a Proof of Concept (GLOSSARY, ADR-0016, ADR-0021)."""
     ready = tuple(state for state in states if state.ready_to_publish)
-    real_started = any(
-        state.definition.purpose == "real"
-        and (state.ready_to_publish or not state.go_live_blockers)
-        for state in states
-    )
-    if not real_started:
+    if not any(s.definition.purpose == "real" and s.seed_checked for s in states):
         return ready
     return tuple(state for state in ready if state.definition.purpose != "skeleton")
 

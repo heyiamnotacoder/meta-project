@@ -572,10 +572,12 @@ def _parse_seed(data: dict[str, Any]) -> SeedMetaAnalysis:
     )
 
 
-def _sign_off(data: dict[str, Any] | None, field: str) -> SignOff | None:
+def _sign_off(data: object, field: str) -> SignOff | None:
     """`{by: <name>, date: YYYY-MM-DD}`, written by the person who did the step."""
     if data is None:
         return None
+    if not isinstance(data, dict) or not {"by", "date"} <= data.keys():
+        raise EvidenceError(f"{field} must be {{by: <name>, date: YYYY-MM-DD}}")
     return SignOff(by=str(data["by"]), on=_date(data["date"], f"{field}.date"))
 
 

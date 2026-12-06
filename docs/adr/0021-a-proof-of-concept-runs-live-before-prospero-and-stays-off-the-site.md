@@ -8,10 +8,11 @@ What differs is what is shown:
 
 - **The site.** `EvidenceState.ready_to_publish` is false during a Proof of Concept, so neither its current page nor its versions are published. Once the `prospero` number is added, everything is published, and each version written meanwhile carries `proofOfConcept: {since}` in its frozen snapshot, which the page shows as a note. Frozen versions are never rebuilt (ADR-0011), so that mark stays.
 - **The Skeletons** leave the site once a real Living Meta-analysis is on it or Live, so they do not come back while the pilots are kept off it.
-- **The Maintainer's signal.** The first daily run that publishes a study found by the search opens one issue, "Proof of concept: <id> included its first new trial", naming the studies and the version, and saying how to approve. Later trials raise nothing more; the Update Notes and the Screening Ledger record them.
+- **What the Maintainer sees instead.** Each daily run that adds trials found by the search reports them on the issue "Proof of Concept: <id> included new trials", with the version's Update Note and the path of each study file, so the extracted numbers can be checked against their source. When the search, having been more than a week behind, reaches today (the end of the catch-up from the Seed's last search), the issue "Proof of Concept: <id> has searched up to today" gives the counts: the time to recheck everything. Each kind of report keeps one title, so the GitHub adapter adds later ones as comments on the open issue (ADR-0006).
 
 ## Considered Options
 
+- **Show the results on the site, marked unregistered**: the Maintainer chose not to: nothing before registration is shown.
 - **Drop the PROSPERO step from the gate and show "not registered" on the page**: simplest, but starting unregistered would not be a recorded decision, and the results would be public.
 - **A separate trial run that writes only a report**: the results would not come from the real update path, so they would not show that the real one works.
 
