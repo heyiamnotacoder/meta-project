@@ -19,6 +19,15 @@ outcomes:
   - treatment: placebo
     events: 1
     total: 20
+  dlqi:
+  - treatment: azathioprine-tpmt
+    mean: -5.9
+    sd: 6.726042224446201
+    total: 41
+  - treatment: placebo
+    mean: -2.4
+    sd: 4.6976716601786315
+    total: 20
 sources:
   serious-adverse-events:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -30,6 +39,13 @@ sources:
     rows:
     - 263
     - 268
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 259
+    - 264
+    note: 'Azathioprine_TPMT: SE from the SE of the difference in change; Placebo: SE from the SE of the
+      difference in change'
 rob1:
   domains:
     random_sequence_generation: low

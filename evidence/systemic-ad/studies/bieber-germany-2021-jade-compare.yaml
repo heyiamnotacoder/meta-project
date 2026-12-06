@@ -83,6 +83,57 @@ outcomes:
   - treatment: abrocitinib-200mg-od
     events: 8
     total: 226
+  easi:
+  - treatment: abrocitinib-200mg-od
+    mean: -25.8726
+    sd: 8.98677824728195
+    total: 226
+  - treatment: abrocitinib-100mg-od
+    mean: -22.3614
+    sd: 8.585893887859239
+    total: 238
+  - treatment: dupilumab-600mg-300mg-q2w
+    mean: -22.921599999999998
+    sd: 8.565673744042405
+    total: 242
+  - treatment: placebo
+    mean: -14.787
+    sd: 8.779928702835631
+    total: 131
+  poem:
+  - treatment: abrocitinib-100mg-od
+    mean: -9.2
+    sd: 7.477630357046458
+    total: 238
+  - treatment: abrocitinib-200mg-od
+    mean: -12.5
+    sd: 6.903171102764274
+    total: 226
+  - treatment: dupilumab-600mg-300mg-q2w
+    mean: -10.8
+    sd: 7.5246106957970165
+    total: 241
+  - treatment: placebo
+    mean: -5.0
+    sd: 7.299574910904249
+    total: 131
+  dlqi:
+  - treatment: abrocitinib-100mg-od
+    mean: -9.0
+    sd: 5.116273402189676
+    total: 238
+  - treatment: abrocitinib-200mg-od
+    mean: -11.7
+    sd: 4.985623574218643
+    total: 226
+  - treatment: dupilumab-600mg-300mg-q2w
+    mean: -10.8
+    sd: 5.148417844492697
+    total: 241
+  - treatment: placebo
+    mean: -6.2
+    sd: 5.255693935851058
+    total: 131
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -126,6 +177,31 @@ sources:
     - 702
     - 706
     - 710
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 715
+    - 716
+    - 717
+    - 718
+    note: 'Abrocitinib_200mg_OD: SE from the percentage change; change from the percentage change; Abrocitinib_100mg_OD:
+      SE from the percentage change; change from the percentage change; Dupilumab_600mg_300mg_q2w: SE
+      from the percentage change; change from the percentage change; Placebo: SE from the percentage change;
+      change from the percentage change'
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 704
+    - 708
+    - 712
+    - 714
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 703
+    - 707
+    - 711
+    - 713
 rob1:
   domains:
     random_sequence_generation: low

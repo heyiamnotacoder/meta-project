@@ -20,7 +20,7 @@ from meta_project.evidence import (
 from meta_project.seed import reproduce
 from meta_project.seed._drucker_2024 import published_drucker_2024
 from meta_project.seed._reproduce import BAYESIAN_TOLERANCE, bayesian_matches, sucra_matches
-from meta_project.seed._types import Published
+from meta_project.seed._types import NotPublished, Published
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "evidence"
@@ -45,7 +45,24 @@ SEED_SOURCES = ROOT / "seed-sources"
 def test_a_bayesian_match_allows_the_printed_rounding_plus_0_02_or_twice_the_mcse(
     printed: str, ours: float, mcse: float, expected: bool
 ) -> None:
-    assert bayesian_matches(printed, ours, mcse) is expected
+    assert bayesian_matches(printed, ours, mcse, "OR") is expected
+
+
+@pytest.mark.parametrize(
+    ("printed", "ours", "mcse", "expected"),
+    [
+        # Printed to one decimal: -8.55 to -8.45, then twice our Monte Carlo error.
+        ("-8.5", -8.54, 0.0, True),
+        ("-8.5", -8.56, 0.0, False),
+        ("-8.5", -8.56, 0.01, True),
+        ("-11.0", -10.92, 0.01, False),
+        ("-11.0", -10.92, 0.02, True),
+    ],
+)
+def test_a_mean_difference_matches_within_the_printed_rounding_plus_twice_the_mcse(
+    printed: str, ours: float, mcse: float, expected: bool
+) -> None:
+    assert bayesian_matches(printed, ours, mcse, "MD") is expected
 
 
 @pytest.mark.parametrize(
@@ -149,7 +166,10 @@ def test_the_systemic_seed_is_judged_by_the_bayesian_tolerance() -> None:
         diagnostics=stats.BayesianDiagnostics(1000, stats.SamplerSettings(), 1.0, (), mcse, ()),
         not_pooled=(),
     )
-    fits = {o.id: None for o in definition.outcomes} | {"iga-success": fit}
+    fits = {o.id: None for o in definition.outcomes} | {
+        "iga-success": fit,
+        "easi": _fit_on(published_drucker_2024(Path(), definition)["easi"]),
+    }
 
     reproduction = reproduce(definition, fits, SEED_SOURCES, date(2026, 12, 5))
 
@@ -157,18 +177,47 @@ def test_the_systemic_seed_is_judged_by_the_bayesian_tolerance() -> None:
     assert (by_outcome["iga-success"].matched, by_outcome["iga-success"].total) == (19, 19)
     assert by_outcome["iga-success"].source.endswith("jamadermatol-e242192-s002.pdf (eTable 12)")
     assert (by_outcome["easi-50"].matched, by_outcome["easi-50"].total) == (0, 19)
+    assert (by_outcome["easi"].matched, by_outcome["easi"].total) == (19, 19)
     sae = by_outcome["serious-adverse-events"]
     assert (sae.total, sae.accounted_for) == (0, True)
     assert sae.not_published is not None and "on request" in sae.not_published
     assert reproduction.tolerance == BAYESIAN_TOLERANCE
 
 
-def test_the_systemic_seeds_recorded_reproduction_matches_every_published_result() -> None:
-    # Recorded by `meta-project seed-reproduce systemic-ad` (eTables 9-12, Supplement 2).
+def _fit_on(published: Published | NotPublished) -> stats.NetworkFit:
+    """A fit of mean differences equal to what the Seed printed, a little off at the lower
+    bound but within twice the Monte Carlo error."""
+    assert isinstance(published, Published)
+    effects = tuple(
+        stats.RelativeEffect(
+            e.treatment, float(e.estimate), 0.5, float(e.lower) - 0.08, float(e.upper)
+        )
+        for e in published.estimates
+    )
+    mcse = tuple(stats.MonteCarloStandardErrors(e.treatment, 0.0, 0.02, 0.0) for e in effects)
+    sucra = tuple(stats.RankScore(t, float(p)) for t, p in published.sucra.items())
+    return stats.NetworkFit(
+        reference="placebo",
+        effects=effects,
+        league=(),
+        ranking=stats.Ranking("SUCRA", sucra),
+        node_splits=(),
+        tau2=0.0,
+        diagnostics=stats.BayesianDiagnostics(1000, stats.SamplerSettings(), 1.0, (), mcse, ()),
+        not_pooled=(),
+    )
+
+
+def test_the_systemic_seeds_recorded_reproduction_matches_or_traces_every_result() -> None:
+    # Recorded by `meta-project seed-reproduce systemic-ad` (Supplement 2, eTables 1, 3, 5,
+    # 7 and 9-12).
     reproduction = EvidenceStore(EVIDENCE).load("systemic-ad").seed_reproduction
     assert reproduction is not None
-    published = [o for o in reproduction.outcomes if o.not_published is None]
+    published = {o.outcome: o for o in reproduction.outcomes if o.not_published is None}
 
-    assert {o.outcome for o in published} == {"easi-50", "easi-75", "easi-90", "iga-success"}
-    assert all(o.matched == o.total > 0 for o in published)
+    assert set(published) == {
+        "easi-50", "easi-75", "easi-90", "iga-success", "easi", "poem", "dlqi", "pp-nrs"
+    }  # fmt: skip
+    assert all(o.total > 0 for o in published.values())
     assert reproduction.accounted_for
+    assert reproduction.tolerance == BAYESIAN_TOLERANCE

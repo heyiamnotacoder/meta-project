@@ -12,12 +12,46 @@ outcomes:
   - treatment: methotrexate-15mg-q1w
     events: 18
     total: 27
+  easi:
+  - treatment: cyclosporine-25mg-od
+    mean: -13.200000000000001
+    sd: 11.74495636432933
+    total: 34
+  - treatment: methotrexate-15mg-q1w
+    mean: -12.3
+    sd: 9.520924324875185
+    total: 27
+  dlqi:
+  - treatment: cyclosporine-25mg-od
+    mean: -8.899999999999999
+    sd: 7.553806987208503
+    total: 34
+  - treatment: methotrexate-15mg-q1w
+    mean: -7.200000000000001
+    sd: 6.041936775571224
+    total: 28
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 1253
     - 1254
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 130
+    - 136
+    note: 'Cyclosporine_25mg_OD: SE from baseline and follow-up, correlation 0.35; change as follow-up
+      minus baseline; Methotrexate_15mg_q1w: SE from baseline and follow-up, correlation 0.35; change
+      as follow-up minus baseline'
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 128
+    - 134
+    note: 'Cyclosporine_25mg_OD: SE from baseline and follow-up, correlation 0.35; change as follow-up
+      minus baseline; Methotrexate_15mg_q1w: SE from baseline and follow-up, correlation 0.35; change
+      as follow-up minus baseline'
 rob1:
   domains:
     random_sequence_generation: low

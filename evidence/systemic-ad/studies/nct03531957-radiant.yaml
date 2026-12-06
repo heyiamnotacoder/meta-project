@@ -43,6 +43,57 @@ outcomes:
   - treatment: placebo
     events: 0
     total: 60
+  easi:
+  - treatment: asn002-40mg-od
+    mean: -15.8
+    sd: 10.88
+    total: 61
+  - treatment: asn002-60mg-od
+    mean: -15.8
+    sd: 9.82
+    total: 59
+  - treatment: asn002-80mg-od
+    mean: -17.5
+    sd: 11.6
+    total: 63
+  - treatment: placebo
+    mean: -13.1
+    sd: 11.87
+    total: 60
+  poem:
+  - treatment: asn002-40mg-od
+    mean: -8.9
+    sd: 8.37
+    total: 49
+  - treatment: asn002-60mg-od
+    mean: -8.5
+    sd: 8.1
+    total: 47
+  - treatment: asn002-80mg-od
+    mean: -9.1
+    sd: 7.91
+    total: 42
+  - treatment: placebo
+    mean: -5.4
+    sd: 6.47
+    total: 41
+  dlqi:
+  - treatment: asn002-40mg-od
+    mean: -8.1
+    sd: 8.28
+    total: 49
+  - treatment: asn002-60mg-od
+    mean: -6.9
+    sd: 6.59
+    total: 47
+  - treatment: asn002-80mg-od
+    mean: -8.5
+    sd: 5.64
+    total: 43
+  - treatment: placebo
+    mean: -5.5
+    sd: 6.4799999999999995
+    total: 41
 sources:
   easi-75:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -71,6 +122,27 @@ sources:
     - 1774
     - 1775
     - 1776
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1753
+    - 1754
+    - 1755
+    - 1756
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1765
+    - 1766
+    - 1767
+    - 1768
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1769
+    - 1770
+    - 1771
+    - 1772
 rob1:
   domains:
     random_sequence_generation: low

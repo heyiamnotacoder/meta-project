@@ -54,6 +54,32 @@ outcomes:
   - treatment: bermekimab-800mg-400mg-qw
     events: 0
     total: 29
+  poem:
+  - treatment: placebo
+    mean: -5.76
+    sd: 5.68
+    total: 29
+  - treatment: bermekimab-800mg-400mg-q2w
+    mean: -6.0
+    sd: 5.542
+    total: 29
+  - treatment: bermekimab-800mg-400mg-qw
+    mean: -8.07
+    sd: 5.618
+    total: 29
+  dlqi:
+  - treatment: placebo
+    mean: -6.07
+    sd: 7.151
+    total: 29
+  - treatment: bermekimab-800mg-400mg-q2w
+    mean: -3.38
+    sd: 3.886
+    total: 29
+  - treatment: bermekimab-800mg-400mg-qw
+    mean: -5.93
+    sd: 5.12
+    total: 29
 sources:
   easi-75:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -93,6 +119,18 @@ sources:
     - 2197
     - 2198
     - 2199
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2191
+    - 2192
+    - 2193
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2188
+    - 2189
+    - 2190
 rob1:
   domains:
     random_sequence_generation: low

@@ -47,6 +47,42 @@ outcomes:
   - treatment: lebrikizumab-500mg-250mg-q2w
     events: 6
     total: 295
+  easi:
+  - treatment: placebo
+    mean: -12.8168
+    sd: 11.802719307007177
+    total: 146
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    mean: -21.75
+    sd: 11.18095742769822
+    total: 281
+  poem:
+  - treatment: placebo
+    mean: -3.45
+    sd: 6.232125239434779
+    total: 65
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    mean: -9.55
+    sd: 7.121446482281532
+    total: 184
+  dlqi:
+  - treatment: placebo
+    mean: -2.47
+    sd: 12.64427649175705
+    total: 118
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    mean: -6.99
+    sd: 17.009076165388876
+    total: 218
+  pp-nrs:
+  - treatment: placebo
+    mean: -1.296
+    sd: 3.566915171405118
+    total: 146
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    mean: -3.2872999999999997
+    sd: 3.3324952573109536
+    total: 281
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -84,6 +120,30 @@ sources:
     rows:
     - 1715
     - 1716
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1845
+    - 1846
+    note: 'Placebo: SE from the percentage change; change from the percentage change; Lebrikizumab_500mg_250mg_q2w:
+      SE from the percentage change; change from the percentage change'
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1709
+    - 1710
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1707
+    - 1708
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1847
+    - 1848
+    note: 'Placebo: SE from the percentage change; change from the percentage change; Lebrikizumab_500mg_250mg_q2w:
+      SE from the percentage change; change from the percentage change'
 rob1:
   domains:
     random_sequence_generation: low

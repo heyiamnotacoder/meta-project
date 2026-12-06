@@ -1,61 +1,95 @@
-# The Drucker 2024 Seed's own data preparation for its binary NMAs, run on its JAMA
+# The Drucker 2024 Seed's own data preparation for its main NMAs, run on its JAMA
 # Dermatol 2024 Supplement 1, to check Seed loading (#10) against the Seed's code.
 #
-# Copied from the Seed's `gemtc` code (eczematherapies.com,
-# AD-NMA-Nov-2023-statistical-code.docx; not in the repository, ADR-0018): "Prepare data for
-# BINARY outcomes", the filter on adolescent trials, and `fpd()` with the arguments of
-# the main analyses: fpd(DB, outc, SMD=F, TIM="s", AGE="A"). Only what the binary path
-# needs is kept, written with dplyr instead of the tidyverse meta-package. Two changes,
-# for this file only: Supplement 1's STUDIES and ARMS sheets start with a citation row
-# (skip = 1), and its OUTCOMES sheet has more columns than the code's `col_types`.
+# The Seed's `gemtc` code (eczematherapies.com, AD-NMA-Nov-2023-statistical-code.docx) may
+# not be redistributed, so it is not in the repository (ADR-0018) and this file holds none
+# of it. The script reads the Maintainer's private copy of the docx and runs the Seed's own
+# sections, found by their headings:
 #
-# Run from the repository root: Rscript tests/fixtures/drucker/seed-data.R
-# Needs R with dplyr, readxl and jsonlite. Writes tests/fixtures/drucker/seed-data.json.
+# - "ensure variables are in lower case" up to "Prepare data for BINARY outcomes": the
+#   numeric columns and the continuous data (change scores: `mean`, `std.err`);
+# - "Prepare data for BINARY outcomes" up to "Find subgroup of treatments": the binary data;
+# - the `DN` and `DB` filters of the analysis script (adolescent trials, one study);
+# - `fpd()`, called with the arguments of the main analyses: TIM = "s", AGE = "A".
+#
+# What this file adds is only how Supplement 1 is read: its STUDIES and ARMS sheets start
+# with a citation row (skip = 1).
+#
+# Run from the repository root:
+#   Rscript tests/fixtures/drucker/seed-data.R [path to the docx]
+# The path defaults to $DRUCKER_GEMTC_CODE. Needs R with dplyr, readxl, jsonlite and
+# dosresmeta (the Seed's code computes SMDs with `covar.smd`). Writes
+# tests/fixtures/drucker/seed-data.json.
 suppressPackageStartupMessages({
   library(dplyr)
   library(readxl)
   library(jsonlite)
+  library(dosresmeta)
 })
+
+args <- commandArgs(trailingOnly = TRUE)
+code_docx <- if (length(args) > 0) args[[1]] else Sys.getenv("DRUCKER_GEMTC_CODE")
+if (!nzchar(code_docx) || !file.exists(code_docx)) {
+  stop("Give the path to the Seed's AD-NMA-Nov-2023-statistical-code.docx")
+}
+
+# The docx as lines of R: one line per paragraph.
+seed_code <- function(docx) {
+  folder <- tempfile()
+  unzip(docx, files = "word/document.xml", exdir = folder)
+  xml <- paste(readLines(file.path(folder, "word/document.xml"), warn = FALSE), collapse = "")
+  paragraphs <- regmatches(xml, gregexpr("<w:p[ >].*?</w:p>", xml, perl = TRUE))[[1]]
+  text <- vapply(paragraphs, function(p) {
+    runs <- regmatches(p, gregexpr("<w:t[^>]*>[^<]*</w:t>", p, perl = TRUE))[[1]]
+    paste(gsub("<[^>]+>", "", runs), collapse = "")
+  }, "", USE.NAMES = FALSE)
+  entities <- c("&lt;" = "<", "&gt;" = ">", "&quot;" = "\"", "&apos;" = "'", "&amp;" = "&")
+  for (e in names(entities)) text <- gsub(e, entities[[e]], text, fixed = TRUE)
+  text
+}
+
+first <- function(lines, pattern, from = 1) {
+  hits <- which(grepl(pattern, lines))
+  hits <- hits[hits >= from]
+  if (length(hits) == 0) stop("Not in the Seed's code: ", pattern)
+  hits[[1]]
+}
+
+# Lines `from` (a heading) up to the line before `to`.
+section <- function(lines, from, to) {
+  start <- first(lines, from)
+  lines[start:(first(lines, to, start + 1) - 1)]
+}
+
+code <- seed_code(code_docx)
 
 myfile <- "seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx"
 ds <- read_xlsx(myfile, sheet = "STUDIES", skip = 1) %>% filter(!is.na(study))
 da <- read_xlsx(myfile, sheet = "ARMS", skip = 1) %>% filter(!is.na(study))
-do <- read_xlsx(myfile, sheet = "OUTCOMES", col_types = "guess", guess_max = 10000) %>%
-  mutate(subgroup = as.character(subgroup), include = as.character(include),
-         time = as.character(time)) %>%
+do <- read_xlsx(myfile, sheet = "OUTCOMES", col_types = c("guess", "guess", "text", rep("guess", 45))) %>%
   filter(!is.na(study))
+dt <- read_xlsx(myfile, sheet = "TreatmentCodes") %>% filter(!is.na(treatment))
 dc <- read_xlsx(myfile, sheet = "OutcomeCodes") %>% filter(!is.na(outcome))
-ds$tainf <- tolower(ds$tainf)
-ds$agegroup <- tolower(ds$agegroup)
-ds$nlow <- apply(ds[, paste0("rob", c(1:7))], 1, function(x) sum(grepl("low", x, ignore.case = T)))
 
-## Prepare data for BINARY outcomes (the Seed's code)
-db <- filter(do, !is.na(cases)) %>%
-  mutate(sampleSize = n, responders = round(cases)) %>%
-  transmute(study, subgroup, include, treatment, outcome, time, weeks, sampleSize, responders) %>%
-  filter(!is.na(sampleSize), !is.na(responders)) %>%
-  left_join(da[, c("study", "treatment", "ref")], by = c("study", "treatment")) %>%
-  left_join(ds[, c("study", "agegroup", "tainf", "nlow")], by = "study")
-DB <- filter(db, !grepl("Adolescents", study))
+run <- function(lines) eval(parse(text = lines), envir = globalenv())
+suppressMessages({
+  run(section(code, "^## ensure variables are in lower case", "^## Prepare data for BINARY outcomes"))
+  run(section(code, "^## Prepare data for BINARY outcomes", "^## Find subgroup of treatments"))
+  run(code[c(first(code, "^DN <- filter\\(dn"), first(code, "^DB <- filter\\(db"))])
+  run(section(code, "^fpd <- function", "^####"))
+})
 
-## fpd(), binary path, as the Seed wrote it
-fpd <- function(DO, OUT, AGE = "A|B", TIM = NULL) {
-  if (!is.null(AGE)) DO <- filter(DO, grepl(AGE, include))
-  if (!is.null(TIM)) DO <- filter(DO, tolower(time) %in% tolower(TIM))
-  DO <- filter(DO, is.na(subgroup))
-  DO <- mutate(DO, priority = match(outcome, OUT)) %>% filter(!is.na(priority)) %>%
-    group_by(study, time, ref, treatment) %>%
-    summarize(minpri = min(priority), outcome = outcome[priority == minpri],
-              responders = responders[priority == minpri],
-              sampleSize = sampleSize[priority == minpri], .groups = "drop")
-  DO
+prepared <- function(data, analysis) {
+  outc <- arrange(filter(dc, !is.na(get(analysis))), get(analysis))$outcome
+  invisible(capture.output(d <- suppressMessages(fpd(data, outc, SMD = F, TIM = "s", AGE = "A"))))
+  d
 }
 
-analyses <- c("iga", "easi50", "easi75", "easi90", "sae", "wdr")
 out <- list()
-for (a in analyses) {
-  outc <- arrange(filter(dc, !is.na(get(a))), get(a))$outcome
-  d <- fpd(DB, outc, TIM = "s", AGE = "A")
-  out[[a]] <- transmute(d, study, treatment, outcome, responders, sampleSize)
+for (a in c("iga", "easi50", "easi75", "easi90", "sae", "wdr")) {
+  out[[a]] <- transmute(prepared(DB, a), study, treatment, outcome, responders, sampleSize)
+}
+for (a in c("easi", "poem", "qol", "itch")) {
+  out[[a]] <- transmute(prepared(DN, a), study, treatment, outcome, n, mean, std.err)
 }
 write_json(out, "tests/fixtures/drucker/seed-data.json", pretty = TRUE, digits = NA)

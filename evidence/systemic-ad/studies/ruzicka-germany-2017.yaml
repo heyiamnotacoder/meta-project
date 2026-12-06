@@ -76,6 +76,23 @@ outcomes:
   - treatment: placebo
     events: 1
     total: 53
+  easi:
+  - treatment: nemolizumab-01mg-q4w
+    mean: -7.451999999999999
+    sd: 13.95928723108741
+    total: 33
+  - treatment: nemolizumab-05mg-q4w
+    mean: -12.0978
+    sd: 12.35159137115538
+    total: 35
+  - treatment: nemolizumab-2mg-q4w
+    mean: -11.5338
+    sd: 11.964246737676387
+    total: 32
+  - treatment: placebo
+    mean: -7.714000000000001
+    sd: 11.97759683742945
+    total: 26
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -114,6 +131,17 @@ sources:
     - 330
     - 332
     - 336
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 319
+    - 323
+    - 327
+    - 333
+    note: 'Nemolizumab_01mg_q4w: SE from the percentage change; change from the percentage change; Nemolizumab_05mg_q4w:
+      SE from the percentage change; change from the percentage change; Nemolizumab_2mg_q4w: SE from the
+      percentage change; change from the percentage change; Placebo: SE from the percentage change; change
+      from the percentage change'
 rob1:
   domains:
     random_sequence_generation: low

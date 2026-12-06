@@ -65,6 +65,58 @@ outcomes:
   - treatment: placebo
     events: 0
     total: 46
+  easi:
+  - treatment: etrasimod-1mg-od
+    mean: -15.027200000000002
+    sd: 13.56605070905681
+    total: 47
+  - treatment: etrasimod-2mg-od
+    mean: -14.586000000000002
+    sd: 13.646850980142625
+    total: 47
+  - treatment: placebo
+    mean: -12.438799999999999
+    sd: 14.585045765310179
+    total: 46
+  poem:
+  - treatment: placebo
+    mean: -4.0
+    sd: 9.86224267607811
+    total: 46
+  - treatment: etrasimod-1mg-od
+    mean: -8.2
+    sd: 9.96886461448327
+    total: 47
+  - treatment: etrasimod-2mg-od
+    mean: -8.4
+    sd: 9.619079891168068
+    total: 47
+  dlqi:
+  - treatment: placebo
+    mean: -4.2
+    sd: 8.824111868069888
+    total: 46
+  - treatment: etrasimod-1mg-od
+    mean: -5.9
+    sd: 8.919510444537663
+    total: 47
+  - treatment: etrasimod-2mg-od
+    mean: -7.6
+    sd: 8.744618082880061
+    total: 47
+  pp-nrs:
+  - treatment: placebo
+    mean: -1.8163999999999998
+    sd: 4.444584032685869
+    total: 46
+  - treatment: etrasimod-1mg-od
+    mean: -3.0239999999999996
+    sd: 4.589175569895457
+    total: 47
+  - treatment: etrasimod-2mg-od
+    mean: -2.7962000000000002
+    sd: 4.560493222583609
+    total: 47
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -114,6 +166,36 @@ sources:
     - 1696
     - 1697
     - 1698
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1946
+    - 1947
+    - 1948
+    note: 'Etrasimod_1mg_OD: SE from the percentage change; change from the percentage change; Etrasimod_2mg_OD:
+      SE from the percentage change; change from the percentage change; Placebo: SE from the percentage
+      change; change from the percentage change'
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1955
+    - 1956
+    - 1957
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1952
+    - 1953
+    - 1954
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1949
+    - 1950
+    - 1951
+    note: 'Placebo: SE from the percentage change; change from the percentage change; Etrasimod_1mg_OD:
+      SE from the percentage change; change from the percentage change; Etrasimod_2mg_OD: SE from the
+      percentage change; change from the percentage change'
 rob1:
   domains:
     random_sequence_generation: low

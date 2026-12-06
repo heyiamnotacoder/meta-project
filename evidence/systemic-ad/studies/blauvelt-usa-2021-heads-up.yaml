@@ -33,6 +33,15 @@ outcomes:
   - treatment: upadacitinib-30mg-od
     events: 7
     total: 348
+  pp-nrs:
+  - treatment: dupilumab-600mg-300mg-q2w
+    mean: -3.675
+    sd: 0.15000000000000002
+    total: 344
+  - treatment: upadacitinib-30mg-od
+    mean: -4.9506000000000006
+    sd: 0.1406
+    total: 348
 sources:
   easi-75:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -54,6 +63,13 @@ sources:
     rows:
     - 834
     - 835
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 830
+    - 831
+    note: 'Dupilumab_600mg_300mg_q2w: SE from the percentage change; change from the percentage change;
+      Upadacitinib_30mg_OD: SE from the percentage change; change from the percentage change'
 rob1:
   domains:
     random_sequence_generation: low

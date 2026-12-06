@@ -18,6 +18,15 @@ outcomes:
   - treatment: placebo
     events: 2
     total: 29
+  easi:
+  - treatment: leo138559-450mg-q2w
+    mean: -15.3
+    sd: 14.21683509083509
+    total: 29
+  - treatment: placebo
+    mean: -3.5
+    sd: 15.670829588761407
+    total: 29
 sources:
   serious-adverse-events:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -29,6 +38,11 @@ sources:
     rows:
     - 2177
     - 2178
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2173
+    - 2174
 rob1:
   domains:
     random_sequence_generation: low

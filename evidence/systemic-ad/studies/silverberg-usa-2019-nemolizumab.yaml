@@ -57,6 +57,57 @@ outcomes:
   - treatment: placebo
     events: 7
     total: 44
+  easi:
+  - treatment: nemolizumab-20mg-10mg-q4w
+    mean: -14.6568
+    sd: 8.206320000000002
+    total: 46
+  - treatment: nemolizumab-60mg-30mg-q4w
+    mean: -18.67814
+    sd: 7.137533000000001
+    total: 47
+  - treatment: nemolizumab-90mg-90mg-q4w
+    mean: -14.980319999999999
+    sd: 10.088687999999998
+    total: 45
+  - treatment: placebo
+    mean: -12.83296
+    sd: 8.651464000000002
+    total: 44
+  dlqi:
+  - treatment: nemolizumab-20mg-10mg-q4w
+    mean: -10.7
+    sd: 6.969999999999999
+    total: 39
+  - treatment: nemolizumab-60mg-30mg-q4w
+    mean: -9.0
+    sd: 8.23
+    total: 42
+  - treatment: nemolizumab-90mg-90mg-q4w
+    mean: -9.3
+    sd: 8.33
+    total: 47
+  - treatment: placebo
+    mean: -7.6
+    sd: 7.48
+    total: 42
+  pp-nrs:
+  - treatment: nemolizumab-20mg-10mg-q4w
+    mean: -5.292679999999999
+    sd: 2.4670439999999996
+    total: 39
+  - treatment: nemolizumab-60mg-30mg-q4w
+    mean: -5.89374
+    sd: 1.851966
+    total: 47
+  - treatment: nemolizumab-90mg-90mg-q4w
+    mean: -5.236140000000001
+    sd: 2.7183539999999997
+    total: 40
+  - treatment: placebo
+    mean: -2.9539200000000005
+    sd: 2.4684
+    total: 39
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -86,6 +137,35 @@ sources:
     - 1395
     - 1396
     - 1397
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 368
+    - 374
+    - 380
+    - 386
+    note: 'Nemolizumab_20mg_10mg_q4w: SE from the percentage change; change from the percentage change;
+      Nemolizumab_60mg_30mg_q4w: SE from the percentage change; change from the percentage change; Nemolizumab_90mg_90mg_q4w:
+      SE from the percentage change; change from the percentage change; Placebo: SE from the percentage
+      change; change from the percentage change'
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1857
+    - 1858
+    - 1859
+    - 1860
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 370
+    - 376
+    - 382
+    - 388
+    note: 'Nemolizumab_20mg_10mg_q4w: SE from the percentage change; change from the percentage change;
+      Nemolizumab_60mg_30mg_q4w: SE from the percentage change; change from the percentage change; Nemolizumab_90mg_90mg_q4w:
+      SE from the percentage change; change from the percentage change; Placebo: SE from the percentage
+      change; change from the percentage change'
 rob1:
   domains:
     random_sequence_generation: low

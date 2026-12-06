@@ -40,6 +40,24 @@ outcomes:
   - treatment: placebo
     events: 0
     total: 97
+  poem:
+  - treatment: dupilumab-600mg-300mg-q1w
+    mean: -13.3
+    sd: 6.894200461257272
+    total: 97
+  - treatment: placebo
+    mean: -4.8
+    sd: 7.189666195311156
+    total: 97
+  pp-nrs:
+  - treatment: dupilumab-600mg-300mg-q1w
+    mean: -4.46
+    sd: 2.5213075972598027
+    total: 97
+  - treatment: placebo
+    mean: -2.33
+    sd: 2.698587037692133
+    total: 97
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -66,6 +84,16 @@ sources:
     rows:
     - 54
     - 55
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 49
+    - 51
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 48
+    - 50
 rob1:
   domains:
     random_sequence_generation: low

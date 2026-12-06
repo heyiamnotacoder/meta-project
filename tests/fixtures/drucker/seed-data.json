@@ -7556,5 +7556,4437 @@
       "responders": 0,
       "sampleSize": 107
     }
+  ],
+  "easi": [
+    {
+      "study": "Beck USA 2014",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 54,
+      "mean": -7.1764,
+      "std.err": 2.0636
+    },
+    {
+      "study": "Beck USA 2014",
+      "treatment": "Dupilumab_300mg_q1w",
+      "outcome": "EASI",
+      "n": 55,
+      "mean": -21.016,
+      "std.err": 1.0224
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 131,
+      "mean": -14.787,
+      "std.err": 0.767105932486218
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "EASI",
+      "n": 238,
+      "mean": -22.3614,
+      "std.err": 0.556540838813413
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI",
+      "n": 226,
+      "mean": -25.8726,
+      "std.err": 0.597791596805771
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI",
+      "n": 242,
+      "mean": -22.9216,
+      "std.err": 0.550622362713086
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 93,
+      "mean": -13.19121,
+      "std.err": 1.277715
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "EASI",
+      "n": 93,
+      "mean": -20.69662,
+      "std.err": 1.378174
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI",
+      "n": 185,
+      "mean": -17.1513,
+      "std.err": 0.84303
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI",
+      "n": 92,
+      "mean": -20.70237,
+      "std.err": 1.282494
+    },
+    {
+      "study": "Bissonnette 2023 (Spesolimab)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 12,
+      "mean": -3.2472,
+      "std.err": 1.08980636812234
+    },
+    {
+      "study": "Bissonnette 2023 (Spesolimab)",
+      "treatment": "Spesolimab_600mg_q4w",
+      "outcome": "EASI",
+      "n": 28,
+      "mean": -10.0435,
+      "std.err": 0.490786868202482
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 315,
+      "mean": -14.0832,
+      "std.err": 0.73676
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI",
+      "n": 319,
+      "mean": -24.8133,
+      "std.err": 0.71262
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI",
+      "n": 106,
+      "mean": -25.7712,
+      "std.err": 1.26672
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 52,
+      "mean": -8.9408,
+      "std.err": 1.67546823306565
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "EASI",
+      "n": 54,
+      "mean": -15.753,
+      "std.err": 1.66382585973453
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_10mg_OD",
+      "outcome": "EASI",
+      "n": 46,
+      "mean": -8.7391,
+      "std.err": 1.99877967627632
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI",
+      "n": 48,
+      "mean": -20.3196,
+      "std.err": 1.52548528263301
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_30mg_OD",
+      "outcome": "EASI",
+      "n": 45,
+      "mean": -8.9947,
+      "std.err": 1.51153267334064
+    },
+    {
+      "study": "Goujon France 2017",
+      "treatment": "Cyclosporine_25mg_OD",
+      "outcome": "EASI",
+      "n": 34,
+      "mean": -13.2,
+      "std.err": 2.01424339904298
+    },
+    {
+      "study": "Goujon France 2017",
+      "treatment": "Methotrexate_15mg_q1w",
+      "outcome": "EASI",
+      "n": 27,
+      "mean": -12.3,
+      "std.err": 1.83230274063358
+    },
+    {
+      "study": "Gutermuth Belgium 2021 (ECZTRA7)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 137,
+      "mean": -22.4,
+      "std.err": 0.8
+    },
+    {
+      "study": "Gutermuth Belgium 2021 (ECZTRA7)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI",
+      "n": 138,
+      "mean": -26.4,
+      "std.err": 0.8
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 57,
+      "mean": -9.8,
+      "std.err": 1.72189206418456
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_150mg_Q4W",
+      "outcome": "EASI",
+      "n": 52,
+      "mean": -22.5,
+      "std.err": 2.03852322112772
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_300mg_Q2W",
+      "outcome": "EASI",
+      "n": 52,
+      "mean": -23.3,
+      "std.err": 1.24807544150677
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_600mg_Q2W",
+      "outcome": "EASI",
+      "n": 54,
+      "mean": -19.9,
+      "std.err": 1.60577660915786
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_600mg_Q4W",
+      "outcome": "EASI",
+      "n": 52,
+      "mean": -20.7,
+      "std.err": 1.98305320150519
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 128,
+      "mean": -11.7216,
+      "std.err": 0.661236640174352
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "EASI",
+      "n": 244,
+      "mean": -24.5412,
+      "std.err": 0.585469941821041
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "EASI",
+      "n": 259,
+      "mean": -25.433,
+      "std.err": 0.540060944154747
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 142,
+      "mean": -10.0395,
+      "std.err": 0.757207791421879
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "EASI",
+      "n": 246,
+      "mean": -21.1926,
+      "std.err": 0.62746050932594
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "EASI",
+      "n": 250,
+      "mean": -25.1559,
+      "std.err": 0.644016936003145
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 49,
+      "mean": -10.84,
+      "std.err": 1.62
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI",
+      "n": 37,
+      "mean": -16.44,
+      "std.err": 1.72
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI",
+      "n": 38,
+      "mean": -16.04,
+      "std.err": 1.72
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Dupilumab",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 27,
+      "mean": -3.7,
+      "std.err": 2.65
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Dupilumab",
+      "treatment": "Dupilumab_400mg_200mg_q1w",
+      "outcome": "EASI",
+      "n": 27,
+      "mean": -25.2,
+      "std.err": 2.65
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 GBR 830",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 16,
+      "mean": -8.0199765,
+      "std.err": 1.7485485
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 GBR 830",
+      "treatment": "GBR_830",
+      "outcome": "EASI",
+      "n": 46,
+      "mean": -13.5410735,
+      "std.err": 1.1198365
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 40,
+      "mean": -7.498,
+      "std.err": 2.0864
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "EASI",
+      "n": 42,
+      "mean": -19.468,
+      "std.err": 1.9154
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "EASI",
+      "n": 42,
+      "mean": -20.868,
+      "std.err": 1.7202
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_75mg_OD",
+      "outcome": "EASI",
+      "n": 42,
+      "mean": -12.246,
+      "std.err": 1.9468
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 52,
+      "mean": -11.8779,
+      "std.err": 2.26435553851591
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_250mg_125mg_q4w",
+      "outcome": "EASI",
+      "n": 73,
+      "mean": -18.6277,
+      "std.err": 1.30532480233429
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI",
+      "n": 75,
+      "mean": -18.3855,
+      "std.err": 1.09534893070656
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q4w",
+      "outcome": "EASI",
+      "n": 80,
+      "mean": -18.1304,
+      "std.err": 1.12190238635097
+    },
+    {
+      "study": "Kabashima Japan 2020",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 68,
+      "mean": -7.4,
+      "std.err": 1.85364505771736
+    },
+    {
+      "study": "Kabashima Japan 2020",
+      "treatment": "Nemolizumab_60mg_q4w",
+      "outcome": "EASI",
+      "n": 140,
+      "mean": -12.9,
+      "std.err": 1.2
+    },
+    {
+      "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 48,
+      "mean": -13.2,
+      "std.err": 1.66283517924457
+    },
+    {
+      "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI",
+      "n": 109,
+      "mean": -20.1,
+      "std.err": 1.11177187284429
+    },
+    {
+      "study": "NCT01785602; Fevipiprant (QAW039)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 27,
+      "mean": -6.95,
+      "std.err": 0.017
+    },
+    {
+      "study": "NCT01785602; Fevipiprant (QAW039)",
+      "treatment": "Fevipiprant_450mg_OD",
+      "outcome": "EASI",
+      "n": 76,
+      "mean": -8.65,
+      "std.err": 0.01
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 60,
+      "mean": -13.1,
+      "std.err": 1.5324104106494
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "ASN002_40mg_OD",
+      "outcome": "EASI",
+      "n": 61,
+      "mean": -15.8,
+      "std.err": 1.39304125366991
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "ASN002_60mg_OD",
+      "outcome": "EASI",
+      "n": 59,
+      "mean": -15.8,
+      "std.err": 1.27845510583169
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "ASN002_80mg_OD",
+      "outcome": "EASI",
+      "n": 63,
+      "mean": -17.5,
+      "std.err": 1.46146262896901
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 60,
+      "mean": -13.13508,
+      "std.err": 1.894984
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_20mg_q4w",
+      "outcome": "EASI",
+      "n": 61,
+      "mean": -12.40574,
+      "std.err": 1.998686
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_300mg_150mg_q4w",
+      "outcome": "EASI",
+      "n": 60,
+      "mean": -15.2628,
+      "std.err": 1.961302
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_300mg_150mg_q8w",
+      "outcome": "EASI",
+      "n": 59,
+      "mean": -15.0947,
+      "std.err": 1.681826
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_600mg_300mg_q4w",
+      "outcome": "EASI",
+      "n": 60,
+      "mean": -13.1452,
+      "std.err": 2.304245
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 42,
+      "mean": -12.916523,
+      "std.err": 1.80636979548896
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "ISB830_300mg_Q2W",
+      "outcome": "EASI",
+      "n": 51,
+      "mean": -17.5185738,
+      "std.err": 1.5420536647802
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "ISB830_300mg_Q4W",
+      "outcome": "EASI",
+      "n": 45,
+      "mean": -19.1987856,
+      "std.err": 1.64147764599896
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "ISB830_75mg_Q4W",
+      "outcome": "EASI",
+      "n": 39,
+      "mean": -10.8277358,
+      "std.err": 1.80603355563806
+    },
+    {
+      "study": "NCT03568162 - 2",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 51,
+      "mean": -13.7584612,
+      "std.err": 1.83696740382746
+    },
+    {
+      "study": "NCT03568162 - 2",
+      "treatment": "ISB830_600mg_q2w",
+      "outcome": "EASI",
+      "n": 53,
+      "mean": -17.8374682,
+      "std.err": 1.11225180431998
+    },
+    {
+      "study": "NCT03817190",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 102,
+      "mean": 18.4269,
+      "std.err": 6.94716847217748
+    },
+    {
+      "study": "NCT03817190",
+      "treatment": "DS107_2g_OD",
+      "outcome": "EASI",
+      "n": 99,
+      "mean": 3.547,
+      "std.err": 9.80581793930777
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 55,
+      "mean": -14.782411,
+      "std.err": 1.5021534
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose1_q4w",
+      "outcome": "EASI",
+      "n": 19,
+      "mean": -14.478682,
+      "std.err": 2.1470586
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose2_q4w",
+      "outcome": "EASI",
+      "n": 17,
+      "mean": -12.883948,
+      "std.err": 2.3828072
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose3_q4w",
+      "outcome": "EASI",
+      "n": 54,
+      "mean": -17.12546,
+      "std.err": 1.569134
+    },
+    {
+      "study": "NCT04444752 (CBP-201)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 56,
+      "mean": -9.980972,
+      "std.err": 1.1669208
+    },
+    {
+      "study": "NCT04444752 (CBP-201)",
+      "treatment": "CBP201_150mg_Q2W",
+      "outcome": "EASI",
+      "n": 57,
+      "mean": -14.165516,
+      "std.err": 1.134521
+    },
+    {
+      "study": "NCT04444752 (CBP-201)",
+      "treatment": "CBP201_300mg_Q2W",
+      "outcome": "EASI",
+      "n": 57,
+      "mean": -17.377371,
+      "std.err": 1.3677477
+    },
+    {
+      "study": "NCT04444752 (CBP-201)",
+      "treatment": "CBP201_300mg_Q4W",
+      "outcome": "EASI",
+      "n": 56,
+      "mean": -14.6558,
+      "std.err": 1.0757588
+    },
+    {
+      "study": "NCT04587453 (ECZTRA 8)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 49,
+      "mean": -23.7405,
+      "std.err": 1.21448
+    },
+    {
+      "study": "NCT04587453 (ECZTRA 8)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI",
+      "n": 53,
+      "mean": -28.87936,
+      "std.err": 1.37344
+    },
+    {
+      "study": "NCT04922021 (LEO 138559)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 29,
+      "mean": -3.5,
+      "std.err": 2.91
+    },
+    {
+      "study": "NCT04922021 (LEO 138559)",
+      "treatment": "LEO138559_450mg_Q2w",
+      "outcome": "EASI",
+      "n": 29,
+      "mean": -15.3,
+      "std.err": 2.64
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 109,
+      "mean": -12.8535,
+      "std.err": 1.083
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI",
+      "n": 109,
+      "mean": -17.0526,
+      "std.err": 1.0841
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI",
+      "n": 111,
+      "mean": -20.7648,
+      "std.err": 1.1433
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 206,
+      "mean": -13.9077,
+      "std.err": 0.657027379154723
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "EASI",
+      "n": 275,
+      "mean": -22.776,
+      "std.err": 0.581031084745797
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "EASI",
+      "n": 276,
+      "mean": -25.9281,
+      "std.err": 0.590980247155827
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 26,
+      "mean": -7.714,
+      "std.err": 2.349
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_01mg_q4w",
+      "outcome": "EASI",
+      "n": 33,
+      "mean": -7.452,
+      "std.err": 2.43
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_05mg_q4w",
+      "outcome": "EASI",
+      "n": 35,
+      "mean": -12.0978,
+      "std.err": 2.0878
+    },
+    {
+      "study": "Ruzicka Germany 2017",
+      "treatment": "Nemolizumab_2mg_q4w",
+      "outcome": "EASI",
+      "n": 32,
+      "mean": -11.5338,
+      "std.err": 2.115
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 27,
+      "mean": -14.025,
+      "std.err": 2.61052
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Ustekinumab_45mg_2x",
+      "outcome": "EASI",
+      "n": 24,
+      "mean": -14.516,
+      "std.err": 2.812
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Ustekinumab_90mg_2x",
+      "outcome": "EASI",
+      "n": 28,
+      "mean": -14.527,
+      "std.err": 2.5039
+    },
+    {
+      "study": "Schram Holland 2011",
+      "treatment": "Azathioprine_15_25_OD",
+      "outcome": "EASI",
+      "n": 22,
+      "mean": -17.2,
+      "std.err": 3.00613010061411
+    },
+    {
+      "study": "Schram Holland 2011",
+      "treatment": "Methotrexate_10_225mg_q1w",
+      "outcome": "EASI",
+      "n": 20,
+      "mean": -17.4,
+      "std.err": 1.47580486514986
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 141,
+      "mean": -11.036,
+      "std.err": 1.209
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI",
+      "n": 283,
+      "mean": -20.7072,
+      "std.err": 0.7776
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 46,
+      "mean": -12.4388,
+      "std.err": 2.15044767824603
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_1mg_OD",
+      "outcome": "EASI",
+      "n": 47,
+      "mean": -15.0272,
+      "std.err": 1.97881187133658
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_2mg_OD",
+      "outcome": "EASI",
+      "n": 47,
+      "mean": -14.586,
+      "std.err": 1.99059780219154
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 146,
+      "mean": -12.8168,
+      "std.err": 0.9768
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI",
+      "n": 281,
+      "mean": -21.75,
+      "std.err": 0.667
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 44,
+      "mean": -12.83296,
+      "std.err": 1.30425727160306
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_20mg_10mg_q4w",
+      "outcome": "EASI",
+      "n": 46,
+      "mean": -14.6568,
+      "std.err": 1.20995587363306
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_60mg_30mg_q4w",
+      "outcome": "EASI",
+      "n": 47,
+      "mean": -18.67814,
+      "std.err": 1.04111619036094
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_90mg_90mg_q4w",
+      "outcome": "EASI",
+      "n": 45,
+      "mean": -14.98032,
+      "std.err": 1.50393281145243
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 108,
+      "mean": -15.6,
+      "std.err": 0.96
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI",
+      "n": 229,
+      "mean": -21,
+      "std.err": 0.67
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 78,
+      "mean": -8.008,
+      "std.err": 1.40002572580125
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "EASI",
+      "n": 158,
+      "mean": -17.04,
+      "std.err": 0.934609010394581
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI",
+      "n": 155,
+      "mean": -21.257,
+      "std.err": 0.946956176052158
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 249,
+      "mean": -11.1424,
+      "std.err": 1.1648
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "EASI",
+      "n": 127,
+      "mean": -13.9838,
+      "std.err": 1.3108
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI",
+      "n": 123,
+      "mean": -16.0859,
+      "std.err": 1.3299
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI",
+      "n": 125,
+      "mean": -18.9952,
+      "std.err": 1.2288
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 244,
+      "mean": -9.5403,
+      "std.err": 1.4256
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "EASI",
+      "n": 125,
+      "mean": -13.7544,
+      "std.err": 1.7589
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI",
+      "n": 123,
+      "mean": -19.18,
+      "std.err": 1.7465
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "EASI",
+      "n": 123,
+      "mean": -18.1104,
+      "std.err": 1.5048
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 147,
+      "mean": -9.1989,
+      "std.err": 1.34002391573679
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "EASI",
+      "n": 147,
+      "mean": -12.92482,
+      "std.err": 1.41443808455838
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "EASI",
+      "n": 146,
+      "mean": -14.46242,
+      "std.err": 1.28151682047819
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 66,
+      "mean": -14.0184,
+      "std.err": 1.3464
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "EASI",
+      "n": 145,
+      "mean": -21.2736,
+      "std.err": 1.1357
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 224,
+      "mean": -12.972,
+      "std.err": 1.1385
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI",
+      "n": 223,
+      "mean": -23.904,
+      "std.err": 0.8632
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI",
+      "n": 224,
+      "mean": -23.859,
+      "std.err": 0.858
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 236,
+      "mean": -10.3824,
+      "std.err": 1.008
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI",
+      "n": 239,
+      "mean": -22.0429,
+      "std.err": 0.7975
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI",
+      "n": 233,
+      "mean": -21.3378,
+      "std.err": 0.795
+    },
+    {
+      "study": "Simpson USA 2018 Apremilast",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 62,
+      "mean": -2.6352,
+      "std.err": 1.64952
+    },
+    {
+      "study": "Simpson USA 2018 Apremilast",
+      "treatment": "Apremilast_30mg_BID",
+      "outcome": "EASI",
+      "n": 58,
+      "mean": -6.28958,
+      "std.err": 1.719652
+    },
+    {
+      "study": "Simpson USA 2018 Apremilast",
+      "treatment": "Apremilast_40mg_BID",
+      "outcome": "EASI",
+      "n": 63,
+      "mean": -7.45052,
+      "std.err": 1.60952
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 53,
+      "mean": -12.5316,
+      "std.err": 1.26968
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_125mg_1x",
+      "outcome": "EASI",
+      "n": 52,
+      "mean": -14.391,
+      "std.err": 1.31856
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_125mg_q4w",
+      "outcome": "EASI",
+      "n": 51,
+      "mean": -18.9645,
+      "std.err": 1.46605
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_250mg_1x",
+      "outcome": "EASI",
+      "n": 53,
+      "mean": -15.1751,
+      "std.err": 1.38338
+    },
+    {
+      "study": "Simpson USA 2019 Tezepelumab",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 50,
+      "mean": -11.23,
+      "std.err": 1.23460843995171
+    },
+    {
+      "study": "Simpson USA 2019 Tezepelumab",
+      "treatment": "Tezepelumab_280mg_q2w",
+      "outcome": "EASI",
+      "n": 49,
+      "mean": -12.16,
+      "std.err": 1.42285714285714
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 77,
+      "mean": -8.2,
+      "std.err": 1.37755102
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "EASI",
+      "n": 156,
+      "mean": -16.6,
+      "std.err": 0.943877551
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "EASI",
+      "n": 154,
+      "mean": -22.3,
+      "std.err": 0.943877551
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 61,
+      "mean": -7.3,
+      "std.err": 2.39039059844092
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_100mg_q4w",
+      "outcome": "EASI",
+      "n": 65,
+      "mean": -14.8,
+      "std.err": 2.04471175324204
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_200mg_q2w",
+      "outcome": "EASI",
+      "n": 61,
+      "mean": -22,
+      "std.err": 2.06242734596326
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI",
+      "n": 63,
+      "mean": -22.9,
+      "std.err": 1.45780874918706
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI",
+      "n": 64,
+      "mean": -23.1,
+      "std.err": 1.9594522512682
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q4w",
+      "outcome": "EASI",
+      "n": 65,
+      "mean": -19.6,
+      "std.err": 1.60542350032152
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 17,
+      "mean": -8.80459,
+      "std.err": 2.893113
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Risankizumab_150mg_wk_0_4",
+      "outcome": "EASI",
+      "n": 51,
+      "mean": -12.069916,
+      "std.err": 1.8601834
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Risankizumab_300mg_wk_0_4",
+      "outcome": "EASI",
+      "n": 43,
+      "mean": -13.02693,
+      "std.err": 1.822737
+    },
+    {
+      "study": "Vyas 2023",
+      "treatment": "Apremilast_30mg_BID",
+      "outcome": "EASI",
+      "n": 21,
+      "mean": -22.160551,
+      "std.err": 1.60076701145919
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 16,
+      "mean": -18.5,
+      "std.err": 4.32666153055679
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_200mg_100mg_q4w",
+      "outcome": "EASI",
+      "n": 20,
+      "mean": -25.9,
+      "std.err": 3.25067685259547
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_500mg_250mg_q4w",
+      "outcome": "EASI",
+      "n": 22,
+      "mean": -21.5,
+      "std.err": 2.51224275028582
+    },
+    {
+      "study": "Werfel Germany 2018",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 33,
+      "mean": -5.38,
+      "std.err": 1.72719850239243
+    },
+    {
+      "study": "Werfel Germany 2018",
+      "treatment": "ZPL3893787_30mg_OD",
+      "outcome": "EASI",
+      "n": 65,
+      "mean": -10.72,
+      "std.err": 1.20053219608895
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 197,
+      "mean": -9,
+      "std.err": 1.05
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI",
+      "n": 601,
+      "mean": -15.5,
+      "std.err": 0.55
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 201,
+      "mean": -7,
+      "std.err": 1.06
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "EASI",
+      "n": 591,
+      "mean": -16.9,
+      "std.err": 0.55
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 51,
+      "mean": -10.78,
+      "std.err": 1.4
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_150mg_q2w",
+      "outcome": "EASI",
+      "n": 51,
+      "mean": -15.14,
+      "std.err": 1.36
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_300mg_q2w",
+      "outcome": "EASI",
+      "n": 52,
+      "mean": -15.72,
+      "std.err": 1.33
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_45mg_q2w",
+      "outcome": "EASI",
+      "n": 50,
+      "mean": -13.67,
+      "std.err": 1.39
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 40,
+      "mean": -13.45536,
+      "std.err": 1.55052
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "CM310_300mg_150mg_q2w",
+      "outcome": "EASI",
+      "n": 40,
+      "mean": -21.19935,
+      "std.err": 1.59371
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "CM310_600mg_300mg_q2w",
+      "outcome": "EASI",
+      "n": 40,
+      "mean": -21.49875,
+      "std.err": 1.365
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 83,
+      "mean": -12.6,
+      "std.err": 1.37029702171129
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI",
+      "n": 82,
+      "mean": -25.87,
+      "std.err": 1.54438489215673
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Placebo",
+      "outcome": "EASI",
+      "n": 108,
+      "mean": -14.5,
+      "std.err": 0.98
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "EASI",
+      "n": 110,
+      "mean": -25.6,
+      "std.err": 0.9
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "EASI",
+      "n": 107,
+      "mean": -26,
+      "std.err": 0.92
+    }
+  ],
+  "poem": [
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 131,
+      "mean": -5,
+      "std.err": 0.637766821155818
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "POEM",
+      "n": 238,
+      "mean": -9.2,
+      "std.err": 0.484702784078421
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "POEM",
+      "n": 226,
+      "mean": -12.5,
+      "std.err": 0.459192111232189
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "POEM",
+      "n": 241,
+      "mean": -10.8,
+      "std.err": 0.484702784078421
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 55,
+      "mean": -4.18,
+      "std.err": 0.907
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "POEM",
+      "n": 62,
+      "mean": -6.24,
+      "std.err": 0.872
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "POEM",
+      "n": 145,
+      "mean": -7.27,
+      "std.err": 0.602
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "POEM",
+      "n": 67,
+      "mean": -9.27,
+      "std.err": 0.855
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 315,
+      "mean": -4.7,
+      "std.err": 0.38
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "POEM",
+      "n": 319,
+      "mean": -12.5,
+      "std.err": 0.37
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "POEM",
+      "n": 106,
+      "mean": -12.4,
+      "std.err": 0.63
+    },
+    {
+      "study": "Blauvelt USA 2018",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 97,
+      "mean": -4.8,
+      "std.err": 0.73
+    },
+    {
+      "study": "Blauvelt USA 2018",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "POEM",
+      "n": 97,
+      "mean": -13.3,
+      "std.err": 0.7
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 36,
+      "mean": -3.8,
+      "std.err": 1.36833333333333
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "POEM",
+      "n": 41,
+      "mean": -11.4,
+      "std.err": 1.26188399605994
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_10mg_OD",
+      "outcome": "POEM",
+      "n": 31,
+      "mean": -4.7,
+      "std.err": 1.58591481689642
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "POEM",
+      "n": 45,
+      "mean": -15.1,
+      "std.err": 1.0420076775149
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_30mg_OD",
+      "outcome": "POEM",
+      "n": 33,
+      "mean": -5.3,
+      "std.err": 1.3229901852633
+    },
+    {
+      "study": "Gutermuth Belgium 2021 (ECZTRA7)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 134,
+      "mean": -8.3,
+      "std.err": 0.6
+    },
+    {
+      "study": "Gutermuth Belgium 2021 (ECZTRA7)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "POEM",
+      "n": 135,
+      "mean": -11.7,
+      "std.err": 0.6
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Dupilumab",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 27,
+      "mean": -2.6,
+      "std.err": 1.34
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Dupilumab",
+      "treatment": "Dupilumab_400mg_200mg_q1w",
+      "outcome": "POEM",
+      "n": 27,
+      "mean": -13.1,
+      "std.err": 1.37
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 37,
+      "mean": -1.6,
+      "std.err": 1.5
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "POEM",
+      "n": 40,
+      "mean": -8.6,
+      "std.err": 1.4
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "POEM",
+      "n": 42,
+      "mean": -12.3,
+      "std.err": 1.4
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Upadacitinib",
+      "treatment": "Upadacitinib_75mg_OD",
+      "outcome": "POEM",
+      "n": 42,
+      "mean": -5.5,
+      "std.err": 1.4
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 24,
+      "mean": -5.8,
+      "std.err": 1.40845660210033
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_250mg_125mg_q4w",
+      "outcome": "POEM",
+      "n": 59,
+      "mean": -8.9,
+      "std.err": 0.963397941258097
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "POEM",
+      "n": 59,
+      "mean": -12.4,
+      "std.err": 0.898303485767685
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q4w",
+      "outcome": "POEM",
+      "n": 62,
+      "mean": -11.4,
+      "std.err": 0.990600990601486
+    },
+    {
+      "study": "Kabashima Japan 2020",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 68,
+      "mean": -2.8,
+      "std.err": 0.9
+    },
+    {
+      "study": "Kabashima Japan 2020",
+      "treatment": "Nemolizumab_60mg_q4w",
+      "outcome": "POEM",
+      "n": 140,
+      "mean": -8.4,
+      "std.err": 0.6
+    },
+    {
+      "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 39,
+      "mean": -4.44,
+      "std.err": 1.09271452156591
+    },
+    {
+      "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "POEM",
+      "n": 90,
+      "mean": -13.63,
+      "std.err": 0.790147778020739
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 41,
+      "mean": -5.4,
+      "std.err": 1.01044423941928
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "ASN002_40mg_OD",
+      "outcome": "POEM",
+      "n": 49,
+      "mean": -8.9,
+      "std.err": 1.19571428571429
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "ASN002_60mg_OD",
+      "outcome": "POEM",
+      "n": 47,
+      "mean": -8.5,
+      "std.err": 1.18150643113295
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "ASN002_80mg_OD",
+      "outcome": "POEM",
+      "n": 42,
+      "mean": -9.1,
+      "std.err": 1.22053949820015
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 42,
+      "mean": -5,
+      "std.err": 1.07086524873692
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "ISB830_300mg_Q2W",
+      "outcome": "POEM",
+      "n": 51,
+      "mean": -7.1,
+      "std.err": 0.901780374114038
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "ISB830_300mg_Q4W",
+      "outcome": "POEM",
+      "n": 44,
+      "mean": -4.8,
+      "std.err": 1.32514235941927
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "ISB830_75mg_Q4W",
+      "outcome": "POEM",
+      "n": 39,
+      "mean": -3.8,
+      "std.err": 1.04243428127112
+    },
+    {
+      "study": "NCT03568162 - 2",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 51,
+      "mean": -5.5,
+      "std.err": 1.02640530159253
+    },
+    {
+      "study": "NCT03568162 - 2",
+      "treatment": "ISB830_600mg_q2w",
+      "outcome": "POEM",
+      "n": 52,
+      "mean": -7,
+      "std.err": 1.02203511154498
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 29,
+      "mean": -5.76,
+      "std.err": 1.05474952084565
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Bermekimab_800mg_400mg_q2w",
+      "outcome": "POEM",
+      "n": 29,
+      "mean": -6,
+      "std.err": 1.02912356417722
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Bermekimab_800mg_400mg_qw",
+      "outcome": "POEM",
+      "n": 29,
+      "mean": -8.07,
+      "std.err": 1.04323640987868
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 38,
+      "mean": -5.4,
+      "std.err": 1.28154922693302
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose1_q4w",
+      "outcome": "POEM",
+      "n": 15,
+      "mean": -2.5,
+      "std.err": 1.23935467078637
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose2_q4w",
+      "outcome": "POEM",
+      "n": 12,
+      "mean": -3.7,
+      "std.err": 2.51147367097487
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose3_q4w",
+      "outcome": "POEM",
+      "n": 40,
+      "mean": -6.3,
+      "std.err": 1.09098579275809
+    },
+    {
+      "study": "NCT04587453 (ECZTRA 8)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 49,
+      "mean": -11.2,
+      "std.err": 0.83
+    },
+    {
+      "study": "NCT04587453 (ECZTRA 8)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "POEM",
+      "n": 53,
+      "mean": -14.4,
+      "std.err": 0.82
+    },
+    {
+      "study": "Reich 2022 NCT04345367 (JADE DARE)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "POEM",
+      "n": 365,
+      "mean": -12.8,
+      "std.err": 0.306128074154793
+    },
+    {
+      "study": "Reich 2022 NCT04345367 (JADE DARE)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "POEM",
+      "n": 362,
+      "mean": -14.2,
+      "std.err": 0.306128074154793
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 109,
+      "mean": -5.6,
+      "std.err": 0.8
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "POEM",
+      "n": 109,
+      "mean": -8.5,
+      "std.err": 0.7
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "POEM",
+      "n": 111,
+      "mean": -10.8,
+      "std.err": 0.7
+    },
+    {
+      "study": "Schram Holland 2011",
+      "treatment": "Azathioprine_15_25_OD",
+      "outcome": "POEM",
+      "n": 22,
+      "mean": -7.9,
+      "std.err": 1.6416455159382
+    },
+    {
+      "study": "Schram Holland 2011",
+      "treatment": "Methotrexate_10_225mg_q1w",
+      "outcome": "POEM",
+      "n": 20,
+      "mean": -6.9,
+      "std.err": 1.27455874717488
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 71,
+      "mean": -3.9,
+      "std.err": 0.72
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "POEM",
+      "n": 205,
+      "mean": -11.3,
+      "std.err": 0.47
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 46,
+      "mean": -4,
+      "std.err": 1.45410835223526
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_1mg_OD",
+      "outcome": "POEM",
+      "n": 47,
+      "mean": -8.2,
+      "std.err": 1.45410835223526
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_2mg_OD",
+      "outcome": "POEM",
+      "n": 47,
+      "mean": -8.4,
+      "std.err": 1.4030870065428
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 65,
+      "mean": -3.45,
+      "std.err": 0.773
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "POEM",
+      "n": 184,
+      "mean": -9.55,
+      "std.err": 0.525
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 103,
+      "mean": -7.8,
+      "std.err": 0.66
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "POEM",
+      "n": 226,
+      "mean": -11.8,
+      "std.err": 0.46
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 78,
+      "mean": -3.6,
+      "std.err": 0.867362876771912
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "POEM",
+      "n": 156,
+      "mean": -8.7,
+      "std.err": 0.612256148309585
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "POEM",
+      "n": 154,
+      "mean": -11,
+      "std.err": 0.586745475463352
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 72,
+      "mean": -2.68,
+      "std.err": 0.76
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "POEM",
+      "n": 53,
+      "mean": -5.32,
+      "std.err": 0.93
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "POEM",
+      "n": 52,
+      "mean": -6.26,
+      "std.err": 0.91
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "POEM",
+      "n": 70,
+      "mean": -7.84,
+      "std.err": 0.8
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 52,
+      "mean": -1.48,
+      "std.err": 0.84
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "POEM",
+      "n": 34,
+      "mean": -3.85,
+      "std.err": 1.04
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "POEM",
+      "n": 40,
+      "mean": -7.06,
+      "std.err": 0.96
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "POEM",
+      "n": 48,
+      "mean": -7.56,
+      "std.err": 0.88
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 147,
+      "mean": -2.67,
+      "std.err": 1.07470919483676
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "POEM",
+      "n": 147,
+      "mean": -4.57,
+      "std.err": 1.1087025440197
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "POEM",
+      "n": 146,
+      "mean": -7.44,
+      "std.err": 1.04016972642068
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 40,
+      "mean": -6.2,
+      "std.err": 1.04
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "POEM",
+      "n": 101,
+      "mean": -10.2,
+      "std.err": 0.7
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 224,
+      "mean": -5.1,
+      "std.err": 0.7
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "POEM",
+      "n": 223,
+      "mean": -11,
+      "std.err": 0.5
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "POEM",
+      "n": 224,
+      "mean": -11.6,
+      "std.err": 0.5
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 236,
+      "mean": -3.3,
+      "std.err": 0.5
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "POEM",
+      "n": 239,
+      "mean": -11.3,
+      "std.err": 0.5
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "POEM",
+      "n": 233,
+      "mean": -10.2,
+      "std.err": 0.5
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 77,
+      "mean": -3.7,
+      "std.err": 0.918367347
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "POEM",
+      "n": 153,
+      "mean": -6.8,
+      "std.err": 0.612244898
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "POEM",
+      "n": 153,
+      "mean": -10.6,
+      "std.err": 0.612244898
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 61,
+      "mean": -1.1,
+      "std.err": 0.9
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_100mg_q4w",
+      "outcome": "POEM",
+      "n": 65,
+      "mean": -3.3,
+      "std.err": 0.9
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_200mg_q2w",
+      "outcome": "POEM",
+      "n": 61,
+      "mean": -10.4,
+      "std.err": 0.9
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "POEM",
+      "n": 63,
+      "mean": -12.1,
+      "std.err": 0.9
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "POEM",
+      "n": 64,
+      "mean": -9.8,
+      "std.err": 0.9
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q4w",
+      "outcome": "POEM",
+      "n": 65,
+      "mean": -9.9,
+      "std.err": 0.9
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 16,
+      "mean": -7.7,
+      "std.err": 1.92309971140344
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_200mg_100mg_q4w",
+      "outcome": "POEM",
+      "n": 18,
+      "mean": -10.3,
+      "std.err": 2.1168110186998
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_500mg_250mg_q4w",
+      "outcome": "POEM",
+      "n": 19,
+      "mean": -10.8,
+      "std.err": 1.99050377119911
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 197,
+      "mean": -3,
+      "std.err": 0.66
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "POEM",
+      "n": 601,
+      "mean": -7.6,
+      "std.err": 0.35
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 201,
+      "mean": -3.7,
+      "std.err": 0.66
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "POEM",
+      "n": 591,
+      "mean": -8.8,
+      "std.err": 0.33
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 83,
+      "mean": -4.04,
+      "std.err": 0.788
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "POEM",
+      "n": 82,
+      "mean": -12.89,
+      "std.err": 0.685
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Placebo",
+      "outcome": "POEM",
+      "n": 108,
+      "mean": -4.3,
+      "std.err": 0.62
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "POEM",
+      "n": 110,
+      "mean": -11.4,
+      "std.err": 0.59
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "POEM",
+      "n": 107,
+      "mean": -11.9,
+      "std.err": 0.6
+    }
+  ],
+  "qol": [
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 131,
+      "mean": -6.2,
+      "std.err": 0.459192111232189
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "DLQI",
+      "n": 238,
+      "mean": -9,
+      "std.err": 0.331638747001025
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "DLQI",
+      "n": 226,
+      "mean": -11.7,
+      "std.err": 0.331638747001025
+    },
+    {
+      "study": "Bieber Germany 2021 (JADE COMPARE)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "DLQI",
+      "n": 241,
+      "mean": -10.8,
+      "std.err": 0.331638747001025
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 55,
+      "mean": -4.95,
+      "std.err": 0.752
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "DLQI",
+      "n": 62,
+      "mean": -6.18,
+      "std.err": 0.719
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "DLQI",
+      "n": 145,
+      "mean": -6.57,
+      "std.err": 0.494
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "DLQI",
+      "n": 67,
+      "mean": -7.95,
+      "std.err": 0.705
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 315,
+      "mean": -5.3,
+      "std.err": 0.31
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "DLQI",
+      "n": 319,
+      "mean": -10.5,
+      "std.err": 0.3
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "DLQI",
+      "n": 106,
+      "mean": -9.7,
+      "std.err": 0.51
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 36,
+      "mean": -4.6,
+      "std.err": 1.415
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "DLQI",
+      "n": 43,
+      "mean": -9.8,
+      "std.err": 1.24743830532071
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_10mg_OD",
+      "outcome": "DLQI",
+      "n": 31,
+      "mean": -4.5,
+      "std.err": 1.5984871880383
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "DLQI",
+      "n": 46,
+      "mean": -9.5,
+      "std.err": 1.07337744080765
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_30mg_OD",
+      "outcome": "DLQI",
+      "n": 33,
+      "mean": -5.2,
+      "std.err": 1.27076688847659
+    },
+    {
+      "study": "Goujon France 2017",
+      "treatment": "Cyclosporine_25mg_OD",
+      "outcome": "DLQI",
+      "n": 34,
+      "mean": -8.9,
+      "std.err": 1.29546721074586
+    },
+    {
+      "study": "Goujon France 2017",
+      "treatment": "Methotrexate_15mg_q1w",
+      "outcome": "DLQI",
+      "n": 28,
+      "mean": -7.2,
+      "std.err": 1.14181872466692
+    },
+    {
+      "study": "Gutermuth Belgium 2021 (ECZTRA7)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 134,
+      "mean": -9.6,
+      "std.err": 0.4
+    },
+    {
+      "study": "Gutermuth Belgium 2021 (ECZTRA7)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "DLQI",
+      "n": 137,
+      "mean": -11.2,
+      "std.err": 0.4
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 57,
+      "mean": 0.19,
+      "std.err": 1.05869292311866
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_150mg_Q4W",
+      "outcome": "DLQI",
+      "n": 52,
+      "mean": -2.59,
+      "std.err": 1.09440786510338
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_300mg_Q2W",
+      "outcome": "DLQI",
+      "n": 52,
+      "mean": -6.28,
+      "std.err": 1.07144825954177
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_600mg_Q2W",
+      "outcome": "DLQI",
+      "n": 54,
+      "mean": -4.93,
+      "std.err": 1.0637950576879
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_600mg_Q4W",
+      "outcome": "DLQI",
+      "n": 52,
+      "mean": -4.66,
+      "std.err": 1.13777600894198
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 49,
+      "mean": -6.27,
+      "std.err": 0.82
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "DLQI",
+      "n": 37,
+      "mean": -6.89,
+      "std.err": 0.89
+    },
+    {
+      "study": "Guttman-Yassky USA 2018 Baricitinib",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "DLQI",
+      "n": 38,
+      "mean": -7.96,
+      "std.err": 0.86
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 24,
+      "mean": -5.9,
+      "std.err": 1.40845660210033
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_250mg_125mg_q4w",
+      "outcome": "DLQI",
+      "n": 59,
+      "mean": -7.9,
+      "std.err": 0.87226570357152
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "DLQI",
+      "n": 59,
+      "mean": -9.7,
+      "std.err": 0.924341267963849
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q4w",
+      "outcome": "DLQI",
+      "n": 62,
+      "mean": -9.2,
+      "std.err": 0.863600863601295
+    },
+    {
+      "study": "Kabashima Japan 2020",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 66,
+      "mean": -3.2,
+      "std.err": 0.7
+    },
+    {
+      "study": "Kabashima Japan 2020",
+      "treatment": "Nemolizumab_60mg_q4w",
+      "outcome": "DLQI",
+      "n": 135,
+      "mean": -5.7,
+      "std.err": 0.4
+    },
+    {
+      "study": "Khattri USA 2017",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 16,
+      "mean": -6.01365,
+      "std.err": 2.49747313819388
+    },
+    {
+      "study": "Khattri USA 2017",
+      "treatment": "Ustekinumab_45_90mg_3x",
+      "outcome": "DLQI",
+      "n": 16,
+      "mean": -4.4771,
+      "std.err": 2.47476925793093
+    },
+    {
+      "study": "Meggitt UK 2006",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 20,
+      "mean": -2.4,
+      "std.err": 1.05043131681337
+    },
+    {
+      "study": "Meggitt UK 2006",
+      "treatment": "Azathioprine_TPMT",
+      "outcome": "DLQI",
+      "n": 41,
+      "mean": -5.9,
+      "std.err": 1.05043131681337
+    },
+    {
+      "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 39,
+      "mean": -7.54,
+      "std.err": 1.0890315740284
+    },
+    {
+      "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "DLQI",
+      "n": 90,
+      "mean": -11.82,
+      "std.err": 0.685476387469166
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 41,
+      "mean": -5.5,
+      "std.err": 1.01200597703817
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "ASN002_40mg_OD",
+      "outcome": "DLQI",
+      "n": 49,
+      "mean": -8.1,
+      "std.err": 1.18285714285714
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "ASN002_60mg_OD",
+      "outcome": "DLQI",
+      "n": 47,
+      "mean": -6.9,
+      "std.err": 0.961250293971125
+    },
+    {
+      "study": "NCT03531957 (RADIANT)",
+      "treatment": "ASN002_80mg_OD",
+      "outcome": "DLQI",
+      "n": 43,
+      "mean": -8.5,
+      "std.err": 0.86009193667589
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 60,
+      "mean": -5.61,
+      "std.err": 0.946
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_20mg_q4w",
+      "outcome": "DLQI",
+      "n": 61,
+      "mean": -5.35,
+      "std.err": 0.966
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_300mg_150mg_q4w",
+      "outcome": "DLQI",
+      "n": 59,
+      "mean": -6.05,
+      "std.err": 0.945
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_300mg_150mg_q8w",
+      "outcome": "DLQI",
+      "n": 59,
+      "mean": -6.52,
+      "std.err": 0.945
+    },
+    {
+      "study": "NCT03533751 (Etokimab)",
+      "treatment": "Etokimab_600mg_300mg_q4w",
+      "outcome": "DLQI",
+      "n": 60,
+      "mean": -5.18,
+      "std.err": 1.036
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 42,
+      "mean": -4.7,
+      "std.err": 1.08012344973464
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "ISB830_300mg_Q2W",
+      "outcome": "DLQI",
+      "n": 51,
+      "mean": -7.3,
+      "std.err": 1.06141230369323
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "ISB830_300mg_Q4W",
+      "outcome": "DLQI",
+      "n": 44,
+      "mean": -6.7,
+      "std.err": 0.928654941299512
+    },
+    {
+      "study": "NCT03568162 - 1",
+      "treatment": "ISB830_75mg_Q4W",
+      "outcome": "DLQI",
+      "n": 39,
+      "mean": -4.1,
+      "std.err": 0.981585582825184
+    },
+    {
+      "study": "NCT03568162 - 2",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 51,
+      "mean": -5.5,
+      "std.err": 0.714142842854285
+    },
+    {
+      "study": "NCT03568162 - 2",
+      "treatment": "ISB830_600mg_q2w",
+      "outcome": "DLQI",
+      "n": 52,
+      "mean": -6.6,
+      "std.err": 0.858398553658542
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 29,
+      "mean": -6.07,
+      "std.err": 1.3279073633041
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Bermekimab_800mg_400mg_q2w",
+      "outcome": "DLQI",
+      "n": 29,
+      "mean": -3.38,
+      "std.err": 0.721612084156024
+    },
+    {
+      "study": "NCT04021862 (Bermekimab)",
+      "treatment": "Bermekimab_800mg_400mg_qw",
+      "outcome": "DLQI",
+      "n": 29,
+      "mean": -5.93,
+      "std.err": 0.950760131466506
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 38,
+      "mean": -2.9,
+      "std.err": 0.859773531993042
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose1_q4w",
+      "outcome": "DLQI",
+      "n": 15,
+      "mean": -2.1,
+      "std.err": 1.67829278335655
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose2_q4w",
+      "outcome": "DLQI",
+      "n": 12,
+      "mean": -2.4,
+      "std.err": 1.41450815951458
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose3_q4w",
+      "outcome": "DLQI",
+      "n": 40,
+      "mean": -2.7,
+      "std.err": 0.774758026741253
+    },
+    {
+      "study": "NCT04587453 (ECZTRA 8)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 53,
+      "mean": -8.8,
+      "std.err": 0.56
+    },
+    {
+      "study": "NCT04587453 (ECZTRA 8)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "DLQI",
+      "n": 53,
+      "mean": -10,
+      "std.err": 0.56
+    },
+    {
+      "study": "Reich 2022 NCT04345367 (JADE DARE)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "DLQI",
+      "n": 363,
+      "mean": -10,
+      "std.err": 0.229596055616094
+    },
+    {
+      "study": "Reich 2022 NCT04345367 (JADE DARE)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "DLQI",
+      "n": 361,
+      "mean": -10.8,
+      "std.err": 0.204085382769861
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 109,
+      "mean": -5.6,
+      "std.err": 0.6
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "DLQI",
+      "n": 109,
+      "mean": -7.5,
+      "std.err": 0.6
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "DLQI",
+      "n": 111,
+      "mean": -8.9,
+      "std.err": 0.6
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 27,
+      "mean": -0.7,
+      "std.err": 0.69
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Ustekinumab_45mg_2x",
+      "outcome": "DLQI",
+      "n": 24,
+      "mean": -1.7,
+      "std.err": 0.73
+    },
+    {
+      "study": "Saeki Japan 2017",
+      "treatment": "Ustekinumab_90mg_2x",
+      "outcome": "DLQI",
+      "n": 28,
+      "mean": -1.6,
+      "std.err": 0.68
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 121,
+      "mean": -2.9,
+      "std.err": 1.1
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "DLQI",
+      "n": 239,
+      "mean": -8.7,
+      "std.err": 1.05
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 46,
+      "mean": -4.2,
+      "std.err": 1.30104431515787
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_1mg_OD",
+      "outcome": "DLQI",
+      "n": 47,
+      "mean": -5.9,
+      "std.err": 1.30104431515787
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_2mg_OD",
+      "outcome": "DLQI",
+      "n": 47,
+      "mean": -7.6,
+      "std.err": 1.27553364231164
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 118,
+      "mean": -2.47,
+      "std.err": 1.164
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "DLQI",
+      "n": 218,
+      "mean": -6.99,
+      "std.err": 1.152
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 42,
+      "mean": -7.6,
+      "std.err": 1.15418905771645
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_20mg_10mg_q4w",
+      "outcome": "DLQI",
+      "n": 39,
+      "mean": -10.7,
+      "std.err": 1.11609323202146
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_60mg_30mg_q4w",
+      "outcome": "DLQI",
+      "n": 42,
+      "mean": -9,
+      "std.err": 1.26991657018802
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_90mg_90mg_q4w",
+      "outcome": "DLQI",
+      "n": 47,
+      "mean": -9.3,
+      "std.err": 1.21505537917746
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 126,
+      "mean": -8.8,
+      "std.err": 0.56
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "DLQI",
+      "n": 252,
+      "mean": -11.7,
+      "std.err": 0.39
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 70,
+      "mean": -3.9,
+      "std.err": 0.739809512540748
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "DLQI",
+      "n": 140,
+      "mean": -8.3,
+      "std.err": 0.510213456924654
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "DLQI",
+      "n": 139,
+      "mean": -9.8,
+      "std.err": 0.484702784078421
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 71,
+      "mean": -2.46,
+      "std.err": 0.57
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "DLQI",
+      "n": 52,
+      "mean": -4.64,
+      "std.err": 0.7
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "DLQI",
+      "n": 52,
+      "mean": -4.3,
+      "std.err": 0.68
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "DLQI",
+      "n": 70,
+      "mean": -6.76,
+      "std.err": 0.6
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 52,
+      "mean": -3.35,
+      "std.err": 0.62
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "DLQI",
+      "n": 34,
+      "mean": -5.11,
+      "std.err": 0.76
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "DLQI",
+      "n": 40,
+      "mean": -7.44,
+      "std.err": 0.71
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "DLQI",
+      "n": 48,
+      "mean": -7.56,
+      "std.err": 0.66
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 147,
+      "mean": -3.97,
+      "std.err": 0.858122675809679
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "DLQI",
+      "n": 147,
+      "mean": -5.47,
+      "std.err": 0.888510941625053
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "DLQI",
+      "n": 146,
+      "mean": -7.46,
+      "std.err": 0.82718665247941
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 51,
+      "mean": -6.5,
+      "std.err": 1.9
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "DLQI",
+      "n": 109,
+      "mean": -9.8,
+      "std.err": 1.8
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 224,
+      "mean": -5.3,
+      "std.err": 0.5
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "DLQI",
+      "n": 223,
+      "mean": -9,
+      "std.err": 0.4
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "DLQI",
+      "n": 224,
+      "mean": -9.3,
+      "std.err": 0.4
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 236,
+      "mean": -3.6,
+      "std.err": 0.5
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "DLQI",
+      "n": 239,
+      "mean": -9.5,
+      "std.err": 0.4
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "DLQI",
+      "n": 233,
+      "mean": -9.3,
+      "std.err": 0.4
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 52,
+      "mean": -4.0656,
+      "std.err": 0.83853
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_125mg_1x",
+      "outcome": "DLQI",
+      "n": 51,
+      "mean": -3.4643,
+      "std.err": 0.69993
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_125mg_q4w",
+      "outcome": "DLQI",
+      "n": 51,
+      "mean": -5.4306,
+      "std.err": 0.88452
+    },
+    {
+      "study": "Simpson USA 2018 Lebrikizumab",
+      "treatment": "Lebrikizumab_250mg_1x",
+      "outcome": "DLQI",
+      "n": 52,
+      "mean": -4.4363,
+      "std.err": 0.72921
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Placebo",
+      "outcome": "DLQI For 18 and older",
+      "n": 60,
+      "mean": -4.2,
+      "std.err": 0.867346939
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "DLQI For 18 and older",
+      "n": 121,
+      "mean": -7,
+      "std.err": 0.586734694
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "DLQI For 18 and older",
+      "n": 119,
+      "mean": -9.1,
+      "std.err": 0.586734694
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 61,
+      "mean": -1.4,
+      "std.err": 0.982062066083068
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_100mg_q4w",
+      "outcome": "DLQI",
+      "n": 65,
+      "mean": -3.8,
+      "std.err": 1.06654683621778
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_200mg_q2w",
+      "outcome": "DLQI",
+      "n": 61,
+      "mean": -7.9,
+      "std.err": 1.07303086903483
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "DLQI",
+      "n": 63,
+      "mean": -10.7,
+      "std.err": 0.959576626219762
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "DLQI",
+      "n": 64,
+      "mean": -7.9,
+      "std.err": 0.996494637466755
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q4w",
+      "outcome": "DLQI",
+      "n": 65,
+      "mean": -6.5,
+      "std.err": 1.00085386622547
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 17,
+      "mean": -3.4,
+      "std.err": 1.55
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Risankizumab_150mg_wk_0_4",
+      "outcome": "DLQI",
+      "n": 49,
+      "mean": -3.4,
+      "std.err": 0.95
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Risankizumab_300mg_wk_0_4",
+      "outcome": "DLQI",
+      "n": 41,
+      "mean": -4.4,
+      "std.err": 1.03
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 16,
+      "mean": -7.1,
+      "std.err": 1.95524934471284
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_200mg_100mg_q4w",
+      "outcome": "DLQI",
+      "n": 18,
+      "mean": -8.3,
+      "std.err": 1.77200451466694
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_500mg_250mg_q4w",
+      "outcome": "DLQI",
+      "n": 21,
+      "mean": -10.4,
+      "std.err": 1.78338896219422
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 197,
+      "mean": -5,
+      "std.err": 0.59
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "DLQI",
+      "n": 601,
+      "mean": -7.1,
+      "std.err": 0.31
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 201,
+      "mean": -4.9,
+      "std.err": 0.6
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "DLQI",
+      "n": 591,
+      "mean": -8.8,
+      "std.err": 0.3
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 39,
+      "mean": -5.4,
+      "std.err": 1.30643378353793
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_150mg_q2w",
+      "outcome": "DLQI",
+      "n": 45,
+      "mean": -5.5,
+      "std.err": 0.985810439294605
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_300mg_q2w",
+      "outcome": "DLQI",
+      "n": 46,
+      "mean": -7.2,
+      "std.err": 1.04579904961418
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_45mg_q2w",
+      "outcome": "DLQI",
+      "n": 44,
+      "mean": -6.2,
+      "std.err": 1.00927516745255
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 40,
+      "mean": -4.1,
+      "std.err": 1.2
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "CM310_300mg_150mg_q2w",
+      "outcome": "DLQI",
+      "n": 40,
+      "mean": -6.5,
+      "std.err": 1.1
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "CM310_600mg_300mg_q2w",
+      "outcome": "DLQI",
+      "n": 40,
+      "mean": -10.3,
+      "std.err": 1.1
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 83,
+      "mean": -5.06,
+      "std.err": 0.701
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "DLQI",
+      "n": 82,
+      "mean": -10.33,
+      "std.err": 0.625
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Placebo",
+      "outcome": "DLQI",
+      "n": 108,
+      "mean": -4.5,
+      "std.err": 0.49
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "DLQI",
+      "n": 110,
+      "mean": -8.8,
+      "std.err": 0.45
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "DLQI",
+      "n": 107,
+      "mean": -9.5,
+      "std.err": 0.46
+    }
+  ],
+  "itch": [
+    {
+      "study": "Beck USA 2014",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 54,
+      "mean": -0.8758,
+      "std.err": 0.3306
+    },
+    {
+      "study": "Beck USA 2014",
+      "treatment": "Dupilumab_300mg_q1w",
+      "outcome": "PPNRS",
+      "n": 55,
+      "mean": -3.3977,
+      "std.err": 0.2318
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 93,
+      "mean": -1.42,
+      "std.err": 0.274
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "PPNRS",
+      "n": 93,
+      "mean": -2.34,
+      "std.err": 0.264
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "PPNRS",
+      "n": 185,
+      "mean": -2.27,
+      "std.err": 0.184
+    },
+    {
+      "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "PPNRS",
+      "n": 92,
+      "mean": -2.84,
+      "std.err": 0.261
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Placebo",
+      "outcome": "Peak NRS",
+      "n": 315,
+      "mean": -2.1,
+      "std.err": 0.13
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "Peak NRS",
+      "n": 319,
+      "mean": -4.1,
+      "std.err": 0.13
+    },
+    {
+      "study": "Blauvelt USA 2017",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "Peak NRS",
+      "n": 106,
+      "mean": -4.1,
+      "std.err": 0.21
+    },
+    {
+      "study": "Blauvelt USA 2018",
+      "treatment": "Placebo",
+      "outcome": "Peak pruritus NRS",
+      "n": 97,
+      "mean": -2.33,
+      "std.err": 0.274
+    },
+    {
+      "study": "Blauvelt USA 2018",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "Peak pruritus NRS",
+      "n": 97,
+      "mean": -4.46,
+      "std.err": 0.256
+    },
+    {
+      "study": "Blauvelt USA 2021 (Heads Up)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "PPNRS",
+      "n": 344,
+      "mean": -3.675,
+      "std.err": 0.00808745799025788
+    },
+    {
+      "study": "Blauvelt USA 2021 (Heads Up)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "PPNRS",
+      "n": 348,
+      "mean": -4.9506,
+      "std.err": 0.0075369511199097
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Placebo",
+      "outcome": "Peak pruritus NRS",
+      "n": 35,
+      "mean": -2.6,
+      "std.err": 0.520784051763712
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "Peak pruritus NRS",
+      "n": 43,
+      "mean": -4.21,
+      "std.err": 0.538167454703762
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_10mg_OD",
+      "outcome": "Peak pruritus NRS",
+      "n": 30,
+      "mean": -2.13,
+      "std.err": 0.67753280363389
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "Peak pruritus NRS",
+      "n": 44,
+      "mean": -4.84,
+      "std.err": 0.570610219613418
+    },
+    {
+      "study": "Gooderham Canada 2019; NCT02780167; Abrocitinib (PF-04965842)",
+      "treatment": "Abrocitinib_30mg_OD",
+      "outcome": "Peak pruritus NRS",
+      "n": 31,
+      "mean": -2.68,
+      "std.err": 0.493734975271604
+    },
+    {
+      "study": "Gutermuth Belgium 2021 (ECZTRA7)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 136,
+      "mean": -3.1,
+      "std.err": 0.2
+    },
+    {
+      "study": "Gutermuth Belgium 2021 (ECZTRA7)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "PPNRS",
+      "n": 137,
+      "mean": -4,
+      "std.err": 0.2
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 57,
+      "mean": -1.31,
+      "std.err": 0.415823967393593
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_150mg_Q4W",
+      "outcome": "PPNRS",
+      "n": 52,
+      "mean": -2.04,
+      "std.err": 0.438783572955202
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_300mg_Q2W",
+      "outcome": "PPNRS",
+      "n": 52,
+      "mean": -3.6,
+      "std.err": 0.431130371101333
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_600mg_Q2W",
+      "outcome": "PPNRS",
+      "n": 54,
+      "mean": -2.81,
+      "std.err": 0.426028236532086
+    },
+    {
+      "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+      "treatment": "Rocatinlimab_600mg_Q4W",
+      "outcome": "PPNRS",
+      "n": 52,
+      "mean": -3.02,
+      "std.err": 0.446436774809072
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 123,
+      "mean": -1.9053,
+      "std.err": 0.394803172968297
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "PPNRS",
+      "n": 225,
+      "mean": -4.5216,
+      "std.err": 0.323271246307461
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 1)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "PPNRS",
+      "n": 236,
+      "mean": -5.256,
+      "std.err": 0.322174287375073
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 119,
+      "mean": -1.241,
+      "std.err": 0.199263865601924
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "PPNRS",
+      "n": 224,
+      "mean": -3.6864,
+      "std.err": 0.168982696933445
+    },
+    {
+      "study": "Guttman USA 2021 (MEASURE UP 2)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "PPNRS",
+      "n": 235,
+      "mean": -4.8545,
+      "std.err": 0.167605120599749
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Dupilumab",
+      "treatment": "Placebo",
+      "outcome": "Peak pruritus NRS",
+      "n": 27,
+      "mean": -1.2,
+      "std.err": 0.44
+    },
+    {
+      "study": "Guttman-Yassky USA 2019 Dupilumab",
+      "treatment": "Dupilumab_400mg_200mg_q1w",
+      "outcome": "Peak pruritus NRS",
+      "n": 27,
+      "mean": -3.6,
+      "std.err": 0.45
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 22,
+      "mean": 0.3182,
+      "std.err": 0.877193027373524
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_250mg_125mg_q4w",
+      "outcome": "PPNRS",
+      "n": 55,
+      "mean": -2.7284,
+      "std.err": 0.569779787764935
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "PPNRS",
+      "n": 50,
+      "mean": -4.6056,
+      "std.err": 0.597590082916375
+    },
+    {
+      "study": "Guttman-Yassky USA 2020 Lebrikizumab",
+      "treatment": "Lebrikizumab_500mg_250mg_q4w",
+      "outcome": "PPNRS",
+      "n": 56,
+      "mean": -3.5216,
+      "std.err": 0.527520239286743
+    },
+    {
+      "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 48,
+      "mean": -1.7708,
+      "std.err": 0.330186618949547
+    },
+    {
+      "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "PPNRS",
+      "n": 110,
+      "mean": -3.9375,
+      "std.err": 0.218819664231863
+    },
+    {
+      "study": "NCT03817190",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 102,
+      "mean": 0.2244,
+      "std.err": 0.49087636690721
+    },
+    {
+      "study": "NCT03817190",
+      "treatment": "DS107_2g_OD",
+      "outcome": "PPNRS",
+      "n": 99,
+      "mean": 0.0258,
+      "std.err": 0.679655345969332
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 55,
+      "mean": -1.41,
+      "std.err": 0.0480030302073828
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose1_q4w",
+      "outcome": "PPNRS",
+      "n": 19,
+      "mean": -1.06,
+      "std.err": 0.119066765878822
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose2_q4w",
+      "outcome": "PPNRS",
+      "n": 18,
+      "mean": -2.01,
+      "std.err": 0.140242844935332
+    },
+    {
+      "study": "NCT04212169 (MEDI3506)",
+      "treatment": "MEDI3506_Dose3_q4w",
+      "outcome": "PPNRS",
+      "n": 55,
+      "mean": -2.24,
+      "std.err": 0.0469243104274416
+    },
+    {
+      "study": "NCT04587453 (ECZTRA 8)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 49,
+      "mean": -4.6,
+      "std.err": 0.27
+    },
+    {
+      "study": "NCT04587453 (ECZTRA 8)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "PPNRS",
+      "n": 53,
+      "mean": -4.6,
+      "std.err": 0.26
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 109,
+      "mean": -2,
+      "std.err": 0.2
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "PPNRS",
+      "n": 109,
+      "mean": -3.2,
+      "std.err": 0.2
+    },
+    {
+      "study": "Reich Germany 2020 (BREEZE-AD7)",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "PPNRS",
+      "n": 111,
+      "mean": -3.7,
+      "std.err": 0.2
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 184,
+      "mean": -1.7821,
+      "std.err": 0.23727476814281
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Upadacitinib_15mg_OD",
+      "outcome": "PPNRS",
+      "n": 260,
+      "mean": -4.1251,
+      "std.err": 0.219162190421985
+    },
+    {
+      "study": "Reich Germany 2021 (AD Up)",
+      "treatment": "Upadacitinib_30mg_OD",
+      "outcome": "PPNRS",
+      "n": 247,
+      "mean": -4.9506,
+      "std.err": 0.23219814424641
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 141,
+      "mean": -1.55855,
+      "std.err": 0.2847
+    },
+    {
+      "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "PPNRS",
+      "n": 283,
+      "mean": -3.8376,
+      "std.err": 0.1872
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 46,
+      "mean": -1.8164,
+      "std.err": 0.655318164074026
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_1mg_OD",
+      "outcome": "PPNRS",
+      "n": 47,
+      "mean": -3.024,
+      "std.err": 0.669400055485146
+    },
+    {
+      "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+      "treatment": "Etrasimod_2mg_OD",
+      "outcome": "PPNRS",
+      "n": 47,
+      "mean": -2.7962,
+      "std.err": 0.665216305138364
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 146,
+      "mean": -1.296,
+      "std.err": 0.2952
+    },
+    {
+      "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "PPNRS",
+      "n": 281,
+      "mean": -3.2873,
+      "std.err": 0.1988
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 39,
+      "mean": -2.95392,
+      "std.err": 0.395260334852477
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_20mg_10mg_q4w",
+      "outcome": "PPNRS",
+      "n": 39,
+      "mean": -5.29268,
+      "std.err": 0.395043201075917
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_60mg_30mg_q4w",
+      "outcome": "PPNRS",
+      "n": 47,
+      "mean": -5.89374,
+      "std.err": 0.27013700484439
+    },
+    {
+      "study": "Silverberg USA 2019 Nemolizumab",
+      "treatment": "Nemolizumab_90mg_90mg_q4w",
+      "outcome": "PPNRS",
+      "n": 40,
+      "mean": -5.23614,
+      "std.err": 0.429809506331468
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 100,
+      "mean": -2.9,
+      "std.err": 0.21
+    },
+    {
+      "study": "Silverberg USA 2020 (ECZTRA3)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "PPNRS",
+      "n": 221,
+      "mean": -4.1,
+      "std.err": 0.15
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 76,
+      "mean": -1.58,
+      "std.err": 0.349496217993388
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "PPNRS",
+      "n": 156,
+      "mean": -3.26,
+      "std.err": 0.209187517339108
+    },
+    {
+      "study": "Silverberg USA 2020 (JADE MONO-2)",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "PPNRS",
+      "n": 153,
+      "mean": -3.97,
+      "std.err": 0.234698190185341
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 68,
+      "mean": -0.80668,
+      "std.err": 0.31155
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "PPNRS",
+      "n": 52,
+      "mean": -1.9093,
+      "std.err": 0.3477
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "PPNRS",
+      "n": 50,
+      "mean": -1.88352,
+      "std.err": 0.3488
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD1",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "PPNRS",
+      "n": 68,
+      "mean": -2.37575,
+      "std.err": 0.3172
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 48,
+      "mean": -1.12744,
+      "std.err": 0.3706
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "PPNRS",
+      "n": 31,
+      "mean": -2.00896,
+      "std.err": 0.42304
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "PPNRS",
+      "n": 38,
+      "mean": -3.11784,
+      "std.err": 0.4026
+    },
+    {
+      "study": "Simpson 2020 BREEZE-AD2",
+      "treatment": "Baricitinib_4mg_OD",
+      "outcome": "PPNRS",
+      "n": 47,
+      "mean": -3.09342,
+      "std.err": 0.35838
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 147,
+      "mean": -1.32,
+      "std.err": 0.282455583272538
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_1mg_OD",
+      "outcome": "PPNRS",
+      "n": 147,
+      "mean": -2.18,
+      "std.err": 0.287838981447885
+    },
+    {
+      "study": "Simpson 2021 (BREEZE-AD5)",
+      "treatment": "Baricitinib_2mg_OD",
+      "outcome": "PPNRS",
+      "n": 146,
+      "mean": -2.72,
+      "std.err": 0.277020431650829
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 63,
+      "mean": -2.414,
+      "std.err": 0.4352
+    },
+    {
+      "study": "Simpson 2023 (ADhere)",
+      "treatment": "Lebrikizumab_500mg_250mg_q2w",
+      "outcome": "PPNRS",
+      "n": 139,
+      "mean": -3.7011,
+      "std.err": 0.3285
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Placebo",
+      "outcome": "Peak NRS",
+      "n": 224,
+      "mean": -2.03,
+      "std.err": 0.21
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "Peak NRS",
+      "n": 223,
+      "mean": -3.72,
+      "std.err": 0.17
+    },
+    {
+      "study": "Simpson USA 2016 SOLO1",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "Peak NRS",
+      "n": 224,
+      "mean": -3.78,
+      "std.err": 0.16
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Placebo",
+      "outcome": "Peak NRS",
+      "n": 236,
+      "mean": -1.21,
+      "std.err": 0.22
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "Peak NRS",
+      "n": 239,
+      "mean": -3.68,
+      "std.err": 0.16
+    },
+    {
+      "study": "Simpson USA 2016 SOLO2",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "Peak NRS",
+      "n": 233,
+      "mean": -3.3,
+      "std.err": 0.16
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 74,
+      "mean": -1.4,
+      "std.err": 0.331638747001025
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_100mg_OD",
+      "outcome": "PPNRS",
+      "n": 147,
+      "mean": -2.9,
+      "std.err": 0.255106728462327
+    },
+    {
+      "study": "Simpson USA 2020 Abrocitinib/ NCT03349060",
+      "treatment": "Abrocitinib_200mg_OD",
+      "outcome": "PPNRS",
+      "n": 147,
+      "mean": -3.9,
+      "std.err": 0.229596055616094
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Placebo",
+      "outcome": "Peak weekly pruritus NRS",
+      "n": 61,
+      "mean": -0.29,
+      "std.err": 0.306377298735281
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_100mg_q4w",
+      "outcome": "Peak weekly pruritus NRS",
+      "n": 65,
+      "mean": -1.45,
+      "std.err": 0.313412483183719
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_400mg_200mg_q2w",
+      "outcome": "Peak weekly pruritus NRS",
+      "n": 61,
+      "mean": -2.77,
+      "std.err": 0.373678216967574
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "Peak weekly pruritus NRS",
+      "n": 63,
+      "mean": -3.47,
+      "std.err": 0.272449208896945
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "Peak weekly pruritus NRS",
+      "n": 64,
+      "mean": -3.1,
+      "std.err": 0.319518436479024
+    },
+    {
+      "study": "Thaci Germany 2015",
+      "treatment": "Dupilumab_600mg_300mg_q4w",
+      "outcome": "Peak weekly pruritus NRS",
+      "n": 65,
+      "mean": -2.85,
+      "std.err": 0.310142647081084
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 17,
+      "mean": -0.098,
+      "std.err": 0.511
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Risankizumab_150mg_wk_0_4",
+      "outcome": "PPNRS",
+      "n": 45,
+      "mean": -1.416,
+      "std.err": 0.3408
+    },
+    {
+      "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+      "treatment": "Risankizumab_300mg_wk_0_4",
+      "outcome": "PPNRS",
+      "n": 39,
+      "mean": -1.746,
+      "std.err": 0.3619
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 13,
+      "mean": -3.1,
+      "std.err": 0.724621917331323
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_200mg_100mg_q4w",
+      "outcome": "PPNRS",
+      "n": 13,
+      "mean": -3.8,
+      "std.err": 0.670304178942435
+    },
+    {
+      "study": "Weidinger 2023 (Amlitelimab)",
+      "treatment": "Amlitelimab_500mg_250mg_q4w",
+      "outcome": "PPNRS",
+      "n": 19,
+      "mean": -3.9,
+      "std.err": 0.575463200158657
+    },
+    {
+      "study": "Werfel Germany 2018",
+      "treatment": "Placebo",
+      "outcome": "Peak pruritus NRS",
+      "n": 33,
+      "mean": -2.66,
+      "std.err": 0.35807773830087
+    },
+    {
+      "study": "Werfel Germany 2018",
+      "treatment": "ZPL3893787_30mg_OD",
+      "outcome": "Peak pruritus NRS",
+      "n": 65,
+      "mean": -3.03,
+      "std.err": 0.27113992981201
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 197,
+      "mean": -1.7,
+      "std.err": 0.21
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA1)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "PPNRS",
+      "n": 601,
+      "mean": -2.6,
+      "std.err": 0.11
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 201,
+      "mean": -1.6,
+      "std.err": 0.21
+    },
+    {
+      "study": "Wollenberg Germany 2020 (ECZTRA2)",
+      "treatment": "Tralokinumab_600mg_300mg_q2w",
+      "outcome": "PPNRS",
+      "n": 591,
+      "mean": -2.9,
+      "std.err": 0.11
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Placebo",
+      "outcome": "Peak NRS",
+      "n": 51,
+      "mean": -1.03,
+      "std.err": 0.27
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_150mg_q2w",
+      "outcome": "Peak NRS",
+      "n": 51,
+      "mean": -1.59,
+      "std.err": 0.26
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_300mg_q2w",
+      "outcome": "Peak NRS",
+      "n": 52,
+      "mean": -2.17,
+      "std.err": 0.256
+    },
+    {
+      "study": "Wollenberg USA 2018",
+      "treatment": "Tralokinumab_45mg_q2w",
+      "outcome": "Peak NRS",
+      "n": 50,
+      "mean": -1.8,
+      "std.err": 0.266
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "Placebo",
+      "outcome": "PPNRS",
+      "n": 40,
+      "mean": -1.26882,
+      "std.err": 0.47488
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "CM310_300mg_150mg_q2w",
+      "outcome": "PPNRS",
+      "n": 40,
+      "mean": -2.4684,
+      "std.err": 0.43384
+    },
+    {
+      "study": "Zhao 2023 (CM310)",
+      "treatment": "CM310_600mg_300mg_q2w",
+      "outcome": "PPNRS",
+      "n": 40,
+      "mean": -3.51288,
+      "std.err": 0.42804
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Placebo",
+      "outcome": "Peak pruritus NRS",
+      "n": 83,
+      "mean": -1.64,
+      "std.err": 0.272
+    },
+    {
+      "study": "Zhao China 2021 (NCT03912259)",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "Peak pruritus NRS",
+      "n": 82,
+      "mean": -3.84,
+      "std.err": 0.237
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Placebo",
+      "outcome": "Peak pruritus NRS",
+      "n": 108,
+      "mean": -1.7,
+      "std.err": 0.21
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q1w",
+      "outcome": "Peak pruritus NRS",
+      "n": 110,
+      "mean": -3.3,
+      "std.err": 0.19
+    },
+    {
+      "study": "de Bruin-Weller Netherlands 2018",
+      "treatment": "Dupilumab_600mg_300mg_q2w",
+      "outcome": "Peak pruritus NRS",
+      "n": 107,
+      "mean": -3.5,
+      "std.err": 0.19
+    }
   ]
 }

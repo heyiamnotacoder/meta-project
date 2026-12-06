@@ -17,6 +17,7 @@ from meta_project.seed._drucker_2024 import (
     DATASET as DRUCKER_2024,
 )
 from meta_project.seed._drucker_2024 import (
+    DRUCKER_TRACES,
     load_drucker_2024,
     published_drucker_2024,
 )
@@ -64,7 +65,7 @@ DATASETS: Mapping[str, SeedDataset] = {
         RemoteCopy(manifest="osf-file-manifest.jsonl", under="osf/"),
     ),
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC11255974/": SeedDataset(
-        DRUCKER_2024, load_drucker_2024, published_drucker_2024, {}
+        DRUCKER_2024, load_drucker_2024, published_drucker_2024, DRUCKER_TRACES
     ),
 }
 """A Seed's published data (`seed.data` in the definition) -> the code that reads it."""

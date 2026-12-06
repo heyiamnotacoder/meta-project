@@ -19,19 +19,36 @@ outcomes:
   - treatment: placebo
     events: 0
     total: 16
+  dlqi:
+  - treatment: placebo
+    mean: -6.013650000000002
+    sd: 9.989892552775531
+    total: 16
+  - treatment: ustekinumab-45-90mg-3x
+    mean: -4.477100000000002
+    sd: 9.899077031723719
+    total: 16
 sources:
   serious-adverse-events:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 255
     - 257
-    note: 'crossover trial: counts used as the Seed extracted them (first period)'
+    note: 'crossover trial: data used as the Seed extracted them (first period)'
   withdrawals-adverse-events:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 256
     - 258
-    note: 'crossover trial: counts used as the Seed extracted them (first period)'
+    note: 'crossover trial: data used as the Seed extracted them (first period)'
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 253
+    - 254
+    note: 'Placebo: SE from baseline and follow-up, correlation 0.35; change as follow-up minus baseline;
+      Ustekinumab_45_90mg_3x: SE from baseline and follow-up, correlation 0.35; change as follow-up minus
+      baseline; crossover trial: data used as the Seed extracted them (first period)'
 rob1:
   domains:
     random_sequence_generation: low

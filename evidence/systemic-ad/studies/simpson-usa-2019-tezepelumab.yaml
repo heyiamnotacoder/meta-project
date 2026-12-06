@@ -40,6 +40,15 @@ outcomes:
   - treatment: placebo
     events: 4
     total: 55
+  easi:
+  - treatment: placebo
+    mean: -11.23
+    sd: 8.73
+    total: 50
+  - treatment: tezepelumab-280mg-q2w
+    mean: -12.16
+    sd: 9.96
+    total: 49
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -66,6 +75,11 @@ sources:
     rows:
     - 523
     - 525
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 519
+    - 521
 rob1:
   domains:
     random_sequence_generation: low

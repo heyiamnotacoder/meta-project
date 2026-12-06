@@ -65,6 +65,45 @@ outcomes:
   - treatment: risankizumab-300mg-wk-0-4
     events: 1
     total: 69
+  easi:
+  - treatment: placebo
+    mean: -8.804590000000001
+    sd: 11.928610485847587
+    total: 17
+  - treatment: risankizumab-150mg-wk-0-4
+    mean: -12.069916
+    sd: 13.284366615063496
+    total: 51
+  - treatment: risankizumab-300mg-wk-0-4
+    mean: -13.02693
+    sd: 11.952485823470655
+    total: 43
+  dlqi:
+  - treatment: placebo
+    mean: -3.4
+    sd: 6.390813719707374
+    total: 17
+  - treatment: risankizumab-150mg-wk-0-4
+    mean: -3.4
+    sd: 6.6499999999999995
+    total: 49
+  - treatment: risankizumab-300mg-wk-0-4
+    mean: -4.4
+    sd: 6.595217964555834
+    total: 41
+  pp-nrs:
+  - treatment: placebo
+    mean: -0.098
+    sd: 2.1069069746906246
+    total: 17
+  - treatment: risankizumab-150mg-wk-0-4
+    mean: -1.416
+    sd: 2.286155900195785
+    total: 45
+  - treatment: risankizumab-300mg-wk-0-4
+    mean: -1.746
+    sd: 2.26006477562038
+    total: 39
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -114,6 +153,27 @@ sources:
     - 961
     - 962
     - 963
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 940
+    - 941
+    - 942
+    note: 'Placebo: SE from the percentage change; change from the percentage change; Risankizumab_150mg_wk_0_4:
+      SE from the percentage change; change from the percentage change; Risankizumab_300mg_wk_0_4: SE
+      from the percentage change; change from the percentage change'
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 949
+    - 950
+    - 951
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 955
+    - 956
+    - 957
 rob1:
   domains:
     random_sequence_generation: low

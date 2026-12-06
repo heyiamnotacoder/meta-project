@@ -8,6 +8,7 @@ from pathlib import Path
 
 from meta_project import stats
 from meta_project.evidence import (
+    EffectMeasure,
     EvidenceError,
     LivingMetaAnalysisDefinition,
     Outcome,
@@ -32,10 +33,14 @@ TOLERANCE = (
 BAYESIAN_TOLERANCE = (
     "Each odds ratio's posterior median and 95% credible interval bound within 0.02 on the "
     "log scale of the values that round to the Seed's printed one, or within twice our Monte "
-    "Carlo error where that is larger. Each SUCRA within 3 percentage points of the Seed's."
+    "Carlo error where that is larger. Each mean difference's within twice our Monte Carlo "
+    "error of the values that round to the Seed's printed one. Each SUCRA within 3 "
+    "percentage points of the Seed's."
 )
 """For a Bayesian Seed (spec #1): two MCMC runs differ by Monte Carlo error alone. The
-Seed prints to one decimal, so its own rounding is allowed for on top of the 0.02."""
+Seed prints to one decimal, so its own rounding is allowed for on top. Spec #1 gives 0.02
+on the log-OR scale; for mean differences, whose scale is the instrument's, it is the
+twice-the-MCSE half alone."""
 
 _LOG_TOLERANCE = 0.02
 _SUCRA_TOLERANCE = 0.03
@@ -48,18 +53,25 @@ def matches(printed: str, ours: float) -> bool:
     return abs(ours - float(printed)) <= allowed
 
 
-def bayesian_matches(printed: str, ours: float, mcse: float) -> bool:
-    """Whether the odds ratio `ours` reproduces one a Bayesian Seed printed as `printed`:
-    on the log scale, where `mcse` is, it lies within 0.02 or twice `mcse` (whichever is
-    larger) of the interval that rounds to `printed`."""
-    if ours <= 0:
-        return False
+def bayesian_matches(printed: str, ours: float, mcse: float, measure: EffectMeasure) -> bool:
+    """Whether `ours` reproduces a number a Bayesian Seed printed as `printed`: on the
+    analysis scale, where `mcse` is, it lies within twice `mcse` of the interval that
+    rounds to `printed`, or for an odds ratio within 0.02 on the log scale if larger."""
     half = 0.5 * 10.0 ** -len(printed.partition(".")[2])
     low, high = float(printed) - half, float(printed) + half
-    allowed = max(_LOG_TOLERANCE, 2 * mcse) + 1e-9
-    # A bound printed as 0.0 is any small positive ratio: there is no lower limit.
-    above_low = low <= 0 or math.log(ours) >= math.log(low) - allowed
-    return above_low and math.log(ours) <= math.log(high) + allowed
+    match measure:
+        case "OR":
+            if ours <= 0:
+                return False
+            allowed = max(_LOG_TOLERANCE, 2 * mcse) + 1e-9
+            # A bound printed as 0.0 is any small positive ratio: there is no lower limit.
+            above_low = low <= 0 or math.log(ours) >= math.log(low) - allowed
+            return above_low and math.log(ours) <= math.log(high) + allowed
+        case "MD":
+            allowed = 2 * mcse + 1e-9
+            return low - allowed <= ours <= high + allowed
+        case _:
+            raise EvidenceError(f"no Bayesian Seed Reproduction tolerance for {measure}")
 
 
 def sucra_matches(printed: str, ours: float) -> bool:
@@ -148,11 +160,10 @@ class _BayesianComparison(_Comparison):
 
     def __init__(self, outcome: Outcome, fit: stats.NetworkFit | None) -> None:
         super().__init__(outcome, fit)
-        if outcome.effect_measure != "OR":
-            # Spec #1 sets the Bayesian tolerance on the log-OR scale only.
+        if outcome.effect_measure not in ("OR", "MD"):
             raise EvidenceError(
                 f"{outcome.id}: no Bayesian Seed Reproduction tolerance for "
-                f"{outcome.effect_measure} yet (#10, continuous Outcomes)"
+                f"{outcome.effect_measure}"
             )
         self._mcse: dict[str, tuple[float, float, float]] = {}
         if fit is not None:
@@ -168,4 +179,7 @@ class _BayesianComparison(_Comparison):
         if errors is None:
             raise EvidenceError(f"no Monte Carlo error for {published.treatment}")
         printed = (published.estimate, published.lower, published.upper)
-        return all(bayesian_matches(p, v, e) for p, v, e in zip(printed, ours, errors, strict=True))
+        return all(
+            bayesian_matches(p, v, e, self._measure)
+            for p, v, e in zip(printed, ours, errors, strict=True)
+        )

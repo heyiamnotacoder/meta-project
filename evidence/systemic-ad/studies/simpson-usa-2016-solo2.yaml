@@ -65,6 +65,58 @@ outcomes:
   - treatment: placebo
     events: 5
     total: 234
+  easi:
+  - treatment: dupilumab-600mg-300mg-q1w
+    mean: -22.042899999999996
+    sd: 12.329050804907894
+    total: 239
+  - treatment: dupilumab-600mg-300mg-q2w
+    mean: -21.337799999999998
+    sd: 12.13514833036663
+    total: 233
+  - treatment: placebo
+    mean: -10.3824
+    sd: 15.485189827703113
+    total: 236
+  poem:
+  - treatment: dupilumab-600mg-300mg-q1w
+    mean: -11.3
+    sd: 7.729812416870153
+    total: 239
+  - treatment: dupilumab-600mg-300mg-q2w
+    mean: -10.2
+    sd: 7.632168761236874
+    total: 233
+  - treatment: placebo
+    mean: -3.3
+    sd: 7.681145747868608
+    total: 236
+  dlqi:
+  - treatment: dupilumab-600mg-300mg-q1w
+    mean: -9.5
+    sd: 6.183849933496123
+    total: 239
+  - treatment: dupilumab-600mg-300mg-q2w
+    mean: -9.3
+    sd: 6.105735008989499
+    total: 233
+  - treatment: placebo
+    mean: -3.6
+    sd: 7.681145747868608
+    total: 236
+  pp-nrs:
+  - treatment: dupilumab-600mg-300mg-q1w
+    mean: -3.68
+    sd: 2.473539973398449
+    total: 239
+  - treatment: dupilumab-600mg-300mg-q2w
+    mean: -3.3
+    sd: 2.4422940035957996
+    total: 233
+  - treatment: placebo
+    mean: -1.21
+    sd: 3.3797041290621874
+    total: 236
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -102,6 +154,33 @@ sources:
     - 484
     - 485
     - 486
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 470
+    - 474
+    - 478
+    note: 'Dupilumab_600mg_300mg_q1w: SE from the percentage change; change from the percentage change;
+      Dupilumab_600mg_300mg_q2w: SE from the percentage change; change from the percentage change; Placebo:
+      SE from the percentage change; change from the percentage change'
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 472
+    - 476
+    - 480
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 469
+    - 473
+    - 477
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 471
+    - 475
+    - 479
 rob1:
   domains:
     random_sequence_generation: low

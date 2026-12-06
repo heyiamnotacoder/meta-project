@@ -47,6 +47,42 @@ outcomes:
   - treatment: placebo
     events: 1
     total: 126
+  easi:
+  - treatment: placebo
+    mean: -15.6
+    sd: 9.976612651596733
+    total: 108
+  - treatment: tralokinumab-600mg-300mg-q2w
+    mean: -21.0
+    sd: 10.138939786782444
+    total: 229
+  poem:
+  - treatment: placebo
+    mean: -7.8
+    sd: 6.698268432960865
+    total: 103
+  - treatment: tralokinumab-600mg-300mg-q2w
+    mean: -11.8
+    sd: 6.915316334051538
+    total: 226
+  dlqi:
+  - treatment: placebo
+    mean: -8.8
+    sd: 6.285984409780222
+    total: 126
+  - treatment: tralokinumab-600mg-300mg-q2w
+    mean: -11.7
+    sd: 6.191058067891142
+    total: 252
+  pp-nrs:
+  - treatment: placebo
+    mean: -2.9
+    sd: 2.1
+    total: 100
+  - treatment: tralokinumab-600mg-300mg-q2w
+    mean: -4.1
+    sd: 2.229910312097776
+    total: 221
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -78,6 +114,26 @@ sources:
     rows:
     - 400
     - 402
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 392
+    - 396
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 393
+    - 397
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 391
+    - 395
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 394
+    - 398
 rob1:
   domains:
     random_sequence_generation: low

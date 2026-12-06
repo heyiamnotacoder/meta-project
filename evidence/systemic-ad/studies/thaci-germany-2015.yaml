@@ -119,6 +119,106 @@ outcomes:
   - treatment: placebo
     events: 3
     total: 61
+  easi:
+  - treatment: dupilumab-400mg-100mg-q4w
+    mean: -14.800000000000004
+    sd: 16.484993175612782
+    total: 65
+  - treatment: dupilumab-400mg-200mg-q2w
+    mean: -22.0
+    sd: 16.10807251039056
+    total: 61
+  - treatment: dupilumab-600mg-300mg-q1w
+    mean: -22.900000000000002
+    sd: 11.570998228329309
+    total: 63
+  - treatment: dupilumab-600mg-300mg-q2w
+    mean: -23.099999999999998
+    sd: 15.675618010145564
+    total: 64
+  - treatment: dupilumab-600mg-300mg-q4w
+    mean: -19.599999999999998
+    sd: 12.94333805476779
+    total: 65
+  - treatment: placebo
+    mean: -7.299999999999997
+    sd: 18.669547396763534
+    total: 61
+  poem:
+  - treatment: dupilumab-400mg-100mg-q4w
+    mean: -3.3
+    sd: 7.256031973468694
+    total: 65
+  - treatment: dupilumab-400mg-200mg-q2w
+    mean: -10.4
+    sd: 7.029224708315989
+    total: 61
+  - treatment: dupilumab-600mg-300mg-q1w
+    mean: -12.1
+    sd: 7.143528539874395
+    total: 63
+  - treatment: dupilumab-600mg-300mg-q2w
+    mean: -9.8
+    sd: 7.2
+    total: 64
+  - treatment: dupilumab-600mg-300mg-q4w
+    mean: -9.9
+    sd: 7.256031973468694
+    total: 65
+  - treatment: placebo
+    mean: -1.1
+    sd: 7.029224708315989
+    total: 61
+  dlqi:
+  - treatment: dupilumab-400mg-100mg-q4w
+    mean: -3.799999999999999
+    sd: 8.598775494220094
+    total: 65
+  - treatment: dupilumab-400mg-200mg-q2w
+    mean: -7.9
+    sd: 8.380638997117105
+    total: 61
+  - treatment: dupilumab-600mg-300mg-q1w
+    mean: -10.7
+    sd: 7.616403350663619
+    total: 63
+  - treatment: dupilumab-600mg-300mg-q2w
+    mean: -7.9
+    sd: 7.971957099734042
+    total: 64
+  - treatment: dupilumab-600mg-300mg-q4w
+    mean: -6.500000000000001
+    sd: 8.06914183789082
+    total: 65
+  - treatment: placebo
+    mean: -1.4000000000000004
+    sd: 7.670149933345502
+    total: 61
+  pp-nrs:
+  - treatment: dupilumab-400mg-100mg-q4w
+    mean: -1.4500000000000002
+    sd: 2.5268122209614234
+    total: 65
+  - treatment: dupilumab-400mg-200mg-q2w
+    mean: -2.7700000000000005
+    sd: 2.9185201729643735
+    total: 61
+  - treatment: dupilumab-600mg-300mg-q1w
+    mean: -3.47
+    sd: 2.162498554912812
+    total: 63
+  - treatment: dupilumab-600mg-300mg-q2w
+    mean: -3.1
+    sd: 2.5561474918321907
+    total: 64
+  - treatment: dupilumab-600mg-300mg-q4w
+    mean: -2.8499999999999996
+    sd: 2.500449959507288
+    total: 65
+  - treatment: placebo
+    mean: -0.29000000000000004
+    sd: 2.3928831981523877
+    total: 61
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -174,6 +274,63 @@ sources:
     - 604
     - 605
     - 606
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 572
+    - 578
+    - 584
+    - 588
+    - 592
+    - 598
+    note: 'Dupilumab_400mg_100mg_q4w: SE from baseline and follow-up, correlation 0.35; change as follow-up
+      minus baseline; Dupilumab_400mg_200mg_q2w: SE from baseline and follow-up, correlation 0.35; change
+      as follow-up minus baseline; Dupilumab_600mg_300mg_q1w: SE from baseline and follow-up, correlation
+      0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q2w: SE from baseline and follow-up,
+      correlation 0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q4w: SE from baseline
+      and follow-up, correlation 0.35; change as follow-up minus baseline; Placebo: SE from baseline and
+      follow-up, correlation 0.35; change as follow-up minus baseline'
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 574
+    - 580
+    - 586
+    - 590
+    - 594
+    - 600
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 571
+    - 577
+    - 583
+    - 587
+    - 591
+    - 597
+    note: 'Dupilumab_400mg_100mg_q4w: SE from baseline and follow-up, correlation 0.35; change as follow-up
+      minus baseline; Dupilumab_400mg_200mg_q2w: SE from baseline and follow-up, correlation 0.35; change
+      as follow-up minus baseline; Dupilumab_600mg_300mg_q1w: SE from baseline and follow-up, correlation
+      0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q2w: SE from baseline and follow-up,
+      correlation 0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q4w: SE from baseline
+      and follow-up, correlation 0.35; change as follow-up minus baseline; Placebo: SE from baseline and
+      follow-up, correlation 0.35; change as follow-up minus baseline'
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 573
+    - 579
+    - 585
+    - 589
+    - 593
+    - 599
+    note: 'Dupilumab_400mg_100mg_q4w: SE from baseline and follow-up, correlation 0.35; change as follow-up
+      minus baseline; Dupilumab_400mg_200mg_q2w: SE from baseline and follow-up, correlation 0.35; change
+      as follow-up minus baseline; Dupilumab_600mg_300mg_q1w: SE from baseline and follow-up, correlation
+      0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q2w: SE from baseline and follow-up,
+      correlation 0.35; change as follow-up minus baseline; Dupilumab_600mg_300mg_q4w: SE from baseline
+      and follow-up, correlation 0.35; change as follow-up minus baseline; Placebo: SE from baseline and
+      follow-up, correlation 0.35; change as follow-up minus baseline'
 rob1:
   domains:
     random_sequence_generation: low

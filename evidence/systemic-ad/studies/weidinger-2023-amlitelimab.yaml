@@ -65,6 +65,58 @@ outcomes:
   - treatment: placebo
     events: 3
     total: 29
+  easi:
+  - treatment: amlitelimab-200mg-100mg-q4w
+    mean: -25.9
+    sd: 14.537468830577076
+    total: 20
+  - treatment: amlitelimab-500mg-250mg-q4w
+    mean: -21.5
+    sd: 11.783462988442745
+    total: 22
+  - treatment: placebo
+    mean: -18.499999999999996
+    sd: 17.306646122227146
+    total: 16
+  poem:
+  - treatment: amlitelimab-200mg-100mg-q4w
+    mean: -10.3
+    sd: 8.980868554878198
+    total: 18
+  - treatment: amlitelimab-500mg-250mg-q4w
+    mean: -10.8
+    sd: 8.676404785393544
+    total: 19
+  - treatment: placebo
+    mean: -7.699999999999999
+    sd: 7.692398845613766
+    total: 16
+  dlqi:
+  - treatment: amlitelimab-200mg-100mg-q4w
+    mean: -8.3
+    sd: 7.517978451685001
+    total: 18
+  - treatment: amlitelimab-500mg-250mg-q4w
+    mean: -10.4
+    sd: 8.17251491280377
+    total: 21
+  - treatment: placebo
+    mean: -7.099999999999998
+    sd: 7.82099737885137
+    total: 16
+  pp-nrs:
+  - treatment: amlitelimab-200mg-100mg-q4w
+    mean: -3.8000000000000003
+    sd: 2.4168160873347393
+    total: 13
+  - treatment: amlitelimab-500mg-250mg-q4w
+    mean: -3.9000000000000004
+    sd: 2.508385935218104
+    total: 19
+  - treatment: placebo
+    mean: -3.1000000000000005
+    sd: 2.6126614782631146
+    total: 13
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -113,6 +165,46 @@ sources:
     - 2231
     - 2232
     - 2233
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2234
+    - 2235
+    - 2236
+    note: 'Amlitelimab_200mg_100mg_q4w: SE from baseline and follow-up, correlation 0.35; change as follow-up
+      minus baseline; Amlitelimab_500mg_250mg_q4w: SE from baseline and follow-up, correlation 0.35; change
+      as follow-up minus baseline; Placebo: SE from baseline and follow-up, correlation 0.35; change as
+      follow-up minus baseline'
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2237
+    - 2238
+    - 2239
+    note: 'Amlitelimab_200mg_100mg_q4w: SE from baseline and follow-up, correlation 0.35; change as follow-up
+      minus baseline; Amlitelimab_500mg_250mg_q4w: SE from baseline and follow-up, correlation 0.35; change
+      as follow-up minus baseline; Placebo: SE from baseline and follow-up, correlation 0.35; change as
+      follow-up minus baseline'
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2240
+    - 2241
+    - 2242
+    note: 'Amlitelimab_200mg_100mg_q4w: SE from baseline and follow-up, correlation 0.35; change as follow-up
+      minus baseline; Amlitelimab_500mg_250mg_q4w: SE from baseline and follow-up, correlation 0.35; change
+      as follow-up minus baseline; Placebo: SE from baseline and follow-up, correlation 0.35; change as
+      follow-up minus baseline'
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2243
+    - 2244
+    - 2245
+    note: 'Amlitelimab_200mg_100mg_q4w: SE from baseline and follow-up, correlation 0.35; change as follow-up
+      minus baseline; Amlitelimab_500mg_250mg_q4w: SE from baseline and follow-up, correlation 0.35; change
+      as follow-up minus baseline; Placebo: SE from baseline and follow-up, correlation 0.35; change as
+      follow-up minus baseline'
 rob1:
   domains:
     random_sequence_generation: low

@@ -65,6 +65,58 @@ outcomes:
   - treatment: placebo
     events: 7
     total: 77
+  easi:
+  - treatment: abrocitinib-100mg-od
+    mean: -16.6
+    sd: 11.789026833456365
+    total: 156
+  - treatment: abrocitinib-200mg-od
+    mean: -22.3
+    sd: 11.713212369687092
+    total: 154
+  - treatment: placebo
+    mean: -8.2
+    sd: 12.087961142315693
+    total: 77
+  poem:
+  - treatment: abrocitinib-100mg-od
+    mean: -6.8
+    sd: 7.573051149598532
+    total: 153
+  - treatment: abrocitinib-200mg-od
+    mean: -10.6
+    sd: 7.573051149598532
+    total: 153
+  - treatment: placebo
+    mean: -3.7
+    sd: 8.058640764468784
+    total: 77
+  dlqi:
+  - treatment: abrocitinib-100mg-od
+    mean: -7.0
+    sd: 6.454081634
+    total: 121
+  - treatment: abrocitinib-200mg-od
+    mean: -9.1
+    sd: 6.400519864514878
+    total: 119
+  - treatment: placebo
+    mean: -4.2
+    sd: 6.718440500261961
+    total: 60
+  pp-nrs:
+  - treatment: abrocitinib-100mg-od
+    mean: -2.9
+    sd: 3.0930047053459946
+    total: 147
+  - treatment: abrocitinib-200mg-od
+    mean: -3.9
+    sd: 2.783704234811395
+    total: 147
+  - treatment: placebo
+    mean: -1.4
+    sd: 2.852864372857276
+    total: 74
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -102,6 +154,30 @@ sources:
     - 532
     - 539
     - 546
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 528
+    - 535
+    - 542
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 529
+    - 536
+    - 543
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 527
+    - 534
+    - 541
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 530
+    - 537
+    - 544
 rob1:
   domains:
     random_sequence_generation: low

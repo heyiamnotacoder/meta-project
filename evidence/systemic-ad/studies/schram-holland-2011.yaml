@@ -26,6 +26,24 @@ outcomes:
   - treatment: methotrexate-10-225mg-q1w
     events: 1
     total: 20
+  easi:
+  - treatment: azathioprine-15-25-od
+    mean: -17.2
+    sd: 14.1
+    total: 22
+  - treatment: methotrexate-10-225mg-q1w
+    mean: -17.4
+    sd: 6.6
+    total: 20
+  poem:
+  - treatment: azathioprine-15-25-od
+    mean: -7.9
+    sd: 7.7
+    total: 22
+  - treatment: methotrexate-10-225mg-q1w
+    mean: -6.9
+    sd: 5.7
+    total: 20
 sources:
   iga-success:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -42,6 +60,16 @@ sources:
     rows:
     - 360
     - 366
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 355
+    - 361
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 356
+    - 362
 rob1:
   domains:
     random_sequence_generation: low

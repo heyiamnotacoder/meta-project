@@ -45,6 +45,19 @@ outcomes:
   - treatment: placebo
     events: 1
     total: 64
+  easi:
+  - treatment: apremilast-30mg-bid
+    mean: -6.28958
+    sd: 13.096479453045081
+    total: 58
+  - treatment: apremilast-40mg-bid
+    mean: -7.45052
+    sd: 12.775168950554042
+    total: 63
+  - treatment: placebo
+    mean: -2.6351999999999998
+    sd: 12.988333468339961
+    total: 62
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -70,6 +83,15 @@ sources:
     - 490
     - 494
     - 497
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 487
+    - 491
+    - 495
+    note: 'Apremilast_30mg_BID: SE from the percentage change; change from the percentage change; Apremilast_40mg_BID:
+      SE from the percentage change; change from the percentage change; Placebo: SE from the percentage
+      change; change from the percentage change'
 rob1:
   domains:
     random_sequence_generation: low

@@ -40,6 +40,15 @@ outcomes:
   - treatment: placebo
     events: 3
     total: 18
+  easi:
+  - treatment: spesolimab-600mg-q4w
+    mean: -10.0435
+    sd: 2.5970000000000004
+    total: 28
+  - treatment: placebo
+    mean: -3.2472000000000003
+    sd: 3.7752000000000003
+    total: 12
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -70,6 +79,13 @@ sources:
     rows:
     - 1787
     - 1788
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1777
+    - 1778
+    note: 'Spesolimab_600mg_q4w: SE from the percentage change; change from the percentage change; Placebo:
+      SE from the percentage change; change from the percentage change'
 rob1:
   domains:
     random_sequence_generation: low

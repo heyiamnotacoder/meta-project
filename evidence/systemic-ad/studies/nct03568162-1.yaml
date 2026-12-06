@@ -43,6 +43,57 @@ outcomes:
   - treatment: placebo
     events: 4
     total: 80
+  easi:
+  - treatment: isb830-300mg-q2w
+    mean: -17.518573800000002
+    sd: 11.01246588
+    total: 51
+  - treatment: isb830-300mg-q4w
+    mean: -19.198785600000004
+    sd: 11.0113668
+    total: 45
+  - treatment: isb830-75mg-q4w
+    mean: -10.827735800000001
+    sd: 11.27867594
+    total: 39
+  - treatment: placebo
+    mean: -12.916523
+    sd: 11.70661425
+    total: 42
+  poem:
+  - treatment: isb830-300mg-q2w
+    mean: -7.1
+    sd: 6.44
+    total: 51
+  - treatment: isb830-300mg-q4w
+    mean: -4.8
+    sd: 8.79
+    total: 44
+  - treatment: isb830-75mg-q4w
+    mean: -3.8
+    sd: 6.51
+    total: 39
+  - treatment: placebo
+    mean: -5.0
+    sd: 6.94
+    total: 42
+  dlqi:
+  - treatment: isb830-300mg-q2w
+    mean: -7.3
+    sd: 7.580000000000001
+    total: 51
+  - treatment: isb830-300mg-q4w
+    mean: -6.7
+    sd: 6.16
+    total: 44
+  - treatment: isb830-75mg-q4w
+    mean: -4.1
+    sd: 6.13
+    total: 39
+  - treatment: placebo
+    mean: -4.7
+    sd: 6.999999999999999
+    total: 42
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -74,6 +125,31 @@ sources:
     note: 'ISB830_300mg_Q2W events rounded as the Seed''s code does: 10.032 -> 10; ISB830_300mg_Q4W events
       rounded as the Seed''s code does: 8.034 -> 8; ISB830_75mg_Q4W events rounded as the Seed''s code
       does: 5.005 -> 5'
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1056
+    - 1057
+    - 1058
+    - 1059
+    note: 'ISB830_300mg_Q2W: SE from the percentage change; change from the percentage change; ISB830_300mg_Q4W:
+      SE from the percentage change; change from the percentage change; ISB830_75mg_Q4W: SE from the percentage
+      change; change from the percentage change; Placebo: SE from the percentage change; change from the
+      percentage change'
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1086
+    - 1087
+    - 1088
+    - 1089
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1080
+    - 1081
+    - 1082
+    - 1083
 rob1:
   domains:
     random_sequence_generation: low

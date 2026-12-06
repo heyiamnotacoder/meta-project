@@ -65,6 +65,45 @@ outcomes:
   - treatment: placebo
     events: 0
     total: 40
+  easi:
+  - treatment: cm310-600mg-300mg-q2w
+    mean: -21.49875
+    sd: 8.633018012259676
+    total: 40
+  - treatment: cm310-300mg-150mg-q2w
+    mean: -21.19935
+    sd: 10.079507059573897
+    total: 40
+  - treatment: placebo
+    mean: -13.45536
+    sd: 9.806349515288552
+    total: 40
+  dlqi:
+  - treatment: cm310-600mg-300mg-q2w
+    mean: -10.3
+    sd: 6.957010852370436
+    total: 40
+  - treatment: cm310-300mg-150mg-q2w
+    mean: -6.5
+    sd: 6.957010852370436
+    total: 40
+  - treatment: placebo
+    mean: -4.1
+    sd: 7.58946638440411
+    total: 40
+  pp-nrs:
+  - treatment: cm310-600mg-300mg-q2w
+    mean: -3.51288
+    sd: 2.707162659316946
+    total: 40
+  - treatment: cm310-300mg-150mg-q2w
+    mean: -2.4684
+    sd: 2.7438450801748995
+    total: 40
+  - treatment: placebo
+    mean: -1.26882
+    sd: 3.0034048305215197
+    total: 40
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -102,6 +141,30 @@ sources:
     - 2282
     - 2283
     - 2284
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2273
+    - 2274
+    - 2275
+    note: 'CM310_600mg_300mg_q2w: SE from the percentage change; change from the percentage change; CM310_300mg_150mg_q2w:
+      SE from the percentage change; change from the percentage change; Placebo: SE from the percentage
+      change; change from the percentage change'
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2276
+    - 2277
+    - 2278
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2270
+    - 2271
+    - 2272
+    note: 'CM310_600mg_300mg_q2w: SE from the percentage change; change from the percentage change; CM310_300mg_150mg_q2w:
+      SE from the percentage change; change from the percentage change; Placebo: SE from the percentage
+      change; change from the percentage change'
 rob1:
   domains:
     random_sequence_generation: low
