@@ -22,6 +22,9 @@ outcomes:
   - treatment: placebo
     events: 15
     total: 43
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 422: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
 sources:
   patient-symptoms-binary:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

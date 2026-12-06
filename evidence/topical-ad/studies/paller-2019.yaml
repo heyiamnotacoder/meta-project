@@ -30,6 +30,24 @@ outcomes:
   - treatment: placebo
     events: 1
     total: 82
+  clinician-signs-continuous:
+  - treatment: tapinarof-1pct
+    mean: 2.3606849315068485
+    sd: 5.502550284869458
+    total: 73
+  - treatment: placebo
+    mean: 5.272264150943395
+    sd: 5.745583856980915
+    total: 53
+  patient-symptoms-continuous:
+  - treatment: tapinarof-1pct
+    mean: 2.220987654320988
+    sd: 2.8424038200775814
+    total: 81
+  - treatment: placebo
+    mean: 3.2475609756097557
+    sd: 2.835993684888631
+    total: 82
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -79,6 +97,46 @@ sources:
     - 500
     note: 'only subgroups reported (Once daily, Twice daily); summed; left out, not Treatments of the
       network: tapinarof 0.5% (row 496), tapinarof 0.5% (row 499); arms on one Treatment combined'
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 467
+    - 468
+    - 469
+    - 470
+    - 471
+    - 472
+    - 473
+    - 474
+    - 475
+    - 476
+    - 477
+    - 478
+    note: 'only subgroups reported; their arms are combined; row 467: mean change turned into end-of-treatment
+      scores (correlation 0.5); row 470: mean change turned into end-of-treatment scores (correlation
+      0.5); left out, not Treatments of the network: tapinarof 0.5% (row 468), tapinarof 0.5% (row 471);
+      arms on one Treatment combined (means and SDs by the Cochrane Handbook formula)'
+  patient-symptoms-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_cont.xlsx
+    rows:
+    - 446
+    - 447
+    - 448
+    - 449
+    - 450
+    - 451
+    - 452
+    - 453
+    - 454
+    - 455
+    - 456
+    - 457
+    note: 'only subgroups reported; their arms are combined; row 446: mean change turned into end-of-treatment
+      scores (correlation 0.5); row 449: mean change turned into end-of-treatment scores (correlation
+      0.5); left out, not Treatments of the network: tapinarof 0.5% (row 447), tapinarof 0.5% (row 450);
+      arms on one Treatment combined (means and SDs by the Cochrane Handbook formula)'
 rob2:
   iga-success:
     overall: high
@@ -114,5 +172,23 @@ rob2:
       randomisation: some-concerns
       deviations_from_intended_interventions: low
       missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-continuous:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-continuous:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
       measurement_of_the_outcome: low
       selection_of_the_reported_result: some-concerns

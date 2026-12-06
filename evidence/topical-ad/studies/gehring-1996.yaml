@@ -1,0 +1,28 @@
+id: gehring-1996
+label: Gehring 1996
+design: parallel
+outcomes:
+  patient-symptoms-continuous:
+  - treatment: tcs-mild
+    mean: -7.52
+    sd: 2.44
+    total: 29
+  - treatment: placebo
+    mean: -7.39
+    sd: 2.33
+    total: 28
+sources:
+  patient-symptoms-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_cont.xlsx
+    rows:
+    - 119
+rob2:
+  patient-symptoms-continuous:
+    overall: high
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: high
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns

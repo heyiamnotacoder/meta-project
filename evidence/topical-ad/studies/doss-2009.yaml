@@ -27,6 +27,7 @@ not_extractable:
   clinician-signs-binary: 'Numbers could not be read: ''tacrolimus 0.1% (row 96)'' left out: a percentage
     without a denominator: ''93.3 (%)''; ''TCS potent (row 96)'' left out: a percentage without a denominator:
     ''87.8 (%)''.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 110: not a number: ''Not stated''.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

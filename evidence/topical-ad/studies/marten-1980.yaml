@@ -1,0 +1,7 @@
+id: marten-1980
+label: Marten 1980
+design: parallel
+outcomes: {}
+not_extractable:
+  patient-symptoms-continuous: 'Numbers could not be read: only subgroups reported; their arms are combined;
+    row 48: not a number: None; row 49: not a number: None.'

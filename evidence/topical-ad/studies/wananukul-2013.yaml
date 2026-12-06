@@ -1,0 +1,6 @@
+id: wananukul-2013
+label: Wananukul 2013
+design: within-participant
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 533: statistic ''not reported'' not usable.'

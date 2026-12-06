@@ -9,6 +9,24 @@ outcomes:
   - treatment: placebo
     events: 1
     total: 11
+  clinician-signs-continuous:
+  - treatment: pimecrolimus-1pct
+    mean: 3.6758823529411764
+    sd: 2.317805411404005
+    total: 23
+  - treatment: placebo
+    mean: 7.35235294117647
+    sd: 2.89743832399496
+    total: 23
+  patient-symptoms-continuous:
+  - treatment: pimecrolimus-1pct
+    mean: 0.7664705882352942
+    sd: 0.6962839996722914
+    total: 23
+  - treatment: placebo
+    mean: 1.7029411764705882
+    sd: 0.9346901266187495
+    total: 23
 sources:
   clinician-signs-binary:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -17,8 +35,46 @@ sources:
     - 74
     note: row 74 of 2 used; rows 75 not used; events and participants divided by the design effect 1.5
       (assumed ICC 0.5)
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 96
+    - 97
+    note: only subgroups reported; their arms are combined; arms on one Treatment combined (means and
+      SDs by the Cochrane Handbook formula); participants divided by the design effect 1.5 (assumed ICC
+      0.5); means and SDs unchanged
+  patient-symptoms-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_cont.xlsx
+    rows:
+    - 88
+    - 89
+    note: only subgroups reported; their arms are combined; arms on one Treatment combined (means and
+      SDs by the Cochrane Handbook formula); participants divided by the design effect 1.5 (assumed ICC
+      0.5); means and SDs unchanged
 rob2:
   clinician-signs-binary:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-continuous:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-continuous:
     overall: high
     overall_derived: true
     domains:

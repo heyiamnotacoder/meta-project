@@ -5,3 +5,5 @@ outcomes: {}
 not_extractable:
   application-site-reactions: 'Numbers could not be read: ''TCS potent (row 25)'' left out: empty; ''placebo/vehicle
     (row 25)'' left out: empty.'
+  clinician-signs-continuous: 'Numbers could not be read: only subgroups reported; their arms are combined;
+    row 27: not a number: None; row 28: not a number: None.'

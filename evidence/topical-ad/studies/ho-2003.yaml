@@ -20,6 +20,8 @@ not_extractable:
   patient-symptoms-binary: 'Numbers could not be read: ''pimecrolimus 1% (row 116)'' left out: a percentage
     without a denominator: ''72.4 (%)''; ''placebo/vehicle (row 116)'' left out: a percentage without
     a denominator: ''33.3 (%)''.'
+  clinician-signs-continuous: 'Numbers could not be read: row 142: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

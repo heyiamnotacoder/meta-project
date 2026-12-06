@@ -9,6 +9,24 @@ outcomes:
   - treatment: tcs-very-potent
     events: 29
     total: 39
+  clinician-signs-continuous:
+  - treatment: tcs-potent
+    mean: 2.7
+    sd: 1.7
+    total: 39
+  - treatment: tcs-very-potent
+    mean: 1.3
+    sd: 1.3
+    total: 39
+  patient-symptoms-continuous:
+  - treatment: tcs-potent
+    mean: 0.3
+    sd: 0.4
+    total: 39
+  - treatment: tcs-very-potent
+    mean: 0.1
+    sd: 0.2
+    total: 39
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
@@ -16,6 +34,18 @@ sources:
     rows:
     - 119
     note: events and participants divided by the design effect 1.5 (assumed ICC 0.5)
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 135
+    note: participants divided by the design effect 1.5 (assumed ICC 0.5); means and SDs unchanged
+  patient-symptoms-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_cont.xlsx
+    rows:
+    - 123
+    note: participants divided by the design effect 1.5 (assumed ICC 0.5); means and SDs unchanged
 rob2:
   iga-success:
     overall: high
@@ -24,6 +54,26 @@ rob2:
       randomisation: some-concerns
       period_and_carryover: high
       deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-continuous:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: high
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-continuous:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      period_and_carryover: high
+      deviations_from_intended_interventions: low
       missing_outcome_data: low
       measurement_of_the_outcome: low
       selection_of_the_reported_result: some-concerns

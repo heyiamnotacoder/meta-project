@@ -23,6 +23,9 @@ outcomes:
   - treatment: tcs-mild
     events: 0
     total: 12
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 265: no SD (dispersion ''not reported''):
+    no SD, standard error or 95% CI of the mean.'
 sources:
   iga-success:
     file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by

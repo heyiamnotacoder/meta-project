@@ -9,6 +9,24 @@ outcomes:
   - treatment: placebo
     events: 3
     total: 68
+  clinician-signs-continuous:
+  - treatment: delgocitinib-0-25pct
+    mean: 5.9277999999999995
+    sd: 5.1039
+    total: 69
+  - treatment: placebo
+    mean: 11.1936
+    sd: 5.9254
+    total: 68
+  patient-symptoms-continuous:
+  - treatment: delgocitinib-0-25pct
+    mean: 1.7999999999999998
+    sd: 0.8720153254455276
+    total: 69
+  - treatment: placebo
+    mean: 2.4
+    sd: 1.0152067347825036
+    total: 68
 not_extractable:
   iga-success: 'Numbers could not be read: ''delgocitinib 0.25% (row 51)'' left out: no denominator: ''not
     stated''; ''placebo/vehicle (row 51)'' left out: no denominator: ''not stated''.'
@@ -18,8 +36,41 @@ sources:
       outcome/20230724_Clinician_signs_bin.xlsx
     rows:
     - 49
+  clinician-signs-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Clinician_signs_cont.xlsx
+    rows:
+    - 63
+    - 64
+    note: 'row 63: mean percentage change turned into end-of-treatment scores (correlation 0.5)'
+  patient-symptoms-continuous:
+    file: seed-sources/cochrane-lax-2024/osf/Data extraction files/Included studies data summarised by
+      outcome/20230724_Patient_symptoms_cont.xlsx
+    rows:
+    - 58
+    - 60
+    note: 'row 58: mean change turned into end-of-treatment scores (correlation 0.5); row 59: mean change
+      turned into end-of-treatment scores (correlation 0.5); row 59 not used: the same arms again'
 rob2:
   clinician-signs-binary:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  clinician-signs-continuous:
+    overall: high
+    overall_derived: true
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: some-concerns
+  patient-symptoms-continuous:
     overall: high
     overall_derived: true
     domains:

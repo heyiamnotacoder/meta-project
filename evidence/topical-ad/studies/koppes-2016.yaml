@@ -1,0 +1,9 @@
+id: koppes-2016
+label: Koppes 2016
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: 'Numbers could not be read: row 152: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'
+  patient-symptoms-continuous: 'Numbers could not be read: row 139: a change from baseline, with no baseline
+    to turn it into an end-of-treatment score.'

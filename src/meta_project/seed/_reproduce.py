@@ -1,23 +1,25 @@
 """Seed Reproduction: compare our fits of the loaded Seed data with the Seed's published
 pooled estimates (#9)."""
 
-import math
 from collections.abc import Mapping
 from datetime import date
 from pathlib import Path
 
 from meta_project import stats
 from meta_project.evidence import (
+    EffectMeasure,
     LivingMetaAnalysisDefinition,
     OutcomeReproduction,
     PublishedEstimate,
     ReproducedEstimate,
     SeedReproduction,
 )
+from meta_project.reporting import shown
 from meta_project.seed._load import dataset
 
 TOLERANCE = (
-    "Each estimate and 95% CI bound within 0.01 of the Seed's, on the ratio scale. Where the "
+    "Each estimate and 95% CI bound within 0.01 of the Seed's: odds ratios on the ratio "
+    "scale, standardised mean differences as they are. Where the "
     "Seed printed fewer than two decimals (35.9), within one unit of the last printed digit. "
     "The Seed did not publish I² or the between-trial variance, so they are not compared."
 )
@@ -48,7 +50,7 @@ def reproduce(
                 outcome=outcome.id,
                 source=f"seed-sources/{found.folder}/{published[outcome.id].source}",
                 estimates=tuple(
-                    _compare(estimate, fits[outcome.id])
+                    _compare(estimate, fits[outcome.id], outcome.effect_measure)
                     for estimate in published[outcome.id].estimates
                 ),
                 trace=found.traces.get(outcome.id),
@@ -58,14 +60,21 @@ def reproduce(
     )
 
 
-def _compare(published: PublishedEstimate, fit: stats.NetworkFit | None) -> ReproducedEstimate:
+def _compare(
+    published: PublishedEstimate, fit: stats.NetworkFit | None, measure: EffectMeasure
+) -> ReproducedEstimate:
+    """Ours on the scale the Seed printed (`measure`'s)."""
     ours = next(
         (e for e in fit.effects if e.treatment == published.treatment) if fit else iter(()),
         None,
     )
     if ours is None:
         return ReproducedEstimate(published, None, None, None, matches=False)
-    values = (math.exp(ours.estimate), math.exp(ours.lower), math.exp(ours.upper))
+    values = (
+        shown(measure, ours.estimate),
+        shown(measure, ours.lower),
+        shown(measure, ours.upper),
+    )
     printed = (published.estimate, published.lower, published.upper)
     return ReproducedEstimate(
         published,
