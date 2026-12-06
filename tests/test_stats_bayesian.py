@@ -145,7 +145,10 @@ def _case(name: str) -> Case:
         # SMD ones are as sparse as the Parkinson's network itself, so they get its run lengths,
         # and about sixty medians and bounds are checked per fit: at 3 MCSE one of them misses
         # by chance in about one run in seven (GitHub's machines draw differently from ours),
-        # at 3.5 in about one in thirty-five.
+        # at 3.5 in about one in thirty-five. Random effects run twice Parkinson's length: the
+        # A-E direct estimate rests on one contrast-level study, so its bounds follow the
+        # heterogeneity SD's tail, whose Monte Carlo error the MCSE understates (four of our
+        # runs and gemtc's two spread about 0.1 apart on its lower bound).
         mixed = _load(f"contrast-level-{measure.lower()}")
         base = _smoking() if measure == "OR" else _parkinson(measure)
         long_run = measure == "MD" and effects == "random"
@@ -153,7 +156,7 @@ def _case(name: str) -> Case:
             _with_contrast_studies(base, mixed),
             effects,
             mixed[effects],
-            SamplerSettings(draws=10000) if long_run else SamplerSettings(),
+            SamplerSettings(draws=20000) if long_run else SamplerSettings(),
             mcse_multiple=SEED_REPRODUCTION if measure == "OR" else 3.5,
         )
     reference = _load("parkinson")
