@@ -1,0 +1,18 @@
+{
+  "living_meta_analysis": "systemic-ad",
+  "searched_from": "2023-11-03",
+  "through": "2026-12-05",
+  "taken_on": "2026-12-06",
+  "code_version": "616529c",
+  "queries": {
+    "pubmed": "(\"Dermatitis, Atopic\"[mh] OR \"Eczema\"[mh] OR eczema*[tiab] OR \"atopic dermatitis\"[tiab] OR neurodermatitis[tiab]) AND (randomized controlled trial[pt] OR controlled clinical trial[pt] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab] OR randomly[tiab] OR trial[tiab] OR groups[tiab] OR drug therapy[sh]) NOT (animals[mh] NOT humans[mh]) NOT preprint[pt]",
+    "europepmc": "(TITLE_ABS:(\"atopic dermatitis\" OR \"atopic eczema\" OR eczema OR neurodermatitis)) AND (TITLE_ABS:(randomized OR randomised OR randomly OR placebo OR trial)) AND NOT SRC:PPR",
+    "clinicaltrials.gov": "AREA[ConditionSearch](atopic dermatitis OR eczema) AND AREA[StudyType]INTERVENTIONAL AND AREA[DesignAllocation]RANDOMIZED"
+  },
+  "records": 3795,
+  "records_by_source": {
+    "clinicaltrials.gov": 100,
+    "europepmc": 74,
+    "pubmed": 3621
+  }
+}
