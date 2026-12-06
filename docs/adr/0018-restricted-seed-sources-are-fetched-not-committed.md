@@ -23,4 +23,4 @@ OSF answers HTTP 429 to GitHub's shared runners when many files are asked for at
 
 The files remain in the git history from before this change, so they are still publicly reachable there. Removing them from the history means rewriting it (`git filter-repo`) and force-pushing every branch, which is the Maintainer's decision, not this change's.
 
-This ADR covers the source files only. The topical Seed's study files in `evidence/topical-ad/studies/` hold arm-level numbers loaded from these workbooks; where they should live is a separate decision.
+This ADR covers the source files only. The topical Seed's study files in `evidence/topical-ad/studies/` hold arm-level numbers loaded from these workbooks. The Maintainer decided on 2026-12-06 to keep them in this public repository as they are, and to leave the git history as it is. The site still shows only derived estimates and citations for the Seed's studies (`republish: derived-estimates-only`).
