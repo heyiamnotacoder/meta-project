@@ -2,7 +2,6 @@
 Seed's RoB 1), as the site shows them for one Outcome (ADR-0012). The shapes mirror
 `schema/snapshot.schema.json`."""
 
-from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Literal, TypedDict
 
@@ -16,6 +15,7 @@ from meta_project.evidence import (
     RoB2Domain,
     RoB2Judgement,
     RoB2Level,
+    RoBJudgement,
 )
 from meta_project.reporting._study_json import StudyJson
 
@@ -40,21 +40,52 @@ class CertaintyJson(TypedDict):
     domains: CertaintyDomainsJson
 
 
-class RobDomainJson(TypedDict):
-    domain: RoB2Domain | RoB1Domain
-    level: RoB2Level | RoB1Level
+class Rob2DomainJson(TypedDict):
+    domain: RoB2Domain
+    level: RoB2Level
     support: str | None
 
 
-class StudyRobJson(TypedDict):
+class Rob1DomainJson(TypedDict):
+    domain: RoB1Domain
+    level: RoB1Level
+    support: str | None
+
+
+class StudyRob2Json(TypedDict):
     study: StudyJson
-    overall: RoB2Level | RoB1Level | None
-    """None until the study has been assessed for this Outcome."""
+    tool: Literal["rob2"]
+    overall: RoB2Level
     overallDerived: bool
-    domains: list[RobDomainJson]
+    domains: list[Rob2DomainJson]
     assessedBy: Literal["seed", "pipeline"]
     pipelineVersion: str | None
-    tool: Literal["rob2", "rob1"]
+
+
+class StudyRob1Json(TypedDict):
+    """A Seed's RoB 1 for the whole study; its overall follows the Cochrane rule."""
+
+    study: StudyJson
+    tool: Literal["rob1"]
+    overall: RoB1Level
+    overallDerived: Literal[True]
+    domains: list[Rob1DomainJson]
+    assessedBy: Literal["seed"]
+    pipelineVersion: None
+
+
+class StudyRobNotAssessedJson(TypedDict):
+    study: StudyJson
+    tool: None
+    overall: None
+    overallDerived: Literal[False]
+    domains: list[None]
+    """Always empty."""
+    assessedBy: Literal["seed", "pipeline"]
+    pipelineVersion: str | None
+
+
+StudyRobJson = StudyRob2Json | StudyRob1Json | StudyRobNotAssessedJson
 
 
 def certainty_json(rated: ComparisonCertainty) -> CertaintyJson:
@@ -81,7 +112,7 @@ class StudyRob:
     """One study's risk of bias judgement for one Outcome, and who made it."""
 
     study_id: str
-    judgement: RoB2Judgement | RoB1Judgement | None
+    judgement: RoBJudgement | None
     """RoB 2 for the Outcome, or a Seed's RoB 1 for the whole study; None until the study
     has been assessed for this Outcome."""
     pipeline_version: str | None
@@ -90,40 +121,53 @@ class StudyRob:
 
 def study_rob_json(rob: StudyRob, study: StudyJson) -> StudyRobJson:
     judgement = rob.judgement
-    result: StudyRobJson = {
-        "study": study,
-        "overall": None,
-        "overallDerived": False,
-        "domains": [],
-        "assessedBy": "seed" if rob.pipeline_version is None else "pipeline",
-        "pipelineVersion": rob.pipeline_version,
-        "tool": "rob2",
-    }
+    assessed_by: Literal["seed", "pipeline"] = (
+        "seed" if rob.pipeline_version is None else "pipeline"
+    )
     match judgement:
         case None:
-            return result
+            return {
+                "study": study,
+                "tool": None,
+                "overall": None,
+                "overallDerived": False,
+                "domains": [],
+                "assessedBy": assessed_by,
+                "pipelineVersion": rob.pipeline_version,
+            }
         case RoB1Judgement():
-            # A Seed gives RoB 1's domains only; the overall follows the Cochrane rule.
-            return result | {
+            return {
+                "study": study,
+                "tool": "rob1",
                 "overall": judgement.overall,
                 "overallDerived": True,
-                "domains": _domains(judgement.domains, judgement.support, ROB1_DOMAINS),
-                "tool": "rob1",
+                "domains": [
+                    {
+                        "domain": d,
+                        "level": judgement.domains[d],
+                        "support": judgement.support.get(d),
+                    }
+                    for d in ROB1_DOMAINS
+                    if d in judgement.domains
+                ],
+                "assessedBy": "seed",
+                "pipelineVersion": None,
             }
         case RoB2Judgement():
-            return result | {
+            return {
+                "study": study,
+                "tool": "rob2",
                 "overall": judgement.overall,
                 "overallDerived": judgement.overall_derived,
-                "domains": _domains(judgement.domains, judgement.support, ROB2_DOMAINS),
+                "domains": [
+                    {
+                        "domain": d,
+                        "level": judgement.domains[d],
+                        "support": judgement.support.get(d),
+                    }
+                    for d in ROB2_DOMAINS
+                    if d in judgement.domains
+                ],
+                "assessedBy": assessed_by,
+                "pipelineVersion": rob.pipeline_version,
             }
-
-
-def _domains(
-    levels: Mapping[str, RoB2Level | RoB1Level],
-    support: Mapping[str, str],
-    order: tuple[RoB2Domain, ...] | tuple[RoB1Domain, ...],
-) -> list[RobDomainJson]:
-    """The judged domains, in the tool's order."""
-    return [
-        {"domain": d, "level": levels[d], "support": support.get(d)} for d in order if d in levels
-    ]

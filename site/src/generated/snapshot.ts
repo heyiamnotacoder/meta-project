@@ -1,12 +1,33 @@
 /* Generated from schema/snapshot.schema.json by scripts/generate-types.mjs. Do not edit. */
 
 /**
- * RoB 2 judges low, some concerns or high; RoB 1 judges low, unclear or high.
+ * One study's risk of bias judgement for this Outcome: RoB 2 for the Outcome, or, for a Seed that used the original Cochrane tool, the Seed's RoB 1 for the whole study. A Seed study keeps the Seed's own judgement; a study the pipeline included was judged by the Pipeline Version named.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "StudyRob".
+ */
+export type StudyRob = StudyRob2 | StudyRob1 | StudyRobNotAssessed;
+/**
+ * RoB 2's levels: low, some concerns, high.
  *
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
  * via the `definition` "RobLevel".
  */
-export type RobLevel = "low" | "some-concerns" | "unclear" | "high";
+export type RobLevel = "low" | "some-concerns" | "high";
+/**
+ * Why the domain was judged so, where the judge gave a reason (the pipeline always does).
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "RobSupport".
+ */
+export type RobSupport = string | null;
+/**
+ * RoB 1's levels: low, unclear, high.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "Rob1Level".
+ */
+export type Rob1Level = "low" | "unclear" | "high";
 
 /**
  * Everything the site shows, produced by `reporting`. The site reads nothing else.
@@ -260,27 +281,19 @@ export interface DomainRating {
   reason: string;
 }
 /**
- * One study's risk of bias judgement for this Outcome: RoB 2 for the Outcome, or, for a Seed that used the original Cochrane tool, the Seed's RoB 1 for the whole study. A Seed study keeps the Seed's own judgement; a study the pipeline included was judged by the Pipeline Version named.
- *
  * This interface was referenced by `SiteSnapshot`'s JSON-Schema
- * via the `definition` "StudyRob".
+ * via the `definition` "StudyRob2".
  */
-export interface StudyRob {
+export interface StudyRob2 {
   study: Study;
-  /**
-   * rob2, or rob1 for a Seed's RoB 1. A study not yet assessed is rob2, the tool the pipeline uses.
-   */
-  tool: "rob2" | "rob1";
-  /**
-   * Null until the study has been assessed for this Outcome.
-   */
-  overall: "low" | "some-concerns" | "unclear" | "high" | null;
+  tool: "rob2";
+  overall: RobLevel;
   /**
    * True when the source gave only the domains and the overall judgement was worked out from them by the source's own rule.
    */
   overallDerived: boolean;
   /**
-   * In the tool's order. RoB 2's period and carryover appears for crossover trials only.
+   * In the tool's order. Period and carryover appears for crossover trials only.
    */
   domains: {
     domain:
@@ -289,7 +302,29 @@ export interface StudyRob {
       | "deviations_from_intended_interventions"
       | "missing_outcome_data"
       | "measurement_of_the_outcome"
-      | "selection_of_the_reported_result"
+      | "selection_of_the_reported_result";
+    level: RobLevel;
+    support?: RobSupport;
+  }[];
+  assessedBy: "seed" | "pipeline";
+  pipelineVersion: string | null;
+}
+/**
+ * A Seed's RoB 1 for the whole study. The overall is always worked out from the domains, by the Cochrane rule: high if any domain is high, low if all are low, otherwise unclear.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "StudyRob1".
+ */
+export interface StudyRob1 {
+  study: Study;
+  tool: "rob1";
+  overall: Rob1Level;
+  overallDerived: true;
+  /**
+   * In the tool's order.
+   */
+  domains: {
+    domain:
       | "random_sequence_generation"
       | "allocation_concealment"
       | "blinding_of_participants_and_personnel"
@@ -297,12 +332,27 @@ export interface StudyRob {
       | "incomplete_outcome_data"
       | "selective_reporting"
       | "other_bias";
-    level: RobLevel;
-    /**
-     * Why the domain was judged so, where the judge gave a reason (the pipeline always does).
-     */
-    support?: string | null;
+    level: Rob1Level;
+    support?: RobSupport;
   }[];
+  assessedBy: "seed";
+  pipelineVersion: null;
+}
+/**
+ * A study not yet assessed for this Outcome.
+ *
+ * This interface was referenced by `SiteSnapshot`'s JSON-Schema
+ * via the `definition` "StudyRobNotAssessed".
+ */
+export interface StudyRobNotAssessed {
+  study: Study;
+  tool: null;
+  overall: null;
+  overallDerived: false;
+  /**
+   * @maxItems 0
+   */
+  domains: [];
   assessedBy: "seed" | "pipeline";
   pipelineVersion: string | null;
 }

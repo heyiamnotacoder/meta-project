@@ -35,7 +35,7 @@ const studies: StudyRob[] = [
     domains: [],
     assessedBy: "seed",
     pipelineVersion: null,
-    tool: "rob2",
+    tool: null,
   },
 ];
 
@@ -84,6 +84,23 @@ describe("RiskOfBias", () => {
       ["Low", "Unclear", "Low", "Low", "Low", "Low", "Low", "Unclear*", "Seed"],
     ]);
     expect(rows()).toHaveLength(3);
+  });
+
+  it("lists studies not yet assessed in the first table, even when it is RoB 1", () => {
+    const [, , unassessed] = studies;
+    const rob1: StudyRob = {
+      study: { id: "S5", label: "Trial S5" },
+      overall: "low",
+      overallDerived: true,
+      domains: [{ domain: "random_sequence_generation", level: "low" }],
+      assessedBy: "seed",
+      pipelineVersion: null,
+      tool: "rob1",
+    };
+    render(<RiskOfBias studies={[rob1, ...(unassessed ? [unassessed] : [])]} outcomeName="Response" />);
+
+    expect(screen.queryByRole("table", { name: /RoB 2/ })).toBeNull();
+    expect(rows(/Response: risk of bias \(RoB 1\)/).at(-1)).toEqual(["Not yet assessed", "–"]);
   });
 
   it("shows nothing before any study has a judgement", () => {

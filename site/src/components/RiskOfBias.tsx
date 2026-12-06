@@ -1,7 +1,9 @@
-import type { RobLevel, StudyRob } from "../generated/snapshot";
+import type { Rob1Level, RobLevel, StudyRob, StudyRob1, StudyRob2 } from "../generated/snapshot";
 
-type Tool = StudyRob["tool"];
-type Domain = StudyRob["domains"][number]["domain"];
+type Judged = StudyRob2 | StudyRob1;
+type Tool = Judged["tool"];
+type Domain = Judged["domains"][number]["domain"];
+type Row = StudyRob["domains"][number];
 
 const TOOLS: Record<Tool, { name: string; derivedBy: string; domains: { key: Domain; short: string; name: string }[] }> = {
   rob2: {
@@ -18,7 +20,8 @@ const TOOLS: Record<Tool, { name: string; derivedBy: string; domains: { key: Dom
   },
   rob1: {
     name: "RoB 1",
-    derivedBy: "Worked out from the domains by the Cochrane rule: high if any domain is high, low only if all are low",
+    derivedBy:
+      "Worked out from the domains by the Cochrane rule: high if any domain is high, low only if all are low, otherwise unclear. Certainty counts unclear as some concerns.",
     domains: [
       { key: "random_sequence_generation", short: "D1", name: "Random sequence generation" },
       { key: "allocation_concealment", short: "D2", name: "Allocation concealment" },
@@ -31,7 +34,7 @@ const TOOLS: Record<Tool, { name: string; derivedBy: string; domains: { key: Dom
   },
 };
 
-export const robLabel: Record<RobLevel, string> = {
+export const robLabel: Record<RobLevel | Rob1Level, string> = {
   low: "Low",
   "some-concerns": "Some concerns",
   unclear: "Unclear",
@@ -39,15 +42,21 @@ export const robLabel: Record<RobLevel, string> = {
 };
 
 /** Each study's risk of bias for one Outcome, and whether the Seed or the pipeline judged it
- * (story 8): RoB 2, and a Seed's RoB 1 (judged once per study) in a table of its own. */
+ * (story 8): RoB 2, and a Seed's RoB 1 (judged once per study) in a table of its own. Studies
+ * not yet assessed are listed in the first table. */
 export function RiskOfBias({ studies, outcomeName }: { studies: StudyRob[]; outcomeName: string }) {
-  if (!studies.some((s) => s.overall)) return null;
+  const tools = (Object.keys(TOOLS) as Tool[]).filter((tool) => studies.some((s) => s.tool === tool));
+  const notAssessed = studies.filter((s) => s.tool === null);
   return (
     <>
-      {(Object.keys(TOOLS) as Tool[]).map((tool) => {
-        const judged = studies.filter((s) => s.tool === tool);
-        return judged.length > 0 && <RobTable key={tool} tool={tool} studies={judged} outcomeName={outcomeName} />;
-      })}
+      {tools.map((tool, i) => (
+        <RobTable
+          key={tool}
+          tool={tool}
+          studies={[...studies.filter((s) => s.tool === tool), ...(i === 0 ? notAssessed : [])]}
+          outcomeName={outcomeName}
+        />
+      ))}
     </>
   );
 }
@@ -79,7 +88,7 @@ function RobTable({ tool, studies, outcomeName }: { tool: Tool; studies: StudyRo
               <th scope="row">{s.study.label}</th>
               {s.overall ? (
                 <>
-                  {shown.map((d) => level(d.key, s.domains.find((x) => x.domain === d.key)))}
+                  {shown.map((d) => level(d.key, s.domains.find((x: Row) => x.domain === d.key)))}
                   <td className={`rob-${s.overall}`}>
                     {robLabel[s.overall]}
                     {s.overallDerived && <span title={derivedBy}>*</span>}
@@ -102,9 +111,9 @@ function RobTable({ tool, studies, outcomeName }: { tool: Tool; studies: StudyRo
   );
 }
 
-const has = (s: StudyRob, key: Domain) => s.domains.some((d) => d.domain === key);
+const has = (s: StudyRob, key: Domain) => s.domains.some((d: Row) => d.domain === key);
 
-function level(key: string, judged: StudyRob["domains"][number] | undefined) {
+function level(key: string, judged: Row | undefined) {
   if (!judged) return <td key={key}>–</td>;
   return (
     <td key={key} className={`rob-${judged.level}`} title={judged.support ?? undefined}>

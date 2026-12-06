@@ -147,7 +147,11 @@ def _rate_certainty(
     return certainty.rate_certainty(
         fit,
         stats.comparison_evidence(fitted, model.effects),
-        {s.id: level for s in studies if (level := s.overall_risk_of_bias(outcome.id))},
+        {
+            s.id: judgement.overall
+            for s in studies
+            if (judgement := s.risk_of_bias(outcome.id)) is not None
+        },
     )
 
 

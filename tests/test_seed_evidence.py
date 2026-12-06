@@ -16,6 +16,7 @@ from meta_project.evidence import (
     EvidenceStore,
     IncludedStudy,
     RoB1Judgement,
+    RoB1Level,
     RoB2Judgement,
     SignOff,
 )
@@ -161,7 +162,9 @@ def test_a_seeded_living_meta_analysis_is_not_published_before_its_seed_data_is_
         (["low"] * 6, "unclear"),
     ],
 )
-def test_a_rob_1_overall_follows_the_cochrane_rule(levels: list[str], overall: str) -> None:
-    judgement = RoB1Judgement(dict(zip(ROB1_DOMAINS, levels, strict=False)))  # type: ignore[arg-type]
+def test_a_rob_1_overall_follows_the_cochrane_rule(
+    levels: list[RoB1Level], overall: RoB1Level
+) -> None:
+    judgement = RoB1Judgement(dict(zip(ROB1_DOMAINS, levels, strict=False)))
 
     assert judgement.overall == overall

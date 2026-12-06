@@ -168,7 +168,7 @@ def test_a_study_not_yet_assessed_leaves_the_comparisons_it_feeds_unrated(tmp_pa
     analysis = _snapshot(_write(tmp_path / "evidence", studies))
 
     [outcome] = analysis["outcomes"]
-    assert _rob(outcome)["S3"]["overall"] is None
+    assert (_rob(outcome)["S3"]["overall"], _rob(outcome)["S3"]["tool"]) == (None, None)
     # S3 (the alfa-beta trial) is in every comparison of this closed loop.
     assert {c["level"] for c in outcome["certainty"]} == {None}
 
@@ -191,6 +191,21 @@ def test_a_seed_study_judged_with_rob_1_shows_it_and_its_overall_feeds_certainty
     }
     assert s3["domains"][0]["domain"] == "random_sequence_generation"
     assert None not in {c["level"] for c in outcome["certainty"]}
+    reasons = {c["domains"]["withinStudyBias"]["reason"] for c in outcome["certainty"]}
+    assert any("at unclear risk" in reason for reason in reasons)
+
+
+def test_a_rob_2_judgement_for_the_outcome_wins_over_a_seeds_rob_1_for_the_study(
+    tmp_path: Path,
+) -> None:
+    studies = {**STUDIES, "S1": (STUDIES["S1"][0], SEED_ROB + SEED_ROB_1)}
+
+    [outcome] = _snapshot(_write(tmp_path / "evidence", studies))["outcomes"]
+
+    assert (_rob(outcome)["S1"]["tool"], _rob(outcome)["S1"]["overall"]) == (
+        "rob2",
+        "some-concerns",
+    )
 
 
 @pytest.mark.parametrize(
