@@ -1,0 +1,99 @@
+id: bissonnette-2023-spesolimab
+label: Bissonnette 2023 (Spesolimab)
+pmid: '36376738'
+registry_ids:
+- NCT03822832
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: spesolimab-600mg-q4w
+    events: 10
+    total: 33
+  - treatment: placebo
+    events: 1
+    total: 18
+  easi-75:
+  - treatment: spesolimab-600mg-q4w
+    events: 5
+    total: 33
+  - treatment: placebo
+    events: 1
+    total: 18
+  iga-success:
+  - treatment: spesolimab-600mg-q4w
+    events: 3
+    total: 33
+  - treatment: placebo
+    events: 0
+    total: 18
+  serious-adverse-events:
+  - treatment: spesolimab-600mg-q4w
+    events: 3
+    total: 33
+  - treatment: placebo
+    events: 1
+    total: 18
+  withdrawals-adverse-events:
+  - treatment: spesolimab-600mg-q4w
+    events: 5
+    total: 33
+  - treatment: placebo
+    events: 3
+    total: 18
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1779
+    - 1780
+    note: 'Spesolimab_600mg_q4w events rounded as the Seed''s code does: 9.999 -> 10; Placebo events rounded
+      as the Seed''s code does: 1.008 -> 1'
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1781
+    - 1782
+    note: 'Spesolimab_600mg_q4w events rounded as the Seed''s code does: 5.016 -> 5; Placebo events rounded
+      as the Seed''s code does: 1.008 -> 1'
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1783
+    - 1784
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1785
+    - 1786
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1787
+    - 1788
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: high
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Protocol: "Patients will be randomly assigned to one of the treatment
+      groups"; "An Interactive Response Technology (IRT) will be used to screen and randomise eligible
+      patients"'
+    allocation_concealment: 'Protocol: "Patients will be randomly assigned to one of the treatment groups";
+      "An Interactive Response Technology (IRT) will be used to screen and randomise eligible patients"'
+    blinding_of_participants_and_personnel: 'Protocol: "Patients, investigators and everyone involved
+      in trial conduct or analysis or with any other interest in this double-blind trial will remain blinded"'
+    blinding_of_outcome_assessment: 'Protocol: "Patients, investigators and everyone involved in trial
+      conduct or analysis or with any other interest in this double-blind trial will remain blinded"'
+    incomplete_outcome_data: Very high drop out rate in a small study; differential dropout between arms.
+    selective_reporting: Prespecific outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 83
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 191'

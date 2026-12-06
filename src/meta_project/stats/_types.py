@@ -1,7 +1,9 @@
 """Inputs and outputs of the `stats` interface (ADR-0002, ADR-0003).
 
-The input is one Outcome's arm-level network: binary (`BinaryNetwork`, odds ratios) or
-continuous (`ContinuousNetwork`, mean or standardised mean differences). The outputs are
+The input is one Outcome's network: binary (`BinaryNetwork`, odds ratios) or continuous
+(`ContinuousNetwork`, mean or standardised mean differences). Each study gives arm-level
+data (`BinaryStudy`, `ContinuousStudy`) or contrast-level data (`ContrastStudy`: effect
+estimates vs a baseline arm with standard errors, ADR-0017). The outputs are
 engine-neutral: the frequentist and Bayesian engines both fill a `NetworkFit`. Only
 `diagnostics` differs by engine. For the Bayesian engine, estimates are posterior medians
 and intervals are 95% credible intervals.
@@ -10,6 +12,7 @@ Every estimate is on the analysis scale, where no effect is 0: the log odds rati
 the difference itself for MD and SMD. Reporting turns it into the scale readers see.
 """
 
+import math
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Literal, assert_never
@@ -43,20 +46,14 @@ class BinaryStudy:
     study_id: str
     arms: tuple[BinaryArm, ...]
 
-
-@dataclass(frozen=True)
-class BinaryNetwork:
-    """Arm-level binary data for one Outcome's treatment network, analysed as odds ratios."""
-
-    reference: str
-    studies: tuple[BinaryStudy, ...]
-    better: Direction
-    """Whether a higher or a lower odds ratio is better for patients."""
-
     @property
     def treatments(self) -> tuple[str, ...]:
-        """Every Treatment in the data, reference first, then sorted by id."""
-        return _treatments(self.reference, self.studies)
+        return tuple(arm.treatment for arm in self.arms)
+
+    @property
+    def participants(self) -> tuple[tuple[str, int | None], ...]:
+        """Each Treatment's participants, for display."""
+        return tuple((arm.treatment, arm.total) for arm in self.arms)
 
 
 @dataclass(frozen=True)
@@ -75,6 +72,110 @@ class ContinuousStudy:
     study_id: str
     arms: tuple[ContinuousArm, ...]
 
+    @property
+    def treatments(self) -> tuple[str, ...]:
+        return tuple(arm.treatment for arm in self.arms)
+
+    @property
+    def participants(self) -> tuple[tuple[str, int | None], ...]:
+        """Each Treatment's participants, for display."""
+        return tuple((arm.treatment, arm.total) for arm in self.arms)
+
+
+@dataclass(frozen=True)
+class ArmContrast:
+    """One arm of a contrast-level study: its effect vs the study's baseline arm on the
+    analysis scale (log odds ratio, mean difference or SMD), with its standard error."""
+
+    treatment: str
+    estimate: float
+    standard_error: float
+    total: int | None = None
+    """Participants on the arm, where reported. For display only; no engine uses it."""
+
+    def __post_init__(self) -> None:
+        if not math.isfinite(self.estimate):
+            raise UnsupportedNetworkError(f"{self.treatment}: the estimate must be a number")
+        if not (math.isfinite(self.standard_error) and self.standard_error > 0):
+            raise UnsupportedNetworkError(
+                f"{self.treatment}: the standard error must be a number above 0, "
+                f"got {self.standard_error}"
+            )
+
+
+@dataclass(frozen=True)
+class ContrastStudy:
+    """A study that reports effect estimates instead of arm data (ADR-0017), as `gemtc`'s
+    `data.re` takes it: each other arm vs the `baseline` arm, with standard errors.
+
+    Two contrasts of one study share the baseline arm, so they are correlated: their
+    covariance is the square of `baseline_standard_error` (the baseline arm's own standard
+    error on the analysis scale), which a study with two or more contrasts must give.
+    Equivalently, the study is independent arms with effects 0 (baseline) and `estimate`,
+    and variances `baseline_standard_error`² and `standard_error`² - `baseline_standard_error`².
+    """
+
+    study_id: str
+    baseline: str
+    contrasts: tuple[ArmContrast, ...]
+    baseline_standard_error: float | None = None
+    baseline_total: int | None = None
+    """Participants on the baseline arm, where reported. For display only."""
+
+    def __post_init__(self) -> None:
+        se = self.baseline_standard_error
+        if se is None:
+            if len(self.contrasts) > 1:
+                raise UnsupportedNetworkError(
+                    f"{self.study_id}: two or more contrasts need the baseline arm's standard "
+                    "error, their covariance"
+                )
+            return
+        if not (math.isfinite(se) and se >= 0):
+            raise UnsupportedNetworkError(
+                f"{self.study_id}: the baseline arm's standard error must be a number of at "
+                f"least 0, got {se}"
+            )
+        if any(c.standard_error <= se for c in self.contrasts):
+            raise UnsupportedNetworkError(
+                f"{self.study_id}: the baseline arm's standard error ({se}) must be below every "
+                "contrast's, or an arm's own variance would be zero or negative"
+            )
+
+    @property
+    def treatments(self) -> tuple[str, ...]:
+        """The baseline first, then the contrasts' Treatments in order."""
+        return (self.baseline, *(c.treatment for c in self.contrasts))
+
+    @property
+    def participants(self) -> tuple[tuple[str, int | None], ...]:
+        """Each Treatment's participants where reported, for display."""
+        return (
+            (self.baseline, self.baseline_total),
+            *((c.treatment, c.total) for c in self.contrasts),
+        )
+
+    @property
+    def baseline_variance(self) -> float:
+        """The covariance of two of the study's contrasts; 0 when it has only one."""
+        return 0.0 if self.baseline_standard_error is None else self.baseline_standard_error**2
+
+
+@dataclass(frozen=True)
+class BinaryNetwork:
+    """Binary data for one Outcome's treatment network, analysed as odds ratios. A
+    contrast-level study gives log odds ratios."""
+
+    reference: str
+    studies: tuple[BinaryStudy | ContrastStudy, ...]
+    better: Direction
+    """Whether a higher or a lower odds ratio is better for patients."""
+
+    @property
+    def treatments(self) -> tuple[str, ...]:
+        """Every Treatment in the data, reference first, then sorted by id."""
+        return _treatments(self.reference, self.studies)
+
 
 ContinuousMeasure = Literal["MD", "SMD"]
 """Mean difference (one scale across the network) or standardised mean difference
@@ -84,10 +185,11 @@ software does, ADR-0014)."""
 
 @dataclass(frozen=True)
 class ContinuousNetwork:
-    """Arm-level continuous data for one Outcome's treatment network."""
+    """Continuous data for one Outcome's treatment network. A contrast-level study gives
+    differences on the network's measure (MD or SMD), used as they are by both styles."""
 
     reference: str
-    studies: tuple[ContinuousStudy, ...]
+    studies: tuple[ContinuousStudy | ContrastStudy, ...]
     better: Direction
     """Whether a higher or a lower difference is better for patients."""
     measure: ContinuousMeasure
@@ -98,13 +200,13 @@ class ContinuousNetwork:
         return _treatments(self.reference, self.studies)
 
 
-Study = BinaryStudy | ContinuousStudy
+Study = BinaryStudy | ContinuousStudy | ContrastStudy
 Network = BinaryNetwork | ContinuousNetwork
-"""One Outcome's arm-level network, as `fit` accepts it."""
+"""One Outcome's network, as `fit` accepts it."""
 
 
 def _treatments(reference: str, studies: tuple[Study, ...]) -> tuple[str, ...]:
-    seen = {arm.treatment for study in studies for arm in study.arms}
+    seen = {treatment for study in studies for treatment in study.treatments}
     return (reference, *sorted(seen - {reference}))
 
 

@@ -14,6 +14,7 @@ import pytest
 
 from meta_project.evidence import (
     ArmCount,
+    ContrastData,
     FrequentistAnalysis,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
@@ -78,6 +79,7 @@ def _arms(*arms: tuple[str, int, int]) -> list[dict[str, Any]]:
 
 def _counts(study: IncludedStudy) -> list[tuple[str, int, int]]:
     arms = study.outcomes["clear"]
+    assert not isinstance(arms, ContrastData)
     assert all(isinstance(a, ArmCount) for a in arms)
     return [(a.treatment, a.events, a.total) for a in arms if isinstance(a, ArmCount)]
 

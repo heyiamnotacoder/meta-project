@@ -39,7 +39,6 @@ the page lists it. One whose only other arms are on drugs outside the network is
 study adds nothing to that network, as in the Seed's own analysis.
 """
 
-import re
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -89,6 +88,7 @@ from meta_project.seed._cochrane_lax_2024._outcomes import (
     MeanSource,
     OutcomeSource,
 )
+from meta_project.seed._ids import slug
 from meta_project.seed._types import SeedLoad, SetAside
 from meta_project.seed._workbook import Row, read_rows
 
@@ -151,7 +151,7 @@ def load_cochrane_lax_2024(seed_folder: Path, definition: LivingMetaAnalysisDefi
     return SeedLoad(
         studies=tuple(
             IncludedStudy(
-                id=_study_id(label),
+                id=slug(label),
                 label=label,
                 outcomes={o: loaded.arms for o, loaded in study.outcomes.items()},
                 reported_without_data=study.without_data,
@@ -167,10 +167,6 @@ def load_cochrane_lax_2024(seed_folder: Path, definition: LivingMetaAnalysisDefi
 
 def _design(designs: Mapping[str, StudyDesign], label: str) -> StudyDesign | None:
     return designs.get(DESIGN_LABELS.get(label, label))
-
-
-def _study_id(label: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
 
 
 _DESIGNS: dict[str, StudyDesign] = {

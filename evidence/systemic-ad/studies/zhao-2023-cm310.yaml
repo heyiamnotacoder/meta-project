@@ -1,0 +1,138 @@
+id: zhao-2023-cm310
+label: Zhao 2023 (CM310)
+pmid: '37482623'
+registry_ids:
+- NCT04805411
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: cm310-600mg-300mg-q2w
+    events: 34
+    total: 40
+  - treatment: cm310-300mg-150mg-q2w
+    events: 32
+    total: 40
+  - treatment: placebo
+    events: 21
+    total: 40
+  easi-75:
+  - treatment: cm310-600mg-300mg-q2w
+    events: 28
+    total: 40
+  - treatment: cm310-300mg-150mg-q2w
+    events: 26
+    total: 40
+  - treatment: placebo
+    events: 8
+    total: 40
+  easi-90:
+  - treatment: cm310-600mg-300mg-q2w
+    events: 16
+    total: 40
+  - treatment: cm310-300mg-150mg-q2w
+    events: 19
+    total: 40
+  - treatment: placebo
+    events: 4
+    total: 40
+  iga-success:
+  - treatment: cm310-600mg-300mg-q2w
+    events: 22
+    total: 40
+  - treatment: cm310-300mg-150mg-q2w
+    events: 30
+    total: 40
+  - treatment: placebo
+    events: 12
+    total: 40
+  serious-adverse-events:
+  - treatment: cm310-600mg-300mg-q2w
+    events: 0
+    total: 40
+  - treatment: cm310-300mg-150mg-q2w
+    events: 1
+    total: 40
+  - treatment: placebo
+    events: 2
+    total: 40
+  withdrawals-adverse-events:
+  - treatment: cm310-600mg-300mg-q2w
+    events: 0
+    total: 40
+  - treatment: cm310-300mg-150mg-q2w
+    events: 1
+    total: 40
+  - treatment: placebo
+    events: 0
+    total: 40
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2267
+    - 2268
+    - 2269
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2258
+    - 2259
+    - 2260
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2264
+    - 2265
+    - 2266
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2261
+    - 2262
+    - 2263
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2279
+    - 2280
+    - 2281
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2282
+    - 2283
+    - 2284
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: '"The enrolled patients were randomly allocated to the placebo group or
+      CM310 groups. Patient and drug randomization lists were generated via SAS (version 9.4, SAS Institute
+      Inc., Cary, USA) with a permuted block size of six and then imported into Interactive Web Response
+      System. All patients and trial personnel were blinded to all randomization procedures."'
+    allocation_concealment: '"The enrolled patients were randomly allocated to the placebo group or CM310
+      groups. Patient and drug randomization lists were generated via SAS (version 9.4, SAS Institute
+      Inc., Cary, USA) with a permuted block size of six and then imported into Interactive Web Response
+      System. All patients and trial personnel were blinded to all randomization procedures."'
+    blinding_of_participants_and_personnel: '"The enrolled patients were randomly allocated to the placebo
+      group or CM310 groups. Patient and drug randomization lists were generated via SAS (version 9.4,
+      SAS Institute Inc., Cary, USA) with a permuted block size of six and then imported into Interactive
+      Web Response System. All patients and trial personnel were blinded to all randomization procedures."'
+    blinding_of_outcome_assessment: '"The enrolled patients were randomly allocated to the placebo group
+      or CM310 groups. Patient and drug randomization lists were generated via SAS (version 9.4, SAS Institute
+      Inc., Cary, USA) with a permuted block size of six and then imported into Interactive Web Response
+      System. All patients and trial personnel were blinded to all randomization procedures."'
+    incomplete_outcome_data: Low dropout
+    selective_reporting: Prescpecified outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 99
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 223'

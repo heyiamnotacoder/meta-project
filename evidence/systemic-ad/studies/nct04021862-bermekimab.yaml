@@ -1,0 +1,125 @@
+id: nct04021862-bermekimab
+label: NCT04021862 (Bermekimab)
+registry_ids:
+- NCT04021862
+design: parallel
+outcomes:
+  easi-75:
+  - treatment: placebo
+    events: 4
+    total: 29
+  - treatment: bermekimab-800mg-400mg-q2w
+    events: 7
+    total: 29
+  - treatment: bermekimab-800mg-400mg-qw
+    events: 10
+    total: 29
+  easi-90:
+  - treatment: placebo
+    events: 0
+    total: 29
+  - treatment: bermekimab-800mg-400mg-q2w
+    events: 3
+    total: 29
+  - treatment: bermekimab-800mg-400mg-qw
+    events: 3
+    total: 29
+  iga-success:
+  - treatment: placebo
+    events: 7
+    total: 29
+  - treatment: bermekimab-800mg-400mg-q2w
+    events: 10
+    total: 29
+  - treatment: bermekimab-800mg-400mg-qw
+    events: 10
+    total: 29
+  serious-adverse-events:
+  - treatment: placebo
+    events: 0
+    total: 29
+  - treatment: bermekimab-800mg-400mg-q2w
+    events: 0
+    total: 29
+  - treatment: bermekimab-800mg-400mg-qw
+    events: 1
+    total: 29
+  withdrawals-adverse-events:
+  - treatment: placebo
+    events: 2
+    total: 29
+  - treatment: bermekimab-800mg-400mg-q2w
+    events: 0
+    total: 29
+  - treatment: bermekimab-800mg-400mg-qw
+    events: 0
+    total: 29
+sources:
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2179
+    - 2180
+    - 2181
+    note: 'Placebo events rounded as the Seed''s code does: 4.002 -> 4; Bermekimab_800mg_400mg_q2w events
+      rounded as the Seed''s code does: 6.989 -> 7; Bermekimab_800mg_400mg_qw events rounded as the Seed''s
+      code does: 10.005 -> 10'
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2185
+    - 2186
+    - 2187
+    note: 'Bermekimab_800mg_400mg_q2w events rounded as the Seed''s code does: 2.987 -> 3; Bermekimab_800mg_400mg_qw
+      events rounded as the Seed''s code does: 2.987 -> 3'
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2182
+    - 2183
+    - 2184
+    note: 'Placebo events rounded as the Seed''s code does: 6.989 -> 7; Bermekimab_800mg_400mg_q2w events
+      rounded as the Seed''s code does: 10.005 -> 10; Bermekimab_800mg_400mg_qw events rounded as the
+      Seed''s code does: 10.005 -> 10'
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2194
+    - 2195
+    - 2196
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2197
+    - 2198
+    - 2199
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Protocol: "A centralized block randomization schedule with a 1:1:1 allocation
+      ratio will be utilized using an electronic randomization system."'
+    allocation_concealment: 'Protocol: "A centralized block randomization schedule with a 1:1:1 allocation
+      ratio will be utilized using an electronic randomization system."'
+    blinding_of_participants_and_personnel: 'Protocol: "In order to maintain blinding, all patients will
+      receive two injections at week 0and 16, followed by weekly injections from week 1 to 31.Additionally,
+      at least one qualified individual will be designated at each study site to perform all preparation
+      and injection of the investigational product."'
+    blinding_of_outcome_assessment: 'Protocol: "In order to maintain blinding, all patients will receive
+      two injections at week 0and 16, followed by weekly injections from week 1 to 31.Additionally, at
+      least one qualified individual will be designated at each study site to perform all preparation
+      and injection of the investigational product."'
+    incomplete_outcome_data: Low dropout
+    selective_reporting: Prescpecified outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 95
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 215'

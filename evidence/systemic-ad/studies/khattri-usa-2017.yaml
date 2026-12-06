@@ -1,0 +1,62 @@
+id: khattri-usa-2017
+label: Khattri USA 2017
+pmid: '27304428'
+registry_ids:
+- NCT01806662
+design: crossover
+outcomes:
+  serious-adverse-events:
+  - treatment: ustekinumab-45-90mg-3x
+    events: 0
+    total: 16
+  - treatment: placebo
+    events: 0
+    total: 16
+  withdrawals-adverse-events:
+  - treatment: ustekinumab-45-90mg-3x
+    events: 0
+    total: 16
+  - treatment: placebo
+    events: 0
+    total: 16
+sources:
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 255
+    - 257
+    note: 'crossover trial: counts used as the Seed extracted them (first period)'
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 256
+    - 258
+    note: 'crossover trial: counts used as the Seed extracted them (first period)'
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "Patients underwent 1:1 randomization using a computer-generated
+      subject randomization table by an unblinded pharmacist." Comment: sufficiently described in publication'
+    allocation_concealment: 'Quote: "Patients underwent 1:1 randomization using a computer-generated subject
+      randomization table by an unblinded pharmacist." Comment: sufficiently described in publication'
+    blinding_of_participants_and_personnel: 'Quote: "…patients received ustekinumab and placebo as injections…"
+      Comment: double-blind'
+    blinding_of_outcome_assessment: Double (Participant, Investigator)
+    incomplete_outcome_data: 'Quote: "Subjects that withdrew from the study before completing 4 weeks
+      (and a lesional biopsy at 4 weeks) were considered treatment failures. For subjects who dropped
+      out after this time point, the last visit was considered as our primary endpoint (last observation
+      carried forward)." Comment: handling of missing data is described'
+    selective_reporting: Pre-specified outcomes reported
+    other_bias: no reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 26
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 55'

@@ -1,0 +1,91 @@
+id: nct03747575-astegolimab
+label: NCT03747575 (astegolimab)
+registry_ids:
+- NCT03747575
+design: parallel
+outcomes:
+  easi-75:
+  - treatment: astegolimab-245mg-490mg-q4w
+    events: 9
+    total: 33
+  - treatment: placebo
+    events: 6
+    total: 32
+  iga-success:
+  - treatment: astegolimab-245mg-490mg-q4w
+    events: 5
+    total: 33
+  - treatment: placebo
+    events: 2
+    total: 32
+  serious-adverse-events:
+  - treatment: astegolimab-245mg-490mg-q4w
+    events: 1
+    total: 34
+  - treatment: placebo
+    events: 0
+    total: 31
+  withdrawals-adverse-events:
+  - treatment: astegolimab-245mg-490mg-q4w
+    events: 1
+    total: 33
+  - treatment: placebo
+    events: 0
+    total: 32
+sources:
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1960
+    - 1961
+    note: 'Astegolimab_245mg_490mg_q4w events rounded as the Seed''s code does: 9.009 -> 9; Placebo events
+      rounded as the Seed''s code does: 6.016 -> 6'
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1958
+    - 1959
+    note: 'Astegolimab_245mg_490mg_q4w events rounded as the Seed''s code does: 5.016 -> 5; Placebo events
+      rounded as the Seed''s code does: 2.016 -> 2'
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1962
+    - 1963
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1964
+    - 1965
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: unclear
+    selective_reporting: low
+    other_bias: unclear
+  support:
+    random_sequence_generation: 'Protocol: "Patients who meet all eligibility criteria will be randomized
+      to one of the two treatment groups through the web-based response system (IxRS) on the first day
+      of dosing. Patients will be randomized in a 1:1 ratio to receive 490 mg SC MSTT1041A Q4W or placebo,
+      and stratified by baseline disease severity IGA score (IGA = 3 vs. IGA = 4) and region."'
+    allocation_concealment: 'Protocol: "Patients who meet all eligibility criteria will be randomized
+      to one of the two treatment groups through the web-based response system (IxRS) on the first day
+      of dosing. Patients will be randomized in a 1:1 ratio to receive 490 mg SC MSTT1041A Q4W or placebo,
+      and stratified by baseline disease severity IGA score (IGA = 3 vs. IGA = 4) and region."'
+    blinding_of_participants_and_personnel: 'Protocol: "Study site personnel and patients will be blinded
+      to treatment assignment during the study. The Sponsor and its agents will also be blinded to treatment
+      assignment, with the exception of IxRS provider and prespecified personnel (e.g., IMC members)."'
+    blinding_of_outcome_assessment: 'Protocol: "Study site personnel and patients will be blinded to treatment
+      assignment during the study. The Sponsor and its agents will also be blinded to treatment assignment,
+      with the exception of IxRS provider and prespecified personnel (e.g., IMC members)."'
+    incomplete_outcome_data: 1/4-1/3 of participants dropped out in a small study
+    selective_reporting: Prespecific outcomes reported
+    other_bias: Enrolled number (65) is lower than plannned sample size (90); unclear if terminated early
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 86
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 197'

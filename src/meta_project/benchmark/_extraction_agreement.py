@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 from meta_project.benchmark._scoring import Rate
-from meta_project.evidence import ArmCount, IncludedStudy
+from meta_project.evidence import ArmCount, ContrastData, IncludedStudy
 
 OutcomeVerdict = Literal[
     "agreed", "different_numbers", "different_arms", "not_extracted", "not_in_seed"
@@ -112,9 +112,12 @@ def _arms_agreed(seed: tuple[ArmCount, ...], pipeline: tuple[ArmCount, ...]) -> 
 
 
 def _counts(study: IncludedStudy, outcome: str) -> tuple[ArmCount, ...]:
-    """The study's event counts for `outcome`; none if it has no data or only means."""
-    arms = study.outcomes.get(outcome, ())
-    return tuple(a for a in arms if isinstance(a, ArmCount))
+    """The study's event counts for `outcome`; none if it has no data, only means, or only
+    contrast-level data."""
+    data = study.outcomes.get(outcome, ())
+    if isinstance(data, ContrastData):
+        return ()
+    return tuple(a for a in data if isinstance(a, ArmCount))
 
 
 def _key(arm: ArmCount) -> tuple[str, int, int]:

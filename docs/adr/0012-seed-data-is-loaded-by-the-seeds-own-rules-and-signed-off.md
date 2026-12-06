@@ -16,6 +16,12 @@ Where the Seed's choices could only be inferred, the loader follows the Seed's o
 
 For continuous Outcomes the Seed published neither its analysis datasets nor which of a trial's rows it used, so its rules (`_means.py`, M1 to M5) were found by reproducing the number of trials and participants its Summary of Findings tables give per Treatment: the whole-population, short-term rows on the Seed's preferred instrument; SDs from the SE or a confidence interval; and change scores turned into end-of-treatment scores, with the Seed's stated correlation of 0.5, only where the trial also gives a baseline score. The rows that a rule leans on, such as the baseline row, are recorded in the study file's sources with the rows used.
 
+## The systemic Seed (Drucker 2024, #10)
+
+The systemic Seed published its whole analysis code (`gemtc`, in `seed-sources/drucker-living-nma/eczematherapies-website/`), so its loader follows that code instead of inferring rules: the adult networks up to 16 weeks the article reports, whole populations only, the preferred scale per arm by the `OutcomeCodes` priorities, and counts rounded as R's `round` does. The check is stronger too: `tests/fixtures/drucker/seed-data.R` runs the Seed's own data preparation on the workbook, and the loaded arms must equal what it produces for every binary Outcome.
+
+The Seed judged bias with the original Cochrane tool, once per study. Those judgements are kept as they are (`rob1` in the study file, the seven RoB 1 domains with the Seed's support text), not translated into RoB 2, which asks different questions per result. How they feed the certainty rules is decided with the Seed Reproduction (#10, part 2).
+
 ## Considered Options
 
 - **Extract the Seed's trials afresh with our own pipeline**: the daily update's rules from day one, but the result would not reproduce the Seed, and the reproduction is what shows our engine and data are right.

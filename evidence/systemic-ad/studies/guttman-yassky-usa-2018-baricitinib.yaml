@@ -1,0 +1,134 @@
+id: guttman-yassky-usa-2018-baricitinib
+label: Guttman-Yassky USA 2018 Baricitinib
+pmid: '29410014'
+registry_ids:
+- NCT02576938
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: baricitinib-2mg-od
+    events: 21
+    total: 37
+  - treatment: baricitinib-4mg-od
+    events: 23
+    total: 38
+  - treatment: placebo
+    events: 18
+    total: 49
+  easi-75:
+  - treatment: baricitinib-2mg-od
+    events: 11
+    total: 37
+  - treatment: baricitinib-4mg-od
+    events: 13
+    total: 38
+  - treatment: placebo
+    events: 10
+    total: 49
+  easi-90:
+  - treatment: baricitinib-2mg-od
+    events: 7
+    total: 37
+  - treatment: baricitinib-4mg-od
+    events: 8
+    total: 38
+  - treatment: placebo
+    events: 3
+    total: 49
+  iga-success:
+  - treatment: baricitinib-2mg-od
+    events: 8
+    total: 37
+  - treatment: baricitinib-4mg-od
+    events: 8
+    total: 38
+  - treatment: placebo
+    events: 4
+    total: 49
+  serious-adverse-events:
+  - treatment: baricitinib-2mg-od
+    events: 1
+    total: 37
+  - treatment: baricitinib-4mg-od
+    events: 5
+    total: 38
+  - treatment: placebo
+    events: 5
+    total: 49
+  withdrawals-adverse-events:
+  - treatment: baricitinib-2mg-od
+    events: 1
+    total: 37
+  - treatment: baricitinib-4mg-od
+    events: 5
+    total: 38
+  - treatment: placebo
+    events: 5
+    total: 49
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1255
+    - 1256
+    - 1257
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1258
+    - 1259
+    - 1260
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1261
+    - 1262
+    - 1263
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1264
+    - 1265
+    - 1266
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 149
+    - 154
+    - 159
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 150
+    - 155
+    - 160
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "Patients were randomized by using an interactive response technology
+      (IRT) system in a 4:3:3 ratio to….PAREXEL (Waltham, MA) generated the randomization schedule and
+      maintained the IRT." Comment: sufficiently described in publication'
+    allocation_concealment: 'Quote: " Parexel (Waltham, MA) generated the randomization schedule and maintained
+      the IRT. Investigators enrolled patients and dispensed interventions per assignment provided by
+      the IRT." Comment: sufficiently described in publication'
+    blinding_of_participants_and_personnel: 'Quote: "Patients, investigators, and study site personnel
+      were blinded to treatment allocation." Comment: sufficiently described in publication'
+    blinding_of_outcome_assessment: 'Quote: "Patients, investigators, and study site personnel were blinded
+      to treatment allocation." Comment: sufficiently described in publication'
+    incomplete_outcome_data: 'Quote: "…last observation carried forward (LOCF) analysis was performed…"
+      and "All randomized patients were included in the intention-to-treat population." Comment: sufficiently
+      described in publication A week-16 last observation carried forward (LOCF) analysis was performed'
+    selective_reporting: all outcomes reported
+    other_bias: no reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 15
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 77, 78'

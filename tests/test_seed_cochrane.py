@@ -10,7 +10,14 @@ from pathlib import Path
 
 import pytest
 
-from meta_project.evidence import ArmCount, ArmMean, EvidenceError, EvidenceStore, IncludedStudy
+from meta_project.evidence import (
+    ArmCount,
+    ArmMean,
+    ContrastData,
+    EvidenceError,
+    EvidenceStore,
+    IncludedStudy,
+)
 from meta_project.pipeline import load_seed_into
 from meta_project.seed import SeedLoad, load_seed
 
@@ -30,6 +37,7 @@ def study(label: str) -> IncludedStudy:
 
 def arms(label: str, outcome: str) -> dict[str, tuple[int, int]]:
     data = study(label).outcomes[outcome]
+    assert not isinstance(data, ContrastData)
     assert all(isinstance(a, ArmCount) for a in data)
     return {a.treatment: (a.events, a.total) for a in data if isinstance(a, ArmCount)}
 
@@ -124,6 +132,7 @@ def test_every_loaded_arm_is_a_treatment_of_the_definition() -> None:
     treatments = {t.id for t in definition.treatments}
     for s in seed().studies:
         for outcome_arms in s.outcomes.values():
+            assert not isinstance(outcome_arms, ContrastData)
             assert all(a.treatment in treatments for a in outcome_arms)
 
 
@@ -174,6 +183,7 @@ def test_continuous_outcomes_load_end_of_treatment_scores_as_the_seed_counted_th
     arms become end-of-treatment scores. The Seed's Summary of findings counts it among
     difamilast's trials against placebo, with the participants analysed (46 + 47 + 53)."""
     data = study("Saeki 2019").outcomes["patient-symptoms-continuous"]
+    assert not isinstance(data, ContrastData)
     assert all(isinstance(a, ArmMean) for a in data)
     by_treatment = {a.treatment: a for a in data if isinstance(a, ArmMean)}
     assert {t: a.total for t, a in by_treatment.items()} == {

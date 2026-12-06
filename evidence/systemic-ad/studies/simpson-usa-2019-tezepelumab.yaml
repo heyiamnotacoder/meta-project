@@ -1,0 +1,109 @@
+id: simpson-usa-2019-tezepelumab
+label: Simpson USA 2019 Tezepelumab
+pmid: '30550828'
+registry_ids:
+- NCT02525094
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: tezepelumab-280mg-q2w
+    events: 27
+    total: 56
+  - treatment: placebo
+    events: 36
+    total: 55
+  easi-75:
+  - treatment: tezepelumab-280mg-q2w
+    events: 11
+    total: 56
+  - treatment: placebo
+    events: 13
+    total: 55
+  iga-success:
+  - treatment: tezepelumab-280mg-q2w
+    events: 7
+    total: 56
+  - treatment: placebo
+    events: 11
+    total: 55
+  serious-adverse-events:
+  - treatment: tezepelumab-280mg-q2w
+    events: 2
+    total: 56
+  - treatment: placebo
+    events: 3
+    total: 55
+  withdrawals-adverse-events:
+  - treatment: tezepelumab-280mg-q2w
+    events: 2
+    total: 56
+  - treatment: placebo
+    events: 4
+    total: 55
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1484
+    - 1485
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1486
+    - 1487
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1488
+    - 1489
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 522
+    - 524
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 523
+    - 525
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: high
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "…a subject identification (SID) number was assigned by a central
+      interactive voice/web response system. The SID number was used to identify the patient during the
+      screening process ans throughout study participation, if applicable.", "…patients were randomized
+      1:1...to receive placebo or tezepelumab..." Comment: sufficiently described in publication and supplementary
+      material'
+    allocation_concealment: 'Quote: "…a subject identification (SID) number was assigned by a central
+      interactive voice/web response system. The SID number was used to identify the patient during the
+      screening process ans throughout study participation, if applicable.", "…patients were randomized
+      1:1...to receive placebo or tezepelumab..." Comment: sufficiently described in publication and supplementary
+      material'
+    blinding_of_participants_and_personnel: 'Quote: "Each patient received tezepelumab 280 mg or placebo
+      as one 1 ml subcutaneous (SC) injection…", "The patient…and the investigator or sponsor staff were
+      blinded to the treatment received…Since tezepelumab and placebo are not identical, an unblinded
+      investigational product manager prepared the study treatment...The study treatment was than administered
+      by a blinded-study team member." Comment: sufficiently described in publication and supplementary
+      material Each study site maintained a written plan detailing which staff members were blinded or
+      unblinded, and the process of study treatment preparation used to maintain the blind.'
+    blinding_of_outcome_assessment: 'Quote: "The patient…and the investigator or sponsor staff were blinded
+      to the treatment received…Since tezepelumab and placebo are not identical, an unblinded investigational
+      product manager prepared the study treatment...The study treatment was than administered by a blidned-study
+      team member." Comment: sufficiently described in publication and supplementary material Each study
+      site maintained a written plan detailing which staff members were blinded or unblinded, and the
+      process of study treatment preparation used to maintain the blind.'
+    incomplete_outcome_data: Smaller sample size than randomized used in efficacy analysis (CT.gov)
+    selective_reporting: all outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 44
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 97, 98'
