@@ -138,8 +138,24 @@ def test_every_loaded_arm_is_a_treatment_of_the_definition() -> None:
             assert all(a.treatment in treatments for a in outcome_arms)
 
 
+def _sign_off(evidence: Path, signed_off: str | None) -> None:
+    """The copied definition signed off as `signed_off`, or not signed off, whatever the
+    real one says."""
+    definition = evidence / TOPICAL / "living-meta-analysis.yaml"
+    lines = [
+        line
+        for line in definition.read_text().splitlines(keepends=True)
+        if not line.startswith("  data_signed_off:")
+    ]
+    if signed_off is not None:
+        at = lines.index("  republish: derived-estimates-only\n") + 1
+        lines.insert(at, f"  data_signed_off: {signed_off}\n")
+    definition.write_text("".join(lines))
+
+
 def test_seed_load_writes_every_study_and_refuses_to_leave_stale_files(tmp_path: Path) -> None:
     shutil.copytree(REPO / "evidence" / TOPICAL, tmp_path / TOPICAL, ignore=_studies)
+    _sign_off(tmp_path, None)
     store = EvidenceStore(tmp_path)
     stale = tmp_path / TOPICAL / "studies" / "not-in-the-seed.yaml"
 
@@ -157,13 +173,7 @@ def test_seed_load_writes_every_study_and_refuses_to_leave_stale_files(tmp_path:
 
 def test_seed_load_never_changes_data_that_was_signed_off(tmp_path: Path) -> None:
     shutil.copytree(REPO / "evidence" / TOPICAL, tmp_path / TOPICAL)
-    definition = tmp_path / TOPICAL / "living-meta-analysis.yaml"
-    definition.write_text(
-        definition.read_text().replace(
-            "  republish: derived-estimates-only\n",
-            "  republish: derived-estimates-only\n  data_signed_off: {by: M, date: 2026-12-04}\n",
-        )
-    )
+    _sign_off(tmp_path, "{by: M, date: 2026-12-04}")
     asada = tmp_path / TOPICAL / "studies" / "asada-1987.yaml"
     asada.write_text(asada.read_text().replace("events: 27", "events: 26"))
 

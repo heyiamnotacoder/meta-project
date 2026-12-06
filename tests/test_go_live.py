@@ -56,6 +56,7 @@ search:
 """
 SIGNED_OFF = "  data_signed_off: {by: Maintainer, date: 2026-12-06}\n"
 REGISTERED = f"prospero: {PROSPERO}\n"
+PROOF_OF_CONCEPT = "proof_of_concept: {by: Maintainer, date: 2026-12-06}\n"
 
 
 def _searched(definition: str) -> str:
@@ -84,10 +85,23 @@ def test_a_pilot_goes_live_only_once_its_seed_is_signed_off_reproduced_and_regis
     assert blocked.go_live_blockers == (
         "the Maintainer has not signed off the loaded Seed data",
         "Seed Reproduction has not been run",
-        "no PROSPERO registration is recorded",
+        "no PROSPERO registration or proof-of-concept start is recorded",
     )
     assert live.go_live_blockers == ()
     assert live.definition.prospero == PROSPERO
+
+
+def test_a_pilot_can_go_live_unregistered_as_a_recorded_proof_of_concept(
+    tmp_path: Path,
+) -> None:
+    """PROSPERO comes after the proof of concept, by the Maintainer's choice (2026-12-06):
+    starting it is recorded like any other launch step."""
+    pilot = _pilot(
+        tmp_path, _searched(PILOT) + SIGNED_OFF + PROOF_OF_CONCEPT, reproduced=True
+    ).load("pilot")
+
+    assert pilot.go_live_blockers == ()
+    assert pilot.definition.registration == "proof-of-concept"
 
 
 def test_a_living_meta_analysis_without_a_search_strategy_or_made_up_is_never_live(
@@ -150,7 +164,9 @@ def test_the_daily_update_searches_only_living_meta_analyses_that_are_live(
     )
 
     assert report.screened == {LMA: 1}
-    assert report.not_live == {"not-registered": ("no PROSPERO registration is recorded",)}
+    assert report.not_live == {
+        "not-registered": ("no PROSPERO registration or proof-of-concept start is recorded",)
+    }
     assert store.load("not-registered").screening_ledger == ()
 
 
@@ -195,5 +211,5 @@ def test_each_pilot_waits_only_on_the_maintainers_launch_steps(pilot: str) -> No
     assert set(state.go_live_blockers) <= {
         "Seed Reproduction has not been run",
         "the Maintainer has not signed off the loaded Seed data",
-        "no PROSPERO registration is recorded",
+        "no PROSPERO registration or proof-of-concept start is recorded",
     }
