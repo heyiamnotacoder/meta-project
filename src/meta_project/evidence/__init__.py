@@ -23,7 +23,7 @@ from meta_project.evidence._files import (
     write_study,
     write_update,
 )
-from meta_project.evidence._ledger import LEDGER_FILE, append_to_ledger
+from meta_project.evidence._ledger import LEDGER_FILE, append_to_ledger, read_ledger
 from meta_project.evidence._types import (
     DUMMY_SOURCE,
     EFFECT_MEASURES,
@@ -195,6 +195,8 @@ __all__ = [
     "TriageDecision",
     "TriageJudgement",
     "UpdateNote",
+    "append_to_ledger",
+    "read_ledger",
     "treatment_name_key",
     "treatments_of",
 ]

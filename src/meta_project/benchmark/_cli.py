@@ -28,6 +28,9 @@ from meta_project.llm import (
 from meta_project.retrieval import ClinicalTrialsGovResults, PubMedAbstracts, Retriever
 from meta_project.search import PubMedSource
 
+CHECKPOINTS = Path("benchmark/checkpoints")
+"""Where a back-test keeps what it has screened until its report is written."""
+
 
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="meta-project-benchmark")
@@ -46,6 +49,12 @@ def main(argv: Sequence[str] | None = None) -> None:
         "and write the scored report.",
     )
     back_test.add_argument("back_test_set", type=Path)
+    back_test.add_argument(
+        "--checkpoint",
+        type=Path,
+        help="File that keeps every record screened, so a stopped run carries on where it "
+        "stopped (default: benchmark/checkpoints/<back-test set>.jsonl, not committed).",
+    )
     commands.add_parser(
         "run",
         help="Run every Dummy Study through the pipeline with the real models and every NMA "
@@ -73,6 +82,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         # The daily run's providers, in its order (pipeline/_cli.py).
         retriever=Retriever([ClinicalTrialsGovResults(), PubMedAbstracts(pubmed)]),
         ran_on=datetime.now(UTC).date(),
+        checkpoint=args.checkpoint or CHECKPOINTS / f"{args.back_test_set.stem}.jsonl",
     )
     print(write_back_test_report(result, args.results))
 

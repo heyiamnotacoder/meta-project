@@ -11,7 +11,7 @@ One run scores two things, tied to the Pipeline Version and the git commit:
 
 A Dummy Study can never enter a real Living Meta-analysis: its record comes from the reserved `dummy` source, which the evidence store refuses unless the definition says `purpose: benchmark`.
 
-Run it after any model or prompt change (needs `ANTHROPIC_API_KEY`), then commit the report:
+Run it after any model or prompt change (needs `ANTHROPIC_API_KEY`, or `LLM_BACKEND=claude-code` on a Claude subscription), then commit the report:
 
 ```sh
 uv run meta-project-benchmark run
@@ -26,11 +26,15 @@ A back-test runs the real daily search and screening blind over a past window, f
 - `back-tests/<living-meta-analysis>.json`: the back-test set. It names the Living Meta-analysis (its eligibility rule and Search Strategy are read from the evidence store), the Seed, `asOf` and `through` dates, and every Seed study whose reports entered PubMed in that window, with its PMIDs, DOIs and registry IDs, the Seed's decision, and the Seed's reason for each exclusion. An included study whose Seed data is loaded names its study file as `evidenceStudy`, so the pipeline's extraction and RoB 2 of it are scored against the Seed's. Before the Living Meta-analysis has a Search Strategy (go-live, #23), the set gives the `queries` to run.
 - `results/back-test--<living-meta-analysis>--<pipeline-version>.json`: the scored report, one per Living Meta-analysis and Pipeline Version, checked against `schema/benchmark.schema.json`.
 
-Run one with the real models (needs `ANTHROPIC_API_KEY`; `NCBI_API_KEY` is optional):
+Run one with the real models (needs `ANTHROPIC_API_KEY`, or `LLM_BACKEND=claude-code` on a Claude subscription; `NCBI_API_KEY` is optional):
 
 ```sh
 uv run meta-project-benchmark back-test benchmark/back-tests/<living-meta-analysis>.json
 ```
+
+Every record screened is saved in `checkpoints/<back-test set>.jsonl` (not committed) as it is screened. A run stopped by the plan's usage limit or the spending cap carries on from there when you run the same command again; delete the file to start over. It belongs to one Pipeline Version, and a run under another refuses it.
+
+To run it on the Maintainer's Claude subscription instead of an API key (ADR-0020), set `LLM_BACKEND=claude-code`. Back-tests count against the same Spending Cap as the daily run, so commit the `llm-spend/` lines it writes along with the report.
 
 The site's Benchmark page (`#benchmark`) is built from every report in `results/` by `meta-project-benchmark build-site --out site/public/data`, which CI runs before each deploy.
 
