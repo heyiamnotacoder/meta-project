@@ -1,8 +1,8 @@
 # The Drucker 2024 Seed's own data preparation for its binary NMAs, run on its JAMA
 # Dermatol 2024 Supplement 1, to check Seed loading (#10) against the Seed's code.
 #
-# Copied from the Seed's `gemtc` code (seed-sources/drucker-living-nma/
-# eczematherapies-website/AD-NMA-Nov-2023-statistical-code.docx): "Prepare data for
+# Copied from the Seed's `gemtc` code (eczematherapies.com,
+# AD-NMA-Nov-2023-statistical-code.docx; not in the repository, ADR-0018): "Prepare data for
 # BINARY outcomes", the filter on adolescent trials, and `fpd()` with the arguments of
 # the main analyses: fpd(DB, outc, SMD=F, TIM="s", AGE="A"). Only what the binary path
 # needs is kept, written with dplyr instead of the tidyverse meta-package. Two changes,

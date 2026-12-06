@@ -24,6 +24,8 @@ from meta_project.seed import SeedLoad, load_seed
 REPO = Path(__file__).resolve().parent.parent
 TOPICAL = "topical-ad"
 
+pytestmark = pytest.mark.seed_workbooks
+
 
 @cache
 def seed() -> SeedLoad:
