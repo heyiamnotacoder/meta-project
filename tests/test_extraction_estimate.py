@@ -1,5 +1,5 @@
 """A crossover trial's paired estimate, or a cluster trial's cluster-adjusted one, as the
-source reports it -> the Outcome's analysis scale (#33, ADR-0021).
+source reports it -> the Outcome's analysis scale (#33, ADR-0022).
 
 The model copies the estimate and its 95% CI or standard error; the arithmetic is code's
 (Cochrane Handbook 6.3.1: a ratio's CI is symmetric on the log scale)."""
