@@ -6,10 +6,19 @@ from pathlib import Path
 
 from meta_project.evidence import EvidenceError, LivingMetaAnalysisDefinition, Trace
 from meta_project.seed._cochrane_lax_2024 import (
-    DATASET,
+    DATASET as COCHRANE_LAX_2024,
+)
+from meta_project.seed._cochrane_lax_2024 import (
     TRACES,
     load_cochrane_lax_2024,
     published_cochrane_lax_2024,
+)
+from meta_project.seed._drucker_2024 import (
+    DATASET as DRUCKER_2024,
+)
+from meta_project.seed._drucker_2024 import (
+    load_drucker_2024,
+    published_drucker_2024,
 )
 from meta_project.seed._types import Published, SeedLoad
 
@@ -28,7 +37,10 @@ class SeedDataset:
 
 DATASETS: Mapping[str, SeedDataset] = {
     "https://doi.org/10.17605/OSF.IO/6UJGA": SeedDataset(
-        DATASET, load_cochrane_lax_2024, published_cochrane_lax_2024, TRACES
+        COCHRANE_LAX_2024, load_cochrane_lax_2024, published_cochrane_lax_2024, TRACES
+    ),
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11255974/": SeedDataset(
+        DRUCKER_2024, load_drucker_2024, published_drucker_2024, {}
     ),
 }
 """A Seed's published data (`seed.data` in the definition) -> the code that reads it."""

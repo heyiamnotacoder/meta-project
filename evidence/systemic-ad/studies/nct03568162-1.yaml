@@ -1,0 +1,108 @@
+id: nct03568162-1
+label: NCT03568162 - 1
+registry_ids:
+- NCT03568162
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: isb830-300mg-q2w
+    events: 37
+    total: 76
+  - treatment: isb830-300mg-q4w
+    events: 27
+    total: 78
+  - treatment: isb830-75mg-q4w
+    events: 21
+    total: 77
+  - treatment: placebo
+    events: 22
+    total: 80
+  easi-75:
+  - treatment: isb830-300mg-q2w
+    events: 18
+    total: 76
+  - treatment: isb830-300mg-q4w
+    events: 16
+    total: 78
+  - treatment: isb830-75mg-q4w
+    events: 9
+    total: 77
+  - treatment: placebo
+    events: 9
+    total: 80
+  iga-success:
+  - treatment: isb830-300mg-q2w
+    events: 10
+    total: 76
+  - treatment: isb830-300mg-q4w
+    events: 8
+    total: 78
+  - treatment: isb830-75mg-q4w
+    events: 5
+    total: 77
+  - treatment: placebo
+    events: 4
+    total: 80
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1074
+    - 1075
+    - 1076
+    - 1077
+    note: 'ISB830_300mg_Q2W events rounded as the Seed''s code does: 37.012 -> 37; ISB830_300mg_Q4W events
+      rounded as the Seed''s code does: 26.988 -> 27; ISB830_75mg_Q4W events rounded as the Seed''s code
+      does: 21.021 -> 21'
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1062
+    - 1063
+    - 1064
+    - 1065
+    note: 'ISB830_300mg_Q2W events rounded as the Seed''s code does: 18.012 -> 18; ISB830_300mg_Q4W events
+      rounded as the Seed''s code does: 15.99 -> 16; ISB830_75mg_Q4W events rounded as the Seed''s code
+      does: 9.009 -> 9; Placebo events rounded as the Seed''s code does: 9.04 -> 9'
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1068
+    - 1069
+    - 1070
+    - 1071
+    note: 'ISB830_300mg_Q2W events rounded as the Seed''s code does: 10.032 -> 10; ISB830_300mg_Q4W events
+      rounded as the Seed''s code does: 8.034 -> 8; ISB830_75mg_Q4W events rounded as the Seed''s code
+      does: 5.005 -> 5'
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: unclear
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: '"Randomized subjects will be stratified by the IVRS/IWRS based on disease
+      severity, geographic region, and subjects consenting to rich PK sampling (Yes/No) to ensure balance
+      of treatment groups within each stratum."'
+    allocation_concealment: Interactive voice response system/interactive web response system
+    blinding_of_participants_and_personnel: '"Since ISB 830 and placebo are not indistinguishable, the
+      study drug will be handled/prepared by a designated unblinded study drug administrator (eg, unblinded
+      pharmacist or designee) at the site and will be administered by a designated unblinded study team
+      member who will not be involved in the management of study subjects."'
+    blinding_of_outcome_assessment: '"Since ISB 830 and placebo are not indistinguishable, the study drug
+      will be handled/prepared by a designated unblinded study drug administrator (eg, unblinded pharmacist
+      or designee) at the site and will be administered by a designated unblinded study team member who
+      will not be involved in the management of study subjects."'
+    incomplete_outcome_data: 'Substantial dropouts for some outcomes. Protocol: In section, "Missing primary
+      and Secondary Endpoints", "To test the robustness of Mixed-effect Model for Repeated Measures (MMRM)
+      model for the primary endpoint, sensitivity analyses using tipping point approach will be conducted."'
+    selective_reporting: Prespecific outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 71
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 169'

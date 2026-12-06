@@ -7,7 +7,13 @@ that isn't in the analysis.
 from dataclasses import dataclass
 
 from meta_project import stats
-from meta_project.evidence import EffectMeasure, Escalation, IncludedStudy, SourceKind
+from meta_project.evidence import (
+    EffectMeasure,
+    Escalation,
+    IncludedStudy,
+    SourceKind,
+    treatments_of,
+)
 from meta_project.reporting._outcome import OutcomeAnalysis, UnpooledReason
 from meta_project.reporting._review import UpdateReview, review_update
 from meta_project.reporting._scale import shown
@@ -265,9 +271,10 @@ def _estimate_changes(
     reference = new.fit.reference
     treatments: list[str] = []
     for study in moved:
-        for arm in study.outcomes.get(outcome_id, ()):
-            if arm.treatment != reference and arm.treatment not in treatments:
-                treatments.append(arm.treatment)
+        data = study.outcomes.get(outcome_id)
+        for treatment in () if data is None else treatments_of(data):
+            if treatment != reference and treatment not in treatments:
+                treatments.append(treatment)
     changes = [
         EstimateChange(
             outcome=outcome_id,

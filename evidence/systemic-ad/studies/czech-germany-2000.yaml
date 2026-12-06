@@ -1,0 +1,54 @@
+id: czech-germany-2000
+label: Czech Germany 2000
+pmid: '10727313'
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - treatment: cyclosporine-150mg-od
+    events: 0
+    total: 53
+  - treatment: cyclosporine-300mg-od
+    events: 0
+    total: 53
+  withdrawals-adverse-events:
+  - treatment: cyclosporine-150mg-od
+    events: 0
+    total: 53
+  - treatment: cyclosporine-300mg-od
+    events: 3
+    total: 53
+sources:
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 67
+    - 72
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 69
+    - 74
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: unclear
+    blinding_of_participants_and_personnel: unclear
+    blinding_of_outcome_assessment: unclear
+    incomplete_outcome_data: low
+    selective_reporting: unclear
+    other_bias: unclear
+  support:
+    random_sequence_generation: 'Quote: "...computer-generated randomizaton schedule...". Comment: sufficiently
+      described in publication'
+    allocation_concealment: Insufficient information
+    blinding_of_participants_and_personnel: Insufficient information
+    blinding_of_outcome_assessment: Insufficient information available from publication or online supplements
+    incomplete_outcome_data: Only 3% drop outs and ITT analysis Intention to treat used with last observation
+      carried forward
+    selective_reporting: protocol not cited
+    other_bias: Comparison of different dosing regimens of one drug without placebo group
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 9
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 13, 14'

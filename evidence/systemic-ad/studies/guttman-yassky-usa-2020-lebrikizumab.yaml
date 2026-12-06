@@ -1,0 +1,159 @@
+id: guttman-yassky-usa-2020-lebrikizumab
+label: Guttman-Yassky USA 2020 Lebrikizumab
+pmid: '32101256'
+registry_ids:
+- NCT03443024
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: lebrikizumab-250mg-125mg-q4w
+    events: 48
+    total: 73
+  - treatment: lebrikizumab-500mg-250mg-q4w
+    events: 62
+    total: 80
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 61
+    total: 75
+  - treatment: placebo
+    events: 24
+    total: 52
+  easi-75:
+  - treatment: lebrikizumab-250mg-125mg-q4w
+    events: 32
+    total: 73
+  - treatment: lebrikizumab-500mg-250mg-q4w
+    events: 45
+    total: 80
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 45
+    total: 75
+  - treatment: placebo
+    events: 13
+    total: 52
+  easi-90:
+  - treatment: lebrikizumab-250mg-125mg-q4w
+    events: 19
+    total: 73
+  - treatment: lebrikizumab-500mg-250mg-q4w
+    events: 29
+    total: 80
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 33
+    total: 75
+  - treatment: placebo
+    events: 6
+    total: 52
+  iga-success:
+  - treatment: lebrikizumab-250mg-125mg-q4w
+    events: 19
+    total: 73
+  - treatment: lebrikizumab-500mg-250mg-q4w
+    events: 27
+    total: 80
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 33
+    total: 75
+  - treatment: placebo
+    events: 8
+    total: 52
+  serious-adverse-events:
+  - treatment: lebrikizumab-250mg-125mg-q4w
+    events: 2
+    total: 73
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 2
+    total: 75
+  - treatment: lebrikizumab-500mg-250mg-q4w
+    events: 0
+    total: 80
+  - treatment: placebo
+    events: 2
+    total: 52
+  withdrawals-adverse-events:
+  - treatment: lebrikizumab-250mg-125mg-q4w
+    events: 2
+    total: 73
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 3
+    total: 75
+  - treatment: lebrikizumab-500mg-250mg-q4w
+    events: 4
+    total: 80
+  - treatment: placebo
+    events: 1
+    total: 52
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1299
+    - 1300
+    - 1301
+    - 1302
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1303
+    - 1304
+    - 1305
+    - 1306
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1307
+    - 1308
+    - 1309
+    - 1310
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1311
+    - 1312
+    - 1313
+    - 1314
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 209
+    - 215
+    - 221
+    - 227
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 210
+    - 216
+    - 222
+    - 228
+rob1:
+  domains:
+    random_sequence_generation: unclear
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: unclear
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: No information on sequence generation
+    allocation_concealment: …"interactive web response system, and patientswere randomized…" 2:3:3:3
+    blinding_of_participants_and_personnel: '"The sponsor (Dermira, Inc), investigators, study site personnel,
+      and patients were blinded to treatment assignments, and blind integrity was maintained throughout
+      the study. Blinded, coded kits with study drug in prefilled syringes and boxes masked the treatment
+      assignments."'
+    blinding_of_outcome_assessment: '"The sponsor (Dermira, Inc), investigators, study site personnel,
+      and patients were blinded to treatment assignments, and blind integrity was maintained throughout
+      the study. Blinded, coded kits with study drug in prefilled syringes and boxes masked the treatment
+      assignments."'
+    incomplete_outcome_data: Data unavailable for many patients for secondary endpoints "Efficacy analyses
+      used the modified intent-to-treat population (all patients who were randomized and received study
+      drug regardless of rescue medication use)." Proper statistical handling of missing data, but many
+      patients discontinued.
+    selective_reporting: Prespecified outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 20
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 121'

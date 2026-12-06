@@ -12,14 +12,15 @@ from meta_project import certainty, stats
 from meta_project.evidence import (
     Analysis,
     ArmCount,
-    ArmData,
     ArmMean,
     BayesianAnalysis,
+    ContrastData,
     EvidenceState,
     EvidenceStore,
     FrequentistAnalysis,
     IncludedStudy,
     Outcome,
+    OutcomeData,
 )
 from meta_project.reporting import (
     AnalysedLivingMetaAnalysis,
@@ -151,41 +152,56 @@ def _rate_certainty(
 
 
 def _network(reference: str, outcome: Outcome, studies: Sequence[IncludedStudy]) -> stats.Network:
-    """The Outcome's arm-level data as `stats` takes it, on the Outcome's effect measure."""
+    """The Outcome's data as `stats` takes it, on the Outcome's effect measure."""
     match outcome.effect_measure:
         case "OR":
             return stats.BinaryNetwork(
                 reference=reference,
                 better=outcome.better,
-                studies=tuple(
-                    stats.BinaryStudy(s.id, _counts(s.outcomes[outcome.id])) for s in studies
-                ),
+                studies=tuple(_binary_study(s.id, s.outcomes[outcome.id]) for s in studies),
             )
         case "MD" | "SMD" as measure:
             return stats.ContinuousNetwork(
                 reference=reference,
                 better=outcome.better,
                 measure=measure,
-                studies=tuple(
-                    stats.ContinuousStudy(s.id, _means(s.outcomes[outcome.id])) for s in studies
-                ),
+                studies=tuple(_continuous_study(s.id, s.outcomes[outcome.id]) for s in studies),
             )
 
 
 # `evidence` checks every arm against its Outcome's kind, so these never meet the other kind.
 
 
-def _counts(arms: ArmData) -> tuple[stats.BinaryArm, ...]:
+def _binary_study(study_id: str, data: OutcomeData) -> stats.BinaryStudy | stats.ContrastStudy:
+    if isinstance(data, ContrastData):
+        return _contrast_study(study_id, data)
     out = []
-    for arm in arms:
+    for arm in data:
         assert isinstance(arm, ArmCount)
         out.append(stats.BinaryArm(arm.treatment, arm.events, arm.total))
-    return tuple(out)
+    return stats.BinaryStudy(study_id, tuple(out))
 
 
-def _means(arms: ArmData) -> tuple[stats.ContinuousArm, ...]:
+def _continuous_study(
+    study_id: str, data: OutcomeData
+) -> stats.ContinuousStudy | stats.ContrastStudy:
+    if isinstance(data, ContrastData):
+        return _contrast_study(study_id, data)
     out = []
-    for arm in arms:
+    for arm in data:
         assert isinstance(arm, ArmMean)
         out.append(stats.ContinuousArm(arm.treatment, arm.mean, arm.sd, arm.total))
-    return tuple(out)
+    return stats.ContinuousStudy(study_id, tuple(out))
+
+
+def _contrast_study(study_id: str, data: ContrastData) -> stats.ContrastStudy:
+    return stats.ContrastStudy(
+        study_id=study_id,
+        baseline=data.baseline.treatment,
+        contrasts=tuple(
+            stats.ArmContrast(c.treatment, c.estimate, c.standard_error, c.total)
+            for c in data.contrasts
+        ),
+        baseline_standard_error=data.baseline.standard_error,
+        baseline_total=data.baseline.total,
+    )

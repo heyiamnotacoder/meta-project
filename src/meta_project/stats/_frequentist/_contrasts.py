@@ -1,10 +1,15 @@
-"""Arm-level data to within-study contrasts, as R `netmeta::pairwise` does: every pair of
-arms in a study becomes one contrast with its own variance.
+"""Study data to within-study contrasts, as R `netmeta` takes them: every pair of arms in a
+study becomes one contrast with its own variance.
+
+Arm-level data, as `netmeta::pairwise` makes them:
 
 - OR: log odds ratio; 0.5 added to every cell of a study with a zero cell.
 - MD: difference in means, variance sd₁²/n₁ + sd₂²/n₂ (`meta::metacont`).
 - SMD: Cohen's d with the SD pooled over all of the study's arms and a variance that
   uses the study's total sample size (`meta::pairwise` since netmeta 2.0; see `_smd`).
+
+Contrast-level data (ADR-0017): the reported estimates as they are (TE/seTE); a pair of
+non-baseline arms j, k gets e_j - e_k with variance se_j² + se_k² - 2 se_b².
 """
 
 import math
@@ -12,6 +17,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from itertools import combinations
 
+from meta_project.stats._contrast_level import ArmEffect, independent_arms
 from meta_project.stats._network import PooledNetwork, pooled_network
 from meta_project.stats._smd import pooled_sd
 from meta_project.stats._types import (
@@ -22,6 +28,7 @@ from meta_project.stats._types import (
     ContinuousMeasure,
     ContinuousNetwork,
     ContinuousStudy,
+    ContrastStudy,
     Network,
     NotPooled,
     NotPooledReason,
@@ -67,8 +74,13 @@ def pairwise(network: Network, *, drop_inestimable: bool = True) -> PairwiseNetw
 
 
 def _pairwise[S: (BinaryStudy, ContinuousStudy)](
-    pooled: PooledNetwork[S], contrasts: Callable[[S], tuple[Contrast, ...]]
+    pooled: PooledNetwork[S | ContrastStudy], arm_level: Callable[[S], tuple[Contrast, ...]]
 ) -> PairwiseNetwork:
+    def contrasts(study: S | ContrastStudy) -> tuple[Contrast, ...]:
+        if isinstance(study, ContrastStudy):
+            return _reported_pairs(study)
+        return arm_level(study)
+
     return PairwiseNetwork(
         reference=pooled.reference,
         treatments=pooled.treatments,
@@ -77,13 +89,16 @@ def _pairwise[S: (BinaryStudy, ContinuousStudy)](
     )
 
 
-def no_events_rule(study: BinaryStudy) -> NotPooledReason | None:
+def no_events_rule(study: BinaryStudy | ContrastStudy) -> NotPooledReason | None:
     """Studies whose odds ratios `netmeta` cannot estimate.
 
     No events in any arm (or only events): the study carries no information on the OR.
     Two arms of a multi-arm study both without events (or both all events) while another
     arm has some: netmeta drops that comparison and then cannot fit the study.
+    A contrast-level study reports its odds ratios, so it is always estimable.
     """
+    if isinstance(study, ContrastStudy):
+        return None
     if _no_events(*study.arms):
         return "no-events-in-any-arm"
     if any(_no_events(a, b) for a, b in combinations(study.arms, 2)):
@@ -131,6 +146,18 @@ def _differences(study: ContinuousStudy, measure: ContinuousMeasure) -> tuple[Co
 
 def _mean_difference(arm: ContinuousArm, versus: ContinuousArm) -> tuple[float, float]:
     return arm.mean - versus.mean, arm.sd**2 / arm.total + versus.sd**2 / versus.total
+
+
+def _reported_pairs(study: ContrastStudy) -> tuple[Contrast, ...]:
+    """Every pair of the study's arms, each later arm vs an earlier one (baseline first)."""
+
+    def difference(arm: ArmEffect, versus: ArmEffect) -> tuple[float, float]:
+        return arm.effect - versus.effect, arm.variance + versus.variance
+
+    return tuple(
+        Contrast(study.study_id, arm.treatment, versus.treatment, *difference(arm, versus))
+        for versus, arm in combinations(independent_arms(study), 2)
+    )
 
 
 def _pairs[A: (BinaryArm, ContinuousArm)](

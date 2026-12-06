@@ -1,0 +1,117 @@
+id: silverberg-2023-nct04146363-advocate1
+label: Silverberg 2023 NCT04146363 (ADvocate1)
+pmid: '36920778'
+registry_ids:
+- NCT04146363
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: placebo
+    events: 42
+    total: 141
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 194
+    total: 283
+  easi-75:
+  - treatment: placebo
+    events: 23
+    total: 141
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 166
+    total: 283
+  easi-90:
+  - treatment: placebo
+    events: 13
+    total: 141
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 108
+    total: 283
+  iga-success:
+  - treatment: placebo
+    events: 18
+    total: 141
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 122
+    total: 283
+  serious-adverse-events:
+  - treatment: placebo
+    events: 1
+    total: 141
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 6
+    total: 282
+  withdrawals-adverse-events:
+  - treatment: placebo
+    events: 1
+    total: 141
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 2
+    total: 282
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1869
+    - 1870
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1719
+    - 1720
+    note: 'Placebo events rounded as the Seed''s code does: 22.842 -> 23; Lebrikizumab_500mg_250mg_q2w
+      events rounded as the Seed''s code does: 166.404 -> 166'
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1723
+    - 1724
+    note: 'Placebo events rounded as the Seed''s code does: 12.69 -> 13; Lebrikizumab_500mg_250mg_q2w
+      events rounded as the Seed''s code does: 108.389 -> 108'
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1717
+    - 1718
+    note: 'Placebo events rounded as the Seed''s code does: 17.907 -> 18; Lebrikizumab_500mg_250mg_q2w
+      events rounded as the Seed''s code does: 121.973 -> 122'
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1731
+    - 1732
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1733
+    - 1734
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Protocol: "All patients will be randomly allocated to receive the study
+      treatment using an electronic data capture system at the Baseline visit. The allocation to treatment
+      will be prospectively stratified by geographic region (US versus EU versus rest of world), age (adolescent
+      patients 12 to <18 years versus adults ≥18 years) and disease severity (IGA 3 versus 4)."'
+    allocation_concealment: 'Protocol: "All patients will be randomly allocated to receive the study treatment
+      using an electronic data capture system at the Baseline visit. The allocation to treatment will
+      be prospectively stratified by geographic region (US versus EU versus rest of world), age (adolescent
+      patients 12 to <18 years versus adults ≥18 years) and disease severity (IGA 3 versus 4)."'
+    blinding_of_participants_and_personnel: 'Protocol: "The Sponsor or designee, the Investigator, study-site
+      personnel, and the patient will be blinded to treatment assignment." "Placebo solution is identical
+      in appearance and content to the active solution except for lebrikizumab."'
+    blinding_of_outcome_assessment: 'Protocol: "The Sponsor or designee, the Investigator, study-site
+      personnel, and the patient will be blinded to treatment assignment"'
+    incomplete_outcome_data: Low dropout; similar between arms
+    selective_reporting: Prespecific outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 81
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 185'

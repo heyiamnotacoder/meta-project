@@ -1,0 +1,164 @@
+id: nct04212169-medi3506
+label: NCT04212169 (MEDI3506)
+registry_ids:
+- NCT04212169
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: placebo
+    events: 12
+    total: 56
+  - treatment: medi3506-dose1-q4w
+    events: 5
+    total: 19
+  - treatment: medi3506-dose2-q4w
+    events: 5
+    total: 18
+  - treatment: medi3506-dose3-q4w
+    events: 16
+    total: 55
+  easi-75:
+  - treatment: placebo
+    events: 4
+    total: 56
+  - treatment: medi3506-dose1-q4w
+    events: 2
+    total: 19
+  - treatment: medi3506-dose2-q4w
+    events: 1
+    total: 18
+  - treatment: medi3506-dose3-q4w
+    events: 10
+    total: 55
+  easi-90:
+  - treatment: placebo
+    events: 0
+    total: 56
+  - treatment: medi3506-dose1-q4w
+    events: 0
+    total: 19
+  - treatment: medi3506-dose2-q4w
+    events: 1
+    total: 18
+  - treatment: medi3506-dose3-q4w
+    events: 3
+    total: 55
+  iga-success:
+  - treatment: placebo
+    events: 1
+    total: 56
+  - treatment: medi3506-dose1-q4w
+    events: 1
+    total: 19
+  - treatment: medi3506-dose2-q4w
+    events: 0
+    total: 18
+  - treatment: medi3506-dose3-q4w
+    events: 5
+    total: 55
+  serious-adverse-events:
+  - treatment: placebo
+    events: 2
+    total: 56
+  - treatment: medi3506-dose1-q4w
+    events: 0
+    total: 19
+  - treatment: medi3506-dose2-q4w
+    events: 2
+    total: 18
+  - treatment: medi3506-dose3-q4w
+    events: 1
+    total: 55
+  withdrawals-adverse-events:
+  - treatment: placebo
+    events: 0
+    total: 56
+  - treatment: medi3506-dose1-q4w
+    events: 0
+    total: 19
+  - treatment: medi3506-dose2-q4w
+    events: 0
+    total: 18
+  - treatment: medi3506-dose3-q4w
+    events: 2
+    total: 55
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2068
+    - 2069
+    - 2070
+    - 2071
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2064
+    - 2065
+    - 2066
+    - 2067
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2060
+    - 2061
+    - 2062
+    - 2063
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2072
+    - 2073
+    - 2074
+    - 2075
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2088
+    - 2089
+    - 2090
+    - 2091
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2092
+    - 2093
+    - 2094
+    - 2095
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: low
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Protocol: "a subject identification (SID) number will be assigned by
+      a central system (ie, an interactive voice/web response system [IXRS])...once a subject has been
+      fully assessed as meeting the eligibility criteria, the central IXRS system will be used to randomize
+      the subject"'
+    allocation_concealment: 'Protocol: "a subject identification (SID) number will be assigned by a central
+      system (ie, an interactive voice/web response system [IXRS])...once a subject has been fully assessed
+      as meeting the eligibility criteria, the central IXRS system will be used to randomize the subject"'
+    blinding_of_participants_and_personnel: 'From protocol: "Neither the subject nor any of the investigator
+      or sponsor staff who are involved in the treatment or clinical evaluation of the subjects will be
+      aware of the treatment received (ICHE9; see Section4.6.3.3for unblinding related to planned analyses).
+      Since MEDI3506 and placebo are not identical, investigational product will be handled by an unblinded
+      investigational product manager at the site and will be administered by an unblinded study team
+      member who will not be involved in the management of study subjects."'
+    blinding_of_outcome_assessment: 'From protocol: "Neither the subject nor any of the investigator or
+      sponsor staff who are involved in the treatment or clinical evaluation of the subjects will be aware
+      of the treatment received (ICHE9; see Section4.6.3.3for unblinding related to planned analyses).
+      Since MEDI3506 and placebo are not identical, investigational product will be handled by an unblinded
+      investigational product manager at the site and will be administered by an unblinded study team
+      member who will not be involved in the management of study subjects."'
+    incomplete_outcome_data: Low dropout, balanced between arms
+    selective_reporting: Prespecified outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 89
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 203'

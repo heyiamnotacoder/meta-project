@@ -1,0 +1,131 @@
+id: simpson-2021-breeze-ad5
+label: Simpson 2021 (BREEZE-AD5)
+pmid: '33600915'
+registry_ids:
+- NCT03435081
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: placebo
+    events: 19
+    total: 147
+  - treatment: baricitinib-1mg-od
+    events: 29
+    total: 147
+  - treatment: baricitinib-2mg-od
+    events: 51
+    total: 146
+  easi-75:
+  - treatment: placebo
+    events: 12
+    total: 147
+  - treatment: baricitinib-1mg-od
+    events: 19
+    total: 147
+  - treatment: baricitinib-2mg-od
+    events: 43
+    total: 146
+  easi-90:
+  - treatment: placebo
+    events: 5
+    total: 147
+  - treatment: baricitinib-1mg-od
+    events: 11
+    total: 147
+  - treatment: baricitinib-2mg-od
+    events: 30
+    total: 146
+  iga-success:
+  - treatment: placebo
+    events: 8
+    total: 147
+  - treatment: baricitinib-1mg-od
+    events: 19
+    total: 147
+  - treatment: baricitinib-2mg-od
+    events: 35
+    total: 146
+  serious-adverse-events:
+  - treatment: placebo
+    events: 3
+    total: 146
+  - treatment: baricitinib-1mg-od
+    events: 1
+    total: 147
+  - treatment: baricitinib-2mg-od
+    events: 2
+    total: 145
+  withdrawals-adverse-events:
+  - treatment: placebo
+    events: 4
+    total: 146
+  - treatment: baricitinib-1mg-od
+    events: 4
+    total: 147
+  - treatment: baricitinib-2mg-od
+    events: 4
+    total: 145
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1568
+    - 1569
+    - 1570
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1571
+    - 1572
+    - 1573
+  easi-90:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1574
+    - 1575
+    - 1576
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1577
+    - 1578
+    - 1579
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 665
+    - 671
+    - 677
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 666
+    - 672
+    - 678
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: high
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: '"Assignment to treatment groups was determined by a computer-generated
+      random sequence with an interactive web-response system (IWRS)"'
+    allocation_concealment: '"Assignment to treatment groups was determined by a computer-generated random
+      sequence with an interactive web-response system (IWRS)"'
+    blinding_of_participants_and_personnel: '"The IWRS assigned bottles containing double-blinded investigational
+      product tablets to each patient"'
+    blinding_of_outcome_assessment: '"The IWRS assigned bottles containing double-blinded investigational
+      product tablets to each patient"'
+    incomplete_outcome_data: Sample size in ct.gov for all outcomes is low - appropriate statistical techniques
+      were used, but there was still a lot of missing data.
+    selective_reporting: All prespecified outcomes reported
+    other_bias: No reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 53
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 135'

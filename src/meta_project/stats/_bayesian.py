@@ -52,6 +52,7 @@ from meta_project.stats._types import (
     Ranking,
     RankScore,
     RelativeEffect,
+    UnsupportedNetworkError,
 )
 
 __all__ = ["fit_bayesian"]
@@ -61,9 +62,13 @@ def fit_bayesian(network: Network, model: BayesianModel) -> NetworkFit:
     # Two identical arms, so the type checker sees one study type per call of `_fit`.
     match network:
         case BinaryNetwork():
-            return _fit(pooled_network(network), network.better, link(network), model)
+            studies = _arm_level_studies(network.studies, BinaryStudy)
+            return _fit(_pooled(network.reference, studies), network.better, link(network), model)
         case ContinuousNetwork():
-            return _fit(pooled_network(network), network.better, link(network), model)
+            continuous = _arm_level_studies(network.studies, ContinuousStudy)
+            return _fit(
+                _pooled(network.reference, continuous), network.better, link(network), model
+            )
 
 
 def _fit[S: (BinaryStudy, ContinuousStudy)](
@@ -95,6 +100,30 @@ def _fit[S: (BinaryStudy, ContinuousStudy)](
         ),
         not_pooled=pooled.not_pooled,
     )
+
+
+@dataclass(frozen=True)
+class _ArmLevel[S: (BinaryStudy, ContinuousStudy)]:
+    reference: str
+    studies: tuple[S, ...]
+
+
+def _pooled[S: (BinaryStudy, ContinuousStudy)](
+    reference: str, studies: tuple[S, ...]
+) -> PooledNetwork[S]:
+    return pooled_network(_ArmLevel(reference, studies))
+
+
+def _arm_level_studies[S: (BinaryStudy, ContinuousStudy)](
+    studies: tuple[object, ...], kind: type[S]
+) -> tuple[S, ...]:
+    arm_level = tuple(s for s in studies if isinstance(s, kind))
+    if len(arm_level) < len(studies):
+        raise UnsupportedNetworkError(
+            "the Bayesian engine fits arm-level studies only so far; contrast-level ones "
+            "(gemtc's data.re) are #33"
+        )
+    return arm_level
 
 
 @dataclass(frozen=True)

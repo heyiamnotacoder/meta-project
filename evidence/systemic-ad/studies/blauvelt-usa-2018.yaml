@@ -1,0 +1,99 @@
+id: blauvelt-usa-2018
+label: Blauvelt USA 2018
+pmid: '30092324'
+registry_ids:
+- NCT02210780
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 70
+    total: 97
+  - treatment: placebo
+    events: 31
+    total: 97
+  easi-75:
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 52
+    total: 97
+  - treatment: placebo
+    events: 19
+    total: 97
+  iga-success:
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 43
+    total: 97
+  - treatment: placebo
+    events: 10
+    total: 97
+  serious-adverse-events:
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 3
+    total: 97
+  - treatment: placebo
+    events: 0
+    total: 97
+  withdrawals-adverse-events:
+  - treatment: dupilumab-600mg-300mg-q1w
+    events: 5
+    total: 97
+  - treatment: placebo
+    events: 0
+    total: 97
+sources:
+  easi-50:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1213
+    - 1214
+  easi-75:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1215
+    - 1216
+  iga-success:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1217
+    - 1218
+  serious-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 52
+    - 53
+  withdrawals-adverse-events:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 54
+    - 55
+rob1:
+  domains:
+    random_sequence_generation: low
+    allocation_concealment: low
+    blinding_of_participants_and_personnel: low
+    blinding_of_outcome_assessment: low
+    incomplete_outcome_data: unclear
+    selective_reporting: low
+    other_bias: low
+  support:
+    random_sequence_generation: 'Quote: "Patients were randomized (1:1) via an interactive response technology
+      system to subcutaneous dupilumab or placebo…" Comment: sufficiently described in publication'
+    allocation_concealment: 'Quote: "Patients were randomized (1:1) via an interactive response technology
+      system to subcutaneous dupilumab or placebo…" Comment: sufficiently described in publication'
+    blinding_of_participants_and_personnel: 'Quote: "Dupilumab (300 mg) or placebo were adminis- tered
+      subcutaneously weekly. A 600-mg loading dose of dupilumab or matching placebo was administered on
+      day 1. ", "Patients and personnel involved were blinded to all randomization assignments." Comment:
+      double-blind, sufficiently described in publication'
+    blinding_of_outcome_assessment: '"Patients and personnel involved were blinded to all randomization
+      assignments." Comment: sufficiently described in publication'
+    incomplete_outcome_data: 'Quote: "Analyses included all randomized patients who received any study
+      drug or vaccine injection and had measured responses to the tetanus toxoid vac- cine.", " patients
+      with missing values were excluded." Efficacy data were set to missing after rescue treatment was
+      used or a patient discontinued'
+    selective_reporting: all outcomes reported
+    other_bias: no reason to suspect other bias
+  source:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 7
+    note: 'judgements: STUDIES sheet, rob1-rob7; support: ROB sheet rows 85, 86'
