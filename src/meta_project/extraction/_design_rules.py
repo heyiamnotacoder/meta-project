@@ -5,7 +5,7 @@ Cochrane Handbook rules for multi-arm, crossover and cluster trials (spec #1, st
 each rule does, and why a shared control is never split, is in ADR-0006; how the rules
 treat a continuous Outcome's means and SDs, in ADR-0016. A crossover trial's paired
 estimate and a cluster trial's cluster-adjusted estimate are preferred to its arms, and
-enter as contrast-level data (ADR-0021).
+enter as contrast-level data (ADR-0022).
 """
 
 import math
