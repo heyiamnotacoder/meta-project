@@ -14,7 +14,6 @@ from typing import Any, get_args
 import pytest
 
 from meta_project.stats import (
-    BayesianModel,
     ContinuousArm,
     ContinuousNetwork,
     ContinuousStudy,
@@ -22,7 +21,6 @@ from meta_project.stats import (
     FrequentistDiagnostics,
     FrequentistModel,
     NetworkFit,
-    UnsupportedNetworkError,
     fit,
 )
 
@@ -171,10 +169,3 @@ def test_stata_pools_a_head_to_head_trials_sd_with_its_augmented_reference_arm()
     hedges_j = math.exp(math.lgamma(df / 2) - 0.5 * math.log(df / 2) - math.lgamma((df - 1) / 2))
     [b_vs_a] = [c for c in league if (c.treatment, c.versus) == ("b", "a")]
     assert b_vs_a.estimate == pytest.approx(hedges_j * (4.0 - 5.0) / sd, abs=1e-12)
-
-
-def test_the_bayesian_engine_does_not_fit_a_continuous_network_yet() -> None:
-    network = _network(_load("netmeta/stowe-md.json"), "MD")
-
-    with pytest.raises(UnsupportedNetworkError, match="#31"):
-        fit(network, BayesianModel("random", random_seed=1))
