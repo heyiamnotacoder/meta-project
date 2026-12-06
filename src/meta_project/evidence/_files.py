@@ -63,6 +63,7 @@ from meta_project.evidence._types import (
     ArmMean,
     BaselineArm,
     BayesianAnalysis,
+    BayesianPriors,
     ContrastData,
     DataSource,
     Direction,
@@ -76,6 +77,7 @@ from meta_project.evidence._types import (
     FrequentistStyle,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
+    LogNormalVariancePrior,
     NoDataReason,
     Outcome,
     OutcomeData,
@@ -456,12 +458,44 @@ def _parse_analysis(framework: Any, model: dict[str, Any]) -> Analysis:
                 raise EvidenceError(
                     "model.random_seed: a Bayesian analysis needs an integer random seed"
                 )
-            return BayesianAnalysis(effects=effects, random_seed=random_seed)
+            return BayesianAnalysis(
+                effects=effects, random_seed=random_seed, priors=_parse_priors(model)
+            )
         case _:
-            if "random_seed" in model:
-                raise EvidenceError("model.random_seed: only a Bayesian analysis takes one")
+            for key in ("random_seed", "priors"):
+                if key in model:
+                    raise EvidenceError(f"model.{key}: only a Bayesian analysis takes it")
             style = _one_of(model.get("style", "netmeta"), ("netmeta", "stata-reml"), "model.style")
             return FrequentistAnalysis(effects=effects, style=cast(FrequentistStyle, style))
+
+
+def _parse_priors(model: dict[str, Any]) -> dict[OutcomeKind, BayesianPriors]:
+    """`model.priors`: a Seed's own gemtc priors, by Outcome kind."""
+    priors: dict[OutcomeKind, BayesianPriors] = {}
+    for kind, data in (model.get("priors") or {}).items():
+        where = f"model.priors.{kind}"
+        _one_of(kind, tuple(EFFECT_MEASURES), "model.priors")
+        unknown = set(data) - {"om_scale", "heterogeneity"}
+        if unknown:
+            raise EvidenceError(f"{where}: unknown keys {sorted(unknown)}")
+        heterogeneity = data.get("heterogeneity")
+        if heterogeneity is not None:
+            if heterogeneity.get("variance") != "lognormal" or set(heterogeneity) != {
+                "variance",
+                "meanlog",
+                "sdlog",
+            }:
+                raise EvidenceError(
+                    f"{where}.heterogeneity: only {{variance: lognormal, meanlog, sdlog}}"
+                )
+            heterogeneity = LogNormalVariancePrior(
+                float(heterogeneity["meanlog"]), float(heterogeneity["sdlog"])
+            )
+        om_scale = data.get("om_scale")
+        priors[cast(OutcomeKind, kind)] = BayesianPriors(
+            om_scale=None if om_scale is None else float(om_scale), heterogeneity=heterogeneity
+        )
+    return priors
 
 
 def _parse_search(data: dict[str, Any]) -> SearchStrategy:

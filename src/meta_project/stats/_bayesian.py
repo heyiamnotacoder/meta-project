@@ -43,6 +43,7 @@ from meta_project.stats._types import (
     ContinuousNetwork,
     ContinuousStudy,
     Direction,
+    GemtcPriors,
     IntervalErrors,
     MonteCarloStandardErrors,
     Network,
@@ -76,13 +77,22 @@ def fit_bayesian(network: Network, model: BayesianModel) -> NetworkFit:
 def _fit[S: (BinaryStudy, ContinuousStudy)](
     pooled: PooledNetwork[S], better: Direction, gemtc_link: Link, model: BayesianModel
 ) -> NetworkFit:
-    scale = om_scale(pooled)
+    guessed = om_scale(pooled)
+    scale = guessed if model.priors.om_scale is None else model.priors.om_scale
     consistency = _fit_consistency(
         consistency_design(pooled, gemtc_link), pooled.treatments, model, scale
     )
+    # A Seed's own priors are for its consistency model: the systemic Seed ran
+    # `mtc.nodesplit` with gemtc's defaults (ADR-0013), so node-splits keep them.
+    default_priors = replace(model, priors=GemtcPriors())
     splits = tuple(
         _fit_node_split(
-            node_split_design(pooled, gemtc_link, t1, t2), pooled.reference, model, scale, t1, t2
+            node_split_design(pooled, gemtc_link, t1, t2),
+            pooled.reference,
+            default_priors,
+            guessed,
+            t1,
+            t2,
         )
         for t1, t2 in splittable_comparisons(pooled)
     )
@@ -239,7 +249,9 @@ def _converged_run(
     """
     settings = model.sampler
     while True:
-        posterior = sample(design, model.effects, scale, model.random_seed, settings)
+        posterior = sample(
+            design, model.effects, scale, model.priors.heterogeneity, model.random_seed, settings
+        )
         parameters = reported(posterior)
         if posterior.sd is not None:
             parameters["sd"] = posterior.sd
