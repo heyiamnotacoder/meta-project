@@ -52,7 +52,7 @@ def require_seed_sources(folder: Path, remote: RemoteCopy) -> None:
 
 
 def fetch_seed_sources(
-    folder: Path, remote: RemoteCopy, download: Download, workers: int = 8
+    folder: Path, remote: RemoteCopy, download: Download, workers: int = 4
 ) -> tuple[str, ...]:
     """Download every listed file that is missing or changed, checking each against
     `SHA256SUMS`. Returns the paths fetched. A mismatching download is not written."""
@@ -76,7 +76,8 @@ def fetch_seed_sources(
         _write_atomically(folder / path, body)
         return path
 
-    # Downloads are independent and each waits on a redirect, so a few run at once.
+    # Downloads are independent and each waits on a redirect, so a few run at once; more
+    # than that and OSF answers 429 to shared CI runners.
     with ThreadPoolExecutor(max_workers=workers) as pool:
         return tuple(pool.map(fetch, wanted))
 
@@ -85,8 +86,9 @@ RETRIED_STATUSES = (429, 500, 502, 503, 504)
 """Transient answers worth retrying, as the search adapters do; others fail at once."""
 
 
-def http_download(url: str, attempts: int = 4) -> bytes:
+def http_download(url: str, attempts: int = 6) -> bytes:
     for attempt in range(attempts):
+        wait = 2.0**attempt
         try:
             with urllib.request.urlopen(url, timeout=120) as response:
                 body: bytes = response.read()
@@ -94,11 +96,20 @@ def http_download(url: str, attempts: int = 4) -> bytes:
         except urllib.error.HTTPError as error:
             if error.code not in RETRIED_STATUSES or attempt == attempts - 1:
                 raise SeedSourcesError(f"{url} answered HTTP {error.code}") from error
+            wait = max(wait, _retry_after(error.headers.get("Retry-After")))
         except (urllib.error.URLError, TimeoutError) as error:
             if attempt == attempts - 1:
                 raise SeedSourcesError(f"{url} unreachable: {error}") from error
-        time.sleep(2**attempt)
+        time.sleep(min(wait, 60.0))
     raise AssertionError("unreachable")
+
+
+def _retry_after(header: str | None) -> float:
+    """Seconds to wait from a Retry-After header given in seconds; 0 if absent or a date."""
+    try:
+        return float(header) if header else 0.0
+    except ValueError:
+        return 0.0
 
 
 def _expected(folder: Path, remote: RemoteCopy) -> dict[str, str]:
