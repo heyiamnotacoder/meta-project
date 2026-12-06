@@ -161,3 +161,14 @@ def test_the_systemic_seed_is_judged_by_the_bayesian_tolerance() -> None:
     assert (sae.total, sae.accounted_for) == (0, True)
     assert sae.not_published is not None and "on request" in sae.not_published
     assert reproduction.tolerance == BAYESIAN_TOLERANCE
+
+
+def test_the_systemic_seeds_recorded_reproduction_matches_every_published_result() -> None:
+    # Recorded by `meta-project seed-reproduce systemic-ad` (eTables 9-12, Supplement 2).
+    reproduction = EvidenceStore(EVIDENCE).load("systemic-ad").seed_reproduction
+    assert reproduction is not None
+    published = [o for o in reproduction.outcomes if o.not_published is None]
+
+    assert {o.outcome for o in published} == {"easi-50", "easi-75", "easi-90", "iga-success"}
+    assert all(o.matched == o.total > 0 for o in published)
+    assert reproduction.accounted_for
