@@ -9,12 +9,14 @@ from pathlib import Path
 import pytest
 
 from meta_project.evidence import (
+    ROB1_DOMAINS,
     ArmCount,
     DataSource,
     EvidenceError,
     EvidenceStore,
     IncludedStudy,
     RoB1Judgement,
+    RoB1Level,
     RoB2Judgement,
     SignOff,
 )
@@ -148,3 +150,21 @@ def test_a_seeded_living_meta_analysis_is_not_published_before_its_seed_data_is_
 
     published = json.loads((out / "snapshot.json").read_text())["livingMetaAnalyses"]
     assert [a["id"] for a in published] == ["skeleton-demo"]
+
+
+@pytest.mark.parametrize(
+    ("levels", "overall"),
+    [
+        (["low"] * 7, "low"),
+        (["low"] * 6 + ["unclear"], "unclear"),
+        (["unclear"] * 6 + ["high"], "high"),
+        # A domain the Seed did not judge cannot be called low.
+        (["low"] * 6, "unclear"),
+    ],
+)
+def test_a_rob_1_overall_follows_the_cochrane_rule(
+    levels: list[RoB1Level], overall: RoB1Level
+) -> None:
+    judgement = RoB1Judgement(dict(zip(ROB1_DOMAINS, levels, strict=False)))
+
+    assert judgement.overall == overall
