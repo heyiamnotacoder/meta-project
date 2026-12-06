@@ -11,12 +11,27 @@ outcomes:
   - treatment: placebo
     events: 4
     total: 27
+  easi:
+  - treatment: fevipiprant-450mg-od
+    mean: -8.65
+    sd: 0.08717797887081348
+    total: 76
+  - treatment: placebo
+    mean: -6.95
+    sd: 0.08833459118601275
+    total: 27
 sources:
   serious-adverse-events:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
     rows:
     - 274
     - 276
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 273
+    - 275
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: unclear

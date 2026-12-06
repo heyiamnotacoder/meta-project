@@ -65,6 +65,58 @@ outcomes:
   - treatment: baricitinib-2mg-od
     events: 4
     total: 145
+  easi:
+  - treatment: baricitinib-1mg-od
+    mean: -12.92482
+    sd: 17.149150386308623
+    total: 147
+  - treatment: baricitinib-2mg-od
+    mean: -14.46242
+    sd: 15.484626657772708
+    total: 146
+  - treatment: placebo
+    mean: -9.1989
+    sd: 16.246926537894634
+    total: 147
+  poem:
+  - treatment: baricitinib-1mg-od
+    mean: -4.57
+    sd: 13.442303957060947
+    total: 147
+  - treatment: baricitinib-2mg-od
+    mean: -7.44
+    sd: 12.568418624682357
+    total: 146
+  - treatment: placebo
+    mean: -2.67
+    sd: 13.030156501730971
+    total: 147
+  dlqi:
+  - treatment: baricitinib-1mg-od
+    mean: -5.47
+    sd: 10.772622657828194
+    total: 147
+  - treatment: baricitinib-2mg-od
+    mean: -7.46
+    sd: 9.99493435065251
+    total: 146
+  - treatment: placebo
+    mean: -3.97
+    sd: 10.404184515405245
+    total: 147
+  pp-nrs:
+  - treatment: baricitinib-1mg-od
+    mean: -2.18
+    sd: 3.489862181866282
+    total: 147
+  - treatment: baricitinib-2mg-od
+    mean: -2.72
+    sd: 3.3472506112619826
+    total: 146
+  - treatment: placebo
+    mean: -1.32
+    sd: 3.424591947766766
+    total: 147
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -102,6 +154,43 @@ sources:
     - 666
     - 672
     - 678
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 668
+    - 674
+    - 680
+    note: 'changes from baseline; each SD = SE x sqrt(n); Baricitinib_1mg_OD: SE from the percentage change;
+      change from the percentage change (with rows 674, 680); Baricitinib_2mg_OD: SE from the percentage
+      change; change from the percentage change (with rows 668, 680); Placebo: SE from the percentage
+      change; change from the percentage change (with rows 668, 674)'
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 669
+    - 675
+    - 681
+    note: 'changes from baseline; each SD = SE x sqrt(n); Baricitinib_1mg_OD: SE from the SE of the difference
+      in change (with rows 675, 681); Baricitinib_2mg_OD: SE from the SE of the difference in change (with
+      rows 669, 681); Placebo: SE from the SE of the difference in change (with rows 669, 675)'
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 667
+    - 673
+    - 679
+    note: 'changes from baseline; each SD = SE x sqrt(n); Baricitinib_1mg_OD: SE from the SE of the difference
+      in change (with rows 673, 679); Baricitinib_2mg_OD: SE from the SE of the difference in change (with
+      rows 667, 679); Placebo: SE from the SE of the difference in change (with rows 667, 673)'
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 670
+    - 676
+    - 682
+    note: 'changes from baseline; each SD = SE x sqrt(n); Baricitinib_1mg_OD: SE from the SE of the difference
+      in change (with rows 676, 682); Baricitinib_2mg_OD: SE from the SE of the difference in change (with
+      rows 670, 682); Placebo: SE from the SE of the difference in change (with rows 670, 676)'
 rob1:
   domains:
     random_sequence_generation: low

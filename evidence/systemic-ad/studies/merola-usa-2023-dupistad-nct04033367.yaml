@@ -40,6 +40,42 @@ outcomes:
   - treatment: placebo
     events: 1
     total: 61
+  easi:
+  - treatment: dupilumab-600mg-300mg-q2w
+    mean: -20.1
+    sd: 11.607239120479944
+    total: 109
+  - treatment: placebo
+    mean: -13.2
+    sd: 11.52046006025801
+    total: 48
+  poem:
+  - treatment: dupilumab-600mg-300mg-q2w
+    mean: -13.63
+    sd: 7.496
+    total: 90
+  - treatment: placebo
+    mean: -4.44
+    sd: 6.824000000000001
+    total: 39
+  dlqi:
+  - treatment: dupilumab-600mg-300mg-q2w
+    mean: -11.82
+    sd: 6.503
+    total: 90
+  - treatment: placebo
+    mean: -7.54
+    sd: 6.801
+    total: 39
+  pp-nrs:
+  - treatment: dupilumab-600mg-300mg-q2w
+    mean: -3.9375
+    sd: 2.295
+    total: 110
+  - treatment: placebo
+    mean: -1.7708
+    sd: 2.2876
+    total: 48
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -74,6 +110,34 @@ sources:
     rows:
     - 1737
     - 1738
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2050
+    - 2051
+    note: 'changes from baseline; each SD = SE x sqrt(n); Dupilumab_600mg_300mg_q2w: SE from baseline
+      and follow-up, correlation 0.35; change as follow-up minus baseline; Placebo: SE from baseline and
+      follow-up, correlation 0.35; change as follow-up minus baseline'
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1831
+    - 1832
+    note: changes from baseline; each SD = SE x sqrt(n)
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1833
+    - 1834
+    note: changes from baseline; each SD = SE x sqrt(n)
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2054
+    - 2055
+    note: 'changes from baseline; each SD = SE x sqrt(n); Dupilumab_600mg_300mg_q2w: SE from the percentage
+      change; change from the percentage change; Placebo: SE from the percentage change; change from the
+      percentage change'
 rob1:
   domains:
     random_sequence_generation: unclear

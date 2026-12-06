@@ -26,6 +26,24 @@ outcomes:
   - treatment: dupilumab-600mg-300mg-q2w
     events: 153
     total: 360
+  poem:
+  - treatment: abrocitinib-200mg-od
+    mean: -14.2
+    sd: 5.824483839657507
+    total: 362
+  - treatment: dupilumab-600mg-300mg-q2w
+    mean: -12.8
+    sd: 5.848568644701763
+    total: 365
+  dlqi:
+  - treatment: abrocitinib-200mg-od
+    mean: -10.8
+    sd: 3.8776222726273657
+    total: 361
+  - treatment: dupilumab-600mg-300mg-q2w
+    mean: -10.0
+    sd: 4.374392368989337
+    total: 363
 sources:
   easi-75:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -47,6 +65,18 @@ sources:
     - 1008
     - 1009
     note: 'Abrocitinib_200mg_OD events rounded as the Seed''s code does: 197.974 -> 198'
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1016
+    - 1017
+    note: changes from baseline; each SD = SE x sqrt(n)
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1012
+    - 1013
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

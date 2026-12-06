@@ -25,6 +25,33 @@ outcomes:
   - treatment: placebo
     events: 4
     total: 74
+  easi:
+  - treatment: isb830-600mg-q2w
+    mean: -17.8374682
+    sd: 8.09731536
+    total: 53
+  - treatment: placebo
+    mean: -13.7584612
+    sd: 13.118571240000001
+    total: 51
+  poem:
+  - treatment: isb830-600mg-q2w
+    mean: -7.0
+    sd: 7.369999999999999
+    total: 52
+  - treatment: placebo
+    mean: -5.5
+    sd: 7.33
+    total: 51
+  dlqi:
+  - treatment: isb830-600mg-q2w
+    mean: -6.6
+    sd: 6.19
+    total: 52
+  - treatment: placebo
+    mean: -5.5
+    sd: 5.1
+    total: 51
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -45,6 +72,26 @@ sources:
     - 1072
     - 1073
     note: 'Placebo events rounded as the Seed''s code does: 3.996 -> 4'
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1060
+    - 1061
+    note: 'changes from baseline; each SD = SE x sqrt(n); ISB830_600mg_q2w: SE from the percentage change;
+      change from the percentage change; Placebo: SE from the percentage change; change from the percentage
+      change'
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1090
+    - 1091
+    note: changes from baseline; each SD = SE x sqrt(n)
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1084
+    - 1085
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

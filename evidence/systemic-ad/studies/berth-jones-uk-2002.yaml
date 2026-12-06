@@ -16,7 +16,7 @@ sources:
     rows:
     - 15
     - 17
-    note: 'crossover trial: counts used as the Seed extracted them (first period)'
+    note: 'crossover trial: data used as the Seed extracted them (first period)'
 rob1:
   domains:
     random_sequence_generation: low

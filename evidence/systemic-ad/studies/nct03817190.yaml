@@ -39,6 +39,24 @@ outcomes:
   - treatment: ds107-2g-od
     events: 17
     total: 109
+  easi:
+  - treatment: placebo
+    mean: 18.4269
+    sd: 70.16296229238974
+    total: 102
+  - treatment: ds107-2g-od
+    mean: 3.547
+    sd: 97.56665660165959
+    total: 99
+  pp-nrs:
+  - treatment: placebo
+    mean: 0.2244
+    sd: 4.9576082917046
+    total: 102
+  - treatment: ds107-2g-od
+    mean: 0.0258
+    sd: 6.762485308018385
+    total: 99
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -65,6 +83,18 @@ sources:
     rows:
     - 1054
     - 1055
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1046
+    - 1047
+    note: changes from baseline; each SD = SE x sqrt(n)
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1048
+    - 1049
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

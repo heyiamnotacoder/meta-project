@@ -82,6 +82,74 @@ outcomes:
   - treatment: medi3506-dose3-q4w
     events: 2
     total: 55
+  easi:
+  - treatment: placebo
+    mean: -14.782411
+    sd: 11.140267772465608
+    total: 55
+  - treatment: medi3506-dose1-q4w
+    mean: -14.478682000000001
+    sd: 9.358811463259917
+    total: 19
+  - treatment: medi3506-dose2-q4w
+    mean: -12.883948
+    sd: 9.824565771082264
+    total: 17
+  - treatment: medi3506-dose3-q4w
+    mean: -17.12546
+    sd: 11.530732914157015
+    total: 54
+  poem:
+  - treatment: placebo
+    mean: -5.4
+    sd: 7.9
+    total: 38
+  - treatment: medi3506-dose1-q4w
+    mean: -2.5
+    sd: 4.8
+    total: 15
+  - treatment: medi3506-dose2-q4w
+    mean: -3.7
+    sd: 8.7
+    total: 12
+  - treatment: medi3506-dose3-q4w
+    mean: -6.3
+    sd: 6.9
+    total: 40
+  dlqi:
+  - treatment: placebo
+    mean: -2.9
+    sd: 5.3
+    total: 38
+  - treatment: medi3506-dose1-q4w
+    mean: -2.1
+    sd: 6.5
+    total: 15
+  - treatment: medi3506-dose2-q4w
+    mean: -2.4
+    sd: 4.9
+    total: 12
+  - treatment: medi3506-dose3-q4w
+    mean: -2.7
+    sd: 4.9
+    total: 40
+  pp-nrs:
+  - treatment: placebo
+    mean: -1.41
+    sd: 0.356
+    total: 55
+  - treatment: medi3506-dose1-q4w
+    mean: -1.06
+    sd: 0.519
+    total: 19
+  - treatment: medi3506-dose2-q4w
+    mean: -2.01
+    sd: 0.595
+    total: 18
+  - treatment: medi3506-dose3-q4w
+    mean: -2.24
+    sd: 0.348
+    total: 55
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -125,6 +193,41 @@ sources:
     - 2093
     - 2094
     - 2095
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2056
+    - 2057
+    - 2058
+    - 2059
+    note: 'changes from baseline; each SD = SE x sqrt(n); Placebo: SE from the percentage change; change
+      from the percentage change; MEDI3506_Dose1_q4w: SE from the percentage change; change from the percentage
+      change; MEDI3506_Dose2_q4w: SE from the percentage change; change from the percentage change; MEDI3506_Dose3_q4w:
+      SE from the percentage change; change from the percentage change'
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2084
+    - 2085
+    - 2086
+    - 2087
+    note: changes from baseline; each SD = SE x sqrt(n)
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2080
+    - 2081
+    - 2082
+    - 2083
+    note: changes from baseline; each SD = SE x sqrt(n)
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2076
+    - 2077
+    - 2078
+    - 2079
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

@@ -40,6 +40,24 @@ outcomes:
   - treatment: placebo
     events: 0
     total: 33
+  easi:
+  - treatment: placebo
+    mean: -5.38
+    sd: 9.922
+    total: 33
+  - treatment: zpl3893787-30mg-od
+    mean: -10.72
+    sd: 9.679
+    total: 65
+  pp-nrs:
+  - treatment: placebo
+    mean: -2.66
+    sd: 2.057
+    total: 33
+  - treatment: zpl3893787-30mg-od
+    mean: -3.03
+    sd: 2.186
+    total: 65
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -66,6 +84,18 @@ sources:
     rows:
     - 614
     - 616
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 607
+    - 610
+    note: changes from baseline; each SD = SE x sqrt(n)
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 608
+    - 611
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

@@ -15,6 +15,9 @@ ANALYSES: dict[str, str] = {
     "easi-90": "easi90",
     "serious-adverse-events": "sae",
     "withdrawals-adverse-events": "wdr",
+    "easi": "easi",
+    "poem": "poem",
+    "dlqi": "qol",
+    "pp-nrs": "itch",
 }
-"""Outcome id -> the Seed's analysis (`OutcomeCodes` column). Binary Outcomes only so far:
-the four continuous ones wait for continuous Outcomes in the Bayesian engine (#31)."""
+"""Outcome id -> the Seed's analysis (`OutcomeCodes` column)."""

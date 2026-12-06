@@ -33,6 +33,42 @@ outcomes:
   - treatment: tralokinumab-600mg-300mg-q2w
     events: 56
     total: 138
+  easi:
+  - treatment: placebo
+    mean: -22.4
+    sd: 9.363759928575702
+    total: 137
+  - treatment: tralokinumab-600mg-300mg-q2w
+    mean: -26.4
+    sd: 9.397872099576585
+    total: 138
+  poem:
+  - treatment: placebo
+    mean: -8.3
+    sd: 6.945502141674135
+    total: 134
+  - treatment: tralokinumab-600mg-300mg-q2w
+    mean: -11.7
+    sd: 6.97137002317335
+    total: 135
+  dlqi:
+  - treatment: placebo
+    mean: -9.6
+    sd: 4.6303347611160905
+    total: 134
+  - treatment: tralokinumab-600mg-300mg-q2w
+    mean: -11.2
+    sd: 4.681879964287851
+    total: 137
+  pp-nrs:
+  - treatment: placebo
+    mean: -3.1
+    sd: 2.3323807579381204
+    total: 136
+  - treatment: tralokinumab-600mg-300mg-q2w
+    mean: -4.0
+    sd: 2.3409399821439254
+    total: 137
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -62,6 +98,30 @@ sources:
     - 873
     note: 'Placebo events rounded as the Seed''s code does: 35.62 -> 36; Tralokinumab_600mg_300mg_q2w
       events rounded as the Seed''s code does: 56.442 -> 56'
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 844
+    - 845
+    note: changes from baseline; each SD = SE x sqrt(n)
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 848
+    - 849
+    note: changes from baseline; each SD = SE x sqrt(n)
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 852
+    - 853
+    note: changes from baseline; each SD = SE x sqrt(n)
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 856
+    - 857
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

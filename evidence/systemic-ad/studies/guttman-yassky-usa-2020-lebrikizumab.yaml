@@ -83,6 +83,74 @@ outcomes:
   - treatment: placebo
     events: 1
     total: 52
+  easi:
+  - treatment: lebrikizumab-250mg-125mg-q4w
+    mean: -18.627699999999997
+    sd: 11.152699999999998
+    total: 73
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    mean: -18.3855
+    sd: 9.486
+    total: 75
+  - treatment: lebrikizumab-500mg-250mg-q4w
+    mean: -18.130399999999998
+    sd: 10.0346
+    total: 80
+  - treatment: placebo
+    mean: -11.8779
+    sd: 16.3285
+    total: 52
+  poem:
+  - treatment: lebrikizumab-250mg-125mg-q4w
+    mean: -8.9
+    sd: 7.4
+    total: 59
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    mean: -12.4
+    sd: 6.9
+    total: 59
+  - treatment: lebrikizumab-500mg-250mg-q4w
+    mean: -11.4
+    sd: 7.8
+    total: 62
+  - treatment: placebo
+    mean: -5.8
+    sd: 6.9
+    total: 24
+  dlqi:
+  - treatment: lebrikizumab-250mg-125mg-q4w
+    mean: -7.9
+    sd: 6.7
+    total: 59
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    mean: -9.7
+    sd: 7.1
+    total: 59
+  - treatment: lebrikizumab-500mg-250mg-q4w
+    mean: -9.2
+    sd: 6.8
+    total: 62
+  - treatment: placebo
+    mean: -5.9
+    sd: 6.9
+    total: 24
+  pp-nrs:
+  - treatment: lebrikizumab-250mg-125mg-q4w
+    mean: -2.7283999999999997
+    sd: 4.2256
+    total: 55
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    mean: -4.6056
+    sd: 4.225599999999999
+    total: 50
+  - treatment: lebrikizumab-500mg-250mg-q4w
+    mean: -3.5216
+    sd: 3.9476000000000004
+    total: 56
+  - treatment: placebo
+    mean: 0.3182
+    sd: 4.114400000000001
+    total: 22
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -126,6 +194,46 @@ sources:
     - 216
     - 222
     - 228
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 206
+    - 212
+    - 218
+    - 224
+    note: 'changes from baseline; each SD = SE x sqrt(n); Lebrikizumab_250mg_125mg_q4w: SE from the percentage
+      change; change from the percentage change; Lebrikizumab_500mg_250mg_q2w: SE from the percentage
+      change; change from the percentage change; Lebrikizumab_500mg_250mg_q4w: SE from the percentage
+      change; change from the percentage change; Placebo: SE from the percentage change; change from the
+      percentage change'
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 207
+    - 213
+    - 219
+    - 225
+    note: changes from baseline; each SD = SE x sqrt(n)
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 205
+    - 211
+    - 217
+    - 223
+    note: changes from baseline; each SD = SE x sqrt(n)
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 208
+    - 214
+    - 220
+    - 226
+    note: 'changes from baseline; each SD = SE x sqrt(n); Lebrikizumab_250mg_125mg_q4w: SE from the percentage
+      change; change from the percentage change; Lebrikizumab_500mg_250mg_q2w: SE from the percentage
+      change; change from the percentage change; Lebrikizumab_500mg_250mg_q4w: SE from the percentage
+      change; change from the percentage change; Placebo: SE from the percentage change; change from the
+      percentage change'
 rob1:
   domains:
     random_sequence_generation: unclear

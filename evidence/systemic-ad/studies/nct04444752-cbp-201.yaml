@@ -43,6 +43,23 @@ outcomes:
   - treatment: placebo
     events: 2
     total: 56
+  easi:
+  - treatment: cbp201-150mg-q2w
+    mean: -14.165516
+    sd: 8.565445713337807
+    total: 57
+  - treatment: cbp201-300mg-q2w
+    mean: -17.377371
+    sd: 10.326268684222368
+    total: 57
+  - treatment: cbp201-300mg-q4w
+    mean: -14.6558
+    sd: 8.05024172081414
+    total: 56
+  - treatment: placebo
+    mean: -9.980972000000001
+    sd: 8.732435662200315
+    total: 56
 sources:
   iga-success:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -65,6 +82,17 @@ sources:
     - 2213
     - 2214
     - 2215
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 2200
+    - 2201
+    - 2202
+    - 2203
+    note: 'changes from baseline; each SD = SE x sqrt(n); CBP201_150mg_Q2W: SE from the percentage change;
+      change from the percentage change; CBP201_300mg_Q2W: SE from the percentage change; change from
+      the percentage change; CBP201_300mg_Q4W: SE from the percentage change; change from the percentage
+      change; Placebo: SE from the percentage change; change from the percentage change'
 rob1:
   domains:
     random_sequence_generation: unclear

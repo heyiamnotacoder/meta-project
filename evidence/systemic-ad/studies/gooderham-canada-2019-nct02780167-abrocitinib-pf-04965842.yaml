@@ -101,6 +101,90 @@ outcomes:
   - treatment: placebo
     events: 9
     total: 56
+  easi:
+  - treatment: abrocitinib-100mg-od
+    mean: -15.753
+    sd: 12.226573131591438
+    total: 54
+  - treatment: abrocitinib-10mg-od
+    mean: -8.7391
+    sd: 13.55638332807033
+    total: 46
+  - treatment: abrocitinib-200mg-od
+    mean: -20.3196
+    sd: 10.568872062875775
+    total: 48
+  - treatment: abrocitinib-30mg-od
+    mean: -8.994700000000002
+    sd: 10.139669423404943
+    total: 45
+  - treatment: placebo
+    mean: -8.940800000000001
+    sd: 12.081973249458468
+    total: 52
+  poem:
+  - treatment: abrocitinib-100mg-od
+    mean: -11.4
+    sd: 8.08
+    total: 41
+  - treatment: abrocitinib-10mg-od
+    mean: -4.7
+    sd: 8.83
+    total: 31
+  - treatment: abrocitinib-200mg-od
+    mean: -15.1
+    sd: 6.990000000000001
+    total: 45
+  - treatment: abrocitinib-30mg-od
+    mean: -5.3
+    sd: 7.6
+    total: 33
+  - treatment: placebo
+    mean: -3.8
+    sd: 8.21
+    total: 36
+  dlqi:
+  - treatment: abrocitinib-100mg-od
+    mean: -9.8
+    sd: 8.18
+    total: 43
+  - treatment: abrocitinib-10mg-od
+    mean: -4.5
+    sd: 8.9
+    total: 31
+  - treatment: abrocitinib-200mg-od
+    mean: -9.5
+    sd: 7.279999999999999
+    total: 46
+  - treatment: abrocitinib-30mg-od
+    mean: -5.2
+    sd: 7.3
+    total: 33
+  - treatment: placebo
+    mean: -4.6
+    sd: 8.49
+    total: 36
+  pp-nrs:
+  - treatment: abrocitinib-100mg-od
+    mean: -4.21
+    sd: 3.5290000000000004
+    total: 43
+  - treatment: abrocitinib-10mg-od
+    mean: -2.13
+    sd: 3.711
+    total: 30
+  - treatment: abrocitinib-200mg-od
+    mean: -4.84
+    sd: 3.7850000000000006
+    total: 44
+  - treatment: abrocitinib-30mg-od
+    mean: -2.68
+    sd: 2.749
+    total: 31
+  - treatment: placebo
+    mean: -2.6
+    sd: 3.081
+    total: 35
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -150,6 +234,46 @@ sources:
     - 115
     - 121
     - 127
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 99
+    - 105
+    - 111
+    - 117
+    - 123
+    note: 'changes from baseline; each SD = SE x sqrt(n); Abrocitinib_100mg_OD: SE from the percentage
+      change; change from the percentage change; Abrocitinib_10mg_OD: SE from the percentage change; change
+      from the percentage change; Abrocitinib_200mg_OD: SE from the percentage change; change from the
+      percentage change; Abrocitinib_30mg_OD: SE from the percentage change; change from the percentage
+      change; Placebo: SE from the percentage change; change from the percentage change'
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 101
+    - 107
+    - 113
+    - 119
+    - 125
+    note: changes from baseline; each SD = SE x sqrt(n)
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 98
+    - 104
+    - 110
+    - 116
+    - 122
+    note: changes from baseline; each SD = SE x sqrt(n)
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 100
+    - 106
+    - 112
+    - 118
+    - 124
+    note: changes from baseline; each SD = SE x sqrt(n)
 rob1:
   domains:
     random_sequence_generation: low

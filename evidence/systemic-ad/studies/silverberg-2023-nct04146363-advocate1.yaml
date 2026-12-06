@@ -47,6 +47,42 @@ outcomes:
   - treatment: lebrikizumab-500mg-250mg-q2w
     events: 2
     total: 282
+  easi:
+  - treatment: placebo
+    mean: -11.036000000000001
+    sd: 14.356079583228839
+    total: 141
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    mean: -20.707200000000004
+    sd: 13.081256746964339
+    total: 283
+  poem:
+  - treatment: placebo
+    mean: -3.9
+    sd: 6.066827836686978
+    total: 71
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    mean: -11.3
+    sd: 6.729375899739885
+    total: 205
+  dlqi:
+  - treatment: placebo
+    mean: -2.9
+    sd: 12.100000000000001
+    total: 121
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    mean: -8.7
+    sd: 16.232606075427324
+    total: 239
+  pp-nrs:
+  - treatment: placebo
+    mean: -1.55855
+    sd: 3.380625192179695
+    total: 141
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    mean: -3.8376
+    sd: 3.149191439084008
+    total: 283
 sources:
   easi-50:
     file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
@@ -84,6 +120,34 @@ sources:
     rows:
     - 1733
     - 1734
+  easi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1849
+    - 1850
+    note: 'changes from baseline; each SD = SE x sqrt(n); Placebo: SE from the percentage change; change
+      from the percentage change; Lebrikizumab_500mg_250mg_q2w: SE from the percentage change; change
+      from the percentage change'
+  poem:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1727
+    - 1728
+    note: changes from baseline; each SD = SE x sqrt(n)
+  dlqi:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1725
+    - 1726
+    note: changes from baseline; each SD = SE x sqrt(n)
+  pp-nrs:
+    file: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s001.xlsx
+    rows:
+    - 1851
+    - 1852
+    note: 'changes from baseline; each SD = SE x sqrt(n); Placebo: SE from the percentage change; change
+      from the percentage change; Lebrikizumab_500mg_250mg_q2w: SE from the percentage change; change
+      from the percentage change'
 rob1:
   domains:
     random_sequence_generation: low
