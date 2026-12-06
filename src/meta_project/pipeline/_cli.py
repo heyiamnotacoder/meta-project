@@ -110,6 +110,9 @@ def main(argv: Sequence[str] | None = None) -> None:
             _now().date(),
         )
         for outcome in reproduction.outcomes:
+            if outcome.not_published is not None:
+                print(f"{outcome.outcome}: no published results to compare")
+                continue
             untraced = f"; not traced: {', '.join(outcome.untraced)}" if outcome.untraced else ""
             print(f"{outcome.outcome}: {outcome.matched}/{outcome.total} match{untraced}")
         if not reproduction.accounted_for:
