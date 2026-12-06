@@ -16,7 +16,6 @@ import pytest
 
 from meta_project.stats import (
     ArmContrast,
-    BayesianModel,
     BinaryArm,
     BinaryNetwork,
     BinaryStudy,
@@ -251,12 +250,3 @@ def test_the_baseline_standard_error_must_be_below_every_contrasts() -> None:
 def test_a_contrast_needs_a_positive_finite_standard_error(standard_error: float) -> None:
     with pytest.raises(UnsupportedNetworkError, match="standard error"):
         ArmContrast("a", 1.0, standard_error)
-
-
-def test_the_bayesian_engine_does_not_fit_contrast_level_studies_yet() -> None:
-    placebo_trial = BinaryStudy("P1", (BinaryArm("placebo", 10, 50), BinaryArm("a", 20, 50)))
-    paired = ContrastStudy("X1", "placebo", (ArmContrast("a", 0.5, 0.3),))
-    network = BinaryNetwork("placebo", (placebo_trial, paired), "higher")
-
-    with pytest.raises(UnsupportedNetworkError, match="#33"):
-        fit(network, BayesianModel("random", random_seed=1))

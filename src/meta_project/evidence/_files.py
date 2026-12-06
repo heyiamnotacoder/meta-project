@@ -63,6 +63,7 @@ from meta_project.evidence._types import (
     ArmMean,
     BaselineArm,
     BayesianAnalysis,
+    BayesianPriors,
     ContrastData,
     DataSource,
     Direction,
@@ -76,6 +77,7 @@ from meta_project.evidence._types import (
     FrequentistStyle,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
+    LogNormalVariance,
     NoDataReason,
     Outcome,
     OutcomeData,
@@ -85,6 +87,7 @@ from meta_project.evidence._types import (
     Purpose,
     ReportedWithoutData,
     ReproducedEstimate,
+    ReproducedRank,
     Republish,
     RoB1Judgement,
     RoB1Level,
@@ -236,7 +239,19 @@ def _read_seed_reproduction(path: Path) -> SeedReproduction | None:
                         upper=number(e["ours"][2]),
                         matches=bool(e["matches"]),
                     )
-                    for e in o["estimates"]
+                    for e in o.get("estimates", ())
+                ),
+                ranks=tuple(
+                    ReproducedRank(
+                        treatment=str(r["treatment"]),
+                        published=str(r["published"]),
+                        ours=number(r["ours"]),
+                        matches=bool(r["matches"]),
+                    )
+                    for r in o.get("ranks", ())
+                ),
+                not_published=(
+                    str(o["not_published"]) if o.get("not_published") is not None else None
                 ),
             )
             for o in data["outcomes"]
@@ -265,6 +280,7 @@ def write_seed_reproduction(
                     if o.trace
                     else {}
                 )
+                | ({"not_published": o.not_published} if o.not_published is not None else {})
                 | {
                     "estimates": [
                         {
@@ -280,6 +296,21 @@ def write_seed_reproduction(
                         for e in o.estimates
                     ]
                 }
+                | (
+                    {
+                        "ranks": [
+                            {
+                                "treatment": r.treatment,
+                                "published": r.published,
+                                "ours": rounded(r.ours),
+                                "matches": r.matches,
+                            }
+                            for r in o.ranks
+                        ]
+                    }
+                    if o.ranks
+                    else {}
+                )
                 for o in reproduction.outcomes
             ],
         },
@@ -456,12 +487,63 @@ def _parse_analysis(framework: Any, model: dict[str, Any]) -> Analysis:
                 raise EvidenceError(
                     "model.random_seed: a Bayesian analysis needs an integer random seed"
                 )
-            return BayesianAnalysis(effects=effects, random_seed=random_seed)
+            return BayesianAnalysis(
+                effects=effects, random_seed=random_seed, priors=_parse_priors(model)
+            )
         case _:
-            if "random_seed" in model:
-                raise EvidenceError("model.random_seed: only a Bayesian analysis takes one")
+            for key in ("random_seed", "priors"):
+                if key in model:
+                    raise EvidenceError(f"model.{key}: only a Bayesian analysis takes it")
             style = _one_of(model.get("style", "netmeta"), ("netmeta", "stata-reml"), "model.style")
             return FrequentistAnalysis(effects=effects, style=cast(FrequentistStyle, style))
+
+
+def _parse_priors(model: dict[str, Any]) -> dict[OutcomeKind, BayesianPriors]:
+    """`model.priors`: a Seed's own gemtc priors, by Outcome kind."""
+    priors: dict[OutcomeKind, BayesianPriors] = {}
+    for kind, data in _mapping(model.get("priors") or {}, "model.priors").items():
+        where = f"model.priors.{kind}"
+        _one_of(kind, tuple(EFFECT_MEASURES), "model.priors")
+        data = _mapping(data, where)
+        _only_keys(data, {"om_scale", "heterogeneity"}, where)
+        om_scale = data.get("om_scale")
+        heterogeneity = data.get("heterogeneity")
+        priors[cast(OutcomeKind, kind)] = BayesianPriors(
+            om_scale=None if om_scale is None else _positive(om_scale, f"{where}.om_scale"),
+            heterogeneity=None
+            if heterogeneity is None
+            else _parse_heterogeneity(heterogeneity, f"{where}.heterogeneity"),
+        )
+    return priors
+
+
+def _parse_heterogeneity(data: Any, where: str) -> LogNormalVariance:
+    data = _mapping(data, where)
+    _only_keys(data, {"variance", "meanlog", "sdlog"}, where)
+    if data.get("variance") != "lognormal" or not {"meanlog", "sdlog"} <= set(data):
+        raise EvidenceError(f"{where}: only {{variance: lognormal, meanlog, sdlog}}")
+    meanlog = data["meanlog"]
+    if not isinstance(meanlog, int | float) or isinstance(meanlog, bool):
+        raise EvidenceError(f"{where}.meanlog: a number")
+    return LogNormalVariance(float(meanlog), _positive(data["sdlog"], f"{where}.sdlog"))
+
+
+def _mapping(value: Any, where: str) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise EvidenceError(f"{where}: a mapping")
+    return value
+
+
+def _only_keys(data: dict[str, Any], allowed: set[str], where: str) -> None:
+    unknown = set(data) - allowed
+    if unknown:
+        raise EvidenceError(f"{where}: unknown keys {sorted(unknown)}")
+
+
+def _positive(value: Any, where: str) -> float:
+    if not isinstance(value, int | float) or isinstance(value, bool) or value <= 0:
+        raise EvidenceError(f"{where}: a positive number")
+    return float(value)
 
 
 def _parse_search(data: dict[str, Any]) -> SearchStrategy:

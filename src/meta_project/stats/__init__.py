@@ -6,7 +6,7 @@ studies that could not be pooled. The network is binary (odds ratios) or continu
 or standardised mean differences); each study gives arm-level data or contrast-level data
 (estimates vs a baseline arm with standard errors, ADR-0017). The model specification's
 type picks the engine: `FrequentistModel` (`netmeta`-style or Stata-REML-style) or
-`BayesianModel` (`gemtc`, arm-level binary networks only so far).
+`BayesianModel` (`gemtc`).
 """
 
 from meta_project.stats._bayesian import fit_bayesian
@@ -15,6 +15,7 @@ from meta_project.stats._types import (
     ArmContrast,
     BayesianDiagnostics,
     BayesianModel,
+    BayesianPriors,
     BinaryArm,
     BinaryNetwork,
     BinaryStudy,
@@ -32,13 +33,17 @@ from meta_project.stats._types import (
     FrequentistModel,
     FrequentistStyle,
     GlobalInconsistencyTest,
+    HeterogeneityPrior,
     Interval,
+    IntervalErrors,
+    LogNormalVariance,
     ModelSpec,
     MonteCarloStandardErrors,
     Network,
     NetworkFit,
     NoConnectedEvidenceError,
     NodeSplit,
+    NodeSplitMonteCarloErrors,
     NotConvergedError,
     NotPooled,
     NotPooledReason,
@@ -48,6 +53,7 @@ from meta_project.stats._types import (
     RelativeEffect,
     SamplerSettings,
     StudyEstimate,
+    UniformSD,
     UnsupportedNetworkError,
     global_inconsistency_test,
 )
@@ -56,6 +62,7 @@ __all__ = [
     "ArmContrast",
     "BayesianDiagnostics",
     "BayesianModel",
+    "BayesianPriors",
     "BinaryArm",
     "BinaryNetwork",
     "BinaryStudy",
@@ -73,13 +80,17 @@ __all__ = [
     "FrequentistModel",
     "FrequentistStyle",
     "GlobalInconsistencyTest",
+    "HeterogeneityPrior",
     "Interval",
+    "IntervalErrors",
+    "LogNormalVariance",
     "ModelSpec",
     "MonteCarloStandardErrors",
     "Network",
     "NetworkFit",
     "NoConnectedEvidenceError",
     "NodeSplit",
+    "NodeSplitMonteCarloErrors",
     "NotConvergedError",
     "NotPooled",
     "NotPooledReason",
@@ -89,6 +100,7 @@ __all__ = [
     "RelativeEffect",
     "SamplerSettings",
     "StudyEstimate",
+    "UniformSD",
     "UnsupportedNetworkError",
     "comparison_evidence",
     "fit",

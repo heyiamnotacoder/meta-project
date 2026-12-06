@@ -96,11 +96,34 @@ class FrequentistAnalysis:
 
 
 @dataclass(frozen=True)
+class LogNormalVariance:
+    """The between-study variance ~ log-normal(`meanlog`, `sdlog`²): gemtc's
+    `mtc.hy.prior("var", "dlnorm", meanlog, 1 / sdlog^2)`."""
+
+    meanlog: float
+    sdlog: float
+
+
+@dataclass(frozen=True)
+class BayesianPriors:
+    """A Seed's own gemtc priors for one kind of Outcome, as it set them in `mtc.model`
+    (`model.priors` in the definition). What it leaves out stays gemtc's default, and its
+    node-splits are fitted with gemtc's defaults, as `mtc.nodesplit` without priors."""
+
+    om_scale: float | None = None
+    """gemtc's `om.scale`, fixed; None to work it out from the data as gemtc does."""
+    heterogeneity: LogNormalVariance | None = None
+    """None for gemtc's default, the between-study SD ~ U(0, om.scale)."""
+
+
+@dataclass(frozen=True)
 class BayesianAnalysis:
     """Analysed like a Bayesian Seed (`gemtc`), with a fixed random seed (ADR-0002)."""
 
     effects: Effects
     random_seed: int
+    priors: Mapping[OutcomeKind, BayesianPriors] = field(default_factory=dict)
+    """The Seed's own priors by Outcome kind, where it set any."""
 
     @property
     def framework(self) -> Literal["bayesian"]:
@@ -381,6 +404,15 @@ class RoB1Judgement:
     source: DataSource | None = None
     """Where the judgements and their reasons were read."""
 
+    @property
+    def overall(self) -> RoB1Level:
+        """The study's overall risk of bias by the Cochrane Handbook's rule (v5.1, 8.7): high
+        if any domain is high, low only if every domain is judged low, otherwise unclear."""
+        levels = [self.domains.get(d) for d in ROB1_DOMAINS]
+        if "high" in levels:
+            return "high"
+        return "low" if all(level == "low" for level in levels) else "unclear"
+
 
 @dataclass(frozen=True)
 class RoB2Judgement:
@@ -397,6 +429,9 @@ class RoB2Judgement:
     overall_support: str | None = None
     """The reason for the overall judgement, where the judge gave one."""
 
+
+RoBJudgement = RoB2Judgement | RoB1Judgement
+"""A risk of bias judgement by either tool."""
 
 SourceKind = Literal["registry_results", "pmc_xml", "open_access_pdf", "abstract"]
 """Where the text an extraction read came from, best first (#14): posted registry
@@ -449,6 +484,12 @@ class IncludedStudy:
     """The study's RoB 1 judgement, for a Seed that assessed bias with RoB 1."""
     extraction: ExtractionProvenance | None = None
     """None for studies entered by hand, such as a Seed's."""
+
+    def risk_of_bias(self, outcome_id: str) -> "RoBJudgement | None":
+        """The judgement for the study's result on the Outcome: its RoB 2 for that Outcome,
+        which is specific to the result, else the Seed's RoB 1 for the whole study; None
+        until it is assessed."""
+        return self.rob2.get(outcome_id, self.rob1)
 
     @property
     def record(self) -> str | None:
@@ -725,6 +766,17 @@ class ReproducedEstimate:
 
 
 @dataclass(frozen=True)
+class ReproducedRank:
+    """One Treatment's SUCRA as the Seed printed it, against ours."""
+
+    treatment: str
+    published: str
+    ours: float | None
+    """None when our network has no ranking for the Treatment."""
+    matches: bool
+
+
+@dataclass(frozen=True)
 class Trace:
     """Why some of an Outcome's estimates do not reproduce the Seed's: what was found, with
     its evidence. It explains only the Treatments it names, so an estimate that stops
@@ -741,28 +793,38 @@ class OutcomeReproduction:
     """The Seed's results file, relative to the repository root."""
     estimates: tuple[ReproducedEstimate, ...]
     trace: Trace | None = None
+    ranks: tuple[ReproducedRank, ...] = ()
+    """The Seed's printed rankings (SUCRA), where it published them."""
+    not_published: str | None = None
+    """Set when the Seed published no results for the Outcome: what it says instead. There
+    is then nothing to compare, and the Outcome rests on the loaded data alone."""
+
+    def __post_init__(self) -> None:
+        if self.not_published is not None and (self.estimates or self.ranks or self.trace):
+            raise EvidenceError(
+                f"{self.outcome}: the Seed published no results, so there is nothing to compare"
+            )
 
     @property
     def matched(self) -> int:
-        return sum(e.matches for e in self.estimates)
+        return sum(e.matches for e in self.estimates) + sum(r.matches for r in self.ranks)
 
     @property
     def total(self) -> int:
-        return len(self.estimates)
+        return len(self.estimates) + len(self.ranks)
 
     @property
     def untraced(self) -> tuple[str, ...]:
-        """The Treatments whose estimates do not match and that no trace explains."""
+        """The Treatments whose estimates or rankings do not match and that no trace
+        explains."""
         traced = set(self.trace.treatments) if self.trace else set()
-        return tuple(
-            e.published.treatment
-            for e in self.estimates
-            if not e.matches and e.published.treatment not in traced
-        )
+        differing = [e.published.treatment for e in self.estimates if not e.matches]
+        differing += [r.treatment for r in self.ranks if not r.matches]
+        return tuple(dict.fromkeys(t for t in differing if t not in traced))
 
     @property
     def accounted_for(self) -> bool:
-        """Every estimate matches, or its mismatch is traced."""
+        """Every estimate and ranking matches, or its mismatch is traced."""
         return not self.untraced
 
 

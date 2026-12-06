@@ -34,6 +34,7 @@ from meta_project.search import (
     PubMedSource,
     SearchSource,
 )
+from meta_project.seed import fetch_seed, http_download
 
 
 def main(argv: Sequence[str] | None = None) -> None:
@@ -57,6 +58,15 @@ def main(argv: Sequence[str] | None = None) -> None:
             "records as a new dated version, one Living Meta-analysis at a time."
         ),
     )
+    fetch = commands.add_parser(
+        "seed-fetch",
+        help=(
+            "Download the Seed source files that are not in the repository (ADR-0018), "
+            "checked against their audited SHA-256."
+        ),
+    )
+    fetch.add_argument("living_meta_analysis_id")
+    fetch.add_argument("--seed-sources", type=Path, default=Path("seed-sources"))
     seed = commands.add_parser(
         "seed-load",
         help="Load a Seed's published data as Included Studies, for the Maintainer to sign off.",
@@ -79,6 +89,10 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     if args.command == "build-site":
         print(build_site_data(args.evidence, args.out))
+    elif args.command == "seed-fetch":
+        definition = EvidenceStore(args.evidence).load(args.living_meta_analysis_id).definition
+        fetched = fetch_seed(definition, args.seed_sources, http_download)
+        print(f"Fetched {len(fetched)} Seed source files.")
     elif args.command == "seed-load":
         loaded = load_seed_into(
             EvidenceStore(args.evidence), args.living_meta_analysis_id, args.seed_sources
@@ -96,6 +110,9 @@ def main(argv: Sequence[str] | None = None) -> None:
             _now().date(),
         )
         for outcome in reproduction.outcomes:
+            if outcome.not_published is not None:
+                print(f"{outcome.outcome}: no published results to compare")
+                continue
             untraced = f"; not traced: {', '.join(outcome.untraced)}" if outcome.untraced else ""
             print(f"{outcome.outcome}: {outcome.matched}/{outcome.total} match{untraced}")
         if not reproduction.accounted_for:

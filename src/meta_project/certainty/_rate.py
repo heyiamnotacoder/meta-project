@@ -12,7 +12,7 @@ from typing import Literal
 import numpy as np
 from scipy.stats import t as student_t
 
-from meta_project.evidence import RoB2Level
+from meta_project.evidence import RoB1Level, RoB2Level
 from meta_project.stats import (
     Comparison,
     ComparisonEvidence,
@@ -40,7 +40,12 @@ _DOWNGRADE: dict[Concern, int] = {
     "major-concerns": 2,
     "not-assessed": 0,
 }
-_ROB_SCORE: dict[RoB2Level, int] = {"low": -1, "some-concerns": 0, "high": 1}
+RoBLevel = RoB2Level | RoB1Level
+"""A study's overall risk of bias, by RoB 2 or a Seed's RoB 1."""
+
+_ROB_SCORE: dict[RoBLevel, int] = {"low": -1, "some-concerns": 0, "unclear": 0, "high": 1}
+"""An unclear RoB 1 counts as some concerns (the Maintainer's decision for the systemic
+Seed, ADR-0012)."""
 
 
 @dataclass(frozen=True)
@@ -71,10 +76,10 @@ class ComparisonCertainty:
 def rate_certainty(
     fit: NetworkFit,
     evidence: Sequence[ComparisonEvidence],
-    rob: Mapping[str, RoB2Level],
+    rob: Mapping[str, RoBLevel],
 ) -> tuple[ComparisonCertainty, ...]:
     """Rate each comparison in `evidence` (from `stats.comparison_evidence` on the network
-    that `fit` was fitted to). `rob` holds each assessed study's overall RoB 2 judgement;
+    that `fit` was fitted to). `rob` holds each assessed study's overall risk of bias;
     a study missing from it has not been assessed."""
     league = {(c.treatment, c.versus): c for c in fit.league}
     return tuple(_rate(fit, league[(e.treatment, e.versus)], e, rob) for e in evidence)
@@ -84,7 +89,7 @@ def _rate(
     fit: NetworkFit,
     comparison: Comparison,
     evidence: ComparisonEvidence,
-    rob: Mapping[str, RoB2Level],
+    rob: Mapping[str, RoBLevel],
 ) -> ComparisonCertainty:
     within = _within_study_bias(evidence.contributions, rob)
     reporting = _reporting_bias(evidence.direct)
@@ -110,7 +115,7 @@ def _rate(
 
 
 def _within_study_bias(
-    contributions: Mapping[str, float], rob: Mapping[str, RoB2Level]
+    contributions: Mapping[str, float], rob: Mapping[str, RoBLevel]
 ) -> DomainRating:
     """CINeMA's average RoB: the contribution-weighted mean of -1 (low), 0 (some concerns)
     and +1 (high), rounded to the nearest level."""
@@ -119,13 +124,14 @@ def _within_study_bias(
         return DomainRating(
             "not-assessed", f"Not rated until every study is assessed ({', '.join(unassessed)})."
         )
-    share: dict[RoB2Level, float] = {"low": 0.0, "some-concerns": 0.0, "high": 0.0}
+    share: dict[RoBLevel, float] = {"low": 0.0, "some-concerns": 0.0, "unclear": 0.0, "high": 0.0}
     for study_id, weight in contributions.items():
         share[rob[study_id]] += weight
     score = sum(_ROB_SCORE[level] * weight for level, weight in share.items())
+    unclear = f", {_percent(share['unclear'])} at unclear risk" if share["unclear"] else ""
     reason = (
         f"{_percent(share['low'])} of the evidence is from studies at low risk of bias, "
-        f"{_percent(share['some-concerns'])} with some concerns and "
+        f"{_percent(share['some-concerns'])} with some concerns{unclear} and "
         f"{_percent(share['high'])} at high risk."
     )
     if score < -0.5:

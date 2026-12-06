@@ -9,7 +9,7 @@ topical-ad: not live yet (the Maintainer has not signed off the loaded Seed data
 ## Once for the repository
 
 1. **Add the `ANTHROPIC_API_KEY` secret** (Settings → Secrets and variables → Actions → New repository secret). Screening and extraction can't run without it. `NCBI_API_KEY` is optional (faster PubMed).
-2. **Turn on GitHub Pages** (Settings → Pages → Source: GitHub Actions). Pages on a private repository needs a paid GitHub plan. The repository must stay private while restricted Seed copies are in it (ADR-0004).
+2. **Turn on GitHub Pages** (Settings → Pages → Source: GitHub Actions). The repository is public, so Pages is free. Restricted Seed source files are fetched, not committed (ADR-0018).
 3. Optional: set the `LLM_MONTHLY_CAP_USD` variable. The default cap is $50 a month (ADR-0006).
 
 ## For each pilot, in this order
@@ -31,4 +31,4 @@ Topical AD (first window 2023-06-29): on 2026-12-05 the Search Strategy found ab
 
 ## Systemic AD
 
-Systemic AD has no Living Meta-analysis yet: it waits for the choice of Drucker Seed file (#10). Its definition takes the same three queries as topical AD, with `search.seed_last_search` equal to the chosen Seed's last search (the parser refuses any other date).
+Systemic AD's Seed is Drucker et al., JAMA Dermatol 2024 (Supplement 1, #10). Its definition takes the same three queries as topical AD, with `search.seed_last_search` 2023-11-03, the Seed's last search (the parser refuses any other date). The Seed Reproduction of its binary Outcomes is recorded (`evidence/systemic-ad/seed-reproduction.yaml`): every odds ratio and SUCRA the Seed published (eTables 9 to 12) matches, and the two Outcomes it published no results for are marked so. It is fitted with the Seed's own priors and takes about 80 minutes. Before it goes live, the continuous Outcomes are loaded and reproduced (#10), the Maintainer signs off the loaded data and the PROSPERO registration is recorded.

@@ -19,11 +19,17 @@ const seed: Seed = {
       total: 28,
       trace: "Four head-to-head trials are missing.",
     },
+    {
+      outcomeId: "sae",
+      matched: 0,
+      total: 0,
+      notPublished: "Available from the authors on request.",
+    },
   ],
 };
 
 describe("SeedSection", () => {
-  it("cites the Seed, states its licence and shows each Outcome's reproduction", () => {
+  it("cites the Seed, states its licence and shows each Outcome's reproduction, or that the Seed published none", () => {
     render(
       <SeedSection
         livingMetaAnalysis="topical"
@@ -31,6 +37,7 @@ describe("SeedSection", () => {
         outcomeNames={{
           withdrawals: "Withdrawals due to adverse events",
           iga: "IGA success",
+          sae: "Serious adverse events",
         }}
       />,
     );
@@ -48,9 +55,10 @@ describe("SeedSection", () => {
       .getAllByRole("row")
       .map((row) => row.textContent);
     expect(rows).toEqual([
-      "OutcomePublished estimates reproducedWhy the others differ",
+      "OutcomePublished results reproducedWhy the others differ",
       "Withdrawals due to adverse events9 of 9",
       "IGA success0 of 28Four head-to-head trials are missing.",
+      "Serious adverse eventsNot publishedAvailable from the authors on request.",
     ]);
   });
 });

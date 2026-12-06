@@ -29,7 +29,7 @@ Not blockers, but they correct facts in the spec (#1):
 
 - Cell A1 of the STUDIES sheet reads "Copyright © 2023 EczemaTherapies [www.eczematherapies.com]. All rights reserved."
 - The site's [Terms and Conditions](https://eczematherapies.com/terms-and-conditions/) (Women's College Hospital, Ontario law) say: "WCH authorizes you to view or download a single copy of the material on the WCH Website solely for your personal, non-commercial use … Any other use of the material is strictly prohibited without WCH's prior written permission."
-- Building a public website from it, even one showing only derived estimates, is "other use". Verdict: **do not republish arm-level data or derived estimates without written permission.** We keep the downloaded copy in this private repository as an audit record only. Whether that counts as "a single copy … personal, non-commercial use" is arguable, because the repository is cloned into CI and agent sessions. Option A was chosen, so nothing built for the site reads this file. We keep it privately as a benchmark reference only: its extra studies record which trials Drucker's team included manually after Nov 2023 (story 72, #22). It must be removed before the repository is ever made public (see ADR-0004).
+- Building a public website from it, even one showing only derived estimates, is "other use". Verdict: **do not republish arm-level data or derived estimates without written permission.** Option A was chosen, so nothing built for the site reads this file. The Maintainer keeps one copy privately, outside the repository, as a benchmark reference only: its extra studies record which trials Drucker's team included manually after Nov 2023 (story 72, #22). The repository was made public on 2026-12-05, so this file and the other files from eczematherapies.com are no longer in it (ADR-0018); its hash stays in `SHA256SUMS`.
 
 **JAMA Dermatol 2024 Supplement 1** (`jamadermatol-e242192-s001.xlsx`):
 
@@ -93,7 +93,7 @@ From the `gemtc` code (`AD-NMA-Nov-2023-statistical-code.docx`), for #8:
 
 - The OSF project has no licence set. With no licence, the authors keep their default copyright, so we have no grant to redistribute the files.
 - The review itself is CC BY-NC 4.0, but that covers the article, not the OSF files.
-- Verdict: **show derived estimates plus primary-trial citations only.** This is the fallback the spec already defines (user story 36). Seed extraction (#9) reads the OSF workbooks, so the arm-level numbers in our evidence store for Cochrane Seed studies stay unpublished, even after we check them by hand. Only arm-level data for studies the pipeline adds later, extracted from their own reports, may be republished.
+- Verdict: **show derived estimates plus primary-trial citations only.** This is the fallback the spec already defines (user story 36). Seed extraction (#9) reads the OSF workbooks, so the site shows no arm-level numbers for Cochrane Seed studies, even after we check them by hand. The study files that hold them stay in the repository, which is public: the Maintainer accepted that on 2026-12-06 (ADR-0018). Only arm-level data for studies the pipeline adds later, extracted from their own reports, may be republished. Since the repository is public, the workbooks are not committed: `meta-project seed-fetch topical-ad` downloads them from OSF and checks their hashes (ADR-0018).
 
 ### Structure
 
@@ -142,7 +142,7 @@ Rows with numeric data:
 
 - The repository has no licence file.
 - The BMJ article is CC BY 4.0, and its data availability statement says "The full dataset … [is] freely available online at GitHub".
-- Verdict: **using the data as a test fixture in this private repository is fine.** It is never shown on the site. If this repository is made public, this copy can stay (the authors call it freely available), with the attribution in `SOURCE.md`. Asking the authors to add a licence would remove any doubt.
+- Verdict: **using the data as a test fixture in this repository is fine.** It is never shown on the site. If this repository is made public, this copy can stay (the authors call it freely available), with the attribution in `SOURCE.md`. Asking the authors to add a licence would remove any doubt.
 
 ### Structure
 

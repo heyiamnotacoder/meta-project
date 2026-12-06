@@ -5,7 +5,7 @@ means and SDs for a continuous one (ADR-0016)."""
 
 import re
 from collections.abc import Collection, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from typing import Any, cast
 
@@ -13,7 +13,9 @@ from meta_project.evidence import (
     ROB2_LEVELS,
     ROB2_PARALLEL_DOMAINS,
     STUDY_DESIGNS,
+    ArmCount,
     ArmData,
+    ArmMean,
     ExtractionProvenance,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
@@ -44,6 +46,7 @@ from meta_project.extraction._design_rules import (
     apply_design_rules,
     describe,
 )
+from meta_project.extraction._score_type import OtherScore, other_score
 from meta_project.extraction._spread import ReportedSpread, SdSource, describe_derived, sd_from
 from meta_project.llm import LlmClient, LlmError, LlmRequest
 from meta_project.retrieval import SourceText
@@ -118,9 +121,16 @@ def extract(
     parsed_outcomes: dict[str, _Parsed] = {}
     unusable: dict[str, ReportedWithoutData] = {}
     rob2: dict[str, RoB2Judgement] = {}
+    smd_other_score: dict[str, OtherScore] = {}
     for outcome in definition.outcomes:  # definition order, the first answer for each
         raw = next((o for o in raw_outcomes if _get(o, "outcome") == outcome.id), None)
         parsed = None if raw is None else _reported_outcome(raw, outcome.kind, treatments)
+        other = other_score(raw) if outcome.kind == "continuous" else None
+        if isinstance(parsed, _Parsed) and other is not None:
+            if outcome.effect_measure == "MD":
+                parsed = replace(parsed, score_clause=(other.pooled(),))
+            else:
+                smd_other_score[outcome.id] = other
         if isinstance(parsed, ReportedWithoutData):
             unusable[outcome.id] = parsed
         elif parsed is not None:
@@ -129,17 +139,32 @@ def extract(
             if (judgement := _rob2(_get(raw, "rob2"))) is not None:
                 rob2[outcome.id] = judgement
     applied = apply_design_rules(design, reported)
-    outcomes = {o: arms for o, arms in applied.outcomes.items() if len(arms) >= 2}
+    analysable = {o: arms for o, arms in applied.outcomes.items() if len(arms) >= 2}
     notes = {
         o: _note(
             parsed_outcomes[o].derived_for(applied.adjustments.get(o, ())),
             applied.adjustments.get(o, ()),
         )
-        for o in outcomes
+        for o in analysable
     }
     unusable |= {
         o: ReportedWithoutData("unusable-design", reason) for o, reason in applied.unusable.items()
     }
+    # An SMD never pools the other score type: its data goes to the Maintainer instead.
+    existing = {t.id for t in definition.treatments}
+    other_score_mismatches: list[OutcomeMismatch] = []
+    for o, other in smd_other_score.items():
+        if o not in analysable:
+            continue
+        arms = analysable.pop(o)
+        in_network = _arms_on(arms, existing)
+        if len(in_network) >= 2:
+            other_score_mismatches.append(
+                OutcomeMismatch(o, other.reported_as, other.why, in_network, note=notes[o])
+            )
+        else:
+            unusable[o] = ReportedWithoutData("data-not-extractable", other.why)
+    outcomes = analysable
     label = data.get("study_label")
     unmapped = data.get("unmapped_arms")
     return Extraction(
@@ -169,8 +194,14 @@ def extract(
         ),
         new_treatments=treatments.used_new(outcomes),
         unmapped_arms=tuple(str(a) for a in unmapped) if isinstance(unmapped, list) else (),
-        mismatches=_mismatches(
-            data.get("outcome_mismatches"), definition, design, {*outcomes, *unusable}
+        mismatches=(
+            *other_score_mismatches,
+            *_mismatches(
+                data.get("outcome_mismatches"),
+                definition,
+                design,
+                {*outcomes, *unusable, *(m.outcome for m in other_score_mismatches)},
+            ),
         ),
     )
 
@@ -314,10 +345,13 @@ class _Parsed:
     """A clause for each kind of SD derived for `outcome.arms`, for the provenance."""
     first_period_derived: tuple[str, ...] = ()
     """The same for `outcome.first_period_arms`."""
+    score_clause: tuple[str, ...] = ()
+    """A clause when an MD Outcome pools the other score type than its definition's."""
 
     def derived_for(self, adjustments: Sequence[Adjustment]) -> tuple[str, ...]:
         """The clauses for the arms the design rules used."""
-        return self.first_period_derived if FirstPeriodData() in adjustments else self.derived
+        used = self.first_period_derived if FirstPeriodData() in adjustments else self.derived
+        return (*self.score_clause, *used)
 
 
 def _reported_outcome(
@@ -465,6 +499,14 @@ def _rob2(raw: object) -> RoB2Judgement | None:
 
 def _text(value: object) -> str | None:
     return value.strip() if isinstance(value, str) and value.strip() else None
+
+
+def _arms_on(arms: ArmData, treatments: Collection[str]) -> ArmData:
+    """`arms` on `treatments` only: a Treatment new to the network is added only with
+    pooled data."""
+    if all(isinstance(a, ArmMean) for a in arms):
+        return tuple(a for a in arms if isinstance(a, ArmMean) and a.treatment in treatments)
+    return tuple(a for a in arms if isinstance(a, ArmCount) and a.treatment in treatments)
 
 
 def _get(value: object, key: str) -> Any:

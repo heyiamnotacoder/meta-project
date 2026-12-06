@@ -1,0 +1,555 @@
+run_on: 2026-12-06
+tolerance: Each odds ratio's posterior median and 95% credible interval bound within 0.02 on the log scale
+  of the values that round to the Seed's printed one, or within twice our Monte Carlo error where that
+  is larger. Each SUCRA within 3 percentage points of the Seed's.
+outcomes:
+- outcome: easi-50
+  source: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s002.pdf
+    (eTable 9)
+  estimates:
+  - treatment: abrocitinib-100mg-od
+    published:
+    - '4.6'
+    - '3.4'
+    - '6.1'
+    ours:
+    - 4.5552
+    - 3.4402
+    - 6.0891
+    matches: true
+  - treatment: abrocitinib-200mg-od
+    published:
+    - '10.1'
+    - '7.4'
+    - '14.0'
+    ours:
+    - 10.1092
+    - 7.4123
+    - 13.91
+    matches: true
+  - treatment: baricitinib-2mg-od
+    published:
+    - '2.6'
+    - '2.0'
+    - '3.3'
+    ours:
+    - 2.5525
+    - 2.0014
+    - 3.2602
+    matches: true
+  - treatment: baricitinib-4mg-od
+    published:
+    - '3.1'
+    - '2.3'
+    - '4.0'
+    ours:
+    - 3.0592
+    - 2.3457
+    - 4.012
+    matches: true
+  - treatment: dupilumab-600mg-300mg-q2w
+    published:
+    - '6.5'
+    - '5.3'
+    - '7.9'
+    ours:
+    - 6.481
+    - 5.3153
+    - 7.9183
+    matches: true
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    published:
+    - '4.5'
+    - '3.4'
+    - '6.0'
+    ours:
+    - 4.4978
+    - 3.3854
+    - 6.0038
+    matches: true
+  - treatment: tralokinumab-600mg-300mg-q2w
+    published:
+    - '2.7'
+    - '2.2'
+    - '3.5'
+    ours:
+    - 2.7292
+    - 2.1558
+    - 3.4509
+    matches: true
+  - treatment: upadacitinib-15mg-od
+    published:
+    - '11.3'
+    - '6.3'
+    - '20.8'
+    ours:
+    - 11.2212
+    - 6.2892
+    - 20.5947
+    matches: true
+  - treatment: upadacitinib-30mg-od
+    published:
+    - '16.6'
+    - '8.9'
+    - '32.5'
+    ours:
+    - 16.5228
+    - 8.9708
+    - 32.2291
+    matches: true
+  ranks:
+  - treatment: abrocitinib-100mg-od
+    published: '0.79'
+    ours: 0.7906
+    matches: true
+  - treatment: abrocitinib-200mg-od
+    published: '0.95'
+    ours: 0.9437
+    matches: true
+  - treatment: baricitinib-2mg-od
+    published: '0.58'
+    ours: 0.5747
+    matches: true
+  - treatment: baricitinib-4mg-od
+    published: '0.66'
+    ours: 0.656
+    matches: true
+  - treatment: dupilumab-600mg-300mg-q2w
+    published: '0.89'
+    ours: 0.8836
+    matches: true
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    published: '0.79'
+    ours: 0.7873
+    matches: true
+  - treatment: placebo
+    published: '0.15'
+    ours: 0.1532
+    matches: true
+  - treatment: tralokinumab-600mg-300mg-q2w
+    published: '0.61'
+    ours: 0.6056
+    matches: true
+  - treatment: upadacitinib-15mg-od
+    published: '0.95'
+    ours: 0.9504
+    matches: true
+  - treatment: upadacitinib-30mg-od
+    published: '0.98'
+    ours: 0.982
+    matches: true
+- outcome: easi-75
+  source: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s002.pdf
+    (eTable 10)
+  estimates:
+  - treatment: abrocitinib-100mg-od
+    published:
+    - '4.6'
+    - '3.4'
+    - '6.4'
+    ours:
+    - 4.6283
+    - 3.3542
+    - 6.3257
+    matches: true
+  - treatment: abrocitinib-200mg-od
+    published:
+    - '9.8'
+    - '7.4'
+    - '13.3'
+    ours:
+    - 9.7828
+    - 7.3139
+    - 13.1405
+    matches: true
+  - treatment: baricitinib-2mg-od
+    published:
+    - '2.6'
+    - '2.0'
+    - '3.5'
+    ours:
+    - 2.6167
+    - 1.9671
+    - 3.5167
+    matches: true
+  - treatment: baricitinib-4mg-od
+    published:
+    - '3.0'
+    - '2.2'
+    - '4.2'
+    ours:
+    - 3.029
+    - 2.2193
+    - 4.1466
+    matches: true
+  - treatment: dupilumab-600mg-300mg-q2w
+    published:
+    - '6.2'
+    - '5.0'
+    - '7.5'
+    ours:
+    - 6.1591
+    - 5.0693
+    - 7.5156
+    matches: true
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    published:
+    - '4.5'
+    - '3.5'
+    - '6.0'
+    ours:
+    - 4.5113
+    - 3.4155
+    - 5.9288
+    matches: true
+  - treatment: tralokinumab-600mg-300mg-q2w
+    published:
+    - '2.3'
+    - '1.8'
+    - '2.9'
+    ours:
+    - 2.2917
+    - 1.7697
+    - 2.9503
+    matches: true
+  - treatment: upadacitinib-15mg-od
+    published:
+    - '7.7'
+    - '5.9'
+    - '10.0'
+    ours:
+    - 7.641
+    - 5.9347
+    - 9.9566
+    matches: true
+  - treatment: upadacitinib-30mg-od
+    published:
+    - '12.9'
+    - '10.2'
+    - '16.6'
+    ours:
+    - 12.9718
+    - 10.2004
+    - 16.5779
+    matches: true
+  ranks:
+  - treatment: abrocitinib-100mg-od
+    published: '0.74'
+    ours: 0.7364
+    matches: true
+  - treatment: abrocitinib-200mg-od
+    published: '0.93'
+    ours: 0.9299
+    matches: true
+  - treatment: baricitinib-2mg-od
+    published: '0.53'
+    ours: 0.5324
+    matches: true
+  - treatment: baricitinib-4mg-od
+    published: '0.59'
+    ours: 0.5921
+    matches: true
+  - treatment: dupilumab-600mg-300mg-q2w
+    published: '0.83'
+    ours: 0.828
+    matches: true
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    published: '0.73'
+    ours: 0.7296
+    matches: true
+  - treatment: placebo
+    published: '0.14'
+    ours: 0.1455
+    matches: true
+  - treatment: tralokinumab-600mg-300mg-q2w
+    published: '0.47'
+    ours: 0.4737
+    matches: true
+  - treatment: upadacitinib-15mg-od
+    published: '0.89'
+    ours: 0.8837
+    matches: true
+  - treatment: upadacitinib-30mg-od
+    published: '0.97'
+    ours: 0.9694
+    matches: true
+- outcome: easi-90
+  source: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s002.pdf
+    (eTable 11)
+  estimates:
+  - treatment: abrocitinib-100mg-od
+    published:
+    - '5.6'
+    - '3.9'
+    - '7.9'
+    ours:
+    - 5.5455
+    - 3.94
+    - 7.9113
+    matches: true
+  - treatment: abrocitinib-200mg-od
+    published:
+    - '10.6'
+    - '7.8'
+    - '14.3'
+    ours:
+    - 10.5133
+    - 7.7857
+    - 14.4262
+    matches: true
+  - treatment: baricitinib-2mg-od
+    published:
+    - '2.5'
+    - '1.7'
+    - '3.5'
+    ours:
+    - 2.4106
+    - 1.6829
+    - 3.4811
+    matches: true
+  - treatment: baricitinib-4mg-od
+    published:
+    - '3.3'
+    - '2.3'
+    - '4.8'
+    ours:
+    - 3.236
+    - 2.2243
+    - 4.78
+    matches: true
+  - treatment: dupilumab-600mg-300mg-q2w
+    published:
+    - '6.2'
+    - '5.0'
+    - '7.7'
+    ours:
+    - 6.1811
+    - 5.0064
+    - 7.6663
+    matches: true
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    published:
+    - '4.1'
+    - '3.0'
+    - '5.5'
+    ours:
+    - 3.9866
+    - 3.0067
+    - 5.3531
+    matches: true
+  - treatment: tralokinumab-600mg-300mg-q2w
+    published:
+    - '2.3'
+    - '1.7'
+    - '3.0'
+    ours:
+    - 2.2701
+    - 1.742
+    - 2.9674
+    matches: true
+  - treatment: upadacitinib-15mg-od
+    published:
+    - '8.5'
+    - '6.5'
+    - '11.2'
+    ours:
+    - 8.5743
+    - 6.5934
+    - 11.1997
+    matches: true
+  - treatment: upadacitinib-30mg-od
+    published:
+    - '16.1'
+    - '12.6'
+    - '20.6'
+    ours:
+    - 16.1083
+    - 12.7467
+    - 20.762
+    matches: true
+  ranks:
+  - treatment: abrocitinib-100mg-od
+    published: '0.67'
+    ours: 0.6864
+    matches: true
+  - treatment: abrocitinib-200mg-od
+    published: '0.87'
+    ours: 0.8814
+    matches: true
+  - treatment: baricitinib-2mg-od
+    published: '0.35'
+    ours: 0.358
+    matches: true
+  - treatment: baricitinib-4mg-od
+    published: '0.47'
+    ours: 0.4806
+    matches: true
+  - treatment: dupilumab-600mg-300mg-q2w
+    published: '0.72'
+    ours: 0.7325
+    matches: true
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    published: '0.55'
+    ours: 0.5621
+    matches: true
+  - treatment: placebo
+    published: '0.09'
+    ours: 0.1032
+    matches: true
+  - treatment: tralokinumab-600mg-300mg-q2w
+    published: '0.32'
+    ours: 0.3331
+    matches: true
+  - treatment: upadacitinib-15mg-od
+    published: '0.82'
+    ours: 0.8349
+    matches: true
+  - treatment: upadacitinib-30mg-od
+    published: '0.93'
+    ours: 0.9459
+    matches: true
+- outcome: iga-success
+  source: seed-sources/drucker-living-nma/jama-dermatol-2024-supplement/jamadermatol-e242192-s002.pdf
+    (eTable 12)
+  estimates:
+  - treatment: abrocitinib-100mg-od
+    published:
+    - '4.4'
+    - '3.2'
+    - '6.0'
+    ours:
+    - 4.3675
+    - 3.1762
+    - 6.0599
+    matches: true
+  - treatment: abrocitinib-200mg-od
+    published:
+    - '8.4'
+    - '6.3'
+    - '11.2'
+    ours:
+    - 8.367
+    - 6.3337
+    - 11.1641
+    matches: true
+  - treatment: baricitinib-2mg-od
+    published:
+    - '2.4'
+    - '1.8'
+    - '3.3'
+    ours:
+    - 2.3895
+    - 1.7372
+    - 3.2899
+    matches: true
+  - treatment: baricitinib-4mg-od
+    published:
+    - '3.1'
+    - '2.2'
+    - '4.4'
+    ours:
+    - 3.0998
+    - 2.2244
+    - 4.364
+    matches: true
+  - treatment: dupilumab-600mg-300mg-q2w
+    published:
+    - '5.3'
+    - '4.2'
+    - '6.6'
+    ours:
+    - 5.2971
+    - 4.2301
+    - 6.6518
+    matches: true
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    published:
+    - '4.0'
+    - '3.0'
+    - '5.3'
+    ours:
+    - 3.9114
+    - 2.9839
+    - 5.1484
+    matches: true
+  - treatment: tralokinumab-600mg-300mg-q2w
+    published:
+    - '2.0'
+    - '1.6'
+    - '2.5'
+    ours:
+    - 1.9787
+    - 1.5672
+    - 2.506
+    matches: true
+  - treatment: upadacitinib-15mg-od
+    published:
+    - '8.4'
+    - '6.4'
+    - '11.1'
+    ours:
+    - 8.4834
+    - 6.4539
+    - 11.3355
+    matches: true
+  - treatment: upadacitinib-30mg-od
+    published:
+    - '15.3'
+    - '11.6'
+    - '20.3'
+    ours:
+    - 15.4754
+    - 11.7805
+    - 20.6853
+    matches: true
+  ranks:
+  - treatment: abrocitinib-100mg-od
+    published: '0.72'
+    ours: 0.7196
+    matches: true
+  - treatment: abrocitinib-200mg-od
+    published: '0.89'
+    ours: 0.8792
+    matches: true
+  - treatment: baricitinib-2mg-od
+    published: '0.50'
+    ours: 0.4998
+    matches: true
+  - treatment: baricitinib-4mg-od
+    published: '0.61'
+    ours: 0.6034
+    matches: true
+  - treatment: dupilumab-600mg-300mg-q2w
+    published: '0.79'
+    ours: 0.7822
+    matches: true
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    published: '0.69'
+    ours: 0.6863
+    matches: true
+  - treatment: placebo
+    published: '0.17'
+    ours: 0.1706
+    matches: true
+  - treatment: tralokinumab-600mg-300mg-q2w
+    published: '0.42'
+    ours: 0.4196
+    matches: true
+  - treatment: upadacitinib-15mg-od
+    published: '0.89'
+    ours: 0.8813
+    matches: true
+  - treatment: upadacitinib-30mg-od
+    published: '0.96'
+    ours: 0.9504
+    matches: true
+- outcome: serious-adverse-events
+  source: https://doi.org/10.1001/jamadermatol.2024.2192
+  not_published: 'The Seed published no results for this Outcome. Its article (Methods) says: results
+    for complete networks and other outcomes are available from the authors on request.'
+  estimates: []
+- outcome: withdrawals-adverse-events
+  source: https://doi.org/10.1001/jamadermatol.2024.2192
+  not_published: 'The Seed published no results for this Outcome. Its article (Methods) says: results
+    for complete networks and other outcomes are available from the authors on request.'
+  estimates: []

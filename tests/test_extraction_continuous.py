@@ -137,7 +137,17 @@ def _mean_arm(
     }
 
 
-def _outcome(outcome: str, arms: list[dict[str, Any]]) -> dict[str, Any]:
+CONTINUOUS = {"itch", "qol"}
+
+
+def _outcome(
+    outcome: str,
+    arms: list[dict[str, Any]],
+    score: str = "change_from_baseline",
+    score_differs: bool = False,
+) -> dict[str, Any]:
+    """A scripted Outcome; a continuous one says which score its numbers are, and whether
+    the Outcome's definition asks for the other one."""
     return {
         "outcome": outcome,
         "arms": arms,
@@ -145,6 +155,7 @@ def _outcome(outcome: str, arms: list[dict[str, Any]]) -> dict[str, Any]:
         "paired_estimate": False,
         "cluster_adjusted_estimate": False,
         "rob2": ROB2,
+        **({"score": score, "score_differs": score_differs} if outcome in CONTINUOUS else {}),
     }
 
 
@@ -271,11 +282,11 @@ def test_numbers_that_give_no_usable_sd_leave_the_outcome_not_extractable(
 def test_continuous_data_defined_differently_is_kept_apart_as_means_for_the_maintainer(
     store: EvidenceStore,
 ) -> None:
-    # The itch score at week 16, not its change from baseline; two cream arms combine.
+    # Another itch scale than the one the MD Outcome names; two cream arms combine.
     flagged = {
         "outcome": "itch",
-        "reported_as": "Itch NRS at week 16",
-        "why": "A follow-up score, not a change from baseline.",
+        "reported_as": "Itch VAS (0-100 mm), change from baseline at week 16",
+        "why": "Another scale than the Itch NRS the Outcome names.",
         "arms": [
             _mean_arm("vehicle", 6.1, 50, sd=2.0),
             _mean_arm("cream", 4.0, 40, sd=2.0, arm="Cream am"),
@@ -324,3 +335,83 @@ def test_continuous_data_defined_differently_is_kept_apart_as_means_for_the_main
     assert placed.outcomes["qol"] == mismatch.arms
     assert placed.extraction is not None
     assert combined in placed.extraction.notes["qol"]
+
+
+def test_an_md_outcome_pools_the_other_score_type_and_says_so(store: EvidenceStore) -> None:
+    # The Outcome is a change from baseline; the trial gives follow-up scores only. An MD
+    # may pool both (Cochrane Handbook 10.5.2), as the Maintainer chose.
+    study = _extract(
+        store,
+        [
+            _outcome(
+                "itch",
+                [_mean_arm("vehicle", 6.1, 50, sd=2.0), _mean_arm("cream", 4.2, 50, sd=2.1)],
+                score="follow_up",
+                score_differs=True,
+            )
+        ],
+    ).study
+
+    assert study.outcomes["itch"] == (
+        ArmMean("vehicle", 6.1, 2.0, 50),
+        ArmMean("cream", 4.2, 2.1, 50),
+    )
+    assert study.extraction is not None
+    assert study.extraction.notes["itch"] == (
+        "Follow-up scores pooled with change-from-baseline scores, as an MD may "
+        "(Cochrane Handbook 10.5.2)."
+    )
+
+
+def test_an_smd_outcome_never_mixes_score_types_so_the_maintainer_decides(
+    store: EvidenceStore,
+) -> None:
+    extraction = _extract(
+        store,
+        [
+            _outcome(
+                "qol",
+                [_mean_arm("vehicle", 6.1, 50, sd=2.0), _mean_arm("cream", 4.2, 50, sd=2.1)],
+                score="change_from_baseline",
+                score_differs=True,
+            )
+        ],
+    )
+
+    assert "qol" not in extraction.study.outcomes
+    [mismatch] = extraction.mismatches
+    assert mismatch.outcome == "qol"
+    assert mismatch.reported_as == "change-from-baseline scores"
+    assert "Cochrane Handbook 10.5.2" in mismatch.why
+    assert [a.total for a in mismatch.arms] == [50, 50]
+
+
+def test_an_smd_outcome_of_the_other_score_type_is_never_lost(store: EvidenceStore) -> None:
+    # A crossover's first-period data still reaches the Maintainer ...
+    crossover = _outcome(
+        "qol",
+        [_mean_arm("vehicle", 6.0, 40, sd=2.0), _mean_arm("cream", 4.0, 40, sd=2.0)],
+        score="follow_up",
+        score_differs=True,
+    )
+    crossover["first_period_arms"] = [
+        _mean_arm("vehicle", 6.2, 20, sd=2.0),
+        _mean_arm("cream", 4.1, 20, sd=2.0),
+    ]
+    extraction = _extract(
+        store, [crossover], design={"kind": "crossover", "mean_cluster_size": None, "icc": None}
+    )
+    [mismatch] = extraction.mismatches
+    assert [a.total for a in mismatch.arms] == [20, 20]
+    assert mismatch.note == "First-period data used."
+
+    # ... and numbers that can't be used are listed as such, like any other Outcome's.
+    unusable = _outcome(
+        "qol",
+        [_mean_arm("vehicle", 6.0, 40), _mean_arm("cream", 4.0, 40, sd=2.0)],
+        score="follow_up",
+        score_differs=True,
+    )
+    extraction = _extract(store, [unusable])
+    assert extraction.mismatches == ()
+    assert extraction.study.reported_without_data["qol"].reason == "data-not-extractable"
