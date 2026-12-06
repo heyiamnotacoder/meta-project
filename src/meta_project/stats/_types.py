@@ -236,10 +236,39 @@ class SamplerSettings:
 
 
 @dataclass(frozen=True)
+class UniformSD:
+    """gemtc's default heterogeneity prior: the between-study SD ~ U(0, om.scale)."""
+
+
+@dataclass(frozen=True)
+class LogNormalVariance:
+    """The between-study variance ~ log-normal(`meanlog`, `sdlog`²), as gemtc's
+    `mtc.hy.prior("var", "dlnorm", meanlog, 1 / sdlog^2)`."""
+
+    meanlog: float
+    sdlog: float
+
+
+HeterogeneityPrior = UniformSD | LogNormalVariance
+
+
+@dataclass(frozen=True)
+class BayesianPriors:
+    """gemtc's priors, as `mtc.model`'s `om.scale` and `hy.prior` set them. The defaults
+    are gemtc's own; a Seed that set others is reproduced with its own (ADR-0013)."""
+
+    om_scale: float | None = None
+    """Fixed outcome-measure scale; None for gemtc's `guess.scale` from the data. Study
+    baselines and effects are ~ N(0, (15 · om.scale)²)."""
+    heterogeneity: HeterogeneityPrior = UniformSD()
+    """Random effects only."""
+
+
+@dataclass(frozen=True)
 class BayesianModel:
-    """Bayesian NMA matching R `gemtc` with gemtc's priors: binomial likelihood with a logit
-    link for binary Outcomes, normal likelihood with an identity (MD) or smd (SMD) link
-    for continuous ones.
+    """Bayesian NMA matching R `gemtc`: binomial likelihood with a logit link for binary
+    Outcomes, normal likelihood with an identity (MD) or smd (SMD) link for continuous
+    ones, with gemtc's priors unless `priors` sets the Seed's own.
 
     `random_seed` fixes the random numbers, so a re-run gives identical output (ADR-0002).
     """
@@ -247,6 +276,11 @@ class BayesianModel:
     effects: Effects
     random_seed: int
     sampler: SamplerSettings = SamplerSettings()
+    priors: BayesianPriors = BayesianPriors()
+    """For the consistency model, as `mtc.model` takes them."""
+    node_split_priors: BayesianPriors = BayesianPriors()
+    """For each node-split model, as `mtc.nodesplit` takes them: set apart, since a Seed may
+    have run its node-splits with other priors than its consistency model (ADR-0013)."""
 
 
 ModelSpec = FrequentistModel | BayesianModel
@@ -387,7 +421,8 @@ class BayesianDiagnostics:
     random_seed: int
     sampler: SamplerSettings
     om_scale: float
-    """gemtc's outcome-measure scale, which sets the vague priors."""
+    """gemtc's outcome-measure scale, which sets the vague priors: the model's fixed one,
+    or else gemtc's `guess.scale` from the data."""
     convergence: tuple[ParameterConvergence, ...]
     """Every reported parameter of the consistency model and of each node-split model."""
     monte_carlo_error: tuple[MonteCarloStandardErrors, ...]

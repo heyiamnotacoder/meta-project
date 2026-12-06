@@ -17,6 +17,14 @@ framework: bayesian
 model:
   effects: random
   random_seed: 1000  # the Seed's set.seed(1000); NumPyro's random numbers differ from R's
+  # The Seed's own gemtc priors for its binary Outcomes (its published code, `fnma`):
+  #   mtc.model(net, hy.prior = mtc.hy.prior("var", "dlnorm", -2.99, 1/1.74^2),
+  #             om.scale = (log(30)/1.96)^2/15)
+  # Its continuous Outcomes keep gemtc's defaults.
+  priors:
+    binary:
+      om_scale: 0.20075218015107427
+      heterogeneity: {variance: lognormal, meanlog: -2.99, sdlog: 1.74}
 eligibility_rule: >
   Randomised controlled trials of systemic immunomodulatory medications (biologics, JAK
   inhibitors, conventional immunosuppressants and other systemic immunomodulators), given
@@ -26,6 +34,21 @@ eligibility_rule: >
   crossover or re-randomised trials. Excluded: trials in children only, phototherapy,
   topical treatments, preprints.
 reference_treatment: placebo
+search:
+  seed_last_search: 2023-11-03  # the Seed's last search: the first window starts here
+  queries:
+    pubmed: >-
+      ("Dermatitis, Atopic"[mh] OR "Eczema"[mh] OR eczema*[tiab] OR "atopic dermatitis"[tiab]
+      OR neurodermatitis[tiab]) AND (randomized controlled trial[pt] OR controlled clinical
+      trial[pt] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab] OR randomly[tiab] OR
+      trial[tiab] OR groups[tiab] OR drug therapy[sh]) NOT (animals[mh] NOT humans[mh]) NOT
+      preprint[pt]
+    europepmc: >-
+      (TITLE_ABS:("atopic dermatitis" OR "atopic eczema" OR eczema OR neurodermatitis)) AND
+      (TITLE_ABS:(randomized OR randomised OR randomly OR placebo OR trial)) AND NOT SRC:PPR
+    clinicaltrials.gov: >-
+      AREA[ConditionSearch](atopic dermatitis OR eczema) AND AREA[StudyType]INTERVENTIONAL
+      AND AREA[DesignAllocation]RANDOMIZED
 seed:
   citation: >
     Drucker AM, Lam M, Prieto-Merino D, et al. Systemic Immunomodulatory Treatments

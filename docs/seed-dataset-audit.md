@@ -93,7 +93,7 @@ From the `gemtc` code (`AD-NMA-Nov-2023-statistical-code.docx`), for #8:
 
 - The OSF project has no licence set. With no licence, the authors keep their default copyright, so we have no grant to redistribute the files.
 - The review itself is CC BY-NC 4.0, but that covers the article, not the OSF files.
-- Verdict: **show derived estimates plus primary-trial citations only.** This is the fallback the spec already defines (user story 36). Seed extraction (#9) reads the OSF workbooks, so the arm-level numbers in our evidence store for Cochrane Seed studies stay unpublished, even after we check them by hand. Only arm-level data for studies the pipeline adds later, extracted from their own reports, may be republished. Since the repository is public, the workbooks are not committed: `meta-project seed-fetch topical-ad` downloads them from OSF and checks their hashes (ADR-0018).
+- Verdict: **show derived estimates plus primary-trial citations only.** This is the fallback the spec already defines (user story 36). Seed extraction (#9) reads the OSF workbooks, so the site shows no arm-level numbers for Cochrane Seed studies, even after we check them by hand. The study files that hold them stay in the repository, which is public: the Maintainer accepted that on 2026-12-06 (ADR-0018). Only arm-level data for studies the pipeline adds later, extracted from their own reports, may be republished. Since the repository is public, the workbooks are not committed: `meta-project seed-fetch topical-ad` downloads them from OSF and checks their hashes (ADR-0018).
 
 ### Structure
 

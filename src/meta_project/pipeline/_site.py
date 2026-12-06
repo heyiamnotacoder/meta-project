@@ -14,6 +14,7 @@ from meta_project.evidence import (
     ArmCount,
     ArmMean,
     BayesianAnalysis,
+    BayesianPriors,
     ContrastData,
     EvidenceState,
     EvidenceStore,
@@ -57,11 +58,13 @@ def _on_site(states: Sequence[EvidenceState]) -> tuple[EvidenceState, ...]:
 
 def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
     definition = state.definition
-    model = _model(definition.analysis)
     return AnalysedLivingMetaAnalysis(
         definition=definition,
         studies=state.studies,
-        outcomes=tuple(_analyse_outcome(state, outcome, model) for outcome in definition.outcomes),
+        outcomes=tuple(
+            _analyse_outcome(state, outcome, model_for(definition.analysis, outcome))
+            for outcome in definition.outcomes
+        ),
         screening_ledger=state.screening_ledger,
         update_notes=state.update_notes,
         seed_reproduction=state.seed_reproduction,
@@ -72,13 +75,30 @@ def analyse(state: EvidenceState) -> AnalysedLivingMetaAnalysis:
     )
 
 
-def _model(analysis: Analysis) -> stats.ModelSpec:
-    """The Seed's statistical framework (ADR-0002) as a `stats` model specification."""
+def model_for(analysis: Analysis, outcome: Outcome) -> stats.ModelSpec:
+    """The Seed's statistical framework (ADR-0002) as a `stats` model specification for
+    one Outcome, with the Seed's own priors for its kind where it set any."""
     match analysis:
-        case BayesianAnalysis(effects=effects, random_seed=random_seed):
-            return stats.BayesianModel(effects=effects, random_seed=random_seed)
+        case BayesianAnalysis(effects=effects, random_seed=random_seed, priors=priors):
+            return stats.BayesianModel(
+                effects=effects,
+                random_seed=random_seed,
+                priors=_engine_priors(priors.get(outcome.kind)),
+            )
         case FrequentistAnalysis(effects=effects, style=style):
             return stats.FrequentistModel(effects=effects, style=style)
+
+
+def _engine_priors(priors: BayesianPriors | None) -> stats.BayesianPriors:
+    if priors is None:
+        return stats.BayesianPriors()
+    heterogeneity = priors.heterogeneity
+    return stats.BayesianPriors(
+        om_scale=priors.om_scale,
+        heterogeneity=stats.UniformSD()
+        if heterogeneity is None
+        else stats.LogNormalVariance(heterogeneity.meanlog, heterogeneity.sdlog),
+    )
 
 
 def _analyse_outcome(

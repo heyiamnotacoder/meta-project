@@ -28,7 +28,14 @@ from meta_project.stats._gemtc import (
     RelativeEffects,
     re_prior_sd,
 )
-from meta_project.stats._types import Effects, ParameterConvergence, SamplerSettings
+from meta_project.stats._types import (
+    Effects,
+    HeterogeneityPrior,
+    LogNormalVariance,
+    ParameterConvergence,
+    SamplerSettings,
+    UniformSD,
+)
 
 
 @dataclass(frozen=True)
@@ -40,7 +47,12 @@ class Posterior:
 
 
 def sample(
-    design: Design, effects: Effects, scale: float, random_seed: int, sampler: SamplerSettings
+    design: Design,
+    effects: Effects,
+    scale: float,
+    heterogeneity: HeterogeneityPrior,
+    random_seed: int,
+    sampler: SamplerSettings,
 ) -> Posterior:
     # Double precision, so results do not hinge on float32 rounding. JAX's precision is
     # process-wide, so it is switched on only when the Bayesian engine actually samples.
@@ -61,6 +73,7 @@ def sample(
         contrast=jnp.asarray(design.contrast),
         relative=design.relative,
         prior_sd=re_prior_sd(scale),
+        heterogeneity=heterogeneity,
         om_scale=scale,
         random=effects == "random",
     )
@@ -86,6 +99,7 @@ def _model(
     contrast: jax.Array,
     relative: RelativeEffects,
     prior_sd: float,
+    heterogeneity: HeterogeneityPrior,
     om_scale: float,
     random: bool,
 ) -> None:
@@ -98,7 +112,7 @@ def _model(
         if studies > 0
         else None
     )
-    sd = numpyro.sample("sd", dist.Uniform(0.0, om_scale)) if random else None
+    sd = _heterogeneity_sd(heterogeneity, om_scale) if random else None
     if mu is not None:
         _arm_level_likelihood(arms, observed, contrast, theta, mu, sd)
     if relative.count > 0:
@@ -159,6 +173,18 @@ def _arm_level_likelihood(
                     ),
                     obs=jnp.asarray(means),
                 )
+
+
+def _heterogeneity_sd(prior: HeterogeneityPrior, om_scale: float) -> jax.Array:
+    """The between-study SD under gemtc's `hy.prior`."""
+    match prior:
+        case UniformSD():
+            uniform: jax.Array = numpyro.sample("sd", dist.Uniform(0.0, om_scale))
+            return uniform
+        case LogNormalVariance(meanlog=meanlog, sdlog=sdlog):
+            variance = numpyro.sample("variance", dist.LogNormal(meanlog, sdlog))
+            sd: jax.Array = numpyro.deterministic("sd", jnp.sqrt(variance))
+            return sd
 
 
 def _multi_arm_cholesky(size: int) -> jax.Array:

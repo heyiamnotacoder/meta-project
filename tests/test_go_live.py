@@ -179,14 +179,21 @@ def test_once_a_pilot_is_published_the_skeletons_leave_the_site_and_its_page_nam
     assert published["prospero"] == PROSPERO
 
 
-def test_the_topical_pilot_waits_only_on_the_maintainers_launch_steps() -> None:
-    """Its Search Strategy is in place; signing off the Seed data and registering on
+@pytest.mark.parametrize("pilot", ["topical-ad", "systemic-ad"])
+def test_each_pilot_waits_only_on_the_maintainers_launch_steps(pilot: str) -> None:
+    """Its Search Strategy is in place, the same queries for both pilots, from its own
+    Seed's last search; signing off the Seed data, the Seed Reproduction and registering on
     PROSPERO are the Maintainer's (docs/go-live.md)."""
-    topical = EvidenceStore(REPO / "evidence").load("topical-ad")
+    store = EvidenceStore(REPO / "evidence")
+    state = store.load(pilot)
+    topical = store.load("topical-ad").definition
 
-    assert topical.definition.search is not None
-    assert set(topical.definition.search.queries) == {"pubmed", "europepmc", "clinicaltrials.gov"}
-    assert set(topical.go_live_blockers) <= {
+    search, seed = state.definition.search, state.definition.seed
+    assert search is not None and seed is not None and topical.search is not None
+    assert search.queries == topical.search.queries
+    assert search.seed_last_search == seed.last_search
+    assert set(state.go_live_blockers) <= {
+        "Seed Reproduction has not been run",
         "the Maintainer has not signed off the loaded Seed data",
         "no PROSPERO registration is recorded",
     }
