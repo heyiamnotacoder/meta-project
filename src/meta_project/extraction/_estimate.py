@@ -1,4 +1,4 @@
-"""A reported effect estimate on the Outcome's analysis scale (ADR-0020).
+"""A reported effect estimate on the Outcome's analysis scale (ADR-0021).
 
 A crossover trial's paired estimate, or a cluster trial's cluster-adjusted one, comes as
 the source gives it: an odds ratio or a difference, with its 95% confidence interval or
