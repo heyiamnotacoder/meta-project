@@ -1,6 +1,7 @@
 """Seed Reproduction: the Seed's published pooled estimates against ours (#9)."""
 
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -93,8 +94,12 @@ def test_a_signed_off_and_reproduced_seed_goes_live_with_its_citation_and_no_arm
     evidence = tmp_path / "evidence"
     shutil.copytree(reproduced, evidence)
     definition = evidence / TOPICAL / "living-meta-analysis.yaml"
+    # The page as published once registered: whatever launch step the repository's pilot
+    # has reached, a Proof of Concept is kept off the site (ADR-0021).
+    text = re.sub(r"^(proof_of_concept|prospero):.*\n", "", definition.read_text(), flags=re.M)
+    text = re.sub(r"^  data_signed_off:.*\n", "", text, flags=re.M)
     definition.write_text(
-        definition.read_text().replace(
+        text.replace(
             "  republish: derived-estimates-only\n",
             "  republish: derived-estimates-only\n  data_signed_off: {by: M, date: 2026-12-04}\n",
         )
