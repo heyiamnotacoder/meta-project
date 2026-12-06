@@ -13,7 +13,14 @@ from pathlib import Path
 
 import pytest
 
-from meta_project.evidence import ArmCount, EvidenceStore, IncludedStudy
+from meta_project.evidence import (
+    ArmCount,
+    ContrastData,
+    EvidenceStore,
+    IncludedStudy,
+    OutcomeData,
+    treatments_of,
+)
 from meta_project.pipeline import load_seed_into
 from meta_project.seed import SeedLoad, load_seed
 from meta_project.seed._ids import slug
@@ -37,6 +44,7 @@ def study(label: str) -> IncludedStudy:
 
 def arms(label: str, outcome: str) -> dict[str, tuple[int, int]]:
     data = study(label).outcomes[outcome]
+    assert not isinstance(data, ContrastData)
     assert all(isinstance(a, ArmCount) for a in data)
     return {a.treatment: (a.events, a.total) for a in data if isinstance(a, ArmCount)}
 
@@ -117,7 +125,7 @@ def test_every_loaded_arm_is_a_treatment_of_the_definition() -> None:
     treatments = {t.id for t in definition.treatments}
     for s in seed().studies:
         for data in s.outcomes.values():
-            assert {a.treatment for a in data} <= treatments, s.label
+            assert set(treatments_of(data)) <= treatments, s.label
 
 
 def test_the_seed_load_is_what_the_evidence_store_holds() -> None:
@@ -175,7 +183,12 @@ def test_each_outcome_holds_exactly_the_arms_the_seeds_own_code_prepares(
     loaded = sorted(
         (s.label, a.treatment, a.events, a.total)
         for s in seed().studies
-        for a in s.outcomes.get(outcome, ())
+        for a in _arms(s.outcomes.get(outcome, ()))
         if isinstance(a, ArmCount)
     )
     assert loaded == seeds_arms
+
+
+def _arms(data: OutcomeData) -> tuple[object, ...]:
+    """Arm-level data as it is; contrast-level data has no arms."""
+    return () if isinstance(data, ContrastData) else data
