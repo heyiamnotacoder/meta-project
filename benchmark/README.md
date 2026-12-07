@@ -33,6 +33,16 @@ It writes `reference/<living-meta-analysis>/snapshot.json` (window, queries, dat
 uv run meta-project-benchmark check-snapshot benchmark/reference/<living-meta-analysis>
 ```
 
+## Extraction Tuning Runs (#99)
+
+A Tuning Run scores one extraction Prompt Set on fixed studies (ADR-0025): each study is extracted from its best open source text, as the daily run would, and scored against the reference extraction (#98, `reference/<living-meta-analysis>/extraction.json` and `studies/`) and against the Seeds' own data for the Seed studies of every back-test set. Run it by hand from a Claude Code session:
+
+```sh
+LLM_BACKEND=claude-code uv run meta-project-benchmark tune extraction <living-meta-analysis> --prompt-set <id>
+```
+
+Every model reply is kept in `checkpoints/tuning/<living-meta-analysis>/extraction--<prompt set>.jsonl` (not committed), so a run stopped by the usage limit carries on where it stopped when run again. `--studies held-out` scores the held-out studies: only with a locked Prompt Set, and once. Reports go to `results/tuning/` and stay off the site until registration.
+
 ## Back-tests (#22)
 
 A back-test runs the real daily search and screening blind over a past window, from an as-of date to the Seed's last search, and scores it against the Seed's own included and excluded studies.

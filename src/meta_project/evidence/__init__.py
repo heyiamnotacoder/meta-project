@@ -18,6 +18,7 @@ from meta_project.evidence._files import (
     read_definition,
     read_source_text,
     read_state,
+    read_study,
     read_version,
     write_seed_reproduction,
     write_study,
@@ -197,6 +198,7 @@ __all__ = [
     "UpdateNote",
     "append_to_ledger",
     "read_ledger",
+    "read_study",
     "treatment_name_key",
     "treatments_of",
 ]

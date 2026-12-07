@@ -362,3 +362,41 @@ export interface StatisticsCheck {
   tolerance: number;
   passed: boolean;
 }
+/**
+ * One extraction Tuning Run (#99, ADR-0025): an extraction Prompt Set run on fixed studies and scored against each reference: the reference extraction (#98) and the Seeds' own data. Kept in benchmark/results/tuning/, never on the site before PROSPERO registration (ADR-0021).
+ *
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "ExtractionTuningRun".
+ */
+export interface ExtractionTuningRun {
+  livingMetaAnalysis: {
+    id: string;
+    title: string;
+  };
+  promptSet: {
+    id: string;
+    model: string;
+    /**
+     * Whether the Prompt Set was a released one, exactly as locked (ADR-0023).
+     */
+    locked: boolean;
+  };
+  /**
+   * Which studies: the tuning ones (reference extraction and Seed studies) or the held-out ones (scored once, with a locked Prompt Set).
+   */
+  studies: "tuning" | "held-out";
+  ranOn: string;
+  /**
+   * The git commit the run used, when known.
+   */
+  codeVersion: string | null;
+  references: {
+    kind: "reference_extraction" | "seed";
+    /**
+     * The reference: the reference extraction's folder, or a Seed's citation.
+     */
+    source: string;
+    extraction: ExtractionAgreement;
+    rob: RobAgreement;
+  }[];
+}
