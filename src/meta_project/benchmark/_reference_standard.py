@@ -11,7 +11,7 @@ from typing import Literal, Protocol
 
 from meta_project.benchmark._identifiers import identifier_keys
 
-ReferenceDecision = Literal["include", "exclude"]
+StudyDecision = Literal["include", "exclude"]
 
 
 @dataclass(frozen=True)
@@ -19,7 +19,7 @@ class ReferenceStudy:
     label: str | None
     """The study's name in reports. Every included study has one; an excluded record that
     reports no trial (a review, say) may not."""
-    decision: ReferenceDecision
+    decision: StudyDecision
     reason: str | None
     """The reference's reason for an exclusion; None for an included study."""
     identifiers: frozenset[str]

@@ -1,42 +1,67 @@
-"""A Reference Set: the reviewers' agreed decision on every record of a Record Snapshot, with
-records grouped into studies, and its split into Batches (#89, #92, #93).
+"""Reference decisions (#92) and the Reference Set they become (#93).
 
-It sits beside its snapshot in `benchmark/reference/<living-meta-analysis>/`:
+Two reviewers each decide every record of a Living Meta-analysis's Record Snapshot (ADR-0024)
+and write one line per record: the decision, the reason, the study the record belongs to and
+what was read. The Maintainer settles their differences, and the signed-off result, the
+**Reference Set**, has the same lines. Prompt tuning (#89) scores against it.
 
-- `reference-set.jsonl`: one line per snapshot record: its ledger `key`, `decision`
-  (include or exclude), `reason` (needed for an exclusion) and `study` (the label of the
-  trial it reports; null for a record that reports none). Other fields are kept for the
-  reviewers and ignored here.
-- `reference-set.json`: its Living Meta-analysis, record count and sign-off.
-- `batches.json`: the seeded split into Batches of about 200 records, some held out.
+Files, beside the snapshot in `benchmark/reference/<living-meta-analysis>/`:
+
+- `reviewers/<reviewer>/*.jsonl`: one reviewer's decisions, in parts (one per worklist chunk).
+- `reference-set.jsonl`: the signed-off decisions, one line per snapshot record.
+- `reference-set.json`: `{"livingMetaAnalysis", "records", "signedOff": {"by", "date"} | null}`.
 """
 
 import json
-from collections.abc import Collection, Iterable, Mapping
-from dataclasses import dataclass
+from collections import Counter
+from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
+from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, Literal, cast, get_args
 
 from meta_project.benchmark._back_test_set import BenchmarkError
-from meta_project.benchmark._reference_standard import (
-    ReferenceDecision,
-    ReferenceStudy,
-    ledger_key,
+from meta_project.benchmark._record_snapshot import RecordSnapshot
+from meta_project.benchmark._reference_standard import ReferenceStudy, ledger_key
+
+Decision = Literal["include", "exclude"]
+Read = Literal["title", "abstract", "full_text"]
+"""What a decision was made on. `title` only when the record has no abstract."""
+
+EXCLUSION_REASONS = (
+    "not a trial report",
+    "not randomised",
+    "population",
+    "intervention",
+    "comparator",
+    "no results",
+    "preprint",
+    "other",
 )
+"""What an exclusion's reason starts with (`docs/reference-review.md`), before a colon and
+the detail, so prompt tuning can count exclusions by reason."""
 
 REFERENCE_SET_FILE = "reference-set.json"
-REFERENCE_RECORDS_FILE = "reference-set.jsonl"
-BATCHES_FILE = "batches.json"
+REFERENCE_DECISIONS_FILE = "reference-set.jsonl"
 
 
 @dataclass(frozen=True)
-class ReferenceRecord:
+class ReferenceDecision:
+    """One record's decision, by a reviewer or, once signed off, the Reference Set's."""
+
     key: str
-    """The record's Screening Ledger key, as in the Record Snapshot."""
-    decision: ReferenceDecision
+    """The record's ledger key in the Record Snapshot."""
+    decision: Decision
     reason: str | None
+    """Why; required for an exclusion."""
     study: str | None
+    """A label for the trial the record reports, shared by every record of that trial: its
+    registry ID when it has one. A joint report of several trials joins their labels with
+    `+` (`NCT01+NCT02`), and records sharing any one label are one study
+    (`group_into_studies`). Required for an inclusion; None for a record that reports no
+    trial, such as a review."""
+    read: Read | None
+    """What the decision was made on."""
 
 
 @dataclass(frozen=True)
@@ -46,143 +71,195 @@ class SignOff:
 
 
 @dataclass(frozen=True)
-class Batch:
-    number: int
-    held_out: bool
-    """Set aside before tuning starts: scored only once, and only with a locked Prompt Set."""
-    records: tuple[str, ...]
-    """Ledger keys, every record of a study in the same Batch."""
-
-
-@dataclass(frozen=True)
 class ReferenceSet:
     living_meta_analysis_id: str
+    decisions: tuple[ReferenceDecision, ...]
+    """One per snapshot record, in the snapshot's order."""
     signed_off: SignOff | None
-    records: tuple[ReferenceRecord, ...]
-    batches: tuple[Batch, ...]
-
-    def batch(self, number: int) -> Batch:
-        for batch in self.batches:
-            if batch.number == number:
-                return batch
-        known = ", ".join(str(b.number) for b in self.batches)
-        raise BenchmarkError(f"{self.living_meta_analysis_id} has no Batch {number} ({known})")
-
-    def only(self, keys: Collection[str]) -> "ReferenceSet":
-        """The Reference Set of these records alone, as a run on some Batches is scored."""
-        wanted = set(keys)
-        return ReferenceSet(
-            self.living_meta_analysis_id,
-            self.signed_off,
-            tuple(r for r in self.records if r.key in wanted),
-            tuple(b for b in self.batches if wanted.issuperset(b.records)),
-        )
+    """None until the Maintainer signs it off (#93)."""
 
     @property
     def reference_studies(self) -> tuple[ReferenceStudy, ...]:
-        """A study with an included record is an included study, and all its records are
-        its reports. Every other record is judged on its own, with its own reason."""
-        included = {r.study for r in self.records if r.decision == "include"}
-        studies = [
-            ReferenceStudy(
-                label,
-                "include",
-                None,
-                frozenset(ledger_key(r.key) for r in self.records if r.study == label),
-            )
-            for label in dict.fromkeys(r.study for r in self.records if r.study in included)
-        ]
-        studies.extend(
-            ReferenceStudy(r.study, "exclude", r.reason, frozenset({ledger_key(r.key)}))
-            for r in self.records
-            if r.study is None or r.study not in included
-        )
+        """The Reference Set as a reference standard to score screening against (ADR-0027).
+        Records sharing a study label are one study (`group_into_studies`). A study with an
+        included record is an included study, and all its records are its reports; every
+        other record is judged on its own, with its own reason."""
+        decided = by_key(self.decisions)
+        studies: list[ReferenceStudy] = []
+        for group in group_into_studies(list(decided), [lambda k: decided[k].study]):
+            records = [decided[k] for k in group]
+            if any(d.decision == "include" for d in records):
+                studies.append(
+                    ReferenceStudy(
+                        _joint_label(d.study for d in records),
+                        "include",
+                        None,
+                        frozenset(ledger_key(d.key) for d in records),
+                    )
+                )
+            else:
+                studies.extend(
+                    ReferenceStudy(d.study, "exclude", d.reason, frozenset({ledger_key(d.key)}))
+                    for d in records
+                )
         return tuple(studies)
+
+    def only(self, keys: Collection[str]) -> "ReferenceSet":
+        """The decisions on these records alone, as a run on some Batches is scored."""
+        wanted = set(keys)
+        return replace(self, decisions=tuple(d for d in self.decisions if d.key in wanted))
+
+
+def read_decisions(path: Path) -> tuple[ReferenceDecision, ...]:
+    """A decision file, or every `*.jsonl` part in a reviewer's folder, in name order."""
+    parts = sorted(path.glob("*.jsonl")) if path.is_dir() else [path]
+    if not parts:
+        raise BenchmarkError(f"{path} holds no decision files (*.jsonl)")
+    decisions: list[ReferenceDecision] = []
+    for part in parts:
+        try:
+            text = part.read_text(encoding="utf-8")
+        except OSError as error:
+            raise BenchmarkError(f"cannot read decisions from {part}: {error}") from error
+        for number, line in enumerate(text.splitlines(), start=1):
+            if line.strip():
+                try:
+                    decisions.append(parse_decision(json.loads(line)))
+                except (ValueError, TypeError, KeyError) as error:
+                    raise BenchmarkError(f"{part}:{number}: {error}") from error
+    return tuple(decisions)
+
+
+def parse_decision(line: Mapping[str, Any]) -> ReferenceDecision:
+    """One decision line. Fields other than these are ignored."""
+    decision = line["decision"]
+    if decision not in get_args(Decision):
+        raise ValueError(f"decision must be include or exclude, not {decision!r}")
+    read = line.get("read")
+    if read is not None and read not in get_args(Read):
+        raise ValueError(f"read must be one of {', '.join(get_args(Read))}, not {read!r}")
+    return ReferenceDecision(
+        key=str(line["key"]),
+        decision=cast(Decision, decision),
+        reason=_text(line.get("reason")),
+        study=_text(line.get("study")),
+        read=cast(Read | None, read),
+    )
+
+
+def decision_line(decision: ReferenceDecision) -> dict[str, Any]:
+    return {
+        "key": decision.key,
+        "decision": decision.decision,
+        "reason": decision.reason,
+        "study": decision.study,
+        "read": decision.read,
+    }
+
+
+def check_decisions(
+    snapshot: RecordSnapshot, decisions: Iterable[ReferenceDecision], partial: bool = False
+) -> tuple[str, ...]:
+    """Every problem with a decision file, empty when it is complete: each snapshot record
+    decided exactly once, no record the snapshot doesn't hold, a reason for every exclusion,
+    a study for every inclusion, and what was read. `partial` leaves out the records not
+    decided yet, to check a reviewer's work so far."""
+    decisions = tuple(decisions)
+    known = {r.key for r in snapshot.records}
+    counts = Counter(d.key for d in decisions)
+    problems = (
+        []
+        if partial
+        else [f"{r.key}: never decided" for r in snapshot.records if r.key not in counts]
+    )
+    problems += [f"{key}: decided {n} times" for key, n in counts.items() if n > 1]
+    for d in decisions:
+        if d.key not in known:
+            problems.append(
+                f"{d.key}: not a record of {snapshot.living_meta_analysis_id}'s Record Snapshot"
+            )
+        if d.decision == "exclude":
+            if not (d.reason or "").strip():
+                problems.append(f"{d.key}: an exclusion needs a reason")
+            elif reason_category(d.reason) not in EXCLUSION_REASONS:
+                problems.append(
+                    f"{d.key}: an exclusion's reason starts with one of "
+                    f"{', '.join(EXCLUSION_REASONS)}, then a colon, not {d.reason!r}"
+                )
+        if d.decision == "include" and not d.study:
+            problems.append(f"{d.key}: an inclusion needs the study it belongs to")
+        if d.read is None:
+            problems.append(f"{d.key}: says nothing of what was read")
+    return tuple(problems)
+
+
+def reason_category(reason: str | None) -> str:
+    """The category an exclusion's reason starts with: the text before its first colon."""
+    return (reason or "").split(":", 1)[0].strip()
 
 
 def read_reference_set(folder: Path) -> ReferenceSet:
     try:
         about = json.loads((folder / REFERENCE_SET_FILE).read_text(encoding="utf-8"))
-        lines = (folder / REFERENCE_RECORDS_FILE).read_text(encoding="utf-8").splitlines()
-        records = tuple(_record(json.loads(line)) for line in lines if line.strip())
-        split = json.loads((folder / BATCHES_FILE).read_text(encoding="utf-8"))
-        reference = ReferenceSet(
-            living_meta_analysis_id=str(about["livingMetaAnalysis"]),
-            signed_off=_sign_off(about.get("signedOff")),
-            records=records,
-            batches=tuple(_batch(b) for b in split["batches"]),
+        signed = about.get("signedOff")
+        living_meta_analysis_id = str(about["livingMetaAnalysis"])
+        signed_off = (
+            None
+            if signed is None
+            else SignOff(str(signed["by"]), date.fromisoformat(signed["date"]))
         )
         expected = int(about["records"])
     except (OSError, KeyError, TypeError, ValueError) as error:
-        if isinstance(error, BenchmarkError):
-            raise BenchmarkError(f"{folder}: {error}") from error
-        raise BenchmarkError(f"{folder} is not a readable Reference Set: {error!r}") from error
-    if len(records) != expected:
+        raise BenchmarkError(f"{folder} holds no readable Reference Set: {error!r}") from error
+    reference = ReferenceSet(
+        living_meta_analysis_id, read_decisions(folder / REFERENCE_DECISIONS_FILE), signed_off
+    )
+    if len(reference.decisions) != expected:
         raise BenchmarkError(
-            f"{folder}: {REFERENCE_RECORDS_FILE} holds {len(records)} records, "
+            f"{folder}: {REFERENCE_DECISIONS_FILE} holds {len(reference.decisions)} decisions, "
             f"{REFERENCE_SET_FILE} says {expected}"
         )
-    _check(reference, folder)
     return reference
 
 
-def _record(line: Mapping[str, Any]) -> ReferenceRecord:
-    key, decision = str(line["key"]), line["decision"]
-    if decision not in ("include", "exclude"):
-        raise BenchmarkError(f"{key}: decision must be include or exclude")
-    reason, study = line.get("reason"), line.get("study")
-    if decision == "exclude" and not reason:
-        raise BenchmarkError(f"{key}: an exclusion needs a reason")
-    if decision == "include" and not study:
-        raise BenchmarkError(f"{key}: an included record needs its study")
-    return ReferenceRecord(
-        key=key,
-        decision=cast(ReferenceDecision, decision),
-        reason=None if reason is None else str(reason),
-        study=None if study is None else str(study),
-    )
+STUDY_LABEL_SEPARATOR = "+"
 
 
-def _sign_off(data: Mapping[str, Any] | None) -> SignOff | None:
-    if data is None:
-        return None
-    return SignOff(by=str(data["by"]), on=date.fromisoformat(data["date"]))
+def group_into_studies(
+    keys: Sequence[str], labellings: Sequence[Callable[[str], str | None]]
+) -> list[list[str]]:
+    """The records as studies, in first-seen order: two records are one study when any
+    labelling gives them a label in common (a joint report's `NCT01+NCT02` shares `NCT01`
+    with a report of that trial alone). A record without a label is a study of its own."""
+    parent = {k: k for k in keys}
+
+    def root(k: str) -> str:
+        while parent[k] != k:
+            parent[k] = parent[parent[k]]
+            k = parent[k]
+        return k
+
+    for label_of in labellings:
+        first_with: dict[str, str] = {}
+        for k in keys:
+            for label in (label_of(k) or "").split(STUDY_LABEL_SEPARATOR):
+                if label := label.strip():
+                    parent[root(k)] = root(first_with.setdefault(label, k))
+    studies: dict[str, list[str]] = {}
+    for k in keys:
+        studies.setdefault(root(k), []).append(k)
+    return list(studies.values())
 
 
-def _batch(data: Mapping[str, Any]) -> Batch:
-    return Batch(
-        number=int(data["number"]),
-        held_out=bool(data["heldOut"]),
-        records=tuple(str(k) for k in data["records"]),
-    )
+def by_key(decisions: Sequence[ReferenceDecision]) -> dict[str, ReferenceDecision]:
+    return {d.key: d for d in decisions}
 
 
-def _check(reference: ReferenceSet, folder: Path) -> None:
-    keys = [r.key for r in reference.records]
-    if duplicates := _repeated(keys):
-        raise BenchmarkError(f"{folder}: decided more than once: {', '.join(duplicates)}")
-    numbers = [b.number for b in reference.batches]
-    if duplicates := _repeated(str(n) for n in numbers):
-        raise BenchmarkError(f"{folder}: Batch numbers repeat: {', '.join(duplicates)}")
-    batched = [k for b in reference.batches for k in b.records]
-    if duplicates := _repeated(batched):
-        raise BenchmarkError(f"{folder}: in more than one Batch: {', '.join(duplicates)}")
-    if unknown := sorted(set(batched) - set(keys)):
-        raise BenchmarkError(f"{folder}: Batches name records it never decided: {unknown[:5]}")
-    batch_of = {k: b.number for b in reference.batches for k in b.records}
-    spans: dict[str, set[int]] = {}
-    for record in reference.records:
-        if record.study is not None and record.key in batch_of:
-            spans.setdefault(record.study, set()).add(batch_of[record.key])
-    if split := sorted(study for study, batches in spans.items() if len(batches) > 1):
-        raise BenchmarkError(f"{folder}: a study spans two Batches: {', '.join(split)}")
+def _joint_label(labels: Iterable[str | None]) -> str:
+    """One study's label from its records' (`NCT01` and `NCT01+NCT02` make `NCT01+NCT02`)."""
+    parts = (p.strip() for label in labels for p in (label or "").split(STUDY_LABEL_SEPARATOR))
+    return STUDY_LABEL_SEPARATOR.join(dict.fromkeys(p for p in parts if p))
 
 
-def _repeated(values: Iterable[str]) -> list[str]:
-    seen: set[str] = set()
-    repeated: list[str] = []
-    for value in values:
-        if value in seen and value not in repeated:
-            repeated.append(value)
-        seen.add(value)
-    return repeated
+def _text(value: object) -> str | None:
+    return None if value is None else str(value)

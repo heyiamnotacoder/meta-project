@@ -12,9 +12,9 @@ from typing import Literal
 
 from meta_project.benchmark._back_test_set import BenchmarkError
 from meta_project.benchmark._reference_standard import (
-    ReferenceDecision,
     ReferenceStandard,
     ReferenceStudy,
+    StudyDecision,
     record_keys,
 )
 from meta_project.evidence import EligibilityDecision, LedgerEntry
@@ -62,7 +62,7 @@ class Disagreement:
     """The reference study's label, or None for a record it never judged by name."""
     stage: Stage
     """Where the automation parted from the reference."""
-    reference_decision: ReferenceDecision | None
+    reference_decision: StudyDecision | None
     """None for a record the reference never named (it counts as one not included)."""
     reference_reason: str | None
     records: tuple[RecordVerdict, ...]

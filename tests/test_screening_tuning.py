@@ -23,6 +23,7 @@ from meta_project.benchmark import (
     Rate,
     RecordedReplies,
     build_benchmark_site_data,
+    read_batches,
     read_record_snapshot,
     read_reference_set,
     refuse_second_screening_held_out,
@@ -40,7 +41,8 @@ RAN_ON = date(2026, 12, 7)
 # triage "exclude", or the eligibility decision after triage passes.
 FIXTURE: list[tuple[str, str, str, str | None, str | None, int, str]] = [
     ("pubmed:1", "journal_article", "include", None, "Alpha 2024", 1, "include"),
-    ("pubmed:2", "journal_article", "include", None, "Alpha 2024", 1, "triage-exclude"),
+    ("pubmed:2", "journal_article", "include", None, "Alpha 2024+Zeta 2024", 1,
+     "triage-exclude"),
     ("pubmed:3", "journal_article", "include", None, "Beta 2024", 1, "triage-exclude"),
     ("pubmed:4", "journal_article", "exclude", "A narrative review.", None, 1, "triage-exclude"),
     ("pubmed:5", "journal_article", "exclude", "Adults with psoriasis.", "Gamma 2024", 1,
@@ -86,7 +88,12 @@ def _write_fixture(root: Path, signed_off: dict[str, str] | None = None) -> Path
                 "abstract_sha256": _sha(f"Abstract of {key}."),
             }
         )
-        line: dict[str, Any] = {"key": key, "decision": decision, "study": study, "read": "x"}
+        line: dict[str, Any] = {
+            "key": key,
+            "decision": decision,
+            "study": study,
+            "read": "abstract",
+        }
         if reason is not None:
             line["reason"] = reason
         reference.append(line)
@@ -105,7 +112,8 @@ def _write_fixture(root: Path, signed_off: dict[str, str] | None = None) -> Path
         for n in (1, 2, 3, 4)
     ]
     (folder / "batches.json").write_text(
-        json.dumps({"seed": 7, "batchSize": 200, "batches": batches}), encoding="utf-8"
+        json.dumps({"livingMetaAnalysis": LMA, "seed": 7, "batchSize": 200, "batches": batches}),
+        encoding="utf-8",
     )
     return folder
 
@@ -197,6 +205,7 @@ def _run(
     return run_screening_tuning(
         read_record_snapshot(folder),
         read_reference_set(folder),
+        read_batches(folder),
         RULE,
         prompt_set,
         batches,
@@ -215,7 +224,15 @@ def test_a_tuning_run_scores_the_prompt_set_against_the_reference_set(tmp_path: 
     # Only the chosen Batches are screened, with the candidate's own text.
     assert sorted(llm.triaged) == sorted(key for key, *_, b, _ in FIXTURE if b in (1, 2))
     assert f"Candidate triage. {RULE}" in llm.systems
-    # Included studies Alpha, Beta, Delta: Beta is lost at triage; "uncertain" is kept.
+    # Included studies Alpha (one of its records a joint report with Zeta, so one study),
+    # Beta, Delta: Beta is lost at triage; "uncertain" is kept.
+    reference = read_reference_set(tmp_path / "reference" / LMA)
+    assert [s.label for s in reference.reference_studies if s.decision == "include"] == [
+        "Alpha 2024+Zeta 2024",
+        "Beta 2024",
+        "Delta 2025",
+        "Held 2025",
+    ]
     assert score.sensitivity.triage == Rate(2, 3)
     assert score.sensitivity.eligibility == Rate(2, 2)
     assert score.sensitivity.overall == Rate(2, 3)

@@ -135,12 +135,16 @@ Every record a Living Meta-analysis's Search Strategy found over its Proof of Co
 _Avoid_: search dump, record set, corpus
 
 **Reference Set**:
-The reference standard of prompt tuning (#89): the reviewers' agreed decision and reason on every record of a Record Snapshot, with the records that report the same trial grouped into one study, signed off by the Maintainer. A study with an included record is an included study.
-_Avoid_: gold standard, labels
+The answer key prompt tuning (#89) is scored against: one decision (include or exclude), reason and study for every record of a Record Snapshot. Two reference reviewers screen every record on their own (`docs/reference-review.md`), and the Maintainer settles their differences, checks a sample and signs it off.
+_Avoid_: gold standard, labels, ground truth
 
 **Batch**:
-One of the groups of about 200 records a Reference Set is split into, once, by a fixed random seed, with every record of a study in the same Batch and the included studies spread evenly. A **Held-out Batch** is set aside before tuning starts and scored only once, with a locked Prompt Set.
-_Avoid_: chunk, fold
+About 200 records of a Reference Set, cut once by a fixed seed after sign-off, with every record of one study in the same Batch and the included studies spread evenly. Prompt Sets are tuned and scored Batch by Batch.
+_Avoid_: fold, split, chunk
+
+**Held-out Batch**:
+One of the Batches (about a fifth) set aside when the Batches are cut, never used to tune, and scored once, on a locked Prompt Set. Its score is the one reported.
+_Avoid_: test set, validation set
 
 **Reference Extraction**:
 The checked data of each study a Reference Set includes: two agents extract it independently and the Maintainer settles their differences (#98). Each study is split once into a tuning or a held-out study; extraction Tuning Runs are scored against it (ADR-0025).

@@ -15,8 +15,9 @@ from itertools import islice
 
 from meta_project import screening
 from meta_project.benchmark._back_test_set import BenchmarkError
+from meta_project.benchmark._batches import Batch, Batches
 from meta_project.benchmark._record_snapshot import RecordSnapshot
-from meta_project.benchmark._reference_set import Batch, ReferenceSet, SignOff
+from meta_project.benchmark._reference_set import ReferenceSet, SignOff
 from meta_project.benchmark._scoring import ScreeningScore, StageRates, score_screening
 from meta_project.evidence import DateRange, LedgerEntry
 from meta_project.llm import LlmClient
@@ -60,6 +61,7 @@ class ScreeningTuningResult:
 def run_screening_tuning(
     snapshot: RecordSnapshot,
     reference: ReferenceSet,
+    split: Batches,
     eligibility_rule: str,
     prompt_set: screening.PromptSet,
     batches: Sequence[int],
@@ -70,7 +72,7 @@ def run_screening_tuning(
     at_a_time: int = 1,
 ) -> ScreeningTuningResult:
     """Screen every record of `batches` with `prompt_set`, up to `at_a_time` records at
-    once, and score them against the Reference Set.
+    once, and score them against the Reference Set, split into Batches by `split`.
 
     The Held-out Batches are run all together and alone, and only with a locked Prompt Set;
     that they are run once is the report writer's to refuse (`refuse_second_screening_held_out`).
@@ -81,17 +83,26 @@ def run_screening_tuning(
             f"the Record Snapshot is {snapshot.living_meta_analysis_id}'s, the Reference Set "
             f"{lma}'s"
         )
+    if split.living_meta_analysis_id != lma:
+        raise BenchmarkError(
+            f"the Batches are {split.living_meta_analysis_id}'s, the Reference Set {lma}'s"
+        )
     if at_a_time < 1:
         raise BenchmarkError("screen at least one record at a time")
     numbers = tuple(sorted(set(batches)))
     if not numbers:
         raise BenchmarkError("name at least one Batch")
-    chosen = [reference.batch(n) for n in numbers]
-    held_out = _check_held_out(chosen, reference.batches, prompt_set)
+    chosen = [batch_numbered(split, n) for n in numbers]
+    held_out = _check_held_out(chosen, split.batches, prompt_set)
     keys = [key for batch in chosen for key in batch.records]
     frozen = {r.key: r for r in snapshot.records}
     if missing := [k for k in keys if k not in frozen]:
         raise BenchmarkError(f"the Batches name records the snapshot lacks: {missing[:5]}")
+    decided = {d.key for d in reference.decisions}
+    if undecided := [k for k in keys if k not in decided]:
+        raise BenchmarkError(
+            f"the Batches name records the Reference Set never decided: {undecided[:5]}"
+        )
 
     loaded = replace(snapshot, records=tuple(frozen[k] for k in keys)).load(fetchers)
     window = DateRange(snapshot.searched_from, snapshot.through)
@@ -123,6 +134,14 @@ def run_screening_tuning(
         abstracts_changed=loaded.changed,
         abstracts_unavailable=loaded.unavailable,
     )
+
+
+def batch_numbered(split: Batches, number: int) -> Batch:
+    for batch in split.batches:
+        if batch.number == number:
+            return batch
+    known = ", ".join(str(b.number) for b in split.batches)
+    raise BenchmarkError(f"{split.living_meta_analysis_id} has no Batch {number} ({known})")
 
 
 def _check_held_out(

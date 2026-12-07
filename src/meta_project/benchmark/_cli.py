@@ -12,6 +12,7 @@ from pathlib import Path
 from meta_project import extraction, screening
 from meta_project.benchmark._back_test import run_back_test
 from meta_project.benchmark._back_test_set import BenchmarkError, load_back_test_set
+from meta_project.benchmark._batches import read_batches, split_into_batches, write_batches
 from meta_project.benchmark._checkpoint import Checkpoint
 from meta_project.benchmark._extraction_references import extraction_references
 from meta_project.benchmark._extraction_tuning import (
@@ -20,38 +21,52 @@ from meta_project.benchmark._extraction_tuning import (
     run_extraction_tuning,
 )
 from meta_project.benchmark._paths import REPO_ROOT
+from meta_project.benchmark._reconcile import Reviewer, reconcile, write_check_list
 from meta_project.benchmark._record_snapshot import (
     read_record_snapshot,
     snapshot_living_meta_analysis,
 )
 from meta_project.benchmark._recorded_replies import RecordedReplies
-from meta_project.benchmark._reference_set import read_reference_set
+from meta_project.benchmark._reference_set import (
+    check_decisions,
+    read_decisions,
+    read_reference_set,
+)
 from meta_project.benchmark._report import (
     build_benchmark_site_data,
     write_back_test_report,
     write_benchmark_run_report,
 )
 from meta_project.benchmark._run import run_benchmark
-from meta_project.benchmark._screening_tuning import run_screening_tuning
+from meta_project.benchmark._screening_tuning import batch_numbered, run_screening_tuning
 from meta_project.benchmark._tuning_report import (
     refuse_second_held_out,
     refuse_second_screening_held_out,
     write_extraction_tuning_report,
     write_screening_tuning_report,
 )
+from meta_project.benchmark._worklist import WORKLIST_CHUNK, worklist_chunks, write_worklist
 from meta_project.evidence import EvidenceStore
 from meta_project.llm import SpendCappedClient, SpendLog, client_for_backend
 from meta_project.retrieval import (
     ClinicalTrialsGovResults,
+    DoclingConverter,
+    EuropePmcArticles,
+    NoSourceTextError,
+    OpenAccessPdf,
+    PmcFullText,
     PubMedAbstracts,
     Retriever,
+    SourceTextProvider,
     best_open_source,
 )
 from meta_project.search import ClinicalTrialsGovSource, EuropePmcSource, PubMedSource
 
 REFERENCE = Path("benchmark/reference")
-"""Where each Living Meta-analysis's Record Snapshot (#91), Reference Set (#92) and reference
-extraction (#98) are committed, one folder each."""
+"""Where each Living Meta-analysis's Record Snapshot is committed (#91), and beside it its
+Reference Set (#92) and reference extraction (#98)."""
+WORKLISTS = Path("benchmark/worklists")
+"""Where reviewers' worklists are written: they hold abstracts, so git ignores them."""
 BACK_TESTS = Path("benchmark/back-tests")
 CHECKPOINTS = Path("benchmark/checkpoints")
 """Where each back-test keeps what it has screened and each Tuning Run keeps its model
@@ -111,6 +126,50 @@ def main(argv: Sequence[str] | None = None) -> None:
         "or are gone.",
     )
     check.add_argument("snapshot", type=Path, help="The snapshot's folder.")
+    worklist = commands.add_parser(
+        "reference-worklist",
+        help="Fetch the abstracts of one or more Record Snapshots and write the reference "
+        "reviewers' worklist: each record once, with its pilots, in chunks (#92).",
+    )
+    worklist.add_argument("snapshots", type=Path, nargs="+", help="Snapshot folders.")
+    worklist.add_argument("--out", type=Path, default=WORKLISTS)
+    worklist.add_argument("--size", type=int, default=WORKLIST_CHUNK)
+    full_text = commands.add_parser(
+        "reference-full-text",
+        help="Print a snapshot record's open-access full text (posted results, PubMed "
+        "Central, an open-access PDF), as retrieval finds it; never a paywalled page.",
+    )
+    full_text.add_argument("snapshot", type=Path, help="The snapshot's folder.")
+    full_text.add_argument("key", help="The record's ledger key, e.g. pubmed:39018058.")
+    full_text.add_argument(
+        "--no-pdf", action="store_true", help="Skip open-access PDFs (no Docling needed)."
+    )
+    check_reviewer = commands.add_parser(
+        "check-decisions",
+        help="Check a reviewer's decisions against the snapshot: every record decided once, "
+        "no unknown records, a reason for every exclusion.",
+    )
+    check_reviewer.add_argument("snapshot", type=Path)
+    check_reviewer.add_argument("decisions", type=Path, help="A decision file or folder.")
+    check_reviewer.add_argument(
+        "--partial", action="store_true", help="Leave out records not decided yet."
+    )
+    reconcile_cmd = commands.add_parser(
+        "reconcile",
+        help="Write the Maintainer's check list: disagreements, studies grouped differently, "
+        "every agreed include and a seeded sample of agreed excludes.",
+    )
+    reconcile_cmd.add_argument("snapshot", type=Path)
+    reconcile_cmd.add_argument("first", type=Path, help="Reviewer folder.")
+    reconcile_cmd.add_argument("second", type=Path, help="Reviewer folder.")
+    reconcile_cmd.add_argument("--seed", type=int, required=True)
+    reconcile_cmd.add_argument("--sample", type=int, default=100, help="Agreed excludes to check.")
+    split = commands.add_parser(
+        "split",
+        help="Split a signed-off Reference Set into Batches of 200, a fifth held out (once).",
+    )
+    split.add_argument("reference", type=Path, help="The Reference Set's folder.")
+    split.add_argument("--seed", type=int, required=True)
     tune = commands.add_parser(
         "tune",
         help="Score a Prompt Set on fixed records or studies (a Tuning Run, ADR-0025), with "
@@ -189,6 +248,16 @@ def main(argv: Sequence[str] | None = None) -> None:
         )
         print(f"{len(taken.records)} records -> {args.out / args.living_meta_analysis}")
         return
+    if args.command == "reference-worklist":
+        return _reference_worklist(args)
+    if args.command == "reference-full-text":
+        return _reference_full_text(args)
+    if args.command == "check-decisions":
+        return _check_decisions(args)
+    if args.command == "reconcile":
+        return _reconcile(args)
+    if args.command == "split":
+        return _split(args)
     if args.command == "check-snapshot":
         loaded = read_record_snapshot(args.snapshot).load(_search_sources())
         print(
@@ -221,6 +290,66 @@ def main(argv: Sequence[str] | None = None) -> None:
     print(write_back_test_report(result, args.results))
 
 
+def _reference_worklist(args: argparse.Namespace) -> None:
+    sources = _search_sources()
+    loaded = {}
+    for folder in args.snapshots:
+        snapshot = read_record_snapshot(folder)
+        loaded[snapshot.living_meta_analysis_id] = snapshot.load(sources)
+    written = write_worklist(worklist_chunks(loaded, args.size), args.out)
+    print(f"{len(written)} chunks -> {args.out}")
+
+
+def _reference_full_text(args: argparse.Namespace) -> None:
+    snapshot = read_record_snapshot(args.snapshot)
+    frozen = next((r for r in snapshot.records if r.key == args.key), None)
+    if frozen is None:
+        raise SystemExit(f"{args.key} is not in {args.snapshot}")
+    articles = EuropePmcArticles()
+    providers: list[SourceTextProvider] = [ClinicalTrialsGovResults(), PmcFullText(articles)]
+    if not args.no_pdf:
+        providers.append(OpenAccessPdf(articles, DoclingConverter()))
+    try:
+        found = Retriever(providers).retrieve(frozen.screened())
+    except NoSourceTextError as error:
+        raise SystemExit(
+            f"no open-access full text for {args.key}: decide on the abstract"
+        ) from error
+    print(f"<!-- {found.kind}: {found.ref} -->\n{found.text}")
+
+
+def _check_decisions(args: argparse.Namespace) -> None:
+    problems = check_decisions(
+        read_record_snapshot(args.snapshot), read_decisions(args.decisions), args.partial
+    )
+    for problem in problems:
+        print(problem)
+    if problems:
+        raise SystemExit(f"{len(problems)} problems in {args.decisions}")
+    print(f"{args.decisions}: {'no problems so far' if args.partial else 'complete'}")
+
+
+def _reconcile(args: argparse.Namespace) -> None:
+    snapshot = read_record_snapshot(args.snapshot)
+    check_list = reconcile(
+        snapshot,
+        Reviewer(args.first.name, read_decisions(args.first)),
+        Reviewer(args.second.name, read_decisions(args.second)),
+        seed=args.seed,
+        excludes_sampled=args.sample,
+    )
+    print(
+        f"{len(check_list.items)} items -> {write_check_list(check_list, snapshot, args.snapshot)}"
+    )
+
+
+def _split(args: argparse.Namespace) -> None:
+    batches = split_into_batches(
+        read_reference_set(args.reference), read_record_snapshot(args.reference), seed=args.seed
+    )
+    print(f"{len(batches.batches)} Batches -> {write_batches(batches, args.reference)}")
+
+
 def _tune_extraction(args: argparse.Namespace) -> Path:
     """Every refusal comes before anything is fetched or asked."""
     lma, studies = args.living_meta_analysis, args.studies
@@ -249,8 +378,8 @@ def _tune_screening(args: argparse.Namespace) -> Path:
     lma = args.living_meta_analysis
     prompt_set = screening.PROMPT_SETS.get(args.prompt_set)
     folder = REFERENCE / lma
-    reference = read_reference_set(folder)
-    if any(reference.batch(n).held_out for n in args.batches):
+    split = read_batches(folder)
+    if any(batch_numbered(split, n).held_out for n in args.batches):
         refuse_second_screening_held_out(args.results, lma)
     definition = EvidenceStore(args.evidence).load(lma).definition
     if definition.eligibility_rule is None:
@@ -258,7 +387,8 @@ def _tune_screening(args: argparse.Namespace) -> Path:
     replies = args.replies or CHECKPOINTS / "tuning" / lma / f"screening--{prompt_set.id}.jsonl"
     result = run_screening_tuning(
         read_record_snapshot(folder),
-        reference,
+        read_reference_set(folder),
+        split,
         definition.eligibility_rule,
         prompt_set,
         args.batches,

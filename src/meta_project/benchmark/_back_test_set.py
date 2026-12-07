@@ -8,9 +8,9 @@ from pathlib import Path
 from typing import Any, cast
 
 from meta_project.benchmark._identifiers import identifier_keys
-from meta_project.benchmark._reference_standard import ReferenceDecision, ReferenceStudy
+from meta_project.benchmark._reference_standard import ReferenceStudy, StudyDecision
 
-SeedDecision = ReferenceDecision
+SeedDecision = StudyDecision
 
 
 class BenchmarkError(ValueError):
