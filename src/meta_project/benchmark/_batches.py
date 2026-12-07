@@ -12,9 +12,12 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from meta_project.benchmark._back_test_set import BenchmarkError
+from meta_project.benchmark._record_snapshot import RecordSnapshot
 from meta_project.benchmark._reference_set import (
     ReferenceDecision,
     ReferenceSet,
+    by_key,
+    check_decisions,
     group_into_studies,
 )
 
@@ -29,7 +32,7 @@ class Batch:
     """From 1."""
     held_out: bool
     records: tuple[str, ...]
-    """Ledger keys, in the Reference Set's order."""
+    """Ledger keys, in the snapshot's order."""
 
 
 @dataclass(frozen=True)
@@ -49,19 +52,36 @@ class _Filling:
 
 def split_into_batches(
     reference: ReferenceSet,
+    snapshot: RecordSnapshot,
     seed: int,
     batch_size: int = BATCH_SIZE,
     held_out_share: float = HELD_OUT_SHARE,
 ) -> Batches:
-    if not reference.signed_off:
+    """`snapshot` is the Record Snapshot the Reference Set decides: every one of its records
+    must be decided exactly once, so every record lands in exactly one Batch."""
+    lma = reference.living_meta_analysis_id
+    if reference.signed_off is None:
         raise BenchmarkError(
-            f"{reference.living_meta_analysis_id}'s Reference Set is not signed off: Batches "
-            "are split only from the final Reference Set"
+            f"{lma}'s Reference Set is not signed off: Batches are split only from the final "
+            "Reference Set"
+        )
+    if snapshot.living_meta_analysis_id != lma:
+        raise BenchmarkError(
+            f"the Record Snapshot is {snapshot.living_meta_analysis_id}'s, not {lma}'s"
+        )
+    if problems := check_decisions(snapshot, reference.decisions):
+        raise BenchmarkError(
+            f"{lma}'s Reference Set has {len(problems)} problems, first: {problems[0]}"
+        )
+    count = round(len(reference.decisions) / batch_size)
+    if round(count * held_out_share) < 1:
+        raise BenchmarkError(
+            f"{len(reference.decisions)} records make too few Batches of {batch_size} to hold "
+            "any out"
         )
     rng = random.Random(seed)
-    order = {d.key: i for i, d in enumerate(reference.decisions)}
+    order = {r.key: i for i, r in enumerate(snapshot.records)}
     units = _units(reference.decisions)
-    count = max(1, round(len(reference.decisions) / batch_size))
     fillings = [_Filling(n) for n in range(1, count + 1)]
     placed: dict[int, list[str]] = {f.number: [] for f in fillings}
 
@@ -93,7 +113,7 @@ def split_into_batches(
 
 def _units(decisions: Sequence[ReferenceDecision]) -> list[list[ReferenceDecision]]:
     """The records of one study together; a record of no study alone."""
-    decided = {d.key: d for d in decisions}
+    decided = by_key(decisions)
     groups = group_into_studies(list(decided), [lambda k: decided[k].study])
     return [[decided[k] for k in group] for group in groups]
 

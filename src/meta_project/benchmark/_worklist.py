@@ -11,18 +11,19 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
+from meta_project.benchmark._batches import BATCH_SIZE
 from meta_project.benchmark._record_snapshot import LoadedSnapshot
 from meta_project.search import Record
 
-WORKLIST_CHUNK = 200
-"""A Batch's size, so a reviewer's chunk is about what prompt tuning will score at once."""
+WORKLIST_CHUNK = BATCH_SIZE
+"""Records in a worklist chunk: a reviewer's unit of work, as many as a Batch holds."""
 
 
 @dataclass(frozen=True)
 class WorklistEntry:
     record: Record
     pilots: tuple[str, ...]
-    """The Living Meta-analyses whose snapshots hold it, by name."""
+    """The ids of the Living Meta-analyses (the pilots) whose snapshots hold it."""
     abstract_changed: bool
     """The abstract no longer matches the snapshot's hash: the reviewer reads today's."""
     unavailable: bool

@@ -27,6 +27,19 @@ Decision = Literal["include", "exclude"]
 Read = Literal["title", "abstract", "full_text"]
 """What a decision was made on. `title` only when the record has no abstract."""
 
+EXCLUSION_REASONS = (
+    "not a trial report",
+    "not randomised",
+    "population",
+    "intervention",
+    "comparator",
+    "no results",
+    "preprint",
+    "other",
+)
+"""What an exclusion's reason starts with (`docs/reference-review.md`), before a colon and
+the detail, so prompt tuning can count exclusions by reason."""
+
 REFERENCE_SET_FILE = "reference-set.json"
 REFERENCE_DECISIONS_FILE = "reference-set.jsonl"
 
@@ -51,16 +64,18 @@ class ReferenceDecision:
 
 
 @dataclass(frozen=True)
+class SignOff:
+    by: str
+    on: date
+
+
+@dataclass(frozen=True)
 class ReferenceSet:
     living_meta_analysis_id: str
     decisions: tuple[ReferenceDecision, ...]
     """One per snapshot record, in the snapshot's order."""
-    signed_off_by: str | None
-    signed_off_on: date | None
-
-    @property
-    def signed_off(self) -> bool:
-        return self.signed_off_by is not None and self.signed_off_on is not None
+    signed_off: SignOff | None
+    """None until the Maintainer signs it off (#93)."""
 
 
 def read_decisions(path: Path) -> tuple[ReferenceDecision, ...]:
@@ -70,7 +85,11 @@ def read_decisions(path: Path) -> tuple[ReferenceDecision, ...]:
         raise BenchmarkError(f"{path} holds no decision files (*.jsonl)")
     decisions: list[ReferenceDecision] = []
     for part in parts:
-        for number, line in enumerate(part.read_text(encoding="utf-8").splitlines(), start=1):
+        try:
+            text = part.read_text(encoding="utf-8")
+        except OSError as error:
+            raise BenchmarkError(f"cannot read decisions from {part}: {error}") from error
+        for number, line in enumerate(text.splitlines(), start=1):
             if line.strip():
                 try:
                     decisions.append(parse_decision(json.loads(line)))
@@ -127,8 +146,14 @@ def check_decisions(
             problems.append(
                 f"{d.key}: not a record of {snapshot.living_meta_analysis_id}'s Record Snapshot"
             )
-        if d.decision == "exclude" and not d.reason:
-            problems.append(f"{d.key}: an exclusion needs a reason")
+        if d.decision == "exclude":
+            if not (d.reason or "").strip():
+                problems.append(f"{d.key}: an exclusion needs a reason")
+            elif reason_category(d.reason) not in EXCLUSION_REASONS:
+                problems.append(
+                    f"{d.key}: an exclusion's reason starts with one of "
+                    f"{', '.join(EXCLUSION_REASONS)}, then a colon, not {d.reason!r}"
+                )
         if d.decision == "include" and not d.study:
             problems.append(f"{d.key}: an inclusion needs the study it belongs to")
         if d.read is None:
@@ -136,21 +161,27 @@ def check_decisions(
     return tuple(problems)
 
 
+def reason_category(reason: str | None) -> str:
+    """The category an exclusion's reason starts with: the text before its first colon."""
+    return (reason or "").split(":", 1)[0].strip()
+
+
 def read_reference_set(folder: Path) -> ReferenceSet:
     try:
         about = json.loads((folder / REFERENCE_SET_FILE).read_text(encoding="utf-8"))
         signed = about.get("signedOff")
-        reference = ReferenceSet(
-            living_meta_analysis_id=str(about["livingMetaAnalysis"]),
-            decisions=read_decisions(folder / REFERENCE_DECISIONS_FILE),
-            signed_off_by=None if signed is None else str(signed["by"]),
-            signed_off_on=None if signed is None else date.fromisoformat(signed["date"]),
+        living_meta_analysis_id = str(about["livingMetaAnalysis"])
+        signed_off = (
+            None
+            if signed is None
+            else SignOff(str(signed["by"]), date.fromisoformat(signed["date"]))
         )
         expected = int(about["records"])
     except (OSError, KeyError, TypeError, ValueError) as error:
-        if isinstance(error, BenchmarkError):
-            raise
         raise BenchmarkError(f"{folder} holds no readable Reference Set: {error!r}") from error
+    reference = ReferenceSet(
+        living_meta_analysis_id, read_decisions(folder / REFERENCE_DECISIONS_FILE), signed_off
+    )
     if len(reference.decisions) != expected:
         raise BenchmarkError(
             f"{folder}: {REFERENCE_DECISIONS_FILE} holds {len(reference.decisions)} decisions, "
@@ -186,10 +217,6 @@ def group_into_studies(
     for k in keys:
         studies.setdefault(root(k), []).append(k)
     return list(studies.values())
-
-
-def snapshot_order(snapshot: RecordSnapshot) -> dict[str, int]:
-    return {r.key: i for i, r in enumerate(snapshot.records)}
 
 
 def by_key(decisions: Sequence[ReferenceDecision]) -> dict[str, ReferenceDecision]:

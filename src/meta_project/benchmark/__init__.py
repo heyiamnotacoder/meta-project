@@ -82,7 +82,9 @@ from meta_project.benchmark._record_snapshot import (
 from meta_project.benchmark._reference_set import (
     ReferenceDecision,
     ReferenceSet,
+    SignOff,
     check_decisions,
+    group_into_studies,
     read_decisions,
     read_reference_set,
 )
@@ -184,6 +186,7 @@ __all__ = [
     "ScreenedAs",
     "ScreeningScore",
     "SeedStudy",
+    "SignOff",
     "SnapshotRecord",
     "StageRates",
     "StataRemlSuite",
@@ -194,6 +197,7 @@ __all__ = [
     "WorklistEntry",
     "build_benchmark_site_data",
     "check_decisions",
+    "group_into_studies",
     "load_back_test_set",
     "main",
     "read_batches",

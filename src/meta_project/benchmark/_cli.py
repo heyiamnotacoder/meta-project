@@ -31,7 +31,7 @@ from meta_project.benchmark._report import (
 )
 from meta_project.benchmark._run import run_benchmark
 from meta_project.benchmark._worklist import WORKLIST_CHUNK, worklist_chunks, write_worklist
-from meta_project.evidence import EvidenceStore, ScreenedRecord
+from meta_project.evidence import EvidenceStore
 from meta_project.llm import (
     DEFAULT_MONTHLY_CAP_USD,
     SpendCappedClient,
@@ -177,9 +177,16 @@ def main(argv: Sequence[str] | None = None) -> None:
         )
         print(f"{len(taken.records)} records -> {args.out / args.living_meta_analysis}")
         return
-    if args.command in _REFERENCE_COMMANDS:
-        _REFERENCE_COMMANDS[args.command](args)
-        return
+    if args.command == "reference-worklist":
+        return _reference_worklist(args)
+    if args.command == "reference-full-text":
+        return _reference_full_text(args)
+    if args.command == "check-decisions":
+        return _check_decisions(args)
+    if args.command == "reconcile":
+        return _reconcile(args)
+    if args.command == "split":
+        return _split(args)
     if args.command == "check-snapshot":
         loaded = read_record_snapshot(args.snapshot).load(_search_sources())
         print(
@@ -228,18 +235,8 @@ def _reference_full_text(args: argparse.Namespace) -> None:
     providers: list[SourceTextProvider] = [ClinicalTrialsGovResults(), PmcFullText(articles)]
     if not args.no_pdf:
         providers.append(OpenAccessPdf(articles, DoclingConverter()))
-    record = ScreenedRecord(
-        id=frozen.key,
-        source=frozen.source,
-        title=frozen.title,
-        entry_date=frozen.entry_date,
-        pmid=frozen.pmid,
-        doi=frozen.doi,
-        registry_ids=frozen.registry_ids,
-        kind=frozen.kind,
-    )
     try:
-        found = Retriever(providers).retrieve(record)
+        found = Retriever(providers).retrieve(frozen.screened())
     except NoSourceTextError as error:
         raise SystemExit(
             f"no open-access full text for {args.key}: decide on the abstract"
@@ -273,17 +270,10 @@ def _reconcile(args: argparse.Namespace) -> None:
 
 
 def _split(args: argparse.Namespace) -> None:
-    batches = split_into_batches(read_reference_set(args.reference), seed=args.seed)
+    batches = split_into_batches(
+        read_reference_set(args.reference), read_record_snapshot(args.reference), seed=args.seed
+    )
     print(f"{len(batches.batches)} Batches -> {write_batches(batches, args.reference)}")
-
-
-_REFERENCE_COMMANDS = {
-    "reference-worklist": _reference_worklist,
-    "reference-full-text": _reference_full_text,
-    "check-decisions": _check_decisions,
-    "reconcile": _reconcile,
-    "split": _split,
-}
 
 
 def _search_sources() -> dict[str, PubMedSource | EuropePmcSource | ClinicalTrialsGovSource]:

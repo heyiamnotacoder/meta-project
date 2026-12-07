@@ -45,7 +45,7 @@ uv run meta-project-benchmark reconcile reference/<lma> reference/<lma>/reviewer
 uv run meta-project-benchmark split reference/<lma> --seed <n>                                # once, after sign-off
 ```
 
-Run them from the repository root with `benchmark/` in front of each path. In `reference/<lma>/`: `reviewers/<reviewer>/chunk-NNN.jsonl` (one line per record: `key`, `decision`, `reason`, `study`, `read`), `check-list.md` and `check-list.json` (what the Maintainer checks), and after sign-off (#93) `reference-set.jsonl` (same lines), `reference-set.json` (`livingMetaAnalysis`, `records`, `signedOff`) and `batches.json`.
+Run them from the repository root with `benchmark/` in front of each path. In `reference/<lma>/`: `reviewers/<reviewer>/chunk-NNN.jsonl` (one line per record: `key`, `decision`, `reason`, `study`, `read`), `check-list.md` and `check-list.json` (what the Maintainer checks; never replaced, so the sample stays the one recorded), and after sign-off (#93) `reference-set.jsonl` (same lines), `reference-set.json` (`livingMetaAnalysis`, `records`, `signedOff`) and `batches.json`.
 
 ## Back-tests (#22)
 

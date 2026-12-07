@@ -13,12 +13,14 @@ from pathlib import Path
 import pytest
 
 from meta_project.benchmark import (
+    Batches,
     BenchmarkError,
     LoadedSnapshot,
     RecordSnapshot,
     ReferenceDecision,
     ReferenceSet,
     Reviewer,
+    SignOff,
     SnapshotRecord,
     check_decisions,
     read_batches,
@@ -97,6 +99,13 @@ def test_a_partial_check_leaves_out_the_records_not_decided_yet() -> None:
     assert check_decisions(_snapshot(5), [_include(1, "NCT1")], partial=True) == ()
 
 
+def test_an_exclusion_reason_starts_with_its_category() -> None:
+    problems = check_decisions(_snapshot(2), [_exclude(1, "a review"), _exclude(2, "   ")])
+    assert len(problems) == 2
+    assert "pubmed:1" in problems[0] and "not a trial report" in problems[0]
+    assert "pubmed:2: an exclusion needs a reason" in problems[1]
+
+
 def test_a_reviewer_folder_is_read_from_all_its_parts(tmp_path: Path) -> None:
     folder = tmp_path / "reviewer-1"
     folder.mkdir()
@@ -114,7 +123,7 @@ def test_a_reviewer_folder_is_read_from_all_its_parts(tmp_path: Path) -> None:
                 **line,
                 "key": "pubmed:2",
                 "decision": "exclude",
-                "reason": "a review",
+                "reason": "not a trial report: a review",
                 "study": None,
                 "read": "abstract",
             }
@@ -164,7 +173,7 @@ def _reviewers() -> tuple[Reviewer, Reviewer]:
             _include(2, "trial-a"),  # same grouping, other labels
             _include(3, "trial-b"),
             _include(4, "trial-b"),  # ...but 2 puts 3 and 4 in one study
-            _exclude(5, "wrong population"),
+            _exclude(5, "population: adults with psoriasis"),
             _include(6, "jones-2026"),  # reviewer 2 alone includes 6
             *(_exclude(n) for n in range(7, 31)),
         ),
@@ -184,7 +193,7 @@ def test_reconcile_lists_exactly_the_records_decided_differently() -> None:
 
 def test_reconcile_lists_studies_the_reviewers_grouped_differently() -> None:
     check_list = reconcile(_snapshot(30), *_reviewers(), seed=92, excludes_sampled=5)
-    assert [item.keys for item in check_list.grouping] == [("pubmed:3", "pubmed:4")]
+    assert [item.keys for item in check_list.grouped_differently] == [("pubmed:3", "pubmed:4")]
 
 
 def test_reconcile_lists_every_agreed_include_and_a_seeded_sample_of_agreed_excludes() -> None:
@@ -220,7 +229,11 @@ def _reference_set(n_records: int, studies: dict[str, list[int]]) -> ReferenceSe
     decisions = tuple(
         _include(n, study_of[n]) if n in study_of else _exclude(n) for n in range(1, n_records + 1)
     )
-    return ReferenceSet(LMA, decisions, signed_off_by="Maintainer", signed_off_on=date(2026, 12, 8))
+    return ReferenceSet(LMA, decisions, SignOff("Maintainer", date(2026, 12, 8)))
+
+
+def _split(reference: ReferenceSet, seed: int) -> Batches:
+    return split_into_batches(reference, _snapshot(len(reference.decisions)), seed=seed)
 
 
 def _studies() -> dict[str, list[int]]:
@@ -230,13 +243,13 @@ def _studies() -> dict[str, list[int]]:
 
 def test_the_same_seed_gives_the_same_batches() -> None:
     reference = _reference_set(2000, _studies())
-    first = split_into_batches(reference, seed=7)
-    assert split_into_batches(reference, seed=7) == first
-    assert split_into_batches(reference, seed=8) != first
+    first = _split(reference, seed=7)
+    assert _split(reference, seed=7) == first
+    assert _split(reference, seed=8) != first
 
 
 def test_batches_cover_every_record_once_at_about_200_each() -> None:
-    batches = split_into_batches(_reference_set(2000, _studies()), seed=7)
+    batches = _split(_reference_set(2000, _studies()), seed=7)
     keys = [k for b in batches.batches for k in b.records]
     assert sorted(keys) == sorted(f"pubmed:{n}" for n in range(1, 2001))
     assert len(batches.batches) == 10
@@ -245,7 +258,7 @@ def test_batches_cover_every_record_once_at_about_200_each() -> None:
 
 def test_included_studies_are_spread_and_never_span_two_batches() -> None:
     studies = _studies()
-    batches = split_into_batches(_reference_set(2000, studies), seed=7)
+    batches = _split(_reference_set(2000, studies), seed=7)
     batch_of = {k: b.number for b in batches.batches for k in b.records}
     per_batch: Counter[int] = Counter()
     for records in studies.values():
@@ -258,25 +271,34 @@ def test_included_studies_are_spread_and_never_span_two_batches() -> None:
 
 def test_a_joint_report_keeps_the_trials_it_reports_in_one_batch() -> None:
     reference = _reference_set(2000, {"NCT1": [10], "NCT1+NCT2": [900], "NCT2": [1900]})
-    batches = split_into_batches(reference, seed=7)
+    batches = _split(reference, seed=7)
     batch_of = {k: b.number for b in batches.batches for k in b.records}
     assert batch_of["pubmed:10"] == batch_of["pubmed:900"] == batch_of["pubmed:1900"]
 
 
 def test_about_a_fifth_of_the_batches_are_held_out() -> None:
-    batches = split_into_batches(_reference_set(4400, _studies()), seed=7)
+    batches = _split(_reference_set(4400, _studies()), seed=7)
     assert len(batches.batches) == 22
     assert sum(b.held_out for b in batches.batches) == 4
 
 
 def test_split_refuses_a_reference_set_not_signed_off() -> None:
-    unsigned = ReferenceSet(LMA, _reference_set(400, {}).decisions, None, None)
+    unsigned = ReferenceSet(LMA, _reference_set(400, {}).decisions, None)
     with pytest.raises(BenchmarkError, match="signed off"):
-        split_into_batches(unsigned, seed=7)
+        _split(unsigned, seed=7)
+
+
+def test_split_refuses_a_reference_set_that_decides_a_record_twice() -> None:
+    reference = _reference_set(400, {})
+    twice = ReferenceSet(
+        LMA, (*reference.decisions[:-1], reference.decisions[0]), reference.signed_off
+    )
+    with pytest.raises(BenchmarkError, match="Reference Set has 2 problems"):
+        _split(twice, seed=7)
 
 
 def test_batches_are_written_once_and_read_back(tmp_path: Path) -> None:
-    batches = split_into_batches(_reference_set(400, {"S1": [3, 4]}), seed=7)
+    batches = _split(_reference_set(1000, {"S1": [3, 4]}), seed=7)
     write_batches(batches, tmp_path)
     assert read_batches(tmp_path) == batches
     with pytest.raises(BenchmarkError, match="already"):
@@ -305,7 +327,7 @@ def test_a_reference_set_is_read_from_its_two_files(tmp_path: Path) -> None:
         {
             "key": "pubmed:2",
             "decision": "exclude",
-            "reason": "a review",
+            "reason": "not a trial report: a review",
             "study": None,
             "read": "abstract",
         },
@@ -314,7 +336,7 @@ def test_a_reference_set_is_read_from_its_two_files(tmp_path: Path) -> None:
         "".join(json.dumps(line) + "\n" for line in lines), encoding="utf-8"
     )
     reference = read_reference_set(tmp_path)
-    assert reference.signed_off_by == "Maintainer"
+    assert reference.signed_off == SignOff("Maintainer", date(2026, 12, 8))
     assert [d.decision for d in reference.decisions] == ["include", "exclude"]
 
 

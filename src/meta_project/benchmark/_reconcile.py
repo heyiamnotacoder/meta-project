@@ -25,10 +25,10 @@ from meta_project.benchmark._reference_set import (
 CHECK_LIST_MARKDOWN = "check-list.md"
 CHECK_LIST_JSON = "check-list.json"
 
-ItemKind = Literal["disagreement", "grouping", "agreed_include", "sampled_exclude"]
+ItemKind = Literal["disagreement", "grouped_differently", "agreed_include", "sampled_exclude"]
 _PREFIX: dict[ItemKind, str] = {
     "disagreement": "D",
-    "grouping": "G",
+    "grouped_differently": "G",
     "agreed_include": "I",
     "sampled_exclude": "E",
 }
@@ -63,7 +63,7 @@ class CheckList:
     reviewers: tuple[str, str]
     seed: int
     disagreements: tuple[CheckItem, ...]
-    grouping: tuple[CheckItem, ...]
+    grouped_differently: tuple[CheckItem, ...]
     agreed_includes: tuple[CheckItem, ...]
     """One item per study, as either reviewer grouped it."""
     sampled_excludes: tuple[CheckItem, ...]
@@ -74,7 +74,7 @@ class CheckList:
     def items(self) -> tuple[CheckItem, ...]:
         return (
             *self.disagreements,
-            *self.grouping,
+            *self.grouped_differently,
             *self.agreed_includes,
             *self.sampled_excludes,
         )
@@ -124,7 +124,9 @@ def reconcile(
         reviewers=(first.name, second.name),
         seed=seed,
         disagreements=tuple(item("disagreement", n, [k]) for n, k in enumerate(differ, 1)),
-        grouping=tuple(item("grouping", n, s) for n, s in enumerate(grouped_differently, 1)),
+        grouped_differently=tuple(
+            item("grouped_differently", n, s) for n, s in enumerate(grouped_differently, 1)
+        ),
         agreed_includes=tuple(item("agreed_include", n, s) for n, s in enumerate(studies, 1)),
         sampled_excludes=tuple(
             item("sampled_exclude", n, [k])
@@ -142,7 +144,10 @@ def _partition(
 
 def write_check_list(check_list: CheckList, snapshot: RecordSnapshot, folder: Path) -> Path:
     """`check-list.md`, for the Maintainer to read (links, no abstracts: the repository is
-    public), and `check-list.json`, the same items for a program to read."""
+    public), and `check-list.json`, the same items for a program to read. A check list
+    already there is never replaced: its sample is the one the Maintainer checks."""
+    if (folder / CHECK_LIST_JSON).exists():
+        raise BenchmarkError(f"{folder} already holds a check list; it is not replaced")
     records = {r.key: r for r in snapshot.records}
     (folder / CHECK_LIST_JSON).write_text(
         json.dumps(_json(check_list), indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
@@ -174,7 +179,7 @@ def _json(check_list: CheckList) -> dict[str, Any]:
 
 def _markdown(check_list: CheckList, records: dict[str, SnapshotRecord]) -> str:
     first, second = check_list.reviewers
-    grouped = {k for item in check_list.grouping for k in item.keys}
+    grouped = {k for item in check_list.grouped_differently for k in item.keys}
     lines = [
         f"# Check list: {check_list.living_meta_analysis_id}",
         "",
@@ -186,7 +191,7 @@ def _markdown(check_list: CheckList, records: dict[str, SnapshotRecord]) -> str:
         "| Section | Items |",
         "| --- | ---: |",
         f"| D. Reviewers disagree | {len(check_list.disagreements)} |",
-        f"| G. Grouped into studies differently | {len(check_list.grouping)} |",
+        f"| G. Grouped into studies differently | {len(check_list.grouped_differently)} |",
         f"| I. Both include (one item per study) | {len(check_list.agreed_includes)} |",
         f"| E. Both exclude: random sample (seed {check_list.seed}) "
         f"| {len(check_list.sampled_excludes)} of {check_list.agreed_excludes} |",
@@ -194,7 +199,7 @@ def _markdown(check_list: CheckList, records: dict[str, SnapshotRecord]) -> str:
     ]
     sections: list[tuple[str, Sequence[CheckItem]]] = [
         ("D. Reviewers disagree", check_list.disagreements),
-        ("G. Grouped into studies differently", check_list.grouping),
+        ("G. Grouped into studies differently", check_list.grouped_differently),
         ("I. Both include", check_list.agreed_includes),
         ("E. Both exclude (random sample)", check_list.sampled_excludes),
     ]

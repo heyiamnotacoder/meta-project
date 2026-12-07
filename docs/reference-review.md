@@ -27,13 +27,13 @@ For each pilot the record is listed for, decide **include** or **exclude** again
 
 **Include** a record when it reports a randomised controlled trial that meets every criterion of the pilot: population, intervention, comparator and design. That covers the main report, a secondary or post-hoc analysis of the trial, a later report of its randomised period, a pooled report of several eligible trials, and a Registry Result whose trial is eligible. A trial whose results report none of the pilot's outcomes is still included: outcomes are not a screening criterion.
 
-**Exclude** anything else, with a reason that starts with one of these, then says briefly why:
+**Exclude** anything else, with a reason that starts with one of these categories and a colon, then says briefly why (`check-decisions` refuses any other start):
 
 - `not a trial report`: a review, meta-analysis, guideline, commentary, letter, case report, or a study that is not a trial.
 - `not randomised`: single-arm, open-label extension without randomised comparison, non-randomised or quasi-randomised.
-- `population`: not atopic dermatitis, or not the pilot's population (systemic: moderate-to-severe AD; topical: any AD, not infected, not other eczema).
-- `intervention`: not an eligible treatment for the pilot (systemic: systemic immunomodulator for at least 8 weeks; topical: topical anti-inflammatory for at least one week in a licensed regimen, no systemic co-treatment), or both arms get the same eligible treatment and differ only in something else.
-- `comparator`: the comparison the pilot excludes (topical: the same treatment applied differently).
+- `population`: not atopic dermatitis, or not the pilot's population. Systemic: moderate-to-severe AD as each trial defines it; exclude trials in mild AD only and trials limited to other eczema or dermatitis. Topical: any clinically diagnosed AD at any severity; exclude clinically infected eczema and other forms of eczema; a trial that also enrols other people is eligible only if it reports the people with AD separately.
+- `intervention`: not an eligible treatment for the pilot. Systemic: a systemic immunomodulatory medication given for at least 8 weeks, alone or with topical treatment; not phototherapy, antihistamines, supplements, probiotics or topical treatment alone. Topical: a topical anti-inflammatory used for at least one week in a standard licensed regimen (once or twice daily); not emollients, antibiotics, complementary therapies, probiotics, bandaging or wet wraps, phototherapy, lasers, historical treatments no longer used (such as coal tar), or a systemic treatment added to the topical one; trials where both arms use oral antihistamines are excluded too.
+- `comparator`: the comparison the pilot excludes (topical: the same treatment applied in a different way). Different doses or concentrations of one drug are an eligible comparison in both pilots.
 - `no results`: a protocol, a design paper or a registration without results.
 - `preprint`.
 - `other`: say what.
