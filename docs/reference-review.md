@@ -48,7 +48,7 @@ It prints the open-access full text (ClinicalTrials.gov posted results, PubMed C
 
 If you are still unsure, **include**, with a reason that starts `unsure:` and says what is unclear. Every include goes to the Maintainer, so an unsure include gets a human look; an unsure exclude might not.
 
-A record whose source no longer has it is marked in the worklist: decide it on its title, and record `"read": "title"`.
+A record with no abstract, or whose source no longer has it (marked in the worklist), is decided on its title, with `"read": "title"`, unless the title suggests it may be an eligible trial: then look for its full text as above.
 
 ## Grouping records into studies
 
