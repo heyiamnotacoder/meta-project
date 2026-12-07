@@ -12,11 +12,22 @@ import json
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any
 
-from meta_project.benchmark._back_test_set import BackTestSet, BenchmarkError, load_back_test_set
+from meta_project.benchmark._back_test_set import (
+    BackTestSet,
+    BenchmarkError,
+    SeedStudy,
+    load_back_test_set,
+)
 from meta_project.benchmark._blind_extraction import JOINT_REPORT
-from meta_project.benchmark._extraction_tuning import ExtractionReference, TuningStudy
+from meta_project.benchmark._extraction_tuning import (
+    SPLITS,
+    ExtractionReference,
+    Split,
+    TuningStudy,
+    Unavailable,
+)
 from meta_project.benchmark._record_snapshot import (
     RecordSnapshot,
     SnapshotRecord,
@@ -34,9 +45,6 @@ from meta_project.search import Record, RecordFetcher
 
 REFERENCE_EXTRACTION_FILE = "extraction.json"
 REFERENCE_STUDIES_DIR = "studies"
-
-Split = Literal["tuning", "held-out"]
-SPLITS: tuple[Split, ...] = ("tuning", "held-out")
 
 
 def load_reference_extraction(
@@ -57,8 +65,10 @@ def load_reference_extraction(
         raise BenchmarkError(f"{path}: not a readable reference extraction ({error!r})") from error
     if living_meta_analysis != definition.id:
         raise BenchmarkError(f"{path} is for {living_meta_analysis}, not {definition.id}")
-    if duplicates := sorted(s for s, n in Counter(e["study"] for e in entries).items() if n > 1):
-        raise BenchmarkError(f"{path}: a study is listed twice: {', '.join(duplicates)}")
+    for key in ("study", "record"):
+        counts = Counter(e[key] for e in entries)
+        if duplicates := sorted(v for v, n in counts.items() if n > 1):
+            raise BenchmarkError(f"{path}: a {key} is listed twice: {', '.join(duplicates)}")
     records = {r.key: r for r in snapshot.records}
     studies = []
     for entry in entries:
@@ -75,10 +85,12 @@ def load_reference_extraction(
 
 
 def _entry(data: Mapping[str, Any]) -> dict[str, str]:
-    split = data["split"]
-    if split not in SPLITS:
-        raise BenchmarkError(f"{data['study']}: split must be one of {SPLITS}, got {split!r}")
-    return {"study": str(data["study"]), "record": str(data["record"]), "split": str(split)}
+    for key in ("study", "record"):
+        if not (isinstance(data.get(key), str) and data[key]):
+            raise BenchmarkError(f"every study needs a {key} (text), got {data.get(key)!r}")
+    if data.get("split") not in SPLITS:
+        raise BenchmarkError(f"{data['study']}: split must be one of {SPLITS}")
+    return {"study": data["study"], "record": data["record"], "split": data["split"]}
 
 
 def _reference_study(
@@ -98,37 +110,34 @@ def seed_reference(
     back_test: BackTestSet, state: EvidenceState, pubmed: RecordFetcher
 ) -> ExtractionReference:
     """Every Seed-included study of `back_test` with the Seed's data in `state`, each with its
-    journal report from PubMed. A report that is also another included trial's (a joint
-    report) is not used, as in the back-test: extraction gives one study per record."""
+    journal report from PubMed: the first PMID the set lists for it (its main report) that
+    no other study of the set shares. A report shared with another study is a joint report,
+    not used, as in the back-test: extraction gives one study per record."""
     loaded = {s.id: s for s in state.studies}
-    included = [s for s in back_test.studies if s.seed_decision == "include"]
-    shared = Counter(pmid for s in included for pmid in set(s.pmids))
-    chosen: dict[str, str | None] = {}
-    for seed_study in included:
+    shared = Counter(pmid for s in back_test.studies for pmid in set(s.pmids))
+    scored: list[tuple[str, IncludedStudy, SeedStudy, str | None]] = []
+    for seed_study in back_test.studies:
         if seed_study.evidence_study is None:
-            continue
+            continue  # Excluded, or the Seed's data isn't loaded: screening only.
         if seed_study.evidence_study not in loaded:
             raise BenchmarkError(
                 f"{seed_study.label}: {state.definition.id} has no study "
                 f"{seed_study.evidence_study!r}"
             )
-        own = [p for p in seed_study.pmids if shared[p] == 1]
-        chosen[seed_study.label] = own[0] if own else None
-    fetched = {r.native_id: r for r in _fetch(pubmed, [p for p in chosen.values() if p])}
+        own = next((p for p in seed_study.pmids if shared[p] == 1), None)
+        scored.append((seed_study.label, loaded[seed_study.evidence_study], seed_study, own))
+    fetched = {r.native_id: r for r in _fetch(pubmed, [p for *_, p in scored if p])}
     studies = []
-    for seed_study in included:
-        if seed_study.label not in chosen or seed_study.evidence_study is None:
-            continue
-        reference = loaded[seed_study.evidence_study]
-        pmid = chosen[seed_study.label]
+    for label, reference, seed_study, pmid in scored:
+        record: ScreenedRecord | Unavailable
         if pmid is None:
             why = JOINT_REPORT if seed_study.pmids else "The set gives no PMID to fetch it by."
-            studies.append(TuningStudy(seed_study.label, reference, None, why))
+            record = Unavailable(why)
         elif pmid not in fetched:
-            why = f"PubMed no longer has PMID {pmid}."
-            studies.append(TuningStudy(seed_study.label, reference, None, why))
+            record = Unavailable(f"PubMed no longer has PMID {pmid}.")
         else:
-            studies.append(TuningStudy(seed_study.label, reference, _screened(fetched[pmid])))
+            record = _screened(fetched[pmid])
+        studies.append(TuningStudy(label, reference, record))
     return ExtractionReference("seed", back_test.seed, tuple(studies))
 
 

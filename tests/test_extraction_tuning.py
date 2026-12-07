@@ -315,8 +315,8 @@ def test_binary_continuous_and_contrast_level_data_are_scored_against_the_refere
     ]
     # RoB 2 is reported where the reference judged it too.
     assert (score.rob.overall.agreed, score.rob.overall.total) == (0, 1)
-    assert result.locked and not result.held_out
-    assert result.prompt_set == extraction.EXTRACTION_VERSION
+    assert result.locked and result.studies == "tuning"
+    assert result.version == extraction.EXTRACTION_VERSION
 
 
 def test_a_stopped_run_resumes_without_extracting_any_study_twice(
@@ -346,6 +346,19 @@ def test_a_stopped_run_resumes_without_extracting_any_study_twice(
 
     assert stopped.asked == ["pubmed:1", "pubmed:2"]
     assert resumed.asked == ["pubmed:3"]
+    # A run killed while writing a reply loses only that reply.
+    whole = replies.read_text(encoding="utf-8")
+    replies.write_text(whole[: whole.rindex("{") + 20], encoding="utf-8")
+    killed = ScriptedModel()
+    run_extraction_tuning(
+        definition,
+        _tuning(definition, reference_folder),
+        extraction.LIVE_PROMPT_SET,
+        RecordedReplies(replies, killed),
+        RETRIEVER,
+        TODAY,
+    )
+    assert killed.asked == ["pubmed:3"]
     [score] = result.scores
     assert (score.extraction.outcomes.agreed, score.extraction.outcomes.total) == (2, 3)
 
@@ -359,14 +372,20 @@ def test_held_out_studies_are_refused_for_an_unlocked_prompt_set(
 
     with pytest.raises(BenchmarkError, match="not locked"):
         run_extraction_tuning(
-            definition, held_out, candidate, model, RETRIEVER, TODAY, held_out=True
+            definition, held_out, candidate, model, RETRIEVER, TODAY, studies="held-out"
         )
     assert model.asked == []
 
     result = run_extraction_tuning(
-        definition, held_out, extraction.LIVE_PROMPT_SET, model, RETRIEVER, TODAY, held_out=True
+        definition,
+        held_out,
+        extraction.LIVE_PROMPT_SET,
+        model,
+        RETRIEVER,
+        TODAY,
+        studies="held-out",
     )
-    assert result.held_out
+    assert result.studies == "held-out"
     assert [s.label for s in held_out[0].studies] == ["Held 2025"]
 
 
@@ -452,7 +471,7 @@ def test_reports_go_to_the_tuning_folder_stay_off_the_site_and_held_out_is_writt
         ScriptedModel(),
         RETRIEVER,
         TODAY,
-        held_out=True,
+        studies="held-out",
     )
 
     path = write_extraction_tuning_report(tuning, results, "abc123")

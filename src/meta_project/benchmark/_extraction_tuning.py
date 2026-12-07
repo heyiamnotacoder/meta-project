@@ -32,16 +32,26 @@ from meta_project.retrieval import Retriever
 
 ReferenceKind = Literal["reference_extraction", "seed"]
 
+Split = Literal["tuning", "held-out"]
+"""Which studies a run scores: the tuning ones, or the held-out ones (scored once, with a
+locked Prompt Set)."""
+SPLITS: tuple[Split, ...] = ("tuning", "held-out")
+
+
+@dataclass(frozen=True)
+class Unavailable:
+    """Why a study has no record to extract it from."""
+
+    reason: str
+
 
 @dataclass(frozen=True)
 class TuningStudy:
     label: str
     reference: IncludedStudy
     """The data the pipeline's extraction is scored against."""
-    record: ScreenedRecord | None
-    """The record to extract it from; None when there is none to use, with why in
-    `unavailable`."""
-    unavailable: str | None = None
+    record: ScreenedRecord | Unavailable
+    """The record to extract it from, or why there is none."""
 
 
 @dataclass(frozen=True)
@@ -67,11 +77,11 @@ class ReferenceScore:
 @dataclass(frozen=True)
 class ExtractionTuningResult:
     definition: LivingMetaAnalysisDefinition
-    prompt_set: extraction.ExtractionVersion
+    version: extraction.ExtractionVersion
+    """The Prompt Set and model that extracted."""
     locked: bool
     """Whether the Prompt Set was a released one, exactly as locked."""
-    held_out: bool
-    """Whether these were the held-out studies."""
+    studies: Split
     ran_on: date
     scores: tuple[ReferenceScore, ...]
 
@@ -84,25 +94,34 @@ def run_extraction_tuning(
     retriever: Retriever,
     ran_on: date,
     *,
-    held_out: bool = False,
+    studies: Split = "tuning",
     prompt_sets: PromptRegistry[extraction.PromptSet] = extraction.PROMPT_SETS,
 ) -> ExtractionTuningResult:
     """Extract every study of `references` with `prompt_set` and score each reference.
 
-    Pass `held_out` for the held-out studies: refused unless `prompt_set` is locked in
-    `prompt_sets`. To carry on after a stop, pass an `llm` that keeps its replies
-    (`RecordedReplies`): extraction is redone from them without asking the model again."""
-    locked = prompt_sets.is_locked(prompt_set)
-    if held_out and not locked:
-        raise BenchmarkError(
-            f"{prompt_set.id} is not locked: held-out studies are scored only with a locked "
-            "Prompt Set (ADR-0025)"
-        )
+    The held-out `studies` are refused unless `prompt_set` is locked in `prompt_sets`. To
+    carry on after a stop, pass an `llm` that keeps its replies (`RecordedReplies`):
+    extraction is redone from them without asking the model again."""
+    refuse_unlocked_held_out(prompt_set, studies, prompt_sets)
     scores = tuple(
         _score(reference, definition, prompt_set, llm, retriever, ran_on)
         for reference in references
     )
-    return ExtractionTuningResult(definition, prompt_set.version, locked, held_out, ran_on, scores)
+    locked = prompt_sets.is_locked(prompt_set)
+    return ExtractionTuningResult(definition, prompt_set.version, locked, studies, ran_on, scores)
+
+
+def refuse_unlocked_held_out(
+    prompt_set: extraction.PromptSet,
+    studies: Split,
+    prompt_sets: PromptRegistry[extraction.PromptSet] = extraction.PROMPT_SETS,
+) -> None:
+    """Held-out studies are scored only with a locked Prompt Set (ADR-0025)."""
+    if studies == "held-out" and not prompt_sets.is_locked(prompt_set):
+        raise BenchmarkError(
+            f"{prompt_set.id} is not locked: held-out studies are scored only with a locked "
+            "Prompt Set (ADR-0025)"
+        )
 
 
 def _score(
@@ -116,8 +135,8 @@ def _score(
     pairs: list[ExtractionPair] = []
     not_extracted: list[NotExtracted] = []
     for study in reference.studies:
-        if study.record is None:
-            not_extracted.append(NotExtracted(study.label, "", study.unavailable or "No record."))
+        if isinstance(study.record, Unavailable):
+            not_extracted.append(NotExtracted(study.label, "", study.record.reason))
             continue
         found = extract_pair(
             study.label,

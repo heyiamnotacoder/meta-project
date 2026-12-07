@@ -11,10 +11,14 @@ from pathlib import Path
 
 from meta_project import extraction
 from meta_project.benchmark._back_test import run_back_test
-from meta_project.benchmark._back_test_set import BenchmarkError, load_back_test_set
+from meta_project.benchmark._back_test_set import load_back_test_set
 from meta_project.benchmark._checkpoint import Checkpoint
-from meta_project.benchmark._extraction_references import SPLITS, extraction_references
-from meta_project.benchmark._extraction_tuning import run_extraction_tuning
+from meta_project.benchmark._extraction_references import extraction_references
+from meta_project.benchmark._extraction_tuning import (
+    SPLITS,
+    refuse_unlocked_held_out,
+    run_extraction_tuning,
+)
 from meta_project.benchmark._paths import REPO_ROOT
 from meta_project.benchmark._record_snapshot import (
     read_record_snapshot,
@@ -28,7 +32,7 @@ from meta_project.benchmark._report import (
 )
 from meta_project.benchmark._run import run_benchmark
 from meta_project.benchmark._tuning_report import (
-    held_out_extraction_reports,
+    refuse_second_held_out,
     write_extraction_tuning_report,
 )
 from meta_project.evidence import EvidenceStore
@@ -180,7 +184,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         load_back_test_set(args.back_test_set),
         sources={"pubmed": pubmed},
         llm=_capped_llm(args.spend_log),
-        # The daily run's providers, in its order (pipeline/_cli.py).
+        # Registry results and abstracts only; the Tuning Run reads full text too (ADR-0025).
         retriever=Retriever([ClinicalTrialsGovResults(), PubMedAbstracts(pubmed)]),
         ran_on=datetime.now(UTC).date(),
         checkpoint=Checkpoint(args.checkpoint or CHECKPOINTS / args.back_test_set.stem),
@@ -189,14 +193,15 @@ def main(argv: Sequence[str] | None = None) -> None:
 
 
 def _tune_extraction(args: argparse.Namespace) -> Path:
-    held_out = args.studies == "held-out"
-    lma = args.living_meta_analysis
-    if held_out and (done := held_out_extraction_reports(args.results, lma)):
-        raise BenchmarkError(f"{lma}'s held-out studies were already scored: {done[0]}")
+    """Every refusal comes before anything is fetched or asked."""
+    lma, studies = args.living_meta_analysis, args.studies
     prompt_set = extraction.PROMPT_SETS.get(args.prompt_set)
+    refuse_unlocked_held_out(prompt_set, studies)
+    if studies == "held-out":
+        refuse_second_held_out(args.results, lma)
     state = EvidenceStore(args.evidence).load(lma)
     pubmed = PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None)
-    references = extraction_references(state, args.studies, REFERENCE, BACK_TESTS, pubmed)
+    references = extraction_references(state, studies, REFERENCE, BACK_TESTS, pubmed)
     replies = args.replies or CHECKPOINTS / "tuning" / lma / f"extraction--{prompt_set.id}.jsonl"
     result = run_extraction_tuning(
         state.definition,
@@ -205,7 +210,7 @@ def _tune_extraction(args: argparse.Namespace) -> Path:
         RecordedReplies(replies, _capped_llm(args.spend_log)),
         best_open_source(pubmed),
         datetime.now(UTC).date(),
-        held_out=held_out,
+        studies=studies,
     )
     return write_extraction_tuning_report(result, args.results, _code_version())
 

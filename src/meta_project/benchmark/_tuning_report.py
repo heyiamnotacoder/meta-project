@@ -5,12 +5,16 @@ results folder itself, never this one."""
 
 import json
 from pathlib import Path
-from typing import Literal, TypedDict
+from typing import TypedDict
 
 import jsonschema
 
 from meta_project.benchmark._back_test_set import BenchmarkError
-from meta_project.benchmark._extraction_tuning import ExtractionTuningResult, ReferenceKind
+from meta_project.benchmark._extraction_tuning import (
+    ExtractionTuningResult,
+    ReferenceKind,
+    Split,
+)
 from meta_project.benchmark._report import (
     SCHEMA_PATH,
     BenchmarkSchemaError,
@@ -22,8 +26,6 @@ from meta_project.benchmark._report import (
 )
 
 TUNING_DIR = "tuning"
-
-Studies = Literal["tuning", "held-out"]
 
 
 class PromptSetJson(TypedDict):
@@ -42,25 +44,28 @@ class ReferenceScoreJson(TypedDict):
 class ExtractionTuningRunJson(TypedDict):
     livingMetaAnalysis: LivingMetaAnalysisRefJson
     promptSet: PromptSetJson
-    studies: Studies
+    studies: Split
     ranOn: str
     codeVersion: str | None
     references: list[ReferenceScoreJson]
 
 
 def extraction_tuning_report_path(
-    results_dir: Path, living_meta_analysis_id: str, prompt_set_id: str, held_out: bool
+    results_dir: Path, living_meta_analysis_id: str, prompt_set_id: str, studies: Split
 ) -> Path:
-    studies: Studies = "held-out" if held_out else "tuning"
     name = f"extraction--{living_meta_analysis_id}--{prompt_set_id}--{studies}.json"
     return results_dir / TUNING_DIR / name
 
 
-def held_out_extraction_reports(results_dir: Path, living_meta_analysis_id: str) -> list[Path]:
-    """The held-out extraction reports of a Living Meta-analysis already written: there is
-    to be one at most, so the held-out score is never tuned on (#89)."""
+def refuse_second_held_out(results_dir: Path, living_meta_analysis_id: str) -> None:
+    """A Living Meta-analysis's held-out studies are scored once, so the held-out score is
+    never tuned on (#89): refused while a held-out report is in `results_dir`."""
     pattern = f"extraction--{living_meta_analysis_id}--*--held-out.json"
-    return sorted((results_dir / TUNING_DIR).glob(pattern))
+    if earlier := sorted((results_dir / TUNING_DIR).glob(pattern)):
+        raise BenchmarkError(
+            f"{living_meta_analysis_id}'s held-out studies were already scored ({earlier[0]}): "
+            "they are scored once"
+        )
 
 
 def write_extraction_tuning_report(
@@ -70,21 +75,18 @@ def write_extraction_tuning_report(
     the old one). A held-out report is written once: a second is refused."""
     definition = result.definition
     path = extraction_tuning_report_path(
-        results_dir, definition.id, result.prompt_set.prompt_set, result.held_out
+        results_dir, definition.id, result.version.prompt_set, result.studies
     )
-    if result.held_out and (earlier := held_out_extraction_reports(results_dir, definition.id)):
-        raise BenchmarkError(
-            f"{definition.id}'s held-out studies were already scored ({earlier[0].name}): "
-            "they are scored once"
-        )
+    if result.studies == "held-out":
+        refuse_second_held_out(results_dir, definition.id)
     report: ExtractionTuningRunJson = {
         "livingMetaAnalysis": {"id": definition.id, "title": definition.title},
         "promptSet": {
-            "id": result.prompt_set.prompt_set,
-            "model": result.prompt_set.model,
+            "id": result.version.prompt_set,
+            "model": result.version.model,
             "locked": result.locked,
         },
-        "studies": "held-out" if result.held_out else "tuning",
+        "studies": result.studies,
         "ranOn": result.ran_on.isoformat(),
         "codeVersion": code_version,
         "references": [

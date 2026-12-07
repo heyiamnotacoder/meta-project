@@ -68,6 +68,7 @@ from meta_project.benchmark._extraction_tuning import (
     ExtractionTuningResult,
     ReferenceScore,
     TuningStudy,
+    Unavailable,
     run_extraction_tuning,
 )
 from meta_project.benchmark._record_snapshot import (
@@ -180,6 +181,7 @@ __all__ = [
     "StatisticsSuite",
     "SuiteResult",
     "TuningStudy",
+    "Unavailable",
     "agrees",
     "build_benchmark_site_data",
     "extraction_agreement_json",

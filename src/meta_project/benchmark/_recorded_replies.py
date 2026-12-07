@@ -62,10 +62,22 @@ def request_key(request: LlmRequest) -> str:
 
 
 def _read(path: Path) -> dict[str, dict[str, Any]]:
+    """Every kept reply. A last line cut off by a killed run is dropped (its call is made
+    again), and the file is trimmed to its whole lines so later replies append cleanly."""
     if not path.is_file():
         return {}
-    lines = path.read_text(encoding="utf-8").splitlines()
-    entries = (json.loads(line) for line in lines if line.strip())
+    text = path.read_text(encoding="utf-8")
+    lines = text.splitlines()
+    entries = []
+    for number, line in enumerate(lines, start=1):
+        if not line.strip():
+            continue
+        try:
+            entries.append(json.loads(line))
+        except json.JSONDecodeError:
+            if number != len(lines):
+                raise
+            path.write_text("".join(f"{kept}\n" for kept in lines[:-1]), encoding="utf-8")
     return {entry["request"]: entry for entry in entries}
 
 
