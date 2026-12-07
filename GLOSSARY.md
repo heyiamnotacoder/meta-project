@@ -134,6 +134,10 @@ _Avoid_: gold standard, labels
 Every record a Living Meta-analysis's Search Strategy found over its Proof of Concept window (the Seed's last search to the snapshot date), searched once and frozen, so every screening run that tunes the prompts (#89) sees the same records. It keeps each record's identifiers, title, dates and a hash of its abstract; the abstract is fetched again when needed.
 _Avoid_: search dump, record set, corpus
 
+**Tuning Run**:
+A Benchmark run that scores one Prompt Set on fixed inputs against a reference standard checked by people, so candidate prompts can be compared: screening on Record Snapshot records (#94), extraction on reference-included studies and the Seeds' own studies (#99). It searches nothing and writes nothing to the evidence store; held-out inputs are scored once, only with a locked Prompt Set (ADR-0025).
+_Avoid_: eval run, experiment
+
 **Dummy Study**:
 A synthetic trial record written to test one specific decision, such as an Escalation trigger or a design rule. It never enters a Living Meta-analysis.
 _Avoid_: fake study, mock study
