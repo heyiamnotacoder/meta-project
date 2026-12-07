@@ -9,6 +9,9 @@ paper and never as a CI gate (ADR-0003).
 - Record Snapshots (#91, ADR-0024): each Living Meta-analysis's Proof of Concept search,
   frozen once so prompt tuning (#89) screens the same records; abstracts are fetched
   again, not committed.
+- Reference screening (#92): two reviewers' decisions on every snapshot record, checked
+  (`check_decisions`), reconciled into the Maintainer's check list (`reconcile`), and, once
+  signed off as the Reference Set, split into Batches (`split_into_batches`).
 - Extraction Tuning Runs (#99, ADR-0025): any extraction Prompt Set, run on fixed studies
   and scored against the reference extraction and the Seeds' own data; every model reply is
   kept, so a stopped run carries on, and held-out studies need a locked Prompt Set.
@@ -23,6 +26,13 @@ from meta_project.benchmark._back_test_set import (
     BenchmarkError,
     SeedStudy,
     load_back_test_set,
+)
+from meta_project.benchmark._batches import (
+    Batch,
+    Batches,
+    read_batches,
+    split_into_batches,
+    write_batches,
 )
 from meta_project.benchmark._blind_extraction import NotExtracted
 from meta_project.benchmark._catalogue import DUMMY_STUDIES
@@ -71,6 +81,14 @@ from meta_project.benchmark._extraction_tuning import (
     Unavailable,
     run_extraction_tuning,
 )
+from meta_project.benchmark._reconcile import (
+    CheckItem,
+    CheckList,
+    Reviewer,
+    Verdict,
+    reconcile,
+    write_check_list,
+)
 from meta_project.benchmark._record_snapshot import (
     LoadedSnapshot,
     RecordSnapshot,
@@ -79,6 +97,15 @@ from meta_project.benchmark._record_snapshot import (
     snapshot_living_meta_analysis,
 )
 from meta_project.benchmark._recorded_replies import RecordedReplies
+from meta_project.benchmark._reference_set import (
+    ReferenceDecision,
+    ReferenceSet,
+    SignOff,
+    check_decisions,
+    group_into_studies,
+    read_decisions,
+    read_reference_set,
+)
 from meta_project.benchmark._report import (
     BENCHMARK_FILE,
     BenchmarkSchemaError,
@@ -120,6 +147,7 @@ from meta_project.benchmark._statistics import (
     run_statistics,
 )
 from meta_project.benchmark._tuning_report import write_extraction_tuning_report
+from meta_project.benchmark._worklist import WorklistChunk, WorklistEntry, worklist_chunks
 
 __all__ = [
     "BENCHMARK_FILE",
@@ -132,9 +160,13 @@ __all__ = [
     "AnalysedWithEstimate",
     "BackTestResult",
     "BackTestSet",
+    "Batch",
+    "Batches",
     "BenchmarkError",
     "BenchmarkRun",
     "BenchmarkSchemaError",
+    "CheckItem",
+    "CheckList",
     "Checkpoint",
     "DecisionRule",
     "Disagreement",
@@ -166,8 +198,11 @@ __all__ = [
     "RecordSnapshot",
     "RecordVerdict",
     "RecordedReplies",
+    "ReferenceDecision",
     "ReferenceScore",
+    "ReferenceSet",
     "Replaces",
+    "Reviewer",
     "RobAgreementScore",
     "RobDisagreement",
     "RobPair",
@@ -175,6 +210,7 @@ __all__ = [
     "ScreenedAs",
     "ScreeningScore",
     "SeedStudy",
+    "SignOff",
     "SnapshotRecord",
     "StageRates",
     "StataRemlSuite",
@@ -182,13 +218,22 @@ __all__ = [
     "SuiteResult",
     "TuningStudy",
     "Unavailable",
+    "Verdict",
+    "WorklistChunk",
+    "WorklistEntry",
     "agrees",
     "build_benchmark_site_data",
+    "check_decisions",
     "extraction_agreement_json",
+    "group_into_studies",
     "load_back_test_set",
     "load_reference_extraction",
     "main",
+    "read_batches",
+    "read_decisions",
     "read_record_snapshot",
+    "read_reference_set",
+    "reconcile",
     "rule_coverage",
     "run_back_test",
     "run_benchmark",
@@ -200,7 +245,11 @@ __all__ = [
     "score_screening",
     "seed_reference",
     "snapshot_living_meta_analysis",
+    "split_into_batches",
+    "worklist_chunks",
     "write_back_test_report",
+    "write_batches",
     "write_benchmark_run_report",
+    "write_check_list",
     "write_extraction_tuning_report",
 ]
