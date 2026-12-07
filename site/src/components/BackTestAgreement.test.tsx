@@ -20,7 +20,7 @@ const extraction: ExtractionAgreement = {
       record: "pubmed:1",
       outcome: "iga-success",
       verdict: "different_numbers",
-      seed: [
+      reference: [
         { treatment: "tcs-potent", events: 30, total: 100 },
         { treatment: "placebo", events: 10, total: 100 },
       ],
@@ -29,7 +29,28 @@ const extraction: ExtractionAgreement = {
         { treatment: "placebo", events: 10, total: 100 },
       ],
       note: null,
-      seedNote: null,
+      referenceNote: null,
+    },
+    {
+      study: "Smith 2022",
+      record: "pubmed:1",
+      outcome: "easi",
+      verdict: "different_kind",
+      reference: [
+        { treatment: "tcs-potent", mean: -12.3, sd: 7.1, total: 100 },
+        { treatment: "placebo", mean: -5, sd: 6.8, total: 100 },
+      ],
+      pipeline: [
+        {
+          treatment: "tcs-potent",
+          versus: "placebo",
+          estimate: -7.3,
+          standardError: 1.2,
+          versusStandardError: null,
+        },
+      ],
+      note: null,
+      referenceNote: null,
     },
   ],
 };
@@ -42,7 +63,7 @@ const rob: RobAgreement = {
       study: "Smith 2022",
       outcome: "iga-success",
       domain: "overall",
-      seed: "some-concerns",
+      reference: "some-concerns",
       pipeline: "high",
       support: "Half the participants left.",
     },
@@ -73,6 +94,10 @@ describe("BackTestAgreement", () => {
     );
     expect(text).toContain("Seed: tcs-potent 30/100, placebo 10/100");
     expect(text).toContain("Pipeline: tcs-potent 31/100, placebo 10/100");
+    expect(text).toContain(
+      "Seed: tcs-potent mean -12.3 (SD 7.1, n 100), placebo mean -5 (SD 6.8, n 100)",
+    );
+    expect(text).toContain("Pipeline: tcs-potent vs placebo -7.3 (SE 1.2)");
     expect(text).toContain(
       "Seed some concerns, pipeline high: Half the participants left.",
     );

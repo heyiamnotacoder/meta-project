@@ -1,5 +1,5 @@
 import type {
-  Arm,
+  DataRow,
   ExtractionAgreement,
   ExtractionDisagreement,
   RobAgreement,
@@ -9,14 +9,20 @@ import { formatRate } from "./labels";
 const verdictLabels: Record<ExtractionDisagreement["verdict"], string> = {
   different_numbers: "different numbers",
   different_arms: "different arms",
+  different_kind: "different kind of data",
   not_extracted: "not extracted",
-  not_in_seed: "extracted, but the Seed has no data",
+  not_in_reference: "extracted, but the Seed has no data",
 };
 
-function formatArms(arms: Arm[]): string {
-  return arms.length === 0
-    ? "no data"
-    : arms.map((a) => `${a.treatment} ${a.events}/${a.total}`).join(", ");
+function formatRow(row: DataRow): string {
+  if ("events" in row) return `${row.treatment} ${row.events}/${row.total}`;
+  if ("mean" in row)
+    return `${row.treatment} mean ${row.mean} (SD ${row.sd}, n ${row.total})`;
+  return `${row.treatment} vs ${row.versus} ${row.estimate} (SE ${row.standardError})`;
+}
+
+function formatRows(rows: DataRow[]): string {
+  return rows.length === 0 ? "no data" : rows.map(formatRow).join(", ");
 }
 
 function readable(text: string): string {
@@ -43,7 +49,7 @@ export function BackTestAgreement({
         <thead>
           <tr>
             <th scope="col">Compared</th>
-            <th scope="col">Same as the Seed (Treatment, events and total)</th>
+            <th scope="col">Same as the Seed (Treatments and numbers)</th>
           </tr>
         </thead>
         <tbody>
@@ -75,11 +81,11 @@ export function BackTestAgreement({
                 {d.study}, {d.outcome}: {verdictLabels[d.verdict]}
               </strong>
               <p>
-                Seed: {formatArms(d.seed)}
-                {d.seedNote && ` (${d.seedNote})`}
+                Seed: {formatRows(d.reference)}
+                {d.referenceNote && ` (${d.referenceNote})`}
               </p>
               <p>
-                Pipeline: {formatArms(d.pipeline)}
+                Pipeline: {formatRows(d.pipeline)}
                 {d.note && ` (${d.note})`}
               </p>
             </li>
@@ -118,7 +124,7 @@ export function BackTestAgreement({
                 {d.study}, {d.outcome}, {readable(d.domain).toLowerCase()}
               </strong>
               <p>
-                Seed {d.seed.replace("-", " ")}, pipeline{" "}
+                Seed {d.reference.replace("-", " ")}, pipeline{" "}
                 {d.pipeline.replace("-", " ")}
                 {d.support && `: ${d.support}`}
               </p>
