@@ -572,31 +572,8 @@
         }
       }
     },
-    "Arm": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "treatment",
-        "events",
-        "total"
-      ],
-      "properties": {
-        "treatment": {
-          "type": "string",
-          "minLength": 1
-        },
-        "events": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "total": {
-          "type": "integer",
-          "minimum": 0
-        }
-      }
-    },
     "ExtractionAgreement": {
-      "description": "The pipeline's arm-level data for each Seed-included study it kept, extracted blind, against the Seed's own data. An Outcome agrees when every arm has the same Treatment, events and total. `outcomes` counts the Seed's Outcomes with data for the studies extracted; `arms` counts the Seed's arms in them.",
+      "description": "The pipeline's data for each reference study it extracted (a Seed's, in a back-test), against the reference's own data. An Outcome agrees when the pipeline gives data of the same kind on the same Treatments with the same numbers: counts and totals exactly, means, SDs, estimates and standard errors within the reference's rounding. `outcomes` counts the reference's Outcomes with data for the studies extracted; `arms` counts the reference's arms in them (contrasts, for contrast-level data).",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -608,7 +585,7 @@
       ],
       "properties": {
         "studies": {
-          "description": "Seed-included studies the pipeline extracted.",
+          "description": "Reference studies the pipeline extracted.",
           "type": "integer",
           "minimum": 0
         },
@@ -653,7 +630,7 @@
       }
     },
     "ExtractionDisagreement": {
-      "description": "One Outcome of one study where the pipeline's data differs from the Seed's.",
+      "description": "One Outcome of one study where the pipeline's data differs from the reference's.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -661,10 +638,10 @@
         "record",
         "outcome",
         "verdict",
-        "seed",
+        "reference",
         "pipeline",
         "note",
-        "seedNote"
+        "referenceNote"
       ],
       "properties": {
         "study": {
@@ -683,20 +660,23 @@
           "enum": [
             "different_numbers",
             "different_arms",
+            "different_kind",
             "not_extracted",
-            "not_in_seed"
+            "not_in_reference"
           ]
         },
-        "seed": {
+        "reference": {
+          "description": "The reference's data; empty when it has none.",
           "type": "array",
           "items": {
-            "$ref": "#/$defs/Arm"
+            "$ref": "#/$defs/DataRow"
           }
         },
         "pipeline": {
+          "description": "The pipeline's data; empty when it extracted none.",
           "type": "array",
           "items": {
-            "$ref": "#/$defs/Arm"
+            "$ref": "#/$defs/DataRow"
           }
         },
         "note": {
@@ -706,14 +686,105 @@
             "null"
           ]
         },
-        "seedNote": {
-          "description": "Why the Seed has no data for it, where the Seed said.",
+        "referenceNote": {
+          "description": "Why the reference has no data for it, where it said.",
           "type": [
             "string",
             "null"
           ]
         }
       }
+    },
+    "DataRow": {
+      "description": "One arm, or one contrast of contrast-level data (ADR-0017), as compared in extraction agreement.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "treatment",
+            "events",
+            "total"
+          ],
+          "properties": {
+            "treatment": {
+              "type": "string",
+              "minLength": 1
+            },
+            "events": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "treatment",
+            "mean",
+            "sd",
+            "total"
+          ],
+          "properties": {
+            "treatment": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mean": {
+              "type": "number"
+            },
+            "sd": {
+              "type": "number",
+              "minimum": 0
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "treatment",
+            "versus",
+            "estimate",
+            "standardError",
+            "versusStandardError"
+          ],
+          "properties": {
+            "treatment": {
+              "type": "string",
+              "minLength": 1
+            },
+            "versus": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The baseline arm the estimate is against."
+            },
+            "estimate": {
+              "type": "number"
+            },
+            "standardError": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "versusStandardError": {
+              "description": "The baseline arm's own standard error (the contrasts' covariance), where given.",
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        }
+      ]
     },
     "Agreement": {
       "description": "`agreed` of `total` judgements, with Cohen's kappa (null when it is undefined).",
@@ -796,7 +867,7 @@
               "study",
               "outcome",
               "domain",
-              "seed",
+              "reference",
               "pipeline",
               "support"
             ],
@@ -813,7 +884,7 @@
                 "type": "string",
                 "minLength": 1
               },
-              "seed": {
+              "reference": {
                 "enum": [
                   "low",
                   "some-concerns",

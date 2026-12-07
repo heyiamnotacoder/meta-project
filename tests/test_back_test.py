@@ -340,7 +340,7 @@ def test_each_kept_seed_study_is_extracted_blind_and_scored_against_the_seeds_da
     )
     assert (result.rob.overall.agreed, result.rob.overall.total) == (0, 1)
     overall = next(d for d in result.rob.disagreements if d.domain == "overall")
-    assert (overall.seed, overall.pipeline, overall.support) == (
+    assert (overall.reference, overall.pipeline, overall.support) == (
         "some-concerns",
         "high",
         "Half the participants left.",
@@ -507,8 +507,9 @@ GOLDEN_REPORT = Path(__file__).resolve().parent / "fixtures" / "back-test" / "re
 
 
 def test_the_back_test_report_keeps_its_shape(tmp_path: Path) -> None:
-    """The report as it was before scoring was generalised to any reference standard (#94):
-    a lost study, a kept record the Seed excluded and one the Seed never named."""
+    """The screening part of the report as it was before scoring was generalised to any
+    reference standard (#94): a lost study, a kept record the Seed excluded and one the
+    Seed never named."""
     back_test = replace(
         BACK_TEST,
         studies=(
@@ -532,5 +533,7 @@ def test_the_back_test_report_keeps_its_shape(tmp_path: Path) -> None:
     written = write_back_test_report(result, tmp_path / "results")
 
     report = json.loads(written.read_text(encoding="utf-8"))
-    report["pipelineVersion"] = "<the live Pipeline Version>"
-    assert report == json.loads(GOLDEN_REPORT.read_text(encoding="utf-8"))
+    screening_part = ("recordsScreened", "recordsHeldForHuman", "screening", "disagreements")
+    assert {k: report[k] for k in screening_part} == json.loads(
+        GOLDEN_REPORT.read_text(encoding="utf-8")
+    )
