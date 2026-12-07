@@ -44,7 +44,7 @@ LLM_BACKEND=claude-code uv run meta-project-benchmark tune screening <living-met
 - It reads `reference/<living-meta-analysis>/`: the snapshot (`snapshot.json`, `records.jsonl`), the Reference Set (`reference-set.json`, and `reference-set.jsonl` with each record's `key`, `decision`, `reason` and `study`) and the Batches (`batches.json`).
 - Each record's result is saved as it returns in `checkpoints/tuning/<living-meta-analysis>--<prompt set>--batches-<n>/` (not committed). Run the same command again after the usage limit or the Spending Cap stops it, and it carries on with the records left. `--at-a-time` sets how many records are screened at once (4 by default).
 - It writes `results/tuning/tuning--<living-meta-analysis>--<prompt set>--batches-<n>.json`: sensitivity per included study and specificity per other record, at triage, eligibility and overall; the records held for a human; Registry Results apart from articles; records whose abstract changed or is gone; and every disagreement, with the pipeline's reason beside the reference's. These reports stay off the site until registration (ADR-0021).
-- Held-out Batches are scored alone, only with a locked Prompt Set, and once per Living Meta-analysis. That report says `"heldOut": true`.
+- Held-out Batches are scored all together and alone, only with a locked Prompt Set, and once per Living Meta-analysis. That report says `"heldOut": true` and is never replaced.
 
 Commit the report and the `llm-spend/benchmark/` lines the run wrote.
 

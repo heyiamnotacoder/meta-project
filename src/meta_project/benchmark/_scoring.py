@@ -10,6 +10,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Literal
 
+from meta_project.benchmark._back_test_set import BenchmarkError
 from meta_project.benchmark._reference_standard import (
     ReferenceDecision,
     ReferenceStandard,
@@ -119,7 +120,7 @@ def match_records(
 
 def _label(study: ReferenceStudy) -> str:
     if study.label is None:
-        raise ValueError("an included reference study must have a label")
+        raise BenchmarkError("an included reference study must have a label")
     return study.label
 
 

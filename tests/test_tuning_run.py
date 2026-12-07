@@ -46,8 +46,9 @@ FIXTURE: list[tuple[str, str, str, str | None, str | None, int, str]] = [
     ("pubmed:6", "journal_article", "include", None, "Delta 2025", 2, "uncertain"),
     ("pubmed:7", "journal_article", "exclude", "Not randomised.", None, 2, "exclude"),
     ("pubmed:8", "journal_article", "include", None, "Held 2025", 3, "include"),
+    ("pubmed:9", "journal_article", "exclude", "Not randomised.", None, 4, "exclude"),
 ]  # fmt: skip
-HELD_OUT = {3}
+HELD_OUT = {3, 4}
 
 
 def _write_fixture(root: Path, signed_off: dict[str, str] | None = None) -> Path:
@@ -97,7 +98,7 @@ def _write_fixture(root: Path, signed_off: dict[str, str] | None = None) -> Path
             "heldOut": n in HELD_OUT,
             "records": [key for key, *_, batch, _ in FIXTURE if batch == n],
         }
-        for n in (1, 2, 3)
+        for n in (1, 2, 3, 4)
     ]
     (folder / "batches.json").write_text(
         json.dumps({"seed": 7, "batchSize": 200, "batches": batches}), encoding="utf-8"
@@ -273,10 +274,14 @@ def test_every_disagreement_shows_the_pipelines_reason_beside_the_references(
 
 
 def test_records_not_seen_as_the_reviewers_saw_them_are_listed(tmp_path: Path) -> None:
-    result = _run(tmp_path, fetchers=_fetchers(changed="1", gone="7"))
+    with pytest.raises(UsageLimitReached):
+        _run(tmp_path, llm=ScriptedLlm(stop_at="pubmed:5"), fetchers=_fetchers("1", gone="7"))
+    result = _run(tmp_path, fetchers=_fetchers(gone="6"))
 
+    # pubmed:7 was gone when the stopped run fetched it, but was screened after the
+    # resume, on its abstract; pubmed:6 was screened on its title alone.
     assert result.abstracts_changed == ("pubmed:1",)
-    assert result.abstracts_unavailable == ("pubmed:7",)
+    assert result.abstracts_unavailable == ("pubmed:6",)
 
 
 def test_a_run_stopped_part_way_resumes_without_screening_any_record_twice(
@@ -284,16 +289,20 @@ def test_a_run_stopped_part_way_resumes_without_screening_any_record_twice(
 ) -> None:
     uninterrupted = _run(tmp_path, run_folder="uninterrupted")
 
+    stopped = ScriptedLlm(stop_at="pubmed:5")
     with pytest.raises(UsageLimitReached):
-        _run(tmp_path, llm=ScriptedLlm(stop_at="pubmed:5"), at_a_time=2)
+        _run(tmp_path, llm=stopped, at_a_time=2)
     fetchers = _fetchers()
     resumed = ScriptedLlm()
     result = _run(tmp_path, llm=resumed, fetchers=fetchers, at_a_time=2)
 
-    # Two at a time: records 1-4, and the registry entry screened beside pubmed:5, came
-    # back before the stop and were saved as each returned.
-    assert sorted(resumed.triaged) == ["pubmed:5", "pubmed:6", "pubmed:7"]
-    assert sorted(fetchers["pubmed"].fetched) == ["5", "6", "7"]  # only what is left
+    # Each record that came back before the stop was saved as it returned.
+    assert "pubmed:5" in resumed.triaged
+    assert set(stopped.triaged).isdisjoint(resumed.triaged)
+    assert len(stopped.triaged) + len(resumed.triaged) == 8
+    # Only the records left are fetched again.
+    left = sorted(k.removeprefix("pubmed:") for k in resumed.triaged if k.startswith("pubmed:"))
+    assert sorted(fetchers["pubmed"].fetched) == left
     assert result.score == uninterrupted.score
 
 
@@ -310,22 +319,25 @@ def test_scoring_a_held_out_batch_with_an_unlocked_prompt_set_is_refused(
     llm = ScriptedLlm()
 
     with pytest.raises(BenchmarkError, match="locked"):
-        _run(tmp_path, batches=(3,), llm=llm)
+        _run(tmp_path, batches=(3, 4), llm=llm)
     assert llm.triaged == []
 
 
-def test_held_out_batches_are_scored_once_and_alone(tmp_path: Path) -> None:
+def test_held_out_batches_are_scored_once_together_and_alone(tmp_path: Path) -> None:
+    live = screening.LIVE_PROMPT_SET
     with pytest.raises(BenchmarkError, match="apart"):
-        _run(tmp_path, batches=(2, 3), prompt_set=screening.LIVE_PROMPT_SET)
+        _run(tmp_path, batches=(2, 3, 4), prompt_set=live)
+    with pytest.raises(BenchmarkError, match=r"every Held-out Batch together"):
+        _run(tmp_path, batches=(3,), prompt_set=live)
 
-    held_out = _run(tmp_path, batches=(3,), prompt_set=screening.LIVE_PROMPT_SET)
+    held_out = _run(tmp_path, batches=(3, 4), prompt_set=live)
     written = TuningReports(tmp_path / "results" / "tuning").write(held_out)
 
     report = json.loads(written.read_text(encoding="utf-8"))
-    assert (report["heldOut"], report["batches"]) == (True, [3])
+    assert (report["heldOut"], report["batches"]) == (True, [3, 4])
     assert report["promptSet"]["locked"] is True
     with pytest.raises(BenchmarkError, match="already"):
-        _run(tmp_path, batches=(3,), prompt_set=screening.LIVE_PROMPT_SET, run_folder="again")
+        _run(tmp_path, batches=(3, 4), prompt_set=live, run_folder="again")
 
 
 def test_an_unknown_batch_is_refused(tmp_path: Path) -> None:

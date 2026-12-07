@@ -127,9 +127,15 @@ class SpendCappedClient:
     def _record(
         self, request: LlmRequest, answered_by: str, usage: Usage, reserved: Decimal
     ) -> None:
-        entry = SpendEntry(
-            self._now(), answered_by, request.subject, usage, cost(request.model, usage)
-        )
+        try:
+            entry = SpendEntry(
+                self._now(), answered_by, request.subject, usage, cost(request.model, usage)
+            )
+        except BaseException:
+            with self._lock:
+                self._under_way -= reserved
+            raise
         with self._lock:
+            # In one step, so no other call sees the spend counted twice or not at all.
             self._under_way -= reserved
             self._log.record(entry)

@@ -7,6 +7,7 @@ until the protocol is registered (ADR-0021).
 
 import json
 import re
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Literal, TypedDict
 
@@ -89,12 +90,13 @@ class TuningReports:
 
     def write(self, result: TuningResult) -> Path:
         """Write the report, replacing an earlier run of the same Prompt Set on the same
-        Batches (git keeps the old one). A second held-out report is refused."""
+        Batches (git keeps the old one). The held-out report is never replaced."""
         report = tuning_run_json(result)
         validate_against_schema(report, "TuningRun")
-        path = self.folder / _name(result)
+        name = run_name(result.living_meta_analysis_id, result.prompt_set.id, result.batches)
+        path = self.folder / f"{name}.json"
         earlier = self.held_out_report(result.living_meta_analysis_id)
-        if result.held_out and earlier is not None and earlier != path:
+        if result.held_out and earlier is not None:
             raise BenchmarkError(f"{earlier} already holds the held-out run; it is made once")
         self.folder.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -107,10 +109,12 @@ class TuningReports:
         return None
 
 
-def _name(result: TuningResult) -> str:
-    batches = "-".join(str(n) for n in result.batches)
-    prompt_set = re.sub(r"[^a-z0-9]+", "-", result.prompt_set.id.lower()).strip("-")
-    return f"{_PREFIX}{result.living_meta_analysis_id}--{prompt_set}--batches-{batches}.json"
+def run_name(living_meta_analysis_id: str, prompt_set_id: str, batches: Iterable[int]) -> str:
+    """`tuning--<living meta-analysis>--<prompt set>--batches-<n>-<n>`: what names a Tuning
+    Run's report and, by default, its run folder."""
+    numbers = "-".join(str(n) for n in sorted(set(batches)))
+    prompt_set = re.sub(r"[^a-z0-9]+", "-", prompt_set_id.lower()).strip("-")
+    return f"{_PREFIX}{living_meta_analysis_id}--{prompt_set}--batches-{numbers}"
 
 
 def tuning_run_json(result: TuningResult) -> TuningRunJson:

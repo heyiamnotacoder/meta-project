@@ -161,7 +161,7 @@ def write_back_test_report(result: BackTestResult, results_dir: Path) -> Path:
     """Write the report, replacing any earlier one for the same Living Meta-analysis and
     Pipeline Version (git keeps the old one)."""
     report = back_test_json(result)
-    _validate({"schemaVersion": 1, "backTests": [report], "benchmarkRuns": []})
+    validate_against_schema({"schemaVersion": 1, "backTests": [report], "benchmarkRuns": []})
     name = (
         f"back-test--{result.back_test.living_meta_analysis_id}--{_slug(result.pipeline_version)}"
     )
@@ -172,7 +172,7 @@ def write_benchmark_run_report(run: BenchmarkRun, results_dir: Path) -> Path:
     """Write the Dummy Study and statistics report, replacing any earlier one for the same
     Pipeline Version (git keeps the old one)."""
     report = benchmark_run_json(run)
-    _validate({"schemaVersion": 1, "backTests": [], "benchmarkRuns": [report]})
+    validate_against_schema({"schemaVersion": 1, "backTests": [], "benchmarkRuns": [report]})
     return _write(report, results_dir / f"benchmark-run--{_slug(run.pipeline_version)}.json")
 
 
@@ -195,7 +195,7 @@ def build_benchmark_site_data(results_dir: Path, out_dir: Path) -> Path:
     runs = _read_all(results_dir, "benchmark-run--*.json")
     runs.sort(key=lambda r: (r["ranOn"], r["pipelineVersion"]["label"]), reverse=True)
     data: BenchmarkJson = {"schemaVersion": 1, "backTests": back_tests, "benchmarkRuns": runs}
-    _validate(data)
+    validate_against_schema(data)
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / BENCHMARK_FILE
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -321,10 +321,6 @@ def record_verdicts_json(records: Sequence[RecordVerdict]) -> list[RecordVerdict
         {"id": r.record_id, "title": r.title, "decision": r.decision, "reason": r.reason}
         for r in records
     ]
-
-
-def _validate(data: BenchmarkJson) -> None:
-    validate_against_schema(data)
 
 
 def validate_against_schema(data: Mapping[str, Any], definition: str | None = None) -> None:

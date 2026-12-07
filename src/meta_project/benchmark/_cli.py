@@ -25,7 +25,7 @@ from meta_project.benchmark._report import (
     write_benchmark_run_report,
 )
 from meta_project.benchmark._run import run_benchmark
-from meta_project.benchmark._tuning_report import TuningReports
+from meta_project.benchmark._tuning_report import TuningReports, run_name
 from meta_project.benchmark._tuning_run import run_screening_tuning
 from meta_project.evidence import EvidenceStore
 from meta_project.llm import SpendCappedClient, SpendLog, client_for_backend
@@ -38,7 +38,7 @@ committed, one folder each."""
 CHECKPOINTS = Path("benchmark/checkpoints")
 """Where each back-test and Tuning Run keeps what it has screened. It is kept after the
 report is written: running the same run again re-scores it without screening anything
-again."""
+again (except a held-out run, which is made once)."""
 DEFAULT_BENCHMARK_CAP_USD = Decimal("200")
 """The Benchmark's own monthly Spending Cap, at API prices (#89, open question 4): tuning
 would use up the daily run's $50 and stop it, so Benchmark runs count against their own
@@ -109,8 +109,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         "--batches",
         type=_numbers,
         required=True,
-        help="Batch numbers, comma-separated (1,2,3). Held-out Batches are run alone, only "
-        "with a locked Prompt Set, and once.",
+        help="Batch numbers, comma-separated (1,2,3). Held-out Batches are run all together "
+        "and alone, with a locked Prompt Set, and once.",
     )
     tune_screening.add_argument(
         "--at-a-time", type=int, default=4, help="Records screened at once (default 4)."
@@ -126,7 +126,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         "--run-folder",
         type=Path,
         help="Folder that keeps the records screened, so a stopped run carries on where it "
-        "stopped (default: benchmark/checkpoints/tuning/<lma>--<prompt set>--batches-<n>/).",
+        "stopped (default: a folder named for the run in benchmark/checkpoints/tuning/).",
     )
     commands.add_parser(
         "run",
@@ -192,7 +192,6 @@ def _tune_screening(args: argparse.Namespace) -> Path:
     if definition.eligibility_rule is None:
         raise BenchmarkError(f"{lma} has no eligibility rule to screen with")
     folder = args.reference / lma
-    batches = "-".join(str(n) for n in sorted(set(args.batches)))
     reports = TuningReports(args.results / "tuning")
     result = run_screening_tuning(
         read_record_snapshot(folder),
@@ -203,7 +202,7 @@ def _tune_screening(args: argparse.Namespace) -> Path:
         fetchers=_search_sources(),
         llm=_capped_llm(args.spend_log),
         run_folder=args.run_folder
-        or CHECKPOINTS / "tuning" / f"{lma}--{args.prompt_set}--batches-{batches}",
+        or CHECKPOINTS / "tuning" / run_name(lma, args.prompt_set, args.batches),
         reports=reports,
         ran_on=datetime.now(UTC).date(),
         at_a_time=args.at_a_time,

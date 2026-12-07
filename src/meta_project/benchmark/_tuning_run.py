@@ -7,10 +7,11 @@ evidence store. Each record's result is saved as it returns, so a run stopped by
 usage limit or the Spending Cap carries on where it stopped.
 """
 
-from collections.abc import Mapping, Sequence
-from concurrent.futures import Future, ThreadPoolExecutor, as_completed
+from collections.abc import Callable, Mapping, Sequence
+from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass, replace
 from datetime import date
+from itertools import islice
 from pathlib import Path
 from typing import Protocol
 
@@ -87,7 +88,7 @@ def run_screening_tuning(
     and score them against the Reference Set. Records `run_folder` already holds are not
     screened again; the run refuses a folder of another run.
 
-    Held-out Batches are run alone, only with a locked Prompt Set, and only once."""
+    Held-out Batches are run all together and alone, only with a locked Prompt Set, once."""
     lma = reference.living_meta_analysis_id
     if snapshot.living_meta_analysis_id != lma:
         raise BenchmarkError(
@@ -98,7 +99,7 @@ def run_screening_tuning(
     if not numbers:
         raise BenchmarkError("name at least one Batch")
     chosen = [reference.batch(n) for n in numbers]
-    held_out = _check_held_out(chosen, prompt_set, lma, reports)
+    held_out = _check_held_out(chosen, reference.batches, prompt_set, lma, reports)
     keys = [key for batch in chosen for key in batch.records]
     frozen = {r.key: r for r in snapshot.records}
     if missing := [k for k in keys if k not in frozen]:
@@ -121,14 +122,21 @@ def run_screening_tuning(
     window = DateRange(snapshot.searched_from, snapshot.through)
     todo = replace(snapshot, records=tuple(frozen[k] for k in keys if k not in done))
     loaded = todo.load(fetchers)
-    checkpoint.note(
-        [{"record": k, "abstract": _CHANGED} for k in loaded.changed]
-        + [{"record": k, "abstract": _UNAVAILABLE} for k in loaded.unavailable]
-    )
-    for entry in _screen(
-        loaded.records, eligibility_rule, prompt_set, llm, ran_on, window, at_a_time, checkpoint
-    ):
-        done[entry.record.id] = entry
+    seen_as = {k: _CHANGED for k in loaded.changed} | {k: _UNAVAILABLE for k in loaded.unavailable}
+
+    def save(entries: Sequence[LedgerEntry]) -> None:
+        """Keep each record's entry, and how its abstract differed when it was screened."""
+        checkpoint.append(entries)
+        checkpoint.note(
+            [
+                {"record": e.record.id, "abstract": seen_as[e.record.id]}
+                for e in entries
+                if e.record.id in seen_as
+            ]
+        )
+        done.update((e.record.id, e) for e in entries)
+
+    _screen(loaded.records, eligibility_rule, prompt_set, llm, ran_on, window, at_a_time, save)
 
     ledger = tuple(done[k] for k in keys)
     scored = reference.only(keys)
@@ -158,10 +166,13 @@ def run_screening_tuning(
 
 def _check_held_out(
     chosen: Sequence[Batch],
+    every: Sequence[Batch],
     prompt_set: screening.PromptSet,
     lma: str,
     reports: HeldOutRuns,
 ) -> bool:
+    """Whether this is the held-out run, refusing it unless it is the one allowed: every
+    Held-out Batch together, alone, with a locked Prompt Set, and only once."""
     kinds = {batch.held_out for batch in chosen}
     if kinds == {True, False}:
         raise BenchmarkError(
@@ -169,6 +180,11 @@ def _check_held_out(
         )
     if True not in kinds:
         return False
+    held_out = sorted(b.number for b in every if b.held_out)
+    if sorted(b.number for b in chosen) != held_out:
+        raise BenchmarkError(
+            f"the held-out run scores every Held-out Batch together, once: name {held_out}"
+        )
     if not screening.PROMPT_SETS.is_locked(prompt_set):
         raise BenchmarkError(
             f"{prompt_set.id} is not locked: Held-out Batches are scored only with a locked "
@@ -189,32 +205,35 @@ def _screen(
     today: date,
     window: DateRange,
     at_a_time: int,
-    checkpoint: Checkpoint,
-) -> list[LedgerEntry]:
-    """Screen `at_a_time` records at once, saving each as it returns. When one fails (the
-    usage limit, the Spending Cap, a broken command), the others under way are saved and no
-    more are started; then the failure stops the run."""
+    save: Callable[[Sequence[LedgerEntry]], None],
+) -> None:
+    """Screen up to `at_a_time` records at once, in order, saving each as it returns. When
+    one fails (the usage limit, the Spending Cap, a broken command), the others under way
+    are saved and no more are started; then the failure stops the run."""
     if at_a_time < 1:
         raise BenchmarkError("screen at least one record at a time")
-    screened: list[LedgerEntry] = []
+    waiting = iter(records)
+    failure: Exception | None = None
     with ThreadPoolExecutor(max_workers=at_a_time) as pool:
-        for start in range(0, len(records), at_a_time):
-            running: list[Future[tuple[LedgerEntry, ...]]] = [
+
+        def start(count: int) -> set[Future[tuple[LedgerEntry, ...]]]:
+            return {
                 pool.submit(screening.screen, [r], rule, llm, today, window, prompt_set=prompt_set)
-                for r in records[start : start + at_a_time]
-            ]
-            failure: BaseException | None = None
-            for future in as_completed(running):
+                for r in islice(waiting, count)
+            }
+
+        running = start(at_a_time)
+        while running:
+            finished, running = wait(running, return_when=FIRST_COMPLETED)
+            for future in finished:
                 try:
-                    entries = future.result()
+                    save(future.result())
                 except Exception as error:
                     failure = failure or error
-                    continue
-                checkpoint.append(entries)
-                screened.extend(entries)
-            if failure is not None:
-                raise failure
-    return screened
+            if failure is None:
+                running |= start(len(finished))
+    if failure is not None:
+        raise failure
 
 
 def _kind_score(
