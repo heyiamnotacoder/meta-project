@@ -46,6 +46,7 @@ const extraction: ExtractionAgreement = {
           versus: "placebo",
           estimate: -7.3,
           standardError: 1.2,
+          versusStandardError: null,
         },
       ],
       note: null,

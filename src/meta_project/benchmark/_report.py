@@ -88,6 +88,8 @@ class ContrastJson(TypedDict):
     """The baseline arm the estimate is against."""
     estimate: float
     standardError: float
+    versusStandardError: float | None
+    """The baseline arm's own standard error (the contrasts' covariance), where given."""
 
 
 DataRowJson = CountArmJson | MeanArmJson | ContrastJson
@@ -283,6 +285,7 @@ def _rows(data: OutcomeData | None) -> list[DataRowJson]:
                 "versus": data.baseline.treatment,
                 "estimate": c.estimate,
                 "standardError": c.standard_error,
+                "versusStandardError": data.baseline.standard_error,
             }
             for c in data.contrasts
         ]

@@ -1,5 +1,5 @@
 """Extraction agreement (#22, #99): the pipeline's data for a study, compared Outcome by
-Outcome with a reference's data for it (the Seed's own, or a Reference Extraction).
+Outcome with a reference's data for it (the Seed's own, or a reference extraction, #98).
 
 Agreement is counted on the reference's Outcomes with data and on the reference's arms (or
 contrasts) in them. Counts and totals must match exactly; means, SDs, estimates and standard
@@ -13,8 +13,13 @@ from pathlib import Path
 
 import jsonschema
 
-from meta_project.benchmark import ExtractionPair, Rate, score_extraction
-from meta_project.benchmark._report import extraction_agreement_json
+from meta_project.benchmark import (
+    ExtractionPair,
+    Rate,
+    agrees,
+    extraction_agreement_json,
+    score_extraction,
+)
 from meta_project.evidence import (
     ArmContrast,
     ArmCount,
@@ -25,6 +30,8 @@ from meta_project.evidence import (
     OutcomeData,
     ReportedWithoutData,
 )
+
+SCHEMA = Path(__file__).resolve().parents[1] / "schema" / "benchmark.schema.json"
 
 
 def _arms(*arms: tuple[str, int, int]) -> tuple[ArmCount, ...]:
@@ -194,11 +201,56 @@ def test_the_report_shows_arms_means_and_contrasts_as_rows_the_schema_accepts() 
 
     report = extraction_agreement_json(score, ())
 
-    schema = json.loads(Path("schema/benchmark.schema.json").read_text(encoding="utf-8"))
+    schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     jsonschema.validate(report, {"$defs": schema["$defs"], "$ref": "#/$defs/ExtractionAgreement"})
     rows = {d["outcome"]: (d["reference"], d["pipeline"]) for d in report["disagreements"]}
     assert rows["iga"][1] == []
     assert rows["easi"][1][0] == {"treatment": "alfa", "mean": -12.9, "sd": 7.1, "total": 150}
     assert rows["itch"][0] == [
-        {"treatment": "alfa", "versus": "placebo", "estimate": -0.85, "standardError": 0.21}
+        {
+            "treatment": "alfa",
+            "versus": "placebo",
+            "estimate": -0.85,
+            "standardError": 0.21,
+            "versusStandardError": None,
+        }
     ]
+
+
+def test_numbers_agree_at_the_precision_of_the_less_precise_of_the_two() -> None:
+    # One decimal on either side: 7.14 rounds to 7.1.
+    assert agrees(7.1, 7.14) and agrees(7.14, 7.1)
+    assert not agrees(7.1, 7.2)
+    # Float noise from arithmetic is not taken for precision.
+    assert agrees(25.3 - 12.1, 13.2) and agrees(25.3 - 12.1, 13.24)
+    # Both worked out (many decimals): within 0.1%.
+    assert agrees(5.4772256, 5.4801) and not agrees(5.4772256, 5.49)
+    # A whole number is taken as printed to one decimal: a stored number can't say more.
+    assert agrees(6.0, 6.04) and not agrees(6.0, 6.2)
+
+
+def test_multi_arm_contrasts_are_compared_on_the_references_baseline_including_its_se() -> None:
+    reference = ContrastData(
+        BaselineArm("placebo", standard_error=0.1),
+        (ArmContrast("alfa", -0.8, 0.2), ArmContrast("beta", -0.5, 0.3)),
+    )
+    # The same data against alfa: arm variances placebo 0.01, alfa 0.03, beta 0.08.
+    rebased = ContrastData(
+        BaselineArm("alfa", standard_error=0.03**0.5),
+        (ArmContrast("placebo", 0.8, 0.2), ArmContrast("beta", 0.3, 0.11**0.5)),
+    )
+    wrong_baseline_se = ContrastData(
+        BaselineArm("placebo", standard_error=0.18),
+        (ArmContrast("alfa", -0.8, 0.2), ArmContrast("beta", -0.5, 0.3)),
+    )
+
+    score = score_extraction(
+        [
+            _pair(
+                {"easi": reference, "itch": reference}, {"easi": rebased, "itch": wrong_baseline_se}
+            )
+        ]
+    )
+
+    assert score.outcomes == Rate(agreed=1, total=2)
+    assert [(d.outcome, d.verdict) for d in score.disagreements] == [("itch", "different_numbers")]

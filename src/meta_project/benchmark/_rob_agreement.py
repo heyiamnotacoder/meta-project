@@ -1,5 +1,5 @@
 """Score the pipeline's RoB 2 judgements against a reference's: a Seed's (#19 for #21/#22,
-ADR-0012) or a Reference Extraction's (#99).
+ADR-0012) or a reference extraction's (#98, #99).
 
 Each pair is one study and Outcome that both the reference and the pipeline judged. Agreement is
 counted overall and for each domain both sides judged, with Cohen's kappa (unweighted, over

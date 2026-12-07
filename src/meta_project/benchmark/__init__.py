@@ -52,6 +52,7 @@ from meta_project.benchmark._extraction_agreement import (
     ExtractionAgreementScore,
     ExtractionPair,
     OutcomeComparison,
+    agrees,
     score_extraction,
 )
 from meta_project.benchmark._record_snapshot import (
@@ -65,6 +66,7 @@ from meta_project.benchmark._report import (
     BENCHMARK_FILE,
     BenchmarkSchemaError,
     build_benchmark_site_data,
+    extraction_agreement_json,
     write_back_test_report,
     write_benchmark_run_report,
 )
@@ -156,7 +158,9 @@ __all__ = [
     "StataRemlSuite",
     "StatisticsSuite",
     "SuiteResult",
+    "agrees",
     "build_benchmark_site_data",
+    "extraction_agreement_json",
     "load_back_test_set",
     "main",
     "read_record_snapshot",

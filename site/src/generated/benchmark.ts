@@ -26,6 +26,10 @@ export type DataRow =
       versus: string;
       estimate: number;
       standardError: number;
+      /**
+       * The baseline arm's own standard error (the contrasts' covariance), where given.
+       */
+      versusStandardError: number | null;
     };
 /**
  * This interface was referenced by `BenchmarkResults`'s JSON-Schema

@@ -755,7 +755,8 @@
             "treatment",
             "versus",
             "estimate",
-            "standardError"
+            "standardError",
+            "versusStandardError"
           ],
           "properties": {
             "treatment": {
@@ -773,6 +774,13 @@
             "standardError": {
               "type": "number",
               "exclusiveMinimum": 0
+            },
+            "versusStandardError": {
+              "description": "The baseline arm's own standard error (the contrasts' covariance), where given.",
+              "type": [
+                "number",
+                "null"
+              ]
             }
           }
         }
