@@ -1,6 +1,33 @@
 /* Generated from schema/benchmark.schema.json by scripts/generate-types.mjs. Do not edit. */
 
 /**
+ * One arm, or one contrast of contrast-level data (ADR-0017), as compared in extraction agreement.
+ *
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "DataRow".
+ */
+export type DataRow =
+  | {
+      treatment: string;
+      events: number;
+      total: number;
+    }
+  | {
+      treatment: string;
+      mean: number;
+      sd: number;
+      total: number;
+    }
+  | {
+      treatment: string;
+      /**
+       * The baseline arm the estimate is against.
+       */
+      versus: string;
+      estimate: number;
+      standardError: number;
+    };
+/**
  * This interface was referenced by `BenchmarkResults`'s JSON-Schema
  * via the `definition` "DecisionRule".
  */
@@ -141,14 +168,14 @@ export interface RecordVerdict {
   reason: string;
 }
 /**
- * The pipeline's arm-level data for each Seed-included study it kept, extracted blind, against the Seed's own data. An Outcome agrees when every arm has the same Treatment, events and total. `outcomes` counts the Seed's Outcomes with data for the studies extracted; `arms` counts the Seed's arms in them.
+ * The pipeline's data for each reference study it extracted (a Seed's, in a back-test), against the reference's own data. An Outcome agrees when the pipeline gives data of the same kind on the same Treatments with the same numbers: counts and totals exactly, means, SDs, estimates and standard errors within the reference's rounding. `outcomes` counts the reference's Outcomes with data for the studies extracted; `arms` counts the reference's arms in them (contrasts, for contrast-level data).
  *
  * This interface was referenced by `BenchmarkResults`'s JSON-Schema
  * via the `definition` "ExtractionAgreement".
  */
 export interface ExtractionAgreement {
   /**
-   * Seed-included studies the pipeline extracted.
+   * Reference studies the pipeline extracted.
    */
   studies: number;
   outcomes: Rate;
@@ -161,7 +188,7 @@ export interface ExtractionAgreement {
   disagreements: ExtractionDisagreement[];
 }
 /**
- * One Outcome of one study where the pipeline's data differs from the Seed's.
+ * One Outcome of one study where the pipeline's data differs from the reference's.
  *
  * This interface was referenced by `BenchmarkResults`'s JSON-Schema
  * via the `definition` "ExtractionDisagreement".
@@ -170,26 +197,23 @@ export interface ExtractionDisagreement {
   study: string;
   record: string;
   outcome: string;
-  verdict: "different_numbers" | "different_arms" | "not_extracted" | "not_in_seed";
-  seed: Arm[];
-  pipeline: Arm[];
+  verdict: "different_numbers" | "different_arms" | "different_kind" | "not_extracted" | "not_in_reference";
+  /**
+   * The reference's data; empty when it has none.
+   */
+  reference: DataRow[];
+  /**
+   * The pipeline's data; empty when it extracted none.
+   */
+  pipeline: DataRow[];
   /**
    * The pipeline's note on the Outcome, where it gave one.
    */
   note: string | null;
   /**
-   * Why the Seed has no data for it, where the Seed said.
+   * Why the reference has no data for it, where it said.
    */
-  seedNote: string | null;
-}
-/**
- * This interface was referenced by `BenchmarkResults`'s JSON-Schema
- * via the `definition` "Arm".
- */
-export interface Arm {
-  treatment: string;
-  events: number;
-  total: number;
+  referenceNote: string | null;
 }
 /**
  * RoB 2 agreement on each extracted Outcome that both the Seed and the pipeline judged, overall and per domain.
@@ -209,7 +233,7 @@ export interface RobAgreement {
     study: string;
     outcome: string;
     domain: string;
-    seed: "low" | "some-concerns" | "high";
+    reference: "low" | "some-concerns" | "high";
     pipeline: "low" | "some-concerns" | "high";
     /**
      * The pipeline's reason for its judgement.

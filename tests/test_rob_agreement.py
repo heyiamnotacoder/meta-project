@@ -43,7 +43,7 @@ def test_agreement_and_kappa_overall_and_per_domain_with_each_disagreement() -> 
         "response",
         "overall",
     )
-    assert (disagreement.seed, disagreement.pipeline) == ("low", "some-concerns")
+    assert (disagreement.reference, disagreement.pipeline) == ("low", "some-concerns")
     assert disagreement.support == "Pipeline says some-concerns overall."
 
 

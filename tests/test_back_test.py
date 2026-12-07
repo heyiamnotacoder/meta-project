@@ -340,7 +340,7 @@ def test_each_kept_seed_study_is_extracted_blind_and_scored_against_the_seeds_da
     )
     assert (result.rob.overall.agreed, result.rob.overall.total) == (0, 1)
     overall = next(d for d in result.rob.disagreements if d.domain == "overall")
-    assert (overall.seed, overall.pipeline, overall.support) == (
+    assert (overall.reference, overall.pipeline, overall.support) == (
         "some-concerns",
         "high",
         "Half the participants left.",

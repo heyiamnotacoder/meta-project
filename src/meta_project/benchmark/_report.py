@@ -29,7 +29,7 @@ from meta_project.benchmark._scoring import (
     StageRates,
 )
 from meta_project.benchmark._versions import PipelineVersionJson, pipeline_version_json
-from meta_project.evidence import ArmCount
+from meta_project.evidence import ArmCount, ArmMean, ContrastData, OutcomeData
 from meta_project.pipeline import PipelineVersion
 
 # At the repository root, beside the snapshot schema: the site's types come from it too.
@@ -69,10 +69,28 @@ class DisagreementJson(TypedDict):
     records: list[RecordVerdictJson]
 
 
-class ArmJson(TypedDict):
+class CountArmJson(TypedDict):
     treatment: str
     events: int
     total: int
+
+
+class MeanArmJson(TypedDict):
+    treatment: str
+    mean: float
+    sd: float
+    total: int
+
+
+class ContrastJson(TypedDict):
+    treatment: str
+    versus: str
+    """The baseline arm the estimate is against."""
+    estimate: float
+    standardError: float
+
+
+DataRowJson = CountArmJson | MeanArmJson | ContrastJson
 
 
 class NotExtractedJson(TypedDict):
@@ -86,10 +104,10 @@ class ExtractionDisagreementJson(TypedDict):
     record: str
     outcome: str
     verdict: OutcomeVerdict
-    seed: list[ArmJson]
-    pipeline: list[ArmJson]
+    reference: list[DataRowJson]
+    pipeline: list[DataRowJson]
     note: str | None
-    seedNote: str | None
+    referenceNote: str | None
 
 
 class ExtractionAgreementJson(TypedDict):
@@ -114,7 +132,7 @@ class RobDisagreementJson(TypedDict):
     study: str
     outcome: str
     domain: str
-    seed: str
+    reference: str
     pipeline: str
     support: str | None
 
@@ -222,12 +240,12 @@ def back_test_json(result: BackTestResult) -> BackTestJson:
             "specificity": _stage_rates(score.specificity),
         },
         "disagreements": [_disagreement(d) for d in score.disagreements],
-        "extraction": _extraction(result.extraction, result.not_extracted),
+        "extraction": extraction_agreement_json(result.extraction, result.not_extracted),
         "rob": _rob(result.rob),
     }
 
 
-def _extraction(
+def extraction_agreement_json(
     score: ExtractionAgreementScore, not_extracted: Sequence[NotExtracted]
 ) -> ExtractionAgreementJson:
     return {
@@ -247,15 +265,34 @@ def _outcome_comparison(c: OutcomeComparison) -> ExtractionDisagreementJson:
         "record": c.record,
         "outcome": c.outcome,
         "verdict": c.verdict,
-        "seed": [_arm(a) for a in c.seed],
-        "pipeline": [_arm(a) for a in c.pipeline],
+        "reference": _rows(c.reference),
+        "pipeline": _rows(c.pipeline),
         "note": c.note,
-        "seedNote": c.seed_note,
+        "referenceNote": c.reference_note,
     }
 
 
-def _arm(arm: ArmCount) -> ArmJson:
-    return {"treatment": arm.treatment, "events": arm.events, "total": arm.total}
+def _rows(data: OutcomeData | None) -> list[DataRowJson]:
+    """One row per arm, or per contrast for contrast-level data; none without data."""
+    if data is None:
+        return []
+    if isinstance(data, ContrastData):
+        return [
+            {
+                "treatment": c.treatment,
+                "versus": data.baseline.treatment,
+                "estimate": c.estimate,
+                "standardError": c.standard_error,
+            }
+            for c in data.contrasts
+        ]
+    return [_arm(arm) for arm in data]
+
+
+def _arm(arm: ArmCount | ArmMean) -> CountArmJson | MeanArmJson:
+    if isinstance(arm, ArmCount):
+        return {"treatment": arm.treatment, "events": arm.events, "total": arm.total}
+    return {"treatment": arm.treatment, "mean": arm.mean, "sd": arm.sd, "total": arm.total}
 
 
 def _rob(score: RobAgreementScore) -> RobAgreementJson:
@@ -270,7 +307,7 @@ def _rob(score: RobAgreementScore) -> RobAgreementJson:
                 "study": d.study,
                 "outcome": d.outcome,
                 "domain": d.domain,
-                "seed": d.seed,
+                "reference": d.reference,
                 "pipeline": d.pipeline,
                 "support": d.support,
             }
