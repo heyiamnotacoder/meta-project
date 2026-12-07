@@ -349,11 +349,11 @@
     "studies": 6,
     "outcomes": {
       "agreed": 2,
-      "total": 13
+      "total": 19
     },
     "arms": {
       "agreed": 14,
-      "total": 29
+      "total": 43
     },
     "notExtracted": [],
     "disagreements": [
@@ -362,7 +362,7 @@
         "record": "pubmed:36808115",
         "outcome": "iga-success",
         "verdict": "different_arms",
-        "seed": [
+        "reference": [
           {
             "treatment": "tapinarof-1pct",
             "events": 18,
@@ -402,14 +402,14 @@
           }
         ],
         "note": null,
-        "seedNote": null
+        "referenceNote": null
       },
       {
         "study": "Gooderham 2021",
         "record": "pubmed:36745371",
         "outcome": "iga-success",
         "verdict": "not_extracted",
-        "seed": [
+        "reference": [
           {
             "treatment": "placebo",
             "events": 14,
@@ -423,14 +423,14 @@
         ],
         "pipeline": [],
         "note": null,
-        "seedNote": null
+        "referenceNote": null
       },
       {
         "study": "Gooderham 2021",
         "record": "pubmed:36745371",
         "outcome": "clinician-signs-binary",
         "verdict": "different_arms",
-        "seed": [
+        "reference": [
           {
             "treatment": "placebo",
             "events": 14,
@@ -460,14 +460,14 @@
           }
         ],
         "note": null,
-        "seedNote": null
+        "referenceNote": null
       },
       {
         "study": "Gooderham 2021",
         "record": "pubmed:36745371",
         "outcome": "patient-symptoms-binary",
         "verdict": "different_arms",
-        "seed": [
+        "reference": [
           {
             "treatment": "placebo",
             "events": 18,
@@ -497,14 +497,14 @@
           }
         ],
         "note": null,
-        "seedNote": null
+        "referenceNote": null
       },
       {
         "study": "Gooderham 2021",
         "record": "pubmed:36745371",
         "outcome": "application-site-reactions",
         "verdict": "not_extracted",
-        "seed": [
+        "reference": [
           {
             "treatment": "placebo",
             "events": 1,
@@ -518,14 +518,98 @@
         ],
         "pipeline": [],
         "note": null,
-        "seedNote": null
+        "referenceNote": null
+      },
+      {
+        "study": "Gooderham 2021",
+        "record": "pubmed:36745371",
+        "outcome": "clinician-signs-continuous",
+        "verdict": "different_arms",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "mean": 4.359999999999999,
+            "sd": 3.877,
+            "total": 44
+          },
+          {
+            "treatment": "roflumilast-0-15pct",
+            "mean": 3.0599999999999996,
+            "sd": 4.097,
+            "total": 44
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "roflumilast-0-05",
+            "mean": -6.03,
+            "sd": 3.259812571299154,
+            "total": 42
+          },
+          {
+            "treatment": "roflumilast-0-15pct",
+            "mean": -6.44,
+            "sd": 3.2635587937097132,
+            "total": 44
+          },
+          {
+            "treatment": "placebo",
+            "mean": -4.84,
+            "sd": 3.2635587937097132,
+            "total": 44
+          }
+        ],
+        "note": "SD derived from the standard error for Roflumilast Cream 0.05%, Roflumilast Cream 0.15%, Vehicle Cream (Cochrane Handbook 6.5.2.2).",
+        "referenceNote": null
+      },
+      {
+        "study": "Gooderham 2021",
+        "record": "pubmed:36745371",
+        "outcome": "patient-symptoms-continuous",
+        "verdict": "different_arms",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "mean": 4.470000000000001,
+            "sd": 14.127477481843671,
+            "total": 44
+          },
+          {
+            "treatment": "roflumilast-0-15pct",
+            "mean": 3.3699999999999997,
+            "sd": 13.745109857691208,
+            "total": 44
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "roflumilast-0-05",
+            "mean": -3.34,
+            "sd": 2.9098525735851295,
+            "total": 42
+          },
+          {
+            "treatment": "roflumilast-0-15pct",
+            "mean": -3.23,
+            "sd": 2.945162813835595,
+            "total": 44
+          },
+          {
+            "treatment": "placebo",
+            "mean": -2.73,
+            "sd": 2.9186298155127517,
+            "total": 44
+          }
+        ],
+        "note": "SD derived from the standard error for Roflumilast Cream 0.05%, Roflumilast Cream 0.15%, Vehicle Cream (Cochrane Handbook 6.5.2.2).",
+        "referenceNote": null
       },
       {
         "study": "Landis 2022",
         "record": "pubmed:35986699",
         "outcome": "iga-success",
         "verdict": "different_arms",
-        "seed": [
+        "reference": [
           {
             "treatment": "placebo",
             "events": 9,
@@ -565,14 +649,14 @@
           }
         ],
         "note": "Arms on one Treatment combined.",
-        "seedNote": null
+        "referenceNote": null
       },
       {
         "study": "Landis 2022",
         "record": "pubmed:35986699",
         "outcome": "clinician-signs-binary",
         "verdict": "different_arms",
-        "seed": [
+        "reference": [
           {
             "treatment": "placebo",
             "events": 19,
@@ -602,14 +686,14 @@
           }
         ],
         "note": null,
-        "seedNote": null
+        "referenceNote": null
       },
       {
         "study": "Landis 2022",
         "record": "pubmed:35986699",
         "outcome": "patient-symptoms-binary",
         "verdict": "different_arms",
-        "seed": [
+        "reference": [
           {
             "treatment": "placebo",
             "events": 26,
@@ -639,14 +723,14 @@
           }
         ],
         "note": "Arms on one Treatment combined.",
-        "seedNote": null
+        "referenceNote": null
       },
       {
         "study": "Landis 2022",
         "record": "pubmed:35986699",
         "outcome": "withdrawals-adverse-events",
-        "verdict": "not_in_seed",
-        "seed": [],
+        "verdict": "not_in_reference",
+        "reference": [],
         "pipeline": [
           {
             "treatment": "placebo",
@@ -675,14 +759,14 @@
           }
         ],
         "note": "Arms on one Treatment combined.",
-        "seedNote": null
+        "referenceNote": null
       },
       {
         "study": "NCT04360187 2020",
         "record": "pubmed:37154471",
         "outcome": "application-site-reactions",
         "verdict": "not_extracted",
-        "seed": [
+        "reference": [
           {
             "treatment": "crisaborole-2pct",
             "events": 34,
@@ -696,14 +780,14 @@
         ],
         "pipeline": [],
         "note": null,
-        "seedNote": null
+        "referenceNote": null
       },
       {
         "study": "NCT04360187 2020",
         "record": "pubmed:37154471",
         "outcome": "iga-success",
-        "verdict": "not_in_seed",
-        "seed": [],
+        "verdict": "not_in_reference",
+        "reference": [],
         "pipeline": [
           {
             "treatment": "placebo",
@@ -717,14 +801,14 @@
           }
         ],
         "note": null,
-        "seedNote": "Numbers could not be read: 'crisaborole 2% (row 60)' left out: a percentage without a denominator: '41.4 (%)'; 'placebo/vehicle (row 60)' left out: a percentage without a denominator: '28.5 (%)'."
+        "referenceNote": "Numbers could not be read: 'crisaborole 2% (row 60)' left out: a percentage without a denominator: '41.4 (%)'; 'placebo/vehicle (row 60)' left out: a percentage without a denominator: '28.5 (%)'."
       },
       {
         "study": "NCT04360187 2020",
         "record": "pubmed:37154471",
         "outcome": "clinician-signs-binary",
-        "verdict": "not_in_seed",
-        "seed": [],
+        "verdict": "not_in_reference",
+        "reference": [],
         "pipeline": [
           {
             "treatment": "placebo",
@@ -738,14 +822,14 @@
           }
         ],
         "note": null,
-        "seedNote": "Numbers could not be read: 'crisaborole 2% (row 58)' left out: a percentage without a denominator: '46.4 (%)'; 'placebo/vehicle (row 58)' left out: a percentage without a denominator: '27.6 (%)'."
+        "referenceNote": "Numbers could not be read: 'crisaborole 2% (row 58)' left out: a percentage without a denominator: '46.4 (%)'; 'placebo/vehicle (row 58)' left out: a percentage without a denominator: '27.6 (%)'."
       },
       {
         "study": "NCT04360187 2020",
         "record": "pubmed:37154471",
         "outcome": "withdrawals-adverse-events",
-        "verdict": "not_in_seed",
-        "seed": [],
+        "verdict": "not_in_reference",
+        "reference": [],
         "pipeline": [
           {
             "treatment": "placebo",
@@ -759,24 +843,37 @@
           }
         ],
         "note": null,
-        "seedNote": null
+        "referenceNote": null
       },
       {
         "study": "NCT04360187 2020",
         "record": "pubmed:37154471",
         "outcome": "clinician-signs-continuous",
-        "verdict": "not_in_seed",
-        "seed": [],
-        "pipeline": [],
+        "verdict": "not_in_reference",
+        "reference": [],
+        "pipeline": [
+          {
+            "treatment": "placebo",
+            "mean": -42.79,
+            "sd": 42.9207117834735,
+            "total": 131
+          },
+          {
+            "treatment": "crisaborole-2pct",
+            "mean": -59.92,
+            "sd": 40.64036048632127,
+            "total": 260
+          }
+        ],
         "note": "SD derived from the 95% CI of the mean for Vehicle Twice a Day (BID), Crisaborole 2% Twice a Day (BID) (Cochrane Handbook 6.5.2.2).",
-        "seedNote": "Numbers could not be read: row 75: a change from baseline, with no baseline to turn it into an end-of-treatment score."
+        "referenceNote": "Numbers could not be read: row 75: a change from baseline, with no baseline to turn it into an end-of-treatment score."
       },
       {
         "study": "Saeki 2022a",
         "record": "pubmed:34289086",
         "outcome": "clinician-signs-binary",
         "verdict": "not_extracted",
-        "seed": [
+        "reference": [
           {
             "treatment": "difamilast-0-3pct",
             "events": 36,
@@ -795,14 +892,110 @@
         ],
         "pipeline": [],
         "note": null,
-        "seedNote": null
+        "referenceNote": null
+      },
+      {
+        "study": "Saeki 2022a",
+        "record": "pubmed:34289086",
+        "outcome": "clinician-signs-continuous",
+        "verdict": "different_numbers",
+        "reference": [
+          {
+            "treatment": "difamilast-0-3pct",
+            "mean": 5.830000000000001,
+            "sd": 8.375273326692668,
+            "total": 77
+          },
+          {
+            "treatment": "difamilast-1pct",
+            "mean": 5.529999999999999,
+            "sd": 8.375273326692668,
+            "total": 77
+          },
+          {
+            "treatment": "placebo",
+            "mean": 11.65,
+            "sd": 7.606447143477524,
+            "total": 59
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "difamilast-0-3pct",
+            "mean": -4.97,
+            "sd": 7.3709700854093825,
+            "total": 77
+          },
+          {
+            "treatment": "difamilast-1pct",
+            "mean": -6.07,
+            "sd": 7.3709700854093825,
+            "total": 77
+          },
+          {
+            "treatment": "placebo",
+            "mean": 0.35,
+            "sd": 6.913031173081747,
+            "total": 59
+          }
+        ],
+        "note": "SD derived from the standard error for 0.3% OPA-15406, 1% OPA-15406, Placebo (Cochrane Handbook 6.5.2.2).",
+        "referenceNote": null
+      },
+      {
+        "study": "Saeki 2022a",
+        "record": "pubmed:34289086",
+        "outcome": "patient-symptoms-continuous",
+        "verdict": "different_numbers",
+        "reference": [
+          {
+            "treatment": "difamilast-0-3pct",
+            "mean": 7.659999999999999,
+            "sd": 5.045036534168112,
+            "total": 77
+          },
+          {
+            "treatment": "difamilast-1pct",
+            "mean": 6.119999999999999,
+            "sd": 4.921193372941671,
+            "total": 77
+          },
+          {
+            "treatment": "placebo",
+            "mean": 9.489999999999998,
+            "sd": 5.106610237229774,
+            "total": 59
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "difamilast-0-3pct",
+            "mean": -0.8,
+            "sd": 0.7397296803562771,
+            "total": 38
+          },
+          {
+            "treatment": "difamilast-1pct",
+            "mean": -0.68,
+            "sd": 0.7683749084919418,
+            "total": 41
+          },
+          {
+            "treatment": "placebo",
+            "mean": -0.33,
+            "sd": 0.7467931440499438,
+            "total": 33
+          }
+        ],
+        "note": "SD derived from the standard error for 0.3% OPA-15406, 1% OPA-15406, Placebo (Cochrane Handbook 6.5.2.2).",
+        "referenceNote": null
       },
       {
         "study": "Saeki 2022b",
         "record": "pubmed:34710557",
         "outcome": "clinician-signs-binary",
         "verdict": "not_extracted",
-        "seed": [
+        "reference": [
           {
             "treatment": "difamilast-1pct",
             "events": 78,
@@ -815,47 +1008,93 @@
           }
         ],
         "pipeline": [],
-        "note": "The abstract says only that EASI-50/75/90 success rates at week 4 followed the same trend as IGA, with no arm-level counts or percentages.",
-        "seedNote": null
+        "note": "EASI-50, EASI-75 and EASI-90 success rates at week 4 are only described as following the same trend as IGA, with no numbers per arm.",
+        "referenceNote": null
+      },
+      {
+        "study": "Saeki 2022b",
+        "record": "pubmed:34710557",
+        "outcome": "clinician-signs-continuous",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "difamilast-1pct",
+            "mean": 5.09,
+            "sd": 5.411321465224553,
+            "total": 166
+          },
+          {
+            "treatment": "placebo",
+            "mean": 10.1135,
+            "sd": 5.88631306506883,
+            "total": 134
+          }
+        ],
+        "pipeline": [],
+        "note": "The mean percent improvement in EASI is only reported as significant versus vehicle from week 1 to 4, with no arm means or spread.",
+        "referenceNote": null
+      },
+      {
+        "study": "Saeki 2022b",
+        "record": "pubmed:34710557",
+        "outcome": "patient-symptoms-continuous",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "difamilast-1pct",
+            "mean": 8.87,
+            "sd": 5.736652191855137,
+            "total": 166
+          },
+          {
+            "treatment": "placebo",
+            "mean": 12.799999999999999,
+            "sd": 5.41290478906514,
+            "total": 134
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
       }
     ]
   },
   "rob": {
     "overall": {
-      "agreed": 4,
-      "total": 9,
-      "kappa": 0.0
+      "agreed": 7,
+      "total": 12,
+      "kappa": 0.2500000000000001
     },
     "domains": [
       {
         "domain": "randomisation",
         "agreed": 4,
-        "total": 9,
-        "kappa": 0.1176470588235294
+        "total": 12,
+        "kappa": 0.058823529411764656
       },
       {
         "domain": "deviations_from_intended_interventions",
-        "agreed": 6,
-        "total": 9,
+        "agreed": 8,
+        "total": 12,
         "kappa": 0.0
       },
       {
         "domain": "missing_outcome_data",
-        "agreed": 6,
-        "total": 9,
-        "kappa": 0.38636363636363635
+        "agreed": 10,
+        "total": 12,
+        "kappa": 0.7446808510638299
       },
       {
         "domain": "measurement_of_the_outcome",
-        "agreed": 9,
-        "total": 9,
+        "agreed": 12,
+        "total": 12,
         "kappa": null
       },
       {
         "domain": "selection_of_the_reported_result",
-        "agreed": 5,
-        "total": 9,
-        "kappa": 0.0
+        "agreed": 10,
+        "total": 12,
+        "kappa": 0.5714285714285715
       }
     ],
     "disagreements": [
@@ -863,161 +1102,169 @@
         "study": "Cai 2023",
         "outcome": "iga-success",
         "domain": "overall",
-        "seed": "high",
+        "reference": "high",
         "pipeline": "some-concerns",
-        "support": "Some concerns come from the randomisation domain only, because the sequence generation and allocation concealment are not described. All other domains are low."
+        "support": "Some concerns arise from the unreported randomisation and allocation concealment details and the unclear handling of missing data. The other domains are low."
       },
       {
         "study": "Landis 2022",
         "outcome": "iga-success",
         "domain": "overall",
-        "seed": "high",
+        "reference": "high",
         "pipeline": "some-concerns",
-        "support": "Some concerns come from missing outcome data only: discontinuation was substantial and differed between arms, with nonresponder imputation. All other domains are low."
+        "support": "Some concerns arise from the missing outcome data domain (differential discontinuation handled by non-responder imputation); all other domains are low."
       },
       {
         "study": "Landis 2022",
         "outcome": "clinician-signs-binary",
         "domain": "overall",
-        "seed": "high",
+        "reference": "high",
         "pipeline": "some-concerns",
-        "support": "Some concerns come from differential missing outcome data handled by nonresponder imputation. All other domains are low."
+        "support": "Some concerns come from missing outcome data and from selective reporting of arm results in the text; other domains are low."
       },
       {
         "study": "Landis 2022",
         "outcome": "patient-symptoms-binary",
         "domain": "overall",
-        "seed": "high",
+        "reference": "high",
         "pipeline": "some-concerns",
-        "support": "Some concerns come from differential missing outcome data handled by nonresponder imputation. All other domains are low."
+        "support": "Some concerns come from missing outcome data and from selective reporting of arm results in the text; other domains are low."
       },
       {
         "study": "Saeki 2022b",
         "outcome": "iga-success",
         "domain": "overall",
-        "seed": "high",
+        "reference": "high",
         "pipeline": "some-concerns",
-        "support": "Some concerns come from the randomisation domain, because the abstract gives no details of sequence generation or allocation concealment. All other domains are low."
+        "support": "Some concerns arise only from the randomisation domain, because the abstract does not describe allocation concealment. All other domains are low."
       },
       {
         "study": "Gooderham 2021",
         "outcome": "clinician-signs-binary",
         "domain": "randomisation",
-        "seed": "low",
+        "reference": "low",
         "pipeline": "some-concerns",
-        "support": "The registry says the trial was randomised and double-blind but gives no detail on how the sequence was generated or concealed, and no baseline table is available."
+        "support": "The trial is described as randomised, but the registry gives no detail on sequence generation, allocation concealment or baseline balance."
       },
       {
         "study": "Gooderham 2021",
         "outcome": "patient-symptoms-binary",
         "domain": "randomisation",
-        "seed": "low",
+        "reference": "low",
         "pipeline": "some-concerns",
-        "support": "The registry says the trial was randomised and double-blind but gives no detail on how the sequence was generated or concealed, and no baseline table is available."
+        "support": "The trial is described as randomised, but the registry gives no detail on sequence generation, allocation concealment or baseline balance."
+      },
+      {
+        "study": "Gooderham 2021",
+        "outcome": "clinician-signs-continuous",
+        "domain": "randomisation",
+        "reference": "low",
+        "pipeline": "some-concerns",
+        "support": "The trial is described as randomised and double-blind, but the registry entry says nothing about how the sequence was generated, how allocation was concealed, or what the baseline characteristics were."
       },
       {
         "study": "Gooderham 2021",
         "outcome": "patient-symptoms-continuous",
         "domain": "randomisation",
-        "seed": "low",
+        "reference": "low",
         "pipeline": "some-concerns",
-        "support": "The registry says the trial was randomised and double-blind but gives no detail on how the sequence was generated or concealed, and no baseline table is available."
+        "support": "The trial is described as randomised, but the registry gives no detail on sequence generation, allocation concealment or baseline balance."
       },
       {
         "study": "Saeki 2022a",
         "outcome": "iga-success",
         "domain": "randomisation",
-        "seed": "low",
+        "reference": "low",
         "pipeline": "some-concerns",
-        "support": "The registry record says the trial was randomised but does not describe how the sequence was generated or how allocation was concealed. No baseline data are given to check balance."
+        "support": "The registry record says the trial was randomised but gives no detail on sequence generation, allocation concealment or baseline balance."
+      },
+      {
+        "study": "Saeki 2022a",
+        "outcome": "clinician-signs-continuous",
+        "domain": "randomisation",
+        "reference": "low",
+        "pipeline": "some-concerns",
+        "support": "The registry record gives no detail on sequence generation, allocation concealment or baseline balance."
+      },
+      {
+        "study": "Saeki 2022a",
+        "outcome": "patient-symptoms-continuous",
+        "domain": "randomisation",
+        "reference": "low",
+        "pipeline": "some-concerns",
+        "support": "The registry record gives no detail on sequence generation, allocation concealment or baseline balance."
       },
       {
         "study": "Saeki 2022b",
         "outcome": "iga-success",
         "domain": "randomisation",
-        "seed": "low",
+        "reference": "low",
         "pipeline": "some-concerns",
-        "support": "The abstract says the trial was randomised but does not describe how the sequence was generated or concealed. Baseline characteristics are not reported."
+        "support": "Described as randomised, but the abstract does not describe how the sequence was generated or concealed, and gives no baseline comparison."
       },
       {
         "study": "Gooderham 2021",
         "outcome": "clinician-signs-binary",
         "domain": "deviations_from_intended_interventions",
-        "seed": "some-concerns",
+        "reference": "some-concerns",
         "pipeline": "low",
-        "support": "Participants and investigators were blinded with a matched vehicle cream. All randomised participants with at least one post-baseline assessment were analysed by assigned group."
+        "support": "Double-blind trial against a matched vehicle. The analysis included randomised participants with at least one post-baseline assessment."
       },
       {
         "study": "Gooderham 2021",
         "outcome": "patient-symptoms-binary",
         "domain": "deviations_from_intended_interventions",
-        "seed": "some-concerns",
+        "reference": "some-concerns",
         "pipeline": "low",
-        "support": "The trial was double-blind with a matched vehicle cream, and participants were analysed as randomised."
+        "support": "Double-blind trial against a matched vehicle. The analysis included all randomised participants with data."
+      },
+      {
+        "study": "Gooderham 2021",
+        "outcome": "clinician-signs-continuous",
+        "domain": "deviations_from_intended_interventions",
+        "reference": "some-concerns",
+        "pipeline": "low",
+        "support": "Double-blind comparison against a matched vehicle cream, so participants and carers were unaware of assignment. The analysis included all randomised participants with data."
       },
       {
         "study": "Gooderham 2021",
         "outcome": "patient-symptoms-continuous",
         "domain": "deviations_from_intended_interventions",
-        "seed": "some-concerns",
+        "reference": "some-concerns",
         "pipeline": "low",
-        "support": "The trial was double-blind with a matched vehicle cream, and participants were analysed as randomised."
+        "support": "Double-blind trial against a matched vehicle. The analysis included all randomised participants with data."
       },
       {
-        "study": "Cai 2023",
+        "study": "Saeki 2022a",
         "outcome": "iga-success",
         "domain": "missing_outcome_data",
-        "seed": "some-concerns",
+        "reference": "some-concerns",
         "pipeline": "low",
-        "support": "The IGA denominators (29/29/29/28) equal the numbers randomised, so outcome data are available for all randomised participants."
-      },
-      {
-        "study": "Gooderham 2021",
-        "outcome": "patient-symptoms-binary",
-        "domain": "missing_outcome_data",
-        "seed": "low",
-        "pipeline": "some-concerns",
-        "support": "Only 122 of 136 randomised participants (41/46, 39/45, 42/45) were analysed for the ≥4-point WI-NRS response, and the registry gives no reasons for missing data."
+        "support": "Responder rates were calculated over all randomised participants in each arm, so this outcome has no missing denominators."
       },
       {
         "study": "Saeki 2022b",
         "outcome": "iga-success",
         "domain": "missing_outcome_data",
-        "seed": "high",
+        "reference": "high",
         "pipeline": "low",
-        "support": "The reported percentages (38.46%, 12.64%) match whole counts out of 182 per arm, which suggests all randomised participants were analysed. Missing data were probably imputed as non-success."
+        "support": "The success rates match all 182 randomised per arm (38.46% = 70/182; 12.64% = 23/182), which suggests a full-analysis-set analysis."
       },
       {
         "study": "Landis 2022",
         "outcome": "iga-success",
         "domain": "selection_of_the_reported_result",
-        "seed": "some-concerns",
+        "reference": "some-concerns",
         "pipeline": "low",
-        "support": "The trial was registered (NCT03903822) and IGA 0/1 with a ≥2-point reduction at week 6 was the prespecified key secondary endpoint, analysed as planned."
-      },
-      {
-        "study": "Landis 2022",
-        "outcome": "clinician-signs-binary",
-        "domain": "selection_of_the_reported_result",
-        "seed": "some-concerns",
-        "pipeline": "low",
-        "support": "EASI75 at week 6 was a prespecified secondary endpoint of a registered trial. The text gives figures only for the BID arms, but QD data are said to be in Figure S3."
-      },
-      {
-        "study": "Landis 2022",
-        "outcome": "patient-symptoms-binary",
-        "domain": "selection_of_the_reported_result",
-        "seed": "some-concerns",
-        "pipeline": "low",
-        "support": "A ≥4-point PP-NRS reduction was a prespecified secondary endpoint of a registered trial."
+        "support": "Prospectively registered (NCT03903822); IGA 0/1 with ≥2-point improvement at week 6 was the pre-specified key secondary endpoint and is reported for all arms."
       },
       {
         "study": "Saeki 2022b",
         "outcome": "iga-success",
         "domain": "selection_of_the_reported_result",
-        "seed": "some-concerns",
+        "reference": "some-concerns",
         "pipeline": "low",
-        "support": "IGA success at week 4 is the stated prespecified primary endpoint, with a standard definition."
+        "support": "IGA success at week 4 is reported as the prespecified primary endpoint."
       }
     ]
   }
