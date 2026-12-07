@@ -30,7 +30,7 @@ from meta_project.llm import (
     SpendLog,
     client_for_backend,
 )
-from meta_project.retrieval import ClinicalTrialsGovResults, PubMedAbstracts, Retriever
+from meta_project.retrieval import best_open_source
 from meta_project.search import ClinicalTrialsGovSource, EuropePmcSource, PubMedSource
 
 REFERENCE = Path("benchmark/reference")
@@ -134,8 +134,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         load_back_test_set(args.back_test_set),
         sources={"pubmed": pubmed},
         llm=_capped_llm(args.spend_log),
-        # The daily run's providers, in its order (pipeline/_cli.py).
-        retriever=Retriever([ClinicalTrialsGovResults(), PubMedAbstracts(pubmed)]),
+        retriever=best_open_source(pubmed),
         ran_on=datetime.now(UTC).date(),
         checkpoint=Checkpoint(args.checkpoint or CHECKPOINTS / args.back_test_set.stem),
     )

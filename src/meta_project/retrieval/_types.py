@@ -31,10 +31,10 @@ class Retriever:
     """Tries each provider in order; the first with text for a record wins."""
 
     def __init__(self, providers: Sequence[SourceTextProvider]) -> None:
-        self._providers = tuple(providers)
+        self.providers = tuple(providers)
 
     def retrieve(self, record: ScreenedRecord) -> SourceText:
-        for provider in self._providers:
+        for provider in self.providers:
             if (found := provider.find(record)) is not None:
                 return found
         raise NoSourceTextError(f"no source text for {record.id}")
