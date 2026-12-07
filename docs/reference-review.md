@@ -6,7 +6,7 @@ This is the procedure each **reference reviewer** follows (#92, ADR-0025). Two r
 
 You judge each record against the pilot's protocol, as a human reviewer would. So:
 
-- **Read**: your worklist chunk (below); the eligibility criteria in the PROSPERO drafts, `docs/prospero/systemic-ad.md` and `docs/prospero/topical-ad.md`, section "Eligibility criteria" (Population, Intervention(s), Comparator(s), Study design); open-access full text through `reference-full-text` (below); public ClinicalTrials.gov registry pages, to find or check a trial's registry ID.
+- **Read**: your worklist chunk (below); the eligibility criteria in the PROSPERO drafts, `docs/prospero/systemic-ad.md` and `docs/prospero/topical-ad.md`, section "Eligibility criteria" (Population, Intervention(s), Comparator(s), Study design); open-access full text through `reference-full-text` (below); public registry entries (ClinicalTrials.gov, EU CTR, ISRCTN) and PubMed metadata, to find or check a trial's registry ID or first author.
 - **Never read**: the pipeline's prompts and decisions (`src/meta_project/screening/`, `src/meta_project/extraction/`, any `screening-ledger.jsonl` under `evidence/`), the back-test sets (`benchmark/back-tests/`), anything under another reviewer's folder, a `check-list.*` or `reference-set.*` file, or any paywalled page. Don't search the web for what others decided about a trial.
 
 Your session is told its reviewer name (`reviewer-1` or `reviewer-2`). Write only in your own folders.
@@ -29,7 +29,7 @@ For each pilot the record is listed for, decide **include** or **exclude** again
 
 **Exclude** anything else, with a reason that starts with one of these categories and a colon, then says briefly why (`check-decisions` refuses any other start):
 
-- `not a trial report`: a review, meta-analysis, guideline, commentary, letter, case report, or a study that is not a trial.
+- `not a trial report`: a review, meta-analysis, guideline, commentary, letter, case report, correction or retraction notice, or a study that is not a trial (observational, laboratory, animal).
 - `not randomised`: single-arm, open-label extension without randomised comparison, non-randomised or quasi-randomised.
 - `population`: not atopic dermatitis, or not the pilot's population. Systemic: moderate-to-severe AD as each trial defines it; exclude trials in mild AD only and trials limited to other eczema or dermatitis. Topical: any clinically diagnosed AD at any severity; exclude clinically infected eczema and other forms of eczema; a trial that also enrols other people is eligible only if it reports the people with AD separately.
 - `intervention`: not an eligible treatment for the pilot. Systemic: a systemic immunomodulatory medication given for at least 8 weeks, alone or with topical treatment; not phototherapy, antihistamines, supplements, probiotics or topical treatment alone. Topical: a topical anti-inflammatory used for at least one week in a standard licensed regimen (once or twice daily); not emollients, antibiotics, complementary therapies, probiotics, bandaging or wet wraps, phototherapy, lasers, historical treatments no longer used (such as coal tar), or a systemic treatment added to the topical one; trials where both arms use oral antihistamines are excluded too.
@@ -58,7 +58,9 @@ Give every included record, and every excluded record that reports or registers 
 - for a joint report of several trials, their IDs joined by `+` in any order (`NCT03131648+NCT03160885`). Records sharing any one ID are one study, so a later report of one of those trials alone keeps its own ID;
 - for a trial with no registry ID you can find, `firstauthor-year-drug` in lower case (`smith-2025-tapinarof`), and the same label on its other records.
 
-A review or other record that reports no trial has no study (`null`).
+Only trials in people get a study label, eligible or not. A review, an observational or animal study, or any other record that reports no trial has no study (`null`). A correction notice gets the label of the trial it corrects.
+
+A chunk may hold no records for one pilot: write that pilot's file anyway, empty.
 
 ## Writing your decisions
 
