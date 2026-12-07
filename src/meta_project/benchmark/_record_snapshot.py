@@ -17,7 +17,7 @@ from typing import Any, Protocol
 
 from meta_project import search
 from meta_project.benchmark._back_test_set import BenchmarkError
-from meta_project.evidence import EvidenceState
+from meta_project.evidence import EvidenceState, ScreenedRecord
 from meta_project.search import Record, RecordFetcher, RecordKind, SearchSource
 
 SNAPSHOT_FILE = "snapshot.json"
@@ -55,6 +55,19 @@ class SnapshotRecord:
             doi=record.doi,
             registry_ids=record.registry_ids,
             abstract_sha256=abstract_hash(record.abstract),
+        )
+
+    def screened(self) -> ScreenedRecord:
+        """The record as the Screening Ledger names it, for retrieval to find its text."""
+        return ScreenedRecord(
+            id=self.key,
+            source=self.source,
+            title=self.title,
+            entry_date=self.entry_date,
+            pmid=self.pmid,
+            doi=self.doi,
+            registry_ids=self.registry_ids,
+            kind=self.kind,
         )
 
     def with_abstract(self, abstract: str) -> Record:

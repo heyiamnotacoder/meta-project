@@ -33,6 +33,20 @@ It writes `reference/<living-meta-analysis>/snapshot.json` (window, queries, dat
 uv run meta-project-benchmark check-snapshot benchmark/reference/<living-meta-analysis>
 ```
 
+## Reference screening (#92)
+
+Two reference reviewers, each a separate agent session, screen every record of both pilots' Record Snapshots on their own, by `docs/reference-review.md` (ADR-0026). The commands they and the Maintainer use:
+
+```sh
+uv run meta-project-benchmark reference-worklist reference/systemic-ad reference/topical-ad   # chunks of 200 into worklists/ (not committed)
+uv run meta-project-benchmark reference-full-text reference/<lma> <key> --no-pdf              # open-access full text of one record
+uv run meta-project-benchmark check-decisions reference/<lma> reference/<lma>/reviewers/<reviewer> [--partial]
+uv run meta-project-benchmark reconcile reference/<lma> reference/<lma>/reviewers/reviewer-1 reference/<lma>/reviewers/reviewer-2 --seed 92
+uv run meta-project-benchmark split reference/<lma> --seed <n>                                # once, after sign-off
+```
+
+Run them from the repository root with `benchmark/` in front of each path. In `reference/<lma>/`: `reviewers/<reviewer>/chunk-NNN.jsonl` (one line per record: `key`, `decision`, `reason`, `study`, `read`), `check-list.md` and `check-list.json` (what the Maintainer checks; never replaced, so the sample stays the one recorded), and after sign-off (#93) `reference-set.jsonl` (same lines), `reference-set.json` (`livingMetaAnalysis`, `records`, `signedOff`) and `batches.json`.
+
 ## Extraction Tuning Runs (#99)
 
 A Tuning Run scores one extraction Prompt Set on fixed studies (ADR-0025): each study is extracted from its best open source text, as the daily run would, and scored against the reference extraction (#98, `reference/<living-meta-analysis>/extraction.json` and `studies/`) and against the Seeds' own data for the Seed studies of every back-test set. Run it by hand from a Claude Code session:
