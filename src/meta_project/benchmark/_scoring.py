@@ -1,26 +1,26 @@
-"""Score a back-test's Screening Ledger against the Seed's verdicts (ADR-0008).
+"""Score a Screening Ledger against a reference standard: a back-test's Seed (ADR-0008) or
+a Tuning Run's Reference Set (ADR-0025).
 
-Sensitivity is counted per Seed-included study, because one study often has several
-reports and needs only one of them kept. Specificity is counted per record that belongs
-to no Seed-included study. "Uncertain" goes to a human, so it counts as kept.
+Sensitivity is counted per included study, because one study often has several reports and
+needs only one of them kept. Specificity is counted per record that belongs to no included
+study. "Uncertain" goes to a human, so it counts as kept.
 """
 
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Literal
 
-from meta_project.benchmark._back_test_set import (
-    BackTestSet,
-    SeedDecision,
-    SeedStudy,
-    study_identifiers,
+from meta_project.benchmark._reference_standard import (
+    ReferenceDecision,
+    ReferenceStandard,
+    ReferenceStudy,
+    record_keys,
 )
-from meta_project.benchmark._identifiers import identifier_keys
-from meta_project.evidence import EligibilityDecision, LedgerEntry, ScreenedRecord
+from meta_project.evidence import EligibilityDecision, LedgerEntry
 
 Stage = Literal["search", "triage", "eligibility"]
 RecordDecision = Literal["excluded_at_triage", "excluded_at_eligibility", "uncertain", "included"]
-DisagreementKind = Literal["missed_included_study", "kept_record_seed_did_not_include"]
+DisagreementKind = Literal["missed_included_study", "kept_record_not_included"]
 
 _AFTER_ELIGIBILITY: dict[EligibilityDecision, RecordDecision] = {
     "include": "included",
@@ -58,12 +58,12 @@ class RecordVerdict:
 class Disagreement:
     kind: DisagreementKind
     study: str | None
-    """The Seed study's label, or None for a record the Seed never judged by name."""
+    """The reference study's label, or None for a record it never judged by name."""
     stage: Stage
-    """Where the automation parted from the Seed."""
-    seed_decision: SeedDecision | None
-    """None for a record the Seed never named (it counts as one the Seed did not include)."""
-    seed_reason: str | None
+    """Where the automation parted from the reference."""
+    reference_decision: ReferenceDecision | None
+    """None for a record the reference never named (it counts as one not included)."""
+    reference_reason: str | None
     records: tuple[RecordVerdict, ...]
     """The automation's verdict on each record involved; empty when the search missed it."""
 
@@ -78,9 +78,9 @@ class ScreeningScore:
     disagreements: tuple[Disagreement, ...]
 
 
-def score_screening(ledger: Sequence[LedgerEntry], back_test: BackTestSet) -> ScreeningScore:
-    by_study, others = match_records(ledger, back_test)
-    included_studies = [s for s in back_test.studies if s.seed_decision == "include"]
+def score_screening(ledger: Sequence[LedgerEntry], reference: ReferenceStandard) -> ScreeningScore:
+    by_study, others = match_records(ledger, reference)
+    included_studies = [s for s in reference.reference_studies if s.decision == "include"]
     return ScreeningScore(
         records_screened=len(ledger),
         records_held_for_human=sum(e.final_decision == "uncertain" for e in ledger),
@@ -94,34 +94,39 @@ def score_screening(ledger: Sequence[LedgerEntry], back_test: BackTestSet) -> Sc
 
 
 def match_records(
-    ledger: Sequence[LedgerEntry], back_test: BackTestSet
-) -> tuple[dict[str, list[LedgerEntry]], list[tuple[LedgerEntry, SeedStudy | None]]]:
-    """Each Seed-included study's records, by its label, in ledger order; and every other
-    record, with the Seed-excluded study it belongs to, if any. A record matches a study when
-    any identifier matches. A joint report of several Seed-included trials is a record of
-    each of them."""
-    owners: dict[str, list[SeedStudy]] = {}
-    for study in back_test.studies:
-        for identifier in study_identifiers(study):
+    ledger: Sequence[LedgerEntry], reference: ReferenceStandard
+) -> tuple[dict[str, list[LedgerEntry]], list[tuple[LedgerEntry, ReferenceStudy | None]]]:
+    """Each included study's records, by its label, in ledger order; and every other record,
+    with the excluded study it belongs to, if any. A record matches a study when any of its
+    keys matches. A joint report of several included trials is a record of each of them."""
+    owners: dict[str, list[ReferenceStudy]] = {}
+    for study in reference.reference_studies:
+        for identifier in study.identifiers:
             owners.setdefault(identifier, []).append(study)
     by_study: dict[str, list[LedgerEntry]] = {}
-    others: list[tuple[LedgerEntry, SeedStudy | None]] = []
+    others: list[tuple[LedgerEntry, ReferenceStudy | None]] = []
     for entry in ledger:
-        matches = list(
-            dict.fromkeys(s for i in _record_identifiers(entry.record) for s in owners.get(i, ()))
-        )
-        included = [s for s in matches if s.seed_decision == "include"]
+        record = entry.record
+        keys = record_keys(record.id, record.pmid, record.doi, record.registry_ids)
+        matches = list(dict.fromkeys(s for k in keys for s in owners.get(k, ())))
+        included = [s for s in matches if s.decision == "include"]
         for study in included:
-            by_study.setdefault(study.label, []).append(entry)
+            by_study.setdefault(_label(study), []).append(entry)
         if not included:
             others.append((entry, matches[0] if matches else None))
     return by_study, others
 
 
+def _label(study: ReferenceStudy) -> str:
+    if study.label is None:
+        raise ValueError("an included reference study must have a label")
+    return study.label
+
+
 def _sensitivity(
-    studies: Sequence[SeedStudy], by_study: dict[str, list[LedgerEntry]]
+    studies: Sequence[ReferenceStudy], by_study: dict[str, list[LedgerEntry]]
 ) -> StageRates:
-    found = [by_study[s.label] for s in studies if s.label in by_study]
+    found = [by_study[_label(s)] for s in studies if _label(s) in by_study]
     passed_triage = [records for records in found if any(_passed_triage(e) for e in records)]
     kept = [records for records in passed_triage if any(_kept(e) for e in records)]
     return StageRates(
@@ -141,11 +146,11 @@ def _specificity(entries: Sequence[LedgerEntry]) -> StageRates:
 
 
 def _missed_studies(
-    studies: Sequence[SeedStudy], by_study: dict[str, list[LedgerEntry]]
+    studies: Sequence[ReferenceStudy], by_study: dict[str, list[LedgerEntry]]
 ) -> list[Disagreement]:
     missed = []
     for study in studies:
-        entries = by_study.get(study.label, [])
+        entries = by_study.get(_label(study), [])
         if any(_kept(e) for e in entries):
             continue
         stage: Stage = (
@@ -160,22 +165,24 @@ def _missed_studies(
                 kind="missed_included_study",
                 study=study.label,
                 stage=stage,
-                seed_decision="include",
-                seed_reason=None,
+                reference_decision="include",
+                reference_reason=None,
                 records=tuple(_verdict(e) for e in entries),
             )
         )
     return missed
 
 
-def _kept_others(others: Sequence[tuple[LedgerEntry, SeedStudy | None]]) -> list[Disagreement]:
+def _kept_others(
+    others: Sequence[tuple[LedgerEntry, ReferenceStudy | None]],
+) -> list[Disagreement]:
     return [
         Disagreement(
-            kind="kept_record_seed_did_not_include",
+            kind="kept_record_not_included",
             study=None if study is None else study.label,
             stage="eligibility",
-            seed_decision=None if study is None else study.seed_decision,
-            seed_reason=None if study is None else study.seed_reason,
+            reference_decision=None if study is None else study.decision,
+            reference_reason=None if study is None else study.reason,
             records=(_verdict(entry),),
         )
         for entry, study in others
@@ -200,11 +207,3 @@ def _passed_triage(entry: LedgerEntry) -> bool:
 
 def _kept(entry: LedgerEntry) -> bool:
     return entry.final_decision != "exclude"
-
-
-def _record_identifiers(record: ScreenedRecord) -> list[str]:
-    return identifier_keys(
-        [record.pmid] if record.pmid else [],
-        [record.doi] if record.doi else [],
-        record.registry_ids,
-    )

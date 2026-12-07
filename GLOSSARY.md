@@ -113,7 +113,7 @@ _Avoid_: alert, flag, review request
 An update that moves any Treatment-vs-placebo interval across the null, reverses an effect's direction, or changes the top-ranked Treatment. It is a soft Escalation: the update still publishes, marked as pending a human check.
 
 **Spending Cap**:
-The most the pipeline may spend on language models in one calendar month (UTC). A call that could take the month's spend over it is not made, and the run stops and raises an issue for a human. It is not an Escalation: no study is held, and the next month's runs catch up. On a Claude subscription it counts what the calls would have cost on the API (ADR-0020).
+The most the pipeline may spend on language models in one calendar month (UTC). A call that could take the month's spend over it is not made, and the run stops and raises an issue for a human. It is not an Escalation: no study is held, and the next month's runs catch up. On a Claude subscription it counts what the calls would have cost on the API (ADR-0020). The hand-run Benchmark has a cap of its own (ADR-0025).
 _Avoid_: budget, quota
 
 ### Validation
@@ -133,6 +133,18 @@ _Avoid_: gold standard, labels
 **Record Snapshot**:
 Every record a Living Meta-analysis's Search Strategy found over its Proof of Concept window (the Seed's last search to the snapshot date), searched once and frozen, so every screening run that tunes the prompts (#89) sees the same records. It keeps each record's identifiers, title, dates and a hash of its abstract; the abstract is fetched again when needed.
 _Avoid_: search dump, record set, corpus
+
+**Reference Set**:
+The reference standard of prompt tuning (#89): the reviewers' agreed decision and reason on every record of a Record Snapshot, with the records that report the same trial grouped into one study, signed off by the Maintainer. A study with an included record is an included study.
+_Avoid_: gold standard, labels
+
+**Batch**:
+One of the groups of about 200 records a Reference Set is split into, once, by a fixed random seed, with every record of a study in the same Batch and the included studies spread evenly. A **Held-out Batch** is set aside before tuning starts and scored only once, with a locked Prompt Set.
+_Avoid_: chunk, fold
+
+**Tuning Run**:
+A Benchmark run that screens the records of chosen Batches with a named Prompt Set and scores the result against the Reference Set, the way a Back-test scores against the Seed. It runs no search and writes nothing to the evidence store (ADR-0025).
+_Avoid_: eval run, experiment
 
 **Dummy Study**:
 A synthetic trial record written to test one specific decision, such as an Escalation trigger or a design rule. It never enters a Living Meta-analysis.

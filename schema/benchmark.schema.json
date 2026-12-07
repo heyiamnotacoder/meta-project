@@ -838,6 +838,284 @@
           }
         }
       }
+    },
+    "TuningRun": {
+      "description": "One screening Tuning Run (#94, ADR-0025): a screening Prompt Set run on chosen Batches of a Living Meta-analysis's Record Snapshot and scored against its Reference Set. Kept in benchmark/results/tuning/, off the site until registration (ADR-0021), so `BenchmarkResults` never holds one.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "livingMetaAnalysis",
+        "promptSet",
+        "batches",
+        "heldOut",
+        "ranOn",
+        "codeVersion",
+        "snapshot",
+        "referenceSignedOff",
+        "recordsScreened",
+        "recordsHeldForHuman",
+        "screening",
+        "byRecordKind",
+        "abstractsChanged",
+        "abstractsUnavailable",
+        "disagreements"
+      ],
+      "properties": {
+        "livingMetaAnalysis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "promptSet": {
+          "$ref": "#/$defs/ScreeningPromptSet"
+        },
+        "batches": {
+          "description": "The Batches screened, by number.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "heldOut": {
+          "description": "Whether these are Held-out Batches. A Living Meta-analysis has one held-out run, with a locked Prompt Set; its score is the one reported in the paper and PROSPERO.",
+          "type": "boolean"
+        },
+        "ranOn": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "codeVersion": {
+          "description": "The commit the run used, when known.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "snapshot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "searchedFrom",
+            "through",
+            "takenOn"
+          ],
+          "properties": {
+            "searchedFrom": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "through": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "takenOn": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          }
+        },
+        "referenceSignedOff": {
+          "description": "Who signed off the Reference Set and when; null before sign-off.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "by",
+            "date"
+          ],
+          "properties": {
+            "by": {
+              "type": "string",
+              "minLength": 1
+            },
+            "date": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          }
+        },
+        "recordsScreened": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recordsHeldForHuman": {
+          "description": "Records with an uncertain eligibility decision, held for a human. They count as kept.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "screening": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sensitivity",
+            "specificity"
+          ],
+          "properties": {
+            "sensitivity": {
+              "$ref": "#/$defs/StageRates"
+            },
+            "specificity": {
+              "$ref": "#/$defs/StageRates"
+            }
+          },
+          "description": "Sensitivity is per study the Reference Set includes: kept if any of its records is kept (included or uncertain). Specificity is per record that belongs to no included study: agreed if excluded."
+        },
+        "byRecordKind": {
+          "description": "Record-level figures for each kind of record screened. Registry Results are reported apart: a snapshot keeps some the daily run would drop (ADR-0024).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RecordKindScore"
+          }
+        },
+        "abstractsChanged": {
+          "description": "Records whose abstract no longer matched the snapshot's hash, so they were screened on today's.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "abstractsUnavailable": {
+          "description": "Records their source no longer had, so they were screened on the title alone.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "disagreements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TuningDisagreement"
+          }
+        }
+      }
+    },
+    "ScreeningPromptSet": {
+      "description": "The screening Prompt Set a Tuning Run scored: its id, fingerprint (ADR-0023), whether it is locked, and the models it calls.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "fingerprint",
+        "locked",
+        "label",
+        "triageModel",
+        "eligibilityModel"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fingerprint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "triageModel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "eligibilityModel": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "RecordKindScore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "recordsScreened",
+        "recordsHeldForHuman",
+        "specificity"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "journal_article",
+            "preprint",
+            "registry_result"
+          ]
+        },
+        "recordsScreened": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recordsHeldForHuman": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "specificity": {
+          "$ref": "#/$defs/StageRates"
+        }
+      }
+    },
+    "TuningDisagreement": {
+      "description": "A study the Reference Set includes that the automation lost, or a record it kept that the Reference Set did not include.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "study",
+        "stage",
+        "referenceDecision",
+        "referenceReason",
+        "records"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "missed_included_study",
+            "kept_record_not_included"
+          ]
+        },
+        "study": {
+          "description": "The study's label, or null for a record that reports no trial.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stage": {
+          "enum": [
+            "search",
+            "triage",
+            "eligibility"
+          ]
+        },
+        "referenceDecision": {
+          "enum": [
+            "include",
+            "exclude",
+            null
+          ]
+        },
+        "referenceReason": {
+          "description": "The Reference Set's reason for excluding the record.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RecordVerdict"
+          }
+        }
+      }
     }
   }
 }

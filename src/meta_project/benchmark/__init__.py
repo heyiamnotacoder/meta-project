@@ -9,6 +9,9 @@ paper and never as a CI gate (ADR-0003).
 - Record Snapshots (#91, ADR-0024): each Living Meta-analysis's Proof of Concept search,
   frozen once so prompt tuning (#89) screens the same records; abstracts are fetched
   again, not committed.
+- Screening Tuning Runs (#94, ADR-0025): any screening Prompt Set run on chosen Batches of
+  a Record Snapshot and scored against the Reference Set with the back-test's scoring;
+  resumable, and Held-out Batches only once, with a locked Prompt Set.
 - Benchmark runs (#21, ADR-0010): every Dummy Study through Seam 1, scored against its
   known outcome, with each decision rule's coverage, and every NMA engine scored against
   its reference fixtures (Seam 2).
@@ -61,6 +64,17 @@ from meta_project.benchmark._record_snapshot import (
     read_record_snapshot,
     snapshot_living_meta_analysis,
 )
+from meta_project.benchmark._reference_set import (
+    Batch,
+    ReferenceRecord,
+    ReferenceSet,
+    SignOff,
+    read_reference_set,
+)
+from meta_project.benchmark._reference_standard import (
+    ReferenceStandard,
+    ReferenceStudy,
+)
 from meta_project.benchmark._report import (
     BENCHMARK_FILE,
     BenchmarkSchemaError,
@@ -100,6 +114,8 @@ from meta_project.benchmark._statistics import (
     SuiteResult,
     run_statistics,
 )
+from meta_project.benchmark._tuning_report import TuningReports
+from meta_project.benchmark._tuning_run import KindScore, TuningResult, run_screening_tuning
 
 __all__ = [
     "BENCHMARK_FILE",
@@ -112,6 +128,7 @@ __all__ = [
     "AnalysedWithEstimate",
     "BackTestResult",
     "BackTestSet",
+    "Batch",
     "BenchmarkError",
     "BenchmarkRun",
     "BenchmarkSchemaError",
@@ -131,6 +148,7 @@ __all__ = [
     "GemtcSuite",
     "HeldForHuman",
     "IncludedAs",
+    "KindScore",
     "ListedNotPooled",
     "LoadedSnapshot",
     "NetmetaSuite",
@@ -143,6 +161,10 @@ __all__ = [
     "Rate",
     "RecordSnapshot",
     "RecordVerdict",
+    "ReferenceRecord",
+    "ReferenceSet",
+    "ReferenceStandard",
+    "ReferenceStudy",
     "Replaces",
     "RobAgreementScore",
     "RobDisagreement",
@@ -151,19 +173,24 @@ __all__ = [
     "ScreenedAs",
     "ScreeningScore",
     "SeedStudy",
+    "SignOff",
     "SnapshotRecord",
     "StageRates",
     "StataRemlSuite",
     "StatisticsSuite",
     "SuiteResult",
+    "TuningReports",
+    "TuningResult",
     "build_benchmark_site_data",
     "load_back_test_set",
     "main",
     "read_record_snapshot",
+    "read_reference_set",
     "rule_coverage",
     "run_back_test",
     "run_benchmark",
     "run_dummy_studies",
+    "run_screening_tuning",
     "run_statistics",
     "score_extraction",
     "score_rob_agreement",

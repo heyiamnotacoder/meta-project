@@ -501,3 +501,36 @@ def test_a_folder_that_is_not_a_checkpoint_is_never_written(tmp_path: Path) -> N
             date(2026, 12, 6), checkpoint=Checkpoint(tmp_path / "evidence" / LMA),
         )  # fmt: skip
     assert _digest(tmp_path / "evidence") == before
+
+
+GOLDEN_REPORT = Path(__file__).resolve().parent / "fixtures" / "back-test" / "report.json"
+
+
+def test_the_back_test_report_keeps_its_shape(tmp_path: Path) -> None:
+    """The report as it was before scoring was generalised to any reference standard (#94):
+    a lost study, a kept record the Seed excluded and one the Seed never named."""
+    back_test = replace(
+        BACK_TEST,
+        studies=(
+            *BACK_TEST.studies,
+            SeedStudy("Excluded 2022", "exclude", "A systemic drug.", pmids=("4",)),
+        ),
+    )
+    pubmed = FakePubMed(
+        [
+            _record("2", AS_OF),
+            _record("3", SEED_LAST_SEARCH),
+            _record("4", date(2022, 1, 1)),
+            _record("5", date(2022, 2, 1)),
+        ]
+    )
+    result = run_back_test(
+        _store(tmp_path), back_test, {"pubmed": pubmed}, FakeLlm(), _retriever(),
+        ran_on=date(2026, 12, 7),
+    )  # fmt: skip
+
+    written = write_back_test_report(result, tmp_path / "results")
+
+    report = json.loads(written.read_text(encoding="utf-8"))
+    report["pipelineVersion"] = "<the live Pipeline Version>"
+    assert report == json.loads(GOLDEN_REPORT.read_text(encoding="utf-8"))

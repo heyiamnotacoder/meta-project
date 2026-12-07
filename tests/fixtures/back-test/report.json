@@ -1,0 +1,204 @@
+{
+  "livingMetaAnalysis": {
+    "id": "test-lma",
+    "title": "Test Living Meta-analysis"
+  },
+  "seed": "Test Seed 2024",
+  "asOf": "2021-06-29",
+  "through": "2023-06-29",
+  "ranOn": "2026-12-07",
+  "pipelineVersion": "<the live Pipeline Version>",
+  "searchQueries": {
+    "pubmed": "test condition AND randomized[tiab]"
+  },
+  "recordsScreened": 4,
+  "recordsHeldForHuman": 0,
+  "screening": {
+    "sensitivity": {
+      "triage": {
+        "agreed": 2,
+        "total": 2
+      },
+      "eligibility": {
+        "agreed": 1,
+        "total": 2
+      },
+      "overall": {
+        "agreed": 1,
+        "total": 2
+      }
+    },
+    "specificity": {
+      "triage": {
+        "agreed": 0,
+        "total": 2
+      },
+      "eligibility": {
+        "agreed": 0,
+        "total": 2
+      },
+      "overall": {
+        "agreed": 0,
+        "total": 2
+      }
+    }
+  },
+  "disagreements": [
+    {
+      "kind": "missed_included_study",
+      "study": "Lost 2023",
+      "stage": "eligibility",
+      "seedDecision": "include",
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:3",
+          "title": "Trial 3",
+          "decision": "excluded_at_eligibility",
+          "reason": "Pilot only."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": "Excluded 2022",
+      "stage": "eligibility",
+      "seedDecision": "exclude",
+      "seedReason": "A systemic drug.",
+      "records": [
+        {
+          "id": "pubmed:4",
+          "title": "Trial 4",
+          "decision": "included",
+          "reason": "Eligible."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:5",
+          "title": "Trial 5",
+          "decision": "included",
+          "reason": "Eligible."
+        }
+      ]
+    }
+  ],
+  "extraction": {
+    "studies": 1,
+    "outcomes": {
+      "agreed": 0,
+      "total": 1
+    },
+    "arms": {
+      "agreed": 1,
+      "total": 2
+    },
+    "notExtracted": [],
+    "disagreements": [
+      {
+        "study": "Found 2022",
+        "record": "pubmed:2",
+        "outcome": "responder",
+        "verdict": "different_numbers",
+        "seed": [
+          {
+            "treatment": "alfa",
+            "events": 30,
+            "total": 100
+          },
+          {
+            "treatment": "placebo",
+            "events": 10,
+            "total": 100
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "alfa",
+            "events": 31,
+            "total": 100
+          },
+          {
+            "treatment": "placebo",
+            "events": 10,
+            "total": 100
+          }
+        ],
+        "note": null,
+        "seedNote": null
+      }
+    ]
+  },
+  "rob": {
+    "overall": {
+      "agreed": 0,
+      "total": 1,
+      "kappa": 0.0
+    },
+    "domains": [
+      {
+        "domain": "randomisation",
+        "agreed": 1,
+        "total": 1,
+        "kappa": null
+      },
+      {
+        "domain": "deviations_from_intended_interventions",
+        "agreed": 0,
+        "total": 1,
+        "kappa": 0.0
+      },
+      {
+        "domain": "missing_outcome_data",
+        "agreed": 0,
+        "total": 1,
+        "kappa": 0.0
+      },
+      {
+        "domain": "measurement_of_the_outcome",
+        "agreed": 1,
+        "total": 1,
+        "kappa": null
+      },
+      {
+        "domain": "selection_of_the_reported_result",
+        "agreed": 1,
+        "total": 1,
+        "kappa": null
+      }
+    ],
+    "disagreements": [
+      {
+        "study": "Found 2022",
+        "outcome": "responder",
+        "domain": "overall",
+        "seed": "some-concerns",
+        "pipeline": "high",
+        "support": "Half the participants left."
+      },
+      {
+        "study": "Found 2022",
+        "outcome": "responder",
+        "domain": "deviations_from_intended_interventions",
+        "seed": "some-concerns",
+        "pipeline": "low",
+        "support": "Blinded."
+      },
+      {
+        "study": "Found 2022",
+        "outcome": "responder",
+        "domain": "missing_outcome_data",
+        "seed": "low",
+        "pipeline": "high",
+        "support": "Half the participants left."
+      }
+    ]
+  }
+}

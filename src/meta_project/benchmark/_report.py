@@ -25,6 +25,7 @@ from meta_project.benchmark._scoring import (
     DisagreementKind,
     Rate,
     RecordDecision,
+    RecordVerdict,
     Stage,
     StageRates,
 )
@@ -61,7 +62,7 @@ class RecordVerdictJson(TypedDict):
 
 
 class DisagreementJson(TypedDict):
-    kind: DisagreementKind
+    kind: Literal["missed_included_study", "kept_record_seed_did_not_include"]
     study: str | None
     stage: Stage
     seedDecision: Literal["include", "exclude"] | None
@@ -218,8 +219,8 @@ def back_test_json(result: BackTestResult) -> BackTestJson:
         "recordsScreened": score.records_screened,
         "recordsHeldForHuman": score.records_held_for_human,
         "screening": {
-            "sensitivity": _stage_rates(score.sensitivity),
-            "specificity": _stage_rates(score.specificity),
+            "sensitivity": stage_rates_json(score.sensitivity),
+            "specificity": stage_rates_json(score.specificity),
         },
         "disagreements": [_disagreement(d) for d in score.disagreements],
         "extraction": _extraction(result.extraction, result.not_extracted),
@@ -232,8 +233,8 @@ def _extraction(
 ) -> ExtractionAgreementJson:
     return {
         "studies": score.studies,
-        "outcomes": _rate(score.outcomes),
-        "arms": _rate(score.arms),
+        "outcomes": rate_json(score.outcomes),
+        "arms": rate_json(score.arms),
         "notExtracted": [
             {"study": n.study, "record": n.record, "reason": n.reason} for n in not_extracted
         ],
@@ -283,34 +284,54 @@ def _agreement(agreement: Agreement) -> AgreementJson:
     return {"agreed": agreement.agreed, "total": agreement.total, "kappa": agreement.kappa}
 
 
-def _stage_rates(rates: StageRates) -> StageRatesJson:
+def stage_rates_json(rates: StageRates) -> StageRatesJson:
     return {
-        "triage": _rate(rates.triage),
-        "eligibility": _rate(rates.eligibility),
-        "overall": _rate(rates.overall),
+        "triage": rate_json(rates.triage),
+        "eligibility": rate_json(rates.eligibility),
+        "overall": rate_json(rates.overall),
     }
 
 
-def _rate(rate: Rate) -> RateJson:
+def rate_json(rate: Rate) -> RateJson:
     return {"agreed": rate.agreed, "total": rate.total}
+
+
+_BACK_TEST_KIND: dict[
+    DisagreementKind, Literal["missed_included_study", "kept_record_seed_did_not_include"]
+] = {
+    "missed_included_study": "missed_included_study",
+    "kept_record_not_included": "kept_record_seed_did_not_include",
+}
+"""A back-test's reference standard is the Seed, and its report says so."""
 
 
 def _disagreement(d: Disagreement) -> DisagreementJson:
     return {
-        "kind": d.kind,
+        "kind": _BACK_TEST_KIND[d.kind],
         "study": d.study,
         "stage": d.stage,
-        "seedDecision": d.seed_decision,
-        "seedReason": d.seed_reason,
-        "records": [
-            {"id": r.record_id, "title": r.title, "decision": r.decision, "reason": r.reason}
-            for r in d.records
-        ],
+        "seedDecision": d.reference_decision,
+        "seedReason": d.reference_reason,
+        "records": record_verdicts_json(d.records),
     }
 
 
+def record_verdicts_json(records: Sequence[RecordVerdict]) -> list[RecordVerdictJson]:
+    return [
+        {"id": r.record_id, "title": r.title, "decision": r.decision, "reason": r.reason}
+        for r in records
+    ]
+
+
 def _validate(data: BenchmarkJson) -> None:
+    validate_against_schema(data)
+
+
+def validate_against_schema(data: Mapping[str, Any], definition: str | None = None) -> None:
+    """Check `data` against the Benchmark schema, or against one of its `$defs`."""
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    if definition is not None:
+        schema = {"$ref": f"#/$defs/{definition}", "$defs": schema["$defs"]}
     try:
         jsonschema.validate(data, schema)
     except jsonschema.ValidationError as error:

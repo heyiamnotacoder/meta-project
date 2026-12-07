@@ -8,7 +8,7 @@ A website of living network meta-analyses, kept current automatically. See issue
 | --- | --- |
 | `evidence/` | The evidence store (ADR-0001, ADR-0004). Only `meta_project.evidence` reads or writes it. |
 | `src/meta_project/` | Python pipeline modules (ADR-0003): `search`, `screening`, `retrieval`, `extraction`, `evidence`, `stats`, `reporting`, `llm` (the only door to the models, and home of the spending cap), `issues` (raises `ready-for-human` GitHub Issues), and the `pipeline` orchestrator. |
-| `llm-spend/` | Monthly LLM spend logs, one line per call, checked against the spending cap (ADR-0006). Written by the daily run. |
+| `llm-spend/` | Monthly LLM spend logs, one line per call, checked against the spending cap (ADR-0006). Written by the daily run; `llm-spend/benchmark/` is the hand-run Benchmark's own log and cap (ADR-0025). |
 | `schema/snapshot.schema.json` | The JSON contract between the pipeline and the site. |
 | `site/` | Vite + React + TypeScript static site. Its types are generated from the schema. |
 | `tests/` | Python tests at Seam 1 (a daily update with fake search, LLM and clock), Seam 2 (NMA engines vs R reference outputs) and Seam 3 (the snapshot contract). |

@@ -1,6 +1,7 @@
 """The monthly spending cap: a spend log, and a client that checks it before every call."""
 
 import json
+import threading
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from datetime import datetime
@@ -18,8 +19,8 @@ from meta_project.llm._types import (
 )
 
 DEFAULT_MONTHLY_CAP_USD = Decimal("50")
-"""Spec #1: the monthly LLM spending cap starts at $50. Every run that calls a model, the
-daily search and the hand-run Benchmark alike, counts against the same cap."""
+"""Spec #1: the monthly LLM spending cap starts at $50. The hand-run Benchmark has its own
+cap and log (ADR-0025), so tuning can't stop the daily run."""
 
 
 class SpendingCapReached(LlmCallsExhausted):
@@ -86,7 +87,10 @@ def month_of(moment: datetime) -> str:
 
 
 class SpendCappedClient:
-    """An `LlmClient` that refuses any call that could take the month over `cap_usd`."""
+    """An `LlmClient` that refuses any call that could take the month over `cap_usd`.
+
+    Safe to call from several threads at once (a Tuning Run screens a few records at a
+    time, #94): a call under way counts at the most it could cost until it is billed."""
 
     def __init__(
         self,
@@ -96,23 +100,36 @@ class SpendCappedClient:
         now: Callable[[], datetime],
     ) -> None:
         self._inner, self._log, self._cap, self._now = inner, log, cap_usd, now
+        self._lock = threading.Lock()
+        self._under_way = Decimal(0)
 
     def complete_json(self, request: LlmRequest) -> LlmReply:
-        month = month_of(self._now())
-        spent = self._log.month_total(month)
         next_call = most_it_could_cost(request)
-        if spent + next_call > self._cap:
-            raise SpendingCapReached(month, spent, self._cap, next_call)
+        with self._lock:
+            month = month_of(self._now())
+            spent = self._log.month_total(month) + self._under_way
+            if spent + next_call > self._cap:
+                raise SpendingCapReached(month, spent, self._cap, next_call)
+            self._under_way += next_call
         try:
             reply = self._inner.complete_json(request)
         except LlmError as error:
             # Billed even though the answer is unusable (a refusal, or cut off at max_tokens).
-            self._record(request, request.model, error.usage)
+            self._record(request, request.model, error.usage, next_call)
             raise
-        self._record(request, reply.model, reply.usage)
+        except BaseException:
+            with self._lock:
+                self._under_way -= next_call
+            raise
+        self._record(request, reply.model, reply.usage, next_call)
         return reply
 
-    def _record(self, request: LlmRequest, answered_by: str, usage: Usage) -> None:
-        self._log.record(
-            SpendEntry(self._now(), answered_by, request.subject, usage, cost(request.model, usage))
+    def _record(
+        self, request: LlmRequest, answered_by: str, usage: Usage, reserved: Decimal
+    ) -> None:
+        entry = SpendEntry(
+            self._now(), answered_by, request.subject, usage, cost(request.model, usage)
         )
+        with self._lock:
+            self._under_way -= reserved
+            self._log.record(entry)

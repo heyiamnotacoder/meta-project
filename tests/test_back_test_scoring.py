@@ -108,9 +108,9 @@ def test_every_disagreement_is_listed_with_the_automations_reason() -> None:
         (
             d.kind,
             d.study,
-            d.seed_decision,
+            d.reference_decision,
             d.stage,
-            d.seed_reason,
+            d.reference_reason,
             [(r.record_id, r.decision, r.reason) for r in d.records],
         )
         for d in disagreements
@@ -134,7 +134,7 @@ def test_every_disagreement_is_listed_with_the_automations_reason() -> None:
         ),
         ("missed_included_study", "Never found 2023", "include", "search", None, []),
         (
-            "kept_record_seed_did_not_include",
+            "kept_record_not_included",
             "Seed excluded 2022",
             "exclude",
             "eligibility",
@@ -142,7 +142,7 @@ def test_every_disagreement_is_listed_with_the_automations_reason() -> None:
             [("pubmed:107", "included", "Looks topical.")],
         ),
         (
-            "kept_record_seed_did_not_include",
+            "kept_record_not_included",
             None,
             None,
             "eligibility",
