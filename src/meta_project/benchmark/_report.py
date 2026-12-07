@@ -10,7 +10,8 @@ from typing import Any, Literal, TypedDict
 
 import jsonschema
 
-from meta_project.benchmark._back_test import BackTestResult, NotExtracted
+from meta_project.benchmark._back_test import BackTestResult
+from meta_project.benchmark._blind_extraction import NotExtracted
 from meta_project.benchmark._extraction_agreement import (
     ExtractionAgreementScore,
     OutcomeComparison,
@@ -244,7 +245,7 @@ def back_test_json(result: BackTestResult) -> BackTestJson:
         },
         "disagreements": [_disagreement(d) for d in score.disagreements],
         "extraction": extraction_agreement_json(result.extraction, result.not_extracted),
-        "rob": _rob(result.rob),
+        "rob": rob_agreement_json(result.rob),
     }
 
 
@@ -299,7 +300,7 @@ def _arm(arm: ArmCount | ArmMean) -> CountArmJson | MeanArmJson:
     return {"treatment": arm.treatment, "mean": arm.mean, "sd": arm.sd, "total": arm.total}
 
 
-def _rob(score: RobAgreementScore) -> RobAgreementJson:
+def rob_agreement_json(score: RobAgreementScore) -> RobAgreementJson:
     return {
         "overall": _agreement(score.overall),
         "domains": [

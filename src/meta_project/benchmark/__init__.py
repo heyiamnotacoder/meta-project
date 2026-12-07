@@ -9,21 +9,25 @@ paper and never as a CI gate (ADR-0003).
 - Record Snapshots (#91, ADR-0024): each Living Meta-analysis's Proof of Concept search,
   frozen once so prompt tuning (#89) screens the same records; abstracts are fetched
   again, not committed.
-- Screening Tuning Runs (#94, ADR-0025): any screening Prompt Set run on chosen Batches of
+- Screening Tuning Runs (#94, ADR-0027): any screening Prompt Set run on chosen Batches of
   a Record Snapshot and scored against the Reference Set with the back-test's scoring;
-  resumable, and Held-out Batches only once, with a locked Prompt Set.
+  every model reply kept, and Held-out Batches only once, with a locked Prompt Set.
+- Extraction Tuning Runs (#99, ADR-0025): any extraction Prompt Set, run on fixed studies
+  and scored against the reference extraction and the Seeds' own data; every model reply is
+  kept, so a stopped run carries on, and held-out studies need a locked Prompt Set.
 - Benchmark runs (#21, ADR-0010): every Dummy Study through Seam 1, scored against its
   known outcome, with each decision rule's coverage, and every NMA engine scored against
   its reference fixtures (Seam 2).
 """
 
-from meta_project.benchmark._back_test import BackTestResult, NotExtracted, run_back_test
+from meta_project.benchmark._back_test import BackTestResult, run_back_test
 from meta_project.benchmark._back_test_set import (
     BackTestSet,
     BenchmarkError,
     SeedStudy,
     load_back_test_set,
 )
+from meta_project.benchmark._blind_extraction import NotExtracted
 from meta_project.benchmark._catalogue import DUMMY_STUDIES
 from meta_project.benchmark._checkpoint import Checkpoint
 from meta_project.benchmark._cli import main
@@ -58,6 +62,18 @@ from meta_project.benchmark._extraction_agreement import (
     agrees,
     score_extraction,
 )
+from meta_project.benchmark._extraction_references import (
+    load_reference_extraction,
+    seed_reference,
+)
+from meta_project.benchmark._extraction_tuning import (
+    ExtractionReference,
+    ExtractionTuningResult,
+    ReferenceScore,
+    TuningStudy,
+    Unavailable,
+    run_extraction_tuning,
+)
 from meta_project.benchmark._record_snapshot import (
     LoadedSnapshot,
     RecordSnapshot,
@@ -65,6 +81,7 @@ from meta_project.benchmark._record_snapshot import (
     read_record_snapshot,
     snapshot_living_meta_analysis,
 )
+from meta_project.benchmark._recorded_replies import RecordedReplies
 from meta_project.benchmark._reference_set import (
     Batch,
     ReferenceRecord,
@@ -107,6 +124,11 @@ from meta_project.benchmark._scoring import (
     StageRates,
     score_screening,
 )
+from meta_project.benchmark._screening_tuning import (
+    KindScore,
+    ScreeningTuningResult,
+    run_screening_tuning,
+)
 from meta_project.benchmark._statistics import (
     GemtcSuite,
     NetmetaSuite,
@@ -116,8 +138,11 @@ from meta_project.benchmark._statistics import (
     SuiteResult,
     run_statistics,
 )
-from meta_project.benchmark._tuning_report import TuningReports
-from meta_project.benchmark._tuning_run import KindScore, TuningResult, run_screening_tuning
+from meta_project.benchmark._tuning_report import (
+    refuse_second_screening_held_out,
+    write_extraction_tuning_report,
+    write_screening_tuning_report,
+)
 
 __all__ = [
     "BENCHMARK_FILE",
@@ -146,6 +171,8 @@ __all__ = [
     "Expectation",
     "ExtractionAgreementScore",
     "ExtractionPair",
+    "ExtractionReference",
+    "ExtractionTuningResult",
     "FlaggedConclusionFlip",
     "GemtcSuite",
     "HeldForHuman",
@@ -163,7 +190,9 @@ __all__ = [
     "Rate",
     "RecordSnapshot",
     "RecordVerdict",
+    "RecordedReplies",
     "ReferenceRecord",
+    "ReferenceScore",
     "ReferenceSet",
     "ReferenceStandard",
     "ReferenceStudy",
@@ -174,6 +203,7 @@ __all__ = [
     "RuleCoverage",
     "ScreenedAs",
     "ScreeningScore",
+    "ScreeningTuningResult",
     "SeedStudy",
     "SignOff",
     "SnapshotRecord",
@@ -181,25 +211,31 @@ __all__ = [
     "StataRemlSuite",
     "StatisticsSuite",
     "SuiteResult",
-    "TuningReports",
-    "TuningResult",
+    "TuningStudy",
+    "Unavailable",
     "agrees",
     "build_benchmark_site_data",
     "extraction_agreement_json",
     "load_back_test_set",
+    "load_reference_extraction",
     "main",
     "read_record_snapshot",
     "read_reference_set",
+    "refuse_second_screening_held_out",
     "rule_coverage",
     "run_back_test",
     "run_benchmark",
     "run_dummy_studies",
+    "run_extraction_tuning",
     "run_screening_tuning",
     "run_statistics",
     "score_extraction",
     "score_rob_agreement",
     "score_screening",
+    "seed_reference",
     "snapshot_living_meta_analysis",
     "write_back_test_report",
     "write_benchmark_run_report",
+    "write_extraction_tuning_report",
+    "write_screening_tuning_report",
 ]

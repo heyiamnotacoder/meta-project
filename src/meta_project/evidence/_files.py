@@ -835,6 +835,13 @@ def _parse_provenance(data: dict[str, Any]) -> ExtractionProvenance:
     )
 
 
+def read_study(path: Path, definition: LivingMetaAnalysisDefinition) -> IncludedStudy:
+    """One study file in the evidence store's format, checked against `definition`, read
+    from anywhere: the Benchmark keeps reference studies outside the store (#98)."""
+    with _malformed_as_evidence_error(path):
+        return _parse_study(_read_yaml(path), definition, path)
+
+
 def write_study(root: Path, living_meta_analysis_id: str, study: IncludedStudy) -> Path:
     """Write one study file, replacing any file of the same study. The result is read back
     and checked against the definition, so a malformed study is never left behind."""

@@ -1,5 +1,5 @@
 """Score a Screening Ledger against a reference standard: a back-test's Seed (ADR-0008) or
-a Tuning Run's Reference Set (ADR-0025).
+a Tuning Run's Reference Set (ADR-0027).
 
 Sensitivity is counted per included study, because one study often has several reports and
 needs only one of them kept. Specificity is counted per record that belongs to no included

@@ -1,6 +1,7 @@
 """The screening Tuning Run (#94): any screening Prompt Set run on chosen Batches of a frozen
 Record Snapshot and scored against the Reference Set, with no search and nothing written to
-the evidence store (ADR-0025).
+the evidence store (ADR-0027). Every model reply is kept (`RecordedReplies`, ADR-0025), so a
+stopped run carries on without asking anything twice.
 
 The snapshot, Reference Set and Batches are small fixture files; the source that fetches the
 abstracts again and the LLM are scripted fakes.
@@ -20,10 +21,13 @@ from meta_project import screening
 from meta_project.benchmark import (
     BenchmarkError,
     Rate,
-    TuningReports,
+    RecordedReplies,
+    build_benchmark_site_data,
     read_record_snapshot,
     read_reference_set,
+    refuse_second_screening_held_out,
     run_screening_tuning,
+    write_screening_tuning_report,
 )
 from meta_project.llm import LlmReply, LlmRequest, UsageLimitReached
 from meta_project.search import Record
@@ -184,7 +188,7 @@ def _run(
     prompt_set: screening.PromptSet = CANDIDATE,
     llm: ScriptedLlm | None = None,
     fetchers: dict[str, FakeSource] | None = None,
-    run_folder: str = "run",
+    replies: str = "replies.jsonl",
     at_a_time: int = 1,
 ) -> Any:
     folder = tmp_path / "reference" / LMA
@@ -197,9 +201,7 @@ def _run(
         prompt_set,
         batches,
         fetchers=fetchers if fetchers is not None else _fetchers(),
-        llm=llm or ScriptedLlm(),
-        run_folder=tmp_path / "runs" / run_folder,
-        reports=TuningReports(tmp_path / "results" / "tuning"),
+        llm=RecordedReplies(tmp_path / "runs" / replies, llm or ScriptedLlm()),
         ran_on=RAN_ON,
         at_a_time=at_a_time,
     )
@@ -274,43 +276,26 @@ def test_every_disagreement_shows_the_pipelines_reason_beside_the_references(
 
 
 def test_records_not_seen_as_the_reviewers_saw_them_are_listed(tmp_path: Path) -> None:
-    with pytest.raises(UsageLimitReached):
-        _run(tmp_path, llm=ScriptedLlm(stop_at="pubmed:5"), fetchers=_fetchers("1", gone="7"))
-    result = _run(tmp_path, fetchers=_fetchers(gone="6"))
+    result = _run(tmp_path, fetchers=_fetchers(changed="1", gone="7"))
 
-    # pubmed:7 was gone when the stopped run fetched it, but was screened after the
-    # resume, on its abstract; pubmed:6 was screened on its title alone.
     assert result.abstracts_changed == ("pubmed:1",)
-    assert result.abstracts_unavailable == ("pubmed:6",)
+    assert result.abstracts_unavailable == ("pubmed:7",)
 
 
-def test_a_run_stopped_part_way_resumes_without_screening_any_record_twice(
-    tmp_path: Path,
-) -> None:
-    uninterrupted = _run(tmp_path, run_folder="uninterrupted")
+def test_a_run_stopped_part_way_resumes_without_asking_anything_twice(tmp_path: Path) -> None:
+    uninterrupted = _run(tmp_path, replies="uninterrupted.jsonl")
 
     stopped = ScriptedLlm(stop_at="pubmed:5")
     with pytest.raises(UsageLimitReached):
         _run(tmp_path, llm=stopped, at_a_time=2)
-    fetchers = _fetchers()
     resumed = ScriptedLlm()
-    result = _run(tmp_path, llm=resumed, fetchers=fetchers, at_a_time=2)
+    result = _run(tmp_path, llm=resumed, at_a_time=2)
 
-    # Each record that came back before the stop was saved as it returned.
+    # Each record answered before the stop was kept as it returned and is not asked again.
     assert "pubmed:5" in resumed.triaged
     assert set(stopped.triaged).isdisjoint(resumed.triaged)
     assert len(stopped.triaged) + len(resumed.triaged) == 8
-    # Only the records left are fetched again.
-    left = sorted(k.removeprefix("pubmed:") for k in resumed.triaged if k.startswith("pubmed:"))
-    assert sorted(fetchers["pubmed"].fetched) == left
     assert result.score == uninterrupted.score
-
-
-def test_a_run_folder_of_another_run_is_refused(tmp_path: Path) -> None:
-    _run(tmp_path, batches=(1,))
-
-    with pytest.raises(BenchmarkError, match="another tuning run"):
-        _run(tmp_path, batches=(1,), prompt_set=screening.LIVE_PROMPT_SET)
 
 
 def test_scoring_a_held_out_batch_with_an_unlocked_prompt_set_is_refused(
@@ -324,20 +309,23 @@ def test_scoring_a_held_out_batch_with_an_unlocked_prompt_set_is_refused(
 
 
 def test_held_out_batches_are_scored_once_together_and_alone(tmp_path: Path) -> None:
-    live = screening.LIVE_PROMPT_SET
+    live, results = screening.LIVE_PROMPT_SET, tmp_path / "results"
     with pytest.raises(BenchmarkError, match="apart"):
         _run(tmp_path, batches=(2, 3, 4), prompt_set=live)
     with pytest.raises(BenchmarkError, match=r"every Held-out Batch together"):
         _run(tmp_path, batches=(3,), prompt_set=live)
 
     held_out = _run(tmp_path, batches=(3, 4), prompt_set=live)
-    written = TuningReports(tmp_path / "results" / "tuning").write(held_out)
+    written = write_screening_tuning_report(held_out, results, code_version="abc1234")
 
+    assert written.name == "screening--test-lma--screening-2--held-out.json"
     report = json.loads(written.read_text(encoding="utf-8"))
     assert (report["heldOut"], report["batches"]) == (True, [3, 4])
     assert report["promptSet"]["locked"] is True
     with pytest.raises(BenchmarkError, match="already"):
-        _run(tmp_path, batches=(3, 4), prompt_set=live, run_folder="again")
+        refuse_second_screening_held_out(results, LMA)
+    with pytest.raises(BenchmarkError, match="already"):
+        write_screening_tuning_report(held_out, results, code_version="abc1234")
 
 
 def test_an_unknown_batch_is_refused(tmp_path: Path) -> None:
@@ -348,17 +336,14 @@ def test_an_unknown_batch_is_refused(tmp_path: Path) -> None:
 def test_reports_are_one_per_prompt_set_and_batches_and_stay_off_the_site(
     tmp_path: Path,
 ) -> None:
-    from meta_project.benchmark import build_benchmark_site_data
-
     _write_fixture(tmp_path, signed_off={"by": "Dhruvik", "date": "2026-12-08"})
     results = tmp_path / "results"
-    reports = TuningReports(results / "tuning")
-    first = reports.write(_run(tmp_path, batches=(1,), run_folder="one"))
-    second = reports.write(_run(tmp_path, batches=(1, 2), run_folder="two"))
+    first = write_screening_tuning_report(_run(tmp_path, batches=(1,)), results, None)
+    second = write_screening_tuning_report(_run(tmp_path, batches=(1, 2)), results, None)
 
     assert first.parent == second.parent == results / "tuning"
-    assert first.name == "tuning--test-lma--screening-candidate--batches-1.json"
-    assert second.name == "tuning--test-lma--screening-candidate--batches-1-2.json"
+    assert first.name == "screening--test-lma--screening-candidate--batches-1.json"
+    assert second.name == "screening--test-lma--screening-candidate--batches-1-2.json"
     report = json.loads(second.read_text(encoding="utf-8"))  # checked against the schema
     assert report["referenceSignedOff"] == {"by": "Dhruvik", "date": "2026-12-08"}
     assert report["screening"]["sensitivity"]["overall"] == {"agreed": 2, "total": 3}

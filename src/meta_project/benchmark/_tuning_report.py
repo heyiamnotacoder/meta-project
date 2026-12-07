@@ -1,30 +1,121 @@
-"""Tuning Run reports (#94): one file per Living Meta-analysis, Prompt Set and set of
-Batches in `benchmark/results/tuning/`, checked against the Benchmark schema's `TuningRun`.
-
-The site's `benchmark.json` never collects them: tuning results stay off the public site
-until the protocol is registered (ADR-0021).
-"""
+"""Tuning Run reports (ADR-0025, ADR-0027): one file per Living Meta-analysis, stage, Prompt
+Set and set of inputs in `benchmark/results/tuning/`, checked against the shared schema. They
+stay off the site until registration (ADR-0021): `build_benchmark_site_data` reads only the
+results folder itself, never this one. Each stage's held-out report is written once."""
 
 import json
-import re
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Literal, TypedDict
 
 from meta_project.benchmark._back_test_set import BenchmarkError
+from meta_project.benchmark._extraction_tuning import (
+    ExtractionTuningResult,
+    ReferenceKind,
+    Split,
+)
 from meta_project.benchmark._report import (
+    ExtractionAgreementJson,
+    LivingMetaAnalysisRefJson,
     RecordVerdictJson,
+    RobAgreementJson,
     ScreeningScoreJson,
     StageRatesJson,
+    extraction_agreement_json,
     record_verdicts_json,
+    rob_agreement_json,
     stage_rates_json,
     validate_against_schema,
 )
 from meta_project.benchmark._scoring import Disagreement, DisagreementKind, Stage
-from meta_project.benchmark._tuning_run import KindScore, TuningResult
+from meta_project.benchmark._screening_tuning import KindScore, ScreeningTuningResult
 from meta_project.search import RecordKind
 
-_PREFIX = "tuning--"
+TUNING_DIR = "tuning"
+
+
+class PromptSetJson(TypedDict):
+    id: str
+    model: str
+    locked: bool
+
+
+class ReferenceScoreJson(TypedDict):
+    kind: ReferenceKind
+    source: str
+    extraction: ExtractionAgreementJson
+    rob: RobAgreementJson
+
+
+class ExtractionTuningRunJson(TypedDict):
+    livingMetaAnalysis: LivingMetaAnalysisRefJson
+    promptSet: PromptSetJson
+    studies: Split
+    ranOn: str
+    codeVersion: str | None
+    references: list[ReferenceScoreJson]
+
+
+def extraction_tuning_report_path(
+    results_dir: Path, living_meta_analysis_id: str, prompt_set_id: str, studies: Split
+) -> Path:
+    name = f"extraction--{living_meta_analysis_id}--{prompt_set_id}--{studies}.json"
+    return results_dir / TUNING_DIR / name
+
+
+def refuse_second_held_out(results_dir: Path, living_meta_analysis_id: str) -> None:
+    """A Living Meta-analysis's held-out studies are scored once, so the held-out score is
+    never tuned on (#89): refused while a held-out report is in `results_dir`."""
+    _refuse_second(results_dir, "extraction", living_meta_analysis_id, "studies")
+
+
+def refuse_second_screening_held_out(results_dir: Path, living_meta_analysis_id: str) -> None:
+    """The same for its Held-out Batches."""
+    _refuse_second(results_dir, "screening", living_meta_analysis_id, "Batches")
+
+
+def _refuse_second(results_dir: Path, stage: str, lma: str, what: str) -> None:
+    if earlier := sorted((results_dir / TUNING_DIR).glob(f"{stage}--{lma}--*--held-out.json")):
+        raise BenchmarkError(
+            f"{lma}'s held-out {what} were already scored ({earlier[0]}): they are scored once"
+        )
+
+
+def write_extraction_tuning_report(
+    result: ExtractionTuningResult, results_dir: Path, code_version: str | None
+) -> Path:
+    """Write the report, replacing an earlier tuning report of the same Prompt Set (git keeps
+    the old one). A held-out report is written once: a second is refused."""
+    definition = result.definition
+    path = extraction_tuning_report_path(
+        results_dir, definition.id, result.version.prompt_set, result.studies
+    )
+    if result.studies == "held-out":
+        refuse_second_held_out(results_dir, definition.id)
+    report: ExtractionTuningRunJson = {
+        "livingMetaAnalysis": {"id": definition.id, "title": definition.title},
+        "promptSet": {
+            "id": result.version.prompt_set,
+            "model": result.version.model,
+            "locked": result.locked,
+        },
+        "studies": result.studies,
+        "ranOn": result.ran_on.isoformat(),
+        "codeVersion": code_version,
+        "references": [
+            {
+                "kind": score.kind,
+                "source": score.source,
+                "extraction": extraction_agreement_json(score.extraction, score.not_extracted),
+                "rob": rob_agreement_json(score.rob),
+            }
+            for score in result.scores
+        ],
+    }
+    validate_against_schema(report, "ExtractionTuningRun")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return path
 
 
 class ScreeningPromptSetJson(TypedDict):
@@ -54,7 +145,7 @@ class RecordKindScoreJson(TypedDict):
     specificity: StageRatesJson
 
 
-class TuningDisagreementJson(TypedDict):
+class ScreeningDisagreementJson(TypedDict):
     kind: DisagreementKind
     study: str | None
     stage: Stage
@@ -63,7 +154,7 @@ class TuningDisagreementJson(TypedDict):
     records: list[RecordVerdictJson]
 
 
-class TuningRunJson(TypedDict):
+class ScreeningTuningRunJson(TypedDict):
     livingMetaAnalysis: str
     promptSet: ScreeningPromptSetJson
     batches: list[int]
@@ -78,46 +169,44 @@ class TuningRunJson(TypedDict):
     byRecordKind: list[RecordKindScoreJson]
     abstractsChanged: list[str]
     abstractsUnavailable: list[str]
-    disagreements: list[TuningDisagreementJson]
+    disagreements: list[ScreeningDisagreementJson]
 
 
-class TuningReports:
-    """The folder of Tuning Run reports, and the one place that knows whether a Living
-    Meta-analysis's Held-out Batches have been scored."""
-
-    def __init__(self, folder: Path) -> None:
-        self.folder = folder
-
-    def write(self, result: TuningResult) -> Path:
-        """Write the report, replacing an earlier run of the same Prompt Set on the same
-        Batches (git keeps the old one). The held-out report is never replaced."""
-        report = tuning_run_json(result)
-        validate_against_schema(report, "TuningRun")
-        name = run_name(result.living_meta_analysis_id, result.prompt_set.id, result.batches)
-        path = self.folder / f"{name}.json"
-        earlier = self.held_out_report(result.living_meta_analysis_id)
-        if result.held_out and earlier is not None:
-            raise BenchmarkError(f"{earlier} already holds the held-out run; it is made once")
-        self.folder.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        return path
-
-    def held_out_report(self, living_meta_analysis_id: str) -> Path | None:
-        for path in sorted(self.folder.glob(f"{_PREFIX}{living_meta_analysis_id}--*.json")):
-            if json.loads(path.read_text(encoding="utf-8")).get("heldOut") is True:
-                return path
-        return None
+def screening_tuning_report_path(
+    results_dir: Path,
+    living_meta_analysis_id: str,
+    prompt_set_id: str,
+    batches: Iterable[int],
+    held_out: bool,
+) -> Path:
+    """`screening--<lma>--<prompt set>--batches-1-2.json`, or `...--held-out.json` for the
+    one run of every Held-out Batch."""
+    which = "held-out" if held_out else "batches-" + "-".join(str(n) for n in sorted(batches))
+    name = f"screening--{living_meta_analysis_id}--{prompt_set_id}--{which}.json"
+    return results_dir / TUNING_DIR / name
 
 
-def run_name(living_meta_analysis_id: str, prompt_set_id: str, batches: Iterable[int]) -> str:
-    """`tuning--<living meta-analysis>--<prompt set>--batches-<n>-<n>`: what names a Tuning
-    Run's report and, by default, its run folder."""
-    numbers = "-".join(str(n) for n in sorted(set(batches)))
-    prompt_set = re.sub(r"[^a-z0-9]+", "-", prompt_set_id.lower()).strip("-")
-    return f"{_PREFIX}{living_meta_analysis_id}--{prompt_set}--batches-{numbers}"
+def write_screening_tuning_report(
+    result: ScreeningTuningResult, results_dir: Path, code_version: str | None
+) -> Path:
+    """Write the report, replacing an earlier run of the same Prompt Set on the same Batches
+    (git keeps the old one). The held-out report is written once: a second is refused."""
+    lma = result.living_meta_analysis_id
+    if result.held_out:
+        refuse_second_screening_held_out(results_dir, lma)
+    report = screening_tuning_run_json(result, code_version)
+    validate_against_schema(report, "ScreeningTuningRun")
+    path = screening_tuning_report_path(
+        results_dir, lma, result.prompt_set.id, result.batches, result.held_out
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return path
 
 
-def tuning_run_json(result: TuningResult) -> TuningRunJson:
+def screening_tuning_run_json(
+    result: ScreeningTuningResult, code_version: str | None
+) -> ScreeningTuningRunJson:
     prompt_set, score = result.prompt_set, result.score
     version = prompt_set.version
     signed_off = result.reference_signed_off
@@ -134,7 +223,7 @@ def tuning_run_json(result: TuningResult) -> TuningRunJson:
         "batches": list(result.batches),
         "heldOut": result.held_out,
         "ranOn": result.ran_on.isoformat(),
-        "codeVersion": result.code_version,
+        "codeVersion": code_version,
         "snapshot": {
             "searchedFrom": result.snapshot_window.start.isoformat(),
             "through": result.snapshot_window.end.isoformat(),
@@ -165,7 +254,7 @@ def _kind(score: KindScore) -> RecordKindScoreJson:
     }
 
 
-def _disagreement(d: Disagreement) -> TuningDisagreementJson:
+def _disagreement(d: Disagreement) -> ScreeningDisagreementJson:
     return {
         "kind": d.kind,
         "study": d.study,

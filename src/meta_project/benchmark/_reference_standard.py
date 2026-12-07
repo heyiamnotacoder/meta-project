@@ -1,5 +1,5 @@
 """What screening is scored against: a reference standard's studies, each with a decision
-and every identifier its records are known by (ADR-0008, ADR-0025).
+and every identifier its records are known by (ADR-0008, ADR-0027).
 
 A back-test's Seed (`BackTestSet`) and a Tuning Run's Reference Set (`ReferenceSet`) are
 both reference standards, so one scoring serves both.

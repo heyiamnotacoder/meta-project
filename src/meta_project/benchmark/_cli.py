@@ -9,15 +9,22 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 
-from meta_project import screening
+from meta_project import extraction, screening
 from meta_project.benchmark._back_test import run_back_test
 from meta_project.benchmark._back_test_set import BenchmarkError, load_back_test_set
 from meta_project.benchmark._checkpoint import Checkpoint
+from meta_project.benchmark._extraction_references import extraction_references
+from meta_project.benchmark._extraction_tuning import (
+    SPLITS,
+    refuse_unlocked_held_out,
+    run_extraction_tuning,
+)
 from meta_project.benchmark._paths import REPO_ROOT
 from meta_project.benchmark._record_snapshot import (
     read_record_snapshot,
     snapshot_living_meta_analysis,
 )
+from meta_project.benchmark._recorded_replies import RecordedReplies
 from meta_project.benchmark._reference_set import read_reference_set
 from meta_project.benchmark._report import (
     build_benchmark_site_data,
@@ -25,20 +32,31 @@ from meta_project.benchmark._report import (
     write_benchmark_run_report,
 )
 from meta_project.benchmark._run import run_benchmark
-from meta_project.benchmark._tuning_report import TuningReports, run_name
-from meta_project.benchmark._tuning_run import run_screening_tuning
+from meta_project.benchmark._screening_tuning import run_screening_tuning
+from meta_project.benchmark._tuning_report import (
+    refuse_second_held_out,
+    refuse_second_screening_held_out,
+    write_extraction_tuning_report,
+    write_screening_tuning_report,
+)
 from meta_project.evidence import EvidenceStore
 from meta_project.llm import SpendCappedClient, SpendLog, client_for_backend
-from meta_project.retrieval import ClinicalTrialsGovResults, PubMedAbstracts, Retriever
+from meta_project.retrieval import (
+    ClinicalTrialsGovResults,
+    PubMedAbstracts,
+    Retriever,
+    best_open_source,
+)
 from meta_project.search import ClinicalTrialsGovSource, EuropePmcSource, PubMedSource
 
 REFERENCE = Path("benchmark/reference")
-"""Where each Living Meta-analysis's Record Snapshot (#91) and Reference Set (#92) are
-committed, one folder each."""
+"""Where each Living Meta-analysis's Record Snapshot (#91), Reference Set (#92) and reference
+extraction (#98) are committed, one folder each."""
+BACK_TESTS = Path("benchmark/back-tests")
 CHECKPOINTS = Path("benchmark/checkpoints")
-"""Where each back-test and Tuning Run keeps what it has screened. It is kept after the
-report is written: running the same run again re-scores it without screening anything
-again (except a held-out run, which is made once)."""
+"""Where each back-test keeps what it has screened and each Tuning Run keeps its model
+replies (not committed). Running the same run again re-scores it without asking the model
+anything it has already answered."""
 DEFAULT_BENCHMARK_CAP_USD = Decimal("200")
 """The Benchmark's own monthly Spending Cap, at API prices (#89, open question 4): tuning
 would use up the daily run's $50 and stop it, so Benchmark runs count against their own
@@ -94,17 +112,40 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     check.add_argument("snapshot", type=Path, help="The snapshot's folder.")
     tune = commands.add_parser(
-        "tune", help="Score a Prompt Set on Batches of a Reference Set (a Tuning Run)."
+        "tune",
+        help="Score a Prompt Set on fixed records or studies (a Tuning Run, ADR-0025), with "
+        "the real models; run by hand from a Claude Code session with LLM_BACKEND=claude-code.",
     )
     stages = tune.add_subparsers(dest="stage", required=True)
+    tune_extraction = stages.add_parser(
+        "extraction",
+        help="Extract each reference study with an extraction Prompt Set and score it against "
+        "the reference extraction and the Seeds' own data.",
+    )
+    tune_extraction.add_argument("living_meta_analysis")
+    tune_extraction.add_argument(
+        "--prompt-set", required=True, help="Its id, such as extraction-9."
+    )
+    tune_extraction.add_argument(
+        "--studies",
+        choices=SPLITS,
+        default="tuning",
+        help="held-out: scored once, and only with a locked Prompt Set.",
+    )
+    tune_extraction.add_argument(
+        "--replies",
+        type=Path,
+        help="File that keeps every model reply, so a stopped run carries on without asking "
+        "again (default: benchmark/checkpoints/tuning/<lma>/extraction--<prompt set>.jsonl, "
+        "not committed).",
+    )
     tune_screening = stages.add_parser(
         "screening",
         help="Screen the Record Snapshot's records of the chosen Batches with a screening "
-        "Prompt Set and score them against the Reference Set. No search; writes nothing to "
-        "the evidence. Run with LLM_BACKEND=claude-code on the Maintainer's subscription.",
+        "Prompt Set and score them against the Reference Set.",
     )
     tune_screening.add_argument("living_meta_analysis")
-    tune_screening.add_argument("--prompt-set", required=True, help="A screening Prompt Set id.")
+    tune_screening.add_argument("--prompt-set", required=True, help="Its id, such as screening-2.")
     tune_screening.add_argument(
         "--batches",
         type=_numbers,
@@ -116,17 +157,11 @@ def main(argv: Sequence[str] | None = None) -> None:
         "--at-a-time", type=int, default=4, help="Records screened at once (default 4)."
     )
     tune_screening.add_argument(
-        "--reference",
+        "--replies",
         type=Path,
-        default=REFERENCE,
-        help="Folder of Record Snapshots and Reference Sets, one subfolder per Living "
-        "Meta-analysis.",
-    )
-    tune_screening.add_argument(
-        "--run-folder",
-        type=Path,
-        help="Folder that keeps the records screened, so a stopped run carries on where it "
-        "stopped (default: a folder named for the run in benchmark/checkpoints/tuning/).",
+        help="File that keeps every model reply, so a stopped run carries on without asking "
+        "again (default: benchmark/checkpoints/tuning/<lma>/screening--<prompt set>.jsonl, "
+        "not committed).",
     )
     commands.add_parser(
         "run",
@@ -166,7 +201,7 @@ def main(argv: Sequence[str] | None = None) -> None:
             print(f"gone\t{key}")
         return
     if args.command == "tune":
-        print(_tune_screening(args))
+        print(_tune_screening(args) if args.stage == "screening" else _tune_extraction(args))
         return
     if args.command == "run":
         run = run_benchmark(_capped_llm(args.spend_log), datetime.now(UTC).date(), _code_version())
@@ -178,7 +213,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         load_back_test_set(args.back_test_set),
         sources={"pubmed": pubmed},
         llm=_capped_llm(args.spend_log),
-        # The daily run's providers, in its order (pipeline/_cli.py).
+        # Registry results and abstracts only; the Tuning Run reads full text too (ADR-0025).
         retriever=Retriever([ClinicalTrialsGovResults(), PubMedAbstracts(pubmed)]),
         ran_on=datetime.now(UTC).date(),
         checkpoint=Checkpoint(args.checkpoint or CHECKPOINTS / args.back_test_set.stem),
@@ -186,29 +221,53 @@ def main(argv: Sequence[str] | None = None) -> None:
     print(write_back_test_report(result, args.results))
 
 
+def _tune_extraction(args: argparse.Namespace) -> Path:
+    """Every refusal comes before anything is fetched or asked."""
+    lma, studies = args.living_meta_analysis, args.studies
+    prompt_set = extraction.PROMPT_SETS.get(args.prompt_set)
+    refuse_unlocked_held_out(prompt_set, studies)
+    if studies == "held-out":
+        refuse_second_held_out(args.results, lma)
+    state = EvidenceStore(args.evidence).load(lma)
+    pubmed = PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None)
+    references = extraction_references(state, studies, REFERENCE, BACK_TESTS, pubmed)
+    replies = args.replies or CHECKPOINTS / "tuning" / lma / f"extraction--{prompt_set.id}.jsonl"
+    result = run_extraction_tuning(
+        state.definition,
+        references,
+        prompt_set,
+        RecordedReplies(replies, _capped_llm(args.spend_log)),
+        best_open_source(pubmed),
+        datetime.now(UTC).date(),
+        studies=studies,
+    )
+    return write_extraction_tuning_report(result, args.results, _code_version())
+
+
 def _tune_screening(args: argparse.Namespace) -> Path:
+    """Every refusal comes before anything is fetched or asked."""
     lma = args.living_meta_analysis
+    prompt_set = screening.PROMPT_SETS.get(args.prompt_set)
+    folder = REFERENCE / lma
+    reference = read_reference_set(folder)
+    if any(reference.batch(n).held_out for n in args.batches):
+        refuse_second_screening_held_out(args.results, lma)
     definition = EvidenceStore(args.evidence).load(lma).definition
     if definition.eligibility_rule is None:
         raise BenchmarkError(f"{lma} has no eligibility rule to screen with")
-    folder = args.reference / lma
-    reports = TuningReports(args.results / "tuning")
+    replies = args.replies or CHECKPOINTS / "tuning" / lma / f"screening--{prompt_set.id}.jsonl"
     result = run_screening_tuning(
         read_record_snapshot(folder),
-        read_reference_set(folder),
+        reference,
         definition.eligibility_rule,
-        screening.PROMPT_SETS.get(args.prompt_set),
+        prompt_set,
         args.batches,
         fetchers=_search_sources(),
-        llm=_capped_llm(args.spend_log),
-        run_folder=args.run_folder
-        or CHECKPOINTS / "tuning" / run_name(lma, args.prompt_set, args.batches),
-        reports=reports,
+        llm=RecordedReplies(replies, _capped_llm(args.spend_log)),
         ran_on=datetime.now(UTC).date(),
         at_a_time=args.at_a_time,
-        code_version=_code_version(),
     )
-    return reports.write(result)
+    return write_screening_tuning_report(result, args.results, _code_version())
 
 
 def _numbers(text: str) -> list[int]:

@@ -33,18 +33,28 @@ It writes `reference/<living-meta-analysis>/snapshot.json` (window, queries, dat
 uv run meta-project-benchmark check-snapshot benchmark/reference/<living-meta-analysis>
 ```
 
+## Extraction Tuning Runs (#99)
+
+A Tuning Run scores one extraction Prompt Set on fixed studies (ADR-0025): each study is extracted from its best open source text, as the daily run would, and scored against the reference extraction (#98, `reference/<living-meta-analysis>/extraction.json` and `studies/`) and against the Seeds' own data for the Seed studies of every back-test set. Run it by hand from a Claude Code session:
+
+```sh
+LLM_BACKEND=claude-code uv run meta-project-benchmark tune extraction <living-meta-analysis> --prompt-set <id>
+```
+
+Every model reply is kept in `checkpoints/tuning/<living-meta-analysis>/extraction--<prompt set>.jsonl` (not committed), so a run stopped by the usage limit carries on where it stopped when run again. `--studies held-out` scores the held-out studies: only with a locked Prompt Set, and once. Reports go to `results/tuning/` and stay off the site until registration.
+
 ## Screening Tuning Runs (#94)
 
-A Tuning Run screens the records of chosen Batches of a Record Snapshot with any screening Prompt Set, and scores the result against the Reference Set with the back-test's scoring (ADR-0025). It runs no search and writes nothing to the evidence store. Run it by hand on the Maintainer's subscription:
+A Tuning Run screens the records of chosen Batches of a Record Snapshot with any screening Prompt Set, and scores the result against the Reference Set with the back-test's scoring (ADR-0027). It runs no search and writes nothing to the evidence store. Run it by hand on the Maintainer's subscription:
 
 ```sh
 LLM_BACKEND=claude-code uv run meta-project-benchmark tune screening <living-meta-analysis> --prompt-set <id> --batches 1,2,3
 ```
 
-- It reads `reference/<living-meta-analysis>/`: the snapshot (`snapshot.json`, `records.jsonl`), the Reference Set (`reference-set.json`, and `reference-set.jsonl` with each record's `key`, `decision`, `reason` and `study`) and the Batches (`batches.json`).
-- Each record's result is saved as it returns in `checkpoints/tuning/<living-meta-analysis>--<prompt set>--batches-<n>/` (not committed). Run the same command again after the usage limit or the Spending Cap stops it, and it carries on with the records left. `--at-a-time` sets how many records are screened at once (4 by default).
-- It writes `results/tuning/tuning--<living-meta-analysis>--<prompt set>--batches-<n>.json`: sensitivity per included study and specificity per other record, at triage, eligibility and overall; the records held for a human; Registry Results apart from articles; records whose abstract changed or is gone; and every disagreement, with the pipeline's reason beside the reference's. These reports stay off the site until registration (ADR-0021).
-- Held-out Batches are scored all together and alone, only with a locked Prompt Set, and once per Living Meta-analysis. That report says `"heldOut": true` and is never replaced.
+- It reads `reference/<living-meta-analysis>/`: the snapshot (`snapshot.json`, `records.jsonl`), the Reference Set and its Batches (#92, ADR-0026).
+- Every model reply is kept in `checkpoints/tuning/<living-meta-analysis>/screening--<prompt set>.jsonl` (not committed). Run the same command again after the usage limit or the Spending Cap stops it: replies already kept are reused, so no record is sent to the model twice. `--at-a-time` sets how many records are screened at once (4 by default).
+- It writes `results/tuning/screening--<living-meta-analysis>--<prompt set>--batches-<n>-<m>.json`: sensitivity per included study and specificity per other record, at triage, eligibility and overall; the records held for a human; Registry Results apart from articles; records whose abstract changed or is gone; and every disagreement, with the pipeline's reason beside the reference's. These reports stay off the site until registration (ADR-0021).
+- The Held-out Batches are scored by naming them all in `--batches`, and nothing else with them, only with a locked Prompt Set, and once per Living Meta-analysis: it writes `screening--<living-meta-analysis>--<prompt set>--held-out.json`, which says `"heldOut": true` and is never replaced.
 
 Commit the report and the `llm-spend/benchmark/` lines the run wrote.
 

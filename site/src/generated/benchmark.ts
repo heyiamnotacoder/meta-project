@@ -363,12 +363,50 @@ export interface StatisticsCheck {
   passed: boolean;
 }
 /**
- * One screening Tuning Run (#94, ADR-0025): a screening Prompt Set run on chosen Batches of a Living Meta-analysis's Record Snapshot and scored against its Reference Set. Kept in benchmark/results/tuning/, off the site until registration (ADR-0021), so `BenchmarkResults` never holds one.
+ * One extraction Tuning Run (#99, ADR-0025): an extraction Prompt Set run on fixed studies and scored against each reference: the reference extraction (#98) and the Seeds' own data. Kept in benchmark/results/tuning/, never on the site before PROSPERO registration (ADR-0021).
  *
  * This interface was referenced by `BenchmarkResults`'s JSON-Schema
- * via the `definition` "TuningRun".
+ * via the `definition` "ExtractionTuningRun".
  */
-export interface TuningRun {
+export interface ExtractionTuningRun {
+  livingMetaAnalysis: {
+    id: string;
+    title: string;
+  };
+  promptSet: {
+    id: string;
+    model: string;
+    /**
+     * Whether the Prompt Set was a released one, exactly as locked (ADR-0023).
+     */
+    locked: boolean;
+  };
+  /**
+   * Which studies: the tuning ones (reference extraction and Seed studies) or the held-out ones (scored once, with a locked Prompt Set).
+   */
+  studies: "tuning" | "held-out";
+  ranOn: string;
+  /**
+   * The git commit the run used, when known.
+   */
+  codeVersion: string | null;
+  references: {
+    kind: "reference_extraction" | "seed";
+    /**
+     * The reference: the reference extraction's folder, or a Seed's citation.
+     */
+    source: string;
+    extraction: ExtractionAgreement;
+    rob: RobAgreement;
+  }[];
+}
+/**
+ * One screening Tuning Run (#94, ADR-0027): a screening Prompt Set run on chosen Batches of a Living Meta-analysis's Record Snapshot and scored against its Reference Set. Kept in benchmark/results/tuning/, off the site until registration (ADR-0021), so `BenchmarkResults` never holds one.
+ *
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "ScreeningTuningRun".
+ */
+export interface ScreeningTuningRun {
   livingMetaAnalysis: string;
   promptSet: ScreeningPromptSet;
   /**
@@ -378,7 +416,7 @@ export interface TuningRun {
    */
   batches: [number, ...number[]];
   /**
-   * Whether these are Held-out Batches. A Living Meta-analysis has one held-out run, with a locked Prompt Set; its score is the one reported in the paper and PROSPERO.
+   * Whether this is the run of every Held-out Batch. A Living Meta-analysis has one, with a locked Prompt Set; its score is the one reported in the paper and PROSPERO.
    */
   heldOut: boolean;
   ranOn: string;
@@ -422,7 +460,7 @@ export interface TuningRun {
    * Records their source no longer had, so they were screened on the title alone.
    */
   abstractsUnavailable: string[];
-  disagreements: TuningDisagreement[];
+  disagreements: ScreeningDisagreement[];
 }
 /**
  * The screening Prompt Set a Tuning Run scored: its id, fingerprint (ADR-0023), whether it is locked, and the models it calls.
@@ -452,9 +490,9 @@ export interface RecordKindScore {
  * A study the Reference Set includes that the automation lost, or a record it kept that the Reference Set did not include.
  *
  * This interface was referenced by `BenchmarkResults`'s JSON-Schema
- * via the `definition` "TuningDisagreement".
+ * via the `definition` "ScreeningDisagreement".
  */
-export interface TuningDisagreement {
+export interface ScreeningDisagreement {
   kind: "missed_included_study" | "kept_record_not_included";
   /**
    * The study's label, or null for a record that reports no trial.

@@ -113,7 +113,7 @@ _Avoid_: alert, flag, review request
 An update that moves any Treatment-vs-placebo interval across the null, reverses an effect's direction, or changes the top-ranked Treatment. It is a soft Escalation: the update still publishes, marked as pending a human check.
 
 **Spending Cap**:
-The most the pipeline may spend on language models in one calendar month (UTC). A call that could take the month's spend over it is not made, and the run stops and raises an issue for a human. It is not an Escalation: no study is held, and the next month's runs catch up. On a Claude subscription it counts what the calls would have cost on the API (ADR-0020). The hand-run Benchmark has a cap of its own (ADR-0025).
+The most the pipeline may spend on language models in one calendar month (UTC). A call that could take the month's spend over it is not made, and the run stops and raises an issue for a human. It is not an Escalation: no study is held, and the next month's runs catch up. On a Claude subscription it counts what the calls would have cost on the API (ADR-0020). The hand-run Benchmark has a cap of its own (ADR-0027).
 _Avoid_: budget, quota
 
 ### Validation
@@ -142,8 +142,12 @@ _Avoid_: gold standard, labels
 One of the groups of about 200 records a Reference Set is split into, once, by a fixed random seed, with every record of a study in the same Batch and the included studies spread evenly. A **Held-out Batch** is set aside before tuning starts and scored only once, with a locked Prompt Set.
 _Avoid_: chunk, fold
 
+**Reference Extraction**:
+The checked data of each study a Reference Set includes: two agents extract it independently and the Maintainer settles their differences (#98). Each study is split once into a tuning or a held-out study; extraction Tuning Runs are scored against it (ADR-0025).
+_Avoid_: gold data, ground truth
+
 **Tuning Run**:
-A Benchmark run that screens the records of chosen Batches with a named Prompt Set and scores the result against the Reference Set, the way a Back-test scores against the Seed. It runs no search and writes nothing to the evidence store (ADR-0025).
+A Benchmark run that scores one Prompt Set on fixed inputs against a reference standard checked by people, so candidate prompts can be compared: screening on Record Snapshot records (#94), extraction on reference-included studies and the Seeds' own studies (#99). It searches nothing and writes nothing to the evidence store; held-out inputs are scored once, only with a locked Prompt Set (ADR-0025, ADR-0027).
 _Avoid_: eval run, experiment
 
 **Dummy Study**:

@@ -19,15 +19,7 @@ from meta_project.llm import (
 from meta_project.pipeline._run import run_daily_update
 from meta_project.pipeline._seed import load_seed_into, reproduce_seed
 from meta_project.pipeline._site import build_site_data
-from meta_project.retrieval import (
-    ClinicalTrialsGovResults,
-    DoclingConverter,
-    EuropePmcArticles,
-    OpenAccessPdf,
-    PmcFullText,
-    PubMedAbstracts,
-    Retriever,
-)
+from meta_project.retrieval import best_open_source
 from meta_project.search import (
     ClinicalTrialsGovSource,
     EuropePmcSource,
@@ -131,15 +123,7 @@ def _daily_update_all(evidence_root: Path, spend_log: Path) -> bool:
         "europepmc": EuropePmcSource(),
         "clinicaltrials.gov": ClinicalTrialsGovSource(),
     }
-    articles = EuropePmcArticles()
-    retriever = Retriever(
-        [
-            ClinicalTrialsGovResults(),
-            PmcFullText(articles),
-            OpenAccessPdf(articles, DoclingConverter()),
-            PubMedAbstracts(pubmed),
-        ]
-    )
+    retriever = best_open_source(pubmed)
     # Override the cap with LLM_MONTHLY_CAP_USD. On the Claude Code backend it counts what
     # the calls would have cost on the API (ADR-0020).
     cap = Decimal(os.environ.get("LLM_MONTHLY_CAP_USD") or DEFAULT_MONTHLY_CAP_USD)

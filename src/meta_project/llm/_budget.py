@@ -20,7 +20,7 @@ from meta_project.llm._types import (
 
 DEFAULT_MONTHLY_CAP_USD = Decimal("50")
 """Spec #1: the monthly LLM spending cap starts at $50. The hand-run Benchmark has its own
-cap and log (ADR-0025), so tuning can't stop the daily run."""
+cap and log (ADR-0027), so tuning can't stop the daily run."""
 
 
 class SpendingCapReached(LlmCallsExhausted):
