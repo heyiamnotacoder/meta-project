@@ -3,8 +3,9 @@
 import html
 import json
 import re
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import date
+from itertools import batched
 from typing import Any
 
 from meta_project.search._http import Fetch, Throttle, http_get
@@ -21,6 +22,8 @@ PAGE_SIZE = 1000
 """The most Europe PMC returns per page."""
 MAX_RESULTS = 10_000
 """A window with more hits than this is a query problem, not a day's literature."""
+FETCH_BATCH = 100
+"""Ids looked up in one query; each is a clause, and the query goes in the URL."""
 _HEADING = re.compile(r"<h4>(.*?)</h4>", re.IGNORECASE | re.DOTALL)
 _TAG = re.compile(r"<[^>]+>")
 
@@ -41,10 +44,23 @@ class EuropePmcSource:
         dated = (
             f"({query}) AND FIRST_IDATE:[{window.start.isoformat()} TO {window.end.isoformat()}]"
         )
+        return self._all_results(dated, f"in {window.start}..{window.end}")
+
+    def fetch(self, native_ids: Sequence[str]) -> list[Record]:
+        """The records with these ids (`<source>/<id>`, such as `MED/38000000`),
+        `FETCH_BATCH` at a time."""
+        wanted = set(native_ids)
+        records: list[Record] = []
+        for batch in batched(native_ids, FETCH_BATCH):
+            query = " OR ".join(_by_id(native_id) for native_id in batch)
+            records.extend(self._all_results(query, "for a batch of ids"))
+        return [r for r in records if r.native_id in wanted]
+
+    def _all_results(self, query: str, where: str) -> list[Record]:
         records: list[Record] = []
         cursor = "*"
         while True:
-            page = self._page(dated, cursor)
+            page = self._page(query, cursor)
             try:
                 hits = int(page["hitCount"])
                 results = page["resultList"]["result"]
@@ -54,8 +70,8 @@ class EuropePmcSource:
                 raise SourceError(f"Europe PMC returned an unreadable page: {error!r}") from error
             if hits > MAX_RESULTS:
                 raise SourceError(
-                    f"Europe PMC found {hits} records in {window.start}..{window.end}, more "
-                    f"than {MAX_RESULTS}; check the query"
+                    f"Europe PMC found {hits} records {where}, more than {MAX_RESULTS}; "
+                    "check the query"
                 )
             if not results or len(records) >= hits or not next_cursor or next_cursor == cursor:
                 return records
@@ -110,3 +126,11 @@ def _plain(marked_up: str) -> str:
     """Text without HTML markup, each line's whitespace collapsed."""
     text = html.unescape(_TAG.sub("", marked_up))
     return "\n".join(" ".join(line.split()) for line in text.split("\n") if line.strip())
+
+
+def _by_id(native_id: str) -> str:
+    """The query clause for one record, from its `Record.native_id`."""
+    source, _, native = native_id.partition("/")
+    if not source or not native:
+        raise SourceError(f"not a Europe PMC record id: {native_id!r}")
+    return f"(EXT_ID:{native} AND SRC:{source})"

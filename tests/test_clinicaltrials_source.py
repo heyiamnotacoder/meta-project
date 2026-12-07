@@ -49,3 +49,22 @@ def test_searches_studies_with_results_by_last_update_date_page_by_page() -> Non
             kind="registry_result",
         )
     ]
+
+
+def test_looks_registry_results_up_by_nct_id_for_a_snapshot() -> None:
+    requests: list[Mapping[str, str]] = []
+
+    def fetch(url: str, params: Mapping[str, str]) -> bytes:
+        requests.append(params)
+        page = (
+            "studies-page-2.json" if params.get("pageToken") == "PAGE-2" else "studies-page-1.json"
+        )
+        return (FIXTURES / page).read_bytes()
+
+    source = ClinicalTrialsGovSource(fetch=fetch, min_interval=0)
+
+    records = source.fetch(["NCT90000002"])
+
+    assert requests[0]["filter.ids"] == "NCT90000002"
+    assert "query.term" not in requests[0]
+    assert [r.native_id for r in records] == ["NCT90000002"]
