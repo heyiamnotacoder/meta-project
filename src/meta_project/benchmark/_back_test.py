@@ -165,9 +165,9 @@ def _extract_kept_studies(
 
 def _rob_pairs(pairs: Sequence[ExtractionPair]) -> list[RobPair]:
     return [
-        RobPair(pair.study, outcome, pair.seed.rob2[outcome], pair.pipeline.rob2[outcome])
+        RobPair(pair.study, outcome, pair.reference.rob2[outcome], pair.pipeline.rob2[outcome])
         for pair in pairs
-        for outcome in pair.seed.rob2
+        for outcome in pair.reference.rob2
         if outcome in pair.pipeline.rob2
     ]
 
