@@ -909,6 +909,112 @@
           }
         }
       }
+    },
+    "ExtractionTuningRun": {
+      "description": "One extraction Tuning Run (#99, ADR-0025): an extraction Prompt Set run on fixed studies and scored against each reference: the reference extraction (#98) and the Seeds' own data. Kept in benchmark/results/tuning/, never on the site before PROSPERO registration (ADR-0021).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "livingMetaAnalysis",
+        "promptSet",
+        "studies",
+        "ranOn",
+        "codeVersion",
+        "references"
+      ],
+      "properties": {
+        "livingMetaAnalysis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "title"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "promptSet": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "model",
+            "locked"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1
+            },
+            "locked": {
+              "description": "Whether the Prompt Set was a released one, exactly as locked (ADR-0023).",
+              "type": "boolean"
+            }
+          }
+        },
+        "studies": {
+          "description": "Which studies: the tuning ones (reference extraction and Seed studies) or the held-out ones (scored once, with a locked Prompt Set).",
+          "enum": [
+            "tuning",
+            "held-out"
+          ]
+        },
+        "ranOn": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "codeVersion": {
+          "description": "The git commit the run used, when known.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "source",
+              "extraction",
+              "rob"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "reference_extraction",
+                  "seed"
+                ]
+              },
+              "source": {
+                "description": "The reference: the reference extraction's folder, or a Seed's citation.",
+                "type": "string",
+                "minLength": 1
+              },
+              "extraction": {
+                "$ref": "#/$defs/ExtractionAgreement"
+              },
+              "rob": {
+                "$ref": "#/$defs/RobAgreement"
+              }
+            }
+          }
+        }
+      }
     }
   }
 }
