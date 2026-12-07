@@ -33,6 +33,20 @@ It writes `reference/<living-meta-analysis>/snapshot.json` (window, queries, dat
 uv run meta-project-benchmark check-snapshot benchmark/reference/<living-meta-analysis>
 ```
 
+## Reference screening (#92)
+
+Two reference reviewers, each a separate agent session, screen every record of both pilots' Record Snapshots on their own, by `docs/reference-review.md` (ADR-0025). The commands they and the Maintainer use:
+
+```sh
+uv run meta-project-benchmark reference-worklist reference/systemic-ad reference/topical-ad   # chunks of 200 into worklists/ (not committed)
+uv run meta-project-benchmark reference-full-text reference/<lma> <key> --no-pdf              # open-access full text of one record
+uv run meta-project-benchmark check-decisions reference/<lma> reference/<lma>/reviewers/<reviewer> [--partial]
+uv run meta-project-benchmark reconcile reference/<lma> reference/<lma>/reviewers/reviewer-1 reference/<lma>/reviewers/reviewer-2 --seed 92
+uv run meta-project-benchmark split reference/<lma> --seed <n>                                # once, after sign-off
+```
+
+Run them from the repository root with `benchmark/` in front of each path. In `reference/<lma>/`: `reviewers/<reviewer>/chunk-NNN.jsonl` (one line per record: `key`, `decision`, `reason`, `study`, `read`), `check-list.md` and `check-list.json` (what the Maintainer checks), and after sign-off (#93) `reference-set.jsonl` (same lines), `reference-set.json` (`livingMetaAnalysis`, `records`, `signedOff`) and `batches.json`.
+
 ## Back-tests (#22)
 
 A back-test runs the real daily search and screening blind over a past window, from an as-of date to the Seed's last search, and scores it against the Seed's own included and excluded studies.

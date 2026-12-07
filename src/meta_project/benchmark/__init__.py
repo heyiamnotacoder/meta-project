@@ -9,6 +9,9 @@ paper and never as a CI gate (ADR-0003).
 - Record Snapshots (#91, ADR-0024): each Living Meta-analysis's Proof of Concept search,
   frozen once so prompt tuning (#89) screens the same records; abstracts are fetched
   again, not committed.
+- Reference screening (#92): two reviewers' decisions on every snapshot record, checked
+  (`check_decisions`), reconciled into the Maintainer's check list (`reconcile`), and, once
+  signed off as the Reference Set, split into Batches (`split_into_batches`).
 - Benchmark runs (#21, ADR-0010): every Dummy Study through Seam 1, scored against its
   known outcome, with each decision rule's coverage, and every NMA engine scored against
   its reference fixtures (Seam 2).
@@ -20,6 +23,13 @@ from meta_project.benchmark._back_test_set import (
     BenchmarkError,
     SeedStudy,
     load_back_test_set,
+)
+from meta_project.benchmark._batches import (
+    Batch,
+    Batches,
+    read_batches,
+    split_into_batches,
+    write_batches,
 )
 from meta_project.benchmark._catalogue import DUMMY_STUDIES
 from meta_project.benchmark._checkpoint import Checkpoint
@@ -54,12 +64,27 @@ from meta_project.benchmark._extraction_agreement import (
     OutcomeComparison,
     score_extraction,
 )
+from meta_project.benchmark._reconcile import (
+    CheckItem,
+    CheckList,
+    Reviewer,
+    Verdict,
+    reconcile,
+    write_check_list,
+)
 from meta_project.benchmark._record_snapshot import (
     LoadedSnapshot,
     RecordSnapshot,
     SnapshotRecord,
     read_record_snapshot,
     snapshot_living_meta_analysis,
+)
+from meta_project.benchmark._reference_set import (
+    ReferenceDecision,
+    ReferenceSet,
+    check_decisions,
+    read_decisions,
+    read_reference_set,
 )
 from meta_project.benchmark._report import (
     BENCHMARK_FILE,
@@ -100,6 +125,7 @@ from meta_project.benchmark._statistics import (
     SuiteResult,
     run_statistics,
 )
+from meta_project.benchmark._worklist import WorklistChunk, WorklistEntry, worklist_chunks
 
 __all__ = [
     "BENCHMARK_FILE",
@@ -112,9 +138,13 @@ __all__ = [
     "AnalysedWithEstimate",
     "BackTestResult",
     "BackTestSet",
+    "Batch",
+    "Batches",
     "BenchmarkError",
     "BenchmarkRun",
     "BenchmarkSchemaError",
+    "CheckItem",
+    "CheckList",
     "Checkpoint",
     "DecisionRule",
     "Disagreement",
@@ -143,7 +173,10 @@ __all__ = [
     "Rate",
     "RecordSnapshot",
     "RecordVerdict",
+    "ReferenceDecision",
+    "ReferenceSet",
     "Replaces",
+    "Reviewer",
     "RobAgreementScore",
     "RobDisagreement",
     "RobPair",
@@ -156,10 +189,18 @@ __all__ = [
     "StataRemlSuite",
     "StatisticsSuite",
     "SuiteResult",
+    "Verdict",
+    "WorklistChunk",
+    "WorklistEntry",
     "build_benchmark_site_data",
+    "check_decisions",
     "load_back_test_set",
     "main",
+    "read_batches",
+    "read_decisions",
     "read_record_snapshot",
+    "read_reference_set",
+    "reconcile",
     "rule_coverage",
     "run_back_test",
     "run_benchmark",
@@ -169,6 +210,10 @@ __all__ = [
     "score_rob_agreement",
     "score_screening",
     "snapshot_living_meta_analysis",
+    "split_into_batches",
+    "worklist_chunks",
     "write_back_test_report",
+    "write_batches",
     "write_benchmark_run_report",
+    "write_check_list",
 ]

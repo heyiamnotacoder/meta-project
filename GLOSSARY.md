@@ -134,6 +134,18 @@ _Avoid_: gold standard, labels
 Every record a Living Meta-analysis's Search Strategy found over its Proof of Concept window (the Seed's last search to the snapshot date), searched once and frozen, so every screening run that tunes the prompts (#89) sees the same records. It keeps each record's identifiers, title, dates and a hash of its abstract; the abstract is fetched again when needed.
 _Avoid_: search dump, record set, corpus
 
+**Reference Set**:
+The answer key prompt tuning (#89) is scored against: one decision (include or exclude), reason and study for every record of a Record Snapshot. Two reference reviewers screen every record on their own (`docs/reference-review.md`), and the Maintainer settles their differences, checks a sample and signs it off.
+_Avoid_: gold standard, labels, ground truth
+
+**Batch**:
+About 200 records of a Reference Set, cut once by a fixed seed after sign-off, with every record of one study in the same Batch and the included studies spread evenly. Prompt Sets are tuned and scored Batch by Batch.
+_Avoid_: fold, split, chunk
+
+**Held-out Batch**:
+One of the Batches (about a fifth) set aside when the Batches are cut, never used to tune, and scored once, on a locked Prompt Set. Its score is the one reported.
+_Avoid_: test set, validation set
+
 **Dummy Study**:
 A synthetic trial record written to test one specific decision, such as an Escalation trigger or a design rule. It never enters a Living Meta-analysis.
 _Avoid_: fake study, mock study

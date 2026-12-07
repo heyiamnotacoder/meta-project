@@ -11,3 +11,6 @@ __pycache__/
 seed-sources/cochrane-lax-2024/osf/
 seed-sources/drucker-living-nma/eczematherapies-website/
 benchmark/checkpoints/
+
+# Reference reviewers worklists hold abstracts (#92): the repository is public.
+benchmark/worklists/
