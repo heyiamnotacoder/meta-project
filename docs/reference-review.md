@@ -1,6 +1,6 @@
 # Reference review: how a reviewer screens a Record Snapshot
 
-This is the procedure each **reference reviewer** follows (#92, ADR-0025). Two reviewers, each a separate agent session, screen every record of each pilot's Record Snapshot on their own. The Maintainer then checks where they differ, every record both include and a random sample of what both exclude, and signs off the result as the **Reference Set** (#93). Prompt tuning (#89) is scored against it, so your decisions are the answer key: be careful, not fast.
+This is the procedure each **reference reviewer** follows (#92, ADR-0026). Two reviewers, each a separate agent session, screen every record of each pilot's Record Snapshot on their own. The Maintainer then checks where they differ, every record both include and a random sample of what both exclude, and signs off the result as the **Reference Set** (#93). Prompt tuning (#89) is scored against it, so your decisions are the answer key: be careful, not fast.
 
 ## What you may and may not read
 

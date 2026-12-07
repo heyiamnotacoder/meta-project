@@ -12,12 +12,15 @@ paper and never as a CI gate (ADR-0003).
 - Reference screening (#92): two reviewers' decisions on every snapshot record, checked
   (`check_decisions`), reconciled into the Maintainer's check list (`reconcile`), and, once
   signed off as the Reference Set, split into Batches (`split_into_batches`).
+- Extraction Tuning Runs (#99, ADR-0025): any extraction Prompt Set, run on fixed studies
+  and scored against the reference extraction and the Seeds' own data; every model reply is
+  kept, so a stopped run carries on, and held-out studies need a locked Prompt Set.
 - Benchmark runs (#21, ADR-0010): every Dummy Study through Seam 1, scored against its
   known outcome, with each decision rule's coverage, and every NMA engine scored against
   its reference fixtures (Seam 2).
 """
 
-from meta_project.benchmark._back_test import BackTestResult, NotExtracted, run_back_test
+from meta_project.benchmark._back_test import BackTestResult, run_back_test
 from meta_project.benchmark._back_test_set import (
     BackTestSet,
     BenchmarkError,
@@ -31,6 +34,7 @@ from meta_project.benchmark._batches import (
     split_into_batches,
     write_batches,
 )
+from meta_project.benchmark._blind_extraction import NotExtracted
 from meta_project.benchmark._catalogue import DUMMY_STUDIES
 from meta_project.benchmark._checkpoint import Checkpoint
 from meta_project.benchmark._cli import main
@@ -65,6 +69,18 @@ from meta_project.benchmark._extraction_agreement import (
     agrees,
     score_extraction,
 )
+from meta_project.benchmark._extraction_references import (
+    load_reference_extraction,
+    seed_reference,
+)
+from meta_project.benchmark._extraction_tuning import (
+    ExtractionReference,
+    ExtractionTuningResult,
+    ReferenceScore,
+    TuningStudy,
+    Unavailable,
+    run_extraction_tuning,
+)
 from meta_project.benchmark._reconcile import (
     CheckItem,
     CheckList,
@@ -80,6 +96,7 @@ from meta_project.benchmark._record_snapshot import (
     read_record_snapshot,
     snapshot_living_meta_analysis,
 )
+from meta_project.benchmark._recorded_replies import RecordedReplies
 from meta_project.benchmark._reference_set import (
     ReferenceDecision,
     ReferenceSet,
@@ -129,6 +146,7 @@ from meta_project.benchmark._statistics import (
     SuiteResult,
     run_statistics,
 )
+from meta_project.benchmark._tuning_report import write_extraction_tuning_report
 from meta_project.benchmark._worklist import WorklistChunk, WorklistEntry, worklist_chunks
 
 __all__ = [
@@ -161,6 +179,8 @@ __all__ = [
     "Expectation",
     "ExtractionAgreementScore",
     "ExtractionPair",
+    "ExtractionReference",
+    "ExtractionTuningResult",
     "FlaggedConclusionFlip",
     "GemtcSuite",
     "HeldForHuman",
@@ -177,7 +197,9 @@ __all__ = [
     "Rate",
     "RecordSnapshot",
     "RecordVerdict",
+    "RecordedReplies",
     "ReferenceDecision",
+    "ReferenceScore",
     "ReferenceSet",
     "Replaces",
     "Reviewer",
@@ -194,6 +216,8 @@ __all__ = [
     "StataRemlSuite",
     "StatisticsSuite",
     "SuiteResult",
+    "TuningStudy",
+    "Unavailable",
     "Verdict",
     "WorklistChunk",
     "WorklistEntry",
@@ -203,6 +227,7 @@ __all__ = [
     "extraction_agreement_json",
     "group_into_studies",
     "load_back_test_set",
+    "load_reference_extraction",
     "main",
     "read_batches",
     "read_decisions",
@@ -213,10 +238,12 @@ __all__ = [
     "run_back_test",
     "run_benchmark",
     "run_dummy_studies",
+    "run_extraction_tuning",
     "run_statistics",
     "score_extraction",
     "score_rob_agreement",
     "score_screening",
+    "seed_reference",
     "snapshot_living_meta_analysis",
     "split_into_batches",
     "worklist_chunks",
@@ -224,4 +251,5 @@ __all__ = [
     "write_batches",
     "write_benchmark_run_report",
     "write_check_list",
+    "write_extraction_tuning_report",
 ]

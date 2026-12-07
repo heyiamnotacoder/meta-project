@@ -35,7 +35,7 @@ uv run meta-project-benchmark check-snapshot benchmark/reference/<living-meta-an
 
 ## Reference screening (#92)
 
-Two reference reviewers, each a separate agent session, screen every record of both pilots' Record Snapshots on their own, by `docs/reference-review.md` (ADR-0025). The commands they and the Maintainer use:
+Two reference reviewers, each a separate agent session, screen every record of both pilots' Record Snapshots on their own, by `docs/reference-review.md` (ADR-0026). The commands they and the Maintainer use:
 
 ```sh
 uv run meta-project-benchmark reference-worklist reference/systemic-ad reference/topical-ad   # chunks of 200 into worklists/ (not committed)
@@ -46,6 +46,16 @@ uv run meta-project-benchmark split reference/<lma> --seed <n>                  
 ```
 
 Run them from the repository root with `benchmark/` in front of each path. In `reference/<lma>/`: `reviewers/<reviewer>/chunk-NNN.jsonl` (one line per record: `key`, `decision`, `reason`, `study`, `read`), `check-list.md` and `check-list.json` (what the Maintainer checks; never replaced, so the sample stays the one recorded), and after sign-off (#93) `reference-set.jsonl` (same lines), `reference-set.json` (`livingMetaAnalysis`, `records`, `signedOff`) and `batches.json`.
+
+## Extraction Tuning Runs (#99)
+
+A Tuning Run scores one extraction Prompt Set on fixed studies (ADR-0025): each study is extracted from its best open source text, as the daily run would, and scored against the reference extraction (#98, `reference/<living-meta-analysis>/extraction.json` and `studies/`) and against the Seeds' own data for the Seed studies of every back-test set. Run it by hand from a Claude Code session:
+
+```sh
+LLM_BACKEND=claude-code uv run meta-project-benchmark tune extraction <living-meta-analysis> --prompt-set <id>
+```
+
+Every model reply is kept in `checkpoints/tuning/<living-meta-analysis>/extraction--<prompt set>.jsonl` (not committed), so a run stopped by the usage limit carries on where it stopped when run again. `--studies held-out` scores the held-out studies: only with a locked Prompt Set, and once. Reports go to `results/tuning/` and stay off the site until registration.
 
 ## Back-tests (#22)
 

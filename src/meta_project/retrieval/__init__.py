@@ -12,6 +12,7 @@ from meta_project.retrieval._docling import DoclingConverter
 from meta_project.retrieval._europepmc import EuropePmcArticles, PmcFullText
 from meta_project.retrieval._http import RefusedError, RetrievalError
 from meta_project.retrieval._jats import render_jats
+from meta_project.retrieval._open_access import best_open_source
 from meta_project.retrieval._pdf import OpenAccessPdf, PdfConversionError, PdfConverter
 from meta_project.retrieval._types import (
     NoSourceTextError,
@@ -35,6 +36,7 @@ __all__ = [
     "Retriever",
     "SourceText",
     "SourceTextProvider",
+    "best_open_source",
     "render_jats",
     "render_results",
 ]

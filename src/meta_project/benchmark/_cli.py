@@ -9,16 +9,24 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 
+from meta_project import extraction
 from meta_project.benchmark._back_test import run_back_test
 from meta_project.benchmark._back_test_set import load_back_test_set
 from meta_project.benchmark._batches import split_into_batches, write_batches
 from meta_project.benchmark._checkpoint import Checkpoint
+from meta_project.benchmark._extraction_references import extraction_references
+from meta_project.benchmark._extraction_tuning import (
+    SPLITS,
+    refuse_unlocked_held_out,
+    run_extraction_tuning,
+)
 from meta_project.benchmark._paths import REPO_ROOT
 from meta_project.benchmark._reconcile import Reviewer, reconcile, write_check_list
 from meta_project.benchmark._record_snapshot import (
     read_record_snapshot,
     snapshot_living_meta_analysis,
 )
+from meta_project.benchmark._recorded_replies import RecordedReplies
 from meta_project.benchmark._reference_set import (
     check_decisions,
     read_decisions,
@@ -30,6 +38,10 @@ from meta_project.benchmark._report import (
     write_benchmark_run_report,
 )
 from meta_project.benchmark._run import run_benchmark
+from meta_project.benchmark._tuning_report import (
+    refuse_second_held_out,
+    write_extraction_tuning_report,
+)
 from meta_project.benchmark._worklist import WORKLIST_CHUNK, worklist_chunks, write_worklist
 from meta_project.evidence import EvidenceStore
 from meta_project.llm import (
@@ -48,13 +60,16 @@ from meta_project.retrieval import (
     PubMedAbstracts,
     Retriever,
     SourceTextProvider,
+    best_open_source,
 )
 from meta_project.search import ClinicalTrialsGovSource, EuropePmcSource, PubMedSource
 
 REFERENCE = Path("benchmark/reference")
-"""Where each Living Meta-analysis's Record Snapshot is committed (#91)."""
+"""Where each Living Meta-analysis's Record Snapshot is committed (#91), and beside it its
+Reference Set (#92) and reference extraction (#98)."""
 WORKLISTS = Path("benchmark/worklists")
 """Where reviewers' worklists are written: they hold abstracts, so git ignores them."""
+BACK_TESTS = Path("benchmark/back-tests")
 CHECKPOINTS = Path("benchmark/checkpoints")
 """Where each back-test keeps what it has screened. It is kept after the report is written:
 running the same back-test again re-scores it without screening anything again."""
@@ -151,6 +166,34 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     split.add_argument("reference", type=Path, help="The Reference Set's folder.")
     split.add_argument("--seed", type=int, required=True)
+    tune = commands.add_parser(
+        "tune",
+        help="Score a Prompt Set on fixed records or studies (a Tuning Run, ADR-0025), with "
+        "the real models; run by hand from a Claude Code session with LLM_BACKEND=claude-code.",
+    )
+    stages = tune.add_subparsers(dest="stage", required=True)
+    tune_extraction = stages.add_parser(
+        "extraction",
+        help="Extract each reference study with an extraction Prompt Set and score it against "
+        "the reference extraction and the Seeds' own data.",
+    )
+    tune_extraction.add_argument("living_meta_analysis")
+    tune_extraction.add_argument(
+        "--prompt-set", required=True, help="Its id, such as extraction-9."
+    )
+    tune_extraction.add_argument(
+        "--studies",
+        choices=SPLITS,
+        default="tuning",
+        help="held-out: scored once, and only with a locked Prompt Set.",
+    )
+    tune_extraction.add_argument(
+        "--replies",
+        type=Path,
+        help="File that keeps every model reply, so a stopped run carries on without asking "
+        "again (default: benchmark/checkpoints/tuning/<lma>/extraction--<prompt set>.jsonl, "
+        "not committed).",
+    )
     commands.add_parser(
         "run",
         help="Run every Dummy Study through the pipeline with the real models and every NMA "
@@ -198,6 +241,9 @@ def main(argv: Sequence[str] | None = None) -> None:
         for key in loaded.unavailable:
             print(f"gone\t{key}")
         return
+    if args.command == "tune":
+        print(_tune_extraction(args))
+        return
     if args.command == "run":
         run = run_benchmark(_capped_llm(args.spend_log), datetime.now(UTC).date(), _code_version())
         print(write_benchmark_run_report(run, args.results))
@@ -208,7 +254,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         load_back_test_set(args.back_test_set),
         sources={"pubmed": pubmed},
         llm=_capped_llm(args.spend_log),
-        # The daily run's providers, in its order (pipeline/_cli.py).
+        # Registry results and abstracts only; the Tuning Run reads full text too (ADR-0025).
         retriever=Retriever([ClinicalTrialsGovResults(), PubMedAbstracts(pubmed)]),
         ran_on=datetime.now(UTC).date(),
         checkpoint=Checkpoint(args.checkpoint or CHECKPOINTS / args.back_test_set.stem),
@@ -274,6 +320,29 @@ def _split(args: argparse.Namespace) -> None:
         read_reference_set(args.reference), read_record_snapshot(args.reference), seed=args.seed
     )
     print(f"{len(batches.batches)} Batches -> {write_batches(batches, args.reference)}")
+
+
+def _tune_extraction(args: argparse.Namespace) -> Path:
+    """Every refusal comes before anything is fetched or asked."""
+    lma, studies = args.living_meta_analysis, args.studies
+    prompt_set = extraction.PROMPT_SETS.get(args.prompt_set)
+    refuse_unlocked_held_out(prompt_set, studies)
+    if studies == "held-out":
+        refuse_second_held_out(args.results, lma)
+    state = EvidenceStore(args.evidence).load(lma)
+    pubmed = PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None)
+    references = extraction_references(state, studies, REFERENCE, BACK_TESTS, pubmed)
+    replies = args.replies or CHECKPOINTS / "tuning" / lma / f"extraction--{prompt_set.id}.jsonl"
+    result = run_extraction_tuning(
+        state.definition,
+        references,
+        prompt_set,
+        RecordedReplies(replies, _capped_llm(args.spend_log)),
+        best_open_source(pubmed),
+        datetime.now(UTC).date(),
+        studies=studies,
+    )
+    return write_extraction_tuning_report(result, args.results, _code_version())
 
 
 def _search_sources() -> dict[str, PubMedSource | EuropePmcSource | ClinicalTrialsGovSource]:

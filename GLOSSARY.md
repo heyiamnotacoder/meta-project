@@ -146,6 +146,14 @@ _Avoid_: fold, split, chunk
 One of the Batches (about a fifth) set aside when the Batches are cut, never used to tune, and scored once, on a locked Prompt Set. Its score is the one reported.
 _Avoid_: test set, validation set
 
+**Reference Extraction**:
+The checked data of each study a Reference Set includes: two agents extract it independently and the Maintainer settles their differences (#98). Each study is split once into a tuning or a held-out study; extraction Tuning Runs are scored against it (ADR-0025).
+_Avoid_: gold data, ground truth
+
+**Tuning Run**:
+A Benchmark run that scores one Prompt Set on fixed inputs against a reference standard checked by people, so candidate prompts can be compared: screening on Record Snapshot records (#94), extraction on reference-included studies and the Seeds' own studies (#99). It searches nothing and writes nothing to the evidence store; held-out inputs are scored once, only with a locked Prompt Set (ADR-0025).
+_Avoid_: eval run, experiment
+
 **Dummy Study**:
 A synthetic trial record written to test one specific decision, such as an Escalation trigger or a design rule. It never enters a Living Meta-analysis.
 _Avoid_: fake study, mock study

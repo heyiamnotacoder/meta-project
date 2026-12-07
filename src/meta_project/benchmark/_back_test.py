@@ -7,15 +7,21 @@ from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import date
 
-from meta_project import extraction, pipeline, search
+from meta_project import pipeline, search
 from meta_project.benchmark._back_test_set import BackTestSet, BenchmarkError
+from meta_project.benchmark._blind_extraction import (
+    JOINT_REPORT,
+    NotExtracted,
+    extract_pair,
+    rob_pairs,
+)
 from meta_project.benchmark._checkpoint import Checkpoint
 from meta_project.benchmark._extraction_agreement import (
     ExtractionAgreementScore,
     ExtractionPair,
     score_extraction,
 )
-from meta_project.benchmark._rob_agreement import RobAgreementScore, RobPair, score_rob_agreement
+from meta_project.benchmark._rob_agreement import RobAgreementScore, score_rob_agreement
 from meta_project.benchmark._scoring import ScreeningScore, match_records, score_screening
 from meta_project.evidence import (
     Escalation,
@@ -26,19 +32,8 @@ from meta_project.evidence import (
     LivingMetaAnalysisDefinition,
     SearchStrategy,
 )
-from meta_project.llm import LlmClient, LlmError
-from meta_project.retrieval import NoSourceTextError, RetrievalError, Retriever
-
-_NOT_EXTRACTED = (NoSourceTextError, RetrievalError, search.SourceError, LlmError)
-"""Failures that would leave a record waiting in the daily run: here the study is listed as
-not extracted, and the back-test goes on. A spending-cap stop is not one of them."""
-
-
-@dataclass(frozen=True)
-class NotExtracted:
-    study: str
-    record: str
-    reason: str
+from meta_project.llm import LlmClient
+from meta_project.retrieval import Retriever
 
 
 @dataclass(frozen=True)
@@ -102,7 +97,7 @@ def run_back_test(
         score=score_screening(blind.ledger, back_test),
         extraction=score_extraction(pairs),
         not_extracted=tuple(not_extracted),
-        rob=score_rob_agreement(_rob_pairs(pairs)),
+        rob=score_rob_agreement(rob_pairs(pairs)),
     )
 
 
@@ -120,11 +115,6 @@ def _seed_data(real: EvidenceState, back_test: BackTestSet) -> dict[str, Include
             )
         found[seed_study.label] = studies[seed_study.evidence_study]
     return found
-
-
-_JOINT_REPORT = (
-    "Only a joint report of several trials was included, and extraction gives one study per record."
-)
 
 
 def _extract_kept_studies(
@@ -150,26 +140,14 @@ def _extract_kept_studies(
         # be scored against one trial's Seed data: use a report of this trial alone.
         entry = next((e for e in included if trials_reported[e.record.id] == 1), None)
         if entry is None:
-            not_extracted.append(NotExtracted(label, included[0].record.id, _JOINT_REPORT))
+            not_extracted.append(NotExtracted(label, included[0].record.id, JOINT_REPORT))
             continue
-        try:
-            source = retriever.retrieve(entry.record)
-            found = extraction.extract(entry.record, source, definition, llm, today)
-        except _NOT_EXTRACTED as error:
-            not_extracted.append(NotExtracted(label, entry.record.id, str(error)))
-            continue
-        held = {m.outcome: f"Held for the Maintainer: {m.why}" for m in found.mismatches}
-        pairs.append(ExtractionPair(label, entry.record.id, seed, found.study, held))
+        found = extract_pair(label, entry.record, seed, definition, retriever, llm, today)
+        if isinstance(found, NotExtracted):
+            not_extracted.append(found)
+        else:
+            pairs.append(found)
     return pairs, not_extracted
-
-
-def _rob_pairs(pairs: Sequence[ExtractionPair]) -> list[RobPair]:
-    return [
-        RobPair(pair.study, outcome, pair.reference.rob2[outcome], pair.pipeline.rob2[outcome])
-        for pair in pairs
-        for outcome in pair.reference.rob2
-        if outcome in pair.pipeline.rob2
-    ]
 
 
 class _BlindStore:
