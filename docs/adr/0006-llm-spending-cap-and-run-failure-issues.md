@@ -10,6 +10,8 @@ The monthly LLM spending cap (spec #1, story 33; $50 to start) lives in `meta_pr
 
 The cap amount comes from the `LLM_MONTHLY_CAP_USD` repository variable and defaults to $50.
 
+_Amended by ADR-0027:_ hand-run Benchmark commands (Tuning Runs, back-tests, Benchmark runs) have their own cap, `LLM_BENCHMARK_CAP_USD` ($200 if unset), and their own log, `llm-spend/benchmark/<YYYY-MM>.jsonl`, so tuning can never stop the daily run. A call under way now counts at the most it could cost until it is billed, so calls made at once can't pass a cap together.
+
 ## Run problems become issues
 
 `meta_project.issues` is the boundary to the issue tracker: `IssueTracker.open(Issue(title, body))` returns the issue's number and URL. The GitHub adapter labels every issue `ready-for-human` (spec: Escalations, run failures and budget-cap stops all do), and when an open `ready-for-human` issue already has the same title it adds a comment instead of opening a second one. Escalations (#17) build on the same interface.

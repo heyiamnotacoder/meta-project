@@ -4,11 +4,13 @@ The spending cap stopping the run, and a run failure opening one issue. The sear
 source, the LLM client and the issue tracker are in-memory fakes; the spend log is real.
 """
 
+import threading
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 
+import pytest
 from test_daily_search import LMA, VERSION, FakeLlm, FakeSource, _record, _store
 
 from meta_project.evidence import EvidenceStore
@@ -18,10 +20,12 @@ from meta_project.llm import (
     LlmRequest,
     SpendCappedClient,
     SpendEntry,
+    SpendingCapReached,
     SpendLog,
     Usage,
     UsageLimitReached,
 )
+from meta_project.llm._pricing import most_it_could_cost
 from meta_project.pipeline import run_daily_update
 from meta_project.retrieval import Retriever
 from meta_project.search import Record, SearchWindow, SourceError
@@ -255,3 +259,37 @@ def test_reaching_the_subscription_limit_stops_the_whole_run_and_opens_one_issue
     ledger = store.load(LMA).screening_ledger
     assert [entry.record.id for entry in ledger] == ["pubmed:1"], "answered work is kept"
     assert store.load(SECOND_LMA).screening_ledger == (), "the run stopped for every one"
+
+
+def test_calls_made_at_once_cannot_take_the_month_over_the_cap_together(
+    tmp_path: Path,
+) -> None:
+    """A Tuning Run screens a few records at once (#94). A call under way counts against
+    the cap at the most it could cost, so a second call that would only fit if the first
+    turned out cheap is refused."""
+    entered, release = threading.Event(), threading.Event()
+
+    class SlowLlm:
+        def complete_json(self, request: LlmRequest) -> LlmReply:
+            entered.set()
+            release.wait(timeout=5)
+            return LlmReply({}, request.model, Usage(output_tokens=100))
+
+    request = LlmRequest(
+        model=VERSION.eligibility_model, system="s", prompt="p", output_schema={},
+        effort="high", subject="record",
+    )  # fmt: skip
+    one_call = most_it_could_cost(request)
+    log = SpendLog(tmp_path / "llm-spend")
+    llm = SpendCappedClient(SlowLlm(), log, one_call * 3 / 2, lambda: DECEMBER_3RD)
+    first = threading.Thread(target=llm.complete_json, args=(request,))
+    first.start()
+    assert entered.wait(timeout=5)
+
+    try:
+        with pytest.raises(SpendingCapReached):
+            llm.complete_json(request)
+    finally:
+        release.set()
+        first.join()
+    assert log.month_total("2026-12") < one_call  # the first call was billed as it cost

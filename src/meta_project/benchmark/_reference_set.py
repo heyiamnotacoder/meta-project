@@ -14,14 +14,15 @@ Files, beside the snapshot in `benchmark/reference/<living-meta-analysis>/`:
 
 import json
 from collections import Counter
-from collections.abc import Callable, Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
+from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
 from typing import Any, Literal, cast, get_args
 
 from meta_project.benchmark._back_test_set import BenchmarkError
 from meta_project.benchmark._record_snapshot import RecordSnapshot
+from meta_project.benchmark._reference_standard import ReferenceStudy, ledger_key
 
 Decision = Literal["include", "exclude"]
 Read = Literal["title", "abstract", "full_text"]
@@ -76,6 +77,37 @@ class ReferenceSet:
     """One per snapshot record, in the snapshot's order."""
     signed_off: SignOff | None
     """None until the Maintainer signs it off (#93)."""
+
+    @property
+    def reference_studies(self) -> tuple[ReferenceStudy, ...]:
+        """The Reference Set as a reference standard to score screening against (ADR-0027).
+        Records sharing a study label are one study (`group_into_studies`). A study with an
+        included record is an included study, and all its records are its reports; every
+        other record is judged on its own, with its own reason."""
+        decided = by_key(self.decisions)
+        studies: list[ReferenceStudy] = []
+        for group in group_into_studies(list(decided), [lambda k: decided[k].study]):
+            records = [decided[k] for k in group]
+            if any(d.decision == "include" for d in records):
+                studies.append(
+                    ReferenceStudy(
+                        _joint_label(d.study for d in records),
+                        "include",
+                        None,
+                        frozenset(ledger_key(d.key) for d in records),
+                    )
+                )
+            else:
+                studies.extend(
+                    ReferenceStudy(d.study, "exclude", d.reason, frozenset({ledger_key(d.key)}))
+                    for d in records
+                )
+        return tuple(studies)
+
+    def only(self, keys: Collection[str]) -> "ReferenceSet":
+        """The decisions on these records alone, as a run on some Batches is scored."""
+        wanted = set(keys)
+        return replace(self, decisions=tuple(d for d in self.decisions if d.key in wanted))
 
 
 def read_decisions(path: Path) -> tuple[ReferenceDecision, ...]:
@@ -221,6 +253,12 @@ def group_into_studies(
 
 def by_key(decisions: Sequence[ReferenceDecision]) -> dict[str, ReferenceDecision]:
     return {d.key: d for d in decisions}
+
+
+def _joint_label(labels: Iterable[str | None]) -> str:
+    """One study's label from its records' (`NCT01` and `NCT01+NCT02` make `NCT01+NCT02`)."""
+    parts = (p.strip() for label in labels for p in (label or "").split(STUDY_LABEL_SEPARATOR))
+    return STUDY_LABEL_SEPARATOR.join(dict.fromkeys(p for p in parts if p))
 
 
 def _text(value: object) -> str | None:

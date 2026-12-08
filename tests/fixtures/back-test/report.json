@@ -1,0 +1,81 @@
+{
+  "recordsScreened": 4,
+  "recordsHeldForHuman": 0,
+  "screening": {
+    "sensitivity": {
+      "triage": {
+        "agreed": 2,
+        "total": 2
+      },
+      "eligibility": {
+        "agreed": 1,
+        "total": 2
+      },
+      "overall": {
+        "agreed": 1,
+        "total": 2
+      }
+    },
+    "specificity": {
+      "triage": {
+        "agreed": 0,
+        "total": 2
+      },
+      "eligibility": {
+        "agreed": 0,
+        "total": 2
+      },
+      "overall": {
+        "agreed": 0,
+        "total": 2
+      }
+    }
+  },
+  "disagreements": [
+    {
+      "kind": "missed_included_study",
+      "study": "Lost 2023",
+      "stage": "eligibility",
+      "seedDecision": "include",
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:3",
+          "title": "Trial 3",
+          "decision": "excluded_at_eligibility",
+          "reason": "Pilot only."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": "Excluded 2022",
+      "stage": "eligibility",
+      "seedDecision": "exclude",
+      "seedReason": "A systemic drug.",
+      "records": [
+        {
+          "id": "pubmed:4",
+          "title": "Trial 4",
+          "decision": "included",
+          "reason": "Eligible."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:5",
+          "title": "Trial 5",
+          "decision": "included",
+          "reason": "Eligible."
+        }
+      ]
+    }
+  ]
+}

@@ -9,10 +9,10 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 
-from meta_project import extraction
+from meta_project import extraction, screening
 from meta_project.benchmark._back_test import run_back_test
-from meta_project.benchmark._back_test_set import load_back_test_set
-from meta_project.benchmark._batches import split_into_batches, write_batches
+from meta_project.benchmark._back_test_set import BenchmarkError, load_back_test_set
+from meta_project.benchmark._batches import read_batches, split_into_batches, write_batches
 from meta_project.benchmark._checkpoint import Checkpoint
 from meta_project.benchmark._extraction_references import extraction_references
 from meta_project.benchmark._extraction_tuning import (
@@ -38,18 +38,16 @@ from meta_project.benchmark._report import (
     write_benchmark_run_report,
 )
 from meta_project.benchmark._run import run_benchmark
+from meta_project.benchmark._screening_tuning import batch_numbered, run_screening_tuning
 from meta_project.benchmark._tuning_report import (
     refuse_second_held_out,
+    refuse_second_screening_held_out,
     write_extraction_tuning_report,
+    write_screening_tuning_report,
 )
 from meta_project.benchmark._worklist import WORKLIST_CHUNK, worklist_chunks, write_worklist
 from meta_project.evidence import EvidenceStore
-from meta_project.llm import (
-    DEFAULT_MONTHLY_CAP_USD,
-    SpendCappedClient,
-    SpendLog,
-    client_for_backend,
-)
+from meta_project.llm import SpendCappedClient, SpendLog, client_for_backend
 from meta_project.retrieval import (
     ClinicalTrialsGovResults,
     DoclingConverter,
@@ -70,8 +68,13 @@ WORKLISTS = Path("benchmark/worklists")
 """Where reviewers' worklists are written: they hold abstracts, so git ignores them."""
 BACK_TESTS = Path("benchmark/back-tests")
 CHECKPOINTS = Path("benchmark/checkpoints")
-"""Where each back-test keeps what it has screened. It is kept after the report is written:
-running the same back-test again re-scores it without screening anything again."""
+"""Where each back-test keeps what it has screened and each Tuning Run keeps its model
+replies (not committed). Running the same run again re-scores it without asking the model
+anything it has already answered."""
+DEFAULT_BENCHMARK_CAP_USD = Decimal("200")
+"""The Benchmark's own monthly Spending Cap, at API prices (#89, open question 4): tuning
+would use up the daily run's $50 and stop it, so Benchmark runs count against their own
+cap, in their own spend log. `LLM_BENCHMARK_CAP_USD` changes it."""
 
 
 def main(argv: Sequence[str] | None = None) -> None:
@@ -81,8 +84,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument(
         "--spend-log",
         type=Path,
-        default=Path("llm-spend"),
-        help="Folder of monthly LLM spend logs; Benchmark runs count against the same cap.",
+        default=Path("llm-spend/benchmark"),
+        help="Folder of the Benchmark's monthly LLM spend logs. Benchmark runs have their own "
+        "Spending Cap (LLM_BENCHMARK_CAP_USD, $200 if unset), apart from the daily run's.",
     )
     commands = parser.add_subparsers(dest="command", required=True)
     back_test = commands.add_parser(
@@ -193,6 +197,30 @@ def main(argv: Sequence[str] | None = None) -> None:
         "again (default: benchmark/checkpoints/tuning/<lma>/extraction--<prompt set>.jsonl, "
         "not committed).",
     )
+    tune_screening = stages.add_parser(
+        "screening",
+        help="Screen the Record Snapshot's records of the chosen Batches with a screening "
+        "Prompt Set and score them against the Reference Set.",
+    )
+    tune_screening.add_argument("living_meta_analysis")
+    tune_screening.add_argument("--prompt-set", required=True, help="Its id, such as screening-2.")
+    tune_screening.add_argument(
+        "--batches",
+        type=_numbers,
+        required=True,
+        help="Batch numbers, comma-separated (1,2,3). Held-out Batches are run all together "
+        "and alone, with a locked Prompt Set, and once.",
+    )
+    tune_screening.add_argument(
+        "--at-a-time", type=int, default=4, help="Records screened at once (default 4)."
+    )
+    tune_screening.add_argument(
+        "--replies",
+        type=Path,
+        help="File that keeps every model reply, so a stopped run carries on without asking "
+        "again (default: benchmark/checkpoints/tuning/<lma>/screening--<prompt set>.jsonl, "
+        "not committed).",
+    )
     commands.add_parser(
         "run",
         help="Run every Dummy Study through the pipeline with the real models and every NMA "
@@ -241,7 +269,7 @@ def main(argv: Sequence[str] | None = None) -> None:
             print(f"gone\t{key}")
         return
     if args.command == "tune":
-        print(_tune_extraction(args))
+        print(_tune_screening(args) if args.stage == "screening" else _tune_extraction(args))
         return
     if args.command == "run":
         run = run_benchmark(_capped_llm(args.spend_log), datetime.now(UTC).date(), _code_version())
@@ -343,6 +371,40 @@ def _tune_extraction(args: argparse.Namespace) -> Path:
     return write_extraction_tuning_report(result, args.results, _code_version())
 
 
+def _tune_screening(args: argparse.Namespace) -> Path:
+    """Every refusal comes before anything is fetched or asked."""
+    lma = args.living_meta_analysis
+    prompt_set = screening.PROMPT_SETS.get(args.prompt_set)
+    folder = REFERENCE / lma
+    split = read_batches(folder)
+    if any(batch_numbered(split, n).held_out for n in args.batches):
+        refuse_second_screening_held_out(args.results, lma)
+    definition = EvidenceStore(args.evidence).load(lma).definition
+    if definition.eligibility_rule is None:
+        raise BenchmarkError(f"{lma} has no eligibility rule to screen with")
+    replies = args.replies or CHECKPOINTS / "tuning" / lma / f"screening--{prompt_set.id}.jsonl"
+    result = run_screening_tuning(
+        read_record_snapshot(folder),
+        read_reference_set(folder),
+        split,
+        definition.eligibility_rule,
+        prompt_set,
+        args.batches,
+        fetchers=_search_sources(),
+        llm=RecordedReplies(replies, _capped_llm(args.spend_log)),
+        ran_on=datetime.now(UTC).date(),
+        at_a_time=args.at_a_time,
+    )
+    return write_screening_tuning_report(result, args.results, _code_version())
+
+
+def _numbers(text: str) -> list[int]:
+    try:
+        return [int(part) for part in text.split(",") if part.strip()]
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not a list of Batch numbers: {text!r}") from None
+
+
 def _search_sources() -> dict[str, PubMedSource | EuropePmcSource | ClinicalTrialsGovSource]:
     """The daily search's sources (pipeline/_cli.py), which also fetch records by id."""
     return {
@@ -356,7 +418,7 @@ def _capped_llm(spend_log: Path) -> SpendCappedClient:
     return SpendCappedClient(
         client_for_backend(os.environ.get("LLM_BACKEND")),
         SpendLog(spend_log),
-        Decimal(os.environ.get("LLM_MONTHLY_CAP_USD") or DEFAULT_MONTHLY_CAP_USD),
+        Decimal(os.environ.get("LLM_BENCHMARK_CAP_USD") or DEFAULT_BENCHMARK_CAP_USD),
         lambda: datetime.now(UTC),
     )
 

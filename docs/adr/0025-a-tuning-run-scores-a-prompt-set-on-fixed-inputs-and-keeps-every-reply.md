@@ -19,7 +19,7 @@ Each reference is reported apart: agreement on Outcomes and on arms (or contrast
 
 ## Consequences
 
-- **Open: the Spending Cap** (#89, question 4). Tuning calls count against the same monthly cap and spend log as the daily run, so a long Tuning Run can use up the month's cap and stop the daily run. The recommended answer, a cap of their own for Benchmark runs in the same log, waits on the Maintainer.
+- **The Spending Cap** (#89, question 4): answered by ADR-0027. Benchmark commands, Tuning Runs included, have a cap and spend log of their own, so a long Tuning Run can't stop the daily run.
 
 - Until the reference extraction exists (#98), `tune extraction --studies tuning` scores the Seed studies alone, and `--studies held-out` is refused.
 - The reference extraction's numbers are stored as numbers, so the rounding rule can't see a printed trailing zero (ADR-0008). If #98 finds that matters, it can keep the printed text beside each number.

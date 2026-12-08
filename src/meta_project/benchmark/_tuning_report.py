@@ -1,13 +1,12 @@
-"""Tuning Run reports (ADR-0025): one file per Living Meta-analysis, stage, Prompt Set and
-set of studies in `benchmark/results/tuning/`, checked against the shared schema. They stay
-off the site until registration (ADR-0021): `build_benchmark_site_data` reads only the
-results folder itself, never this one."""
+"""Tuning Run reports (ADR-0025, ADR-0027): one file per Living Meta-analysis, stage, Prompt
+Set and set of inputs in `benchmark/results/tuning/`, checked against the shared schema. They
+stay off the site until registration (ADR-0021): `build_benchmark_site_data` reads only the
+results folder itself, never this one. Each stage's held-out report is written once."""
 
 import json
+from collections.abc import Iterable
 from pathlib import Path
-from typing import TypedDict
-
-import jsonschema
+from typing import Literal, TypedDict
 
 from meta_project.benchmark._back_test_set import BenchmarkError
 from meta_project.benchmark._extraction_tuning import (
@@ -16,14 +15,21 @@ from meta_project.benchmark._extraction_tuning import (
     Split,
 )
 from meta_project.benchmark._report import (
-    SCHEMA_PATH,
-    BenchmarkSchemaError,
     ExtractionAgreementJson,
     LivingMetaAnalysisRefJson,
+    RecordVerdictJson,
     RobAgreementJson,
+    ScreeningScoreJson,
+    StageRatesJson,
     extraction_agreement_json,
+    record_verdicts_json,
     rob_agreement_json,
+    stage_rates_json,
+    validate_against_schema,
 )
+from meta_project.benchmark._scoring import Disagreement, DisagreementKind, Stage
+from meta_project.benchmark._screening_tuning import KindScore, ScreeningTuningResult
+from meta_project.search import RecordKind
 
 TUNING_DIR = "tuning"
 
@@ -60,11 +66,18 @@ def extraction_tuning_report_path(
 def refuse_second_held_out(results_dir: Path, living_meta_analysis_id: str) -> None:
     """A Living Meta-analysis's held-out studies are scored once, so the held-out score is
     never tuned on (#89): refused while a held-out report is in `results_dir`."""
-    pattern = f"extraction--{living_meta_analysis_id}--*--held-out.json"
-    if earlier := sorted((results_dir / TUNING_DIR).glob(pattern)):
+    _refuse_second(results_dir, "extraction", living_meta_analysis_id, "studies")
+
+
+def refuse_second_screening_held_out(results_dir: Path, living_meta_analysis_id: str) -> None:
+    """The same for its Held-out Batches."""
+    _refuse_second(results_dir, "screening", living_meta_analysis_id, "Batches")
+
+
+def _refuse_second(results_dir: Path, stage: str, lma: str, what: str) -> None:
+    if earlier := sorted((results_dir / TUNING_DIR).glob(f"{stage}--{lma}--*--held-out.json")):
         raise BenchmarkError(
-            f"{living_meta_analysis_id}'s held-out studies were already scored ({earlier[0]}): "
-            "they are scored once"
+            f"{lma}'s held-out {what} were already scored ({earlier[0]}): they are scored once"
         )
 
 
@@ -99,13 +112,154 @@ def write_extraction_tuning_report(
             for score in result.scores
         ],
     }
-    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-    try:
-        jsonschema.validate(
-            report, {"$defs": schema["$defs"], "$ref": "#/$defs/ExtractionTuningRun"}
-        )
-    except jsonschema.ValidationError as error:
-        raise BenchmarkSchemaError(error.message) from error
+    validate_against_schema(report, "ExtractionTuningRun")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return path
+
+
+class ScreeningPromptSetJson(TypedDict):
+    id: str
+    fingerprint: str
+    locked: bool
+    label: str
+    triageModel: str
+    eligibilityModel: str
+
+
+class SnapshotWindowJson(TypedDict):
+    searchedFrom: str
+    through: str
+    takenOn: str
+
+
+class SignOffJson(TypedDict):
+    by: str
+    date: str
+
+
+class RecordKindScoreJson(TypedDict):
+    kind: RecordKind
+    recordsScreened: int
+    recordsHeldForHuman: int
+    specificity: StageRatesJson
+
+
+class ScreeningDisagreementJson(TypedDict):
+    kind: DisagreementKind
+    study: str | None
+    stage: Stage
+    referenceDecision: Literal["include", "exclude"] | None
+    referenceReason: str | None
+    records: list[RecordVerdictJson]
+
+
+class ScreeningTuningRunJson(TypedDict):
+    livingMetaAnalysis: str
+    promptSet: ScreeningPromptSetJson
+    batches: list[int]
+    heldOut: bool
+    ranOn: str
+    codeVersion: str | None
+    snapshot: SnapshotWindowJson
+    referenceSignedOff: SignOffJson | None
+    recordsScreened: int
+    recordsHeldForHuman: int
+    screening: ScreeningScoreJson
+    byRecordKind: list[RecordKindScoreJson]
+    abstractsChanged: list[str]
+    abstractsUnavailable: list[str]
+    disagreements: list[ScreeningDisagreementJson]
+
+
+def screening_tuning_report_path(
+    results_dir: Path,
+    living_meta_analysis_id: str,
+    prompt_set_id: str,
+    batches: Iterable[int],
+    held_out: bool,
+) -> Path:
+    """`screening--<lma>--<prompt set>--batches-1-2.json`, or `...--held-out.json` for the
+    one run of every Held-out Batch."""
+    which = "held-out" if held_out else "batches-" + "-".join(str(n) for n in sorted(batches))
+    name = f"screening--{living_meta_analysis_id}--{prompt_set_id}--{which}.json"
+    return results_dir / TUNING_DIR / name
+
+
+def write_screening_tuning_report(
+    result: ScreeningTuningResult, results_dir: Path, code_version: str | None
+) -> Path:
+    """Write the report, replacing an earlier run of the same Prompt Set on the same Batches
+    (git keeps the old one). The held-out report is written once: a second is refused."""
+    lma = result.living_meta_analysis_id
+    if result.held_out:
+        refuse_second_screening_held_out(results_dir, lma)
+    report = screening_tuning_run_json(result, code_version)
+    validate_against_schema(report, "ScreeningTuningRun")
+    path = screening_tuning_report_path(
+        results_dir, lma, result.prompt_set.id, result.batches, result.held_out
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return path
+
+
+def screening_tuning_run_json(
+    result: ScreeningTuningResult, code_version: str | None
+) -> ScreeningTuningRunJson:
+    prompt_set, score = result.prompt_set, result.score
+    version = prompt_set.version
+    signed_off = result.reference_signed_off
+    return {
+        "livingMetaAnalysis": result.living_meta_analysis_id,
+        "promptSet": {
+            "id": prompt_set.id,
+            "fingerprint": prompt_set.fingerprint(),
+            "locked": result.prompt_set_locked,
+            "label": version.label,
+            "triageModel": version.triage_model,
+            "eligibilityModel": version.eligibility_model,
+        },
+        "batches": list(result.batches),
+        "heldOut": result.held_out,
+        "ranOn": result.ran_on.isoformat(),
+        "codeVersion": code_version,
+        "snapshot": {
+            "searchedFrom": result.snapshot_window.start.isoformat(),
+            "through": result.snapshot_window.end.isoformat(),
+            "takenOn": result.snapshot_taken_on.isoformat(),
+        },
+        "referenceSignedOff": (
+            None if signed_off is None else {"by": signed_off.by, "date": signed_off.on.isoformat()}
+        ),
+        "recordsScreened": score.records_screened,
+        "recordsHeldForHuman": score.records_held_for_human,
+        "screening": {
+            "sensitivity": stage_rates_json(score.sensitivity),
+            "specificity": stage_rates_json(score.specificity),
+        },
+        "byRecordKind": [_kind(k) for k in result.by_record_kind],
+        "abstractsChanged": list(result.abstracts_changed),
+        "abstractsUnavailable": list(result.abstracts_unavailable),
+        "disagreements": [_disagreement(d) for d in score.disagreements],
+    }
+
+
+def _kind(score: KindScore) -> RecordKindScoreJson:
+    return {
+        "kind": score.kind,
+        "recordsScreened": score.records_screened,
+        "recordsHeldForHuman": score.records_held_for_human,
+        "specificity": stage_rates_json(score.specificity),
+    }
+
+
+def _disagreement(d: Disagreement) -> ScreeningDisagreementJson:
+    return {
+        "kind": d.kind,
+        "study": d.study,
+        "stage": d.stage,
+        "referenceDecision": d.reference_decision,
+        "referenceReason": d.reference_reason,
+        "records": record_verdicts_json(d.records),
+    }

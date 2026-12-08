@@ -11,6 +11,7 @@ the same answer instead of asking again for a better one.
 
 import hashlib
 import json
+import threading
 from collections.abc import Mapping
 from dataclasses import asdict
 from pathlib import Path
@@ -24,20 +25,27 @@ _NOT_SENT = frozenset({"subject"})
 
 class RecordedReplies:
     """An `LlmClient` that answers a request it has already seen from `path` (JSON lines,
-    one per reply) and asks `model` only for new ones, adding each answer as it comes."""
+    one per reply) and asks `model` only for new ones, adding each answer as it comes.
+
+    Safe to call from several threads at once (the screening Tuning Run screens a few
+    records at a time, ADR-0027)."""
 
     def __init__(self, path: Path, model: LlmClient) -> None:
         self.path = path
         self._model = model
         self._replies = _read(path)
+        self._lock = threading.Lock()
         self.asked = 0
         """Requests this run sent to the model (not answered from `path`)."""
 
     def complete_json(self, request: LlmRequest) -> LlmReply:
         key = request_key(request)
-        if key in self._replies:
-            return _answer(self._replies[key])
-        self.asked += 1
+        with self._lock:
+            kept = self._replies.get(key)
+            if kept is None:
+                self.asked += 1
+        if kept is not None:
+            return _answer(kept)
         try:
             reply = self._model.complete_json(request)
         except LlmError as error:
@@ -48,10 +56,11 @@ class RecordedReplies:
 
     def _keep(self, key: str, subject: str, line: Mapping[str, Any]) -> None:
         entry = {"request": key, "subject": subject, **line}
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.path.open("a", encoding="utf-8") as file:
-            file.write(json.dumps(entry, ensure_ascii=False) + "\n")
-        self._replies[key] = entry
+        with self._lock:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with self.path.open("a", encoding="utf-8") as file:
+                file.write(json.dumps(entry, ensure_ascii=False) + "\n")
+            self._replies[key] = entry
 
 
 def request_key(request: LlmRequest) -> str:

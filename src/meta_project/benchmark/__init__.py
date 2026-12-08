@@ -12,6 +12,9 @@ paper and never as a CI gate (ADR-0003).
 - Reference screening (#92): two reviewers' decisions on every snapshot record, checked
   (`check_decisions`), reconciled into the Maintainer's check list (`reconcile`), and, once
   signed off as the Reference Set, split into Batches (`split_into_batches`).
+- Screening Tuning Runs (#94, ADR-0027): any screening Prompt Set run on chosen Batches of
+  a Record Snapshot and scored against the Reference Set with the back-test's scoring;
+  every model reply kept, and Held-out Batches only once, with a locked Prompt Set.
 - Extraction Tuning Runs (#99, ADR-0025): any extraction Prompt Set, run on fixed studies
   and scored against the reference extraction and the Seeds' own data; every model reply is
   kept, so a stopped run carries on, and held-out studies need a locked Prompt Set.
@@ -106,6 +109,10 @@ from meta_project.benchmark._reference_set import (
     read_decisions,
     read_reference_set,
 )
+from meta_project.benchmark._reference_standard import (
+    ReferenceStandard,
+    ReferenceStudy,
+)
 from meta_project.benchmark._report import (
     BENCHMARK_FILE,
     BenchmarkSchemaError,
@@ -137,6 +144,11 @@ from meta_project.benchmark._scoring import (
     StageRates,
     score_screening,
 )
+from meta_project.benchmark._screening_tuning import (
+    KindScore,
+    ScreeningTuningResult,
+    run_screening_tuning,
+)
 from meta_project.benchmark._statistics import (
     GemtcSuite,
     NetmetaSuite,
@@ -146,7 +158,11 @@ from meta_project.benchmark._statistics import (
     SuiteResult,
     run_statistics,
 )
-from meta_project.benchmark._tuning_report import write_extraction_tuning_report
+from meta_project.benchmark._tuning_report import (
+    refuse_second_screening_held_out,
+    write_extraction_tuning_report,
+    write_screening_tuning_report,
+)
 from meta_project.benchmark._worklist import WorklistChunk, WorklistEntry, worklist_chunks
 
 __all__ = [
@@ -185,6 +201,7 @@ __all__ = [
     "GemtcSuite",
     "HeldForHuman",
     "IncludedAs",
+    "KindScore",
     "ListedNotPooled",
     "LoadedSnapshot",
     "NetmetaSuite",
@@ -201,6 +218,8 @@ __all__ = [
     "ReferenceDecision",
     "ReferenceScore",
     "ReferenceSet",
+    "ReferenceStandard",
+    "ReferenceStudy",
     "Replaces",
     "Reviewer",
     "RobAgreementScore",
@@ -209,6 +228,7 @@ __all__ = [
     "RuleCoverage",
     "ScreenedAs",
     "ScreeningScore",
+    "ScreeningTuningResult",
     "SeedStudy",
     "SignOff",
     "SnapshotRecord",
@@ -234,11 +254,13 @@ __all__ = [
     "read_record_snapshot",
     "read_reference_set",
     "reconcile",
+    "refuse_second_screening_held_out",
     "rule_coverage",
     "run_back_test",
     "run_benchmark",
     "run_dummy_studies",
     "run_extraction_tuning",
+    "run_screening_tuning",
     "run_statistics",
     "score_extraction",
     "score_rob_agreement",
@@ -252,4 +274,5 @@ __all__ = [
     "write_benchmark_run_report",
     "write_check_list",
     "write_extraction_tuning_report",
+    "write_screening_tuning_report",
 ]

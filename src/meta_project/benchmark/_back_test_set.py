@@ -5,11 +5,12 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
-from typing import Any, Literal, cast
+from typing import Any, cast
 
 from meta_project.benchmark._identifiers import identifier_keys
+from meta_project.benchmark._reference_standard import ReferenceStudy, StudyDecision
 
-SeedDecision = Literal["include", "exclude"]
+SeedDecision = StudyDecision
 
 
 class BenchmarkError(ValueError):
@@ -47,6 +48,14 @@ class BackTestSet:
     queries: Mapping[str, str] | None = None
     """Search queries (source name -> query) for a Living Meta-analysis that has no Search
     Strategy yet; one that has is always back-tested with its own."""
+
+    @property
+    def reference_studies(self) -> tuple[ReferenceStudy, ...]:
+        """The Seed's studies as the reference standard a back-test is scored against."""
+        return tuple(
+            ReferenceStudy(s.label, s.seed_decision, s.seed_reason, study_identifiers(s))
+            for s in self.studies
+        )
 
 
 def load_back_test_set(path: Path) -> BackTestSet:

@@ -400,3 +400,109 @@ export interface ExtractionTuningRun {
     rob: RobAgreement;
   }[];
 }
+/**
+ * One screening Tuning Run (#94, ADR-0027): a screening Prompt Set run on chosen Batches of a Living Meta-analysis's Record Snapshot and scored against its Reference Set. Kept in benchmark/results/tuning/, off the site until registration (ADR-0021), so `BenchmarkResults` never holds one.
+ *
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "ScreeningTuningRun".
+ */
+export interface ScreeningTuningRun {
+  livingMetaAnalysis: string;
+  promptSet: ScreeningPromptSet;
+  /**
+   * The Batches screened, by number.
+   *
+   * @minItems 1
+   */
+  batches: [number, ...number[]];
+  /**
+   * Whether this is the run of every Held-out Batch. A Living Meta-analysis has one, with a locked Prompt Set; its score is the one reported in the paper and PROSPERO.
+   */
+  heldOut: boolean;
+  ranOn: string;
+  /**
+   * The commit the run used, when known.
+   */
+  codeVersion: string | null;
+  snapshot: {
+    searchedFrom: string;
+    through: string;
+    takenOn: string;
+  };
+  /**
+   * Who signed off the Reference Set and when; null before sign-off.
+   */
+  referenceSignedOff: {
+    by: string;
+    date: string;
+  } | null;
+  recordsScreened: number;
+  /**
+   * Records with an uncertain eligibility decision, held for a human. They count as kept.
+   */
+  recordsHeldForHuman: number;
+  /**
+   * Sensitivity is per study the Reference Set includes: kept if any of its records is kept (included or uncertain). Specificity is per record that belongs to no included study: agreed if excluded.
+   */
+  screening: {
+    sensitivity: StageRates;
+    specificity: StageRates;
+  };
+  /**
+   * Record-level figures for each kind of record screened. Registry Results are reported apart: a snapshot keeps some the daily run would drop (ADR-0024).
+   */
+  byRecordKind: RecordKindScore[];
+  /**
+   * Records whose abstract no longer matched the snapshot's hash, so they were screened on today's.
+   */
+  abstractsChanged: string[];
+  /**
+   * Records their source no longer had, so they were screened on the title alone.
+   */
+  abstractsUnavailable: string[];
+  disagreements: ScreeningDisagreement[];
+}
+/**
+ * The screening Prompt Set a Tuning Run scored: its id, fingerprint (ADR-0023), whether it is locked, and the models it calls.
+ *
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "ScreeningPromptSet".
+ */
+export interface ScreeningPromptSet {
+  id: string;
+  fingerprint: string;
+  locked: boolean;
+  label: string;
+  triageModel: string;
+  eligibilityModel: string;
+}
+/**
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "RecordKindScore".
+ */
+export interface RecordKindScore {
+  kind: "journal_article" | "preprint" | "registry_result";
+  recordsScreened: number;
+  recordsHeldForHuman: number;
+  specificity: StageRates;
+}
+/**
+ * A study the Reference Set includes that the automation lost, or a record it kept that the Reference Set did not include.
+ *
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "ScreeningDisagreement".
+ */
+export interface ScreeningDisagreement {
+  kind: "missed_included_study" | "kept_record_not_included";
+  /**
+   * The study's label, or null for a record that reports no trial.
+   */
+  study: string | null;
+  stage: "search" | "triage" | "eligibility";
+  referenceDecision: "include" | "exclude" | null;
+  /**
+   * The Reference Set's reason for excluding the record.
+   */
+  referenceReason: string | null;
+  records: RecordVerdict[];
+}

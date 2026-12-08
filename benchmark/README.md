@@ -57,6 +57,21 @@ LLM_BACKEND=claude-code uv run meta-project-benchmark tune extraction <living-me
 
 Every model reply is kept in `checkpoints/tuning/<living-meta-analysis>/extraction--<prompt set>.jsonl` (not committed), so a run stopped by the usage limit carries on where it stopped when run again. `--studies held-out` scores the held-out studies: only with a locked Prompt Set, and once. Reports go to `results/tuning/` and stay off the site until registration.
 
+## Screening Tuning Runs (#94)
+
+A Tuning Run screens the records of chosen Batches of a Record Snapshot with any screening Prompt Set, and scores the result against the Reference Set with the back-test's scoring (ADR-0027). It runs no search and writes nothing to the evidence store. Run it by hand on the Maintainer's subscription:
+
+```sh
+LLM_BACKEND=claude-code uv run meta-project-benchmark tune screening <living-meta-analysis> --prompt-set <id> --batches 1,2,3
+```
+
+- It reads `reference/<living-meta-analysis>/`: the snapshot (`snapshot.json`, `records.jsonl`), the Reference Set and its Batches (#92, ADR-0026).
+- Every model reply is kept in `checkpoints/tuning/<living-meta-analysis>/screening--<prompt set>.jsonl` (not committed). Run the same command again after the usage limit or the Spending Cap stops it: replies already kept are reused, so no record is sent to the model twice. `--at-a-time` sets how many records are screened at once (4 by default).
+- It writes `results/tuning/screening--<living-meta-analysis>--<prompt set>--batches-<n>-<m>.json`: sensitivity per included study and specificity per other record, at triage, eligibility and overall; the records held for a human; Registry Results apart from articles; records whose abstract changed or is gone; and every disagreement, with the pipeline's reason beside the reference's. These reports stay off the site until registration (ADR-0021).
+- The Held-out Batches are scored by naming them all in `--batches`, and nothing else with them, only with a locked Prompt Set, and once per Living Meta-analysis: it writes `screening--<living-meta-analysis>--<prompt set>--held-out.json`, which says `"heldOut": true` and is never replaced.
+
+Commit the report and the `llm-spend/benchmark/` lines the run wrote.
+
 ## Back-tests (#22)
 
 A back-test runs the real daily search and screening blind over a past window, from an as-of date to the Seed's last search, and scores it against the Seed's own included and excluded studies.
@@ -72,7 +87,7 @@ uv run meta-project-benchmark back-test benchmark/back-tests/<living-meta-analys
 
 The records screened are saved after each search window in `checkpoints/<back-test set>/` (not committed). A run stopped by the plan's usage limit or the Spending Cap carries on from there when you run the same command again, so it loses at most the window it was in. The checkpoint belongs to one back-test (window, queries, eligibility rule and screening version): a run that differs in any of them is refused, so delete the folder to start over. It is kept after the report is written, so running the same back-test again only re-scores it.
 
-To run it on the Maintainer's Claude subscription instead of an API key (ADR-0020), set `LLM_BACKEND=claude-code`. Back-tests count against the same Spending Cap as the daily run, so commit the `llm-spend/` lines it writes along with the report.
+To run it on the Maintainer's Claude subscription instead of an API key (ADR-0020), set `LLM_BACKEND=claude-code`. Like every Benchmark command, it counts against the Benchmark's own Spending Cap (`LLM_BENCHMARK_CAP_USD`, $200 a month at API prices if unset), apart from the daily run's, so commit the `llm-spend/benchmark/` lines it writes along with the report.
 
 The site's Benchmark page (`#benchmark`) is built from every report in `results/` by `meta-project-benchmark build-site --out site/public/data`, which CI runs before each deploy.
 
