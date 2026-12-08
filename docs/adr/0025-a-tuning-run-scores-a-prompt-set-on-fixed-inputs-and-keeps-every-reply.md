@@ -15,7 +15,7 @@ Each reference is reported apart: agreement on Outcomes and on arms (or contrast
 
 **Reports.** `benchmark/results/tuning/extraction--<living-meta-analysis>--<prompt set>--<tuning|held-out>.json`, checked against `ExtractionTuningRun` in `schema/benchmark.schema.json`, with the Prompt Set, whether it was locked, the run date and the commit. `build_benchmark_site_data` reads only the results folder itself, so Tuning Runs stay off the site until registration (ADR-0021).
 
-**Source text.** The daily run's providers, in its order (`retrieval.best_open_source`, now the one place that order is set): posted registry results, open-access full text, then the abstract. The back-test keeps its own two providers.
+**Source text.** The daily run's providers, in its order (`retrieval.best_open_source`, now the one place that order is set): posted registry results, open-access full text, then the abstract. The back-test uses the same function, so it reads what the daily run reads (#22).
 
 ## Consequences
 
