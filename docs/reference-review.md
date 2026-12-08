@@ -25,17 +25,27 @@ It writes `benchmark/worklists/chunk-NNN.md` (not committed: it holds abstracts)
 
 For each pilot the record is listed for, decide **include** or **exclude** against that pilot's eligibility criteria, and nothing else.
 
-**Include** a record when it reports a randomised controlled trial that meets every criterion of the pilot: population, intervention, comparator and design. That covers the main report, a secondary or post-hoc analysis of the trial, a later report of its randomised period, a pooled report of several eligible trials, and a Registry Result whose trial is eligible. A trial whose results report none of the pilot's outcomes is still included: outcomes are not a screening criterion.
+**Include** a record when it reports a randomised controlled trial that meets every criterion of the pilot: population, intervention, comparator and design. That covers the main report, a secondary, post-hoc or observational analysis of the trial's data, a later report of its randomised period, a report of several eligible trials whose first full results were published together, and a Registry Result whose trial is eligible. A trial whose results report none of the pilot's outcomes is still included: outcomes are not a screening criterion.
+
+A **pooled analysis of several trials** (a post-hoc or integrated analysis, an exposure-response or other model across trials) that are reported on their own is excluded, `other: pooled analysis of several trials`, with no study (`null`): the trials' own reports carry their data, and joining their IDs would merge a whole drug programme into one study. A post-hoc analysis of one trial is still that trial's report, and so is a post-hoc analysis of trials whose first full results were published together (they are one study: label it with their joined IDs), even when it gives results per trial. "Reported on their own" means in their own journal articles; results posted on a registry don't count. An analysis that joins a trial, or trials first published together, with another trial reported on its own (such as its open-label extension study) is a pooled analysis. A pooled analysis that an earlier reason already excludes (its trials are ineligible) takes that reason instead, and still has no study (`null`).
+
+An **economic evaluation** that analyses the costs and outcomes collected within one trial is a secondary analysis of it; a cost-effectiveness model that only takes a trial's results as inputs is `not a trial report`, with no study (`null`).
+
+A **plain-language summary** of a trial is `not a trial report`, with the trial's label.
+
+A **correction notice** is `not a trial report` unless it reports new or changed results, in which case it is a report of its trial. A **retraction notice** is `not a trial report`, and the retracted article itself is excluded too, `other: retracted`; both keep the trial's label.
 
 **Exclude** anything else, with a reason that starts with one of these categories and a colon, then says briefly why (`check-decisions` refuses any other start):
 
 - `not a trial report`: a review, meta-analysis, guideline, commentary, letter, case report, correction or retraction notice, or a study that is not a trial (observational, laboratory, animal).
-- `not randomised`: single-arm, open-label extension without randomised comparison, non-randomised or quasi-randomised.
-- `population`: not atopic dermatitis, or not the pilot's population. Systemic: moderate-to-severe AD as each trial defines it; exclude trials in mild AD only and trials limited to other eczema or dermatitis. Topical: any clinically diagnosed AD at any severity; exclude clinically infected eczema and other forms of eczema; a trial that also enrols other people is eligible only if it reports the people with AD separately.
-- `intervention`: not an eligible treatment for the pilot. Systemic: a systemic immunomodulatory medication given for at least 8 weeks, alone or with topical treatment; not phototherapy, antihistamines, supplements, probiotics or topical treatment alone. Topical: a topical anti-inflammatory used for at least one week in a standard licensed regimen (once or twice daily); not emollients, antibiotics, complementary therapies, probiotics, bandaging or wet wraps, phototherapy, lasers, historical treatments no longer used (such as coal tar), or a systemic treatment added to the topical one; trials where both arms use oral antihistamines are excluded too.
-- `comparator`: the comparison the pilot excludes (topical: the same treatment applied in a different way). Different doses or concentrations of one drug are an eligible comparison in both pilots.
 - `no results`: a protocol, a design paper or a registration without results.
 - `preprint`.
+- `not randomised`: single-arm, an open-label extension study without randomised comparison, non-randomised or quasi-randomised. A period or arm inside an eligible trial's own protocol (an open-label escape arm, a maintenance, withdrawal or long-term period) is not this: a report of it is a report of the trial, included like any secondary analysis.
+- `population`: not atopic dermatitis, or not the pilot's population. Systemic: moderate-to-severe AD as each trial defines it; exclude trials in mild AD only and trials limited to other eczema or dermatitis. Topical: any clinically diagnosed AD at any severity; exclude clinically infected eczema and other forms of eczema; a trial that also enrols other people is eligible only if it reports the people with AD separately.
+- `intervention`: not an eligible treatment for the pilot. Systemic: a systemic immunomodulatory medication given for at least 8 weeks, alone or with topical treatment; not phototherapy, antihistamines, supplements, probiotics or topical treatment alone. Topical: a topical anti-inflammatory used for at least one week in a standard licensed regimen (once or twice daily); not emollients, antibiotics, complementary therapies, probiotics, bandaging or wet wraps, phototherapy, lasers, historical treatments no longer used (such as coal tar), or a systemic treatment added to the topical one; trials where both arms use oral antihistamines are excluded too.
+- A systemic trial in mild-to-moderate AD is not excluded on population: the protocol excludes only trials in mild AD alone. Include it with a reason starting `unsure:` that says so.
+- A systemic trial whose drug is long-acting and given in fewer doses than 8 weeks of treatment would take (one infusion, two a month apart, or a short course whose drug may still act at 8 weeks) is not excluded on intervention either: include it with a reason starting `unsure:` that says so.
+- `comparator`: the comparison the pilot excludes (topical: the same treatment applied in a different way). Different doses or concentrations of one drug are an eligible comparison in both pilots.
 - `other`: say what.
 
 Check in that order and give the first reason that applies. When the abstract does not settle a criterion (randomisation, the population's severity, treatment length, a systemic co-treatment), read the full text before deciding:
@@ -55,10 +65,10 @@ A record with no abstract, or whose source no longer has it (marked in the workl
 Give every included record, and every excluded record that reports or registers a specific trial (a protocol, a Registry Result of an ineligible trial, a letter about one trial), the label of its **study**:
 
 - the trial's registry ID (`NCT05131477`, `EUCTR2021-001234-12`, `JPRN-jRCT2031210123`...), from the record or the full text; if a trial has several, use its NCT number;
-- for a joint report of several trials, their IDs joined by `+` in any order (`NCT03131648+NCT03160885`). Records sharing any one ID are one study, so a later report of one of those trials alone keeps its own ID;
-- for a trial with no registry ID you can find, `firstauthor-year-drug` in lower case (`smith-2025-tapinarof`), and the same label on its other records.
+- for a joint report of several trials, giving the first full results of trials published together (such as twin phase 3 trials in one paper), their IDs joined by `+` in any order (`NCT03131648+NCT03160885`): the IDs of every trial whose first full results it gives, eligible or not. A protocol or design paper covering several trials has no study (`null`): joining a programme's IDs would merge its trials into one study. Records sharing any one ID are one study, so a later report of one of those trials alone keeps its own ID. Never join IDs for a pooled, post-hoc or modelling analysis of trials already reported on their own: see above;
+- for a trial with no registry ID you can find, `firstauthor-year-drug` in lower case (`smith-2025-tapinarof`), and the same label on its other records. If a later record gives that trial's registry ID, use the ID from then on, and change the earlier records' label to it too (that edit to an earlier chunk is allowed).
 
-Only trials in people get a study label, eligible or not. A review, an observational or animal study, or any other record that reports no trial has no study (`null`). A correction notice gets the label of the trial it corrects.
+Only trials in people get a study label, eligible or not. A review, an observational or animal study, or any other record that reports no trial has no study (`null`). A correction or retraction notice gets the label of the trial it concerns.
 
 A chunk may hold no records for one pilot: write that pilot's file anyway, empty.
 
@@ -86,7 +96,7 @@ After each chunk, check what you have written so far:
 uv run meta-project-benchmark check-decisions benchmark/reference/<pilot> benchmark/reference/<pilot>/reviewers/<your name> --partial
 ```
 
-and fix any problem it lists before moving on. Once every chunk is done, run it without `--partial`: it must say `complete` for each pilot. A chunk file is never edited after the next chunk starts, except to fix a problem the check lists.
+and fix any problem it lists before moving on. Once every chunk is done, run it without `--partial`: it must say `complete` for each pilot. A chunk file is never edited after the next chunk starts, except to fix a problem the check lists, or to bring it in line with a change to this procedure once you are told of one.
 
 ## After both reviewers finish
 

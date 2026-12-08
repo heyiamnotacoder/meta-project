@@ -1,0 +1,4136 @@
+{
+  "livingMetaAnalysis": "topical-ad",
+  "reviewers": [
+    "reviewer-1",
+    "reviewer-2"
+  ],
+  "seed": 92,
+  "agreedExcludes": 4123,
+  "items": [
+    {
+      "id": "D1",
+      "kind": "disagreement",
+      "keys": [
+        "pubmed:37669855"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:37669855",
+          "decision": "exclude",
+          "reason": "intervention: secondary analysis of a Pierre Fabre RCT of emollient maintenance vs no emollient in children aged 2-6 (registry NCT01779258); emollients are not eligible",
+          "study": "NCT01779258",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:37669855",
+          "decision": "include",
+          "reason": "unsure: secondary (measurement-property) analysis of a 12-week RCT in children aged 2-6 with AD; abstract does not name the trial's interventions and no open-access full text",
+          "study": "barbarot-2023-po-scorad-rct",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "disagreement",
+      "keys": [
+        "pubmed:38408443"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38408443",
+          "decision": "include",
+          "reason": "unsure: 1.5% palmitoylethanolamide (Levagen+) cream twice daily for 4 weeks vs standard moisturiser; unclear whether PEA counts as a topical anti-inflammatory or a cosmetic emollient, and how AD was diagnosed",
+          "study": "NCT05003453",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38408443",
+          "decision": "exclude",
+          "reason": "intervention: palmitoylethanolamide cosmeceutical cream vs moisturiser, not an established topical anti-inflammatory",
+          "study": "NCT05003453",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "disagreement",
+      "keys": [
+        "pubmed:38754875"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38754875",
+          "decision": "exclude",
+          "reason": "not a trial report: survey of cohort participants on reasons for poor recruitment to the embedded TCS trial; no trial outcomes reported",
+          "study": "van-halewijn-2024-fluticasone",
+          "read": "full_text"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38754875",
+          "decision": "include",
+          "reason": "unsure: survey on failed recruitment to the embedded Rotterdam Eczema Study RCT (fluticasone propionate vs hydrocortisone in children); reports the 32 randomised children's baseline by arm but no trial outcomes",
+          "study": "NTR6679",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "kind": "disagreement",
+      "keys": [
+        "pubmed:40697652"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:40697652",
+          "decision": "exclude",
+          "reason": "intervention: indigo naturalis (Lindioil) herbal ointment, complementary therapy, compared with tacrolimus",
+          "study": "NCT03614221",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:40697652",
+          "decision": "include",
+          "reason": "unsure: Lindioil (indigo naturalis extract) may count as a complementary/herbal therapy rather than an eligible topical anti-inflammatory; comparator is tacrolimus 0.1%, 6-week crossover periods",
+          "study": "NCT03614221",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "kind": "disagreement",
+      "keys": [
+        "pubmed:41288926"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41288926",
+          "decision": "include",
+          "reason": "unsure: economic model comparing ruxolitinib cream with dupilumab, built on a post hoc analysis of TRuE-AD1/2 patient-level data; may be a cost model (not a trial report) rather than a within-trial evaluation",
+          "study": "NCT03745638+NCT03745651",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41288926",
+          "decision": "exclude",
+          "reason": "not a trial report: cost model built on published TRuE-AD1/2 trial results",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I1",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:37394952"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:37394952",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT00120523",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:37394952",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT00120523",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I2",
+      "kind": "agreed_include",
+      "keys": [
+        "clinicaltrials.gov:NCT03745638",
+        "clinicaltrials.gov:NCT03745651",
+        "pubmed:37830436",
+        "pubmed:38297490",
+        "pubmed:38698175",
+        "pubmed:38995504",
+        "pubmed:39375281",
+        "pubmed:39546129",
+        "pubmed:41678112"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT03745638",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT03745638",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT03745638",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT03745638",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT03745651",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT03745651",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT03745651",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT03745651",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:37830436",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT03745638+NCT03745651",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:37830436",
+          "decision": "include",
+          "reason": "pooled post hoc analysis of the randomised vehicle-controlled period of TRuE-AD1 and TRuE-AD2",
+          "study": "NCT03745638+NCT03745651",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38297490",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT03745638+NCT03745651",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38297490",
+          "decision": "include",
+          "reason": "post hoc analysis of TRuE-AD1 and TRuE-AD2 (first published together), including their long-term safety period",
+          "study": "NCT03745638+NCT03745651",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38698175",
+          "decision": "include",
+          "reason": "pooled adolescent analysis of TRuE-AD1 and TRuE-AD2 (first results published together); ruxolitinib cream vs vehicle",
+          "study": "NCT03745638+NCT03745651",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38698175",
+          "decision": "include",
+          "reason": "post hoc analysis of TRuE-AD1 and TRuE-AD2 (first published together), including their long-term safety period",
+          "study": "NCT03745638+NCT03745651",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38995504",
+          "decision": "include",
+          "reason": "post hoc higher-severity subgroup of TRuE-AD1 and TRuE-AD2 (first results published together); ruxolitinib cream vs vehicle",
+          "study": "NCT03745638+NCT03745651",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38995504",
+          "decision": "include",
+          "reason": "post hoc analysis of TRuE-AD1 and TRuE-AD2 (first published together), including their long-term safety period",
+          "study": "NCT03745638+NCT03745651",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39375281",
+          "decision": "include",
+          "reason": "post hoc analysis by previous medication of TRuE-AD1 and TRuE-AD2 (first results published together); ruxolitinib cream vs vehicle",
+          "study": "NCT03745638+NCT03745651",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39375281",
+          "decision": "include",
+          "reason": "post hoc analysis of TRuE-AD1 and TRuE-AD2 (first published together), including their long-term safety period",
+          "study": "NCT03745638+NCT03745651",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39546129",
+          "decision": "include",
+          "reason": "pooled PRO analysis of TRuE-AD1/2 (first results published together); ruxolitinib cream twice daily vs vehicle for 8 weeks",
+          "study": "NCT03745638+NCT03745651",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39546129",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT03745638+NCT03745651",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41678112",
+          "decision": "include",
+          "reason": "post hoc analysis of the as-needed long-term safety period of TRuE-AD1/2 (first results published together)",
+          "study": "NCT03745638+NCT03745651",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41678112",
+          "decision": "include",
+          "reason": "post hoc analysis of the long-term safety period of TRuE-AD1 and TRuE-AD2 (first published together)",
+          "study": "NCT03745638+NCT03745651",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I3",
+      "kind": "agreed_include",
+      "keys": [
+        "clinicaltrials.gov:NCT04598269",
+        "pubmed:38299059"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT04598269",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT04598269",
+          "read": "full_text"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT04598269",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT04598269",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38299059",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT04598269",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38299059",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT04598269",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "I4",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:37936295"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:37936295",
+          "decision": "include",
+          "reason": "unsure: no abstract or open-access full text; 5-year questionnaire follow-up of the randomised Helsinki trial of topical tacrolimus vs corticosteroids in children aged 1-3 (EudraCT 2012-002412-95); unclear if reported by randomised group",
+          "study": "EUCTR2012-002412-95",
+          "read": "title"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:37936295",
+          "decision": "include",
+          "reason": "5-year follow-up analysis of the Helsinki randomised trial of topical tacrolimus vs mild corticosteroids in young children with AD (no abstract or open full text)",
+          "study": "salava-2024-tacrolimus",
+          "read": "title"
+        }
+      ]
+    },
+    {
+      "id": "I5",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:38047249"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38047249",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT04615962",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38047249",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT04615962",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I6",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:38117526"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38117526",
+          "decision": "include",
+          "reason": "AD patients reported separately from psoriasis",
+          "study": "NCT04664153",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38117526",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT04664153",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I7",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:38168053"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38168053",
+          "decision": "include",
+          "reason": "unsure: secondary methodological analysis (POEM recall error) of an unnamed clinical trial in 247 AD patients aged 12-65; trial, its treatments and design not identified in the abstract, no open-access full text",
+          "study": "duverdier-2024-poem",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38168053",
+          "decision": "include",
+          "reason": "unsure: secondary analysis of an unidentified clinical trial (247 AD patients aged 12-65); intervention, comparator and randomisation not stated and no open-access full text",
+          "study": "duverdier-2024-unidentified-trial",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I8",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:38206678"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38206678",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT02118766+NCT02118792",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38206678",
+          "decision": "include",
+          "reason": "post hoc analysis of crisaborole AD-301 and AD-302 (first published together): twice daily vs vehicle for 28 days",
+          "study": "NCT02118766+NCT02118792",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I9",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:38326978"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38326978",
+          "decision": "include",
+          "reason": "unsure: GPN279 (CCL17-neutralising compound) tested as a cosmetic cream over 4 weeks vs glycerin placebo; unclear whether it counts as a well-characterised topical anti-inflammatory and whether applied once/twice daily; no open-access full text",
+          "study": "frossard-2024-gpn279",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38326978",
+          "decision": "include",
+          "reason": "unsure: GPN279 is a first-in-class topical CCL17-neutralising agent tested as a cosmetic; unclear whether it counts as a well-characterised topical anti-inflammatory, application frequency not stated, no open-access full text",
+          "study": "frossard-2024-gpn279",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I10",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:38357778"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38357778",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT03645057",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38357778",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT03645057",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I11",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:38546803"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38546803",
+          "decision": "include",
+          "reason": "randomised withdrawal maintenance trial: crisaborole once daily vs vehicle after open-label run-in; exploratory analysis",
+          "study": "NCT04040192",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38546803",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT04040192",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I12",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:38748345"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38748345",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT04360187",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38748345",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT04360187",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I13",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:38777187",
+        "pubmed:39777610",
+        "pubmed:39799945",
+        "pubmed:40465504",
+        "pubmed:40696240",
+        "clinicaltrials.gov:NCT05032859",
+        "clinicaltrials.gov:NCT05014568"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38777187",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT05014568+NCT05032859",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38777187",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT05014568+NCT05032859",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39777610",
+          "decision": "include",
+          "reason": "post hoc PRO analysis of ADORING 1 and 2 (first results published together)",
+          "study": "NCT05014568+NCT05032859",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39777610",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT05014568+NCT05032859",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39799945",
+          "decision": "include",
+          "reason": "tolerability analysis of ADORING 1 and 2 (first results published together)",
+          "study": "NCT05014568+NCT05032859",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39799945",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT05014568+NCT05032859",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:40465504",
+          "decision": "include",
+          "reason": "post hoc itch analysis of ADORING 1/2 (first results published together)",
+          "study": "NCT05014568+NCT05032859",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:40465504",
+          "decision": "include",
+          "reason": "post hoc analysis of ADORING 1 and 2, first published together",
+          "study": "NCT05014568+NCT05032859",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:40696240",
+          "decision": "include",
+          "reason": "subgroup analysis by race and skin type of ADORING 1 and 2 (first results published together)",
+          "study": "NCT05014568+NCT05032859",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:40696240",
+          "decision": "include",
+          "reason": "subgroup analysis of ADORING 1 and 2, first published together",
+          "study": "NCT05014568+NCT05032859",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT05032859",
+          "decision": "include",
+          "reason": "ADORING 2 registry results: tapinarof cream 1% once daily vs vehicle",
+          "study": "NCT05032859",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT05032859",
+          "decision": "include",
+          "reason": "posted results of ADORING 2",
+          "study": "NCT05032859",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT05014568",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT05014568",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT05014568",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT05014568",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I14",
+      "kind": "agreed_include",
+      "keys": [
+        "clinicaltrials.gov:NCT03832010"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT03832010",
+          "decision": "include",
+          "reason": "crisaborole twice daily vs vehicle, both with background TCS, 30 days in children",
+          "study": "NCT03832010",
+          "read": "full_text"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT03832010",
+          "decision": "include",
+          "reason": "crisaborole twice daily vs vehicle (both with TCS and emollient) for 30 days in children",
+          "study": "NCT03832010",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "I15",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:39078120"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39078120",
+          "decision": "include",
+          "reason": "betamethasone 0.1% once daily vs tacrolimus 0.1% twice daily for 2 weeks then twice weekly; registry ID matched on ClinicalTrials.gov (same design, n=36), no open-access full text",
+          "study": "NCT04114097",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39078120",
+          "decision": "include",
+          "reason": "betamethasone valerate 0.1% once daily vs tacrolimus 0.1% twice daily for 2 weeks, then twice-weekly maintenance",
+          "study": "NCT04114097",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I16",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:39114823",
+        "pubmed:39588929"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39114823",
+          "decision": "include",
+          "reason": "tacrolimus 0.03% vs hydrocortisone 1% twice daily for 4 months in children",
+          "study": "NCT05607901",
+          "read": "full_text"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39114823",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT05607901",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39588929",
+          "decision": "include",
+          "reason": "tacrolimus 0.03% vs hydrocortisone 1% twice daily for 4 months in children (biomarker report)",
+          "study": "NCT05607901",
+          "read": "full_text"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39588929",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT05607901",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "I17",
+      "kind": "agreed_include",
+      "keys": [
+        "clinicaltrials.gov:NCT05127421",
+        "pubmed:40132224"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT05127421",
+          "decision": "include",
+          "reason": "ruxolitinib cream 1.5% twice daily vs vehicle for 8 weeks, face/neck AD",
+          "study": "NCT05127421",
+          "read": "full_text"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT05127421",
+          "decision": "include",
+          "reason": "ruxolitinib 1.5% cream twice daily vs vehicle for 4 weeks",
+          "study": "NCT05127421",
+          "read": "full_text"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:40132224",
+          "decision": "include",
+          "reason": "ruxolitinib cream 1.5% twice daily vs vehicle for 4 weeks, facial/neck AD",
+          "study": "NCT05127421",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:40132224",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT05127421",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I18",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:39220237"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39220237",
+          "decision": "include",
+          "reason": "within-participant randomised trial: clobetasone butyrate plus aqueous cream vs aqueous cream twice daily for 6 weeks in mild-to-moderate AD",
+          "study": "zainal-adlishah-2024-clobetasone",
+          "read": "full_text"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39220237",
+          "decision": "include",
+          "reason": "within-participant randomised trial: clobetasone butyrate twice daily for 6 weeks plus moisturiser vs moisturiser alone",
+          "study": "zainaladlishah-2024-clobetasone",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "I19",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:39269202"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39269202",
+          "decision": "include",
+          "reason": "joint first report of two Japanese phase 3 trials: ZBB4-1 (8-week randomised tapinarof 1% vs vehicle, once daily) and open-label ZBB4-2; registry IDs not found",
+          "study": "igarashi-2024-tapinarof",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39269202",
+          "decision": "include",
+          "reason": "ZBB4-1: tapinarof 1% once daily vs vehicle for 8 weeks (paper also reports open-label ZBB4-2); no registry ID found",
+          "study": "igarashi-2024-tapinarof",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I20",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:39292443",
+        "clinicaltrials.gov:NCT04773600",
+        "clinicaltrials.gov:NCT04773587"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39292443",
+          "decision": "include",
+          "reason": "joint first report of INTEGUMENT-1 and -2: roflumilast 0.15% cream vs vehicle once daily for 4 weeks",
+          "study": "NCT04773587+NCT04773600",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39292443",
+          "decision": "include",
+          "reason": "INTEGUMENT-1 and -2: roflumilast 0.15% once daily vs vehicle for 4 weeks",
+          "study": "NCT04773587+NCT04773600",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT04773600",
+          "decision": "include",
+          "reason": "INTEGUMENT-2 posted results: roflumilast 0.15% cream vs vehicle once daily for 4 weeks",
+          "study": "NCT04773600",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT04773600",
+          "decision": "include",
+          "reason": "INTEGUMENT-2 registry results: roflumilast 0.15% once daily vs vehicle for 4 weeks",
+          "study": "NCT04773600",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT04773587",
+          "decision": "include",
+          "reason": "INTEGUMENT-1 posted results: roflumilast 0.15% cream vs vehicle once daily for 4 weeks",
+          "study": "NCT04773587",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT04773587",
+          "decision": "include",
+          "reason": "INTEGUMENT-1 registry results: roflumilast 0.15% once daily vs vehicle for 4 weeks",
+          "study": "NCT04773587",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I21",
+      "kind": "agreed_include",
+      "keys": [
+        "clinicaltrials.gov:NCT05375955"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT05375955",
+          "decision": "include",
+          "reason": "PF-07038124 (topical PDE4 inhibitor) ointment 0.01%/0.03% vs vehicle once daily for 12 weeks; AD cohort reported separately from psoriasis",
+          "study": "NCT05375955",
+          "read": "full_text"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT05375955",
+          "decision": "include",
+          "reason": "PF-07038124 ointment 0.01%/0.03% vs vehicle once daily 12 weeks; AD arms reported separately from psoriasis",
+          "study": "NCT05375955",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "I22",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:39564717"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39564717",
+          "decision": "include",
+          "reason": "unsure: no abstract or open-access full text; title reports an RCT of crisaborole 2% vs tacrolimus 0.1% ointment in AD; regimen and duration not verified",
+          "study": "chakraborty-2024-crisaborole",
+          "read": "title"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39564717",
+          "decision": "include",
+          "reason": "unsure: no abstract and no open-access full text; title reports an RCT of crisaborole 2% vs tacrolimus 0.1% but regimen and duration not verified",
+          "study": "chakraborty-2024-crisaborole",
+          "read": "title"
+        }
+      ]
+    },
+    {
+      "id": "I23",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:39676466"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39676466",
+          "decision": "include",
+          "reason": "tapinarof 0.5% and 1% cream once daily vs vehicle for 8 weeks in Japanese children 2-11 years",
+          "study": "JPRN-jRCT2031210257",
+          "read": "full_text"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39676466",
+          "decision": "include",
+          "reason": null,
+          "study": "JPRN-jRCT2031210257",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "I24",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:39806719"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39806719",
+          "decision": "include",
+          "reason": "potent (fluticasone) vs mild (hydrocortisone acetate) TCS, RCT embedded in a primary-care cohort",
+          "study": "NTR6679",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39806719",
+          "decision": "include",
+          "reason": null,
+          "study": "NTR6679",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "I25",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:39873962"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39873962",
+          "decision": "include",
+          "reason": "proactive crisaborole twice daily + emollient vs emollient alone, 16 weeks, mild-to-moderate AD in children",
+          "study": "ChiCTR2100054340",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39873962",
+          "decision": "include",
+          "reason": null,
+          "study": "ChiCTR2100054340",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I26",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:39980188",
+        "clinicaltrials.gov:NCT04845620"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39980188",
+          "decision": "include",
+          "reason": "INTEGUMENT-PED: roflumilast 0.05% once daily vs vehicle, 4 weeks, ages 2-5",
+          "study": "NCT04845620",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39980188",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT04845620",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT04845620",
+          "decision": "include",
+          "reason": "INTEGUMENT-PED posted results: roflumilast cream 0.05% vs vehicle once daily for 4 weeks in children 2-5 years",
+          "study": "NCT04845620",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT04845620",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT04845620",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I27",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:39993425"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39993425",
+          "decision": "include",
+          "reason": "unsure: RCT of topical antimicrobial-corticosteroid vs corticosteroid alone in mild-to-moderate AD; agents and treatment length not stated in abstract, no open-access full text",
+          "study": "tingting-2025-corticosteroid",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39993425",
+          "decision": "include",
+          "reason": "unsure: corticosteroid, antimicrobial, application frequency and duration not given in abstract; no open-access full text",
+          "study": "tingting-2025-antimicrobial-corticosteroid",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I28",
+      "kind": "agreed_include",
+      "keys": [
+        "clinicaltrials.gov:NCT05579899"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT05579899",
+          "decision": "include",
+          "reason": "unsure: registry results; EVO101 0.1% cream twice daily vs vehicle for 8 weeks in mild-to-moderate AD, but the drug's mechanism (whether an anti-inflammatory) is not stated",
+          "study": "NCT05579899",
+          "read": "full_text"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT05579899",
+          "decision": "include",
+          "reason": "unsure: EVO101 0.1% cream twice daily for 8 weeks vs vehicle; its mechanism is not stated, so whether it is an anti-inflammatory is unclear",
+          "study": "NCT05579899",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "I29",
+      "kind": "agreed_include",
+      "keys": [
+        "clinicaltrials.gov:NCT01037881"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT01037881",
+          "decision": "include",
+          "reason": "LEO 29102 (topical PDE4 inhibitor) cream twice daily for 4 weeks vs vehicle and pimecrolimus; mild-to-moderate AD",
+          "study": "NCT01037881",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT01037881",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT01037881",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I30",
+      "kind": "agreed_include",
+      "keys": [
+        "clinicaltrials.gov:NCT03725722",
+        "pubmed:42483929"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT03725722",
+          "decision": "include",
+          "reason": "delgocitinib cream 1-20 mg/g twice daily vs vehicle for 8 weeks in mild-to-severe AD",
+          "study": "NCT03725722",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT03725722",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT03725722",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42483929",
+          "decision": "include",
+          "reason": "delgocitinib cream 1-20 mg/g twice daily vs vehicle for 8 weeks",
+          "study": "NCT03725722",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42483929",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT03725722",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I31",
+      "kind": "agreed_include",
+      "keys": [
+        "clinicaltrials.gov:NCT05200403"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT05200403",
+          "decision": "include",
+          "reason": "crisaborole 2% twice daily vs vehicle for 2 weeks in children with mild-to-moderate AD",
+          "study": "NCT05200403",
+          "read": "full_text"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT05200403",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT05200403",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "I32",
+      "kind": "agreed_include",
+      "keys": [
+        "clinicaltrials.gov:NCT04921969",
+        "pubmed:40378883",
+        "pubmed:42962926"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT04921969",
+          "decision": "include",
+          "reason": "TRuE-AD3 posted results: ruxolitinib cream 0.75%/1.5% vs vehicle twice daily for 8 weeks in children",
+          "study": "NCT04921969",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT04921969",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT04921969",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:40378883",
+          "decision": "include",
+          "reason": "TRuE-AD3: ruxolitinib cream 0.75%/1.5% vs vehicle twice daily for 8 weeks in children",
+          "study": "NCT04921969",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:40378883",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT04921969",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42962926",
+          "decision": "include",
+          "reason": "52-week long-term safety period of TRuE-AD3 (ruxolitinib cream; vehicle arm re-randomised), part of the trial protocol",
+          "study": "NCT04921969",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42962926",
+          "decision": "include",
+          "reason": "long-term safety period within the TRuE-AD3 trial protocol (vehicle patients rerandomised)",
+          "study": "NCT04921969",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I33",
+      "kind": "agreed_include",
+      "keys": [
+        "clinicaltrials.gov:NCT04313400"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT04313400",
+          "decision": "include",
+          "reason": "Part 2: AMTX-100 CF 1.1% (topical anti-inflammatory peptide) vs vehicle twice daily for 28 days in mild-to-moderate AD",
+          "study": "NCT04313400",
+          "read": "full_text"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT04313400",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT04313400",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "I34",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:40335015",
+        "clinicaltrials.gov:NCT04992546"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:40335015",
+          "decision": "include",
+          "reason": "unsure: research letter without abstract; registry NCT04992546 shows a randomised intra-patient vehicle-controlled phase 2a of topical atuzabrutinib (PRN473) in mild-to-moderate AD, 2-week blinded period; application frequency not confirmed",
+          "study": "NCT04992546",
+          "read": "full_text"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:40335015",
+          "decision": "include",
+          "reason": "unsure: no abstract or open full text; title reports a phase 2a trial of topical atuzabrutinib in mild-to-moderate AD; matched to registry NCT04992546 (randomised intra-patient vehicle-controlled period)",
+          "study": "NCT04992546",
+          "read": "title"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT04992546",
+          "decision": "include",
+          "reason": "registry results: randomised intra-patient vehicle-controlled phase 2a of topical PRN473 (atuzabrutinib) 5% twice daily in mild-to-moderate AD",
+          "study": "NCT04992546",
+          "read": "full_text"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT04992546",
+          "decision": "include",
+          "reason": "unsure: investigational topical BTK inhibitor (PRN473 5% BID) in mild-to-moderate AD; randomised intra-patient vehicle-controlled period is 2 weeks before open-label period",
+          "study": "NCT04992546",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "I35",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:40458407"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:40458407",
+          "decision": "include",
+          "reason": "NuGel (topical GPCR19 agonist, anti-inflammatory) 0.3%/0.5% vs placebo twice daily for 4 weeks in mild-to-moderate AD",
+          "study": "NCT04530643",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:40458407",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT04530643",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I36",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:40960153"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:40960153",
+          "decision": "include",
+          "reason": null,
+          "study": "CTR20231413",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:40960153",
+          "decision": "include",
+          "reason": null,
+          "study": "CTR20231413",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I37",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:40973120"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:40973120",
+          "decision": "include",
+          "reason": "phase IIb RCT of pumecitinib 3% gel once or twice daily vs placebo for 8 weeks in mild-to-moderate AD; no registry ID found",
+          "study": "zhang-2025-pumecitinib",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:40973120",
+          "decision": "include",
+          "reason": null,
+          "study": "zhang-2025-pumecitinib",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I38",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:41037525"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41037525",
+          "decision": "include",
+          "reason": "report of the 4-week triamcinolone 0.1% cream comparison within the phase 2 randomised dose-ranging ruxolitinib cream trial (twice daily, mild-to-moderate AD)",
+          "study": "NCT03011892",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41037525",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT03011892",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I39",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:41317338"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41317338",
+          "decision": "include",
+          "reason": "phase III part of seamless phase II/III trial: ivarmacitinib ointment 0.5%/1% vs vehicle twice daily for 8 weeks (registry ID from ClinicalTrials.gov search)",
+          "study": "NCT04717310",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41317338",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT04717310",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I40",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:41585823"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41585823",
+          "decision": "include",
+          "reason": null,
+          "study": "CTRI/2022/07/044136",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41585823",
+          "decision": "include",
+          "reason": "open-label randomised tofacitinib 2% ointment vs pimecrolimus 1% cream, 4 weeks",
+          "study": "CTRI/2022/07/044136",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I41",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:42270460"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42270460",
+          "decision": "include",
+          "reason": "delgocitinib ointment plus TCS vs TCS alone for 4 weeks in children (randomised, open-label)",
+          "study": "JPRN-jRCTs031240119",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42270460",
+          "decision": "include",
+          "reason": null,
+          "study": "JPRN-jRCTs031240119",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I42",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:42473690",
+        "clinicaltrials.gov:NCT06238817"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42473690",
+          "decision": "include",
+          "reason": "TRuE-AD4: 1.5% ruxolitinib cream twice daily vs vehicle for 8 weeks",
+          "study": "NCT06238817",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42473690",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT06238817",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT06238817",
+          "decision": "include",
+          "reason": "ruxolitinib cream vs vehicle in moderate AD (posted results)",
+          "study": "NCT06238817",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT06238817",
+          "decision": "include",
+          "reason": null,
+          "study": "NCT06238817",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "I43",
+      "kind": "agreed_include",
+      "keys": [
+        "pubmed:42593391"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42593391",
+          "decision": "include",
+          "reason": "unsure: no abstract or open-access full text; randomised trial of mometasone 0.1% vs crisaborole 2% vs tofacitinib 2% ointment twice daily in mild-to-moderate AD; treatment length not known",
+          "study": "gowda-2026-tofacitinib",
+          "read": "title"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42593391",
+          "decision": "include",
+          "reason": "unsure: no abstract or open full text; randomised three-arm pilot of mometasone vs crisaborole vs tofacitinib ointment twice daily, treatment length not stated",
+          "study": "gowda-2026-tofacitinib",
+          "read": "title"
+        }
+      ]
+    },
+    {
+      "id": "E1",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:37432466"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:37432466",
+          "decision": "exclude",
+          "reason": "not a trial report: consensus meeting report",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:37432466",
+          "decision": "exclude",
+          "reason": "not a trial report: consensus meeting report",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:37471446"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:37471446",
+          "decision": "exclude",
+          "reason": "intervention: video-based parental education, not a topical anti-inflammatory treatment",
+          "study": "brunner-2023-education",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:37471446",
+          "decision": "exclude",
+          "reason": "intervention: video-based parental education, not a topical anti-inflammatory",
+          "study": "brunner-2023-education",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:37485907"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:37485907",
+          "decision": "exclude",
+          "reason": "not a trial report: review of phototherapy",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:37485907",
+          "decision": "exclude",
+          "reason": "not a trial report: narrative review",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:37648068"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:37648068",
+          "decision": "exclude",
+          "reason": "not a trial report: retrospective real-world study of upadacitinib",
+          "study": null,
+          "read": "title"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:37648068",
+          "decision": "exclude",
+          "reason": "not a trial report: retrospective real-world study (upadacitinib)",
+          "study": null,
+          "read": "title"
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:37658936"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:37658936",
+          "decision": "exclude",
+          "reason": "not a trial report: title indicates a commentary on systemic nemolizumab in paediatric AD",
+          "study": null,
+          "read": "title"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:37658936",
+          "decision": "exclude",
+          "reason": "intervention: systemic nemolizumab, not topical (likely commentary)",
+          "study": null,
+          "read": "title"
+        }
+      ]
+    },
+    {
+      "id": "E6",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:37762741"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:37762741",
+          "decision": "exclude",
+          "reason": "not a trial report: narrative review of vegan diet",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:37762741",
+          "decision": "exclude",
+          "reason": "not a trial report: narrative review",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E7",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:37801525"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:37801525",
+          "decision": "exclude",
+          "reason": "not a trial report: animal (mouse) study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:37801525",
+          "decision": "exclude",
+          "reason": "not a trial report: animal study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E8",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:37857489"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:37857489",
+          "decision": "exclude",
+          "reason": "not a trial report: cross-sectional observational study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:37857489",
+          "decision": "exclude",
+          "reason": "not a trial report: cross-sectional study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E9",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:37881058"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:37881058",
+          "decision": "exclude",
+          "reason": "not a trial report: observational biomarker study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:37881058",
+          "decision": "exclude",
+          "reason": "not a trial report: observational biomarker study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:37989552"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:37989552",
+          "decision": "exclude",
+          "reason": "not a trial report: case series (title)",
+          "study": null,
+          "read": "title"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:37989552",
+          "decision": "exclude",
+          "reason": "not a trial report: case series",
+          "study": null,
+          "read": "title"
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:38055239"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38055239",
+          "decision": "exclude",
+          "reason": "not a trial report: prospective registry cohort in psoriasis",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38055239",
+          "decision": "exclude",
+          "reason": "not a trial report: prospective registry cohort in psoriasis",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:38123444"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38123444",
+          "decision": "exclude",
+          "reason": "population: severe chronic hand eczema, not atopic dermatitis (correction notice changing baseline data and a results sentence)",
+          "study": "NCT04512339",
+          "read": "full_text"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38123444",
+          "decision": "exclude",
+          "reason": "not a trial report: correction notice for a dupilumab chronic hand eczema trial",
+          "study": "NCT04512339",
+          "read": "title"
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:38124526"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38124526",
+          "decision": "exclude",
+          "reason": "not a trial report: plain language summary (commentary) of the paediatric nemolizumab trial",
+          "study": "JPRN-jRCT2080225289",
+          "read": "title"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38124526",
+          "decision": "exclude",
+          "reason": "not a trial report: plain language summary of the paediatric nemolizumab trial",
+          "study": "JPRN-jRCT2080225289",
+          "read": "title"
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:38159374"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38159374",
+          "decision": "exclude",
+          "reason": "not a trial report: laboratory and animal study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38159374",
+          "decision": "exclude",
+          "reason": "not a trial report: laboratory and animal study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:38164798"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38164798",
+          "decision": "exclude",
+          "reason": "not a trial report: animal and laboratory study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38164798",
+          "decision": "exclude",
+          "reason": "not a trial report: animal and laboratory study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E16",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:38216802"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38216802",
+          "decision": "exclude",
+          "reason": "not a trial report: narrative review",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38216802",
+          "decision": "exclude",
+          "reason": "not a trial report: narrative review",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E17",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:38345680"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38345680",
+          "decision": "exclude",
+          "reason": "population: scalp psoriasis, not atopic dermatitis",
+          "study": "pinter-2024-tacrolimus",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38345680",
+          "decision": "exclude",
+          "reason": "population: scalp psoriasis, not AD",
+          "study": "pinter-2024-tacrolimus",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E18",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:38372424"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38372424",
+          "decision": "exclude",
+          "reason": "not a trial report: prospective observational study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38372424",
+          "decision": "exclude",
+          "reason": "not a trial report: prospective observational study in checkpoint-inhibitor patients",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E19",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:38403554"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38403554",
+          "decision": "exclude",
+          "reason": "not a trial report: case report (title)",
+          "study": null,
+          "read": "title"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38403554",
+          "decision": "exclude",
+          "reason": "not a trial report: case report (title only)",
+          "study": null,
+          "read": "title"
+        }
+      ]
+    },
+    {
+      "id": "E20",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:38417425"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38417425",
+          "decision": "exclude",
+          "reason": "population: healthy volunteers (antiseptic exposure model)",
+          "study": "leskur-2024-antiseptic",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38417425",
+          "decision": "exclude",
+          "reason": "population: healthy volunteers, not AD",
+          "study": "leskur-2024-antiseptic-emollient",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E21",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:38442688"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38442688",
+          "decision": "exclude",
+          "reason": "not a trial report: scoping review",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38442688",
+          "decision": "exclude",
+          "reason": "not a trial report: scoping review",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E22",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:38460679"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38460679",
+          "decision": "exclude",
+          "reason": "not a trial report: commentary on nemolizumab in prurigo nodularis (title)",
+          "study": null,
+          "read": "title"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38460679",
+          "decision": "exclude",
+          "reason": "not a trial report: commentary on nemolizumab in prurigo nodularis",
+          "study": null,
+          "read": "title"
+        }
+      ]
+    },
+    {
+      "id": "E23",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:38507958"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38507958",
+          "decision": "exclude",
+          "reason": "not a trial report: case report (title)",
+          "study": null,
+          "read": "title"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38507958",
+          "decision": "exclude",
+          "reason": "not a trial report: case report",
+          "study": null,
+          "read": "title"
+        }
+      ]
+    },
+    {
+      "id": "E24",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:38512115"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38512115",
+          "decision": "exclude",
+          "reason": "not a trial report: review of upadacitinib in Crohn's disease",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38512115",
+          "decision": "exclude",
+          "reason": "not a trial report: review",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E25",
+      "kind": "sampled_exclude",
+      "keys": [
+        "clinicaltrials.gov:NCT05017480"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT05017480",
+          "decision": "exclude",
+          "reason": "intervention: subcutaneous CBP-201 (rademikibart), systemic, not topical",
+          "study": "NCT05017480",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT05017480",
+          "decision": "exclude",
+          "reason": "intervention: systemic subcutaneous CBP-201 (rademikibart)",
+          "study": "NCT05017480",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E26",
+      "kind": "sampled_exclude",
+      "keys": [
+        "clinicaltrials.gov:NCT04668066"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT04668066",
+          "decision": "exclude",
+          "reason": "intervention: intravenous PF-07242813 (systemic), not a topical treatment",
+          "study": "NCT04668066",
+          "read": "full_text"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT04668066",
+          "decision": "exclude",
+          "reason": "intervention: single intravenous dose of PF-07242813 in the AD part, less than 8 weeks (topical pilot: systemic)",
+          "study": "NCT04668066",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "E27",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:38901406"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38901406",
+          "decision": "exclude",
+          "reason": "not a trial report: systematic review and meta-analysis of migration and allergy",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38901406",
+          "decision": "exclude",
+          "reason": "not a trial report: systematic review and meta-analysis",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E28",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:38903518"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38903518",
+          "decision": "exclude",
+          "reason": "not a trial report: case report",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38903518",
+          "decision": "exclude",
+          "reason": "not a trial report: case report",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E29",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:38946184"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:38946184",
+          "decision": "exclude",
+          "reason": "not a trial report: questionnaire survey of patient knowledge",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:38946184",
+          "decision": "exclude",
+          "reason": "not a trial report: questionnaire survey",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E30",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39074448"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39074448",
+          "decision": "exclude",
+          "reason": "population: maternal probiotic prevention trial, infants not selected for AD",
+          "study": "rautava-2012-probiotics",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39074448",
+          "decision": "exclude",
+          "reason": "population: pregnant women and their infants (maternal probiotic prevention trial), not people with AD",
+          "study": "rautava-2012-probiotics",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E31",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39087440"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39087440",
+          "decision": "exclude",
+          "reason": "not a trial report: narrative review",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39087440",
+          "decision": "exclude",
+          "reason": "not a trial report: narrative review",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E32",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39093647"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39093647",
+          "decision": "exclude",
+          "reason": "not a trial report: database study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39093647",
+          "decision": "exclude",
+          "reason": "not a trial report: database study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E33",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39119679"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39119679",
+          "decision": "exclude",
+          "reason": "not a trial report: narrative review",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39119679",
+          "decision": "exclude",
+          "reason": "not a trial report: narrative review",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E34",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39126010"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39126010",
+          "decision": "exclude",
+          "reason": "not a trial report: narrative review",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39126010",
+          "decision": "exclude",
+          "reason": "not a trial report: narrative review",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E35",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39176287"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39176287",
+          "decision": "exclude",
+          "reason": "not a trial report: registry cohort in severe asthma",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39176287",
+          "decision": "exclude",
+          "reason": "not a trial report: registry analysis",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E36",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39181335"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39181335",
+          "decision": "exclude",
+          "reason": "not a trial report: animal study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39181335",
+          "decision": "exclude",
+          "reason": "not a trial report: animal study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E37",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39193592"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39193592",
+          "decision": "exclude",
+          "reason": "not a trial report: observational study in chronic rhinosinusitis",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39193592",
+          "decision": "exclude",
+          "reason": "not a trial report: observational study in chronic sinusitis",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E38",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39259557"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39259557",
+          "decision": "exclude",
+          "reason": "not a trial report: consensus survey study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39259557",
+          "decision": "exclude",
+          "reason": "not a trial report: consensus survey study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E39",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39360671"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39360671",
+          "decision": "exclude",
+          "reason": "not a trial report: observational microbiome cohort in hand eczema",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39360671",
+          "decision": "exclude",
+          "reason": "not a trial report: observational cohort study in hand eczema",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E40",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39361494"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39361494",
+          "decision": "exclude",
+          "reason": "not a trial report: retrospective real-world study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39361494",
+          "decision": "exclude",
+          "reason": "not a trial report: retrospective real-world study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E41",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39361686"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39361686",
+          "decision": "exclude",
+          "reason": "not randomised: uncontrolled 4-week cosmetic cleanser study in sensitive skin",
+          "study": "draelos-2024-cleanser",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39361686",
+          "decision": "exclude",
+          "reason": "not randomised: single-group cleanser study in sensitive skin",
+          "study": "draelos-2024-cleanser",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E42",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39396828"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39396828",
+          "decision": "exclude",
+          "reason": "population: chronic hand eczema, not AD (psychometric analysis of the phase 2b delgocitinib cream trial)",
+          "study": "NCT03683719",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39396828",
+          "decision": "exclude",
+          "reason": "population: chronic hand eczema, not AD (psychometric analysis of a delgocitinib trial)",
+          "study": "NCT03683719",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E43",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39403119"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39403119",
+          "decision": "exclude",
+          "reason": "not a trial report: animal study in horses",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39403119",
+          "decision": "exclude",
+          "reason": "not a trial report: animal study in horses",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E44",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39404903"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39404903",
+          "decision": "exclude",
+          "reason": "not a trial report: narrative review",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39404903",
+          "decision": "exclude",
+          "reason": "not a trial report: narrative review",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E45",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39442826"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39442826",
+          "decision": "exclude",
+          "reason": "intervention: herbal mulberry-extract ointment (complementary therapy), not an eligible treatment",
+          "study": "ezairjawi-2024-mulberry",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39442826",
+          "decision": "exclude",
+          "reason": "intervention: herbal mulberry fruit extract ointment (complementary therapy)",
+          "study": "ezairjawi-2024-mulberry",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E46",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39452865"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39452865",
+          "decision": "exclude",
+          "reason": "not a trial report: narrative review",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39452865",
+          "decision": "exclude",
+          "reason": "not a trial report: narrative review",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E47",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39522838"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39522838",
+          "decision": "exclude",
+          "reason": "not a trial report: laboratory study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39522838",
+          "decision": "exclude",
+          "reason": "not a trial report: laboratory biomaterial study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E48",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39531322"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39531322",
+          "decision": "exclude",
+          "reason": "not a trial report: case report",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39531322",
+          "decision": "exclude",
+          "reason": "not a trial report: case report",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E49",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39651943"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39651943",
+          "decision": "exclude",
+          "reason": "not a trial report: laboratory/animal study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39651943",
+          "decision": "exclude",
+          "reason": "not a trial report: animal and laboratory study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E50",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39765290"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39765290",
+          "decision": "exclude",
+          "reason": "not a trial report: laboratory study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39765290",
+          "decision": "exclude",
+          "reason": "not a trial report: laboratory and animal study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E51",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39818092"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39818092",
+          "decision": "exclude",
+          "reason": "not a trial report: laboratory/animal study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39818092",
+          "decision": "exclude",
+          "reason": "not a trial report: laboratory and animal study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E52",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39827243"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39827243",
+          "decision": "exclude",
+          "reason": "not a trial report: laboratory/animal study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39827243",
+          "decision": "exclude",
+          "reason": "not a trial report: laboratory study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E53",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39870459"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39870459",
+          "decision": "exclude",
+          "reason": "not a trial report: case report",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39870459",
+          "decision": "exclude",
+          "reason": "not a trial report: case report",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E54",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:39920358"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:39920358",
+          "decision": "exclude",
+          "reason": "not a trial report: systematic review",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:39920358",
+          "decision": "exclude",
+          "reason": "not a trial report: systematic review (off-label use)",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E55",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:40365795"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:40365795",
+          "decision": "exclude",
+          "reason": "not a trial report: case series and systematic review",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:40365795",
+          "decision": "exclude",
+          "reason": "not a trial report: case series and systematic review",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E56",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:40444342"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:40444342",
+          "decision": "exclude",
+          "reason": "population: pregnant women in a prenatal vitamin D prevention trial (COPSAC2010), not people with AD",
+          "study": "NCT00856947",
+          "read": "title"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:40444342",
+          "decision": "exclude",
+          "reason": "population: pregnant women in a prenatal vitamin D prevention trial (COPSAC2010), not people with AD",
+          "study": "NCT00856947",
+          "read": "title"
+        }
+      ]
+    },
+    {
+      "id": "E57",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:40619420"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:40619420",
+          "decision": "exclude",
+          "reason": "not a trial report: formulation development study with small uncontrolled safety and efficacy tests in psoriasis",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:40619420",
+          "decision": "exclude",
+          "reason": "population: psoriasis vulgaris trial; AD patients only in a patch-test safety step",
+          "study": "elgueta-2025-secretome",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E58",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:40624556"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:40624556",
+          "decision": "exclude",
+          "reason": "not a trial report: longitudinal database cohort study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:40624556",
+          "decision": "exclude",
+          "reason": "not a trial report: cohort study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E59",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:40658954"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:40658954",
+          "decision": "exclude",
+          "reason": "not a trial report: nationwide cohort study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:40658954",
+          "decision": "exclude",
+          "reason": "not a trial report: cohort study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E60",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:40735231"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:40735231",
+          "decision": "exclude",
+          "reason": "not a trial report: umbrella review",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:40735231",
+          "decision": "exclude",
+          "reason": "not a trial report: umbrella review",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E61",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:40844618"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:40844618",
+          "decision": "exclude",
+          "reason": "not a trial report: case series",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:40844618",
+          "decision": "exclude",
+          "reason": "not a trial report: case series",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E62",
+      "kind": "sampled_exclude",
+      "keys": [
+        "clinicaltrials.gov:NCT06144424"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT06144424",
+          "decision": "exclude",
+          "reason": "intervention: oral EP262, systemic, not topical",
+          "study": "NCT06144424",
+          "read": "full_text"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT06144424",
+          "decision": "exclude",
+          "reason": "intervention: oral treatment, not topical",
+          "study": "NCT06144424",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "E63",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:40915188"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:40915188",
+          "decision": "exclude",
+          "reason": "not a trial report: narrative review",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:40915188",
+          "decision": "exclude",
+          "reason": "not a trial report: narrative review",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E64",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:40977758"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:40977758",
+          "decision": "exclude",
+          "reason": "not a trial report: cross-sectional observational study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:40977758",
+          "decision": "exclude",
+          "reason": "not a trial report: observational study (food allergy)",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E65",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:40983140"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:40983140",
+          "decision": "exclude",
+          "reason": "not a trial report: narrative review",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:40983140",
+          "decision": "exclude",
+          "reason": "not a trial report: review",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E66",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:41015832"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41015832",
+          "decision": "exclude",
+          "reason": "not a trial report: retrospective observational study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41015832",
+          "decision": "exclude",
+          "reason": "not a trial report: retrospective study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E67",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:41110231"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41110231",
+          "decision": "exclude",
+          "reason": "not a trial report: systematic review and meta-analysis",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41110231",
+          "decision": "exclude",
+          "reason": "not a trial report: systematic review and meta-analysis",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E68",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:41114754"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41114754",
+          "decision": "exclude",
+          "reason": "not a trial report: questionnaire validation study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41114754",
+          "decision": "exclude",
+          "reason": "not a trial report: questionnaire validation study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E69",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:41218535"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41218535",
+          "decision": "exclude",
+          "reason": "not a trial report: birth cohort study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41218535",
+          "decision": "exclude",
+          "reason": "not a trial report: birth cohort study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E70",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:41247234"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41247234",
+          "decision": "exclude",
+          "reason": "not a trial report: model-based meta-analysis",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41247234",
+          "decision": "exclude",
+          "reason": "not a trial report: model-based meta-analysis",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E71",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:41250898"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41250898",
+          "decision": "exclude",
+          "reason": "population: pregnant women with atopy (antenatal prebiotic prevention trial), not people with AD",
+          "study": "NCT03183440",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41250898",
+          "decision": "exclude",
+          "reason": "population: pregnant women at risk of atopy (prevention of AD in offspring), not people with AD",
+          "study": "NCT03183440",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E72",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:41308082"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41308082",
+          "decision": "exclude",
+          "reason": "not a trial report: population-based cohort study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41308082",
+          "decision": "exclude",
+          "reason": "not a trial report: population-based cohort study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E73",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:41414786"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41414786",
+          "decision": "exclude",
+          "reason": "population: healthy middle-aged women (oral postbiotic), not AD",
+          "study": "sawashita-2025-postbiotic",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41414786",
+          "decision": "exclude",
+          "reason": "population: healthy middle-aged women, not atopic dermatitis",
+          "study": "JPRN-UMIN000050034",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E74",
+      "kind": "sampled_exclude",
+      "keys": [
+        "clinicaltrials.gov:NCT01840605"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "clinicaltrials.gov:NCT01840605",
+          "decision": "exclude",
+          "reason": "intervention: oral antihistamines (bepotastine vs ketotifen), not an eligible treatment",
+          "study": "NCT01840605",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "clinicaltrials.gov:NCT01840605",
+          "decision": "exclude",
+          "reason": "intervention: oral antihistamines (bepotastine vs ketotifen)",
+          "study": "NCT01840605",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E75",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:41533220"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41533220",
+          "decision": "exclude",
+          "reason": "intervention: systemic upadacitinib vs dupilumab, not topical",
+          "study": "NCT05601882",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41533220",
+          "decision": "exclude",
+          "reason": "intervention: systemic treatment (oral upadacitinib after dupilumab), not topical",
+          "study": "NCT05601882",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E76",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:41556257"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41556257",
+          "decision": "exclude",
+          "reason": "not a trial report: meta-analysis",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41556257",
+          "decision": "exclude",
+          "reason": "not a trial report: systematic review and meta-analysis",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E77",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:41668176"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41668176",
+          "decision": "exclude",
+          "reason": "not a trial report: laboratory and animal study (nanozymes)",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41668176",
+          "decision": "exclude",
+          "reason": "not a trial report: laboratory study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E78",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:41700561"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41700561",
+          "decision": "exclude",
+          "reason": "not a trial report: observational study of pulmonary function",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41700561",
+          "decision": "exclude",
+          "reason": "not a trial report: observational study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E79",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:41822639"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41822639",
+          "decision": "exclude",
+          "reason": "not a trial report: systematic review",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41822639",
+          "decision": "exclude",
+          "reason": "not a trial report: systematic review",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E80",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:41912176"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41912176",
+          "decision": "exclude",
+          "reason": "not a trial report: network meta-analysis",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41912176",
+          "decision": "exclude",
+          "reason": "not a trial report: network meta-analysis",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E81",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:41912208"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41912208",
+          "decision": "exclude",
+          "reason": "not a trial report: diagnostic AI study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41912208",
+          "decision": "exclude",
+          "reason": "not a trial report: diagnostic AI study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E82",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:41988153"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:41988153",
+          "decision": "exclude",
+          "reason": "not a trial report: policy perspective",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:41988153",
+          "decision": "exclude",
+          "reason": "not a trial report: policy commentary",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E83",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:42023494"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42023494",
+          "decision": "exclude",
+          "reason": "not a trial report: observational case-control sampling study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42023494",
+          "decision": "exclude",
+          "reason": "not a trial report: observational biomarker study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E84",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:42027418"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42027418",
+          "decision": "exclude",
+          "reason": "not randomised: phase IV open-label single-arm dupilumab trial",
+          "study": "NCT03667014",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42027418",
+          "decision": "exclude",
+          "reason": "not randomised: open-label single-arm phase IV dupilumab study",
+          "study": "NCT03667014",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E85",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:42047749"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42047749",
+          "decision": "exclude",
+          "reason": "not a trial report: narrative review",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42047749",
+          "decision": "exclude",
+          "reason": "not a trial report: review",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E86",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:42051022"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42051022",
+          "decision": "exclude",
+          "reason": "not a trial report: claims-data cohort study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42051022",
+          "decision": "exclude",
+          "reason": "not a trial report: claims data analysis",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E87",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:42102607"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42102607",
+          "decision": "exclude",
+          "reason": "not a trial report: animal and laboratory study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42102607",
+          "decision": "exclude",
+          "reason": "not a trial report: animal study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E88",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:42165315"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42165315",
+          "decision": "exclude",
+          "reason": "intervention: systemic treatment, not a topical treatment",
+          "study": "NCT03627767",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42165315",
+          "decision": "exclude",
+          "reason": "intervention: systemic treatment (oral abrocitinib), not topical",
+          "study": "NCT03627767",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E89",
+      "kind": "sampled_exclude",
+      "keys": [
+        "europepmc:MED/42286999"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "europepmc:MED/42286999",
+          "decision": "exclude",
+          "reason": "not a trial report: animal study (dogs with canine atopic dermatitis)",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "europepmc:MED/42286999",
+          "decision": "exclude",
+          "reason": "not a trial report: animal study (randomised trial in dogs with canine AD)",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E90",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:42520678"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42520678",
+          "decision": "exclude",
+          "reason": "not a trial report: review",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42520678",
+          "decision": "exclude",
+          "reason": "not a trial report: review",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E91",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:42605368"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42605368",
+          "decision": "exclude",
+          "reason": "not a trial report: bioinformatics study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42605368",
+          "decision": "exclude",
+          "reason": "not a trial report: bioinformatics study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E92",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:42609208"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42609208",
+          "decision": "exclude",
+          "reason": "not a trial report: observational registry (PEDISTAD) cross-sectional analysis",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42609208",
+          "decision": "exclude",
+          "reason": "not a trial report: cross-sectional analysis of an observational registry",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E93",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:42628766"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42628766",
+          "decision": "exclude",
+          "reason": "not a trial report: formulation, laboratory and animal study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42628766",
+          "decision": "exclude",
+          "reason": "not a trial report: laboratory and animal formulation study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E94",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:42729540"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42729540",
+          "decision": "exclude",
+          "reason": "not a trial report: cohort study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42729540",
+          "decision": "exclude",
+          "reason": "not a trial report: cohort study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E95",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:42839952"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42839952",
+          "decision": "exclude",
+          "reason": "not a trial report: cross-sectional study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42839952",
+          "decision": "exclude",
+          "reason": "not a trial report: observational study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E96",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:42862354"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42862354",
+          "decision": "exclude",
+          "reason": "not a trial report: laboratory and animal study",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42862354",
+          "decision": "exclude",
+          "reason": "not a trial report: laboratory/animal model study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E97",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:42901423"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42901423",
+          "decision": "exclude",
+          "reason": "intervention: oral QY201, systemic, not topical",
+          "study": "NCT05525715",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42901423",
+          "decision": "exclude",
+          "reason": "intervention: oral QY201, systemic, not topical",
+          "study": "NCT05525715",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E98",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:42902282"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42902282",
+          "decision": "exclude",
+          "reason": "not a trial report: prospective uncontrolled real-world cohort of dupilumab in young children",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42902282",
+          "decision": "exclude",
+          "reason": "not a trial report: observational study (prospective single-arm cohort of dupilumab-treated children)",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E99",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:42942126"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:42942126",
+          "decision": "exclude",
+          "reason": "not a trial report: animal study (mice)",
+          "study": null,
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:42942126",
+          "decision": "exclude",
+          "reason": "not a trial report: laboratory/animal model study",
+          "study": null,
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "E100",
+      "kind": "sampled_exclude",
+      "keys": [
+        "pubmed:43024188"
+      ],
+      "verdicts": [
+        {
+          "reviewer": "reviewer-1",
+          "key": "pubmed:43024188",
+          "decision": "exclude",
+          "reason": "not randomised: open-label extension (LIBERTY AD PED-OLE) without randomised comparison",
+          "study": "NCT02612454",
+          "read": "abstract"
+        },
+        {
+          "reviewer": "reviewer-2",
+          "key": "pubmed:43024188",
+          "decision": "exclude",
+          "reason": "not randomised: open-label extension LIBERTY AD PED-OLE without randomised comparison",
+          "study": "NCT02612454",
+          "read": "abstract"
+        }
+      ]
+    }
+  ]
+}

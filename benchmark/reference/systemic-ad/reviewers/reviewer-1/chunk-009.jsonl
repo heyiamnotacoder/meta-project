@@ -1,0 +1,200 @@
+{"key": "pubmed:39470619", "decision": "exclude", "reason": "intervention: faecal microbiota transplantation for 3 weeks, not a systemic immunomodulatory medication", "study": "liu-2024-fmt", "read": "abstract"}
+{"key": "pubmed:39470878", "decision": "include", "reason": null, "study": "NCT03346434", "read": "abstract"}
+{"key": "europepmc:MED/39475820", "decision": "exclude", "reason": "not a trial report: systematic review", "study": null, "read": "abstract"}
+{"key": "pubmed:39476813", "decision": "include", "reason": null, "study": "NCT03738397", "read": "abstract"}
+{"key": "pubmed:39483464", "decision": "exclude", "reason": "not a trial report: systematic literature review", "study": null, "read": "abstract"}
+{"key": "pubmed:39487325", "decision": "exclude", "reason": "not a trial report: cost-effectiveness model", "study": null, "read": "abstract"}
+{"key": "pubmed:39487715", "decision": "exclude", "reason": "not a trial report: real-world observational study", "study": null, "read": "abstract"}
+{"key": "pubmed:39489506", "decision": "exclude", "reason": "not a trial report: real-world EHR cohort study", "study": null, "read": "abstract"}
+{"key": "pubmed:39490775", "decision": "exclude", "reason": "not a trial report: narrative review", "study": null, "read": "abstract"}
+{"key": "pubmed:39495073", "decision": "exclude", "reason": "not a trial report: observational biomarker study", "study": null, "read": "abstract"}
+{"key": "pubmed:39496255", "decision": "exclude", "reason": "not a trial report: survey of healthcare professionals", "study": null, "read": "abstract"}
+{"key": "pubmed:39496274", "decision": "exclude", "reason": "intervention: video education programme, not a systemic medication", "study": "TCTR20230524001", "read": "abstract"}
+{"key": "pubmed:39501849", "decision": "exclude", "reason": "not a trial report: systematic review and meta-analysis", "study": null, "read": "abstract"}
+{"key": "pubmed:39503693", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39503757", "decision": "include", "reason": null, "study": "NCT03703102", "read": "abstract"}
+{"key": "pubmed:39511481", "decision": "exclude", "reason": "not a trial report: case report", "study": null, "read": "abstract"}
+{"key": "pubmed:39511640", "decision": "exclude", "reason": "not a trial report: questionnaire validation study", "study": null, "read": "abstract"}
+{"key": "pubmed:39512341", "decision": "exclude", "reason": "not a trial report: case report and literature review", "study": null, "read": "abstract"}
+{"key": "pubmed:39515522", "decision": "exclude", "reason": "not a trial report: case series and literature review", "study": null, "read": "abstract"}
+{"key": "pubmed:39519167", "decision": "exclude", "reason": "not a trial report: animal study", "study": null, "read": "abstract"}
+{"key": "pubmed:39519643", "decision": "exclude", "reason": "not a trial report: laboratory study", "study": null, "read": "abstract"}
+{"key": "pubmed:39520977", "decision": "exclude", "reason": "not a trial report: commentary on the ARCADIA trials", "study": null, "read": "abstract"}
+{"key": "pubmed:39521622", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39522654", "decision": "include", "reason": null, "study": "NCT05131477", "read": "abstract"}
+{"key": "pubmed:39522730", "decision": "exclude", "reason": "not a trial report: research letter on trial-site travel burden (title; no abstract)", "study": null, "read": "title"}
+{"key": "pubmed:39522837", "decision": "exclude", "reason": "not a trial report: laboratory study", "study": null, "read": "abstract"}
+{"key": "pubmed:39522838", "decision": "exclude", "reason": "not a trial report: laboratory study", "study": null, "read": "abstract"}
+{"key": "pubmed:39522957", "decision": "include", "reason": "long-term extension continuing double-blind randomised treatment (BREEZE-AD-PEDS)", "study": "NCT03952559", "read": "abstract"}
+{"key": "pubmed:39525758", "decision": "exclude", "reason": "not a trial report: systematic review and meta-analysis", "study": null, "read": "abstract"}
+{"key": "pubmed:39529307", "decision": "exclude", "reason": "not randomised: post hoc analysis of the open-label extension (LIBERTY AD PED-OLE)", "study": "NCT02612454", "read": "abstract"}
+{"key": "pubmed:39530280", "decision": "exclude", "reason": "not a trial report: cohort study", "study": null, "read": "abstract"}
+{"key": "pubmed:39531322", "decision": "exclude", "reason": "not a trial report: case report", "study": null, "read": "abstract"}
+{"key": "pubmed:39532780", "decision": "include", "reason": null, "study": "NCT03703102", "read": "abstract"}
+{"key": "pubmed:39533360", "decision": "exclude", "reason": "not a trial report: observational study", "study": null, "read": "abstract"}
+{"key": "pubmed:39533508", "decision": "exclude", "reason": "not a trial report: claims algorithm validation study", "study": null, "read": "abstract"}
+{"key": "pubmed:39534446", "decision": "exclude", "reason": "not a trial report: cross-sectional biomarker study", "study": null, "read": "abstract"}
+{"key": "pubmed:39535462", "decision": "include", "reason": null, "study": "NCT04212169", "read": "abstract"}
+{"key": "pubmed:39536734", "decision": "exclude", "reason": "not randomised: skin-care prevention study with sequential birth-cohort (historical) controls", "study": "yuguchi-2024-skincare", "read": "abstract"}
+{"key": "pubmed:39537586", "decision": "exclude", "reason": "not a trial report: national database study", "study": null, "read": "abstract"}
+{"key": "clinicaltrials.gov:NCT04903093", "decision": "exclude", "reason": "population: healthy volunteers (phase 1 abrocitinib bioavailability study)", "study": "NCT04903093", "read": "abstract"}
+{"key": "pubmed:39540895", "decision": "exclude", "reason": "not a trial report: real-world retrospective study", "study": null, "read": "abstract"}
+{"key": "pubmed:39542353", "decision": "exclude", "reason": "not a trial report: real-life observational case series of upadacitinib (title; no abstract)", "study": null, "read": "title"}
+{"key": "pubmed:39544127", "decision": "exclude", "reason": "not a trial report: laboratory/animal study", "study": null, "read": "abstract"}
+{"key": "pubmed:39545373", "decision": "exclude", "reason": "not a trial report: registry cohort study", "study": null, "read": "abstract"}
+{"key": "pubmed:39546129", "decision": "exclude", "reason": "intervention: topical ruxolitinib cream alone, not systemic", "study": "NCT03745638+NCT03745651", "read": "abstract"}
+{"key": "pubmed:39546252", "decision": "exclude", "reason": "not a trial report: narrative review", "study": null, "read": "abstract"}
+{"key": "pubmed:39551506", "decision": "exclude", "reason": "not a trial report: case reports", "study": null, "read": "abstract"}
+{"key": "pubmed:39555081", "decision": "exclude", "reason": "not a trial report: real-world cohort study", "study": null, "read": "abstract"}
+{"key": "pubmed:39556086", "decision": "exclude", "reason": "not a trial report: case-control study", "study": null, "read": "abstract"}
+{"key": "pubmed:39558656", "decision": "exclude", "reason": "not a trial report: diagnostic tool development study", "study": null, "read": "abstract"}
+{"key": "pubmed:39558725", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39560049", "decision": "exclude", "reason": "not a trial report: guideline", "study": null, "read": "abstract"}
+{"key": "pubmed:39564717", "decision": "exclude", "reason": "intervention: topical crisaborole vs tacrolimus, not systemic (title; no abstract)", "study": "chakraborty-2024-crisaborole", "read": "title"}
+{"key": "pubmed:39565527", "decision": "exclude", "reason": "not a trial report: narrative review", "study": null, "read": "abstract"}
+{"key": "pubmed:39567198", "decision": "exclude", "reason": "not a trial report: retrospective case series", "study": null, "read": "abstract"}
+{"key": "europepmc:MED/39566860", "decision": "exclude", "reason": "not a trial report: animal study", "study": null, "read": "abstract"}
+{"key": "pubmed:39568752", "decision": "exclude", "reason": "not a trial report: retrospective case series", "study": null, "read": "abstract"}
+{"key": "pubmed:39570674", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39574342", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39574936", "decision": "exclude", "reason": "not a trial report: care pathway mapping study", "study": null, "read": "abstract"}
+{"key": "pubmed:39575597", "decision": "exclude", "reason": "other: pooled analysis of several trials (etrasimod development programme ocular safety)", "study": null, "read": "abstract"}
+{"key": "pubmed:39575618", "decision": "exclude", "reason": "not a trial report: case report", "study": null, "read": "abstract"}
+{"key": "pubmed:39578057", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39579877", "decision": "exclude", "reason": "not a trial report: animal and laboratory study", "study": null, "read": "abstract"}
+{"key": "pubmed:39582448", "decision": "exclude", "reason": "not a trial report: case report", "study": null, "read": "abstract"}
+{"key": "pubmed:39585960", "decision": "exclude", "reason": "not a trial report: laboratory/animal study", "study": null, "read": "abstract"}
+{"key": "pubmed:39586275", "decision": "exclude", "reason": "not a trial report: observational study", "study": null, "read": "abstract"}
+{"key": "pubmed:39586822", "decision": "exclude", "reason": "not a trial report: survey", "study": null, "read": "abstract"}
+{"key": "pubmed:39588375", "decision": "exclude", "reason": "other: pooled analysis of several trials (dupilumab immunogenicity across 7 RCTs and 2 OLEs)", "study": null, "read": "abstract"}
+{"key": "pubmed:39588929", "decision": "exclude", "reason": "intervention: topical tacrolimus vs hydrocortisone, not systemic", "study": "NCT05607901", "read": "full_text"}
+{"key": "pubmed:39589034", "decision": "exclude", "reason": "not a trial report: registry cost study", "study": null, "read": "abstract"}
+{"key": "pubmed:39589036", "decision": "exclude", "reason": "not a trial report: real-world observational study", "study": null, "read": "abstract"}
+{"key": "pubmed:39589186", "decision": "exclude", "reason": "not a trial report: laboratory and animal study", "study": null, "read": "abstract"}
+{"key": "pubmed:39589413", "decision": "exclude", "reason": "not a trial report: Mendelian randomisation study", "study": null, "read": "abstract"}
+{"key": "pubmed:39589539", "decision": "exclude", "reason": "not a trial report: Mendelian randomisation study", "study": null, "read": "abstract"}
+{"key": "pubmed:39589785", "decision": "exclude", "reason": "not a trial report: retrospective study", "study": null, "read": "abstract"}
+{"key": "pubmed:39592133", "decision": "exclude", "reason": "not a trial report: network meta-analysis", "study": null, "read": "abstract"}
+{"key": "pubmed:39594647", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39594875", "decision": "exclude", "reason": "not a trial report: cross-sectional study", "study": null, "read": "abstract"}
+{"key": "pubmed:39596359", "decision": "exclude", "reason": "not a trial report: laboratory study", "study": null, "read": "abstract"}
+{"key": "pubmed:39597806", "decision": "exclude", "reason": "not a trial report: epidemiological review", "study": null, "read": "abstract"}
+{"key": "pubmed:39599592", "decision": "exclude", "reason": "not a trial report: laboratory study", "study": null, "read": "abstract"}
+{"key": "pubmed:39601281", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39602046", "decision": "exclude", "reason": "not a trial report: Mendelian randomisation study", "study": null, "read": "abstract"}
+{"key": "pubmed:39607831", "decision": "include", "reason": "unsure: population defined as AD with inadequately controlled moderate-to-severe pruritus; reports 16-week randomised period and 52-week extension; earlier records of this trial labelled igarashi-2023-nemolizumab", "study": "JPRN-jRCT2080225289", "read": "abstract"}
+{"key": "pubmed:39608174", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39608668", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39610670", "decision": "exclude", "reason": "not a trial report: systematic review and meta-analysis", "study": null, "read": "abstract"}
+{"key": "pubmed:39611144", "decision": "exclude", "reason": "not a trial report: case report", "study": null, "read": "abstract"}
+{"key": "pubmed:39613228", "decision": "exclude", "reason": "not a trial report: population-based cohort study", "study": null, "read": "abstract"}
+{"key": "pubmed:39614694", "decision": "exclude", "reason": "not a trial report: study protocol of an educational study (not a trial)", "study": null, "read": "abstract"}
+{"key": "pubmed:39615508", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39616021", "decision": "exclude", "reason": "not a trial report: animal study", "study": null, "read": "abstract"}
+{"key": "pubmed:39621227", "decision": "exclude", "reason": "not a trial report: prospective observational registry study (GLOBOSTAD)", "study": null, "read": "abstract"}
+{"key": "pubmed:39622690", "decision": "exclude", "reason": "not a trial report: observational microbiome study", "study": null, "read": "abstract"}
+{"key": "pubmed:39623757", "decision": "exclude", "reason": "not a trial report: observational registry study", "study": null, "read": "abstract"}
+{"key": "pubmed:39624761", "decision": "exclude", "reason": "intervention: secondary measurement analysis of three online behavioural/self-monitoring RCTs, no systemic medication", "study": null, "read": "full_text"}
+{"key": "pubmed:39625230", "decision": "include", "reason": null, "study": "NCT04760314", "read": "abstract"}
+{"key": "pubmed:39625401", "decision": "exclude", "reason": "not a trial report: prospective observational study in lichen sclerosus", "study": null, "read": "abstract"}
+{"key": "pubmed:39627291", "decision": "exclude", "reason": "not a trial report: proteome-wide association study", "study": null, "read": "abstract"}
+{"key": "pubmed:39627888", "decision": "exclude", "reason": "population: healthy volunteers with suction blister wounds, not AD", "study": "NCT05378997", "read": "abstract"}
+{"key": "pubmed:39628098", "decision": "exclude", "reason": "not a trial report: cross-sectional study", "study": null, "read": "abstract"}
+{"key": "pubmed:39629076", "decision": "exclude", "reason": "not a trial report: systematic review and meta-analysis", "study": null, "read": "abstract"}
+{"key": "pubmed:39631097", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39632157", "decision": "exclude", "reason": "not a trial report: population-based study", "study": null, "read": "abstract"}
+{"key": "pubmed:39632710", "decision": "exclude", "reason": "not a trial report: real-world retrospective study", "study": null, "read": "abstract"}
+{"key": "pubmed:39632756", "decision": "exclude", "reason": "not a trial report: retrospective study", "study": null, "read": "abstract"}
+{"key": "pubmed:39634977", "decision": "exclude", "reason": "not a trial report: epidemiological study", "study": null, "read": "abstract"}
+{"key": "pubmed:39636193", "decision": "exclude", "reason": "not a trial report: consensus guideline", "study": null, "read": "abstract"}
+{"key": "pubmed:39636571", "decision": "exclude", "reason": "not a trial report: correction notice (figure legend permissions only, no changed results)", "study": "NCT04146363+NCT04178967", "read": "full_text"}
+{"key": "pubmed:39637987", "decision": "exclude", "reason": "not a trial report: cross-sectional study", "study": null, "read": "abstract"}
+{"key": "pubmed:39638516", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39638592", "decision": "exclude", "reason": "not a trial report: systematic review and meta-analysis", "study": null, "read": "abstract"}
+{"key": "pubmed:39638723", "decision": "exclude", "reason": "population: healthy volunteers (phase 1 lebrikizumab device bioequivalence)", "study": "NCT04840901", "read": "abstract"}
+{"key": "pubmed:39638770", "decision": "exclude", "reason": "not a trial report: laboratory/animal study", "study": null, "read": "abstract"}
+{"key": "pubmed:39641243", "decision": "exclude", "reason": "not a trial report: systematic review", "study": null, "read": "abstract"}
+{"key": "pubmed:39641544", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39641601", "decision": "exclude", "reason": "not a trial report: drug review", "study": null, "read": "abstract"}
+{"key": "pubmed:39651943", "decision": "exclude", "reason": "not a trial report: laboratory/animal study", "study": null, "read": "abstract"}
+{"key": "pubmed:39657020", "decision": "include", "reason": "post hoc analysis of ECZTRA 1/2 including the week-16 re-randomisation to Q2W vs Q4W", "study": "NCT03131648+NCT03160885", "read": "abstract"}
+{"key": "pubmed:39657103", "decision": "exclude", "reason": "not a trial report: methodological imaging study", "study": null, "read": "abstract"}
+{"key": "pubmed:39658752", "decision": "exclude", "reason": "intervention: oral Chinese herbal decoction vs mizolastine for 4 weeks, not a systemic immunomodulatory medication", "study": "huang-2024-qzlx", "read": "abstract"}
+{"key": "pubmed:39660847", "decision": "exclude", "reason": "not a trial report: case report", "study": null, "read": "abstract"}
+{"key": "pubmed:39661274", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39662888", "decision": "exclude", "reason": "not a trial report: registry observational study", "study": null, "read": "abstract"}
+{"key": "pubmed:39663577", "decision": "exclude", "reason": "not a trial report: systematic review and meta-analysis", "study": null, "read": "abstract"}
+{"key": "pubmed:39666087", "decision": "exclude", "reason": "not a trial report: real-world prospective study in psoriasis", "study": null, "read": "abstract"}
+{"key": "pubmed:39666267", "decision": "exclude", "reason": "not a trial report: case reports", "study": null, "read": "abstract"}
+{"key": "pubmed:39668380", "decision": "exclude", "reason": "not a trial report: cross-sectional survey study", "study": null, "read": "abstract"}
+{"key": "pubmed:39668908", "decision": "exclude", "reason": "not a trial report: population-based study", "study": null, "read": "abstract"}
+{"key": "pubmed:39670906", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39672377", "decision": "exclude", "reason": "not a trial report: retrospective study", "study": null, "read": "abstract"}
+{"key": "pubmed:39673366", "decision": "exclude", "reason": "not a trial report: real-world registry study", "study": null, "read": "abstract"}
+{"key": "pubmed:39674276", "decision": "exclude", "reason": "not a trial report: epidemiological analysis", "study": null, "read": "abstract"}
+{"key": "pubmed:39675435", "decision": "exclude", "reason": "not a trial report: systematic review and meta-analysis", "study": null, "read": "abstract"}
+{"key": "pubmed:39676466", "decision": "exclude", "reason": "intervention: topical tapinarof cream, not systemic", "study": "JPRN-jRCT2031210257", "read": "full_text"}
+{"key": "pubmed:39678742", "decision": "exclude", "reason": "not a trial report: observational study", "study": null, "read": "abstract"}
+{"key": "pubmed:39680511", "decision": "include", "reason": "post hoc mediation analysis of ADvocate1/2 (first results published together)", "study": "NCT04146363+NCT04178967", "read": "abstract"}
+{"key": "pubmed:39681861", "decision": "exclude", "reason": "not a trial report: real-world retrospective study", "study": null, "read": "abstract"}
+{"key": "pubmed:39683522", "decision": "exclude", "reason": "not a trial report: systematic review and meta-analysis", "study": null, "read": "abstract"}
+{"key": "pubmed:39683963", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39684446", "decision": "exclude", "reason": "not a trial report: laboratory/animal study", "study": null, "read": "abstract"}
+{"key": "pubmed:39686603", "decision": "exclude", "reason": "not a trial report: retrospective review", "study": null, "read": "abstract"}
+{"key": "pubmed:39688544", "decision": "exclude", "reason": "not a trial report: observational study of televisits", "study": null, "read": "abstract"}
+{"key": "pubmed:39692192", "decision": "exclude", "reason": "no results: study protocol (eczema prevention with kestose in neonates; title, no abstract)", "study": "saito-abe-2024-kestose", "read": "title"}
+{"key": "pubmed:39692762", "decision": "exclude", "reason": "not a trial report: retrospective case series", "study": null, "read": "abstract"}
+{"key": "pubmed:39693097", "decision": "exclude", "reason": "intervention: online cognitive behavioural therapy, not a systemic medication", "study": "NCT05517850", "read": "abstract"}
+{"key": "pubmed:39694724", "decision": "exclude", "reason": "not a trial report: retrospective study in bullous pemphigoid", "study": null, "read": "abstract"}
+{"key": "pubmed:39696094", "decision": "exclude", "reason": "not a trial report: case report and literature review", "study": null, "read": "abstract"}
+{"key": "pubmed:39698911", "decision": "exclude", "reason": "not a trial report: position paper", "study": null, "read": "abstract"}
+{"key": "pubmed:39705021", "decision": "exclude", "reason": "not a trial report: survey of veterinary education", "study": null, "read": "abstract"}
+{"key": "pubmed:39706990", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39707640", "decision": "exclude", "reason": "not a trial report: guideline", "study": null, "read": "abstract"}
+{"key": "pubmed:39707983", "decision": "exclude", "reason": "not a trial report: pharmacovigilance database analysis", "study": null, "read": "abstract"}
+{"key": "pubmed:39710469", "decision": "exclude", "reason": "not a trial report: observational study", "study": null, "read": "abstract"}
+{"key": "pubmed:39715989", "decision": "exclude", "reason": "not a trial report: animal study", "study": null, "read": "abstract"}
+{"key": "pubmed:39718588", "decision": "exclude", "reason": "not a trial report: Mendelian randomisation study", "study": null, "read": "abstract"}
+{"key": "pubmed:39719025", "decision": "exclude", "reason": "not a trial report: systematic review", "study": null, "read": "abstract"}
+{"key": "pubmed:39719741", "decision": "exclude", "reason": "not a trial report: laboratory study", "study": null, "read": "abstract"}
+{"key": "pubmed:39722347", "decision": "exclude", "reason": "not a trial report: Delphi consensus", "study": null, "read": "abstract"}
+{"key": "pubmed:39723043", "decision": "exclude", "reason": "not a trial report: laboratory study", "study": null, "read": "abstract"}
+{"key": "pubmed:39723176", "decision": "exclude", "reason": "not a trial report: laboratory formulation study", "study": null, "read": "abstract"}
+{"key": "pubmed:39723602", "decision": "exclude", "reason": "population: allergic mothers' milk microbiome in a pregnancy prevention trial, not AD treatment", "study": "ACTRN12606000281594", "read": "abstract"}
+{"key": "pubmed:39725509", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39728140", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39729342", "decision": "exclude", "reason": "not a trial report: real-world retrospective study", "study": null, "read": "abstract"}
+{"key": "pubmed:39732626", "decision": "exclude", "reason": "not a trial report: retrospective observational study", "study": null, "read": "abstract"}
+{"key": "pubmed:39733910", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39733934", "decision": "exclude", "reason": "not randomised: single-arm open-label tralokinumab biopsy study (16 patients)", "study": "NCT04556461", "read": "abstract"}
+{"key": "pubmed:39733939", "decision": "include", "reason": "post hoc analysis of ADvocate1/2 week-16 non-responders in the open-label escape arm, a period inside the trials (first results published together)", "study": "NCT04146363+NCT04178967", "read": "abstract"}
+{"key": "pubmed:39737062", "decision": "exclude", "reason": "population: newborns in a cow's milk early-exposure prevention trial (observational birth-period comparison), not AD", "study": "NCT02785679", "read": "abstract"}
+{"key": "pubmed:39737640", "decision": "exclude", "reason": "not randomised: single-arm phase 2 tofacitinib trial in Down syndrome (interim analysis)", "study": "NCT04246372", "read": "abstract"}
+{"key": "pubmed:39738831", "decision": "exclude", "reason": "not a trial report: systematic review and meta-analysis", "study": null, "read": "abstract"}
+{"key": "pubmed:39739193", "decision": "exclude", "reason": "not a trial report: case report", "study": null, "read": "abstract"}
+{"key": "pubmed:39740342", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39740738", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39740942", "decision": "exclude", "reason": "no results: protocol of two prevention RCTs in pregnancy (fish oil, vitamin D)", "study": null, "read": "abstract"}
+{"key": "pubmed:39741367", "decision": "exclude", "reason": "not a trial report: guideline review", "study": null, "read": "abstract"}
+{"key": "pubmed:39741562", "decision": "exclude", "reason": "intervention: moisturiser with botanical/anti-inflammatory ingredients vs plain moisturiser for 14 days, not systemic", "study": "prakoeswa-2024-moisturizer", "read": "full_text"}
+{"key": "pubmed:39742272", "decision": "exclude", "reason": "not a trial report: case reports and literature review", "study": null, "read": "abstract"}
+{"key": "pubmed:39743694", "decision": "exclude", "reason": "not a trial report: case report", "study": null, "read": "abstract"}
+{"key": "pubmed:39744776", "decision": "exclude", "reason": "not a trial report: pharmacovigilance database analysis and review", "study": null, "read": "abstract"}
+{"key": "clinicaltrials.gov:NCT05405985", "decision": "exclude", "reason": "population: healthy volunteers (phase 1 nemolizumab device bioavailability)", "study": "NCT05405985", "read": "abstract"}
+{"key": "pubmed:39748922", "decision": "exclude", "reason": "not a trial report: systematic review and meta-analysis", "study": null, "read": "abstract"}
+{"key": "pubmed:39749386", "decision": "exclude", "reason": "not a trial report: questionnaire study", "study": null, "read": "abstract"}
+{"key": "pubmed:39753234", "decision": "exclude", "reason": "not a trial report: cross-sectional study", "study": null, "read": "abstract"}
+{"key": "pubmed:39755144", "decision": "exclude", "reason": "not a trial report: retrospective laboratory study", "study": null, "read": "abstract"}
+{"key": "pubmed:39757204", "decision": "exclude", "reason": "not a trial report: laboratory/animal study", "study": null, "read": "abstract"}
+{"key": "europepmc:MED/39757965", "decision": "exclude", "reason": "not a trial report: veterinary trial in dogs (animal study)", "study": null, "read": "abstract"}
+{"key": "pubmed:39757933", "decision": "exclude", "reason": "not a trial report: retrospective cohort study", "study": null, "read": "abstract"}
+{"key": "pubmed:39759882", "decision": "exclude", "reason": "population: newborns at high allergy risk in an infant-formula prevention trial (Allergy Reduction Trial), not AD treatment", "study": "pancheva-2024-formula", "read": "abstract"}
+{"key": "pubmed:39760239", "decision": "exclude", "reason": "not a trial report: cross-sectional biomarker study in chronic hand eczema", "study": null, "read": "abstract"}
+{"key": "pubmed:39760983", "decision": "exclude", "reason": "not randomised: single-arm maximum-use trial of ruxolitinib cream", "study": "NCT05034822", "read": "abstract"}
+{"key": "pubmed:39761965", "decision": "include", "reason": "pooled post hoc analysis of ADvocate1/2 (first results published together)", "study": "NCT04146363+NCT04178967", "read": "abstract"}
+{"key": "pubmed:39761970", "decision": "exclude", "reason": "not a trial report: real-world observational study", "study": null, "read": "abstract"}
+{"key": "pubmed:39764601", "decision": "exclude", "reason": "not a trial report: historical article", "study": null, "read": "abstract"}
+{"key": "pubmed:39764710", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39765290", "decision": "exclude", "reason": "not a trial report: laboratory study", "study": null, "read": "abstract"}
+{"key": "pubmed:39766227", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
+{"key": "pubmed:39770040", "decision": "exclude", "reason": "not a trial report: review", "study": null, "read": "abstract"}
