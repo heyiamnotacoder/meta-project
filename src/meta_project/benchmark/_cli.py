@@ -55,7 +55,6 @@ from meta_project.retrieval import (
     NoSourceTextError,
     OpenAccessPdf,
     PmcFullText,
-    PubMedAbstracts,
     Retriever,
     SourceTextProvider,
     best_open_source,
@@ -282,8 +281,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         load_back_test_set(args.back_test_set),
         sources={"pubmed": pubmed},
         llm=_capped_llm(args.spend_log),
-        # Registry results and abstracts only; the Tuning Run reads full text too (ADR-0025).
-        retriever=Retriever([ClinicalTrialsGovResults(), PubMedAbstracts(pubmed)]),
+        retriever=best_open_source(pubmed),
         ran_on=datetime.now(UTC).date(),
         checkpoint=Checkpoint(args.checkpoint or CHECKPOINTS / args.back_test_set.stem),
     )

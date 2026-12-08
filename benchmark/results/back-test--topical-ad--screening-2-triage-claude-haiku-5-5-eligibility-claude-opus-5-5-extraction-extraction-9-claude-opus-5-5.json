@@ -1,0 +1,1271 @@
+{
+  "livingMetaAnalysis": {
+    "id": "topical-ad",
+    "title": "Topical anti-inflammatory treatments for atopic eczema"
+  },
+  "seed": "Lax SJ et al. Topical anti-inflammatory treatments for eczema: network meta-analysis. Cochrane Database Syst Rev 2024; CD015064.pub2",
+  "asOf": "2021-06-29",
+  "through": "2023-06-29",
+  "ranOn": "2026-12-07",
+  "pipelineVersion": {
+    "label": "screening-2 (triage claude-haiku-5-5, eligibility claude-opus-5-5); extraction extraction-9 (claude-opus-5-5)",
+    "screeningPromptSet": "screening-2",
+    "triageModel": "claude-haiku-5-5",
+    "eligibilityModel": "claude-opus-5-5",
+    "extractionPromptSet": "extraction-9",
+    "extractionModel": "claude-opus-5-5"
+  },
+  "searchQueries": {
+    "pubmed": "(\"Dermatitis, Atopic\"[mh] OR \"Eczema\"[mh] OR eczema*[tiab] OR \"atopic dermatitis\"[tiab] OR neurodermatitis[tiab]) AND (randomized controlled trial[pt] OR controlled clinical trial[pt] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab] OR randomly[tiab] OR trial[tiab] OR groups[tiab] OR drug therapy[sh]) NOT (animals[mh] NOT humans[mh]) NOT preprint[pt]"
+  },
+  "recordsScreened": 1966,
+  "recordsHeldForHuman": 8,
+  "screening": {
+    "sensitivity": {
+      "triage": {
+        "agreed": 10,
+        "total": 10
+      },
+      "eligibility": {
+        "agreed": 10,
+        "total": 10
+      },
+      "overall": {
+        "agreed": 10,
+        "total": 11
+      }
+    },
+    "specificity": {
+      "triage": {
+        "agreed": 1781,
+        "total": 1956
+      },
+      "eligibility": {
+        "agreed": 156,
+        "total": 175
+      },
+      "overall": {
+        "agreed": 1937,
+        "total": 1956
+      }
+    }
+  },
+  "disagreements": [
+    {
+      "kind": "missed_included_study",
+      "study": "Saeki 2019",
+      "stage": "search",
+      "seedDecision": "include",
+      "seedReason": null,
+      "records": []
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:34474712",
+          "title": "Efficacy and safety of crisaborole in patients with mild-to-moderate atopic dermatitis and other atopic comorbidities.",
+          "decision": "included",
+          "reason": "This post hoc pooled analysis reports data from the CrisADe CORE 1 and CORE 2 randomised trials (NCT02118766, NCT02118792). Those trials compared crisaborole, a topical PDE-4 inhibitor, with vehicle for 4 weeks in people with atopic dermatitis, so the record meets the rule as a secondary report of eligible trials."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:34606832",
+          "title": "Asivatrep, a TRPV1 antagonist, for the topical treatment of atopic dermatitis: Phase 3, randomized, vehicle-controlled study (CAPTAIN-AD).",
+          "decision": "included",
+          "reason": "Randomised vehicle-controlled trial in people with atopic dermatitis, using a topical agent twice daily for 8 weeks. Asivatrep, a TRPV1 antagonist that targets itch and inflammation, fits the rule's 'other topical anti-inflammatory agents' category."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:34575421",
+          "title": "A New Approach to Atopic Dermatitis Control with Low-Concentration Propolis-Loaded Cold Cream.",
+          "decision": "uncertain",
+          "reason": "This is a randomised, triple-blind trial in patients with atopic dermatitis comparing propolis-loaded cold cream with a vehicle (blank cold cream). Whether low-dose propolis counts as an \"other topical anti-inflammatory agent\" rather than an emollient or natural product is borderline. The abstract also gives no frequency of application or treatment duration (the rule requires once or twice daily for at least one week), so a human needs to decide."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:34798685",
+          "title": "Safety of tacrolimus 0.03% and 0.1% ointments in young children with atopic dermatitis: a 36-month follow-up study.",
+          "decision": "uncertain",
+          "reason": "The population (young children with atopic dermatitis) and the comparison (topical tacrolimus vs topical corticosteroids) meet the rule. However, the abstract calls this a prospective 36-month follow-up study and never says whether the children were randomised to treatment groups, so a human needs to check the randomisation criterion."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35292919",
+          "title": "Subgroup Analysis of Crisaborole for Mild-to-Moderate Atopic Dermatitis in Children Aged 2 to < 18 Years.",
+          "decision": "included",
+          "reason": "This is a post hoc secondary report of two randomised trials (AD-301 and AD-302) in children with atopic eczema. They compared crisaborole 2%, a topical PDE-4 inhibitor, applied twice daily for 28 days with vehicle, which meets the rule's treatment, comparator and duration criteria."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35460569",
+          "title": "Mamaku (New Zealand black tree fern) extract as a potential treatment for atopic dermatitis.",
+          "decision": "uncertain",
+          "reason": "The record has only a title and no abstract, so I can't tell whether it is a randomised trial or which population it studied. Mamaku extract might count as an \"other topical anti-inflammatory agent\" for atopic eczema, but the wording \"potential treatment\" suggests a preclinical or exploratory study, so a human should check the full text."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35703145",
+          "title": "Medihoney Derma Cream Treatment for Mild to Moderate Atopic Dermatitis in Children: An Open-Label Randomized Pilot Study.",
+          "decision": "uncertain",
+          "reason": "This is a randomised trial in children with atopic dermatitis, but it is unclear whether Medihoney Derma cream, a honey-based product, counts as an \"other topical anti-inflammatory agent\" or is closer to an emollient or barrier cream. There is no abstract, so the comparator, dosing frequency and treatment duration cannot be checked."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35614885",
+          "title": "Effect of herbal cream containing Fumaria officinalis and silymarin for treatment of eczema: A randomized double-blind controlled clinical trial.",
+          "decision": "uncertain",
+          "reason": "This is an RCT in atopic dermatitis comparing mometasone 0.1%, a topical corticosteroid, with a herbal cream (Fumaria officinalis plus silymarin) for 2 weeks. A human needs to decide whether the herbal cream counts as an \"other topical anti-inflammatory agent\" and so a valid comparator. Application frequency is also not reported."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35865740",
+          "title": "Efficacy of a 3% Kānuka oil cream for the treatment of moderate-to-severe eczema: A single blind randomised vehicle-controlled trial.",
+          "decision": "uncertain",
+          "reason": "This is a randomised, vehicle-controlled trial of a twice-daily topical cream used for 6 weeks, so the design and comparator fit the rule. Two points need a human decision. First, participants had self-reported \"eczema\" that the abstract never calls atopic eczema or says was clinically diagnosed. Second, it is unclear whether a 3% kānuka oil botanical counts as an \"other topical anti-inflammatory agent\"."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35852694",
+          "title": "Efficacy of Pseudo-Ceramide-Containing Steroid Lamellar Cream in Patients with Mild to Moderate Atopic Dermatitis: A Randomized, Double-Blind Study.",
+          "decision": "included",
+          "reason": "This is a randomised, double-blind trial in people with atopic dermatitis. It compares a topical corticosteroid cream with pseudo-ceramide against a topical corticosteroid cream without it, each applied twice daily for 2 weeks. That meets the rule's comparison of one topical anti-inflammatory with another, used once or twice daily for at least one week."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36113614",
+          "title": "Itch-free state in patients with atopic dermatitis treated with ruxolitinib cream: A pooled analysis from two randomized phase 3 studies.",
+          "decision": "included",
+          "reason": "This is a pooled secondary analysis of two randomised phase 3 trials (TRuE-AD1/2) in atopic dermatitis that compared ruxolitinib cream, a topical JAK inhibitor, with vehicle. That fits the rule's topical JAK inhibitor versus vehicle comparison. There is no abstract, but these known trials used the cream twice daily for 8 weeks, which meets the minimum of once or twice daily for at least one week."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36066323",
+          "title": "Rapid pruritus reduction with ruxolitinib cream treatment in patients with atopic dermatitis.",
+          "decision": "included",
+          "reason": "This report covers the TRuE-AD1 and TRuE-AD2 randomised controlled trials in patients with atopic dermatitis. They compared ruxolitinib cream, a topical JAK inhibitor applied twice daily for 8 weeks, with vehicle, which matches the rule's intervention, comparator and minimum one-week duration."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36264430",
+          "title": "Impact of Ruxolitinib Cream on Work Productivity and Activity Impairment and Associated Indirect Costs in Patients with Atopic Dermatitis: Pooled Results From Two Phase III Studies.",
+          "decision": "included",
+          "reason": "This is a secondary (post hoc) report of two randomised trials, TRuE-AD1 and TRuE-AD2, in people aged 12 and over with atopic dermatitis. They compared ruxolitinib cream, a topical JAK inhibitor, with vehicle for 8 weeks, which meets the rule's eligible topical treatment versus vehicle comparison."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36219056",
+          "title": "Phase 2 Trial of Topical Thykamine in Adults With Mild to Moderate Atopic Dermatitis.",
+          "decision": "included",
+          "reason": "This phase 2 trial compares PUR 0110 (Thykamine), a topical anti-inflammatory, with vehicle for 29 days in adults with mild to moderate atopic dermatitis. That fits 'other topical anti-inflammatory agents' against vehicle, and the multi-dose, vehicle-controlled design is almost certainly randomised."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36362704",
+          "title": "Proactive versus Rank-Down Topical Corticosteroid Therapy for Maintenance of Remission in Pediatric Atopic Dermatitis: A Randomized, Open-Label, Active-Controlled, Parallel-Group Study (Anticipate Study).",
+          "decision": "included",
+          "reason": "This is a parallel-group RCT in children with atopic dermatitis. It compares two topical corticosteroid regimens over 4 weeks of maintenance: intermittent (proactive) use of a very strong TCS versus daily stepped-down potencies. That fits the rule's head-to-head comparison of topical anti-inflammatory treatments. The proactive arm's intermittent dosing is the only borderline point, but flare-prevention regimens of this kind usually fall within this network's scope."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36574595",
+          "title": "Long-term safety and disease control with ruxolitinib cream in atopic dermatitis: Results from two phase 3 studies.",
+          "decision": "included",
+          "reason": "This reports the TRuE-AD1/AD2 RCTs in atopic dermatitis, which compared twice-daily ruxolitinib cream (a topical JAK inhibitor) with vehicle. In the 52-week extension, patients kept their randomised 0.75% or 1.5% strength, and the vehicle group was rerandomised between the two strengths, so the record is a report of eligible trials despite its uncontrolled extension."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36916653",
+          "title": "Topical tacrolimus versus corticosteroids in childhood moderate-to-severe atopic dermatitis and the impact on airway inflammation: a long-term randomized open-label study.",
+          "decision": "included",
+          "reason": "This randomised (open-label) parallel-group trial enrolled children aged 1–3 with moderate-to-severe atopic dermatitis. It compared topical tacrolimus with topical corticosteroids over 3 years and reported eczema outcomes (EASI, IGA, BSA), which meets the rule's head-to-head comparison of two topical anti-inflammatory treatments."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37054814",
+          "title": "Crisaborole reverses dysregulation of the mild to moderate atopic dermatitis proteome toward nonlesional and normal skin.",
+          "decision": "included",
+          "reason": "Within-participant randomised, double-blind trial in adults with atopic dermatitis comparing a topical PDE-4 inhibitor (crisaborole 2%) with vehicle, applied twice daily for 14 days. This meets the rule's design, population, intervention, comparator and duration criteria; the outcomes are mainly biomarkers, with clinical correlations also reported."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36963619",
+          "title": "Enhanced early skin treatment for atopic dermatitis in infants reduces food allergy.",
+          "decision": "uncertain",
+          "reason": "This RCT in infants with atopic dermatitis compares two ways of using topical corticosteroids: enhanced proactive treatment versus conventional reactive treatment. It is unclear whether two regimens of the same treatment count as comparing it \"with another such treatment\", and the abstract gives no application frequency or eczema outcomes because its main outcome is egg allergy."
+        }
+      ]
+    }
+  ],
+  "extraction": {
+    "studies": 6,
+    "outcomes": {
+      "agreed": 2,
+      "total": 19
+    },
+    "arms": {
+      "agreed": 14,
+      "total": 43
+    },
+    "notExtracted": [],
+    "disagreements": [
+      {
+        "study": "Cai 2023",
+        "record": "pubmed:36808115",
+        "outcome": "iga-success",
+        "verdict": "different_arms",
+        "reference": [
+          {
+            "treatment": "tapinarof-1pct",
+            "events": 18,
+            "total": 29
+          },
+          {
+            "treatment": "tacrolimus-0-1pct",
+            "events": 17,
+            "total": 29
+          },
+          {
+            "treatment": "placebo",
+            "events": 11,
+            "total": 28
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "tapinarof-1pct",
+            "events": 18,
+            "total": 29
+          },
+          {
+            "treatment": "tapinarof-0-5",
+            "events": 9,
+            "total": 29
+          },
+          {
+            "treatment": "tacrolimus-0-1pct",
+            "events": 17,
+            "total": 29
+          },
+          {
+            "treatment": "placebo",
+            "events": 11,
+            "total": 28
+          }
+        ],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Gooderham 2021",
+        "record": "pubmed:36745371",
+        "outcome": "iga-success",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "events": 14,
+            "total": 45
+          },
+          {
+            "treatment": "roflumilast-0-15pct",
+            "events": 23,
+            "total": 44
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Gooderham 2021",
+        "record": "pubmed:36745371",
+        "outcome": "clinician-signs-binary",
+        "verdict": "different_arms",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "events": 14,
+            "total": 45
+          },
+          {
+            "treatment": "roflumilast-0-15pct",
+            "events": 23,
+            "total": 44
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "roflumilast-0-05",
+            "events": 26,
+            "total": 44
+          },
+          {
+            "treatment": "roflumilast-0-15pct",
+            "events": 23,
+            "total": 44
+          },
+          {
+            "treatment": "placebo",
+            "events": 14,
+            "total": 45
+          }
+        ],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Gooderham 2021",
+        "record": "pubmed:36745371",
+        "outcome": "patient-symptoms-binary",
+        "verdict": "different_arms",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "events": 18,
+            "total": 42
+          },
+          {
+            "treatment": "roflumilast-0-15pct",
+            "events": 17,
+            "total": 39
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "roflumilast-0-05",
+            "events": 21,
+            "total": 41
+          },
+          {
+            "treatment": "roflumilast-0-15pct",
+            "events": 17,
+            "total": 39
+          },
+          {
+            "treatment": "placebo",
+            "events": 18,
+            "total": 42
+          }
+        ],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Gooderham 2021",
+        "record": "pubmed:36745371",
+        "outcome": "application-site-reactions",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "events": 1,
+            "total": 45
+          },
+          {
+            "treatment": "roflumilast-0-15pct",
+            "events": 0,
+            "total": 45
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Gooderham 2021",
+        "record": "pubmed:36745371",
+        "outcome": "clinician-signs-continuous",
+        "verdict": "different_arms",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "mean": 4.359999999999999,
+            "sd": 3.877,
+            "total": 44
+          },
+          {
+            "treatment": "roflumilast-0-15pct",
+            "mean": 3.0599999999999996,
+            "sd": 4.097,
+            "total": 44
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "roflumilast-0-05",
+            "mean": -6.03,
+            "sd": 3.259812571299154,
+            "total": 42
+          },
+          {
+            "treatment": "roflumilast-0-15pct",
+            "mean": -6.44,
+            "sd": 3.2635587937097132,
+            "total": 44
+          },
+          {
+            "treatment": "placebo",
+            "mean": -4.84,
+            "sd": 3.2635587937097132,
+            "total": 44
+          }
+        ],
+        "note": "SD derived from the standard error for Roflumilast Cream 0.05%, Roflumilast Cream 0.15%, Vehicle Cream (Cochrane Handbook 6.5.2.2).",
+        "referenceNote": null
+      },
+      {
+        "study": "Gooderham 2021",
+        "record": "pubmed:36745371",
+        "outcome": "patient-symptoms-continuous",
+        "verdict": "different_arms",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "mean": 4.470000000000001,
+            "sd": 14.127477481843671,
+            "total": 44
+          },
+          {
+            "treatment": "roflumilast-0-15pct",
+            "mean": 3.3699999999999997,
+            "sd": 13.745109857691208,
+            "total": 44
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "roflumilast-0-05",
+            "mean": -3.34,
+            "sd": 2.9098525735851295,
+            "total": 42
+          },
+          {
+            "treatment": "roflumilast-0-15pct",
+            "mean": -3.23,
+            "sd": 2.945162813835595,
+            "total": 44
+          },
+          {
+            "treatment": "placebo",
+            "mean": -2.73,
+            "sd": 2.9186298155127517,
+            "total": 44
+          }
+        ],
+        "note": "SD derived from the standard error for Roflumilast Cream 0.05%, Roflumilast Cream 0.15%, Vehicle Cream (Cochrane Handbook 6.5.2.2).",
+        "referenceNote": null
+      },
+      {
+        "study": "Landis 2022",
+        "record": "pubmed:35986699",
+        "outcome": "iga-success",
+        "verdict": "different_arms",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "events": 9,
+            "total": 73
+          },
+          {
+            "treatment": "brepocitinib-1pct",
+            "events": 25,
+            "total": 74
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "placebo",
+            "events": 9,
+            "total": 73
+          },
+          {
+            "treatment": "brepocitinib-0-1",
+            "events": 11,
+            "total": 37
+          },
+          {
+            "treatment": "brepocitinib-0-3",
+            "events": 24,
+            "total": 72
+          },
+          {
+            "treatment": "brepocitinib-1pct",
+            "events": 25,
+            "total": 74
+          },
+          {
+            "treatment": "brepocitinib-3",
+            "events": 16,
+            "total": 36
+          }
+        ],
+        "note": "Arms on one Treatment combined.",
+        "referenceNote": null
+      },
+      {
+        "study": "Landis 2022",
+        "record": "pubmed:35986699",
+        "outcome": "clinician-signs-binary",
+        "verdict": "different_arms",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "events": 19,
+            "total": 73
+          },
+          {
+            "treatment": "brepocitinib-1pct",
+            "events": 39,
+            "total": 74
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "placebo",
+            "events": 6,
+            "total": 36
+          },
+          {
+            "treatment": "brepocitinib-0-3",
+            "events": 13,
+            "total": 36
+          },
+          {
+            "treatment": "brepocitinib-1pct",
+            "events": 19,
+            "total": 37
+          }
+        ],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Landis 2022",
+        "record": "pubmed:35986699",
+        "outcome": "patient-symptoms-binary",
+        "verdict": "different_arms",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "events": 26,
+            "total": 73
+          },
+          {
+            "treatment": "brepocitinib-1pct",
+            "events": 42,
+            "total": 72
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "placebo",
+            "events": 11,
+            "total": 63
+          },
+          {
+            "treatment": "brepocitinib-1pct",
+            "events": 25,
+            "total": 58
+          },
+          {
+            "treatment": "brepocitinib-3",
+            "events": 14,
+            "total": 28
+          }
+        ],
+        "note": "Arms on one Treatment combined.",
+        "referenceNote": null
+      },
+      {
+        "study": "Landis 2022",
+        "record": "pubmed:35986699",
+        "outcome": "withdrawals-adverse-events",
+        "verdict": "not_in_reference",
+        "reference": [],
+        "pipeline": [
+          {
+            "treatment": "placebo",
+            "events": 8,
+            "total": 73
+          },
+          {
+            "treatment": "brepocitinib-0-1",
+            "events": 2,
+            "total": 37
+          },
+          {
+            "treatment": "brepocitinib-0-3",
+            "events": 2,
+            "total": 72
+          },
+          {
+            "treatment": "brepocitinib-1pct",
+            "events": 2,
+            "total": 74
+          },
+          {
+            "treatment": "brepocitinib-3",
+            "events": 2,
+            "total": 36
+          }
+        ],
+        "note": "Arms on one Treatment combined.",
+        "referenceNote": null
+      },
+      {
+        "study": "NCT04360187 2020",
+        "record": "pubmed:37154471",
+        "outcome": "application-site-reactions",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "crisaborole-2pct",
+            "events": 34,
+            "total": 260
+          },
+          {
+            "treatment": "placebo",
+            "events": 5,
+            "total": 131
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "NCT04360187 2020",
+        "record": "pubmed:37154471",
+        "outcome": "iga-success",
+        "verdict": "not_in_reference",
+        "reference": [],
+        "pipeline": [
+          {
+            "treatment": "placebo",
+            "events": 37,
+            "total": 131
+          },
+          {
+            "treatment": "crisaborole-2pct",
+            "events": 108,
+            "total": 260
+          }
+        ],
+        "note": null,
+        "referenceNote": "Numbers could not be read: 'crisaborole 2% (row 60)' left out: a percentage without a denominator: '41.4 (%)'; 'placebo/vehicle (row 60)' left out: a percentage without a denominator: '28.5 (%)'."
+      },
+      {
+        "study": "NCT04360187 2020",
+        "record": "pubmed:37154471",
+        "outcome": "clinician-signs-binary",
+        "verdict": "not_in_reference",
+        "reference": [],
+        "pipeline": [
+          {
+            "treatment": "placebo",
+            "events": 36,
+            "total": 131
+          },
+          {
+            "treatment": "crisaborole-2pct",
+            "events": 121,
+            "total": 260
+          }
+        ],
+        "note": null,
+        "referenceNote": "Numbers could not be read: 'crisaborole 2% (row 58)' left out: a percentage without a denominator: '46.4 (%)'; 'placebo/vehicle (row 58)' left out: a percentage without a denominator: '27.6 (%)'."
+      },
+      {
+        "study": "NCT04360187 2020",
+        "record": "pubmed:37154471",
+        "outcome": "withdrawals-adverse-events",
+        "verdict": "not_in_reference",
+        "reference": [],
+        "pipeline": [
+          {
+            "treatment": "placebo",
+            "events": 1,
+            "total": 131
+          },
+          {
+            "treatment": "crisaborole-2pct",
+            "events": 0,
+            "total": 260
+          }
+        ],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "NCT04360187 2020",
+        "record": "pubmed:37154471",
+        "outcome": "clinician-signs-continuous",
+        "verdict": "not_in_reference",
+        "reference": [],
+        "pipeline": [
+          {
+            "treatment": "placebo",
+            "mean": -42.79,
+            "sd": 42.9207117834735,
+            "total": 131
+          },
+          {
+            "treatment": "crisaborole-2pct",
+            "mean": -59.92,
+            "sd": 40.64036048632127,
+            "total": 260
+          }
+        ],
+        "note": "SD derived from the 95% CI of the mean for Vehicle Twice a Day (BID), Crisaborole 2% Twice a Day (BID) (Cochrane Handbook 6.5.2.2).",
+        "referenceNote": "Numbers could not be read: row 75: a change from baseline, with no baseline to turn it into an end-of-treatment score."
+      },
+      {
+        "study": "Saeki 2022a",
+        "record": "pubmed:34289086",
+        "outcome": "clinician-signs-binary",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "difamilast-0-3pct",
+            "events": 36,
+            "total": 83
+          },
+          {
+            "treatment": "difamilast-1pct",
+            "events": 49,
+            "total": 85
+          },
+          {
+            "treatment": "placebo",
+            "events": 15,
+            "total": 83
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Saeki 2022a",
+        "record": "pubmed:34289086",
+        "outcome": "clinician-signs-continuous",
+        "verdict": "different_numbers",
+        "reference": [
+          {
+            "treatment": "difamilast-0-3pct",
+            "mean": 5.830000000000001,
+            "sd": 8.375273326692668,
+            "total": 77
+          },
+          {
+            "treatment": "difamilast-1pct",
+            "mean": 5.529999999999999,
+            "sd": 8.375273326692668,
+            "total": 77
+          },
+          {
+            "treatment": "placebo",
+            "mean": 11.65,
+            "sd": 7.606447143477524,
+            "total": 59
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "difamilast-0-3pct",
+            "mean": -4.97,
+            "sd": 7.3709700854093825,
+            "total": 77
+          },
+          {
+            "treatment": "difamilast-1pct",
+            "mean": -6.07,
+            "sd": 7.3709700854093825,
+            "total": 77
+          },
+          {
+            "treatment": "placebo",
+            "mean": 0.35,
+            "sd": 6.913031173081747,
+            "total": 59
+          }
+        ],
+        "note": "SD derived from the standard error for 0.3% OPA-15406, 1% OPA-15406, Placebo (Cochrane Handbook 6.5.2.2).",
+        "referenceNote": null
+      },
+      {
+        "study": "Saeki 2022a",
+        "record": "pubmed:34289086",
+        "outcome": "patient-symptoms-continuous",
+        "verdict": "different_numbers",
+        "reference": [
+          {
+            "treatment": "difamilast-0-3pct",
+            "mean": 7.659999999999999,
+            "sd": 5.045036534168112,
+            "total": 77
+          },
+          {
+            "treatment": "difamilast-1pct",
+            "mean": 6.119999999999999,
+            "sd": 4.921193372941671,
+            "total": 77
+          },
+          {
+            "treatment": "placebo",
+            "mean": 9.489999999999998,
+            "sd": 5.106610237229774,
+            "total": 59
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "difamilast-0-3pct",
+            "mean": -0.8,
+            "sd": 0.7397296803562771,
+            "total": 38
+          },
+          {
+            "treatment": "difamilast-1pct",
+            "mean": -0.68,
+            "sd": 0.7683749084919418,
+            "total": 41
+          },
+          {
+            "treatment": "placebo",
+            "mean": -0.33,
+            "sd": 0.7467931440499438,
+            "total": 33
+          }
+        ],
+        "note": "SD derived from the standard error for 0.3% OPA-15406, 1% OPA-15406, Placebo (Cochrane Handbook 6.5.2.2).",
+        "referenceNote": null
+      },
+      {
+        "study": "Saeki 2022b",
+        "record": "pubmed:34710557",
+        "outcome": "clinician-signs-binary",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "difamilast-1pct",
+            "events": 78,
+            "total": 182
+          },
+          {
+            "treatment": "placebo",
+            "events": 24,
+            "total": 182
+          }
+        ],
+        "pipeline": [],
+        "note": "EASI-50, EASI-75 and EASI-90 success rates at week 4 are only described as following the same trend as IGA, with no numbers per arm.",
+        "referenceNote": null
+      },
+      {
+        "study": "Saeki 2022b",
+        "record": "pubmed:34710557",
+        "outcome": "clinician-signs-continuous",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "difamilast-1pct",
+            "mean": 5.09,
+            "sd": 5.411321465224553,
+            "total": 166
+          },
+          {
+            "treatment": "placebo",
+            "mean": 10.1135,
+            "sd": 5.88631306506883,
+            "total": 134
+          }
+        ],
+        "pipeline": [],
+        "note": "The mean percent improvement in EASI is only reported as significant versus vehicle from week 1 to 4, with no arm means or spread.",
+        "referenceNote": null
+      },
+      {
+        "study": "Saeki 2022b",
+        "record": "pubmed:34710557",
+        "outcome": "patient-symptoms-continuous",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "difamilast-1pct",
+            "mean": 8.87,
+            "sd": 5.736652191855137,
+            "total": 166
+          },
+          {
+            "treatment": "placebo",
+            "mean": 12.799999999999999,
+            "sd": 5.41290478906514,
+            "total": 134
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      }
+    ]
+  },
+  "rob": {
+    "overall": {
+      "agreed": 7,
+      "total": 12,
+      "kappa": 0.2500000000000001
+    },
+    "domains": [
+      {
+        "domain": "randomisation",
+        "agreed": 4,
+        "total": 12,
+        "kappa": 0.058823529411764656
+      },
+      {
+        "domain": "deviations_from_intended_interventions",
+        "agreed": 8,
+        "total": 12,
+        "kappa": 0.0
+      },
+      {
+        "domain": "missing_outcome_data",
+        "agreed": 10,
+        "total": 12,
+        "kappa": 0.7446808510638299
+      },
+      {
+        "domain": "measurement_of_the_outcome",
+        "agreed": 12,
+        "total": 12,
+        "kappa": null
+      },
+      {
+        "domain": "selection_of_the_reported_result",
+        "agreed": 10,
+        "total": 12,
+        "kappa": 0.5714285714285715
+      }
+    ],
+    "disagreements": [
+      {
+        "study": "Cai 2023",
+        "outcome": "iga-success",
+        "domain": "overall",
+        "reference": "high",
+        "pipeline": "some-concerns",
+        "support": "Some concerns arise from the unreported randomisation and allocation concealment details and the unclear handling of missing data. The other domains are low."
+      },
+      {
+        "study": "Landis 2022",
+        "outcome": "iga-success",
+        "domain": "overall",
+        "reference": "high",
+        "pipeline": "some-concerns",
+        "support": "Some concerns arise from the missing outcome data domain (differential discontinuation handled by non-responder imputation); all other domains are low."
+      },
+      {
+        "study": "Landis 2022",
+        "outcome": "clinician-signs-binary",
+        "domain": "overall",
+        "reference": "high",
+        "pipeline": "some-concerns",
+        "support": "Some concerns come from missing outcome data and from selective reporting of arm results in the text; other domains are low."
+      },
+      {
+        "study": "Landis 2022",
+        "outcome": "patient-symptoms-binary",
+        "domain": "overall",
+        "reference": "high",
+        "pipeline": "some-concerns",
+        "support": "Some concerns come from missing outcome data and from selective reporting of arm results in the text; other domains are low."
+      },
+      {
+        "study": "Saeki 2022b",
+        "outcome": "iga-success",
+        "domain": "overall",
+        "reference": "high",
+        "pipeline": "some-concerns",
+        "support": "Some concerns arise only from the randomisation domain, because the abstract does not describe allocation concealment. All other domains are low."
+      },
+      {
+        "study": "Gooderham 2021",
+        "outcome": "clinician-signs-binary",
+        "domain": "randomisation",
+        "reference": "low",
+        "pipeline": "some-concerns",
+        "support": "The trial is described as randomised, but the registry gives no detail on sequence generation, allocation concealment or baseline balance."
+      },
+      {
+        "study": "Gooderham 2021",
+        "outcome": "patient-symptoms-binary",
+        "domain": "randomisation",
+        "reference": "low",
+        "pipeline": "some-concerns",
+        "support": "The trial is described as randomised, but the registry gives no detail on sequence generation, allocation concealment or baseline balance."
+      },
+      {
+        "study": "Gooderham 2021",
+        "outcome": "clinician-signs-continuous",
+        "domain": "randomisation",
+        "reference": "low",
+        "pipeline": "some-concerns",
+        "support": "The trial is described as randomised and double-blind, but the registry entry says nothing about how the sequence was generated, how allocation was concealed, or what the baseline characteristics were."
+      },
+      {
+        "study": "Gooderham 2021",
+        "outcome": "patient-symptoms-continuous",
+        "domain": "randomisation",
+        "reference": "low",
+        "pipeline": "some-concerns",
+        "support": "The trial is described as randomised, but the registry gives no detail on sequence generation, allocation concealment or baseline balance."
+      },
+      {
+        "study": "Saeki 2022a",
+        "outcome": "iga-success",
+        "domain": "randomisation",
+        "reference": "low",
+        "pipeline": "some-concerns",
+        "support": "The registry record says the trial was randomised but gives no detail on sequence generation, allocation concealment or baseline balance."
+      },
+      {
+        "study": "Saeki 2022a",
+        "outcome": "clinician-signs-continuous",
+        "domain": "randomisation",
+        "reference": "low",
+        "pipeline": "some-concerns",
+        "support": "The registry record gives no detail on sequence generation, allocation concealment or baseline balance."
+      },
+      {
+        "study": "Saeki 2022a",
+        "outcome": "patient-symptoms-continuous",
+        "domain": "randomisation",
+        "reference": "low",
+        "pipeline": "some-concerns",
+        "support": "The registry record gives no detail on sequence generation, allocation concealment or baseline balance."
+      },
+      {
+        "study": "Saeki 2022b",
+        "outcome": "iga-success",
+        "domain": "randomisation",
+        "reference": "low",
+        "pipeline": "some-concerns",
+        "support": "Described as randomised, but the abstract does not describe how the sequence was generated or concealed, and gives no baseline comparison."
+      },
+      {
+        "study": "Gooderham 2021",
+        "outcome": "clinician-signs-binary",
+        "domain": "deviations_from_intended_interventions",
+        "reference": "some-concerns",
+        "pipeline": "low",
+        "support": "Double-blind trial against a matched vehicle. The analysis included randomised participants with at least one post-baseline assessment."
+      },
+      {
+        "study": "Gooderham 2021",
+        "outcome": "patient-symptoms-binary",
+        "domain": "deviations_from_intended_interventions",
+        "reference": "some-concerns",
+        "pipeline": "low",
+        "support": "Double-blind trial against a matched vehicle. The analysis included all randomised participants with data."
+      },
+      {
+        "study": "Gooderham 2021",
+        "outcome": "clinician-signs-continuous",
+        "domain": "deviations_from_intended_interventions",
+        "reference": "some-concerns",
+        "pipeline": "low",
+        "support": "Double-blind comparison against a matched vehicle cream, so participants and carers were unaware of assignment. The analysis included all randomised participants with data."
+      },
+      {
+        "study": "Gooderham 2021",
+        "outcome": "patient-symptoms-continuous",
+        "domain": "deviations_from_intended_interventions",
+        "reference": "some-concerns",
+        "pipeline": "low",
+        "support": "Double-blind trial against a matched vehicle. The analysis included all randomised participants with data."
+      },
+      {
+        "study": "Saeki 2022a",
+        "outcome": "iga-success",
+        "domain": "missing_outcome_data",
+        "reference": "some-concerns",
+        "pipeline": "low",
+        "support": "Responder rates were calculated over all randomised participants in each arm, so this outcome has no missing denominators."
+      },
+      {
+        "study": "Saeki 2022b",
+        "outcome": "iga-success",
+        "domain": "missing_outcome_data",
+        "reference": "high",
+        "pipeline": "low",
+        "support": "The success rates match all 182 randomised per arm (38.46% = 70/182; 12.64% = 23/182), which suggests a full-analysis-set analysis."
+      },
+      {
+        "study": "Landis 2022",
+        "outcome": "iga-success",
+        "domain": "selection_of_the_reported_result",
+        "reference": "some-concerns",
+        "pipeline": "low",
+        "support": "Prospectively registered (NCT03903822); IGA 0/1 with ≥2-point improvement at week 6 was the pre-specified key secondary endpoint and is reported for all arms."
+      },
+      {
+        "study": "Saeki 2022b",
+        "outcome": "iga-success",
+        "domain": "selection_of_the_reported_result",
+        "reference": "some-concerns",
+        "pipeline": "low",
+        "support": "IGA success at week 4 is reported as the prespecified primary endpoint."
+      }
+    ]
+  }
+}
