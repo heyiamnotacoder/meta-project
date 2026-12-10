@@ -20,10 +20,13 @@ from meta_project.benchmark._reference_set import (
     check_decisions,
     decision_line,
     group_into_studies,
+    read_decisions,
 )
 
 CHECK_LIST_MARKDOWN = "check-list.md"
 CHECK_LIST_JSON = "check-list.json"
+REVIEWERS_FOLDER = "reviewers"
+"""Each reviewer's decisions are in `reviewers/<reviewer>/` beside the snapshot."""
 
 ItemKind = Literal["disagreement", "grouped_differently", "agreed_include", "sampled_exclude"]
 _PREFIX: dict[ItemKind, str] = {
@@ -150,14 +153,38 @@ def write_check_list(check_list: CheckList, snapshot: RecordSnapshot, folder: Pa
         raise BenchmarkError(f"{folder} already holds a check list; it is not replaced")
     records = {r.key: r for r in snapshot.records}
     (folder / CHECK_LIST_JSON).write_text(
-        json.dumps(_json(check_list), indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        json.dumps(check_list_json(check_list), indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
     )
     markdown = folder / CHECK_LIST_MARKDOWN
     markdown.write_text(_markdown(check_list, records), encoding="utf-8")
     return markdown
 
 
-def _json(check_list: CheckList) -> dict[str, Any]:
+def redraw_check_list(
+    folder: Path, snapshot: RecordSnapshot
+) -> tuple[CheckList, Reviewer, Reviewer]:
+    """The check list on file in `folder`, drawn again from the reviewers and the seed it
+    names, with the two reviewers. Refused if the draw no longer gives the list on file: the
+    Maintainer answered the items on file."""
+    try:
+        on_file = json.loads((folder / CHECK_LIST_JSON).read_text(encoding="utf-8"))
+        names = [str(n) for n in on_file["reviewers"]]
+        seed = int(on_file["seed"])
+        sampled = sum(1 for item in on_file["items"] if item["kind"] == "sampled_exclude")
+    except (OSError, KeyError, TypeError, ValueError) as error:
+        raise BenchmarkError(f"{folder} holds no readable check list: {error!r}") from error
+    first, second = (Reviewer(n, read_decisions(folder / REVIEWERS_FOLDER / n)) for n in names)
+    check_list = reconcile(snapshot, first, second, seed=seed, excludes_sampled=sampled)
+    if check_list_json(check_list) != on_file:
+        raise BenchmarkError(
+            f"{folder}: the reviewers' decisions no longer give the check list on file"
+        )
+    return check_list, first, second
+
+
+def check_list_json(check_list: CheckList) -> dict[str, Any]:
+    """The check list as `check-list.json` holds it."""
     return {
         "livingMetaAnalysis": check_list.living_meta_analysis_id,
         "reviewers": list(check_list.reviewers),

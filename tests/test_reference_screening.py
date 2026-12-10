@@ -15,7 +15,9 @@ import pytest
 from meta_project.benchmark import (
     Batches,
     BenchmarkError,
+    CheckList,
     LoadedSnapshot,
+    MaintainerVerdict,
     RecordSnapshot,
     ReferenceDecision,
     ReferenceSet,
@@ -25,11 +27,16 @@ from meta_project.benchmark import (
     check_decisions,
     read_batches,
     read_decisions,
+    read_maintainer_verdicts,
     read_reference_set,
     reconcile,
+    redraw_check_list,
+    settle,
     split_into_batches,
     worklist_chunks,
     write_batches,
+    write_check_list,
+    write_reference_set,
 )
 from meta_project.search import Record
 
@@ -218,6 +225,149 @@ def test_reconcile_refuses_a_decision_file_with_problems() -> None:
     incomplete = Reviewer("reviewer-2", second.decisions[:-1])
     with pytest.raises(BenchmarkError, match="reviewer-2"):
         reconcile(_snapshot(30), first, incomplete, seed=92, excludes_sampled=5)
+
+
+# --- the Maintainer settles the check list (#93) -------------------------------------------
+
+
+SIGN_OFF = SignOff("Maintainer", date(2026, 12, 10))
+
+
+def _check_list() -> CheckList:
+    return reconcile(_snapshot(30), *_reviewers(), seed=92, excludes_sampled=5)
+
+
+def _verdict(item: str, decision: ReferenceDecision, note: str | None = None) -> MaintainerVerdict:
+    return MaintainerVerdict(item, decision, note)
+
+
+def _settling_everything() -> list[MaintainerVerdict]:
+    """Verdicts on the disagreements (D1 = record 5, D2 = record 6) and the grouping (G1)."""
+    return [
+        _verdict("D1", _exclude(5, "population: adults with psoriasis")),
+        _verdict("D2", _include(6, "jones-2026"), "an RCT after all"),
+        _verdict("G1", _include(3, "NCT3")),
+        _verdict("G1", _include(4, "NCT3")),
+    ]
+
+
+def test_settling_keeps_what_both_reviewers_agree_on_and_applies_the_maintainers_verdicts() -> None:
+    first, second = _reviewers()
+    reference = settle(
+        _snapshot(30), first, second, _check_list(), _settling_everything(), SIGN_OFF
+    )
+    decided = {d.key: d for d in reference.decisions}
+    assert [d.key for d in reference.decisions] == [f"pubmed:{n}" for n in range(1, 31)]
+    assert decided["pubmed:1"] == first.decisions[0]  # agreed: reviewer 1's line stands
+    assert decided["pubmed:5"].decision == "exclude"
+    assert decided["pubmed:6"] == _include(6, "jones-2026")
+    assert {decided["pubmed:3"].study, decided["pubmed:4"].study} == {"NCT3"}
+    assert reference.signed_off == SIGN_OFF
+
+
+def test_the_maintainer_can_overturn_an_agreed_decision() -> None:
+    first, second = _reviewers()
+    check_list = _check_list()
+    sampled = check_list.sampled_excludes[0]
+    overturned = _include(int(sampled.keys[0].split(":")[1]), "NCT99")
+    reference = settle(
+        _snapshot(30),
+        first,
+        second,
+        check_list,
+        [*_settling_everything(), _verdict(sampled.id, overturned)],
+        SIGN_OFF,
+    )
+    assert overturned in reference.decisions
+
+
+def test_settling_refuses_until_every_disagreement_and_grouping_is_decided() -> None:
+    first, second = _reviewers()
+    with pytest.raises(BenchmarkError, match="D2, G1"):
+        settle(_snapshot(30), first, second, _check_list(), _settling_everything()[:1], SIGN_OFF)
+
+
+def test_a_verdict_must_name_the_check_list_item_that_holds_its_record() -> None:
+    first, second = _reviewers()
+    wrong_item = [*_settling_everything()[:1], _verdict("D1", _include(6, "jones-2026"))]
+    with pytest.raises(BenchmarkError, match="pubmed:6 is not a record of D1"):
+        settle(_snapshot(30), first, second, _check_list(), wrong_item, SIGN_OFF)
+    twice = [*_settling_everything(), _verdict("D1", _include(5, "NCT5"))]
+    with pytest.raises(BenchmarkError, match="pubmed:5: decided twice"):
+        settle(_snapshot(30), first, second, _check_list(), twice, SIGN_OFF)
+
+
+def test_a_verdict_with_a_problem_is_refused() -> None:
+    first, second = _reviewers()
+    unreasoned = [ReferenceDecision("pubmed:5", "exclude", None, None, "abstract")]
+    verdicts = [_verdict("D1", unreasoned[0]), *_settling_everything()[1:]]
+    with pytest.raises(BenchmarkError, match="an exclusion needs a reason"):
+        settle(_snapshot(30), first, second, _check_list(), verdicts, SIGN_OFF)
+
+
+def test_verdicts_are_read_from_their_file(tmp_path: Path) -> None:
+    path = tmp_path / "maintainer.jsonl"
+    path.write_text(
+        json.dumps(
+            {
+                "item": "D2",
+                "key": "pubmed:6",
+                "decision": "include",
+                "reason": None,
+                "study": "jones-2026",
+                "read": "abstract",
+                "note": "an RCT after all",
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    assert read_maintainer_verdicts(path) == (
+        _verdict("D2", _include(6, "jones-2026"), "an RCT after all"),
+    )
+
+
+def test_the_reference_set_is_written_once_and_read_back(tmp_path: Path) -> None:
+    first, second = _reviewers()
+    reference = settle(
+        _snapshot(30), first, second, _check_list(), _settling_everything(), SIGN_OFF
+    )
+    write_reference_set(reference, tmp_path)
+    assert read_reference_set(tmp_path) == reference
+    with pytest.raises(BenchmarkError, match="already"):
+        write_reference_set(reference, tmp_path)
+
+
+def _write_reviewer(folder: Path, reviewer: Reviewer) -> None:
+    (folder / "reviewers" / reviewer.name).mkdir(parents=True)
+    (folder / "reviewers" / reviewer.name / "chunk-001.jsonl").write_text(
+        "".join(
+            json.dumps(
+                {
+                    "key": d.key,
+                    "decision": d.decision,
+                    "reason": d.reason,
+                    "study": d.study,
+                    "read": d.read,
+                }
+            )
+            + "\n"
+            for d in reviewer.decisions
+        ),
+        encoding="utf-8",
+    )
+
+
+def test_the_check_list_on_file_is_drawn_again_and_must_still_match(tmp_path: Path) -> None:
+    first, second = _reviewers()
+    for reviewer in (first, second):
+        _write_reviewer(tmp_path, reviewer)
+    write_check_list(_check_list(), _snapshot(30), tmp_path)
+    assert redraw_check_list(tmp_path, _snapshot(30)) == (_check_list(), first, second)
+    changed = tmp_path / "reviewers" / "reviewer-2" / "chunk-001.jsonl"
+    changed.write_text(changed.read_text().replace('"jones-2026"', '"NCT6"'), encoding="utf-8")
+    with pytest.raises(BenchmarkError, match="no longer give the check list on file"):
+        redraw_check_list(tmp_path, _snapshot(30))
 
 
 # --- split ----------------------------------------------------------------------------------

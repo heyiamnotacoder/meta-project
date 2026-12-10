@@ -10,8 +10,9 @@ paper and never as a CI gate (ADR-0003).
   frozen once so prompt tuning (#89) screens the same records; abstracts are fetched
   again, not committed.
 - Reference screening (#92): two reviewers' decisions on every snapshot record, checked
-  (`check_decisions`), reconciled into the Maintainer's check list (`reconcile`), and, once
-  signed off as the Reference Set, split into Batches (`split_into_batches`).
+  (`check_decisions`), reconciled into the Maintainer's check list (`reconcile`), settled
+  by the Maintainer's verdicts and signed off as the Reference Set (`settle`, #93), then
+  split into Batches (`split_into_batches`).
 - Screening Tuning Runs (#94, ADR-0027): any screening Prompt Set run on chosen Batches of
   a Record Snapshot and scored against the Reference Set with the back-test's scoring;
   every model reply kept, and Held-out Batches only once, with a locked Prompt Set.
@@ -90,6 +91,7 @@ from meta_project.benchmark._reconcile import (
     Reviewer,
     Verdict,
     reconcile,
+    redraw_check_list,
     write_check_list,
 )
 from meta_project.benchmark._record_snapshot import (
@@ -108,6 +110,7 @@ from meta_project.benchmark._reference_set import (
     group_into_studies,
     read_decisions,
     read_reference_set,
+    write_reference_set,
 )
 from meta_project.benchmark._reference_standard import (
     ReferenceStandard,
@@ -149,6 +152,12 @@ from meta_project.benchmark._screening_tuning import (
     ScreeningTuningResult,
     run_screening_tuning,
 )
+from meta_project.benchmark._settle import (
+    MAINTAINER_FILE,
+    MaintainerVerdict,
+    read_maintainer_verdicts,
+    settle,
+)
 from meta_project.benchmark._statistics import (
     GemtcSuite,
     NetmetaSuite,
@@ -169,6 +178,7 @@ __all__ = [
     "BENCHMARK_FILE",
     "DECISION_RULES",
     "DUMMY_STUDIES",
+    "MAINTAINER_FILE",
     "RULES",
     "Agreement",
     "AllOf",
@@ -204,6 +214,7 @@ __all__ = [
     "KindScore",
     "ListedNotPooled",
     "LoadedSnapshot",
+    "MaintainerVerdict",
     "NetmetaSuite",
     "NewTreatmentFor",
     "NotExtracted",
@@ -251,9 +262,11 @@ __all__ = [
     "main",
     "read_batches",
     "read_decisions",
+    "read_maintainer_verdicts",
     "read_record_snapshot",
     "read_reference_set",
     "reconcile",
+    "redraw_check_list",
     "refuse_second_screening_held_out",
     "rule_coverage",
     "run_back_test",
@@ -266,6 +279,7 @@ __all__ = [
     "score_rob_agreement",
     "score_screening",
     "seed_reference",
+    "settle",
     "snapshot_living_meta_analysis",
     "split_into_batches",
     "worklist_chunks",
@@ -274,5 +288,6 @@ __all__ = [
     "write_benchmark_run_report",
     "write_check_list",
     "write_extraction_tuning_report",
+    "write_reference_set",
     "write_screening_tuning_report",
 ]

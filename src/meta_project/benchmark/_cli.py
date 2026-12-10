@@ -28,9 +28,11 @@ from meta_project.benchmark._record_snapshot import (
 )
 from meta_project.benchmark._recorded_replies import RecordedReplies
 from meta_project.benchmark._reference_set import (
+    SignOff,
     check_decisions,
     read_decisions,
     read_reference_set,
+    write_reference_set,
 )
 from meta_project.benchmark._report import (
     build_benchmark_site_data,
@@ -39,6 +41,7 @@ from meta_project.benchmark._report import (
 )
 from meta_project.benchmark._run import run_benchmark
 from meta_project.benchmark._screening_tuning import batch_numbered, run_screening_tuning
+from meta_project.benchmark._settle import settle_folder
 from meta_project.benchmark._tuning_report import (
     refuse_second_held_out,
     refuse_second_screening_held_out,
@@ -163,6 +166,15 @@ def main(argv: Sequence[str] | None = None) -> None:
     reconcile_cmd.add_argument("second", type=Path, help="Reviewer folder.")
     reconcile_cmd.add_argument("--seed", type=int, required=True)
     reconcile_cmd.add_argument("--sample", type=int, default=100, help="Agreed excludes to check.")
+    sign_off = commands.add_parser(
+        "sign-off",
+        help="Settle the check list with the Maintainer's verdicts (maintainer.jsonl) and "
+        "write the signed-off Reference Set (once). With --check, write nothing.",
+    )
+    sign_off.add_argument("reference", type=Path, help="The snapshot's folder.")
+    sign_off.add_argument("--by", required=True, help="Who signs it off: the Maintainer.")
+    sign_off.add_argument("--on", type=date.fromisoformat, required=True, help="YYYY-MM-DD.")
+    sign_off.add_argument("--check", action="store_true", help="Check only; write nothing.")
     split = commands.add_parser(
         "split",
         help="Split a signed-off Reference Set into Batches of 200, a fifth held out (once).",
@@ -255,6 +267,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         return _check_decisions(args)
     if args.command == "reconcile":
         return _reconcile(args)
+    if args.command == "sign-off":
+        return _sign_off(args)
     if args.command == "split":
         return _split(args)
     if args.command == "check-snapshot":
@@ -339,6 +353,19 @@ def _reconcile(args: argparse.Namespace) -> None:
     print(
         f"{len(check_list.items)} items -> {write_check_list(check_list, snapshot, args.snapshot)}"
     )
+
+
+def _sign_off(args: argparse.Namespace) -> None:
+    reference = settle_folder(args.reference, SignOff(args.by, args.on))
+    included_records = sum(d.decision == "include" for d in reference.decisions)
+    summary = (
+        f"{reference.living_meta_analysis_id}: {len(reference.decisions)} records, "
+        f"{included_records} included records in {len(reference.included_studies)} studies"
+    )
+    if args.check:
+        print(f"{summary}; nothing written (--check)")
+        return
+    print(f"{summary} -> {write_reference_set(reference, args.reference)}")
 
 
 def _split(args: argparse.Namespace) -> None:

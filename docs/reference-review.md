@@ -44,7 +44,13 @@ A **correction notice** is `not a trial report` unless it reports new or changed
 - `population`: not atopic dermatitis, or not the pilot's population. Systemic: moderate-to-severe AD as each trial defines it; exclude trials in mild AD only and trials limited to other eczema or dermatitis. Topical: any clinically diagnosed AD at any severity; exclude clinically infected eczema and other forms of eczema; a trial that also enrols other people is eligible only if it reports the people with AD separately.
 - `intervention`: not an eligible treatment for the pilot. Systemic: a systemic immunomodulatory medication given for at least 8 weeks, alone or with topical treatment; not phototherapy, antihistamines, supplements, probiotics or topical treatment alone. Topical: a topical anti-inflammatory used for at least one week in a standard licensed regimen (once or twice daily); not emollients, antibiotics, complementary therapies, probiotics, bandaging or wet wraps, phototherapy, lasers, historical treatments no longer used (such as coal tar), or a systemic treatment added to the topical one; trials where both arms use oral antihistamines are excluded too.
 - A systemic trial in mild-to-moderate AD is not excluded on population: the protocol excludes only trials in mild AD alone. Include it with a reason starting `unsure:` that says so.
-- A systemic trial whose drug is long-acting and given in fewer doses than 8 weeks of treatment would take (one infusion, two a month apart, or a short course whose drug may still act at 8 weeks) is not excluded on intervention either: include it with a reason starting `unsure:` that says so.
+- The Maintainer reads the criteria strictly (#93, 2026-12-10), and the Reference Sets follow these rules:
+  - **Systemic treatment given for less than 8 weeks** is excluded on intervention, even for a long-acting drug: one or a few doses (one infusion, two a month apart, three weekly or two-weekly doses), and a trial that does not show its treatment lasted 8 weeks.
+  - **Trials limited to atopic hand (and foot) dermatitis**, with severity scored on those sites only, are excluded on population, in both pilots.
+  - **A study its authors report as observational** (a cohort or observational study) is excluded `not randomised`, even if it says patients were assigned at random.
+  - **Histamine receptor antagonists**, the H4 receptor too, are antihistamines: excluded on intervention.
+  - **Cosmetic products** (a cosmetic cream or active ingredient, such as palmitoylethanolamide) are not recognised topical anti-inflammatories: excluded on intervention.
+  - **A measurement or methods study of an unnamed trial's data** that compares no treatments is `not a trial report`, with no study.
 - `comparator`: the comparison the pilot excludes (topical: the same treatment applied in a different way). Different doses or concentrations of one drug are an eligible comparison in both pilots.
 - `other`: say what.
 
@@ -107,4 +113,14 @@ uv run meta-project-benchmark reconcile benchmark/reference/<pilot> \
   benchmark/reference/<pilot>/reviewers/reviewer-1 benchmark/reference/<pilot>/reviewers/reviewer-2 --seed 92
 ```
 
-It writes `check-list.md` (to read) and `check-list.json` (the same items, for #93) beside the snapshot: every record the reviewers decided differently (D), every set of included records they grouped into studies differently (G), every study both include (I), and 100 records both exclude, drawn at random with the seed (E). After sign-off (#93), the Reference Set is split once into Batches by `meta-project-benchmark split benchmark/reference/<pilot> --seed <n>`.
+It writes `check-list.md` (to read) and `check-list.json` (the same items, for #93) beside the snapshot: every record the reviewers decided differently (D), every set of included records they grouped into studies differently (G), every study both include (I), and 100 records both exclude, drawn at random with the seed (E).
+
+The Maintainer answers in plain words; an agent records each answer that sets a record's decision as a verdict in `benchmark/reference/<pilot>/maintainer.jsonl` (ADR-0028): a decision line as above, plus `"item"` (the check-list item, such as `D1`) and `"note"` (the Maintainer's words). Every record of a D or G item needs one; an approved I or E item needs none. Then:
+
+```sh
+uv run meta-project-benchmark sign-off benchmark/reference/<pilot> --by <Maintainer> --on <YYYY-MM-DD> --check  # nothing written
+uv run meta-project-benchmark sign-off benchmark/reference/<pilot> --by <Maintainer> --on <YYYY-MM-DD>
+uv run meta-project-benchmark split benchmark/reference/<pilot> --seed 93
+```
+
+`sign-off` writes the Reference Set (`reference-set.jsonl` and `reference-set.json`) once, and `split` cuts its Batches once.
