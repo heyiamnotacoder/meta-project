@@ -35,7 +35,7 @@ judgement (`rob1`).
 
 import json
 import re
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
@@ -154,14 +154,20 @@ def _read_definition(folder: Path, living_meta_analysis_id: str) -> LivingMetaAn
     definition = _parse_definition(_read_yaml(folder / DEFINITION_FILE))
     if definition.id != living_meta_analysis_id:
         raise EvidenceError(f"{folder}: id {definition.id!r} does not match its folder")
-    added = _read_added_treatments(folder / ADDED_TREATMENTS_FILE)
-    return definition.with_treatments(added)
+    return definition.with_treatments(read_added_treatments(folder / ADDED_TREATMENTS_FILE))
 
 
-def _read_added_treatments(path: Path) -> tuple[Treatment, ...]:
+def read_added_treatments(path: Path) -> tuple[Treatment, ...]:
+    """Treatments added to a network, in the `added-treatments.yaml` format, read from
+    anywhere: the Reference Extraction keeps the ones its studies use outside the store
+    (#98). None when there is no such file."""
     if not path.is_file():
         return ()
-    data = _read_yaml(path)
+    with _malformed_as_evidence_error(path):
+        return _read_added_treatments(_read_yaml(path))
+
+
+def _read_added_treatments(data: dict[str, Any]) -> tuple[Treatment, ...]:
     return tuple(
         Treatment(
             id=str(t["id"]),
@@ -838,8 +844,17 @@ def _parse_provenance(data: dict[str, Any]) -> ExtractionProvenance:
 def read_study(path: Path, definition: LivingMetaAnalysisDefinition) -> IncludedStudy:
     """One study file in the evidence store's format, checked against `definition`, read
     from anywhere: the Benchmark keeps reference studies outside the store (#98)."""
+    return parse_study(_read_yaml(path), definition, path)
+
+
+def parse_study(
+    data: Mapping[str, Any], definition: LivingMetaAnalysisDefinition, path: Path
+) -> IncludedStudy:
+    """A study file's content, already read, checked against `definition` as `read_study`
+    checks it; `path` names it in errors. For a study put together in memory, such as a
+    settled Reference Extraction study (#98), before it is written."""
     with _malformed_as_evidence_error(path):
-        return _parse_study(_read_yaml(path), definition, path)
+        return _parse_study(dict(data), definition, path)
 
 
 def write_study(root: Path, living_meta_analysis_id: str, study: IncludedStudy) -> Path:

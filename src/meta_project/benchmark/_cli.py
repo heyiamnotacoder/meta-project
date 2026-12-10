@@ -14,7 +14,27 @@ from meta_project.benchmark._back_test import run_back_test
 from meta_project.benchmark._back_test_set import BenchmarkError, load_back_test_set
 from meta_project.benchmark._batches import read_batches, split_into_batches, write_batches
 from meta_project.benchmark._checkpoint import Checkpoint
-from meta_project.benchmark._extraction_references import extraction_references
+from meta_project.benchmark._extraction_plan import (
+    plan_reference_extraction,
+    read_extraction_plan,
+    write_extraction_plan,
+    write_source_texts,
+)
+from meta_project.benchmark._extraction_references import (
+    extraction_references,
+    signed_off_reference_extraction,
+)
+from meta_project.benchmark._extraction_settling import (
+    VERDICTS_FILE,
+    check_extractions,
+    compare_extractions,
+    read_extraction_verdicts,
+    read_extractor,
+    reference_treatments,
+    settle_extraction,
+    write_extraction_check_list,
+    write_settled_extraction,
+)
 from meta_project.benchmark._extraction_tuning import (
     SPLITS,
     refuse_unlocked_held_out,
@@ -49,7 +69,7 @@ from meta_project.benchmark._tuning_report import (
     write_screening_tuning_report,
 )
 from meta_project.benchmark._worklist import WORKLIST_CHUNK, worklist_chunks, write_worklist
-from meta_project.evidence import EvidenceStore
+from meta_project.evidence import EvidenceStore, LivingMetaAnalysisDefinition
 from meta_project.llm import SpendCappedClient, SpendLog, client_for_backend
 from meta_project.retrieval import (
     ClinicalTrialsGovResults,
@@ -181,6 +201,56 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     split.add_argument("reference", type=Path, help="The Reference Set's folder.")
     split.add_argument("--seed", type=int, required=True)
+    plan = commands.add_parser(
+        "reference-extraction-plan",
+        help="Plan the Reference Extraction (once): a study for each reference-included trial "
+        "new to the network, the record to extract it from, tuning or held out by its Batch.",
+    )
+    plan.add_argument("reference", type=Path, help="The Reference Set's folder.")
+    plan.add_argument(
+        "--seed-trials",
+        type=Path,
+        help="Registry IDs of Seed trials whose study files carry none (one per line, # for "
+        "comments); the evidence store's own Seed studies are read for theirs.",
+    )
+    sources = commands.add_parser(
+        "reference-extraction-sources",
+        help="Write each planned study's source text, as the daily run retrieves it, for the "
+        "extractors, and stamp its hash in the plan (texts are not committed).",
+    )
+    sources.add_argument("reference", type=Path, help="The Reference Set's folder.")
+    sources.add_argument("--out", type=Path, help="Default: benchmark/worklists/extraction/<lma>/.")
+    check_extraction = commands.add_parser(
+        "check-extractions",
+        help="Check an extractor's study files against the plan and the network.",
+    )
+    check_extraction.add_argument("reference", type=Path, help="The Reference Set's folder.")
+    check_extraction.add_argument("extractor", type=Path, help="The extractor's folder.")
+    check_extraction.add_argument(
+        "--partial", action="store_true", help="Leave out studies not extracted yet."
+    )
+    compare = commands.add_parser(
+        "compare-extractions",
+        help="List every difference between two extractors (extraction-check-list.md/.json).",
+    )
+    compare.add_argument("reference", type=Path, help="The Reference Set's folder.")
+    compare.add_argument("first", type=Path, help="Extractor folder.")
+    compare.add_argument("second", type=Path, help="Extractor folder.")
+    sign_off_extraction = commands.add_parser(
+        "sign-off-extraction",
+        help=f"Settle every difference with its verdict ({VERDICTS_FILE}) and write the "
+        "settled studies (once). With --check, write nothing.",
+    )
+    sign_off_extraction.add_argument("reference", type=Path, help="The Reference Set's folder.")
+    sign_off_extraction.add_argument("first", type=Path, help="Extractor folder.")
+    sign_off_extraction.add_argument("second", type=Path, help="Extractor folder.")
+    sign_off_extraction.add_argument("--by", required=True, help="The Maintainer.")
+    sign_off_extraction.add_argument(
+        "--on", type=date.fromisoformat, required=True, help="YYYY-MM-DD."
+    )
+    sign_off_extraction.add_argument(
+        "--check", action="store_true", help="Check only; write nothing."
+    )
     tune = commands.add_parser(
         "tune",
         help="Score a Prompt Set on fixed records or studies (a Tuning Run, ADR-0025), with "
@@ -271,6 +341,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         return _sign_off(args)
     if args.command == "split":
         return _split(args)
+    if args.command in _REFERENCE_EXTRACTION:
+        return _REFERENCE_EXTRACTION[args.command](args)
     if args.command == "check-snapshot":
         loaded = read_record_snapshot(args.snapshot).load(_search_sources())
         print(
@@ -375,6 +447,87 @@ def _split(args: argparse.Namespace) -> None:
     print(f"{len(batches.batches)} Batches -> {write_batches(batches, args.reference)}")
 
 
+def _plan_extraction(args: argparse.Namespace) -> None:
+    folder: Path = args.reference
+    state = EvidenceStore(args.evidence).load(read_reference_set(folder).living_meta_analysis_id)
+    seed_trials = {i for study in state.studies for i in study.registry_ids}
+    if args.seed_trials:
+        lines = args.seed_trials.read_text(encoding="utf-8").splitlines()
+        seed_trials |= {line.split("#")[0].strip() for line in lines} - {""}
+    plan = plan_reference_extraction(
+        read_reference_set(folder), read_batches(folder), read_record_snapshot(folder), seed_trials
+    )
+    held_out = sum(s.split == "held-out" for s in plan.studies)
+    print(
+        f"{len(plan.studies)} studies ({held_out} held out), {len(plan.left_out)} trials left "
+        f"out -> {write_extraction_plan(plan, folder)}"
+    )
+
+
+def _extraction_sources(args: argparse.Namespace) -> None:
+    folder: Path = args.reference
+    plan = read_extraction_plan(folder)
+    out = args.out or WORKLISTS / "extraction" / plan.living_meta_analysis_id
+    pubmed = PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None)
+    changed = write_source_texts(
+        folder, read_record_snapshot(folder), best_open_source(pubmed), out
+    )
+    for problem in changed:
+        print(f"{problem.study}: {problem.now}")
+    print(f"{len(plan.studies)} studies, {len(changed)} with a problem -> {out}")
+
+
+def _definition(args: argparse.Namespace, folder: Path) -> LivingMetaAnalysisDefinition:
+    lma = read_extraction_plan(folder).living_meta_analysis_id
+    return EvidenceStore(args.evidence).load(lma).definition
+
+
+def _check_extractions(args: argparse.Namespace) -> None:
+    folder: Path = args.reference
+    plan = read_extraction_plan(folder)
+    problems = check_extractions(plan, _definition(args, folder), args.extractor, args.partial)
+    for problem in problems:
+        print(problem)
+    if problems:
+        raise SystemExit(f"{len(problems)} problems in {args.extractor}")
+    print(f"{args.extractor}: {'no problems so far' if args.partial else 'complete'}")
+
+
+def _compare_extractions(args: argparse.Namespace) -> None:
+    folder: Path = args.reference
+    definition = _definition(args, folder)
+    first, second = (read_extractor(e, definition) for e in (args.first, args.second))
+    differences = compare_extractions(read_extraction_plan(folder), first, second)
+    path = write_extraction_check_list(differences, first.name, second.name, folder)
+    print(f"{len(differences)} differences -> {path}")
+
+
+def _sign_off_extraction(args: argparse.Namespace) -> None:
+    folder: Path = args.reference
+    definition = _definition(args, folder)
+    first, second = (read_extractor(e, definition) for e in (args.first, args.second))
+    settled = settle_extraction(
+        read_extraction_plan(folder),
+        first,
+        second,
+        read_extraction_verdicts(folder / VERDICTS_FILE),
+    )
+    summary = f"{len(settled.studies)} settled studies, {len(settled.treatments)} new Treatments"
+    if args.check:
+        print(f"{summary}; nothing written (--check)")
+        return
+    print(f"{summary} -> {write_settled_extraction(settled, folder, SignOff(args.by, args.on))}")
+
+
+_REFERENCE_EXTRACTION = {
+    "reference-extraction-plan": _plan_extraction,
+    "reference-extraction-sources": _extraction_sources,
+    "check-extractions": _check_extractions,
+    "compare-extractions": _compare_extractions,
+    "sign-off-extraction": _sign_off_extraction,
+}
+
+
 def _tune_extraction(args: argparse.Namespace) -> Path:
     """Every refusal comes before anything is fetched or asked."""
     lma, studies = args.living_meta_analysis, args.studies
@@ -383,6 +536,10 @@ def _tune_extraction(args: argparse.Namespace) -> Path:
     if studies == "held-out":
         refuse_second_held_out(args.results, lma)
     state = EvidenceStore(args.evidence).load(lma)
+    if signed_off_reference_extraction(REFERENCE / lma):
+        # The network with the reference's new Treatments, for the reference studies and
+        # the extraction alike (ADR-0029).
+        state = state.with_treatments(reference_treatments(REFERENCE / lma))
     pubmed = PubMedSource(api_key=os.environ.get("NCBI_API_KEY") or None)
     references = extraction_references(state, studies, REFERENCE, BACK_TESTS, pubmed)
     replies = args.replies or CHECKPOINTS / "tuning" / lma / f"extraction--{prompt_set.id}.jsonl"

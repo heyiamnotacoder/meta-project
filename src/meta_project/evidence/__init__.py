@@ -15,6 +15,8 @@ from meta_project.evidence._escalations import (
 )
 from meta_project.evidence._files import (
     list_ids,
+    parse_study,
+    read_added_treatments,
     read_definition,
     read_source_text,
     read_state,
@@ -197,6 +199,8 @@ __all__ = [
     "TriageJudgement",
     "UpdateNote",
     "append_to_ledger",
+    "parse_study",
+    "read_added_treatments",
     "read_ledger",
     "read_study",
     "treatment_name_key",

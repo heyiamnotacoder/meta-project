@@ -124,3 +124,160 @@ uv run meta-project-benchmark split benchmark/reference/<pilot> --seed 93
 ```
 
 `sign-off` writes the Reference Set (`reference-set.jsonl` and `reference-set.json`) once, and `split` cuts its Batches once.
+
+# Reference Extraction: how an extractor extracts a study
+
+This is the procedure each **reference extractor** follows (#98, ADR-0029). Two extractors, each a separate agent session, extract every study of a pilot's Reference Extraction plan on their own. Their differences are settled, item by item, and the Maintainer signs off the result. Extraction prompts are tuned against it (#100), so your study files are the answer key: be careful, not fast.
+
+## The plan and the source pages
+
+The plan is made once per pilot, from the signed-off Reference Set and its Batches, and each planned study's source text is fetched once:
+
+```sh
+uv run meta-project-benchmark reference-extraction-plan benchmark/reference/systemic-ad
+uv run meta-project-benchmark reference-extraction-plan benchmark/reference/topical-ad \
+  --seed-trials benchmark/reference/topical-ad/seed-trials.txt
+uv run meta-project-benchmark reference-extraction-sources benchmark/reference/<pilot>   # needs `uv sync --extra pdf`
+```
+
+`extraction.json` then lists each study (`study`, its file id), its trial, the record it is extracted from, whether it is a `tuning` or `held-out` study, and the source text's stamp; `leftOut` lists the trials with no study and why (a Seed trial, or one reported only in a joint report). The source pages are `benchmark/worklists/extraction/<pilot>/<study>.md` (not committed: they can hold full text). Each page names the trial, the record and the source (`registry_results`, `pmc_xml`, `open_access_pdf` or `abstract`, and its reference), then gives the text.
+
+## What you may and may not read
+
+- **Read**: the source page of the study you are extracting, and nothing else about the trial; the pilot's definition, `evidence/<pilot>/living-meta-analysis.yaml` (its Treatments and Outcomes); the pilot's outcomes in `docs/prospero/<pilot>.md` ("Outcomes to be analysed"); this procedure.
+- **Never read**: the pipeline's prompts and code that calls the model (`src/meta_project/extraction/prompt_sets/`, `src/meta_project/extraction/_extract.py`), the back-test sets (`benchmark/back-tests/`), anything under another extractor's folder, `extraction-check-list.*`, `extraction-verdicts.jsonl`, or anything about the trial on the web. You may call the extraction package's arithmetic (below).
+
+Your session is told its name (`extractor-1` or `extractor-2`). Write only in `benchmark/reference/<pilot>/extractors/<your name>/`.
+
+## What to extract
+
+For each Outcome of the pilot's definition, decide from the source page:
+
+- **Data**: the study reports the Outcome with numbers you can enter. Enter them (below).
+- **Not extractable**: it reports the Outcome, but not with numbers you can enter (only a p-value, only a figure without numbers, only the other score type an SMD can't take). Write one sentence for the reader under `not_extractable`.
+- **Nothing**: it doesn't report the Outcome. Leave it out.
+
+**Time point.** Systemic: the Seed's short-term window, 8 to 16 weeks of treatment: the trial's primary endpoint time if it falls in the window, else the latest time point in the window. Topical: 1 to 16 weeks after starting treatment, the time point closest to 12 weeks; between two equally close, the later. A trial with nothing in the window is reported without data for that Outcome ("only week 24 is reported").
+
+**Which numbers.** The randomised comparison of the trial's first randomised period, in its primary analysis set (full analysis set, or intention to treat), with its primary handling of missing data (for responders, non-responder imputation when that is primary). `total` is the number analysed for that Outcome in that arm; for a binary Outcome, `events` is the number of participants with the event. When only a percentage is given, events = percentage × total / 100, rounded half up. Adverse events (serious adverse events, withdrawals due to adverse events, local adverse events) are counted in the safety population over the same period.
+
+**Systemic Outcomes** (changes are MDs on each score's own scale):
+
+- `easi-50`, `easi-75`, `easi-90`: participants with at least that improvement in EASI.
+- `iga-success`: IGA (or vIGA-AD) 0 or 1 with at least a 2-point reduction; if the trial reports only "IGA 0/1", use that and say so in the source note.
+- `serious-adverse-events`, `withdrawals-adverse-events`: participants with at least one serious adverse event; participants who stopped the study treatment because of an adverse event.
+- `easi`, `poem`, `dlqi`, `pp-nrs`: change from baseline (mean and SD). A follow-up (end of treatment) score may be entered when no change is given: say so in the source note. A percentage change is not a change in points: record it as not extractable. `pp-nrs` is the peak (worst) itch NRS; a weekly average of daily peak itch counts.
+
+**Topical Outcomes** (continuous ones are SMDs, so one instrument per Outcome, chosen by the Seed's priority):
+
+- `iga-success`: IGA clear or almost clear (0 or 1), with a ≥2-point improvement when the trial defines success that way.
+- `clinician-signs-binary`: responders on a signs instrument other than IGA, by priority EASI, then SCORAD, SASSAD, other; of several thresholds, EASI-75 (else the trial's primary one).
+- `patient-symptoms-binary`: responders on a symptoms instrument, by priority POEM, then peak itch NRS (≥4-point improvement), PO-SCORAD, other itch scales.
+- `application-site-reactions`, `pigmentation-changes`, `skin-thinning`: participants with the event (burning, stinging, pain, pruritus or irritation at the application site; hypo- or hyperpigmentation; skin atrophy or thinning, including striae and telangiectasia). `withdrawals-adverse-events` as for systemic.
+- `clinician-signs-continuous`: by priority EASI, SCORAD, SASSAD, body surface area, other. `patient-symptoms-continuous`: by priority POEM, peak itch NRS, PO-SCORAD, other itch scales (LIS, ISS, VAS), self-administered EASI, other. Both are **follow-up (end-of-treatment) scores**: a change from baseline is not extractable for an SMD ("only change from baseline is reported").
+
+**SD.** Give the SD when the source does. When it gives a standard error or a 95% CI of the mean instead, work the SD out with the pipeline's own formula:
+
+```sh
+uv run python -c "from meta_project.extraction import ReportedSpread, sd_from; print(sd_from(ReportedSpread(sd=None, se=0.41, ci_lower=None, ci_upper=None), mean=-12.3, total=150))"
+```
+
+and say so in the source note ("SD from the SE"). Least-squares means and their SEs are entered like any mean.
+
+## Mapping arms to Treatments
+
+Map each arm to one of the definition's Treatments, at the network's level of detail. **Systemic:** drug, dose and frequency, including any loading dose (`dupilumab-600mg-300mg-q2w`); a background topical treatment that every arm gets is ignored (dupilumab with TCS vs placebo with TCS is `dupilumab-...` vs `placebo`). **Topical:** drug and concentration (`ruxolitinib-1-5pct`); topical corticosteroids by potency class (`tcs-mild`, `tcs-moderate`, `tcs-potent`, `tcs-very-potent`); vehicle is `placebo`. An arm outside the pilot's eligibility (an ineligible drug, phototherapy, an emollient arm in a systemic trial) is left out; a trial with fewer than two arms left has no data for that Outcome.
+
+An eligible drug or dose the network doesn't hold gets a **new Treatment**, in the Seed's convention, in your `treatments.yaml`:
+
+```yaml
+treatments:
+- {id: rademikibart-600mg-300mg-q2w, name: Rademikibart 600 mg then 300 mg SC q2w, version: reference-extraction, study: nct05017480}
+- {id: tapinarof-1pct, name: tapinarof 1%, version: reference-extraction, study: igarashi-2024-tapinarof}
+```
+
+Systemic ids are `<drug>-<loading dose>-<dose>-<frequency>` or `<drug>-<dose>-<frequency>` in lower case (`mg` joined to the number, frequencies `od`, `bid`, `q1w`, `q2w`, `q4w`, `q8w`); topical ids are `<drug>-<concentration>pct` with a decimal point written `-` (`1.5%` is `1-5pct`). A name the network already has is not new: use that Treatment. `study` is the first of your studies that uses it.
+
+## Design rules
+
+- **Two or more arms on one Treatment** (two regimens that map to the same node): combine them. Counts: add events and totals. Means: total n = n₁ + n₂; mean = (n₁m₁ + n₂m₂)/n; SD = √(((n₁−1)s₁² + (n₂−1)s₂² + n₁n₂(m₁−m₂)²/n)/(n−1)). Say so in the source note.
+- **Crossover**: the paired estimate if the source gives one (contrast-level data, below), else the first period's arms, else `unusable_design` with a sentence.
+- **Within-participant (split-body)**: the paired estimate, else `unusable_design`.
+- **Cluster-randomised**: the cluster-adjusted estimate (contrast-level), else the arms with the design effect 1 + (m − 1) × ICC, the trial's ICC or 0.05, dividing every count and total by it; say so.
+
+Contrast-level data is an effect against one arm on the Outcome's analysis scale (the log odds ratio for a binary Outcome, the mean difference or SMD for a continuous one), with its standard error:
+
+```yaml
+outcomes:
+  easi:
+    baseline: {treatment: placebo}
+    contrasts:
+    - {treatment: drug-a-10mg, estimate: -4.1, se: 1.2}
+```
+
+## Writing a study file
+
+Write `benchmark/reference/<pilot>/extractors/<your name>/studies/<study>.yaml`, named for the plan's `study`, in the evidence store's format:
+
+```yaml
+id: nct05131477
+label: Weidinger 2024 (STREAM-AD)        # first author, year, trial name if any
+pmid: '39522654'                         # the record's, if any
+registry_ids: [NCT05131477]
+report: journal_publication              # registry_result when the record is a Registry Result
+design: parallel                         # parallel, crossover, within-participant or cluster
+outcomes:
+  easi-75:
+  - {treatment: amlitelimab-500mg-250mg-q4w, events: 25, total: 77}
+  - {treatment: placebo, events: 5, total: 75}
+  easi:
+  - {treatment: amlitelimab-500mg-250mg-q4w, mean: -12.3, sd: 9.1, total: 77}
+  - {treatment: placebo, mean: -5.2, sd: 8.8, total: 75}
+not_extractable:
+  dlqi: Only the p-value of the difference is reported.
+sources:
+  easi-75: {file: NCT05131477, rows: [], note: 'Outcome measure 3, week 16, ITT with NRI'}
+  easi: {file: NCT05131477, rows: [], note: 'Table 2, week 16, LS means; SD from the SE'}
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: Missing outcome data handled by NRI in 10% of participants.
+    domains: {randomisation: low, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: Central IWRS randomisation; balanced baselines., ...}
+  easi: ...
+```
+
+`sources.<outcome>.file` is the source's reference from the page header (an NCT number, `pubmed:…` or `pmc:…`), `rows` is empty, and `note` says where the numbers are (table, figure, outcome measure), the time point, the analysis set, and anything you worked out.
+
+**RoB 2** for every Outcome with data: the five domains for a parallel trial (and `period_and_carryover` for a crossover), each `low`, `some-concerns` or `high` with one sentence of support, and the overall judgement by the tool's rule (low only if every domain is low; high if any is high, or several have some concerns that together lower confidence).
+
+After each study, check your work so far:
+
+```sh
+uv run meta-project-benchmark check-extractions benchmark/reference/<pilot> benchmark/reference/<pilot>/extractors/<your name> --partial
+```
+
+and fix any problem it lists. Once every study is done, run it without `--partial`: it must say `complete`.
+
+## After both extractors finish
+
+```sh
+uv run meta-project-benchmark compare-extractions benchmark/reference/<pilot> \
+  benchmark/reference/<pilot>/extractors/extractor-1 benchmark/reference/<pilot>/extractors/extractor-2
+```
+
+writes `extraction-check-list.md` (to read) and `.json` beside the plan: every difference, with what each extractor gave. Each is settled by a line in `extraction-verdicts.jsonl`:
+
+```json
+{"item": "nct05131477:easi", "take": "extractor-1", "by": "agent", "note": "Table 2 prints SE 1.04 for amlitelimab: extractor-2 read the placebo row."}
+{"item": "nct05131477:dlqi", "take": "given", "by": "Dhruvik", "note": "Use the week 16 MMRM means.", "value": {"outcome": [...], "source": {...}, "rob2": {...}}}
+```
+
+`take` is `extractor-1`, `extractor-2` or `given` (then `value` holds the item's study-file content: for an Outcome, any of `outcome`, `source`, `rob2`, `not_extractable`, `unusable_design`; for RoB 2, `rob2`; for the design, `design`). A plain misreading, where the source prints one answer, is settled by an agent that reads the source page again and quotes it (`by: agent`). A judgement the procedure leaves open (time point, analysis set, whether a measure fits the Outcome, a Treatment's mapping) goes to the Maintainer in plain words, with a random sample of the agent's verdicts to spot-check; their answer is recorded with `by: <their name>`. RoB 2 items are settled by the agent. Then:
+
+```sh
+uv run meta-project-benchmark sign-off-extraction benchmark/reference/<pilot> <extractor-1> <extractor-2> --by <Maintainer> --on <YYYY-MM-DD> --check
+uv run meta-project-benchmark sign-off-extraction benchmark/reference/<pilot> <extractor-1> <extractor-2> --by <Maintainer> --on <YYYY-MM-DD>
+```
+
+writes the settled `studies/` and `treatments.yaml` once, and signs off `extraction.json`. From then on `tune extraction` scores against them.

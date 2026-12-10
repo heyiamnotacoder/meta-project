@@ -151,7 +151,7 @@ One of the Batches (about a fifth) set aside when the Batches are cut, never use
 _Avoid_: test set, validation set
 
 **Reference Extraction**:
-The checked data of each study a Reference Set includes: two agents extract it independently and the Maintainer settles their differences (#98). Each study is split once into a tuning or a held-out study; extraction Tuning Runs are scored against it (ADR-0025).
+The checked data of each trial a Reference Set includes that is new to the network: two agents extract it independently from the text the daily run reads, each difference is settled (plain misreadings by a re-read with a quote, judgements by the Maintainer), and the Maintainer signs it off (#98, ADR-0029). A study is held out when its record is in a Held-out Batch; extraction Tuning Runs are scored against it (ADR-0025).
 _Avoid_: gold data, ground truth
 
 **Tuning Run**:
