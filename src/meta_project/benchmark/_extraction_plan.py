@@ -1,4 +1,4 @@
-"""Which studies the Reference Extraction holds, and from which record (#98, ADR-0029).
+"""Which studies the Reference Extraction holds, and from which record (#98, ADR-0030).
 
 The plan is made once from the signed-off Reference Set (#93) and its Batches, before anyone
 extracts: one study for each trial the Reference Set includes that is new to the network,
@@ -18,7 +18,7 @@ format the extraction Tuning Run reads (ADR-0025):
 import hashlib
 import json
 import re
-from collections.abc import Collection, Mapping
+from collections.abc import Collection, Iterable, Mapping
 from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
@@ -35,12 +35,15 @@ from meta_project.benchmark._reference_set import (
     by_key,
 )
 from meta_project.benchmark._reference_standard import ledger_key
-from meta_project.evidence import SOURCE_KINDS, SourceKind
+from meta_project.evidence import SOURCE_KINDS, IncludedStudy, SourceKind
 from meta_project.retrieval import NoSourceTextError, RetrievalError, Retriever
 from meta_project.search import SourceError
 
 REFERENCE_EXTRACTION_FILE = "extraction.json"
 REFERENCE_STUDIES_DIR = "studies"
+TREATMENTS_FILE = "treatments.yaml"
+"""New Treatments, in the evidence store's `added-treatments.yaml` format: each extractor's,
+and the settled studies' beside the plan."""
 
 SEED_TRIAL = "a Seed trial"
 JOINT_ONLY = "only in a joint report"
@@ -86,8 +89,16 @@ class ExtractionPlan:
     signed_off: SignOff | None = None
     """Set once the settled studies are written: only then does a Tuning Run read them."""
 
-    def study(self, study_id: str) -> PlannedStudy:
-        return next(s for s in self.studies if s.study == study_id)
+
+def trials_in_network(store: Iterable[IncludedStudy], listed: Path | None = None) -> frozenset[str]:
+    """The trials already in the network: every registry ID of an evidence-store study, and
+    those `listed` one per line (`#` starts a comment) for a Seed whose study files carry
+    none (`benchmark/reference/topical-ad/seed-trials.txt`, ADR-0030)."""
+    ids = {i for study in store for i in study.registry_ids}
+    if listed is not None:
+        lines = listed.read_text(encoding="utf-8").splitlines()
+        ids |= {line.split("#")[0].strip() for line in lines} - {""}
+    return frozenset(ids)
 
 
 def plan_reference_extraction(
@@ -111,6 +122,7 @@ def plan_reference_extraction(
     if reference.signed_off is None:
         raise BenchmarkError("only a signed-off Reference Set is planned for extraction")
     decided = by_key(reference.decisions)
+    in_network = {_trial_key(t) for t in seed_trials}
     records = {r.key: r for r in snapshot.records}
     held_out = {key for b in batches.batches if b.held_out for key in b.records}
     studies: list[PlannedStudy] = []
@@ -123,10 +135,14 @@ def plan_reference_extraction(
             if ledger_key(k) in group.identifiers and decided[k].decision == "include"
         ]
         for trial in trials:
-            if trial in seed_trials:
+            if _trial_key(trial) in in_network:
                 left_out.append(LeftOut(trial, f"{SEED_TRIAL}: already in the evidence store"))
                 continue
-            own = [r for r in included if decided[r.key].study == trial or len(trials) == 1]
+            own = [
+                r
+                for r in included
+                if len(trials) == 1 or _trial_key(decided[r.key].study or "") == _trial_key(trial)
+            ]
             if not own:
                 left_out.append(
                     LeftOut(trial, f"{JOINT_ONLY}: extraction gives one study per record")
@@ -142,9 +158,17 @@ def study_id(trial: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", trial.casefold()).strip("-")
 
 
+def _trial_key(trial: str) -> str:
+    return trial.strip().casefold()
+
+
 def _first_report(records: list[SnapshotRecord]) -> SnapshotRecord:
-    articles = [r for r in records if r.kind == "journal_article"]
-    return min(articles or records, key=lambda r: (r.entry_date, r.key))
+    """The first journal article, else the first Registry Result, else the first record."""
+    for kind in ("journal_article", "registry_result", None):
+        of_kind = [r for r in records if kind is None or r.kind == kind]
+        if of_kind:
+            return min(of_kind, key=lambda r: (r.entry_date, r.key))
+    raise BenchmarkError("a trial with no record")
 
 
 def write_extraction_plan(plan: ExtractionPlan, folder: Path) -> Path:
@@ -203,9 +227,7 @@ def read_extraction_plan(folder: Path) -> ExtractionPlan:
             str(data["livingMetaAnalysis"]),
             studies,
             left_out,
-            None
-            if signed is None
-            else SignOff(str(signed["by"]), date.fromisoformat(signed["date"])),
+            None if signed is None else _sign_off(signed),
         )
     except (OSError, KeyError, TypeError, ValueError) as error:
         if isinstance(error, BenchmarkError):
@@ -287,10 +309,9 @@ def write_source_texts(
         stamp = SourceStamp(found.kind, found.ref, _sha256(found.text))
         if study.source is not None and study.source != stamp:
             changed.append(ChangedSource(study.study, f"{stamp.kind} {stamp.ref} {stamp.sha256}"))
-        if study.source is None:
-            (out / f"{study.study}.md").write_text(
-                _source_page(study, record, stamp, found.text), encoding="utf-8"
-            )
+        page = out / f"{study.study}.md"
+        if study.source is None or (study.source == stamp and not page.exists()):
+            page.write_text(_source_page(study, record, stamp, found.text), encoding="utf-8")
             study = replace(study, source=stamp)
         stamped.append(study)
     rewrite_extraction_plan(replace(plan, studies=tuple(stamped)), folder)

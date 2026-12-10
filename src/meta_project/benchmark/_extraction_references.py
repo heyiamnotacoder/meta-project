@@ -22,6 +22,7 @@ from meta_project.benchmark._blind_extraction import JOINT_REPORT
 from meta_project.benchmark._extraction_plan import (
     REFERENCE_EXTRACTION_FILE,
     REFERENCE_STUDIES_DIR,
+    TREATMENTS_FILE,
     read_extraction_plan,
 )
 from meta_project.benchmark._extraction_tuning import (
@@ -41,6 +42,8 @@ from meta_project.evidence import (
     IncludedStudy,
     LivingMetaAnalysisDefinition,
     ScreenedRecord,
+    Treatment,
+    read_added_treatments,
     read_study,
 )
 from meta_project.search import Record, RecordFetcher
@@ -53,14 +56,15 @@ def load_reference_extraction(
     split: Split,
 ) -> ExtractionReference:
     """The signed-off reference extraction's studies of one split, each with its snapshot
-    record. `definition` is the network with the reference's new Treatments
-    (`reference_treatments`)."""
+    record, read on the Living Meta-analysis's network (`definition`) plus the reference's
+    new Treatments."""
     plan = read_extraction_plan(folder)
     path = folder / REFERENCE_EXTRACTION_FILE
     if plan.living_meta_analysis_id != definition.id:
         raise BenchmarkError(f"{path} is for {plan.living_meta_analysis_id}, not {definition.id}")
     if plan.signed_off is None:
         raise BenchmarkError(f"{path}: the Reference Extraction is not signed off yet")
+    network = definition.with_treatments(reference_treatments(folder))
     records = {r.key: r for r in snapshot.records}
     studies = []
     for entry in plan.studies:
@@ -71,7 +75,7 @@ def load_reference_extraction(
             raise BenchmarkError(
                 f"{path}: {entry.study}'s record {entry.record} is not in the Record Snapshot"
             )
-        study = _reference_study(folder / REFERENCE_STUDIES_DIR, entry.study, definition)
+        study = _reference_study(folder / REFERENCE_STUDIES_DIR, entry.study, network)
         studies.append(TuningStudy(study.label, study, _screened(frozen)))
     return ExtractionReference("reference_extraction", str(folder), tuple(studies))
 
@@ -140,6 +144,30 @@ def _screened(record: Record | SnapshotRecord) -> ScreenedRecord:
         doi=record.doi,
         registry_ids=record.registry_ids,
     )
+
+
+def reference_treatments(folder: Path) -> tuple[Treatment, ...]:
+    """The new Treatments a Reference Extraction's settled studies use (none until it is
+    signed off). A Tuning Run extracts on the network with them, as the daily run would
+    once the first report of each new drug had added it (ADR-0030)."""
+    try:
+        return read_added_treatments(folder / TREATMENTS_FILE)
+    except EvidenceError as error:
+        raise BenchmarkError(str(error)) from error
+
+
+def tuning_network(
+    definition: LivingMetaAnalysisDefinition, reference_root: Path
+) -> LivingMetaAnalysisDefinition:
+    """The network an extraction Tuning Run extracts on: the Living Meta-analysis's, plus
+    the new Treatments of its signed-off Reference Extraction in `reference_root/<id>/`."""
+    folder = reference_root / definition.id
+    if not signed_off_reference_extraction(folder):
+        return definition
+    try:
+        return definition.with_treatments(reference_treatments(folder))
+    except EvidenceError as error:
+        raise BenchmarkError(f"{folder / TREATMENTS_FILE}: {error}") from error
 
 
 def signed_off_reference_extraction(folder: Path) -> bool:

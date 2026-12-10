@@ -35,7 +35,7 @@ judgement (`rob1`).
 
 import json
 import re
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
@@ -178,11 +178,21 @@ def _read_added_treatments(data: dict[str, Any]) -> tuple[Treatment, ...]:
     )
 
 
+def write_added_treatments(path: Path, treatments: Iterable[Treatment]) -> None:
+    """Treatments added to a network, written in the `added-treatments.yaml` format
+    anywhere (the settled Reference Extraction's, #98)."""
+    _write_yaml(path, _serialise_treatments(treatments))
+
+
 def _serialise_added_treatments(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
+    return _serialise_treatments(definition.treatments)
+
+
+def _serialise_treatments(treatments: Iterable[Treatment]) -> dict[str, Any]:
     return {
         "treatments": [
             {"id": t.id, "name": t.name, "version": t.added.version, "study": t.added.study}
-            for t in definition.treatments
+            for t in treatments
             if t.added is not None
         ]
     }
@@ -845,6 +855,20 @@ def read_study(path: Path, definition: LivingMetaAnalysisDefinition) -> Included
     """One study file in the evidence store's format, checked against `definition`, read
     from anywhere: the Benchmark keeps reference studies outside the store (#98)."""
     return parse_study(_read_yaml(path), definition, path)
+
+
+def read_study_data(path: Path) -> dict[str, Any]:
+    """A study file's content as written, not yet checked (`parse_study` checks it)."""
+    try:
+        return _read_yaml(path)
+    except (OSError, yaml.YAMLError) as error:
+        raise EvidenceError(f"{path}: not readable ({error})") from error
+
+
+def write_study_data(path: Path, data: Mapping[str, Any]) -> None:
+    """A study file's content, written as the store writes study files. Check it with
+    `parse_study` first."""
+    _write_yaml(path, dict(data))
 
 
 def parse_study(

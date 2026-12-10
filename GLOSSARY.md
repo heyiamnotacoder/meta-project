@@ -151,8 +151,12 @@ One of the Batches (about a fifth) set aside when the Batches are cut, never use
 _Avoid_: test set, validation set
 
 **Reference Extraction**:
-The checked data of each trial a Reference Set includes that is new to the network: two agents extract it independently from the text the daily run reads, each difference is settled (plain misreadings by a re-read with a quote, judgements by the Maintainer), and the Maintainer signs it off (#98, ADR-0029). A study is held out when its record is in a Held-out Batch; extraction Tuning Runs are scored against it (ADR-0025).
+The checked data of each trial a Reference Set includes that is new to the network: two agents extract it independently from the text the daily run reads, each difference is settled (plain misreadings by a re-read with a quote, judgements by the Maintainer), and the Maintainer signs it off (#98, ADR-0030). A study is held out when its record is in a Held-out Batch; extraction Tuning Runs are scored against it (ADR-0025).
 _Avoid_: gold data, ground truth
+
+**Reference extractor**:
+One of the two agent sessions that extract a Reference Extraction's studies blind to each other, following `docs/reference-review.md`, each into its own folder (`extractor-1`, `extractor-2`); like a reference reviewer for screening (#98, ADR-0030).
+_Avoid_: annotator, rater
 
 **Tuning Run**:
 A Benchmark run that scores one Prompt Set on fixed inputs against a reference standard checked by people, so candidate prompts can be compared: screening on Record Snapshot records (#94), extraction on reference-included studies and the Seeds' own studies (#99). It searches nothing and writes nothing to the evidence store; held-out inputs are scored once, only with a locked Prompt Set (ADR-0025, ADR-0027).

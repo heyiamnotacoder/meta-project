@@ -21,9 +21,12 @@ from meta_project.evidence._files import (
     read_source_text,
     read_state,
     read_study,
+    read_study_data,
     read_version,
+    write_added_treatments,
     write_seed_reproduction,
     write_study,
+    write_study_data,
     write_update,
 )
 from meta_project.evidence._ledger import LEDGER_FILE, append_to_ledger, read_ledger
@@ -203,8 +206,11 @@ __all__ = [
     "read_added_treatments",
     "read_ledger",
     "read_study",
+    "read_study_data",
     "treatment_name_key",
     "treatments_of",
+    "write_added_treatments",
+    "write_study_data",
 ]
 
 

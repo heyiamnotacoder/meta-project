@@ -73,6 +73,12 @@ from meta_project.benchmark._extraction_agreement import (
     agrees,
     score_extraction,
 )
+from meta_project.benchmark._extraction_differences import (
+    ExtractionDifference,
+    compare_extractions,
+    read_extraction_check_list,
+    write_extraction_check_list,
+)
 from meta_project.benchmark._extraction_plan import (
     ChangedSource,
     ExtractionPlan,
@@ -81,23 +87,21 @@ from meta_project.benchmark._extraction_plan import (
     SourceStamp,
     plan_reference_extraction,
     read_extraction_plan,
+    trials_in_network,
     write_extraction_plan,
     write_source_texts,
 )
 from meta_project.benchmark._extraction_references import (
     load_reference_extraction,
+    reference_treatments,
     seed_reference,
+    tuning_network,
 )
 from meta_project.benchmark._extraction_settling import (
-    ExtractionDifference,
     ExtractionVerdict,
-    Extractor,
     SettledExtraction,
-    check_extractions,
-    compare_extractions,
+    agent_verdict_sample,
     read_extraction_verdicts,
-    read_extractor,
-    reference_treatments,
     settle_extraction,
     write_settled_extraction,
 )
@@ -108,6 +112,12 @@ from meta_project.benchmark._extraction_tuning import (
     TuningStudy,
     Unavailable,
     run_extraction_tuning,
+)
+from meta_project.benchmark._extractors import (
+    Extractor,
+    check_extractions,
+    extractor_folder,
+    read_extractor,
 )
 from meta_project.benchmark._reconcile import (
     CheckItem,
@@ -285,12 +295,14 @@ __all__ = [
     "Verdict",
     "WorklistChunk",
     "WorklistEntry",
+    "agent_verdict_sample",
     "agrees",
     "build_benchmark_site_data",
     "check_decisions",
     "check_extractions",
     "compare_extractions",
     "extraction_agreement_json",
+    "extractor_folder",
     "group_into_studies",
     "load_back_test_set",
     "load_reference_extraction",
@@ -298,6 +310,7 @@ __all__ = [
     "plan_reference_extraction",
     "read_batches",
     "read_decisions",
+    "read_extraction_check_list",
     "read_extraction_plan",
     "read_extraction_verdicts",
     "read_extractor",
@@ -323,11 +336,14 @@ __all__ = [
     "settle_extraction",
     "snapshot_living_meta_analysis",
     "split_into_batches",
+    "trials_in_network",
+    "tuning_network",
     "worklist_chunks",
     "write_back_test_report",
     "write_batches",
     "write_benchmark_run_report",
     "write_check_list",
+    "write_extraction_check_list",
     "write_extraction_plan",
     "write_extraction_tuning_report",
     "write_reference_set",

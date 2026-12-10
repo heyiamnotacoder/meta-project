@@ -49,14 +49,14 @@ Run them from the repository root with `benchmark/` in front of each path. In `r
 
 ## Reference Extraction (#98)
 
-Two reference extractors, each a separate agent session, extract every trial the Reference Set includes that is new to the network, from the text the daily run reads, by `docs/reference-review.md` (ADR-0029). The commands:
+Two reference extractors, each a separate agent session, extract every trial the Reference Set includes that is new to the network, from the text the daily run reads, by `docs/reference-review.md` (ADR-0030). The commands:
 
 ```sh
 uv run meta-project-benchmark reference-extraction-plan reference/<lma> [--seed-trials reference/<lma>/seed-trials.txt]   # once
 uv run meta-project-benchmark reference-extraction-sources reference/<lma>       # source pages into worklists/extraction/ (not committed)
 uv run meta-project-benchmark check-extractions reference/<lma> reference/<lma>/extractors/<extractor> [--partial]
-uv run meta-project-benchmark compare-extractions reference/<lma> reference/<lma>/extractors/extractor-1 reference/<lma>/extractors/extractor-2
-uv run meta-project-benchmark sign-off-extraction reference/<lma> <extractor-1> <extractor-2> --by <Maintainer> --on <date> [--check]
+uv run meta-project-benchmark compare-extractions reference/<lma>                            # extractors/extractor-1 with extractors/extractor-2
+uv run meta-project-benchmark sign-off-extraction reference/<lma> --by <Maintainer> --on <date> [--check]
 ```
 
 In `reference/<lma>/`: `extraction.json` (the plan: each study, its trial, record, split and source stamp; the trials left out and why; the sign-off), `extractors/<extractor>/studies/*.yaml` and `treatments.yaml`, `extraction-check-list.md` and `.json` (every difference), `extraction-verdicts.jsonl` (how each was settled, and by whom), and after sign-off `studies/*.yaml` and `treatments.yaml`, which Tuning Runs read.

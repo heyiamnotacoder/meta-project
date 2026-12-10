@@ -127,7 +127,7 @@ uv run meta-project-benchmark split benchmark/reference/<pilot> --seed 93
 
 # Reference Extraction: how an extractor extracts a study
 
-This is the procedure each **reference extractor** follows (#98, ADR-0029). Two extractors, each a separate agent session, extract every study of a pilot's Reference Extraction plan on their own. Their differences are settled, item by item, and the Maintainer signs off the result. Extraction prompts are tuned against it (#100), so your study files are the answer key: be careful, not fast.
+This is the procedure each **reference extractor** follows (#98, ADR-0030). Two extractors, each a separate agent session, extract every study of a pilot's Reference Extraction plan on their own. Their differences are settled, item by item, and the Maintainer signs off the result. Extraction prompts are tuned against it (#100), so your study files are the answer key: be careful, not fast.
 
 ## The plan and the source pages
 
@@ -224,7 +224,7 @@ id: nct05131477
 label: Weidinger 2024 (STREAM-AD)        # first author, year, trial name if any
 pmid: '39522654'                         # the record's, if any
 registry_ids: [NCT05131477]
-report: journal_publication              # registry_result when the record is a Registry Result
+report: journal_publication              # registry_result only when the record (page header) is a Registry Result, whatever the source text
 design: parallel                         # parallel, crossover, within-participant or cluster
 outcomes:
   easi-75:
@@ -262,22 +262,21 @@ and fix any problem it lists. Once every study is done, run it without `--partia
 ## After both extractors finish
 
 ```sh
-uv run meta-project-benchmark compare-extractions benchmark/reference/<pilot> \
-  benchmark/reference/<pilot>/extractors/extractor-1 benchmark/reference/<pilot>/extractors/extractor-2
+uv run meta-project-benchmark compare-extractions benchmark/reference/<pilot>
 ```
 
-writes `extraction-check-list.md` (to read) and `.json` beside the plan: every difference, with what each extractor gave. Each is settled by a line in `extraction-verdicts.jsonl`:
+compares `extractors/extractor-1` with `extractors/extractor-2` (the folders always have these names) and writes `extraction-check-list.md` (to read) and `.json` beside the plan: every difference, with what each extractor gave. A difference is an Outcome's data (`different_numbers`, `different_arms`, `different_kind`, by the Tuning Run's own agreement rule), an Outcome one gives data for and the other doesn't (`data_or_not`), an Outcome one reports without data and the other leaves out (`reported_or_not`), the design, or RoB 2 on an Outcome both give data for (`rob2`). Each is settled by a line in `extraction-verdicts.jsonl`:
 
 ```json
 {"item": "nct05131477:easi", "take": "extractor-1", "by": "agent", "note": "Table 2 prints SE 1.04 for amlitelimab: extractor-2 read the placebo row."}
 {"item": "nct05131477:dlqi", "take": "given", "by": "Dhruvik", "note": "Use the week 16 MMRM means.", "value": {"outcome": [...], "source": {...}, "rob2": {...}}}
 ```
 
-`take` is `extractor-1`, `extractor-2` or `given` (then `value` holds the item's study-file content: for an Outcome, any of `outcome`, `source`, `rob2`, `not_extractable`, `unusable_design`; for RoB 2, `rob2`; for the design, `design`). A plain misreading, where the source prints one answer, is settled by an agent that reads the source page again and quotes it (`by: agent`). A judgement the procedure leaves open (time point, analysis set, whether a measure fits the Outcome, a Treatment's mapping) goes to the Maintainer in plain words, with a random sample of the agent's verdicts to spot-check; their answer is recorded with `by: <their name>`. RoB 2 items are settled by the agent. Then:
+`take` is `extractor-1`, `extractor-2` or `given` (then `value` holds the item's study-file content: for an Outcome, any of `outcome`, `source`, `rob2`, `not_extractable`, `unusable_design`; for RoB 2, `rob2`; for the design, `design`). Taking an extractor's answer on an Outcome takes its data, source and reasons for no data; its RoB 2 too when only one gives data, and otherwise RoB 2 is settled by its own item. A plain misreading, where the source prints one answer, is settled by an agent that reads the source page again and quotes it (`by: agent`). A judgement the procedure leaves open (time point, analysis set, whether a measure fits the Outcome, a Treatment's mapping) goes to the Maintainer in plain words, with a random sample of the agent's verdicts to spot-check; their answer is recorded with `by: <their name>`. RoB 2 items are settled by the agent. Then:
 
 ```sh
-uv run meta-project-benchmark sign-off-extraction benchmark/reference/<pilot> <extractor-1> <extractor-2> --by <Maintainer> --on <YYYY-MM-DD> --check
-uv run meta-project-benchmark sign-off-extraction benchmark/reference/<pilot> <extractor-1> <extractor-2> --by <Maintainer> --on <YYYY-MM-DD>
+uv run meta-project-benchmark sign-off-extraction benchmark/reference/<pilot> --by <Maintainer> --on <YYYY-MM-DD> --check
+uv run meta-project-benchmark sign-off-extraction benchmark/reference/<pilot> --by <Maintainer> --on <YYYY-MM-DD>
 ```
 
-writes the settled `studies/` and `treatments.yaml` once, and signs off `extraction.json`. From then on `tune extraction` scores against them.
+The first writes nothing: it checks the verdicts and lists a fixed random sample of the agent's verdicts (`sample` lines) for the Maintainer to spot-check. Sign-off is refused while a study's text is unstamped, the check list is not what the two folders give now (compare again, and settle any new item), any difference has no verdict or two, a verdict names no difference, or a settled Outcome with data has no RoB 2. The second writes the settled `studies/` and `treatments.yaml` once, and signs off `extraction.json`. From then on `tune extraction` scores against them.
