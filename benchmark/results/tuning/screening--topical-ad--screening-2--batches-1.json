@@ -8,12 +8,13 @@
     "triageModel": "claude-haiku-5-5",
     "eligibilityModel": "claude-opus-5-5"
   },
+  "eligibilityRule": "Randomised controlled trials (parallel-group, within-participant, crossover or cluster-randomised) in people of any age with a clinical diagnosis of atopic eczema, comparing a topical anti-inflammatory treatment used once or twice daily for at least one week (topical corticosteroids, alone or with an antimicrobial or salicylic acid; topical calcineurin inhibitors; topical PDE-4 inhibitors; topical JAK inhibitors; aryl hydrocarbon receptor activators; other topical anti-inflammatory agents) with another such treatment, placebo, vehicle, emollient or no treatment. Excluded: clinically infected eczema and other forms of eczema, unless atopic eczema data are reported separately; systemic treatments; historical treatments no longer used; preprints.",
   "batches": [
     1
   ],
   "heldOut": false,
   "ranOn": "2026-12-10",
-  "codeVersion": "1704884-dirty",
+  "codeVersion": "0d758bb-dirty",
   "snapshot": {
     "searchedFrom": "2023-06-29",
     "through": "2026-12-05",

@@ -8,7 +8,6 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Literal, TypedDict
 
-from meta_project import screening
 from meta_project.benchmark._back_test_set import BenchmarkError
 from meta_project.benchmark._extraction_tuning import (
     ExtractionTuningResult,
@@ -160,6 +159,7 @@ class ScreeningDisagreementJson(TypedDict):
 class ScreeningTuningRunJson(TypedDict):
     livingMetaAnalysis: str
     promptSet: ScreeningPromptSetJson
+    eligibilityRule: str
     batches: list[int]
     heldOut: bool
     ranOn: str
@@ -215,6 +215,7 @@ def screening_tuning_run_json(
     return {
         "livingMetaAnalysis": result.living_meta_analysis_id,
         "promptSet": _screening_prompt_set(prompt_set, result.prompt_set_locked),
+        "eligibilityRule": result.eligibility_rule,
         "batches": list(result.batches),
         "heldOut": result.held_out,
         "ranOn": result.ran_on.isoformat(),
@@ -256,6 +257,7 @@ class SeedStudyCheckJson(TypedDict):
     livingMetaAnalysis: str
     seed: str
     promptSet: ScreeningPromptSetJson
+    eligibilityRule: str
     ranOn: str
     codeVersion: str | None
     recordsScreened: int
@@ -280,9 +282,8 @@ def write_seed_study_check_report(
     report: SeedStudyCheckJson = {
         "livingMetaAnalysis": lma,
         "seed": check.back_test.seed,
-        "promptSet": _screening_prompt_set(
-            check.prompt_set, screening.PROMPT_SETS.is_locked(check.prompt_set)
-        ),
+        "promptSet": _screening_prompt_set(check.prompt_set, check.prompt_set_locked),
+        "eligibilityRule": check.eligibility_rule,
         "ranOn": check.ran_on.isoformat(),
         "codeVersion": code_version,
         "recordsScreened": check.score.records_screened,

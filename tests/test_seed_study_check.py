@@ -128,6 +128,7 @@ def test_the_report_names_the_prompt_set_and_stays_with_the_tuning_reports(
     assert path == tmp_path / "tuning" / "seed-studies--test-lma--screening-2.json"
     report = json.loads(path.read_text(encoding="utf-8"))
     assert report["promptSet"]["id"] == "screening-2"
+    assert report["eligibilityRule"] == RULE
     assert report["sensitivity"]["overall"] == {"agreed": 1, "total": 2}
     assert report["notChecked"] == ["Gamma 2022"]
     assert [d["study"] for d in report["lost"]] == ["Beta 2022"]

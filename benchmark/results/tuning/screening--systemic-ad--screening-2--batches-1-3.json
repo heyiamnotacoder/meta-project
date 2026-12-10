@@ -8,13 +8,14 @@
     "triageModel": "claude-haiku-5-5",
     "eligibilityModel": "claude-opus-5-5"
   },
+  "eligibilityRule": "The protocol's eligibility criteria (docs/prospero/systemic-ad.md). Population: participants of any age with moderate-to-severe atopic dermatitis, as defined by each trial. Excluded: trials limited to other forms of eczema or dermatitis (e.g. contact, seborrhoeic or hand eczema), and trials in mild atopic dermatitis only. Intervention: systemic (oral, subcutaneous, intramuscular or intravenous) immunomodulatory medications given for at least 8 weeks, including biologics (e.g. dupilumab, tralokinumab, lebrikizumab, nemolizumab, amlitelimab, rocatinlimab), oral JAK inhibitors (e.g. upadacitinib, abrocitinib, baricitinib) and conventional immunosuppressants (e.g. ciclosporin, methotrexate, azathioprine, mycophenolate), alone or with topical anti-inflammatory treatment; drugs of new classes are included when they meet this definition. Excluded: treatments given for less than 8 weeks; treatments that are not systemic immunomodulators (e.g. phototherapy, antihistamines, dietary supplements, probiotics); topical treatments alone. Comparator: any comparator: placebo, another eligible systemic immunomodulatory treatment, or a different dose of the same drug. Study design: randomised controlled trials, including multi-arm, crossover and cluster-randomised trials; results from journal publications and results posted on ClinicalTrials.gov are eligible. Excluded: non-randomised or quasi-randomised studies, and preprints.",
   "batches": [
     1,
     3
   ],
   "heldOut": false,
   "ranOn": "2026-12-10",
-  "codeVersion": "1704884-dirty",
+  "codeVersion": "0d758bb-dirty",
   "snapshot": {
     "searchedFrom": "2023-11-03",
     "through": "2026-12-05",

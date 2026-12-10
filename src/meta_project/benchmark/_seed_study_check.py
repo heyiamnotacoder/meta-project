@@ -16,7 +16,7 @@ from datetime import date
 from meta_project import screening
 from meta_project.benchmark._back_test_set import BackTestSet
 from meta_project.benchmark._scoring import Disagreement, ScreeningScore, score_screening
-from meta_project.benchmark._screening_tuning import screen_at_a_time
+from meta_project.benchmark._screen_at_a_time import screen_at_a_time
 from meta_project.evidence import DateRange, LedgerEntry
 from meta_project.llm import LlmClient
 from meta_project.search import RecordFetcher
@@ -26,6 +26,9 @@ from meta_project.search import RecordFetcher
 class SeedStudyCheck:
     back_test: BackTestSet
     prompt_set: screening.PromptSet
+    prompt_set_locked: bool
+    eligibility_rule: str
+    """The rule the models were given: checks under different rules don't compare."""
     ran_on: date
     ledger: tuple[LedgerEntry, ...]
     score: ScreeningScore
@@ -59,11 +62,21 @@ def run_seed_study_check(
     checked = tuple(s for s in included if found.intersection(s.pmids))
     window = DateRange(back_test.as_of, back_test.through)
     ledger = tuple(
-        screen_at_a_time(records, eligibility_rule, prompt_set, llm, ran_on, window, at_a_time)
+        screen_at_a_time(
+            records,
+            rule=eligibility_rule,
+            prompt_set=prompt_set,
+            llm=llm,
+            today=ran_on,
+            window=window,
+            at_a_time=at_a_time,
+        )
     )
     return SeedStudyCheck(
         back_test=back_test,
         prompt_set=prompt_set,
+        prompt_set_locked=screening.PROMPT_SETS.is_locked(prompt_set),
+        eligibility_rule=eligibility_rule,
         ran_on=ran_on,
         ledger=ledger,
         score=score_screening(ledger, replace(back_test, studies=checked)),

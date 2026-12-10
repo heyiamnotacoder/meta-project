@@ -188,7 +188,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         help="Score a Prompt Set on fixed records or studies (a Tuning Run, ADR-0025), with "
         "the real models; run by hand from a Claude Code session with LLM_BACKEND=claude-code.",
     )
-    stages = tune.add_subparsers(dest="stage", required=True)
+    stages = tune.add_subparsers(dest="tuned", required=True)
     tune_extraction = stages.add_parser(
         "extraction",
         help="Extract each reference study with an extraction Prompt Set and score it against "
@@ -306,7 +306,7 @@ def main(argv: Sequence[str] | None = None) -> None:
             "extraction": _tune_extraction,
             "seed-studies": _tune_seed_studies,
         }
-        print(tuners[args.stage](args))
+        print(tuners[args.tuned](args))
         return
     if args.command == "run":
         run = run_benchmark(_capped_llm(args.spend_log), datetime.now(UTC).date(), _code_version())
@@ -429,15 +429,12 @@ def _tune_screening(args: argparse.Namespace) -> Path:
     split = read_batches(folder)
     if any(batch_numbered(split, n).held_out for n in args.batches):
         refuse_second_screening_held_out(args.results, lma)
-    definition = EvidenceStore(args.evidence).load(lma).definition
-    if definition.eligibility_rule is None:
-        raise BenchmarkError(f"{lma} has no eligibility rule to screen with")
-    replies = args.replies or CHECKPOINTS / "tuning" / lma / f"screening--{prompt_set.id}.jsonl"
+    rule, replies = _screening_inputs(args, lma, prompt_set)
     result = run_screening_tuning(
         read_record_snapshot(folder),
         read_reference_set(folder),
         split,
-        definition.eligibility_rule,
+        rule,
         prompt_set,
         args.batches,
         fetchers=_search_sources(),
@@ -448,17 +445,26 @@ def _tune_screening(args: argparse.Namespace) -> Path:
     return write_screening_tuning_report(result, args.results, _code_version())
 
 
+def _screening_inputs(
+    args: argparse.Namespace, lma: str, prompt_set: screening.PromptSet
+) -> tuple[str, Path]:
+    """The Living Meta-analysis's eligibility rule, and the file that keeps the replies:
+    by default the Prompt Set's own, which the Tuning Run and the Seed-study check share."""
+    rule = EvidenceStore(args.evidence).load(lma).definition.eligibility_rule
+    if rule is None:
+        raise BenchmarkError(f"{lma} has no eligibility rule to screen with")
+    default = CHECKPOINTS / "tuning" / lma / f"screening--{prompt_set.id}.jsonl"
+    return rule, args.replies or default
+
+
 def _tune_seed_studies(args: argparse.Namespace) -> Path:
     back_test = load_back_test_set(args.back_test_set)
     lma = back_test.living_meta_analysis_id
     prompt_set = screening.PROMPT_SETS.get(args.prompt_set)
-    definition = EvidenceStore(args.evidence).load(lma).definition
-    if definition.eligibility_rule is None:
-        raise BenchmarkError(f"{lma} has no eligibility rule to screen with")
-    replies = args.replies or CHECKPOINTS / "tuning" / lma / f"screening--{prompt_set.id}.jsonl"
+    rule, replies = _screening_inputs(args, lma, prompt_set)
     check = run_seed_study_check(
         back_test,
-        definition.eligibility_rule,
+        rule,
         prompt_set,
         pubmed=_search_sources()["pubmed"],
         llm=RecordedReplies(replies, _capped_llm(args.spend_log)),

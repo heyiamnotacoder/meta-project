@@ -1023,6 +1023,7 @@
       "required": [
         "livingMetaAnalysis",
         "promptSet",
+        "eligibilityRule",
         "batches",
         "heldOut",
         "ranOn",
@@ -1044,6 +1045,11 @@
         },
         "promptSet": {
           "$ref": "#/$defs/ScreeningPromptSet"
+        },
+        "eligibilityRule": {
+          "description": "The eligibility rule the models were given. Scores under different rules don't compare (ADR-0029).",
+          "type": "string",
+          "minLength": 1
         },
         "batches": {
           "description": "The Batches screened, by number.",
@@ -1302,6 +1308,7 @@
         "livingMetaAnalysis",
         "seed",
         "promptSet",
+        "eligibilityRule",
         "ranOn",
         "codeVersion",
         "recordsScreened",
@@ -1321,6 +1328,11 @@
         },
         "promptSet": {
           "$ref": "#/$defs/ScreeningPromptSet"
+        },
+        "eligibilityRule": {
+          "description": "The eligibility rule the models were given. Scores under different rules don't compare (ADR-0029).",
+          "type": "string",
+          "minLength": 1
         },
         "ranOn": {
           "type": "string",

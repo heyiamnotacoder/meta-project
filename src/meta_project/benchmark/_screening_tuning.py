@@ -8,10 +8,8 @@ by the plan's usage limit or the Spending Cap carries on without asking anything
 """
 
 from collections.abc import Mapping, Sequence
-from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass, replace
 from datetime import date
-from itertools import islice
 
 from meta_project import screening
 from meta_project.benchmark._back_test_set import BenchmarkError
@@ -19,9 +17,10 @@ from meta_project.benchmark._batches import Batch, Batches
 from meta_project.benchmark._record_snapshot import RecordSnapshot
 from meta_project.benchmark._reference_set import ReferenceSet, SignOff
 from meta_project.benchmark._scoring import ScreeningScore, StageRates, score_screening
+from meta_project.benchmark._screen_at_a_time import screen_at_a_time
 from meta_project.evidence import DateRange, LedgerEntry
 from meta_project.llm import LlmClient
-from meta_project.search import RECORD_KINDS, Record, RecordFetcher, RecordKind
+from meta_project.search import RECORD_KINDS, RecordFetcher, RecordKind
 
 
 @dataclass(frozen=True)
@@ -41,6 +40,8 @@ class ScreeningTuningResult:
     living_meta_analysis_id: str
     prompt_set: screening.PromptSet
     prompt_set_locked: bool
+    eligibility_rule: str
+    """The rule the models were given: scores under different rules don't compare."""
     batches: tuple[int, ...]
     held_out: bool
     """Whether these are the Held-out Batches: then this is their one run (#97)."""
@@ -109,7 +110,13 @@ def run_screening_tuning(
     screened = {
         e.record.id: e
         for e in screen_at_a_time(
-            loaded.records, eligibility_rule, prompt_set, llm, ran_on, window, at_a_time
+            loaded.records,
+            rule=eligibility_rule,
+            prompt_set=prompt_set,
+            llm=llm,
+            today=ran_on,
+            window=window,
+            at_a_time=at_a_time,
         )
     }
     ledger = tuple(screened[k] for k in keys)
@@ -118,6 +125,7 @@ def run_screening_tuning(
         living_meta_analysis_id=lma,
         prompt_set=prompt_set,
         prompt_set_locked=screening.PROMPT_SETS.is_locked(prompt_set),
+        eligibility_rule=eligibility_rule,
         batches=numbers,
         held_out=held_out,
         ran_on=ran_on,
@@ -167,44 +175,6 @@ def _check_held_out(
             "Prompt Set, so no candidate is ever tuned on them"
         )
     return True
-
-
-def screen_at_a_time(
-    records: Sequence[Record],
-    rule: str,
-    prompt_set: screening.PromptSet,
-    llm: LlmClient,
-    today: date,
-    window: DateRange,
-    at_a_time: int,
-) -> list[LedgerEntry]:
-    """Screen up to `at_a_time` records at once, in order. When one fails (the usage limit,
-    the Spending Cap, a broken command), the others under way finish (their replies are
-    kept) and no more are started; then the failure stops the run."""
-    waiting = iter(records)
-    screened: list[LedgerEntry] = []
-    failure: Exception | None = None
-    with ThreadPoolExecutor(max_workers=at_a_time) as pool:
-
-        def start(count: int) -> set[Future[tuple[LedgerEntry, ...]]]:
-            return {
-                pool.submit(screening.screen, [r], rule, llm, today, window, prompt_set=prompt_set)
-                for r in islice(waiting, count)
-            }
-
-        running = start(at_a_time)
-        while running:
-            finished, running = wait(running, return_when=FIRST_COMPLETED)
-            for future in finished:
-                try:
-                    screened.extend(future.result())
-                except Exception as error:
-                    failure = failure or error
-            if failure is None:
-                running |= start(len(finished))
-    if failure is not None:
-        raise failure
-    return screened
 
 
 def _kind_score(

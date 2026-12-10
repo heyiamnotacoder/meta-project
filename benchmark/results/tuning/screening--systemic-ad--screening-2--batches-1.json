@@ -8,12 +8,13 @@
     "triageModel": "claude-haiku-5-5",
     "eligibilityModel": "claude-opus-5-5"
   },
+  "eligibilityRule": "Randomised controlled trials of systemic immunomodulatory medications (biologics, JAK inhibitors, conventional immunosuppressants and other systemic immunomodulators), given for 8 weeks or longer, against any comparator including placebo, in adults with moderate-to-severe atopic dermatitis, or in mixed adult and adolescent populations that are mostly adults. Parallel-group trials, and the first randomised period of crossover or re-randomised trials. Excluded: trials in children only, phototherapy, topical treatments, preprints.",
   "batches": [
     1
   ],
   "heldOut": false,
   "ranOn": "2026-12-10",
-  "codeVersion": "1704884-dirty",
+  "codeVersion": "0d758bb-dirty",
   "snapshot": {
     "searchedFrom": "2023-11-03",
     "through": "2026-12-05",
