@@ -31,29 +31,35 @@ Disagreements on these Batches, by cause:
 
 The full systemic back-test with the live set (#95's set, real models) is running; its report is added when it finishes. The topical back-test's real run is `../back-test--topical-ad--screening-2-triage-claude-haiku-5-5-eligibility-claude-opus-5-5-extraction-extraction-9-claude-opus-5-5.json` (PR 109, 2026-12-07, summary rule): 10/11 Seed studies kept, the miss a search miss.
 
-## Candidate 1: screening-3 (chosen)
+## Candidate 1: screening-3
 
 **What it changes.** The eligibility call's system text only; triage, models and effort levels are screening-2's. It tells the model what counts as a report of a trial (any analysis of one identified trial's data, including a measurement analysis, a period or arm inside its protocol, a joint first report of several trials), that pooled analyses of separately reported trials are excluded, and the Maintainer's strict readings (#93), phrased for any rule that uses the term: a minimum treatment duration is the planned treatment period, a trial limited to one body site's eczema is that form of eczema, every histamine receptor antagonist is an antihistamine, cosmetic products are not recognised anti-inflammatory treatments, a population restriction excludes only a trial limited to the excluded group, and outcomes are not a criterion. No trial or drug is named.
 
 **Targets.** The two baseline causes above: the lost measurement analysis, and included pooled analyses.
 
+**Batches.** screening-3 was scored on the baseline's Batches (systemic 1, 3; topical 1, 2), then on every tuning Batch at once rather than one more Batch at a time: on so few studies one study moves sensitivity by 10 points, and each extra step costs a share of the plan's usage window. Every later candidate is scored on all tuning Batches.
+
 | Pilot | Batches | Sensitivity (triage) | Specificity | Uncertain | screening-2, same Batches |
 |---|---|---|---|---|---|
 | Systemic | 1, 3 | 9/9 (9/9) | 371/372 | 0/400 | 8/9 (9/9), 368/372, 0/400 |
 | Topical | 1, 2 | 4/4 (4/4) | 394/395 | 0/400 | 4/4 (4/4), 394/395, 0/400 |
-| **Systemic** | **all 15 tuning Batches** | **66/67 = 98.5% (67/67 = 100%)** | **2,822/2,836 = 99.5%** | **13/2,996 = 0.4%** | not run |
-| **Topical** | **all 17 tuning Batches** | **33/33 = 100% (33/33 = 100%)** | **3,326/3,336 = 99.7%** | **11/3,396 = 0.3%** | not run |
+| Systemic | all 15 tuning Batches | 66/67 = 98.5% (67/67 = 100%) | 2,822/2,836 = 99.5% | 13/2,996 = 0.4% | with candidate 2 |
+| Topical | all 17 tuning Batches | 33/33 = 100% (33/33 = 100%) | 3,326/3,336 = 99.7% | 11/3,396 = 0.3% | with candidate 2 |
+
+screening-2's scores on all tuning Batches are added with candidate 2, which runs both sets on them.
 
 Seed-study check: systemic 16/16, topical 11/11, the same as screening-2; no study lost.
 
-**Against the thresholds, on every tuning Batch together:** sensitivity at least 95% overall (98.5%, 100%) and 98% at triage (100%, 100%), uncertain at most 5% (0.4%, 0.3%), specificity at least 90% (99.5%, 99.7%). Both pilots meet all four, so tuning stops here (#96: "Stop when a candidate meets the thresholds"). screening-3 is the candidate #97 locks and scores on the Held-out Batches.
+**Against the thresholds, on every tuning Batch together:** sensitivity at least 95% overall (98.5%, 100%) and 98% at triage (100%, 100%), uncertain at most 5% (0.4%, 0.3%), specificity at least 90% (99.5%, 99.7%). Both pilots meet all four.
 
 What it still gets wrong on the tuning Batches:
 - **One systemic study lost:** a trial comparing an eligible biologic with a non-drug procedure. The model read the procedure arm as an ineligible comparator; the protocol accepts any comparator.
-- **Pooled analyses still included** (five systemic records, one topical), each reading as an analysis of trials first published together plus one more reported on its own.
-- **Held for a human (uncertain):** mostly records with no abstract (untitled items, letters, a commentary), and registry entries that don't show treatment length, part, or drug class; the reference excludes them, three of them under the Maintainer's strict 8-week reading.
+- **Pooled analyses still included** (five systemic records, one topical). Two systemic ones add a trial reported on its own to trials first published together; two more (one systemic, one topical) give results trial by trial, which the prompt did not say still makes them pooled; one is a reanalysis notice with no abstract, kept as a correction that reports new results.
+- **Held for a human (uncertain), 9 systemic and 9 topical records the reference excludes:** half have no abstract (untitled items, letters, a commentary); the rest are trial records that don't give the treatment length, part or drug class, a long-term extension that re-randomised some participants, two laboratory studies, a probiotic-type gel, and a measurement analysis whose abstract doesn't name the trial's treatment.
 
-These are left as they are: the thresholds are met, and chasing each one would tune to single records. #97's held-out score will show whether they generalise.
+**Strict 8-week reading at abstract level.** The reference excludes three registry entries whose records don't show 8 weeks of treatment. screening-3 holds them as uncertain instead: a record that doesn't give the treatment period can't show it is shorter, and the human check that follows an uncertain decision reads the full record. This keeps the strict reading (nothing short is included) without excluding trials on what an abstract leaves out.
+
+**Review findings carried to candidate 2.** Reviewing this prompt found two readings wider than the Maintainer's: "one body site's eczema" would exclude a trial of facial atopic dermatitis, where the Maintainer excluded hand and foot eczema only; and the population line could override the topical protocol's "unless reported separately". screening-4 narrows both, and targets the lost comparator study and the pooled analyses with per-trial results.
 
 ## Cost
 
