@@ -12,7 +12,7 @@ import random
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path
-from typing import Any, Literal, cast, get_args
+from typing import Any, Literal, get_args
 
 from meta_project.benchmark._back_test_set import BenchmarkError
 from meta_project.benchmark._extraction_differences import (
@@ -50,15 +50,16 @@ SAMPLE_SEED = 98
 Take = Literal["extractor-1", "extractor-2", "given"]
 TAKES: tuple[Take, ...] = get_args(Take)
 
-_OUTCOME_KEYS = {
+_ENTRY_KEYS = {
     "outcome": "outcomes",
     "source": "sources",
     "not_extractable": "not_extractable",
     "unusable_design": "unusable_design",
+    "rob2": "rob2",
 }
 """A verdict's `value` keys for an Outcome's entry, and the study-file keys they go in. Its
-RoB 2 is a difference of its own while both give data, and part of the entry otherwise."""
-_ROB2 = {"rob2": "rob2"}
+RoB 2 is settled by an item of its own when both extractors give data and judge it
+differently, and with the rest of the entry otherwise."""
 
 
 @dataclass(frozen=True)
@@ -73,26 +74,41 @@ class ExtractionVerdict:
     note: str
     value: Mapping[str, Any] | None = field(default=None)
     """With `given`: the study-file content for the item. For an Outcome, any of `outcome`,
-    `source`, `rob2`, `not_extractable`, `unusable_design` (what is left out is removed);
-    for RoB 2, `rob2`; for the design, `design`."""
+    `source`, `not_extractable`, `unusable_design` (what is left out is removed) and
+    `rob2` (kept when left out, unless the Outcome then has no data); for RoB 2, `rob2`;
+    for the design, `design`."""
 
 
 def parse_extraction_verdict(line: Mapping[str, Any]) -> ExtractionVerdict:
-    take = line["take"]
-    if take not in TAKES:
-        raise ValueError(f"take must be one of {', '.join(TAKES)}, not {take!r}")
+    take = next((t for t in TAKES if t == line["take"]), None)
+    if take is None:
+        raise ValueError(f"take must be one of {', '.join(TAKES)}, not {line['take']!r}")
     value = line.get("value")
     if (take == "given") != (value is not None):
         raise ValueError("a value is given with `given`, and only then")
+    if value is not None and not isinstance(value, Mapping):
+        raise ValueError("a given value is study-file content: a mapping")
     if not str(line.get("by") or "").strip() or not str(line.get("note") or "").strip():
         raise ValueError("a verdict says who settled it (by) and why (note)")
-    return ExtractionVerdict(
-        str(line["item"]), cast(Take, take), str(line["by"]), str(line["note"]), value
-    )
+    return ExtractionVerdict(str(line["item"]), take, str(line["by"]), str(line["note"]), value)
 
 
 def read_extraction_verdicts(path: Path) -> tuple[ExtractionVerdict, ...]:
     return read_json_lines(path, parse_extraction_verdict) if path.exists() else ()
+
+
+def stale_verdicts(
+    settled_from: Sequence[ExtractionDifference],
+    now: Sequence[ExtractionDifference],
+    verdicts: Iterable[ExtractionVerdict],
+) -> tuple[str, ...]:
+    """The verdicts written for a difference that is gone or now differs: an extractor
+    changed its file after the check list they were settled from. Each is settled again
+    (its line removed and rewritten) before the check list is redrawn."""
+    before, after = {d.id: d for d in settled_from}, {d.id: d for d in now}
+    return tuple(
+        v.item for v in verdicts if v.item in before and before[v.item] != after.get(v.item)
+    )
 
 
 def agent_verdict_sample(
@@ -138,7 +154,8 @@ def settle_extraction(
     raw = {s.study: copy.deepcopy(dict(first.raw[s.study])) for s in plan.studies}
     for verdict in verdicts:
         difference = differences[verdict.item]
-        _apply(raw[difference.study], difference, verdict, second.raw[difference.study])
+        rob2_apart = f"{verdict.item}:rob2" in differences
+        _apply(raw[difference.study], difference, verdict, second.raw[difference.study], rob2_apart)
     treatments = _settled_treatments(plan, raw, first, second)
     try:
         network = first.definition.with_treatments(treatments)
@@ -169,38 +186,51 @@ def _apply(
     difference: ExtractionDifference,
     verdict: ExtractionVerdict,
     other: Mapping[str, Any],
+    rob2_apart: bool,
 ) -> None:
+    """`verdict` applied to `raw` (extractor-1's file), with `other` extractor-2's file.
+    `rob2_apart`: the Outcome's RoB 2 is settled by an item of its own."""
     if verdict.take == "extractor-1":
         return
+    value = verdict.value or {}
     if difference.difference == "design":
-        if verdict.take == "extractor-2":
-            raw["design"] = other.get("design")
-        elif "design" not in (verdict.value or {}):
-            raise BenchmarkError(f"{verdict.item}: a given design needs `design`")
-        else:
-            raw["design"] = (verdict.value or {})["design"]
+        source = other if verdict.take == "extractor-2" else _only(verdict, {"design"})
+        raw["design"] = source.get("design")
         return
-    outcome = cast(str, difference.outcome)
+    outcome = difference.outcome
+    if outcome is None:
+        raise BenchmarkError(f"{verdict.item}: an Outcome's item names no Outcome")
+    entry: dict[str, Any]
     if difference.difference == "rob2":
-        keys = _ROB2
-    elif difference.difference in ("data_or_not", "reported_or_not"):
-        keys = _OUTCOME_KEYS | _ROB2
+        if verdict.take == "extractor-2":
+            entry = {"rob2": (other.get("rob2") or {}).get(outcome)}
+        else:
+            entry = {"rob2": _only(verdict, {"rob2"}).get("rob2")}
+    elif verdict.take == "extractor-2":
+        keys = [k for k in _ENTRY_KEYS if not (rob2_apart and k == "rob2")]
+        entry = {k: (other.get(_ENTRY_KEYS[k]) or {}).get(outcome) for k in keys}
     else:
-        keys = _OUTCOME_KEYS
-    if verdict.take == "extractor-2":
-        given = {k: (other.get(key) or {}).get(outcome) for k, key in keys.items()}
-    else:
-        unknown = set(verdict.value or {}) - set(keys)
-        if unknown:
-            raise BenchmarkError(f"{verdict.item}: a given value has no {sorted(unknown)}")
-        given = {k: (verdict.value or {}).get(k) for k in keys}
-    for k, key in keys.items():
-        part = dict(raw.get(key) or {})
-        if given[k] is None:
+        allowed = {k for k in _ENTRY_KEYS if not (rob2_apart and k == "rob2")}
+        entry = {k: _only(verdict, allowed).get(k) for k in _ENTRY_KEYS if k != "rob2"}
+        if "rob2" in value:
+            entry["rob2"] = value["rob2"]
+        elif entry["outcome"] is None:
+            entry["rob2"] = None  # No data, no RoB 2.
+    for k, given in entry.items():
+        part = dict(raw.get(_ENTRY_KEYS[k]) or {})
+        if given is None:
             part.pop(outcome, None)
         else:
-            part[outcome] = copy.deepcopy(given[k])
-        raw[key] = part
+            part[outcome] = copy.deepcopy(given)
+        raw[_ENTRY_KEYS[k]] = part
+
+
+def _only(verdict: ExtractionVerdict, keys: set[str]) -> Mapping[str, Any]:
+    """A given value, refused if it holds anything else than `keys` allow."""
+    value = verdict.value or {}
+    if unknown := set(value) - keys:
+        raise BenchmarkError(f"{verdict.item}: a given value here has no {sorted(unknown)}")
+    return value
 
 
 def _settled_treatments(

@@ -15,6 +15,7 @@ from meta_project.benchmark._back_test_set import BenchmarkError, load_back_test
 from meta_project.benchmark._batches import read_batches, split_into_batches, write_batches
 from meta_project.benchmark._checkpoint import Checkpoint
 from meta_project.benchmark._extraction_differences import (
+    CHECK_LIST_FILE,
     VERDICTS_FILE,
     compare_extractions,
     read_extraction_check_list,
@@ -32,6 +33,7 @@ from meta_project.benchmark._extraction_settling import (
     agent_verdict_sample,
     read_extraction_verdicts,
     settle_extraction,
+    stale_verdicts,
     write_settled_extraction,
 )
 from meta_project.benchmark._extraction_tuning import (
@@ -531,6 +533,13 @@ def _compare_extractions(args: argparse.Namespace) -> None:
     folder: Path = args.reference
     first, second = _extractors(args, folder)
     differences = compare_extractions(read_extraction_plan(folder), first, second)
+    if (folder / f"{CHECK_LIST_FILE}.json").exists():
+        settled_from = read_extraction_check_list(folder)
+        verdicts = read_extraction_verdicts(folder / VERDICTS_FILE)
+        if stale := stale_verdicts(settled_from, differences, verdicts):
+            raise SystemExit(
+                f"settle these again first (their difference changed): {', '.join(stale)}"
+            )
     print(f"{len(differences)} differences -> {write_extraction_check_list(differences, folder)}")
 
 
@@ -551,9 +560,11 @@ def _sign_off_extraction(args: argparse.Namespace) -> None:
 
 
 def _extractors(args: argparse.Namespace, folder: Path) -> tuple[Extractor, Extractor]:
-    definition = _definition(args, folder)
+    plan, definition = read_extraction_plan(folder), _definition(args, folder)
+    snapshot = read_record_snapshot(folder)
     first, second = (
-        read_extractor(extractor_folder(folder, n), definition) for n in EXTRACTOR_NAMES
+        read_extractor(extractor_folder(folder, n), plan, definition, snapshot)
+        for n in EXTRACTOR_NAMES
     )
     return first, second
 

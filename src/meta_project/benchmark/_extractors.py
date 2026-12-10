@@ -26,11 +26,11 @@ from meta_project.evidence import (
     EvidenceError,
     IncludedStudy,
     LivingMetaAnalysisDefinition,
-    StudyReport,
     Treatment,
     parse_study,
     read_added_treatments,
     read_study_data,
+    study_report,
     treatments_of,
 )
 
@@ -73,7 +73,10 @@ def check_extractions(
     except BenchmarkError as error:
         return (str(error),)
     kinds = {r.key: r.kind for r in snapshot.records}
-    reports = {s.study: _report(kinds.get(s.record)) for s in plan.studies}
+    missing = [s.record for s in plan.studies if s.record not in kinds]
+    if missing:
+        return (f"records not in the Record Snapshot: {', '.join(missing)}",)
+    reports = {s.study: study_report(kinds[s.record]) for s in plan.studies}
     problems: list[str] = []
     written: set[str] = set()
     used: set[str] = set()
@@ -99,21 +102,26 @@ def check_extractions(
     return tuple(problems)
 
 
-def _report(record_kind: str | None) -> StudyReport:
-    return "registry_result" if record_kind == "registry_result" else "journal_publication"
-
-
 def rob2_missing(study: IncludedStudy) -> list[str]:
     """RoB 2 is judged for every Outcome a reference study gives data for (#19)."""
     missing = [o for o in study.outcomes if o not in study.rob2]
     return [f"no RoB 2 for {', '.join(missing)}"] if missing else []
 
 
-def read_extractor(folder: Path, definition: LivingMetaAnalysisDefinition) -> Extractor:
-    """An extractor's folder, which is named `extractor-1` or `extractor-2`."""
+def read_extractor(
+    folder: Path,
+    plan: ExtractionPlan,
+    definition: LivingMetaAnalysisDefinition,
+    snapshot: RecordSnapshot,
+) -> Extractor:
+    """An extractor's complete work, from its folder (`extractor-1` or `extractor-2`).
+    Refused while `check_extractions` finds any problem, so only checked work is compared
+    and settled."""
     name = next((n for n in EXTRACTOR_NAMES if n == folder.name), None)
     if name is None:
         raise BenchmarkError(f"{folder}: an extractor's folder is {' or '.join(EXTRACTOR_NAMES)}")
+    if problems := check_extractions(plan, definition, snapshot, folder):
+        raise BenchmarkError(f"{folder} is not complete: {'; '.join(problems)}")
     network, treatments = _network(definition, folder)
     paths = _study_files(folder)
     raw = {path.stem: read_study_file(path) for path in paths}
@@ -147,7 +155,7 @@ def _network(
     try:
         treatments = read_added_treatments(folder / TREATMENTS_FILE)
         return definition.with_treatments(treatments), treatments
-    except (EvidenceError, KeyError) as error:
+    except (EvidenceError, KeyError, TypeError) as error:
         raise BenchmarkError(f"{folder / TREATMENTS_FILE}: {error}") from error
 
 

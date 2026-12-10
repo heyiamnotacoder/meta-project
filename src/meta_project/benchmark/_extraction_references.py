@@ -64,7 +64,7 @@ def load_reference_extraction(
         raise BenchmarkError(f"{path} is for {plan.living_meta_analysis_id}, not {definition.id}")
     if plan.signed_off is None:
         raise BenchmarkError(f"{path}: the Reference Extraction is not signed off yet")
-    network = definition.with_treatments(reference_treatments(folder))
+    network = _with_reference_treatments(definition, folder)
     records = {r.key: r for r in snapshot.records}
     studies = []
     for entry in plan.studies:
@@ -164,6 +164,12 @@ def tuning_network(
     folder = reference_root / definition.id
     if not signed_off_reference_extraction(folder):
         return definition
+    return _with_reference_treatments(definition, folder)
+
+
+def _with_reference_treatments(
+    definition: LivingMetaAnalysisDefinition, folder: Path
+) -> LivingMetaAnalysisDefinition:
     try:
         return definition.with_treatments(reference_treatments(folder))
     except EvidenceError as error:

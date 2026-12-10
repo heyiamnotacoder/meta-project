@@ -103,6 +103,7 @@ from meta_project.benchmark._extraction_settling import (
     agent_verdict_sample,
     read_extraction_verdicts,
     settle_extraction,
+    stale_verdicts,
     write_settled_extraction,
 )
 from meta_project.benchmark._extraction_tuning import (
@@ -340,6 +341,7 @@ __all__ = [
     "settle_extraction",
     "snapshot_living_meta_analysis",
     "split_into_batches",
+    "stale_verdicts",
     "trials_in_network",
     "tuning_network",
     "worklist_chunks",

@@ -34,6 +34,7 @@ from meta_project.benchmark import (
     read_extraction_plan,
     read_extractor,
     settle_extraction,
+    stale_verdicts,
     trials_in_network,
     tuning_network,
     write_extraction_check_list,
@@ -365,7 +366,7 @@ def test_an_extractors_work_is_checked_against_the_plan_and_the_network(
 def test_the_compare_lists_every_difference_and_nothing_else(
     extractors: tuple[Path, Path], definition: LivingMetaAnalysisDefinition
 ) -> None:
-    first, second = (read_extractor(e, definition) for e in extractors)
+    first, second = _read(extractors, definition)
 
     items = compare_extractions(_plan(), first, second)
 
@@ -377,6 +378,13 @@ def test_the_compare_lists_every_difference_and_nothing_else(
         ("nct05:design", "design"),
         ("nct05:flare", "reported_or_not"),
     ]
+
+
+def _read(
+    extractors: tuple[Path, Path], definition: LivingMetaAnalysisDefinition
+) -> tuple[Extractor, Extractor]:
+    first, second = (read_extractor(e, _plan(), definition, SNAPSHOT) for e in extractors)
+    return first, second
 
 
 def _verdicts(**overrides: ExtractionVerdict) -> list[ExtractionVerdict]:
@@ -407,7 +415,7 @@ def _verdicts(**overrides: ExtractionVerdict) -> list[ExtractionVerdict]:
 def test_settling_keeps_agreed_data_and_applies_each_verdict(
     extractors: tuple[Path, Path], definition: LivingMetaAnalysisDefinition, tmp_path: Path
 ) -> None:
-    first, second = (read_extractor(e, definition) for e in extractors)
+    first, second = _read(extractors, definition)
     plan = _stamped()
 
     settled = settle_extraction(plan, first, second, _check_list(plan, first, second), _verdicts())
@@ -433,7 +441,7 @@ def _check_list(plan: ExtractionPlan, first: Extractor, second: Extractor) -> An
 def test_settling_refuses_anything_not_settled_from_the_current_differences(
     extractors: tuple[Path, Path], definition: LivingMetaAnalysisDefinition, tmp_path: Path
 ) -> None:
-    first, second = (read_extractor(e, definition) for e in extractors)
+    first, second = _read(extractors, definition)
     plan, verdicts = _stamped(), _verdicts()
     write_extraction_check_list(_check_list(plan, first, second), tmp_path)
     check_list = read_extraction_check_list(tmp_path)
@@ -448,10 +456,9 @@ def test_settling_refuses_anything_not_settled_from_the_current_differences(
         settle_extraction(plan, first, second, check_list[1:], verdicts)
     with pytest.raises(BenchmarkError, match="no source text"):
         settle_extraction(_plan(), first, second, check_list, verdicts)
-    # An Outcome given with data and no RoB 2.
+    # An Outcome given with data and its RoB 2 taken away.
     given = next(v for v in verdicts if v.item == "nct03:itch")
-    bare = dict(given.value or {})
-    del bare["rob2"]
+    bare = dict(given.value or {}) | {"rob2": None}
     with pytest.raises(BenchmarkError, match="no RoB 2"):
         settle_extraction(
             plan,
@@ -467,7 +474,7 @@ def test_the_signed_off_extraction_is_what_a_tuning_run_reads(
 ) -> None:
     root = tmp_path / "reference"
     folder = root / LMA
-    first, second = (read_extractor(e, definition) for e in extractors)
+    first, second = _read(extractors, definition)
     plan = _stamped()
     write_extraction_plan(plan, folder)
     # Not signed off yet: no tuning run reads it, and it adds nothing to the network.
@@ -488,3 +495,32 @@ def test_the_signed_off_extraction_is_what_a_tuning_run_reads(
     # Settled data is the answer key: it is written once.
     with pytest.raises(BenchmarkError, match="already"):
         write_settled_extraction(settled, folder, SignOff("Maintainer", date(2026, 12, 12)))
+
+
+def test_a_given_answer_of_no_data_takes_the_outcomes_rob2_with_it(
+    extractors: tuple[Path, Path], definition: LivingMetaAnalysisDefinition
+) -> None:
+    first, second = _read(extractors, definition)
+    plan = _stamped()
+    no_data = ExtractionVerdict(
+        "nct03:itch", "given", "Maintainer", "Week 24 only.", {"not_extractable": "Week 24 only."}
+    )
+
+    settled = settle_extraction(
+        plan, first, second, _check_list(plan, first, second), _verdicts(**{"nct03:itch": no_data})
+    )
+
+    nct03 = settled.studies[1]
+    assert "itch" not in nct03.outcomes and "itch" not in nct03.rob2
+    assert "itch" in nct03.reported_without_data
+
+
+def test_a_verdict_whose_difference_changed_since_is_stale(
+    extractors: tuple[Path, Path], definition: LivingMetaAnalysisDefinition
+) -> None:
+    first, second = _read(extractors, definition)
+    before = _check_list(_plan(), first, second)
+    changed = replace(before[0], second="something else")
+
+    assert stale_verdicts(before, [changed, *before[1:]], _verdicts()) == ("nct01:itch",)
+    assert stale_verdicts(before, before, _verdicts()) == ()

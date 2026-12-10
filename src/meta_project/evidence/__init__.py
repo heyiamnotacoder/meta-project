@@ -113,6 +113,7 @@ from meta_project.evidence._types import (
     TriageDecision,
     TriageJudgement,
     UpdateNote,
+    study_report,
     treatment_name_key,
     treatments_of,
 )
@@ -207,6 +208,7 @@ __all__ = [
     "read_ledger",
     "read_study",
     "read_study_data",
+    "study_report",
     "treatment_name_key",
     "treatments_of",
     "write_added_treatments",
