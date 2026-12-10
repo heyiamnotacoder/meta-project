@@ -410,6 +410,10 @@ export interface ScreeningTuningRun {
   livingMetaAnalysis: string;
   promptSet: ScreeningPromptSet;
   /**
+   * The eligibility rule the models were given. Scores under different rules don't compare (ADR-0029).
+   */
+  eligibilityRule: string;
+  /**
    * The Batches screened, by number.
    *
    * @minItems 1
@@ -505,4 +509,45 @@ export interface ScreeningDisagreement {
    */
   referenceReason: string | null;
   records: RecordVerdict[];
+}
+/**
+ * The Seed-study check of a screening Prompt Set (#96): the PubMed reports of every study a back-test set's Seed included, screened with the Prompt Set and scored against the Seed. Prompt tuning's regression check: a candidate must lose no study the live set kept. Kept in benchmark/results/tuning/, off the site until registration (ADR-0021).
+ *
+ * This interface was referenced by `BenchmarkResults`'s JSON-Schema
+ * via the `definition` "SeedStudyCheck".
+ */
+export interface SeedStudyCheck {
+  livingMetaAnalysis: string;
+  /**
+   * The Seed Meta-analysis whose included studies are checked, as cited.
+   */
+  seed: string;
+  promptSet: ScreeningPromptSet;
+  /**
+   * The eligibility rule the models were given. Scores under different rules don't compare (ADR-0029).
+   */
+  eligibilityRule: string;
+  ranOn: string;
+  /**
+   * The commit the check used, when known.
+   */
+  codeVersion: string | null;
+  recordsScreened: number;
+  sensitivity: StageRates1;
+  /**
+   * Included studies with no report PubMed returned, so not checked here.
+   */
+  notChecked: string[];
+  /**
+   * Included studies none of whose reports was kept.
+   */
+  lost: ScreeningDisagreement[];
+}
+/**
+ * Agreement at each stage. `triage` is of the cases the search found, `eligibility` of the cases that passed triage, and `overall` of every case (for sensitivity, studies the search never found count as missed).
+ */
+export interface StageRates1 {
+  triage: Rate;
+  eligibility: Rate;
+  overall: Rate;
 }
