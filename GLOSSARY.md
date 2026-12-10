@@ -162,6 +162,10 @@ _Avoid_: annotator, rater
 A Benchmark run that scores one Prompt Set on fixed inputs against a reference standard checked by people, so candidate prompts can be compared: screening on Record Snapshot records (#94), extraction on reference-included studies and the Seeds' own studies (#99). It searches nothing and writes nothing to the evidence store; held-out inputs are scored once, only with a locked Prompt Set (ADR-0025, ADR-0027).
 _Avoid_: eval run, experiment
 
+**Seed-study check**:
+The regression check of screening prompt tuning: a Prompt Set screens the PubMed reports of every study a Back-test Set's Seed included, and is scored on how many of those studies it keeps. A candidate must keep every study the live set keeps (ADR-0029).
+_Avoid_: regression test, back-test (for this check)
+
 **Dummy Study**:
 A synthetic trial record written to test one specific decision, such as an Escalation trigger or a design rule. It never enters a Living Meta-analysis.
 _Avoid_: fake study, mock study

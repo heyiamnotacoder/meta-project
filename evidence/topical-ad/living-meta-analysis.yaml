@@ -19,16 +19,36 @@ framework: frequentist
 model:
   effects: random
   style: stata-reml  # the Seed ran Stata network/mvmeta (REML); Seed Reproduction needs the same
+# The protocol's eligibility criteria, in its words (ADR-0029).
 eligibility_rule: >
-  Randomised controlled trials (parallel-group, within-participant, crossover or
-  cluster-randomised) in people of any age with a clinical diagnosis of atopic eczema,
-  comparing a topical anti-inflammatory treatment used once or twice daily for at least
-  one week (topical corticosteroids, alone or with an antimicrobial or salicylic acid;
-  topical calcineurin inhibitors; topical PDE-4 inhibitors; topical JAK inhibitors; aryl
-  hydrocarbon receptor activators; other topical anti-inflammatory agents) with another
-  such treatment, placebo, vehicle, emollient or no treatment. Excluded: clinically
-  infected eczema and other forms of eczema, unless atopic eczema data are reported
-  separately; systemic treatments; historical treatments no longer used; preprints.
+  The protocol's eligibility criteria (docs/prospero/topical-ad.md).
+  Population: people of any age, sex, ethnicity or disease severity with a clinical
+  diagnosis of atopic eczema (atopic dermatitis), established by diagnostic criteria (or a
+  modified version) or by a healthcare professional. Trials that include other
+  participants are eligible only if data for the participants with atopic eczema are
+  reported separately. Excluded: clinically infected eczema; other forms of eczema
+  (irritant or allergic contact eczema, hand eczema, discoid, asteatotic, frictional,
+  stasis, photosensitive or seborrhoeic eczema).
+  Intervention: topical anti-inflammatory treatments used for at least one week in a
+  standard licensed regimen (once or twice daily), including topical corticosteroids
+  (alone or combined with an antimicrobial or salicylic acid), topical calcineurin
+  inhibitors (tacrolimus, pimecrolimus), topical PDE-4 inhibitors (e.g. crisaborole,
+  roflumilast, difamilast), topical JAK inhibitors (e.g. ruxolitinib, delgocitinib), topical
+  aryl hydrocarbon receptor activators (e.g. tapinarof) and any other well-characterised
+  novel topical anti-inflammatory treatment. Excluded: emollients alone; topical
+  antibiotics alone; complementary therapies; topical probiotics; bandaging or wet wraps;
+  phototherapy; lasers; systemic treatments, including trials that combine a systemic
+  treatment with the topical treatment; historical treatments no longer used (e.g. coal
+  tar); regimens used for less than one week or outside licensed frequency; trials where
+  both arms use oral antihistamines; trials comparing the same treatment applied in
+  different ways.
+  Comparator: another eligible topical anti-inflammatory treatment; placebo, vehicle or
+  emollient; or no treatment. Excluded: comparisons of the same treatment with a different
+  method of application.
+  Study design: randomised controlled trials, including within-participant (e.g.
+  left-right), multi-arm, crossover and cluster-randomised trials; results from journal
+  publications and results posted on ClinicalTrials.gov are eligible. Excluded:
+  non-randomised or quasi-randomised studies, and preprints.
 reference_treatment: placebo
 # Daily runs before PROSPERO registration, kept off the site (ADR-0021); chosen 2026-12-06.
 proof_of_concept: {by: Dhruvik, date: 2026-12-06}

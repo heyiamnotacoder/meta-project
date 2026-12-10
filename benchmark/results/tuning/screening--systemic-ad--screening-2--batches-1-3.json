@@ -1,0 +1,185 @@
+{
+  "livingMetaAnalysis": "systemic-ad",
+  "promptSet": {
+    "id": "screening-2",
+    "fingerprint": "sha256:89c8af88448c27468dcaa907b0cbb24dd32923d29e2942980999d42d4f6484ff",
+    "locked": true,
+    "label": "screening-2 (triage claude-haiku-5-5, eligibility claude-opus-5-5)",
+    "triageModel": "claude-haiku-5-5",
+    "eligibilityModel": "claude-opus-5-5"
+  },
+  "eligibilityRule": "The protocol's eligibility criteria (docs/prospero/systemic-ad.md). Population: participants of any age with moderate-to-severe atopic dermatitis, as defined by each trial. Excluded: trials limited to other forms of eczema or dermatitis (e.g. contact, seborrhoeic or hand eczema), and trials in mild atopic dermatitis only. Intervention: systemic (oral, subcutaneous, intramuscular or intravenous) immunomodulatory medications given for at least 8 weeks, including biologics (e.g. dupilumab, tralokinumab, lebrikizumab, nemolizumab, amlitelimab, rocatinlimab), oral JAK inhibitors (e.g. upadacitinib, abrocitinib, baricitinib) and conventional immunosuppressants (e.g. ciclosporin, methotrexate, azathioprine, mycophenolate), alone or with topical anti-inflammatory treatment; drugs of new classes are included when they meet this definition. Excluded: treatments given for less than 8 weeks; treatments that are not systemic immunomodulators (e.g. phototherapy, antihistamines, dietary supplements, probiotics); topical treatments alone. Comparator: any comparator: placebo, another eligible systemic immunomodulatory treatment, or a different dose of the same drug. Study design: randomised controlled trials, including multi-arm, crossover and cluster-randomised trials; results from journal publications and results posted on ClinicalTrials.gov are eligible. Excluded: non-randomised or quasi-randomised studies, and preprints.",
+  "batches": [
+    1,
+    3
+  ],
+  "heldOut": false,
+  "ranOn": "2026-12-10",
+  "codeVersion": "0d758bb-dirty",
+  "snapshot": {
+    "searchedFrom": "2023-11-03",
+    "through": "2026-12-05",
+    "takenOn": "2026-12-06"
+  },
+  "referenceSignedOff": {
+    "by": "Dhruvik",
+    "date": "2026-12-10"
+  },
+  "recordsScreened": 400,
+  "recordsHeldForHuman": 0,
+  "screening": {
+    "sensitivity": {
+      "triage": {
+        "agreed": 9,
+        "total": 9
+      },
+      "eligibility": {
+        "agreed": 8,
+        "total": 9
+      },
+      "overall": {
+        "agreed": 8,
+        "total": 9
+      }
+    },
+    "specificity": {
+      "triage": {
+        "agreed": 349,
+        "total": 372
+      },
+      "eligibility": {
+        "agreed": 19,
+        "total": 23
+      },
+      "overall": {
+        "agreed": 368,
+        "total": 372
+      }
+    }
+  },
+  "byRecordKind": [
+    {
+      "kind": "journal_article",
+      "recordsScreened": 392,
+      "recordsHeldForHuman": 0,
+      "specificity": {
+        "triage": {
+          "agreed": 345,
+          "total": 368
+        },
+        "eligibility": {
+          "agreed": 19,
+          "total": 23
+        },
+        "overall": {
+          "agreed": 364,
+          "total": 368
+        }
+      }
+    },
+    {
+      "kind": "registry_result",
+      "recordsScreened": 8,
+      "recordsHeldForHuman": 0,
+      "specificity": {
+        "triage": {
+          "agreed": 4,
+          "total": 4
+        },
+        "eligibility": {
+          "agreed": 0,
+          "total": 0
+        },
+        "overall": {
+          "agreed": 4,
+          "total": 4
+        }
+      }
+    }
+  ],
+  "abstractsChanged": [],
+  "abstractsUnavailable": [],
+  "disagreements": [
+    {
+      "kind": "missed_included_study",
+      "study": "NCT03443024",
+      "stage": "eligibility",
+      "referenceDecision": "include",
+      "referenceReason": null,
+      "records": [
+        {
+          "id": "pubmed:38363461",
+          "title": "Assessing Itch Severity: Content Validity and Psychometric Properties of a Patient-Reported Pruritus Numeric Rating Scale in Atopic Dermatitis.",
+          "decision": "excluded_at_eligibility",
+          "reason": "This is a study validating the Pruritus NRS itch scale, using pooled data from the lebrikizumab phase 2b RCT (NCT03443024). It does not report randomised treatment comparisons, so it fails the study-design requirement for a trial report."
+        },
+        {
+          "id": "pubmed:39039395",
+          "title": "Sleep-loss related to itch in atopic dermatitis: assessing content validity and psychometric properties of a patient-reported sleep-loss rating scale.",
+          "decision": "excluded_at_eligibility",
+          "reason": "This is a psychometric validation study of a sleep-loss scale using pooled data from a phase 2b RCT (NCT03443024), with no outcomes compared between randomised arms. It doesn't meet the rule's study-design requirement for a trial report, so the trial itself should be judged from its primary publication."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: itch analysis across CHRONOS, PRIME/PRIME2 and CUPID",
+      "records": [
+        {
+          "id": "pubmed:41272364",
+          "title": "Dupilumab Reduces Pruritus in Clinically Distinct Dermatologic Diseases: Data from Clinical Trials on Atopic Dermatitis, Prurigo Nodularis, and Chronic Spontaneous Urticaria.",
+          "decision": "included",
+          "reason": "Includes randomised placebo-controlled data from LIBERTY-AD CHRONOS (NCT02260986), a trial of dupilumab, a systemic biologic given for well over 8 weeks, in moderate-to-severe AD, so it meets the population, intervention and design criteria. Only the AD component is eligible (the PN/CSU trials fail the population criterion); link it to CHRONOS as a secondary report."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials (JADE COMPARE and JADE EXTEND, each reported on its own)",
+      "records": [
+        {
+          "id": "pubmed:42844558",
+          "title": "Does Baseline Severity of Atopic Dermatitis Impact the Long-Term Efficacy of Abrocitinib? Post-hoc Analysis of Two Randomized Trials.",
+          "decision": "included",
+          "reason": "This post-hoc report gives randomised week-16 results of oral abrocitinib versus placebo from JADE COMPARE. That trial meets the rule's population (moderate-to-severe atopic dermatitis), intervention (a systemic JAK inhibitor given for at least 8 weeks), comparator and RCT design, so the record is a secondary report of an eligible trial."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: post hoc analysis of Measure Up 1/2 and Heads Up (reported on their own)",
+      "records": [
+        {
+          "id": "pubmed:40457140",
+          "title": "Rapid Itch Improvement and Skin Clearance with Upadacitinib Versus Placebo (Measure Up 1 and Measure Up 2) and Versus Dupilumab (Heads Up): Results from Three Phase 3 Clinical Trials in Patients with Moderate-to-Severe Atopic Dermatitis.",
+          "decision": "included",
+          "reason": "Reports three phase 3 RCTs in moderate-to-severe AD of oral upadacitinib (an eligible JAK inhibitor, given for 16–24 weeks, so at least 8 weeks) against placebo, dupilumab and a different dose. All of these are eligible comparators. It is a secondary analysis of already-registered trials, so it should be linked to their main reports."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: ADvocate 1/2 week-16 responders followed into the separately reported ADjoin extension",
+      "records": [
+        {
+          "id": "pubmed:41206702",
+          "title": "Lebrikizumab provides stable skin response with no or minimal fluctuations for up to 2 years in patients with atopic dermatitis.",
+          "decision": "included",
+          "reason": "This is a secondary report of the phase III RCTs ADvocate1 and ADvocate2, with their extension ADjoin, in moderate-to-severe atopic dermatitis. It gives efficacy outcomes up to 104 weeks for subcutaneous lebrikizumab, an eligible systemic biologic given for at least 8 weeks, comparing two doses (every 2 weeks vs every 4 weeks) that were assigned at random. The rule allows a different dose of the same drug as the comparator, so the record fits as an RCT report. It is a responder subset analysed in a long-term extension, so a reviewer may want to confirm how it should be used."
+        }
+      ]
+    }
+  ]
+}
