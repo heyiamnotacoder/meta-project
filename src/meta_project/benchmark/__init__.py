@@ -152,6 +152,7 @@ from meta_project.benchmark._screening_tuning import (
     ScreeningTuningResult,
     run_screening_tuning,
 )
+from meta_project.benchmark._seed_study_check import SeedStudyCheck, run_seed_study_check
 from meta_project.benchmark._settle import (
     MAINTAINER_FILE,
     MaintainerVerdict,
@@ -171,6 +172,7 @@ from meta_project.benchmark._tuning_report import (
     refuse_second_screening_held_out,
     write_extraction_tuning_report,
     write_screening_tuning_report,
+    write_seed_study_check_report,
 )
 from meta_project.benchmark._worklist import WorklistChunk, WorklistEntry, worklist_chunks
 
@@ -241,6 +243,7 @@ __all__ = [
     "ScreeningScore",
     "ScreeningTuningResult",
     "SeedStudy",
+    "SeedStudyCheck",
     "SignOff",
     "SnapshotRecord",
     "StageRates",
@@ -274,6 +277,7 @@ __all__ = [
     "run_dummy_studies",
     "run_extraction_tuning",
     "run_screening_tuning",
+    "run_seed_study_check",
     "run_statistics",
     "score_extraction",
     "score_rob_agreement",
@@ -290,4 +294,5 @@ __all__ = [
     "write_extraction_tuning_report",
     "write_reference_set",
     "write_screening_tuning_report",
+    "write_seed_study_check_report",
 ]

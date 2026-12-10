@@ -70,6 +70,14 @@ LLM_BACKEND=claude-code uv run meta-project-benchmark tune screening <living-met
 - It writes `results/tuning/screening--<living-meta-analysis>--<prompt set>--batches-<n>-<m>.json`: sensitivity per included study and specificity per other record, at triage, eligibility and overall; the records held for a human; Registry Results apart from articles; records whose abstract changed or is gone; and every disagreement, with the pipeline's reason beside the reference's. These reports stay off the site until registration (ADR-0021).
 - The Held-out Batches are scored by naming them all in `--batches`, and nothing else with them, only with a locked Prompt Set, and once per Living Meta-analysis: it writes `screening--<living-meta-analysis>--<prompt set>--held-out.json`, which says `"heldOut": true` and is never replaced.
 
+Prompt tuning's regression check (#96, ADR-0029) screens the PubMed reports of every study a back-test set's Seed included with any screening Prompt Set:
+
+```sh
+LLM_BACKEND=claude-code uv run meta-project-benchmark tune seed-studies benchmark/back-tests/<set>.json --prompt-set <id>
+```
+
+It writes `results/tuning/seed-studies--<living-meta-analysis>--<prompt set>.json`: sensitivity per Seed study, the studies lost, and the included studies PubMed returned no report for. A candidate must keep every study the live set keeps. Pass `--replies` to share one reply file between Prompt Sets: a request two sets make alike (the same triage call, say) is then asked once.
+
 Commit the report and the `llm-spend/benchmark/` lines the run wrote.
 
 ## Back-tests (#22)

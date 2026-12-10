@@ -1,0 +1,154 @@
+{
+  "livingMetaAnalysis": "systemic-ad",
+  "promptSet": {
+    "id": "screening-2",
+    "fingerprint": "sha256:89c8af88448c27468dcaa907b0cbb24dd32923d29e2942980999d42d4f6484ff",
+    "locked": true,
+    "label": "screening-2 (triage claude-haiku-5-5, eligibility claude-opus-5-5)",
+    "triageModel": "claude-haiku-5-5",
+    "eligibilityModel": "claude-opus-5-5"
+  },
+  "eligibilityRule": "Randomised controlled trials of systemic immunomodulatory medications (biologics, JAK inhibitors, conventional immunosuppressants and other systemic immunomodulators), given for 8 weeks or longer, against any comparator including placebo, in adults with moderate-to-severe atopic dermatitis, or in mixed adult and adolescent populations that are mostly adults. Parallel-group trials, and the first randomised period of crossover or re-randomised trials. Excluded: trials in children only, phototherapy, topical treatments, preprints.",
+  "batches": [
+    1
+  ],
+  "heldOut": false,
+  "ranOn": "2026-12-10",
+  "codeVersion": "0d758bb-dirty",
+  "snapshot": {
+    "searchedFrom": "2023-11-03",
+    "through": "2026-12-05",
+    "takenOn": "2026-12-06"
+  },
+  "referenceSignedOff": {
+    "by": "Dhruvik",
+    "date": "2026-12-10"
+  },
+  "recordsScreened": 200,
+  "recordsHeldForHuman": 0,
+  "screening": {
+    "sensitivity": {
+      "triage": {
+        "agreed": 5,
+        "total": 5
+      },
+      "eligibility": {
+        "agreed": 4,
+        "total": 5
+      },
+      "overall": {
+        "agreed": 4,
+        "total": 5
+      }
+    },
+    "specificity": {
+      "triage": {
+        "agreed": 187,
+        "total": 194
+      },
+      "eligibility": {
+        "agreed": 5,
+        "total": 7
+      },
+      "overall": {
+        "agreed": 192,
+        "total": 194
+      }
+    }
+  },
+  "byRecordKind": [
+    {
+      "kind": "journal_article",
+      "recordsScreened": 194,
+      "recordsHeldForHuman": 0,
+      "specificity": {
+        "triage": {
+          "agreed": 184,
+          "total": 191
+        },
+        "eligibility": {
+          "agreed": 5,
+          "total": 7
+        },
+        "overall": {
+          "agreed": 189,
+          "total": 191
+        }
+      }
+    },
+    {
+      "kind": "registry_result",
+      "recordsScreened": 6,
+      "recordsHeldForHuman": 0,
+      "specificity": {
+        "triage": {
+          "agreed": 3,
+          "total": 3
+        },
+        "eligibility": {
+          "agreed": 0,
+          "total": 0
+        },
+        "overall": {
+          "agreed": 3,
+          "total": 3
+        }
+      }
+    }
+  ],
+  "abstractsChanged": [],
+  "abstractsUnavailable": [],
+  "disagreements": [
+    {
+      "kind": "missed_included_study",
+      "study": "NCT03443024",
+      "stage": "eligibility",
+      "referenceDecision": "include",
+      "referenceReason": null,
+      "records": [
+        {
+          "id": "pubmed:38363461",
+          "title": "Assessing Itch Severity: Content Validity and Psychometric Properties of a Patient-Reported Pruritus Numeric Rating Scale in Atopic Dermatitis.",
+          "decision": "excluded_at_eligibility",
+          "reason": "This is a psychometric validation study of the Pruritus NRS that uses data from the NCT03443024 phase 2b trial. It reports no randomised treatment-comparison results, so it does not report an eligible trial. The parent trial should be captured through its primary report."
+        },
+        {
+          "id": "pubmed:39039395",
+          "title": "Sleep-loss related to itch in atopic dermatitis: assessing content validity and psychometric properties of a patient-reported sleep-loss rating scale.",
+          "decision": "excluded_at_eligibility",
+          "reason": "This is a validation study of a patient-reported sleep-loss scale that uses data from the NCT03443024 phase 2b trial to test the scale's measurement properties. It does not report randomised comparisons of a systemic immunomodulator against a comparator, so it is not a trial report under the rule."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: itch analysis across CHRONOS, PRIME/PRIME2 and CUPID",
+      "records": [
+        {
+          "id": "pubmed:41272364",
+          "title": "Dupilumab Reduces Pruritus in Clinically Distinct Dermatologic Diseases: Data from Clinical Trials on Atopic Dermatitis, Prurigo Nodularis, and Chronic Spontaneous Urticaria.",
+          "decision": "included",
+          "reason": "This reports itch results by randomised arm from LIBERTY-AD CHRONOS (NCT02260986), a placebo-controlled RCT of dupilumab, a systemic biologic, given for 52 weeks (well over 8) to adults with moderate-to-severe atopic dermatitis. That meets the rule; the prurigo nodularis and chronic spontaneous urticaria trials in the paper are not eligible, so only the atopic dermatitis data are relevant."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials (JADE COMPARE and JADE EXTEND, each reported on its own)",
+      "records": [
+        {
+          "id": "pubmed:42844558",
+          "title": "Does Baseline Severity of Atopic Dermatitis Impact the Long-Term Efficacy of Abrocitinib? Post-hoc Analysis of Two Randomized Trials.",
+          "decision": "included",
+          "reason": "This is a secondary (post-hoc) report of JADE COMPARE, a parallel-group RCT of abrocitinib (a JAK inhibitor) versus placebo for 16 weeks in adults with moderate-to-severe AD, so the trial meets the rule. The abstract reports randomised week-16 results against placebo, which makes it a companion report of an eligible trial."
+        }
+      ]
+    }
+  ]
+}

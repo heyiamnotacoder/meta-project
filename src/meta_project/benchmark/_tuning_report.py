@@ -29,6 +29,8 @@ from meta_project.benchmark._report import (
 )
 from meta_project.benchmark._scoring import Disagreement, DisagreementKind, Stage
 from meta_project.benchmark._screening_tuning import KindScore, ScreeningTuningResult
+from meta_project.benchmark._seed_study_check import SeedStudyCheck
+from meta_project.screening import PromptSet
 from meta_project.search import RecordKind
 
 TUNING_DIR = "tuning"
@@ -157,6 +159,7 @@ class ScreeningDisagreementJson(TypedDict):
 class ScreeningTuningRunJson(TypedDict):
     livingMetaAnalysis: str
     promptSet: ScreeningPromptSetJson
+    eligibilityRule: str
     batches: list[int]
     heldOut: bool
     ranOn: str
@@ -208,18 +211,11 @@ def screening_tuning_run_json(
     result: ScreeningTuningResult, code_version: str | None
 ) -> ScreeningTuningRunJson:
     prompt_set, score = result.prompt_set, result.score
-    version = prompt_set.version
     signed_off = result.reference_signed_off
     return {
         "livingMetaAnalysis": result.living_meta_analysis_id,
-        "promptSet": {
-            "id": prompt_set.id,
-            "fingerprint": prompt_set.fingerprint(),
-            "locked": result.prompt_set_locked,
-            "label": version.label,
-            "triageModel": version.triage_model,
-            "eligibilityModel": version.eligibility_model,
-        },
+        "promptSet": _screening_prompt_set(prompt_set, result.prompt_set_locked),
+        "eligibilityRule": result.eligibility_rule,
         "batches": list(result.batches),
         "heldOut": result.held_out,
         "ranOn": result.ran_on.isoformat(),
@@ -243,6 +239,63 @@ def screening_tuning_run_json(
         "abstractsUnavailable": list(result.abstracts_unavailable),
         "disagreements": [_disagreement(d) for d in score.disagreements],
     }
+
+
+def _screening_prompt_set(prompt_set: PromptSet, locked: bool) -> ScreeningPromptSetJson:
+    version = prompt_set.version
+    return {
+        "id": prompt_set.id,
+        "fingerprint": prompt_set.fingerprint(),
+        "locked": locked,
+        "label": version.label,
+        "triageModel": version.triage_model,
+        "eligibilityModel": version.eligibility_model,
+    }
+
+
+class SeedStudyCheckJson(TypedDict):
+    livingMetaAnalysis: str
+    seed: str
+    promptSet: ScreeningPromptSetJson
+    eligibilityRule: str
+    ranOn: str
+    codeVersion: str | None
+    recordsScreened: int
+    sensitivity: StageRatesJson
+    notChecked: list[str]
+    lost: list[ScreeningDisagreementJson]
+
+
+def seed_study_check_report_path(
+    results_dir: Path, living_meta_analysis_id: str, prompt_set_id: str
+) -> Path:
+    """`seed-studies--<lma>--<prompt set>.json`, beside the Tuning Run reports."""
+    name = f"seed-studies--{living_meta_analysis_id}--{prompt_set_id}.json"
+    return results_dir / TUNING_DIR / name
+
+
+def write_seed_study_check_report(
+    check: SeedStudyCheck, results_dir: Path, code_version: str | None
+) -> Path:
+    """Write the report, replacing an earlier check of the same Prompt Set (git keeps it)."""
+    lma = check.back_test.living_meta_analysis_id
+    report: SeedStudyCheckJson = {
+        "livingMetaAnalysis": lma,
+        "seed": check.back_test.seed,
+        "promptSet": _screening_prompt_set(check.prompt_set, check.prompt_set_locked),
+        "eligibilityRule": check.eligibility_rule,
+        "ranOn": check.ran_on.isoformat(),
+        "codeVersion": code_version,
+        "recordsScreened": check.score.records_screened,
+        "sensitivity": stage_rates_json(check.score.sensitivity),
+        "notChecked": list(check.not_checked),
+        "lost": [_disagreement(d) for d in check.lost],
+    }
+    validate_against_schema(report, "SeedStudyCheck")
+    path = seed_study_check_report_path(results_dir, lma, check.prompt_set.id)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return path
 
 
 def _kind(score: KindScore) -> RecordKindScoreJson:
