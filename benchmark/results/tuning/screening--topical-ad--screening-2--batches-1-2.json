@@ -1,0 +1,118 @@
+{
+  "livingMetaAnalysis": "topical-ad",
+  "promptSet": {
+    "id": "screening-2",
+    "fingerprint": "sha256:89c8af88448c27468dcaa907b0cbb24dd32923d29e2942980999d42d4f6484ff",
+    "locked": true,
+    "label": "screening-2 (triage claude-haiku-5-5, eligibility claude-opus-5-5)",
+    "triageModel": "claude-haiku-5-5",
+    "eligibilityModel": "claude-opus-5-5"
+  },
+  "batches": [
+    1,
+    2
+  ],
+  "heldOut": false,
+  "ranOn": "2026-12-10",
+  "codeVersion": "1704884-dirty",
+  "snapshot": {
+    "searchedFrom": "2023-06-29",
+    "through": "2026-12-05",
+    "takenOn": "2026-12-06"
+  },
+  "referenceSignedOff": {
+    "by": "Dhruvik",
+    "date": "2026-12-10"
+  },
+  "recordsScreened": 400,
+  "recordsHeldForHuman": 0,
+  "screening": {
+    "sensitivity": {
+      "triage": {
+        "agreed": 4,
+        "total": 4
+      },
+      "eligibility": {
+        "agreed": 4,
+        "total": 4
+      },
+      "overall": {
+        "agreed": 4,
+        "total": 4
+      }
+    },
+    "specificity": {
+      "triage": {
+        "agreed": 366,
+        "total": 395
+      },
+      "eligibility": {
+        "agreed": 28,
+        "total": 29
+      },
+      "overall": {
+        "agreed": 394,
+        "total": 395
+      }
+    }
+  },
+  "byRecordKind": [
+    {
+      "kind": "journal_article",
+      "recordsScreened": 389,
+      "recordsHeldForHuman": 0,
+      "specificity": {
+        "triage": {
+          "agreed": 364,
+          "total": 384
+        },
+        "eligibility": {
+          "agreed": 19,
+          "total": 20
+        },
+        "overall": {
+          "agreed": 383,
+          "total": 384
+        }
+      }
+    },
+    {
+      "kind": "registry_result",
+      "recordsScreened": 11,
+      "recordsHeldForHuman": 0,
+      "specificity": {
+        "triage": {
+          "agreed": 2,
+          "total": 11
+        },
+        "eligibility": {
+          "agreed": 9,
+          "total": 9
+        },
+        "overall": {
+          "agreed": 11,
+          "total": 11
+        }
+      }
+    }
+  ],
+  "abstractsChanged": [],
+  "abstractsUnavailable": [],
+  "disagreements": [
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: intraocular pressure across 3 RCTs, including the betamethasone vs tacrolimus trial reported on its own",
+      "records": [
+        {
+          "id": "pubmed:42126851",
+          "title": "Intraocular Pressure During Short-Term Topical or Systemic Corticosteroid Treatment: Analysis of 3 Randomized Clinical Trials.",
+          "decision": "included",
+          "reason": "This report covers RCTs in people with atopic dermatitis that compare eligible topical treatments for at least 2 weeks. Study 1 randomised hydrocortisone 1% against hydrocortisone-17-butyrate 0.1%. Study 2 compared betamethasone valerate plus placebo with betamethasone plus tacrolimus 0.1% twice daily, so both fit the topical anti-inflammatory intervention and comparator criteria. It reports a safety outcome (intraocular pressure); study 3, which tested systemic prednisolone, is not relevant."
+        }
+      ]
+    }
+  ]
+}

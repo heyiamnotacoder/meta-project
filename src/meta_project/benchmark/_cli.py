@@ -41,12 +41,14 @@ from meta_project.benchmark._report import (
 )
 from meta_project.benchmark._run import run_benchmark
 from meta_project.benchmark._screening_tuning import batch_numbered, run_screening_tuning
+from meta_project.benchmark._seed_study_check import run_seed_study_check
 from meta_project.benchmark._settle import settle_folder
 from meta_project.benchmark._tuning_report import (
     refuse_second_held_out,
     refuse_second_screening_held_out,
     write_extraction_tuning_report,
     write_screening_tuning_report,
+    write_seed_study_check_report,
 )
 from meta_project.benchmark._worklist import WORKLIST_CHUNK, worklist_chunks, write_worklist
 from meta_project.evidence import EvidenceStore
@@ -233,6 +235,22 @@ def main(argv: Sequence[str] | None = None) -> None:
         "again (default: benchmark/checkpoints/tuning/<lma>/screening--<prompt set>.jsonl, "
         "not committed).",
     )
+    tune_seed = stages.add_parser(
+        "seed-studies",
+        help="Screen the PubMed reports of every study a back-test set's Seed included with a "
+        "screening Prompt Set: prompt tuning's regression check (#96).",
+    )
+    tune_seed.add_argument("back_test_set", type=Path)
+    tune_seed.add_argument("--prompt-set", required=True, help="Its id, such as screening-2.")
+    tune_seed.add_argument(
+        "--at-a-time", type=int, default=4, help="Records screened at once (default 4)."
+    )
+    tune_seed.add_argument(
+        "--replies",
+        type=Path,
+        help="File that keeps every model reply (default: benchmark/checkpoints/tuning/<lma>/"
+        "screening--<prompt set>.jsonl, the Tuning Run's, not committed).",
+    )
     commands.add_parser(
         "run",
         help="Run every Dummy Study through the pipeline with the real models and every NMA "
@@ -283,7 +301,12 @@ def main(argv: Sequence[str] | None = None) -> None:
             print(f"gone\t{key}")
         return
     if args.command == "tune":
-        print(_tune_screening(args) if args.stage == "screening" else _tune_extraction(args))
+        tuners = {
+            "screening": _tune_screening,
+            "extraction": _tune_extraction,
+            "seed-studies": _tune_seed_studies,
+        }
+        print(tuners[args.stage](args))
         return
     if args.command == "run":
         run = run_benchmark(_capped_llm(args.spend_log), datetime.now(UTC).date(), _code_version())
@@ -423,6 +446,26 @@ def _tune_screening(args: argparse.Namespace) -> Path:
         at_a_time=args.at_a_time,
     )
     return write_screening_tuning_report(result, args.results, _code_version())
+
+
+def _tune_seed_studies(args: argparse.Namespace) -> Path:
+    back_test = load_back_test_set(args.back_test_set)
+    lma = back_test.living_meta_analysis_id
+    prompt_set = screening.PROMPT_SETS.get(args.prompt_set)
+    definition = EvidenceStore(args.evidence).load(lma).definition
+    if definition.eligibility_rule is None:
+        raise BenchmarkError(f"{lma} has no eligibility rule to screen with")
+    replies = args.replies or CHECKPOINTS / "tuning" / lma / f"screening--{prompt_set.id}.jsonl"
+    check = run_seed_study_check(
+        back_test,
+        definition.eligibility_rule,
+        prompt_set,
+        pubmed=_search_sources()["pubmed"],
+        llm=RecordedReplies(replies, _capped_llm(args.spend_log)),
+        ran_on=datetime.now(UTC).date(),
+        at_a_time=args.at_a_time,
+    )
+    return write_seed_study_check_report(check, args.results, _code_version())
 
 
 def _numbers(text: str) -> list[int]:

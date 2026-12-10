@@ -26,14 +26,28 @@ model:
     binary:
       om_scale: 0.20075218015107427
       heterogeneity: {variance: lognormal, meanlog: -2.99, sdlog: 1.74}
+# Screening follows the protocol, so trials of any age are eligible (ADR-0029); the
+# analyses are still the Seed's adult network.
 eligibility_rule: >
-  Randomised controlled trials of systemic immunomodulatory medications (biologics, JAK
-  inhibitors, conventional immunosuppressants and other systemic immunomodulators), given
-  for 8 weeks or longer, against any comparator including placebo, in adults with
-  moderate-to-severe atopic dermatitis, or in mixed adult and adolescent populations
-  that are mostly adults. Parallel-group trials, and the first randomised period of
-  crossover or re-randomised trials. Excluded: trials in children only, phototherapy,
-  topical treatments, preprints.
+  The protocol's eligibility criteria (docs/prospero/systemic-ad.md).
+  Population: participants of any age with moderate-to-severe atopic dermatitis, as
+  defined by each trial. Excluded: trials limited to other forms of eczema or dermatitis
+  (e.g. contact, seborrhoeic or hand eczema), and trials in mild atopic dermatitis only.
+  Intervention: systemic (oral, subcutaneous, intramuscular or intravenous)
+  immunomodulatory medications given for at least 8 weeks, including biologics (e.g.
+  dupilumab, tralokinumab, lebrikizumab, nemolizumab, amlitelimab, rocatinlimab), oral JAK
+  inhibitors (e.g. upadacitinib, abrocitinib, baricitinib) and conventional
+  immunosuppressants (e.g. ciclosporin, methotrexate, azathioprine, mycophenolate), alone
+  or with topical anti-inflammatory treatment; drugs of new classes are included when they
+  meet this definition. Excluded: treatments given for less than 8 weeks; treatments that
+  are not systemic immunomodulators (e.g. phototherapy, antihistamines, dietary
+  supplements, probiotics); topical treatments alone.
+  Comparator: any comparator: placebo, another eligible systemic immunomodulatory
+  treatment, or a different dose of the same drug.
+  Study design: randomised controlled trials, including multi-arm, crossover and
+  cluster-randomised trials; results from journal publications and results posted on
+  ClinicalTrials.gov are eligible. Excluded: non-randomised or quasi-randomised studies,
+  and preprints.
 reference_treatment: placebo
 # Daily runs before PROSPERO registration, kept off the site (ADR-0021); chosen 2026-12-06.
 proof_of_concept: {by: Dhruvik, date: 2026-12-06}

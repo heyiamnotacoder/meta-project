@@ -1,0 +1,31 @@
+{
+  "livingMetaAnalysis": "topical-ad",
+  "seed": "Lax SJ et al. Topical anti-inflammatory treatments for eczema: network meta-analysis. Cochrane Database Syst Rev 2024; CD015064.pub2",
+  "promptSet": {
+    "id": "screening-2",
+    "fingerprint": "sha256:89c8af88448c27468dcaa907b0cbb24dd32923d29e2942980999d42d4f6484ff",
+    "locked": true,
+    "label": "screening-2 (triage claude-haiku-5-5, eligibility claude-opus-5-5)",
+    "triageModel": "claude-haiku-5-5",
+    "eligibilityModel": "claude-opus-5-5"
+  },
+  "ranOn": "2026-12-10",
+  "codeVersion": "1704884-dirty",
+  "recordsScreened": 11,
+  "sensitivity": {
+    "triage": {
+      "agreed": 11,
+      "total": 11
+    },
+    "eligibility": {
+      "agreed": 11,
+      "total": 11
+    },
+    "overall": {
+      "agreed": 11,
+      "total": 11
+    }
+  },
+  "notChecked": [],
+  "lost": []
+}

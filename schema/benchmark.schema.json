@@ -1293,6 +1293,70 @@
           }
         }
       }
+    },
+    "SeedStudyCheck": {
+      "description": "The Seed-study check of a screening Prompt Set (#96): the PubMed reports of every study a back-test set's Seed included, screened with the Prompt Set and scored against the Seed. Prompt tuning's regression check: a candidate must lose no study the live set kept. Kept in benchmark/results/tuning/, off the site until registration (ADR-0021).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "livingMetaAnalysis",
+        "seed",
+        "promptSet",
+        "ranOn",
+        "codeVersion",
+        "recordsScreened",
+        "sensitivity",
+        "notChecked",
+        "lost"
+      ],
+      "properties": {
+        "livingMetaAnalysis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seed": {
+          "description": "The Seed Meta-analysis whose included studies are checked, as cited.",
+          "type": "string",
+          "minLength": 1
+        },
+        "promptSet": {
+          "$ref": "#/$defs/ScreeningPromptSet"
+        },
+        "ranOn": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "codeVersion": {
+          "description": "The commit the check used, when known.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "recordsScreened": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sensitivity": {
+          "description": "Per included study checked: kept if any of its reports is kept (included or uncertain).",
+          "$ref": "#/$defs/StageRates"
+        },
+        "notChecked": {
+          "description": "Included studies with no report PubMed returned, so not checked here.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "lost": {
+          "description": "Included studies none of whose reports was kept.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ScreeningDisagreement"
+          }
+        }
+      }
     }
   }
 }

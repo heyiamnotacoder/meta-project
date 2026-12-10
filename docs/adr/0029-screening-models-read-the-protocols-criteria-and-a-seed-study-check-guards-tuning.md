@@ -1,0 +1,19 @@
+# Screening models read the protocol's eligibility criteria, and a Seed-study check guards prompt tuning
+
+Prompt tuning (#96) compares what a screening Prompt Set decides with the Reference Set (ADR-0026). The reference reviewers judged every record against the protocol's eligibility criteria (`docs/prospero/<pilot>.md`, section "Eligibility criteria"). The models were shown a different text: each Living Meta-analysis's `eligibility_rule`, a short summary written before the protocols. The summary left out exclusions the protocol has (hand eczema, mild disease alone, antihistamines; for topical AD emollients alone, complementary therapies, wet wraps and more), and for systemic AD it said adults only where the protocol says any age. A Prompt Set tuned against that gap would learn the gap, not the criteria.
+
+**The `eligibility_rule` of each pilot is the protocol's eligibility criteria**: population, intervention, comparator and study design, each with its exclusions, in the protocol's words, leaving out what decides analysis rather than eligibility (treatment nodes, pooling). It is still the one text every screening and extraction call is given, and it names the protocol file it comes from. A change to one is a change to the other. The Maintainer's strict readings of the criteria (#93: a minimum treatment length is the treatment period, hand-only trials are hand eczema, H4 antagonists are antihistamines, and so on) are not criteria, so they stay out of the rule; a Prompt Set may teach a model how to read a rule (#96), as long as it names no trial or drug.
+
+**A Seed-study check is prompt tuning's regression check.** #96 asks that a candidate lose no back-test study the live set kept. A back-test (ADR-0008) can't answer that cheaply: it always screens with the live Prompt Set and screens a whole two-year search window. `meta-project-benchmark tune seed-studies <back-test set> --prompt-set <id>` fetches the PubMed reports of every study the back-test set's Seed included, screens them with the named Prompt Set as a Tuning Run would (ADR-0027: no search, nothing written to the evidence store, every reply kept), and scores them with the back-test's own scorer against the Seed. It reports sensitivity only (every record it screens belongs to an included study), the studies lost and the included studies PubMed returned no report for. Reports are `benchmark/results/tuning/seed-studies--<lma>--<prompt set>.json`, off the site like other tuning reports. A candidate passes when every study the live set's check kept is kept.
+
+## Considered Options
+
+- **Leave the rule as it was and teach the missing exclusions in the Prompt Set.** The prompts are shared by both pilots, and the missing exclusions are each pilot's own; a pilot-specific list in a shared prompt is the criteria in the wrong place.
+- **Generate the rule from the protocol file at run time.** One source, but the protocol is a registration draft in prose, and its headings may change on PROSPERO's form; copying the criteria once, naming the file, is enough while the two are reviewed together.
+- **A back-test that takes any Prompt Set.** It would also re-measure specificity, but at about 2,000 records per pilot per candidate, and the tuning Batches already measure specificity.
+
+## Consequences
+
+- Tuning reports before and after the rule changed are not comparable; the tuning log says which rule each report used. Ledger entries name the Prompt Set, not the rule, so the rule's history is git's.
+- The systemic pilot now screens in trials of any age, as its protocol and the Reference Set do. Its analyses are still the Seed's adult network, so a children-only trial needs keeping out of that network downstream.
+- The Seed-study check misses Seed studies found only through registries or Europe PMC; they are listed as not checked.

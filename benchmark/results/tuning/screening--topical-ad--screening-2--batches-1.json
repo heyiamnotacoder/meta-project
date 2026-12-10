@@ -1,0 +1,117 @@
+{
+  "livingMetaAnalysis": "topical-ad",
+  "promptSet": {
+    "id": "screening-2",
+    "fingerprint": "sha256:89c8af88448c27468dcaa907b0cbb24dd32923d29e2942980999d42d4f6484ff",
+    "locked": true,
+    "label": "screening-2 (triage claude-haiku-5-5, eligibility claude-opus-5-5)",
+    "triageModel": "claude-haiku-5-5",
+    "eligibilityModel": "claude-opus-5-5"
+  },
+  "batches": [
+    1
+  ],
+  "heldOut": false,
+  "ranOn": "2026-12-10",
+  "codeVersion": "1704884-dirty",
+  "snapshot": {
+    "searchedFrom": "2023-06-29",
+    "through": "2026-12-05",
+    "takenOn": "2026-12-06"
+  },
+  "referenceSignedOff": {
+    "by": "Dhruvik",
+    "date": "2026-12-10"
+  },
+  "recordsScreened": 200,
+  "recordsHeldForHuman": 1,
+  "screening": {
+    "sensitivity": {
+      "triage": {
+        "agreed": 2,
+        "total": 2
+      },
+      "eligibility": {
+        "agreed": 2,
+        "total": 2
+      },
+      "overall": {
+        "agreed": 2,
+        "total": 2
+      }
+    },
+    "specificity": {
+      "triage": {
+        "agreed": 182,
+        "total": 198
+      },
+      "eligibility": {
+        "agreed": 15,
+        "total": 16
+      },
+      "overall": {
+        "agreed": 197,
+        "total": 198
+      }
+    }
+  },
+  "byRecordKind": [
+    {
+      "kind": "journal_article",
+      "recordsScreened": 194,
+      "recordsHeldForHuman": 1,
+      "specificity": {
+        "triage": {
+          "agreed": 181,
+          "total": 192
+        },
+        "eligibility": {
+          "agreed": 10,
+          "total": 11
+        },
+        "overall": {
+          "agreed": 191,
+          "total": 192
+        }
+      }
+    },
+    {
+      "kind": "registry_result",
+      "recordsScreened": 6,
+      "recordsHeldForHuman": 0,
+      "specificity": {
+        "triage": {
+          "agreed": 1,
+          "total": 6
+        },
+        "eligibility": {
+          "agreed": 5,
+          "total": 5
+        },
+        "overall": {
+          "agreed": 6,
+          "total": 6
+        }
+      }
+    }
+  ],
+  "abstractsChanged": [],
+  "abstractsUnavailable": [],
+  "disagreements": [
+    {
+      "kind": "kept_record_not_included",
+      "study": "JPRN-UMIN000028043",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "comparator: the same topical corticosteroid given proactively (early enhanced) vs reactively (conventional), i.e. the same treatment applied in a different way",
+      "records": [
+        {
+          "id": "pubmed:41721996",
+          "title": "Three-Year Follow-Up of the PACI Randomized Controlled Trial (PACI-ON): Effects of Early Intervention for Atopic Dermatitis on Atopic March.",
+          "decision": "uncertain",
+          "reason": "This is a follow-up report of an RCT in infants with atopic dermatitis that compared proactive with reactive topical corticosteroid treatment, which fits the rule's population and its comparison of one topical anti-inflammatory treatment with another. A human should decide because both arms used the same corticosteroid in different regimens, and the outcomes reported here (food allergy, EASI and POEM at age 3) were measured years after the trial treatment had stopped."
+        }
+      ]
+    }
+  ]
+}

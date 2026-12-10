@@ -108,7 +108,7 @@ def run_screening_tuning(
     window = DateRange(snapshot.searched_from, snapshot.through)
     screened = {
         e.record.id: e
-        for e in _screen(
+        for e in screen_at_a_time(
             loaded.records, eligibility_rule, prompt_set, llm, ran_on, window, at_a_time
         )
     }
@@ -169,7 +169,7 @@ def _check_held_out(
     return True
 
 
-def _screen(
+def screen_at_a_time(
     records: Sequence[Record],
     rule: str,
     prompt_set: screening.PromptSet,

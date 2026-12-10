@@ -1,0 +1,31 @@
+{
+  "livingMetaAnalysis": "systemic-ad",
+  "seed": "Drucker AM et al. Systemic Immunomodulatory Treatments for Atopic Dermatitis: Living Systematic Review and Network Meta-Analysis Update. JAMA Dermatol 2024;160(9):936-944",
+  "promptSet": {
+    "id": "screening-2",
+    "fingerprint": "sha256:89c8af88448c27468dcaa907b0cbb24dd32923d29e2942980999d42d4f6484ff",
+    "locked": true,
+    "label": "screening-2 (triage claude-haiku-5-5, eligibility claude-opus-5-5)",
+    "triageModel": "claude-haiku-5-5",
+    "eligibilityModel": "claude-opus-5-5"
+  },
+  "ranOn": "2026-12-10",
+  "codeVersion": "1704884-dirty",
+  "recordsScreened": 15,
+  "sensitivity": {
+    "triage": {
+      "agreed": 16,
+      "total": 16
+    },
+    "eligibility": {
+      "agreed": 16,
+      "total": 16
+    },
+    "overall": {
+      "agreed": 16,
+      "total": 16
+    }
+  },
+  "notChecked": [],
+  "lost": []
+}
