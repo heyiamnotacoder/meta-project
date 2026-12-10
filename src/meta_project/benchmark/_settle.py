@@ -15,20 +15,13 @@ none; a verdict on one overturns the reviewers. The rest of the Reference Set is
 reviewers decided, in the first reviewer's words.
 """
 
-import json
 from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
 from meta_project.benchmark._back_test_set import BenchmarkError
-from meta_project.benchmark._reconcile import (
-    CHECK_LIST_JSON,
-    CheckList,
-    Reviewer,
-    check_list_json,
-    reconcile,
-)
+from meta_project.benchmark._reconcile import CheckList, Reviewer, redraw_check_list
 from meta_project.benchmark._record_snapshot import RecordSnapshot, read_record_snapshot
 from meta_project.benchmark._reference_set import (
     ReferenceDecision,
@@ -37,7 +30,7 @@ from meta_project.benchmark._reference_set import (
     by_key,
     check_decisions,
     parse_decision,
-    read_decisions,
+    read_json_lines,
 )
 
 MAINTAINER_FILE = "maintainer.jsonl"
@@ -91,47 +84,23 @@ def settle(
 
 
 def _agreed(first: ReferenceDecision, second: ReferenceDecision) -> ReferenceDecision:
-    if first.decision != second.decision:  # settle() has checked every disagreement is settled
-        raise BenchmarkError(f"{first.key}: the reviewers disagree and no verdict settles it")
+    """What both reviewers decided, in the first one's words (every disagreement is a D
+    item, which settle() has checked is settled)."""
+    assert first.decision == second.decision, first.key
     return first
 
 
 def read_maintainer_verdicts(path: Path) -> tuple[MaintainerVerdict, ...]:
-    try:
-        text = path.read_text(encoding="utf-8")
-    except OSError as error:
-        raise BenchmarkError(f"cannot read the Maintainer's verdicts: {error}") from error
-    verdicts: list[MaintainerVerdict] = []
-    for number, line in enumerate(text.splitlines(), start=1):
-        if line.strip():
-            try:
-                data = json.loads(line)
-                verdicts.append(
-                    MaintainerVerdict(str(data["item"]), parse_decision(data), data.get("note"))
-                )
-            except (ValueError, TypeError, KeyError) as error:
-                raise BenchmarkError(f"{path}:{number}: {error}") from error
-    return tuple(verdicts)
+    return read_json_lines(
+        path,
+        lambda line: MaintainerVerdict(str(line["item"]), parse_decision(line), line.get("note")),
+    )
 
 
 def settle_folder(folder: Path, signed_off: SignOff) -> ReferenceSet:
-    """`settle` on a Living Meta-analysis's reference folder: its snapshot, the reviewers and
-    the seed its `check-list.json` names, and `maintainer.jsonl`. The check list is drawn
-    again and must match the one on file, so the verdicts answer the items the Maintainer
-    read."""
-    try:
-        on_file = json.loads((folder / CHECK_LIST_JSON).read_text(encoding="utf-8"))
-        names = [str(n) for n in on_file["reviewers"]]
-        seed = int(on_file["seed"])
-        sampled = sum(1 for item in on_file["items"] if item["kind"] == "sampled_exclude")
-    except (OSError, KeyError, TypeError, ValueError) as error:
-        raise BenchmarkError(f"{folder} holds no readable check list: {error!r}") from error
+    """`settle` on a Living Meta-analysis's reference folder: its snapshot, the check list on
+    file (drawn again, `redraw_check_list`) and `maintainer.jsonl`."""
     snapshot = read_record_snapshot(folder)
-    first, second = (Reviewer(n, read_decisions(folder / "reviewers" / n)) for n in names)
-    check_list = reconcile(snapshot, first, second, seed=seed, excludes_sampled=sampled)
-    if check_list_json(check_list) != on_file:
-        raise BenchmarkError(
-            f"{folder}: the reviewers' decisions no longer give the check list on file"
-        )
+    check_list, first, second = redraw_check_list(folder, snapshot)
     verdicts = read_maintainer_verdicts(folder / MAINTAINER_FILE)
     return settle(snapshot, first, second, check_list, verdicts, signed_off)

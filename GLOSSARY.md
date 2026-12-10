@@ -138,6 +138,10 @@ _Avoid_: search dump, record set, corpus
 The answer key prompt tuning (#89) is scored against: one decision (include or exclude), reason and study for every record of a Record Snapshot. Two reference reviewers screen every record on their own (`docs/reference-review.md`), and the Maintainer settles their differences, checks a sample and signs it off.
 _Avoid_: gold standard, labels, ground truth
 
+**Maintainer verdict**:
+The Maintainer's answer to a check-list item, recorded as a decision line in `maintainer.jsonl` with the item it answers and the Maintainer's words (ADR-0028). It settles a disagreement or overturns what both reviewers decided; a reviewer's own decision is a _reference decision_.
+_Avoid_: adjudication (for the file), override
+
 **Batch**:
 About 200 records of a Reference Set, cut once by a fixed seed after sign-off, with every record of one study in the same Batch and the included studies spread evenly. Prompt Sets are tuned and scored Batch by Batch.
 _Avoid_: fold, split, chunk

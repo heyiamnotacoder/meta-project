@@ -357,12 +357,10 @@ def _reconcile(args: argparse.Namespace) -> None:
 
 def _sign_off(args: argparse.Namespace) -> None:
     reference = settle_folder(args.reference, SignOff(args.by, args.on))
-    studies = reference.reference_studies
-    included = sum(1 for s in studies if s.decision == "include")
+    included_records = sum(d.decision == "include" for d in reference.decisions)
     summary = (
         f"{reference.living_meta_analysis_id}: {len(reference.decisions)} records, "
-        f"{sum(d.decision == 'include' for d in reference.decisions)} included records in "
-        f"{included} studies"
+        f"{included_records} included records in {len(reference.included_studies)} studies"
     )
     if args.check:
         print(f"{summary}; nothing written (--check)")

@@ -30,10 +30,12 @@ from meta_project.benchmark import (
     read_maintainer_verdicts,
     read_reference_set,
     reconcile,
+    redraw_check_list,
     settle,
     split_into_batches,
     worklist_chunks,
     write_batches,
+    write_check_list,
     write_reference_set,
 )
 from meta_project.search import Record
@@ -334,6 +336,38 @@ def test_the_reference_set_is_written_once_and_read_back(tmp_path: Path) -> None
     assert read_reference_set(tmp_path) == reference
     with pytest.raises(BenchmarkError, match="already"):
         write_reference_set(reference, tmp_path)
+
+
+def _write_reviewer(folder: Path, reviewer: Reviewer) -> None:
+    (folder / "reviewers" / reviewer.name).mkdir(parents=True)
+    (folder / "reviewers" / reviewer.name / "chunk-001.jsonl").write_text(
+        "".join(
+            json.dumps(
+                {
+                    "key": d.key,
+                    "decision": d.decision,
+                    "reason": d.reason,
+                    "study": d.study,
+                    "read": d.read,
+                }
+            )
+            + "\n"
+            for d in reviewer.decisions
+        ),
+        encoding="utf-8",
+    )
+
+
+def test_the_check_list_on_file_is_drawn_again_and_must_still_match(tmp_path: Path) -> None:
+    first, second = _reviewers()
+    for reviewer in (first, second):
+        _write_reviewer(tmp_path, reviewer)
+    write_check_list(_check_list(), _snapshot(30), tmp_path)
+    assert redraw_check_list(tmp_path, _snapshot(30)) == (_check_list(), first, second)
+    changed = tmp_path / "reviewers" / "reviewer-2" / "chunk-001.jsonl"
+    changed.write_text(changed.read_text().replace('"jones-2026"', '"NCT6"'), encoding="utf-8")
+    with pytest.raises(BenchmarkError, match="no longer give the check list on file"):
+        redraw_check_list(tmp_path, _snapshot(30))
 
 
 # --- split ----------------------------------------------------------------------------------

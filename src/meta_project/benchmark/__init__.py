@@ -91,6 +91,7 @@ from meta_project.benchmark._reconcile import (
     Reviewer,
     Verdict,
     reconcile,
+    redraw_check_list,
     write_check_list,
 )
 from meta_project.benchmark._record_snapshot import (
@@ -265,6 +266,7 @@ __all__ = [
     "read_record_snapshot",
     "read_reference_set",
     "reconcile",
+    "redraw_check_list",
     "refuse_second_screening_held_out",
     "rule_coverage",
     "run_back_test",

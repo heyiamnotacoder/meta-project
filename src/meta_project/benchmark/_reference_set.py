@@ -104,6 +104,10 @@ class ReferenceSet:
                 )
         return tuple(studies)
 
+    @property
+    def included_studies(self) -> tuple[ReferenceStudy, ...]:
+        return tuple(s for s in self.reference_studies if s.decision == "include")
+
     def only(self, keys: Collection[str]) -> "ReferenceSet":
         """The decisions on these records alone, as a run on some Batches is scored."""
         wanted = set(keys)
@@ -115,19 +119,23 @@ def read_decisions(path: Path) -> tuple[ReferenceDecision, ...]:
     parts = sorted(path.glob("*.jsonl")) if path.is_dir() else [path]
     if not parts:
         raise BenchmarkError(f"{path} holds no decision files (*.jsonl)")
-    decisions: list[ReferenceDecision] = []
-    for part in parts:
-        try:
-            text = part.read_text(encoding="utf-8")
-        except OSError as error:
-            raise BenchmarkError(f"cannot read decisions from {part}: {error}") from error
-        for number, line in enumerate(text.splitlines(), start=1):
-            if line.strip():
-                try:
-                    decisions.append(parse_decision(json.loads(line)))
-                except (ValueError, TypeError, KeyError) as error:
-                    raise BenchmarkError(f"{part}:{number}: {error}") from error
-    return tuple(decisions)
+    return tuple(d for part in parts for d in read_json_lines(part, parse_decision))
+
+
+def read_json_lines[T](path: Path, parse: Callable[[Mapping[str, Any]], T]) -> tuple[T, ...]:
+    """Every non-blank line of a JSON Lines file, parsed; a bad line names its file and line."""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError as error:
+        raise BenchmarkError(f"cannot read {path}: {error}") from error
+    parsed: list[T] = []
+    for number, line in enumerate(text.splitlines(), start=1):
+        if line.strip():
+            try:
+                parsed.append(parse(json.loads(line)))
+            except (ValueError, TypeError, KeyError) as error:
+                raise BenchmarkError(f"{path}:{number}: {error}") from error
+    return tuple(parsed)
 
 
 def parse_decision(line: Mapping[str, Any]) -> ReferenceDecision:
