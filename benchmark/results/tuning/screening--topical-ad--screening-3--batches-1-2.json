@@ -1,0 +1,119 @@
+{
+  "livingMetaAnalysis": "topical-ad",
+  "promptSet": {
+    "id": "screening-3",
+    "fingerprint": "sha256:4f982a6d66079ba81a7821f2b677ca0fa3acc063828c552aafed2861f83765c2",
+    "locked": false,
+    "label": "screening-3 (triage claude-haiku-5-5, eligibility claude-opus-5-5)",
+    "triageModel": "claude-haiku-5-5",
+    "eligibilityModel": "claude-opus-5-5"
+  },
+  "eligibilityRule": "The protocol's eligibility criteria (docs/prospero/topical-ad.md). Population: people of any age, sex, ethnicity or disease severity with a clinical diagnosis of atopic eczema (atopic dermatitis), established by diagnostic criteria (or a modified version) or by a healthcare professional. Trials that include other participants are eligible only if data for the participants with atopic eczema are reported separately. Excluded: clinically infected eczema; other forms of eczema (irritant or allergic contact eczema, hand eczema, discoid, asteatotic, frictional, stasis, photosensitive or seborrhoeic eczema). Intervention: topical anti-inflammatory treatments used for at least one week in a standard licensed regimen (once or twice daily), including topical corticosteroids (alone or combined with an antimicrobial or salicylic acid), topical calcineurin inhibitors (tacrolimus, pimecrolimus), topical PDE-4 inhibitors (e.g. crisaborole, roflumilast, difamilast), topical JAK inhibitors (e.g. ruxolitinib, delgocitinib), topical aryl hydrocarbon receptor activators (e.g. tapinarof) and any other well-characterised novel topical anti-inflammatory treatment. Excluded: emollients alone; topical antibiotics alone; complementary therapies; topical probiotics; bandaging or wet wraps; phototherapy; lasers; systemic treatments, including trials that combine a systemic treatment with the topical treatment; historical treatments no longer used (e.g. coal tar); regimens used for less than one week or outside licensed frequency; trials where both arms use oral antihistamines; trials comparing the same treatment applied in different ways. Comparator: another eligible topical anti-inflammatory treatment; placebo, vehicle or emollient; or no treatment. Excluded: comparisons of the same treatment with a different method of application. Study design: randomised controlled trials, including within-participant (e.g. left-right), multi-arm, crossover and cluster-randomised trials; results from journal publications and results posted on ClinicalTrials.gov are eligible. Excluded: non-randomised or quasi-randomised studies, and preprints.",
+  "batches": [
+    1,
+    2
+  ],
+  "heldOut": false,
+  "ranOn": "2026-12-10",
+  "codeVersion": "8f17608-dirty",
+  "snapshot": {
+    "searchedFrom": "2023-06-29",
+    "through": "2026-12-05",
+    "takenOn": "2026-12-06"
+  },
+  "referenceSignedOff": {
+    "by": "Dhruvik",
+    "date": "2026-12-10"
+  },
+  "recordsScreened": 400,
+  "recordsHeldForHuman": 0,
+  "screening": {
+    "sensitivity": {
+      "triage": {
+        "agreed": 4,
+        "total": 4
+      },
+      "eligibility": {
+        "agreed": 4,
+        "total": 4
+      },
+      "overall": {
+        "agreed": 4,
+        "total": 4
+      }
+    },
+    "specificity": {
+      "triage": {
+        "agreed": 366,
+        "total": 395
+      },
+      "eligibility": {
+        "agreed": 28,
+        "total": 29
+      },
+      "overall": {
+        "agreed": 394,
+        "total": 395
+      }
+    }
+  },
+  "byRecordKind": [
+    {
+      "kind": "journal_article",
+      "recordsScreened": 389,
+      "recordsHeldForHuman": 0,
+      "specificity": {
+        "triage": {
+          "agreed": 364,
+          "total": 384
+        },
+        "eligibility": {
+          "agreed": 19,
+          "total": 20
+        },
+        "overall": {
+          "agreed": 383,
+          "total": 384
+        }
+      }
+    },
+    {
+      "kind": "registry_result",
+      "recordsScreened": 11,
+      "recordsHeldForHuman": 0,
+      "specificity": {
+        "triage": {
+          "agreed": 2,
+          "total": 11
+        },
+        "eligibility": {
+          "agreed": 9,
+          "total": 9
+        },
+        "overall": {
+          "agreed": 11,
+          "total": 11
+        }
+      }
+    }
+  ],
+  "abstractsChanged": [],
+  "abstractsUnavailable": [],
+  "disagreements": [
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: intraocular pressure across 3 RCTs, including the betamethasone vs tacrolimus trial reported on its own",
+      "records": [
+        {
+          "id": "pubmed:42126851",
+          "title": "Intraocular Pressure During Short-Term Topical or Systemic Corticosteroid Treatment: Analysis of 3 Randomized Clinical Trials.",
+          "decision": "included",
+          "reason": "Study 2 is a double-blind RCT in people with atopic dermatitis comparing whole-body betamethasone valerate plus placebo with betamethasone valerate plus tacrolimus. Both arms are eligible topical anti-inflammatory regimens: twice daily for 2 weeks, then twice weekly. This record reports that trial's predefined secondary IOP endpoint separately from the other two studies rather than pooling them, so it counts as a secondary report of an eligible trial."
+        }
+      ]
+    }
+  ]
+}

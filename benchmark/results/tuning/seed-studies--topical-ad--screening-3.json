@@ -1,0 +1,32 @@
+{
+  "livingMetaAnalysis": "topical-ad",
+  "seed": "Lax SJ et al. Topical anti-inflammatory treatments for eczema: network meta-analysis. Cochrane Database Syst Rev 2024; CD015064.pub2",
+  "promptSet": {
+    "id": "screening-3",
+    "fingerprint": "sha256:4f982a6d66079ba81a7821f2b677ca0fa3acc063828c552aafed2861f83765c2",
+    "locked": false,
+    "label": "screening-3 (triage claude-haiku-5-5, eligibility claude-opus-5-5)",
+    "triageModel": "claude-haiku-5-5",
+    "eligibilityModel": "claude-opus-5-5"
+  },
+  "eligibilityRule": "The protocol's eligibility criteria (docs/prospero/topical-ad.md). Population: people of any age, sex, ethnicity or disease severity with a clinical diagnosis of atopic eczema (atopic dermatitis), established by diagnostic criteria (or a modified version) or by a healthcare professional. Trials that include other participants are eligible only if data for the participants with atopic eczema are reported separately. Excluded: clinically infected eczema; other forms of eczema (irritant or allergic contact eczema, hand eczema, discoid, asteatotic, frictional, stasis, photosensitive or seborrhoeic eczema). Intervention: topical anti-inflammatory treatments used for at least one week in a standard licensed regimen (once or twice daily), including topical corticosteroids (alone or combined with an antimicrobial or salicylic acid), topical calcineurin inhibitors (tacrolimus, pimecrolimus), topical PDE-4 inhibitors (e.g. crisaborole, roflumilast, difamilast), topical JAK inhibitors (e.g. ruxolitinib, delgocitinib), topical aryl hydrocarbon receptor activators (e.g. tapinarof) and any other well-characterised novel topical anti-inflammatory treatment. Excluded: emollients alone; topical antibiotics alone; complementary therapies; topical probiotics; bandaging or wet wraps; phototherapy; lasers; systemic treatments, including trials that combine a systemic treatment with the topical treatment; historical treatments no longer used (e.g. coal tar); regimens used for less than one week or outside licensed frequency; trials where both arms use oral antihistamines; trials comparing the same treatment applied in different ways. Comparator: another eligible topical anti-inflammatory treatment; placebo, vehicle or emollient; or no treatment. Excluded: comparisons of the same treatment with a different method of application. Study design: randomised controlled trials, including within-participant (e.g. left-right), multi-arm, crossover and cluster-randomised trials; results from journal publications and results posted on ClinicalTrials.gov are eligible. Excluded: non-randomised or quasi-randomised studies, and preprints.",
+  "ranOn": "2026-12-10",
+  "codeVersion": "8f17608-dirty",
+  "recordsScreened": 11,
+  "sensitivity": {
+    "triage": {
+      "agreed": 11,
+      "total": 11
+    },
+    "eligibility": {
+      "agreed": 11,
+      "total": 11
+    },
+    "overall": {
+      "agreed": 11,
+      "total": 11
+    }
+  },
+  "notChecked": [],
+  "lost": []
+}
