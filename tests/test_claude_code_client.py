@@ -128,6 +128,20 @@ def test_a_refusal_is_a_refusal_and_still_carries_its_usage() -> None:
     assert refused.value.usage == Usage(**USAGE), "the cap still counts it"
 
 
+def test_a_request_the_safety_filter_blocks_is_a_refusal() -> None:
+    """Claude Code reports a request its safety filter blocks as a failed run (`is_error`).
+    It is the model declining this one request, not a broken command: callers handle it
+    as a refusal (screening passes it on or holds it for a human), and the run goes on."""
+    blocked = (
+        "API Error: Haiku 5.5 can't help with this. Start a new session to continue.\n\n"
+        "Learn more: https://www.anthropic.com/legal/aup\n\nDetails: `[bio]`"
+    )
+    claude = FakeClaude(_result(is_error=True, subtype="success", result=blocked))
+
+    with pytest.raises(LlmRefusalError):
+        ClaudeCodeClient(run=claude).complete_json(REQUEST)
+
+
 @pytest.mark.parametrize(
     "printed",
     [
