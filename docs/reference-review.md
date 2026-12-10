@@ -107,4 +107,14 @@ uv run meta-project-benchmark reconcile benchmark/reference/<pilot> \
   benchmark/reference/<pilot>/reviewers/reviewer-1 benchmark/reference/<pilot>/reviewers/reviewer-2 --seed 92
 ```
 
-It writes `check-list.md` (to read) and `check-list.json` (the same items, for #93) beside the snapshot: every record the reviewers decided differently (D), every set of included records they grouped into studies differently (G), every study both include (I), and 100 records both exclude, drawn at random with the seed (E). After sign-off (#93), the Reference Set is split once into Batches by `meta-project-benchmark split benchmark/reference/<pilot> --seed <n>`.
+It writes `check-list.md` (to read) and `check-list.json` (the same items, for #93) beside the snapshot: every record the reviewers decided differently (D), every set of included records they grouped into studies differently (G), every study both include (I), and 100 records both exclude, drawn at random with the seed (E).
+
+The Maintainer answers in plain words; an agent records each answer that sets a record's decision as a verdict in `benchmark/reference/<pilot>/maintainer.jsonl` (ADR-0028): a decision line as above, plus `"item"` (the check-list item, such as `D1`) and `"note"` (the Maintainer's words). Every record of a D or G item needs one; an approved I or E item needs none. Then:
+
+```sh
+uv run meta-project-benchmark sign-off benchmark/reference/<pilot> --by <Maintainer> --on <YYYY-MM-DD> --check  # nothing written
+uv run meta-project-benchmark sign-off benchmark/reference/<pilot> --by <Maintainer> --on <YYYY-MM-DD>
+uv run meta-project-benchmark split benchmark/reference/<pilot> --seed 93
+```
+
+`sign-off` writes the Reference Set (`reference-set.jsonl` and `reference-set.json`) once, and `split` cuts its Batches once.

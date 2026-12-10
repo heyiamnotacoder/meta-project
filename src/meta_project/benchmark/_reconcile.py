@@ -150,14 +150,16 @@ def write_check_list(check_list: CheckList, snapshot: RecordSnapshot, folder: Pa
         raise BenchmarkError(f"{folder} already holds a check list; it is not replaced")
     records = {r.key: r for r in snapshot.records}
     (folder / CHECK_LIST_JSON).write_text(
-        json.dumps(_json(check_list), indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        json.dumps(check_list_json(check_list), indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
     )
     markdown = folder / CHECK_LIST_MARKDOWN
     markdown.write_text(_markdown(check_list, records), encoding="utf-8")
     return markdown
 
 
-def _json(check_list: CheckList) -> dict[str, Any]:
+def check_list_json(check_list: CheckList) -> dict[str, Any]:
+    """The check list as `check-list.json` holds it."""
     return {
         "livingMetaAnalysis": check_list.living_meta_analysis_id,
         "reviewers": list(check_list.reviewers),

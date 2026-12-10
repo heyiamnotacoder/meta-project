@@ -222,6 +222,38 @@ def read_reference_set(folder: Path) -> ReferenceSet:
     return reference
 
 
+def write_reference_set(reference: ReferenceSet, folder: Path) -> Path:
+    """A signed-off Reference Set is the answer key every Tuning Run is scored against, so a
+    Reference Set already there is never replaced."""
+    if reference.signed_off is None:
+        raise BenchmarkError("only a signed-off Reference Set is written")
+    about = folder / REFERENCE_SET_FILE
+    if about.exists() or (folder / REFERENCE_DECISIONS_FILE).exists():
+        raise BenchmarkError(f"{folder} already holds a Reference Set; it is not replaced")
+    (folder / REFERENCE_DECISIONS_FILE).write_text(
+        "".join(
+            json.dumps(decision_line(d), ensure_ascii=False) + "\n" for d in reference.decisions
+        ),
+        encoding="utf-8",
+    )
+    about.write_text(
+        json.dumps(
+            {
+                "livingMetaAnalysis": reference.living_meta_analysis_id,
+                "records": len(reference.decisions),
+                "signedOff": {
+                    "by": reference.signed_off.by,
+                    "date": reference.signed_off.on.isoformat(),
+                },
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    return about
+
+
 STUDY_LABEL_SEPARATOR = "+"
 
 
