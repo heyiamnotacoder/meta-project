@@ -15,13 +15,18 @@ from meta_project.evidence._escalations import (
 )
 from meta_project.evidence._files import (
     list_ids,
+    parse_study,
+    read_added_treatments,
     read_definition,
     read_source_text,
     read_state,
     read_study,
+    read_study_data,
     read_version,
+    write_added_treatments,
     write_seed_reproduction,
     write_study,
+    write_study_data,
     write_update,
 )
 from meta_project.evidence._ledger import LEDGER_FILE, append_to_ledger, read_ledger
@@ -108,6 +113,7 @@ from meta_project.evidence._types import (
     TriageDecision,
     TriageJudgement,
     UpdateNote,
+    study_report,
     treatment_name_key,
     treatments_of,
 )
@@ -197,10 +203,16 @@ __all__ = [
     "TriageJudgement",
     "UpdateNote",
     "append_to_ledger",
+    "parse_study",
+    "read_added_treatments",
     "read_ledger",
     "read_study",
+    "read_study_data",
+    "study_report",
     "treatment_name_key",
     "treatments_of",
+    "write_added_treatments",
+    "write_study_data",
 ]
 
 

@@ -30,6 +30,7 @@ from meta_project.evidence import (
     RoB2Level,
     ScreenedRecord,
     Treatment,
+    study_report,
     treatment_name_key,
     treatments_of,
 )
@@ -178,7 +179,7 @@ def extract(
             pmid=record.pmid,
             doi=record.doi,
             registry_ids=record.registry_ids,
-            report="registry_result" if record.kind == "registry_result" else "journal_publication",
+            report=study_report(record.kind),
             design=kind,
             rob2={o: judgement for o, judgement in rob2.items() if o in outcomes},
             extraction=ExtractionProvenance(

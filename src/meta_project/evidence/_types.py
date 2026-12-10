@@ -514,6 +514,14 @@ class IncludedStudy:
 RecordKind = Literal["journal_article", "preprint", "registry_result"]
 """What a screened record reports (ADR-0007). The same values as `search.RecordKind`."""
 RECORD_KINDS: tuple[RecordKind, ...] = get_args(RecordKind)
+
+
+def study_report(record_kind: RecordKind) -> StudyReport:
+    """What a study extracted from a record of `record_kind` is: a Registry Result, or a
+    journal publication (a preprint never reaches extraction), whatever text was read."""
+    return "registry_result" if record_kind == "registry_result" else "journal_publication"
+
+
 ExclusionRule = Literal["preprint"]
 """Fixed rules that exclude a record before any model sees it."""
 EXCLUSION_RULES: tuple[ExclusionRule, ...] = get_args(ExclusionRule)

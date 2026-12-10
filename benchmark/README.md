@@ -47,6 +47,20 @@ uv run meta-project-benchmark split reference/<lma> --seed <n>                  
 
 Run them from the repository root with `benchmark/` in front of each path. In `reference/<lma>/`: `reviewers/<reviewer>/chunk-NNN.jsonl` (one line per record: `key`, `decision`, `reason`, `study`, `read`), `check-list.md` and `check-list.json` (what the Maintainer checks; never replaced, so the sample stays the one recorded), and after sign-off (#93) `reference-set.jsonl` (same lines), `reference-set.json` (`livingMetaAnalysis`, `records`, `signedOff`) and `batches.json`.
 
+## Reference Extraction (#98)
+
+Two reference extractors, each a separate agent session, extract every trial the Reference Set includes that is new to the network, from the text the daily run reads, by `docs/reference-review.md` (ADR-0030). The commands:
+
+```sh
+uv run meta-project-benchmark reference-extraction-plan reference/<lma> [--seed-trials reference/<lma>/seed-trials.txt]   # once
+uv run meta-project-benchmark reference-extraction-sources reference/<lma>       # source pages into worklists/extraction/ (not committed)
+uv run meta-project-benchmark check-extractions reference/<lma> reference/<lma>/extractors/<extractor> [--partial]
+uv run meta-project-benchmark compare-extractions reference/<lma>                            # extractors/extractor-1 with extractors/extractor-2
+uv run meta-project-benchmark sign-off-extraction reference/<lma> --by <Maintainer> --on <date> [--check]
+```
+
+In `reference/<lma>/`: `extraction.json` (the plan: each study, its trial, record, split and source stamp; the trials left out and why; the sign-off), `extractors/<extractor>/studies/*.yaml` and `treatments.yaml`, `extraction-check-list.md` and `.json` (every difference), `extraction-verdicts.jsonl` (how each was settled, and by whom), and after sign-off `studies/*.yaml` and `treatments.yaml`, which Tuning Runs read.
+
 ## Extraction Tuning Runs (#99)
 
 A Tuning Run scores one extraction Prompt Set on fixed studies (ADR-0025): each study is extracted from its best open source text, as the daily run would, and scored against the reference extraction (#98, `reference/<living-meta-analysis>/extraction.json` and `studies/`) and against the Seeds' own data for the Seed studies of every back-test set. Run it by hand from a Claude Code session:
