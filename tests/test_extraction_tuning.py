@@ -125,6 +125,8 @@ outcomes:
   - {treatment: vehicle, events: 4, total: 50}
 """,
 }
+SIGNED = {"by": "Maintainer", "date": "2026-12-10"}
+"""Only a signed-off reference extraction is scored against (#98)."""
 SPLIT = [
     {"study": "binary-2025", "record": "pubmed:1", "split": "tuning"},
     {"study": "means-2025", "record": "pubmed:2", "split": "tuning"},
@@ -283,7 +285,8 @@ def reference_folder(tmp_path: Path) -> Path:
     folder = tmp_path / "reference" / LMA
     (folder / "studies").mkdir(parents=True)
     (folder / "extraction.json").write_text(
-        json.dumps({"livingMetaAnalysis": LMA, "studies": SPLIT}), encoding="utf-8"
+        json.dumps({"livingMetaAnalysis": LMA, "studies": SPLIT, "signedOff": SIGNED}),
+        encoding="utf-8",
     )
     for study_id, text in REFERENCE_STUDIES.items():
         (folder / "studies" / f"{study_id}.yaml").write_text(text, encoding="utf-8")
@@ -394,7 +397,8 @@ def test_a_reference_extraction_must_name_snapshot_records(
 ) -> None:
     split = [*SPLIT, {"study": "binary-2025", "record": "pubmed:77", "split": "tuning"}]
     (reference_folder / "extraction.json").write_text(
-        json.dumps({"livingMetaAnalysis": LMA, "studies": split[1:]}), encoding="utf-8"
+        json.dumps({"livingMetaAnalysis": LMA, "studies": split[1:], "signedOff": SIGNED}),
+        encoding="utf-8",
     )
 
     with pytest.raises(BenchmarkError, match="pubmed:77 is not in the Record Snapshot"):

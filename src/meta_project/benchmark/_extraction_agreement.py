@@ -112,6 +112,12 @@ def score_extraction(pairs: Sequence[ExtractionPair]) -> ExtractionAgreementScor
     )
 
 
+def compare_outcome(reference: OutcomeData, other: OutcomeData) -> OutcomeVerdict:
+    """Whether `other` gives the same data as `reference` for one Outcome, by the rule
+    `score_extraction` counts agreement with: `agreed`, or how they differ."""
+    return _compare(reference, other).verdict
+
+
 def agrees(reference: float, value: float) -> bool:
     """Whether two numbers for the same thing agree within their rounding: they differ by
     at most half a unit in the last decimal place of the less precise of the two, so each

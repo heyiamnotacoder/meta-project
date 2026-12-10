@@ -32,6 +32,10 @@ _USAGE_LIMIT_SIGNS = ("usage limit", "hit your limit")
 """How Claude Code words the plan's limit in what a failed run prints. A 429 that is
 still failing after Claude Code's own retries counts as the limit too."""
 
+_BLOCKED_SIGNS = ("can't help with this", "anthropic.com/legal/aup")
+"""How Claude Code words a request the safety filter blocked: the model declining this one
+request (a refusal), not a broken command."""
+
 _NOT_INHERITED = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")
 """With either set, `claude` would bill the API instead of the subscription."""
 
@@ -102,6 +106,10 @@ def _reply(request: LlmRequest, done: subprocess.CompletedProcess[str]) -> LlmRe
     said = str(printed.get("result") or "")
     if printed.get("is_error") or done.returncode != 0:
         _stop_at_usage_limit(said, status=printed.get("api_error_status"))
+        if any(sign in said for sign in _BLOCKED_SIGNS):
+            raise LlmRefusalError(
+                f"{request.model} declined to answer about {request.subject}: {said[:200]}", usage
+            )
         raise ClaudeCodeFailed(f"Claude Code failed on {request.subject}: {said[:500]}")
     if printed.get("stop_reason") == "refusal":
         raise LlmRefusalError(f"{request.model} declined to answer about {request.subject}", usage)

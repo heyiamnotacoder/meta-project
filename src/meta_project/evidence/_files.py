@@ -35,7 +35,7 @@ judgement (`rob1`).
 
 import json
 import re
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator, Mapping
 from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
@@ -154,14 +154,20 @@ def _read_definition(folder: Path, living_meta_analysis_id: str) -> LivingMetaAn
     definition = _parse_definition(_read_yaml(folder / DEFINITION_FILE))
     if definition.id != living_meta_analysis_id:
         raise EvidenceError(f"{folder}: id {definition.id!r} does not match its folder")
-    added = _read_added_treatments(folder / ADDED_TREATMENTS_FILE)
-    return definition.with_treatments(added)
+    return definition.with_treatments(read_added_treatments(folder / ADDED_TREATMENTS_FILE))
 
 
-def _read_added_treatments(path: Path) -> tuple[Treatment, ...]:
+def read_added_treatments(path: Path) -> tuple[Treatment, ...]:
+    """Treatments added to a network, in the `added-treatments.yaml` format, read from
+    anywhere: the Reference Extraction keeps the ones its studies use outside the store
+    (#98). None when there is no such file."""
     if not path.is_file():
         return ()
-    data = _read_yaml(path)
+    with _malformed_as_evidence_error(path):
+        return _read_added_treatments(_read_yaml(path))
+
+
+def _read_added_treatments(data: dict[str, Any]) -> tuple[Treatment, ...]:
     return tuple(
         Treatment(
             id=str(t["id"]),
@@ -172,11 +178,21 @@ def _read_added_treatments(path: Path) -> tuple[Treatment, ...]:
     )
 
 
+def write_added_treatments(path: Path, treatments: Iterable[Treatment]) -> None:
+    """Treatments added to a network, written in the `added-treatments.yaml` format
+    anywhere (the settled Reference Extraction's, #98)."""
+    _write_yaml(path, _serialise_treatments(treatments))
+
+
 def _serialise_added_treatments(definition: LivingMetaAnalysisDefinition) -> dict[str, Any]:
+    return _serialise_treatments(definition.treatments)
+
+
+def _serialise_treatments(treatments: Iterable[Treatment]) -> dict[str, Any]:
     return {
         "treatments": [
             {"id": t.id, "name": t.name, "version": t.added.version, "study": t.added.study}
-            for t in definition.treatments
+            for t in treatments
             if t.added is not None
         ]
     }
@@ -838,8 +854,31 @@ def _parse_provenance(data: dict[str, Any]) -> ExtractionProvenance:
 def read_study(path: Path, definition: LivingMetaAnalysisDefinition) -> IncludedStudy:
     """One study file in the evidence store's format, checked against `definition`, read
     from anywhere: the Benchmark keeps reference studies outside the store (#98)."""
+    return parse_study(_read_yaml(path), definition, path)
+
+
+def read_study_data(path: Path) -> dict[str, Any]:
+    """A study file's content as written, not yet checked (`parse_study` checks it)."""
+    try:
+        return _read_yaml(path)
+    except (OSError, yaml.YAMLError) as error:
+        raise EvidenceError(f"{path}: not readable ({error})") from error
+
+
+def write_study_data(path: Path, data: Mapping[str, Any]) -> None:
+    """A study file's content, written as the store writes study files. Check it with
+    `parse_study` first."""
+    _write_yaml(path, dict(data))
+
+
+def parse_study(
+    data: Mapping[str, Any], definition: LivingMetaAnalysisDefinition, path: Path
+) -> IncludedStudy:
+    """A study file's content, already read, checked against `definition` as `read_study`
+    checks it; `path` names it in errors. For a study put together in memory, such as a
+    settled Reference Extraction study (#98), before it is written."""
     with _malformed_as_evidence_error(path):
-        return _parse_study(_read_yaml(path), definition, path)
+        return _parse_study(dict(data), definition, path)
 
 
 def write_study(root: Path, living_meta_analysis_id: str, study: IncludedStudy) -> Path:

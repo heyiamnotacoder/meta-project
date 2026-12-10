@@ -8,11 +8,9 @@
   evidence store, extracted from its journal report, fetched from PubMed by PMID.
 """
 
-import json
 from collections import Counter
-from collections.abc import Mapping, Sequence
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Any
 
 from meta_project.benchmark._back_test_set import (
     BackTestSet,
@@ -21,8 +19,13 @@ from meta_project.benchmark._back_test_set import (
     load_back_test_set,
 )
 from meta_project.benchmark._blind_extraction import JOINT_REPORT
+from meta_project.benchmark._extraction_plan import (
+    REFERENCE_EXTRACTION_FILE,
+    REFERENCE_STUDIES_DIR,
+    TREATMENTS_FILE,
+    read_extraction_plan,
+)
 from meta_project.benchmark._extraction_tuning import (
-    SPLITS,
     ExtractionReference,
     Split,
     TuningStudy,
@@ -39,12 +42,11 @@ from meta_project.evidence import (
     IncludedStudy,
     LivingMetaAnalysisDefinition,
     ScreenedRecord,
+    Treatment,
+    read_added_treatments,
     read_study,
 )
 from meta_project.search import Record, RecordFetcher
-
-REFERENCE_EXTRACTION_FILE = "extraction.json"
-REFERENCE_STUDIES_DIR = "studies"
 
 
 def load_reference_extraction(
@@ -53,44 +55,29 @@ def load_reference_extraction(
     snapshot: RecordSnapshot,
     split: Split,
 ) -> ExtractionReference:
-    """The reference extraction's studies of one split, each with its snapshot record."""
+    """The signed-off reference extraction's studies of one split, each with its snapshot
+    record, read on the Living Meta-analysis's network (`definition`) plus the reference's
+    new Treatments."""
+    plan = read_extraction_plan(folder)
     path = folder / REFERENCE_EXTRACTION_FILE
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        entries = [_entry(e) for e in data["studies"]]
-        living_meta_analysis = str(data["livingMetaAnalysis"])
-    except (OSError, KeyError, TypeError, ValueError) as error:
-        if isinstance(error, BenchmarkError):
-            raise BenchmarkError(f"{path}: {error}") from error
-        raise BenchmarkError(f"{path}: not a readable reference extraction ({error!r})") from error
-    if living_meta_analysis != definition.id:
-        raise BenchmarkError(f"{path} is for {living_meta_analysis}, not {definition.id}")
-    for key in ("study", "record"):
-        counts = Counter(e[key] for e in entries)
-        if duplicates := sorted(v for v, n in counts.items() if n > 1):
-            raise BenchmarkError(f"{path}: a {key} is listed twice: {', '.join(duplicates)}")
+    if plan.living_meta_analysis_id != definition.id:
+        raise BenchmarkError(f"{path} is for {plan.living_meta_analysis_id}, not {definition.id}")
+    if plan.signed_off is None:
+        raise BenchmarkError(f"{path}: the Reference Extraction is not signed off yet")
+    network = _with_reference_treatments(definition, folder)
     records = {r.key: r for r in snapshot.records}
     studies = []
-    for entry in entries:
-        if entry["split"] != split:
+    for entry in plan.studies:
+        if entry.split != split:
             continue
-        frozen = records.get(entry["record"])
+        frozen = records.get(entry.record)
         if frozen is None:
             raise BenchmarkError(
-                f"{path}: {entry['study']}'s record {entry['record']} is not in the Record Snapshot"
+                f"{path}: {entry.study}'s record {entry.record} is not in the Record Snapshot"
             )
-        study = _reference_study(folder / REFERENCE_STUDIES_DIR, entry["study"], definition)
+        study = _reference_study(folder / REFERENCE_STUDIES_DIR, entry.study, network)
         studies.append(TuningStudy(study.label, study, _screened(frozen)))
     return ExtractionReference("reference_extraction", str(folder), tuple(studies))
-
-
-def _entry(data: Mapping[str, Any]) -> dict[str, str]:
-    for key in ("study", "record"):
-        if not (isinstance(data.get(key), str) and data[key]):
-            raise BenchmarkError(f"every study needs a {key} (text), got {data.get(key)!r}")
-    if data.get("split") not in SPLITS:
-        raise BenchmarkError(f"{data['study']}: split must be one of {SPLITS}")
-    return {"study": data["study"], "record": data["record"], "split": data["split"]}
 
 
 def _reference_study(
@@ -159,6 +146,44 @@ def _screened(record: Record | SnapshotRecord) -> ScreenedRecord:
     )
 
 
+def reference_treatments(folder: Path) -> tuple[Treatment, ...]:
+    """The new Treatments a Reference Extraction's settled studies use (none until it is
+    signed off). A Tuning Run extracts on the network with them, as the daily run would
+    once the first report of each new drug had added it (ADR-0030)."""
+    try:
+        return read_added_treatments(folder / TREATMENTS_FILE)
+    except EvidenceError as error:
+        raise BenchmarkError(str(error)) from error
+
+
+def tuning_network(
+    definition: LivingMetaAnalysisDefinition, reference_root: Path
+) -> LivingMetaAnalysisDefinition:
+    """The network an extraction Tuning Run extracts on: the Living Meta-analysis's, plus
+    the new Treatments of its signed-off Reference Extraction in `reference_root/<id>/`."""
+    folder = reference_root / definition.id
+    if not signed_off_reference_extraction(folder):
+        return definition
+    return _with_reference_treatments(definition, folder)
+
+
+def _with_reference_treatments(
+    definition: LivingMetaAnalysisDefinition, folder: Path
+) -> LivingMetaAnalysisDefinition:
+    try:
+        return definition.with_treatments(reference_treatments(folder))
+    except EvidenceError as error:
+        raise BenchmarkError(f"{folder / TREATMENTS_FILE}: {error}") from error
+
+
+def signed_off_reference_extraction(folder: Path) -> bool:
+    """Whether `folder` holds a signed-off Reference Extraction. Until then (while it is
+    planned and extracted) a Tuning Run scores the Seed studies alone."""
+    return (folder / REFERENCE_EXTRACTION_FILE).is_file() and (
+        read_extraction_plan(folder).signed_off is not None
+    )
+
+
 def extraction_references(
     state: EvidenceState,
     split: Split,
@@ -173,11 +198,11 @@ def extraction_references(
     definition = state.definition
     references = []
     folder = reference_root / definition.id
-    if (folder / REFERENCE_EXTRACTION_FILE).is_file():
+    if signed_off_reference_extraction(folder):
         snapshot = read_record_snapshot(folder)
         references.append(load_reference_extraction(folder, definition, snapshot, split))
     elif split == "held-out":
-        raise BenchmarkError(f"{definition.id} has no reference extraction ({folder}) yet")
+        raise BenchmarkError(f"{definition.id} has no signed-off reference extraction ({folder})")
     if split == "tuning":
         sets = (load_back_test_set(path) for path in sorted(back_tests.glob("*.json")))
         references += [
