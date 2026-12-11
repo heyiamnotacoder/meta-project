@@ -101,9 +101,9 @@ def include_eligible(
     if difference.review.held:
         # Nothing is published; the held records are not extracted again until decided.
         evidence_seen = reporting.describe_new_inconsistency(difference.review, definition)
-        unaccepted = [entry for entry, _ in extracted if not _accepted(state, entry)]
-        for entry, _ in extracted:
-            if _accepted(state, entry):
+        unaccepted = [entry for entry, study in extracted if not _accepted(state, entry, study)]
+        for entry, study in extracted:
+            if _accepted(state, entry, study):
                 waiting[entry.record.id] = "the rest of this update is held for new inconsistency"
         held += escalations.from_inconsistency(unaccepted, evidence_seen, state, today)
         store.add_escalations(living_meta_analysis_id, held)
@@ -132,8 +132,13 @@ def include_eligible(
     return (version if changed else None), waiting
 
 
-def _accepted(state: EvidenceState, entry: LedgerEntry) -> bool:
-    return escalations.accepted_despite_inconsistency(state, entry.record.id)
+def _accepted(state: EvidenceState, entry: LedgerEntry, study: IncludedStudy) -> bool:
+    """Whether a new study can go ahead despite new inconsistency: the Maintainer let it
+    in, or no Outcome pools it (a trial of an age group not analysed here, #121), so it
+    can bring none."""
+    return not state.definition.analyses(study) or escalations.accepted_despite_inconsistency(
+        state, entry.record.id
+    )
 
 
 def _without_unaccepted_studies(
@@ -146,7 +151,7 @@ def _without_unaccepted_studies(
     inconsistency: those the Maintainer has not let in despite it. Inconsistency already
     significant here (from Escalation decisions, or accepted studies) is not the new
     studies' doing. None when there is no such new study."""
-    accepted = [study for entry, study in extracted if _accepted(state, entry)]
+    accepted = [study for entry, study in extracted if _accepted(state, entry, study)]
     if len(accepted) == len(extracted):
         return None
     ids = {study.id for study in accepted}

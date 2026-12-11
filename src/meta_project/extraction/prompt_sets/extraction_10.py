@@ -39,6 +39,7 @@ def system(definition: LivingMetaAnalysisDefinition) -> str:
         title=definition.title,
         eligibility_rule=definition.eligibility_rule or "Any drug in the list below.",
         treatments="\n".join(f"- {t.id}: {t.name}" for t in definition.treatments),
+        # extraction-9 is locked, so its private line format is reused as it is.
         outcomes="\n".join(extraction_9._outcome_line(o) for o in definition.outcomes),
         not_in_network=NOT_IN_NETWORK,
         new_treatment=NEW_TREATMENT,

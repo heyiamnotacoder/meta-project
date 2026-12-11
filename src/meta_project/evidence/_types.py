@@ -659,6 +659,9 @@ EscalationTrigger = Literal[
     "outcome_mismatch",
 ]
 ESCALATION_TRIGGERS: tuple[EscalationTrigger, ...] = get_args(EscalationTrigger)
+LeftOutReason = Literal["held-for-maintainer", "excluded-by-maintainer", "other-age-group"]
+"""Why no Outcome pools an Included Study, whatever data it has (`EvidenceState.left_out`)."""
+LEFT_OUT_REASONS: tuple[LeftOutReason, ...] = get_args(LeftOutReason)
 HumanDecision = Literal["include", "exclude", "map"]
 HUMAN_DECISIONS: tuple[HumanDecision, ...] = get_args(HumanDecision)
 
@@ -1042,15 +1045,20 @@ class EvidenceState:
 
     def pooled_studies(self, outcome_id: str) -> tuple[IncludedStudy, ...]:
         """The Included Studies that enter this Outcome's estimates: those reporting it,
-        less any held by an open Escalation or excluded by the Maintainer, and any of an age
-        group the Living Meta-analysis doesn't analyse."""
-        return tuple(
-            s
-            for s in self.studies_reporting(outcome_id)
-            if not self.is_held(s.id)
-            and self.human_decision(s.id) != "exclude"
-            and self.definition.analyses(s)
-        )
+        less any the Living Meta-analysis leaves out (`left_out`)."""
+        return tuple(s for s in self.studies_reporting(outcome_id) if self.left_out(s) is None)
+
+    def left_out(self, study: IncludedStudy) -> LeftOutReason | None:
+        """Why no Outcome pools `study` whatever its data, or None: an open Escalation holds
+        it, the Maintainer excluded it, or it is a trial of an age group the Living
+        Meta-analysis doesn't analyse (#121), in that order."""
+        if self.is_held(study.id):
+            return "held-for-maintainer"
+        if self.human_decision(study.id) == "exclude":
+            return "excluded-by-maintainer"
+        if not self.definition.analyses(study):
+            return "other-age-group"
+        return None
 
     def is_held(self, subject: str) -> bool:
         """True while any Escalation on this record or study is unresolved."""

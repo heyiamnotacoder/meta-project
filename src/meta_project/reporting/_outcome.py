@@ -13,7 +13,7 @@ from itertools import combinations
 from typing import Literal, TypedDict
 
 from meta_project.certainty import ComparisonCertainty
-from meta_project.evidence import EffectMeasure, NoDataReason, Outcome
+from meta_project.evidence import EffectMeasure, LeftOutReason, NoDataReason, Outcome
 from meta_project.reporting._certainty import (
     CertaintyJson,
     StudyRob,
@@ -31,13 +31,11 @@ from meta_project.stats import (
     NotPooledReason,
 )
 
-EscalationReason = Literal["held-for-maintainer", "excluded-by-maintainer"]
-AgeGroupReason = Literal["other-age-group"]
-UnpooledReason = NotPooledReason | NoDataReason | EscalationReason | AgeGroupReason
+UnpooledReason = NotPooledReason | NoDataReason | LeftOutReason
 """Why an Included Study adds nothing to an Outcome's estimates: a reason from `stats`
-(it has data the engine can't pool), from the evidence (it has no usable data), an
-Escalation (held for the Maintainer, or excluded by them), or its age group (a trial of
-an age group the Living Meta-analysis doesn't analyse, #121)."""
+(it has data the engine can't pool), from the evidence (it has no usable data), or why
+the evidence leaves it out of every Outcome (held for the Maintainer or excluded by them,
+or a trial of an age group the Living Meta-analysis doesn't analyse, #121)."""
 
 UNPOOLED_LABELS: dict[UnpooledReason, str] = {
     "not-connected": "Not connected to the network",

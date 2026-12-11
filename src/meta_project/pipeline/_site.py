@@ -20,6 +20,7 @@ from meta_project.evidence import (
     EvidenceStore,
     FrequentistAnalysis,
     IncludedStudy,
+    LeftOutReason,
     Outcome,
     OutcomeData,
 )
@@ -137,27 +138,26 @@ def _analyse_outcome(
             *(
                 UnpooledStudy(study.id, without.reason, without.detail)
                 for study, without in state.reported_without_data(outcome.id)
+                if state.left_out(study) is None
             ),
             *(
-                _left_out(state, study)
-                for study in state.studies_reporting(outcome.id)
-                if study not in pooled
+                _left_out(state, study, reason)
+                for study in state.studies
+                if (outcome.id in study.outcomes or outcome.id in study.reported_without_data)
+                and (reason := state.left_out(study)) is not None
             ),
         ),
     )
 
 
-def _left_out(state: EvidenceState, study: IncludedStudy) -> UnpooledStudy:
-    """Why a study that reports an Outcome is not in its network: an Escalation holds it,
-    the Maintainer excluded it, or it is a trial of an age group not analysed here."""
-    if state.is_held(study.id):
-        return UnpooledStudy(study.id, "held-for-maintainer")
-    if state.human_decision(study.id) == "exclude":
-        return UnpooledStudy(study.id, "excluded-by-maintainer")
+def _left_out(state: EvidenceState, study: IncludedStudy, reason: LeftOutReason) -> UnpooledStudy:
+    """A study the evidence leaves out of every Outcome, with its ages when that is why."""
+    if reason != "other-age-group":
+        return UnpooledStudy(study.id, reason)
     ages = "" if study.ages is None else f" ({study.ages})"
     return UnpooledStudy(
         study.id,
-        "other-age-group",
+        reason,
         f"A trial in {study.age_group}{ages}; this network analyses "
         f"{state.definition.analysed_age_group}.",
     )

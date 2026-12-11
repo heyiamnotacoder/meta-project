@@ -138,6 +138,7 @@ def difference(
     old_ids = {study.id for study in before.studies}
     added = tuple(study for study in after.studies if study.id not in old_ids)
     outcome_order = [o.id for o in after.definition.outcomes]
+    after_ids = {study.id for study in after.studies}
     labels = {study.id: study.label for study in after.studies}
     pooling: list[PoolingChange] = []
     estimates: list[EstimateChange] = []
@@ -147,10 +148,9 @@ def difference(
         changes = _pooling_changes(old, new, labels)
         newly_pooled = {c.study_id for c in changes if c.not_pooled is None}
         left = _pooled(old) - _pooled(new)
-        moved = tuple(
-            s
-            for s in (*added, *(s for s in after.studies if s.id in newly_pooled | left))
-            if after.definition.analyses(s)
+        moved = (
+            *(s for s in added if _moves(s, after, replaced_any=bool(left - after_ids))),
+            *(s for s in after.studies if s.id in newly_pooled | left),
         )
         pooling += changes
         if any(outcome_id in study.outcomes for study in moved):
@@ -207,11 +207,19 @@ def _pooling_changes(
     ]
 
 
+def _moves(study: IncludedStudy, after: AnalysedLivingMetaAnalysis, replaced_any: bool) -> bool:
+    """Whether a new study can move an Outcome's estimates: one the network pools, or any
+    new study when a pooled one left the store, as a Registry Result does when a journal
+    publication replaces it (ADR-0007). A trial of an age group the network doesn't
+    analyse otherwise moves nothing (#121)."""
+    return after.definition.analyses(study) or replaced_any
+
+
 def _added(study: IncludedStudy, after: AnalysedLivingMetaAnalysis) -> AddedStudy:
-    """The Outcomes it entered are those whose network it is in, in the definition's order:
-    a trial of an age group the network doesn't analyse enters none."""
+    """The Outcomes it entered, in the definition's order: a trial of an age group the
+    network doesn't analyse enters none."""
     analysed = after.definition.analyses(study)
-    outcome_order = [o.id for o in after.definition.outcomes if analysed]
+    outcome_order = [o.id for o in after.definition.outcomes] if analysed else []
     provenance = study.extraction
     return AddedStudy(
         id=study.id,
@@ -251,11 +259,11 @@ def _escalated(
     was_held_or_excluded = {
         u.study_id for o in before.outcomes for u in o.unpooled if u.reason in _BY_MAINTAINER
     }
+    # Returned by the Maintainer: pooled again, or left out now for another reason only.
     by_maintainer = {
         c.study_id
         for c in pooling
-        if c.not_pooled in _BY_MAINTAINER
-        or (c.not_pooled is None and c.study_id in was_held_or_excluded)
+        if c.not_pooled in _BY_MAINTAINER or c.study_id in was_held_or_excluded
     }
     resolved_before = {e.id for e in before.escalations if not e.is_open}
     added_ids = {s.id for s in added}

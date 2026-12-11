@@ -72,11 +72,13 @@ def _write(root: Path, definition: str, studies: dict[str, dict[str, Any]]) -> P
         lines = [f"id: {study_id}", f"label: Trial {study_id}"]
         lines += [f"{key}: {study[key]}" for key in ("age_group", "ages") if key in study]
         lines.append("outcomes:")
-        for outcome in ("response", "sae"):
+        for outcome in study.get("outcomes", ("response", "sae")):
             lines.append(f"  {outcome}:")
             lines += [
                 f"    - {{treatment: {t}, events: {e}, total: {n}}}" for t, e, n in study["arms"]
             ]
+        if "not_extractable" in study:
+            lines += ["not_extractable:", f"  sae: {study['not_extractable']}"]
         (folder / "studies" / f"{study_id}.yaml").write_text("\n".join(lines) + "\n")
     return root
 
@@ -121,6 +123,18 @@ def test_a_trial_in_children_is_listed_but_not_pooled_in_an_adult_network(
         # The mixed trial of mostly adults and the Seed trials are pooled as before.
         assert outcome["studyCount"] == 3
         assert _estimates(outcome) == _estimates(without[outcome_id])
+
+
+def test_a_trial_in_children_without_usable_data_is_listed_for_its_age_group(
+    tmp_path: Path,
+) -> None:
+    studies = _studies(True)
+    studies["peds"] |= {"outcomes": ("response",), "not_extractable": "Only a p-value."}
+    outcomes = _outcomes(_write(tmp_path / "evidence", DEFINITION + ADULTS, studies))
+
+    assert [(e["study"]["id"], e["reason"]) for e in outcomes["sae"]["notPooled"]] == [
+        ("peds", "other-age-group")
+    ]
 
 
 def test_every_trial_is_pooled_when_the_definition_names_no_age_group(tmp_path: Path) -> None:
