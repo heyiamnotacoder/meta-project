@@ -43,10 +43,10 @@ The full systemic back-test with the live set (#95's set, real models) is runnin
 |---|---|---|---|---|---|
 | Systemic | 1, 3 | 9/9 (9/9) | 371/372 | 0/400 | 8/9 (9/9), 368/372, 0/400 |
 | Topical | 1, 2 | 4/4 (4/4) | 394/395 | 0/400 | 4/4 (4/4), 394/395, 0/400 |
-| Systemic | all 15 tuning Batches | 66/67 = 98.5% (67/67 = 100%) | 2,822/2,836 = 99.5% | 13/2,996 = 0.4% | with candidate 2 |
-| Topical | all 17 tuning Batches | 33/33 = 100% (33/33 = 100%) | 3,326/3,336 = 99.7% | 11/3,396 = 0.3% | with candidate 2 |
+| Systemic | all 15 tuning Batches | 66/67 = 98.5% (67/67 = 100%) | 2,822/2,836 = 99.5% | 13/2,996 = 0.4% | 65/67 (67/67), 2,789/2,836, 28/2,996 |
+| Topical | all 17 tuning Batches | 33/33 = 100% (33/33 = 100%) | 3,326/3,336 = 99.7% | 11/3,396 = 0.3% | 33/33 (33/33), 3,324/3,336, 14/3,396 |
 
-screening-2's scores on all tuning Batches are added with candidate 2, which runs both sets on them.
+screening-2's scores on all tuning Batches were run with candidate 2 (below).
 
 Seed-study check: systemic 16/16, topical 11/11, the same as screening-2; no study lost.
 
@@ -61,6 +61,31 @@ What it still gets wrong on the tuning Batches:
 
 **Review findings carried to candidate 2.** Reviewing this prompt found two readings wider than the Maintainer's: "one body site's eczema" would exclude a trial of facial atopic dermatitis, where the Maintainer excluded hand and foot eczema only; and the population line could override the topical protocol's "unless reported separately". screening-4 narrows both, and targets the lost comparator study and the pooled analyses with per-trial results.
 
+## Candidate 2: screening-4 (chosen)
+
+**What it changes.** screening-3's eligibility text with four lines changed; triage, models and effort levels are still screening-2's. The hand-eczema reading says the hands (or hands and feet) only, as the Maintainer read it, not any one body site; the population line becomes a severity line, so it can't override a rule's "unless reported separately"; where the comparator may be any comparator, a trial is not excluded for what its eligible treatment is compared with (a procedure, another drug, no treatment); and a pooled analysis stays pooled when it gives results trial by trial or adds a separately reported trial to trials first published together. No trial or drug is named.
+
+**Targets.** The two readings review found too wide (no tuning record turned on them), the lost study whose comparator was a procedure, and the included pooled analyses.
+
+All three sets on every tuning Batch (systemic 15 Batches, 67 included studies, 2,996 records; topical 17 Batches, 33 studies, 3,396 records):
+
+| Pilot | Set | Sensitivity (triage) | Specificity | Uncertain | Seed-study check |
+|---|---|---|---|---|---|
+| Systemic | screening-2 (live) | 65/67 = 97.0% (100%) | 2,789/2,836 = 98.3% | 28/2,996 = 0.9% | 16/16 |
+| Systemic | screening-3 | 66/67 = 98.5% (100%) | 2,822/2,836 = 99.5% | 13/2,996 = 0.4% | 16/16 |
+| Systemic | **screening-4** | **67/67 = 100% (100%)** | **2,826/2,836 = 99.6%** | **15/2,996 = 0.5%** | **16/16** |
+| Topical | screening-2 (live) | 33/33 = 100% (100%) | 3,324/3,336 = 99.6% | 14/3,396 = 0.4% | 11/11 |
+| Topical | screening-3 | 33/33 = 100% (100%) | 3,326/3,336 = 99.7% | 11/3,396 = 0.3% | 11/11 |
+| Topical | **screening-4** | **33/33 = 100% (100%)** | **3,329/3,336 = 99.8%** | **10/3,396 = 0.3%** | **11/11** |
+
+On all tuning Batches the live set also meets the thresholds, narrowly on systemic sensitivity: it loses two studies (the measurement analyses of one trial, and the trial compared with a procedure) and includes 26 systemic records the reference excludes, all of them pooled analyses. screening-3 removed most of those; screening-4 removes the rest.
+
+**Against the thresholds, on every tuning Batch together:** sensitivity at least 95% overall (100%, 100%) and 98% at triage (100%, 100%), uncertain at most 5% (0.5%, 0.3%), specificity at least 90% (99.6%, 99.8%). It keeps every Seed study the live set keeps. screening-4 is the set #97 locks and scores on the Held-out Batches, and tuning stops here (#96: "Stop when a candidate meets the thresholds").
+
+What it still gets wrong: nothing is lost or wrongly included. Its disagreements are all records held for a human that the reference excludes (10 systemic, 7 topical): records with no abstract (untitled items, letters, a commentary, a reanalysis notice), trial records that don't give the treatment length, part or drug class (three of them under the Maintainer's strict 8-week reading, held as uncertain for the reason given under candidate 1), a long-term extension that re-randomised some participants, a laboratory letter, a probiotic-type gel, and a measurement analysis whose abstract doesn't name the trial's treatment. Each is a record a human settles in seconds from the full text.
+
+**Overfitting.** screening-4's comparator and pooled-analysis lines answer disagreements seen on the tuning Batches, so its tuning scores flatter it more than screening-3's. They are worded as general readings of the protocol, and #97's Held-out Batches (never run here) measure whether they generalise.
+
 ## Cost
 
-Tuning Runs and Seed-study checks on the Claude subscription, 2026-12-10, logged in `llm-spend/benchmark/2026-12.jsonl` at API-equivalent prices: about $22 for tuning (7,207 calls), and about $4 for the first baseline runs and the systemic back-test so far. Replies were shared between Prompt Sets through one reply file per pilot, so screening-3 reused screening-2's triage answers wherever the request was the same.
+Tuning Runs and Seed-study checks on the Claude subscription, 2026-12-10 and 11, logged in `llm-spend/benchmark/2026-12.jsonl` at API-equivalent prices: about $22 for screening-3 and the baselines' Batches (7,207 calls), about $29 more for screening-4 and screening-2 on all tuning Batches (1,258 calls, nearly all eligibility calls, since triage replies were reused), and about $4 for the first baseline runs and the systemic back-test so far (logged in the main checkout, added with the back-test's report). Replies were shared between Prompt Sets through one reply file per pilot, so each candidate reused earlier triage answers wherever the request was the same.

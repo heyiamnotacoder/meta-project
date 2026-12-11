@@ -1,0 +1,860 @@
+{
+  "livingMetaAnalysis": "systemic-ad",
+  "promptSet": {
+    "id": "screening-2",
+    "fingerprint": "sha256:89c8af88448c27468dcaa907b0cbb24dd32923d29e2942980999d42d4f6484ff",
+    "locked": true,
+    "label": "screening-2 (triage claude-haiku-5-5, eligibility claude-opus-5-5)",
+    "triageModel": "claude-haiku-5-5",
+    "eligibilityModel": "claude-opus-5-5"
+  },
+  "eligibilityRule": "The protocol's eligibility criteria (docs/prospero/systemic-ad.md). Population: participants of any age with moderate-to-severe atopic dermatitis, as defined by each trial. Excluded: trials limited to other forms of eczema or dermatitis (e.g. contact, seborrhoeic or hand eczema), and trials in mild atopic dermatitis only. Intervention: systemic (oral, subcutaneous, intramuscular or intravenous) immunomodulatory medications given for at least 8 weeks, including biologics (e.g. dupilumab, tralokinumab, lebrikizumab, nemolizumab, amlitelimab, rocatinlimab), oral JAK inhibitors (e.g. upadacitinib, abrocitinib, baricitinib) and conventional immunosuppressants (e.g. ciclosporin, methotrexate, azathioprine, mycophenolate), alone or with topical anti-inflammatory treatment; drugs of new classes are included when they meet this definition. Excluded: treatments given for less than 8 weeks; treatments that are not systemic immunomodulators (e.g. phototherapy, antihistamines, dietary supplements, probiotics); topical treatments alone. Comparator: any comparator: placebo, another eligible systemic immunomodulatory treatment, or a different dose of the same drug. Study design: randomised controlled trials, including multi-arm, crossover and cluster-randomised trials; results from journal publications and results posted on ClinicalTrials.gov are eligible. Excluded: non-randomised or quasi-randomised studies, and preprints.",
+  "batches": [
+    1,
+    3,
+    4,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "heldOut": false,
+  "ranOn": "2026-12-11",
+  "codeVersion": "a81d3b8-dirty",
+  "snapshot": {
+    "searchedFrom": "2023-11-03",
+    "through": "2026-12-05",
+    "takenOn": "2026-12-06"
+  },
+  "referenceSignedOff": {
+    "by": "Dhruvik",
+    "date": "2026-12-10"
+  },
+  "recordsScreened": 2996,
+  "recordsHeldForHuman": 28,
+  "screening": {
+    "sensitivity": {
+      "triage": {
+        "agreed": 67,
+        "total": 67
+      },
+      "eligibility": {
+        "agreed": 65,
+        "total": 67
+      },
+      "overall": {
+        "agreed": 65,
+        "total": 67
+      }
+    },
+    "specificity": {
+      "triage": {
+        "agreed": 2642,
+        "total": 2836
+      },
+      "eligibility": {
+        "agreed": 147,
+        "total": 194
+      },
+      "overall": {
+        "agreed": 2789,
+        "total": 2836
+      }
+    }
+  },
+  "byRecordKind": [
+    {
+      "kind": "journal_article",
+      "recordsScreened": 2913,
+      "recordsHeldForHuman": 18,
+      "specificity": {
+        "triage": {
+          "agreed": 2615,
+          "total": 2796
+        },
+        "eligibility": {
+          "agreed": 142,
+          "total": 181
+        },
+        "overall": {
+          "agreed": 2757,
+          "total": 2796
+        }
+      }
+    },
+    {
+      "kind": "registry_result",
+      "recordsScreened": 83,
+      "recordsHeldForHuman": 10,
+      "specificity": {
+        "triage": {
+          "agreed": 27,
+          "total": 40
+        },
+        "eligibility": {
+          "agreed": 5,
+          "total": 13
+        },
+        "overall": {
+          "agreed": 32,
+          "total": 40
+        }
+      }
+    }
+  ],
+  "abstractsChanged": [
+    "pubmed:42918299"
+  ],
+  "abstractsUnavailable": [],
+  "disagreements": [
+    {
+      "kind": "missed_included_study",
+      "study": "NCT03443024",
+      "stage": "eligibility",
+      "referenceDecision": "include",
+      "referenceReason": null,
+      "records": [
+        {
+          "id": "pubmed:38363461",
+          "title": "Assessing Itch Severity: Content Validity and Psychometric Properties of a Patient-Reported Pruritus Numeric Rating Scale in Atopic Dermatitis.",
+          "decision": "excluded_at_eligibility",
+          "reason": "This is a study validating the Pruritus NRS itch scale, using pooled data from the lebrikizumab phase 2b RCT (NCT03443024). It does not report randomised treatment comparisons, so it fails the study-design requirement for a trial report."
+        },
+        {
+          "id": "pubmed:39039395",
+          "title": "Sleep-loss related to itch in atopic dermatitis: assessing content validity and psychometric properties of a patient-reported sleep-loss rating scale.",
+          "decision": "excluded_at_eligibility",
+          "reason": "This is a psychometric validation study of a sleep-loss scale using pooled data from a phase 2b RCT (NCT03443024), with no outcomes compared between randomised arms. It doesn't meet the rule's study-design requirement for a trial report, so the trial itself should be judged from its primary publication."
+        }
+      ]
+    },
+    {
+      "kind": "missed_included_study",
+      "study": "ChiCTR2300068163",
+      "stage": "eligibility",
+      "referenceDecision": "include",
+      "referenceReason": null,
+      "records": [
+        {
+          "id": "pubmed:42010987",
+          "title": "Efficacy, Safety and Immunomodulatory Effect of Intramuscular Injections of Autologous Whole Blood Into Acupoints in Patients With Atopic Dermatitis: A Randomized Controlled Trial.",
+          "decision": "excluded_at_eligibility",
+          "reason": "The dupilumab arm is eligible, but it is compared with injections of the patient's own whole blood into acupoints. That is not a systemic immunomodulatory medication, so it is not an eligible comparator (placebo, another eligible systemic drug or a different dose of the same drug)."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: itch analysis across CHRONOS, PRIME/PRIME2 and CUPID",
+      "records": [
+        {
+          "id": "pubmed:41272364",
+          "title": "Dupilumab Reduces Pruritus in Clinically Distinct Dermatologic Diseases: Data from Clinical Trials on Atopic Dermatitis, Prurigo Nodularis, and Chronic Spontaneous Urticaria.",
+          "decision": "included",
+          "reason": "Includes randomised placebo-controlled data from LIBERTY-AD CHRONOS (NCT02260986), a trial of dupilumab, a systemic biologic given for well over 8 weeks, in moderate-to-severe AD, so it meets the population, intervention and design criteria. Only the AD component is eligible (the PN/CSU trials fail the population criterion); link it to CHRONOS as a secondary report."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials (JADE COMPARE and JADE EXTEND, each reported on its own)",
+      "records": [
+        {
+          "id": "pubmed:42844558",
+          "title": "Does Baseline Severity of Atopic Dermatitis Impact the Long-Term Efficacy of Abrocitinib? Post-hoc Analysis of Two Randomized Trials.",
+          "decision": "included",
+          "reason": "This post-hoc report gives randomised week-16 results of oral abrocitinib versus placebo from JADE COMPARE. That trial meets the rule's population (moderate-to-severe atopic dermatitis), intervention (a systemic JAK inhibitor given for at least 8 weeks), comparator and RCT design, so the record is a secondary report of an eligible trial."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: post hoc analysis of Measure Up 1/2 and Heads Up (reported on their own)",
+      "records": [
+        {
+          "id": "pubmed:40457140",
+          "title": "Rapid Itch Improvement and Skin Clearance with Upadacitinib Versus Placebo (Measure Up 1 and Measure Up 2) and Versus Dupilumab (Heads Up): Results from Three Phase 3 Clinical Trials in Patients with Moderate-to-Severe Atopic Dermatitis.",
+          "decision": "included",
+          "reason": "Reports three phase 3 RCTs in moderate-to-severe AD of oral upadacitinib (an eligible JAK inhibitor, given for 16–24 weeks, so at least 8 weeks) against placebo, dupilumab and a different dose. All of these are eligible comparators. It is a secondary analysis of already-registered trials, so it should be linked to their main reports."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: ADvocate 1/2 week-16 responders followed into the separately reported ADjoin extension",
+      "records": [
+        {
+          "id": "pubmed:41206702",
+          "title": "Lebrikizumab provides stable skin response with no or minimal fluctuations for up to 2 years in patients with atopic dermatitis.",
+          "decision": "included",
+          "reason": "This is a secondary report of the phase III RCTs ADvocate1 and ADvocate2, with their extension ADjoin, in moderate-to-severe atopic dermatitis. It gives efficacy outcomes up to 104 weeks for subcutaneous lebrikizumab, an eligible systemic biologic given for at least 8 weeks, comparing two doses (every 2 weeks vs every 4 weeks) that were assigned at random. The rule allows a different dose of the same drug as the comparator, so the record fits as an RCT report. It is a responder subset analysed in a long-term extension, so a reviewer may want to confirm how it should be used."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: post hoc skin pain analysis across five abrocitinib RCTs; systemic abrocitinib",
+      "records": [
+        {
+          "id": "pubmed:38081155",
+          "title": "Abrocitinib Provides Rapid and Sustained Improvement in Skin Pain and Is Associated with Improved Quality of Life Outcomes in Adult and Adolescent Patients with Moderate-to-Severe Atopic Dermatitis.",
+          "decision": "included",
+          "reason": "This post hoc analysis reports placebo-controlled results from eligible RCTs (phase 2b, JADE MONO-1/2, JADE COMPARE, JADE TEEN). Patients with moderate-to-severe AD took oral abrocitinib for 12–16 weeks (at least 8 weeks), so it meets the population, intervention, comparator and RCT design criteria and should be linked as a companion report to the parent trials."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT06144424",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "intervention: oral EP262 given for 6 weeks only (less than 8 weeks)",
+      "records": [
+        {
+          "id": "clinicaltrials.gov:NCT06144424",
+          "title": "Phase 2a, Randomized, Double-Blind, Placebo-Controlled Study to Evaluate the Safety, Tolerability, and Pharmacodynamics of EP262 in Subjects With Atopic Dermatitis (EASE)",
+          "decision": "uncertain",
+          "reason": "Randomised placebo-controlled trial of oral EP262, a new drug class (MRGPRX2/mast-cell antagonist), in atopic dermatitis. The record doesn't give severity (moderate-to-severe required) or treatment duration (at least 8 weeks required, possibly ~6 weeks, unconfirmed). Whether the drug counts as a systemic immunomodulator under the new-class clause also needs a human to decide."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT06119529",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "population: only healthy volunteers dosed (part A); the AD multiple-dose part was never started (study terminated)",
+      "records": [
+        {
+          "id": "clinicaltrials.gov:NCT06119529",
+          "title": "A Phase 1, Multicenter, Randomized, Placebo-Controlled, Double-Blind, Single-Ascending Dose Study of LY3872386 in Healthy Participants, a Multiple-Ascending Dose Study of LY3872386 in Patients With Atopic Dermatitis, and an Open-Label Multiple-Dose Evaluation of the Safety and Tolerability of Prednisone in Healthy Participants.",
+          "decision": "uncertain",
+          "reason": "Part B is a randomised, placebo-controlled multiple-dose study of LY3872386 in atopic dermatitis patients, but the record does not state disease severity (moderate-to-severe required), how long patients were dosed (at least 8 weeks required), or whether LY3872386 is a systemic immunomodulator. A human should check the posted results against the population and intervention criteria."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT04599946",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not a trial report: letter on the GIraFFE goat milk formula prevention trial (title; no abstract)",
+      "records": [
+        {
+          "id": "pubmed:42946602",
+          "title": "Standardised and unstandardised atopic dermatitis outcomes in the GIraFFE trial.",
+          "decision": "uncertain",
+          "reason": "With no abstract, I can't check the rule's population (moderate-to-severe AD), intervention (systemic immunomodulator for at least 8 weeks) or randomised design. The title only says it reports AD outcomes from the GIraFFE trial, so a human should look up the trial."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: post hoc racial subgroups across ECZTRA 1/2, ECZTRA 3 and ECZTEND, reported on their own",
+      "records": [
+        {
+          "id": "pubmed:41118053",
+          "title": "Efficacy and Safety of Tralokinumab Across Racial Subgroups in Adults with Moderate-to-Severe Atopic Dermatitis: Post Hoc Analysis of Phase III Trials.",
+          "decision": "included",
+          "reason": "This is a post hoc subgroup analysis of the randomised, placebo-controlled ECZTRA 1, 2 and 3 trials. They gave subcutaneous tralokinumab for at least 16 weeks to adults with moderate-to-severe atopic dermatitis, so the population, intervention, comparator and RCT design all meet the rule. The record should be linked as a secondary report of those trials. The ECZTEND data are from an open-label extension and should not be used as randomised evidence."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: post hoc subgroup analysis of ECZTRA 1/2, 3 and 6 (reported on their own)",
+      "records": [
+        {
+          "id": "pubmed:40555305",
+          "title": "Effect of tralokinumab on moderate-to-severe atopic dermatitis in patients with atopic comorbidities.",
+          "decision": "included",
+          "reason": "Post hoc subgroup analysis of four placebo-controlled RCTs (ECZTRA 1, 2, 3 and 6) of subcutaneous tralokinumab, a systemic biologic, in adults and adolescents with moderate-to-severe AD, with outcomes at week 16 (at least 8 weeks). Population, intervention, comparator and design all meet the rule, so this is a companion report of eligible trials."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT05984784",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not randomised: posted results cover only an open-label IMG-007 cohort (3 IV doses over 4 weeks), no randomised comparison",
+      "records": [
+        {
+          "id": "clinicaltrials.gov:NCT05984784",
+          "title": "A Phase1b/2a Study to Evaluate the Safety, Pharmacokinetics, and Efficacy of IMG-007 in Adult Participants With Moderate-to-Severe Atopic Dermatitis",
+          "decision": "uncertain",
+          "reason": "This is a randomised, placebo-controlled trial in adults with moderate-to-severe AD. IMG-007, an anti-OX40 monoclonal antibody, plausibly counts as a new-class systemic immunomodulator. The record does not give the dosing schedule, and a short IV course (possibly about 4 weeks of dosing) may not meet the rule's minimum of 8 weeks of treatment, so a human needs to check the duration."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled safety analysis of several trials (FRONTIER 1-4; FRONTIER-2 reported on its own)",
+      "records": [
+        {
+          "id": "pubmed:42540646",
+          "title": "Safety Profile of Tozorakimab (an Anti-IL-33 Monoclonal Antibody): Data from the FRONTIER Phase 2 Program.",
+          "decision": "uncertain",
+          "reason": "This pooled safety analysis includes FRONTIER-2, an RCT of subcutaneous tozorakimab (4-7 doses every 4 weeks, so at least 8 weeks) versus placebo in moderate-to-severe atopic dermatitis, which fits the intervention and design criteria. However, it pools three trials in other diseases that fall outside the eligible population, so a human must check whether FRONTIER-2 results are reported separately."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT04975438",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "intervention: treatment given for less than 8 weeks (one intravenous dose of aletekitug)",
+      "records": [
+        {
+          "id": "clinicaltrials.gov:NCT04975438",
+          "title": "A Phase Ib, Randomized, Double-Blind, Parallel Group, Placebo-Controlled Study of the Clinical Effect, Safety and Tolerability of a Single Intravenous Infusion of GSK1070806 in Moderate to Severe Atopic Dermatitis Patients",
+          "decision": "uncertain",
+          "reason": "Randomised, placebo-controlled trial of a systemic biologic (GSK1070806) in moderate-to-severe AD, so it meets the population, comparator and design rules. The intervention is a single IV infusion, so a human must decide whether it meets the rule that treatment be given for at least 8 weeks."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT04975438",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "intervention: treatment given for less than 8 weeks (one intravenous dose of aletekitug)",
+      "records": [
+        {
+          "id": "pubmed:41410194",
+          "title": "Clinical and Molecular Effect of the Anti-IL-18 Antibody Aletekitug in Adults With Atopic Dermatitis.",
+          "decision": "uncertain",
+          "reason": "This is an RCT of a new-class systemic biologic (anti-IL-18) against placebo in moderate-to-severe AD, but the drug was given as a single IV infusion. It is unclear whether one dose with outcomes at Week 12 and follow-up to Week 24 meets the rule that treatment must last at least 8 weeks."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT05564221",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "intervention: treatment given for less than 8 weeks not shown (lesigercept every 2 weeks, number of doses not reported)",
+      "records": [
+        {
+          "id": "pubmed:42594832",
+          "title": "A multiple ascending dose, phase1b study to evaluate safety, tolerability, pharmacokinetics, and pharmacodynamics of lesigercept, a long-acting IgETrap-Fc fusion protein, in participants with atopy or allergic diseases.",
+          "decision": "uncertain",
+          "reason": "Cohort 5 randomised adults with moderate-to-severe atopic dermatitis to lesigercept (an anti-IgE biologic, a new class) or placebo, so that subgroup may meet the population, intervention and comparator criteria. A human needs to decide two things the abstract leaves open: whether dosing every 2 weeks lasted at least 8 weeks (the abstract gives only 141 days of follow-up), and whether an IgE-trap biologic counts as an eligible systemic immunomodulator."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: post hoc itch analysis of CHRONOS and SOLO-CONTINUE (each reported on its own)",
+      "records": [
+        {
+          "id": "pubmed:39969783",
+          "title": "Onset and Long-Term Maintenance of Optimal Itch Response in Adult Patients with Moderate-to-Severe Atopic Dermatitis Treated with Dupilumab: Post Hoc Analysis from Two Phase 3 Trials.",
+          "decision": "included",
+          "reason": "Post hoc analysis of two RCTs (CHRONOS, SOLO-CONTINUE) in adults with moderate-to-severe AD, comparing dupilumab with placebo and with other dosing regimens for 36–52 weeks. Population, intervention (systemic biologic for 8 weeks or more), comparator and randomised design all meet the rule."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT04668066",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "intervention: treatment given for less than 8 weeks (one intravenous dose of PF-07242813)",
+      "records": [
+        {
+          "id": "clinicaltrials.gov:NCT04668066",
+          "title": "A PHASE 1 FIRST IN HUMAN, RANDOMIZED, DOUBLE BLIND, SPONSOR OPEN, PLACEBO-CONTROLLED, SINGLE- AND MULTIPLE DOSE ESCALATION, PARALLEL GROUP STUDY TO EVALUATE THE SAFETY, TOLERABILITY, PHARMACOKINETICS AND PHARMACODYNAMICS OF PF 07242813 IN HEALTHY PARTICIPANTS AND PARTICIPANTS WITH ATOPIC DERMATITIS",
+          "decision": "uncertain",
+          "reason": "This is a randomised, placebo-controlled trial of PF-07242813, an injectable investigational biologic (likely an anti-CCL17 antibody), with a moderate-to-severe AD cohort. However, the abstract does not say whether AD participants were treated for at least 8 weeks, which the intervention criterion requires. The posted results should be checked for dosing duration and for AD outcomes reported separately from the healthy volunteers."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT04137562",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "intervention: treatment given for less than 8 weeks (two infusions of stem cells 4 weeks apart)",
+      "records": [
+        {
+          "id": "pubmed:41331725",
+          "title": "Efficacy and safety of autologous adipose-derived stem cells in subjects with moderate to severe atopic dermatitis: a multicenter, randomized, single-blind, placebo-controlled, phase 2 trial.",
+          "decision": "uncertain",
+          "reason": "This placebo-controlled RCT in moderate-to-severe AD fits the population and design. The intervention criterion is unclear: it is unsettled whether intravenous autologous mesenchymal stem cells count as a systemic immunomodulatory medication of a new class. It is also unclear whether two infusions 4 weeks apart meet the minimum 8-week treatment duration."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials (ADvocate1/2 joined with the ADjoin extension, weeks 16-104)",
+      "records": [
+        {
+          "id": "pubmed:41814921",
+          "title": "Raising the bar of efficacy in Atopic Dermatitis: deep response in week 16 responders treated with lebrikizumab over 2 years.",
+          "decision": "included",
+          "reason": "A secondary report of the ADvocate1&2 RCTs in moderate-to-severe AD, where Week 16 responders were re-randomised to lebrikizumab Q2W, Q4W or placebo. This meets the rule: a systemic biologic given for at least 8 weeks, compared with placebo or another dose. The post-Week 52 ADjoin extension data are as-observed and may not be randomised."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials (ADvocate1/2 responders continued in the ADjoin extension, reported on its own)",
+      "records": [
+        {
+          "id": "pubmed:42905233",
+          "title": "Lebrikizumab Provides Stable and Deep Long-Term Response with No/Minimal Fluctuations up to 3 Years in Patients with Moderate-to-Severe Atopic Dermatitis.",
+          "decision": "included",
+          "reason": "This is a secondary, long-term analysis of the ADvocate1/2 randomised trials (NCT04146363, NCT04178967) and the ADjoin extension (NCT04392154). The population is moderate-to-severe atopic dermatitis, the drug is systemic lebrikizumab given beyond 8 weeks, and the comparison is between randomised doses of the same drug (every 4 weeks vs every 2 weeks), so the record reports eligible RCTs under the rule's population, intervention and comparator criteria."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: integrated safety analysis of eight dupilumab phase 3 trials and OLEs",
+      "records": [
+        {
+          "id": "pubmed:40993471",
+          "title": "The Safety Data of Dupilumab for the Treatment of Moderate‑to‑Severe Atopic Dermatitis in Infants, Children, Adolescents, and Adults.",
+          "decision": "included",
+          "reason": "This is a secondary safety report of placebo-controlled RCTs (16 and 52 weeks, so at least 8 weeks) of subcutaneous dupilumab in moderate-to-severe atopic dermatitis, which meets the population, intervention, comparator and RCT design criteria. Only the RCT data are eligible, not the open-label extension data, and the record should be linked to the primary trial records so patients are not counted twice."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials (stapokibart phase 2 AD002 and phase 3 AD005, each reported on its own)",
+      "records": [
+        {
+          "id": "pubmed:42454692",
+          "title": "Stapokibart reduces blood eosinophil counts in patients with moderate-to-severe atopic dermatitis: a post-hoc analysis from phase II and phase III clinical trials.",
+          "decision": "included",
+          "reason": "Post-hoc report of two placebo-controlled RCTs (AD002, AD005) of subcutaneous stapokibart, a systemic biologic, given for 16 weeks to patients with moderate-to-severe AD, so it meets the population, intervention (at least 8 weeks), comparator and design criteria. It reports randomised efficacy (EASI-75) and safety outcomes and should be linked to the main trial reports."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT04417894",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "population: limited to atopic hand (and foot) dermatitis, severity scored on the hands (and feet) only",
+      "records": [
+        {
+          "id": "clinicaltrials.gov:NCT04417894",
+          "title": "A Multicenter, Randomized, Double-Blind, Placebo-Controlled, Parallel- Group Study to Evaluate the Efficacy and Safety of Dupilumab in Adult and Adolescent Patients With Moderate-to-Severe Atopic Hand and Foot Dermatitis",
+          "decision": "uncertain",
+          "reason": "This is a randomised, placebo-controlled trial of dupilumab, which is an eligible systemic treatment. The problem is the population: it is limited to moderate-to-severe atopic hand and foot dermatitis. That falls between moderate-to-severe atopic dermatitis, which the rule includes, and hand eczema, which it excludes, so a human needs to decide."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT04417894",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "population: limited to atopic hand (and foot) dermatitis, severity scored on the hands (and feet) only",
+      "records": [
+        {
+          "id": "pubmed:38296199",
+          "title": "Dupilumab treatment improves signs, symptoms, quality of life, and work productivity in patients with atopic hand and foot dermatitis: Results from a phase 3, randomized, double-blind, placebo-controlled trial.",
+          "decision": "uncertain",
+          "reason": "This is a randomised placebo-controlled trial of 16 weeks of dupilumab, so the intervention, comparator and design all qualify. The population is the borderline part: patients have atopic dermatitis, but entry and outcomes are limited to moderate-to-severe disease on the hands and feet, and the rule excludes trials limited to hand eczema. A human should decide whether this counts as an eligible moderate-to-severe AD population."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: post hoc pooling of JADE COMPARE and DARE, each reported on its own",
+      "records": [
+        {
+          "id": "pubmed:40987931",
+          "title": "Do Allergic Comorbidities Alter the Efficacy and Safety of Abrocitinib or Dupilumab in Patients with Moderate-to-Severe Atopic Dermatitis?",
+          "decision": "included",
+          "reason": "This is a post hoc secondary report of two eligible RCTs, JADE COMPARE and DARE. Both randomised adults with moderate-to-severe AD to abrocitinib or dupilumab, given with topical therapy for 16 weeks (at least 8 weeks), so it meets the population, intervention, comparator and RCT design criteria and should be linked to those trials as a companion report."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT04417894",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "population: limited to atopic hand (and foot) dermatitis, severity scored on the hands (and feet) only",
+      "records": [
+        {
+          "id": "pubmed:41456798",
+          "title": "Dupilumab treatment improves health-related quality of life in patients with moderate-to-severe atopic dermatitis primarily affecting the hands (atopic hand eczema): Results from a randomized placebo-controlled trial.",
+          "decision": "uncertain",
+          "reason": "This is a randomised placebo-controlled trial of dupilumab, which fits the intervention, comparator and design criteria. The population question needs a human to decide: patients had moderate-to-severe atopic dermatitis mainly affecting the hands (\"atopic hand eczema\"), and the protocol excludes trials limited to hand eczema. With no abstract, overall disease severity and treatment duration can't be checked."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT05958407",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "population: limited to atopic hand (and foot) dermatitis, severity scored on the hands (and feet) only",
+      "records": [
+        {
+          "id": "clinicaltrials.gov:NCT05958407",
+          "title": "A Phase 3b, Interventional, Adaptive, Clinical Trial to Evaluate the Efficacy and Safety of Tralokinumab 300 mg Every Second Week Monotherapy Compared With Placebo in Subjects With Moderate-to-severe Atopic Hand Eczema Who Are Candidates for Systemic Therapy",
+          "decision": "uncertain",
+          "reason": "The intervention fits the rule: tralokinumab vs placebo for 16 weeks in a randomised trial. The population is the borderline part. Participants have atopic dermatitis, but inclusion and severity are based on moderate-to-severe atopic hand eczema, and the rule excludes trials limited to hand eczema, so a human should decide whether this counts as moderate-to-severe AD."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: post hoc by race/ethnicity across three abrocitinib monotherapy RCTs; systemic abrocitinib",
+      "records": [
+        {
+          "id": "pubmed:37949351",
+          "title": "Abrocitinib efficacy and safety in moderate-to-severe atopic dermatitis by race, ethnicity, and Fitzpatrick skin type.",
+          "decision": "included",
+          "reason": "This post hoc pooled analysis reports three eligible RCTs (NCT02780167, MONO-1, MONO-2) in moderate-to-severe AD. They compared oral abrocitinib, a JAK inhibitor, with placebo for 12 weeks, which meets the population, intervention (at least 8 weeks), comparator and RCT design criteria. Link it as a secondary report of those trials."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: post hoc EASI subscores across BREEZE-AD1, AD2 and AD7; systemic baricitinib",
+      "records": [
+        {
+          "id": "pubmed:38041556",
+          "title": "Baricitinib treatment rapidly improves the four signs of atopic dermatitis assessed by Eczema Area and Severity Index (EASI) clinical subscores.",
+          "decision": "included",
+          "reason": "This is a post hoc secondary report of the randomised, placebo-controlled BREEZE-AD1, AD2 and AD7 trials. These trials gave baricitinib, an oral JAK inhibitor, for 16 weeks (at least 8), alone or with topical corticosteroids, to adults with moderate-to-severe atopic dermatitis, so population, intervention, comparator and design all fit the rule."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: adolescent long-term analysis across Measure Up 1, Measure Up 2 and AD Up",
+      "records": [
+        {
+          "id": "pubmed:39441580",
+          "title": "Upadacitinib in Adolescents With Moderate to Severe Atopic Dermatitis: Analysis of 3 Phase 3 Randomized Clinical Trials Through 76 Weeks.",
+          "decision": "included",
+          "reason": "This report covers three phase 3 placebo-controlled RCTs (Measure Up 1, Measure Up 2, AD Up) in adolescents with moderate-to-severe atopic dermatitis. Participants received oral upadacitinib (a systemic JAK inhibitor) for well over 8 weeks, and the randomised comparators were placebo and a different dose of the same drug, so population, intervention, comparator and design all meet the rule; this is a secondary long-term analysis that should be linked to the parent trials."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: post hoc lichenification analysis across five dupilumab RCTs",
+      "records": [
+        {
+          "id": "pubmed:39913228",
+          "title": "Dupilumab Treatment Improves Lichenification in Atopic Dermatitis in Different Age and Racial Groups.",
+          "decision": "included",
+          "reason": "This is a post hoc pooled analysis of five placebo-controlled randomised trials of dupilumab (SOLO1, SOLO2, CHRONOS, the adolescent trial and the paediatric trial), so it is a secondary report of eligible RCTs. All five meet the rule: moderate-to-severe AD, a systemic biologic given for at least 8 weeks (16 weeks or longer), and a placebo comparator. It should be linked to the parent trials, although pooled results may not be extractable per trial."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT04392154",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not randomised: ADjoin long-term extension, registered as non-randomised; its dose groups were randomised in the parent trials",
+      "records": [
+        {
+          "id": "pubmed:40549127",
+          "title": "Two-Year Efficacy and Safety of Lebrikizumab in Patients with Moderate-to-Severe Atopic Dermatitis: A Long-Term Extension (ADjoin).",
+          "decision": "uncertain",
+          "reason": "The population (moderate-to-severe AD) and intervention (lebrikizumab given for 104 weeks) fit the rule. The study-design criterion is the open question. ADjoin is a long-term extension that randomised ADhere week-16 responders to lebrikizumab Q2W or Q4W, and a different dose of the same drug is an eligible comparator. However, the results are as-observed, responder-only analyses pooled with the ADvocate parent studies, so a human should decide whether this counts as an eligible randomised comparison or as non-randomised extension data."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT04392154",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not randomised: ADjoin long-term extension, registered as non-randomised; its dose groups were randomised in the parent trials",
+      "records": [
+        {
+          "id": "pubmed:42315763",
+          "title": "Three-Year Efficacy and Safety of Lebrikizumab in Patients with Moderate-to-Severe Atopic Dermatitis: A Long-Term Extension (ADjoin).",
+          "decision": "uncertain",
+          "reason": "The population (moderate-to-severe AD) and intervention (lebrikizumab given long term) fit the rule. The comparison of Q2W and Q4W dosing can count as a different dose of the same drug. However, this is a long-term extension that enrolled only responders, re-randomised from the parent trials, and reports as-observed data with no between-arm randomised analysis. A human should decide whether it meets the RCT study-design criterion."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "huang-2023-upadacitinib",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not randomised: reported as a prospective observational cohort study",
+      "records": [
+        {
+          "id": "pubmed:37930745",
+          "title": "Improvement of Pruritus and Efficacy in the Early Stage of Therapy with Upadacitinib, Abrocitinib, or Dupilumab in Chinese Patients with Moderate-to-Severe Atopic Dermatitis: Prospective, Cohort, Observational Study.",
+          "decision": "uncertain",
+          "reason": "The population (adults with moderate-to-severe AD), the interventions (upadacitinib, abrocitinib and dupilumab for 12 weeks) and the comparators all fit the rule. The study-design criterion is unclear, though: the study calls itself a \"prospective, cohort, observational\" study but also says patients were \"assigned randomly (in a 1:1:1 ratio)\". A human needs to check whether it was a true randomised trial."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not a trial report: one-page letter by two medical students on tralokinumab in adolescents (no abstract)",
+      "records": [
+        {
+          "id": "pubmed:38013585",
+          "title": "Effectiveness Of Treatment Of Tralokinumab In Treatment Of Atopic Dermatitis In Adolescents.",
+          "decision": "uncertain",
+          "reason": "Tralokinumab is an eligible systemic biologic and the population is adolescents with atopic dermatitis. With no abstract, the study design (randomised trial, or a non-randomised or observational study, which \"effectiveness\" may suggest) and the moderate-to-severe severity cannot be confirmed."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: aggregate response analysis across Heads Up and Measure Up 1/2; systemic upadacitinib/dupilumab",
+      "records": [
+        {
+          "id": "pubmed:38108653",
+          "title": "Aggregate Response Benefit in Skin Clearance and Itch Reduction With Upadacitinib or Dupilumab in Patients With Moderate-to-Severe Atopic Dermatitis®.",
+          "decision": "included",
+          "reason": "Post hoc analysis of randomised phase 3 trials (Heads Up, Measure Up 1/2) in moderate-to-severe AD comparing oral upadacitinib (≥16 weeks) with dupilumab or placebo, which meets the population, intervention, comparator and RCT design criteria. As a secondary analysis, it should be linked to the parent trial records."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: early-itch analysis across ARCADIA 1/2 and OLYMPIA 1/2",
+      "records": [
+        {
+          "id": "pubmed:41401055",
+          "title": "Rapid improvement of itch with nemolizumab in atopic dermatitis and prurigo nodularis phase 3 studies.",
+          "decision": "included",
+          "reason": "Post hoc report of ARCADIA 1 and 2, randomised placebo-controlled trials of nemolizumab (a subcutaneous biologic given for more than 8 weeks) in moderate-to-severe atopic dermatitis. It meets the population, intervention, comparator and RCT design criteria, and it reports atopic dermatitis results separately from the out-of-scope prurigo nodularis trials."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials (JADE DARE, JADE COMPARE, JADE EXTEND, each reported on its own)",
+      "records": [
+        {
+          "id": "pubmed:42365219",
+          "title": "Abrocitinib Achieves Early and Complete/Near-Complete Skin Clearance Plus Itch-Free State in Atopic Dermatitis: Phase 3 Pooled Post Hoc Analysis.",
+          "decision": "included",
+          "reason": "This is a post hoc secondary report of eligible RCTs (JADE COMPARE and JADE DARE) in moderate-to-severe atopic dermatitis. They compare oral abrocitinib, a systemic JAK inhibitor, given for 16 weeks or more against placebo and dupilumab, so the population, intervention, comparator and randomised design all meet the rule. It should be linked to those parent trials; the JADE EXTEND data are not randomised comparisons."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: 140-week report joining Measure Up 1/2 (first published together) with AD Up (reported on its own)",
+      "records": [
+        {
+          "id": "pubmed:40900410",
+          "title": "Efficacy and Safety of Upadacitinib in Patients With Moderate-to-Severe Atopic Dermatitis: Phase 3 Randomized Clinical Trial Results Through 140 Weeks.",
+          "decision": "included",
+          "reason": "This is a long-term report of three phase 3 RCTs (Measure Up 1, Measure Up 2 and AD Up). They randomised patients with moderate-to-severe AD to oral upadacitinib 15 mg, upadacitinib 30 mg or placebo, with or without topical corticosteroids. Treatment ran well over 8 weeks, and the randomised dose comparison (a different dose of the same drug) is an eligible comparator under the rule."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT03422822",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not randomised: JADE EXTEND long-term extension study without randomised comparison",
+      "records": [
+        {
+          "id": "pubmed:42047411",
+          "title": "Long-term efficacy of abrocitinib in patients with moderate-to-severe atopic dermatitis to 2 years.",
+          "decision": "uncertain",
+          "reason": "Population (moderate-to-severe AD) and intervention (oral abrocitinib for 112 weeks) fit, but the study-design rule is unclear: this is a pooled long-term extension (JADE EXTEND) whose dose arms were randomised only in the parent trials, and results are reported for patients treated at least 112 weeks rather than as a randomised comparison. A human should decide whether to keep it as a follow-up report of the parent RCTs or exclude it as non-randomised."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials (LIBERTY AD PEDS joined with its open-label extension, each reported on its own)",
+      "records": [
+        {
+          "id": "pubmed:42413781",
+          "title": "Dupilumab treatment improves linear growth and bone biomarkers in children with atopic dermatitis: Post hoc analysis of a phase 3 randomized, placebo-controlled clinical trial and an open-label extension study.",
+          "decision": "included",
+          "reason": "This is a post hoc report of a phase 3 randomised, placebo-controlled trial of dupilumab given for 16 weeks in children aged 6–11 with severe atopic dermatitis. It meets the rule's population, systemic-immunomodulator intervention (at least 8 weeks), comparator and RCT design criteria. The open-label extension is not randomised, but the 16-week randomised phase makes the record eligible as a report of that trial."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: post hoc by allergic comorbidity across three abrocitinib monotherapy RCTs; systemic abrocitinib",
+      "records": [
+        {
+          "id": "pubmed:37988255",
+          "title": "Efficacy and safety of abrocitinib in patients with moderate-to-severe atopic dermatitis and comorbid allergies.",
+          "decision": "included",
+          "reason": "Secondary (post hoc pooled) report of eligible placebo-controlled RCTs (NCT02780167, NCT03349060, NCT03575871) of oral abrocitinib for 12 weeks in moderate-to-severe AD, meeting population, intervention (systemic JAK inhibitor ≥8 weeks), comparator and RCT design criteria; should be linked to the primary trial reports."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: adolescent subset analysis across ADvocate1, ADvocate2 and ADhere",
+      "records": [
+        {
+          "id": "pubmed:38735650",
+          "title": "Efficacy of lebrikizumab in adolescent patients with moderate-to-severe atopic dermatitis: 16-week results from three randomized phase 3 clinical trials.",
+          "decision": "included",
+          "reason": "Adolescent subgroup report from randomised placebo-controlled trials (ADvocate1/2, ADhere) of subcutaneous lebrikizumab for 16 weeks, alone or with TCS, in moderate-to-severe AD. It meets the population, intervention (systemic biologic for at least 8 weeks), comparator and RCT design criteria, and should be linked to the parent trials."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT05117060",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "intervention: oral histamine H4 receptor antagonist (LEO 152020), an antihistamine",
+      "records": [
+        {
+          "id": "clinicaltrials.gov:NCT05117060",
+          "title": "A Phase 2 Trial to Evaluate the Efficacy and Safety of Orally Administered LEO 152020 Tablets Compared With Placebo Tablets for up to 16 Weeks of Treatment in Adults With Moderate to Severe Atopic Dermatitis",
+          "decision": "uncertain",
+          "reason": "The trial meets the population, design and duration criteria: it is a randomised, placebo-controlled trial of an oral drug given for 16 weeks in adults with moderate-to-severe AD. The open question is the intervention. LEO 152020 (izuforant) is an oral histamine H4 receptor antagonist. That may count as a new-class systemic immunomodulator, or it may fall under the excluded antihistamines, so a human needs to decide."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: biomarker analysis across three paediatric dupilumab phase 3 RCTs (PRESCHOOL, PEDS, ADOL)",
+      "records": [
+        {
+          "id": "pubmed:39178993",
+          "title": "Dupilumab reduces inflammatory biomarkers in pediatric patients with moderate-to-severe atopic dermatitis.",
+          "decision": "included",
+          "reason": "This is a secondary analysis of three randomised placebo-controlled phase 3 trials of subcutaneous dupilumab (16 weeks, alone or with topical corticosteroids) in children with moderate-to-severe AD. It meets the population, intervention (systemic biologic for at least 8 weeks), comparator and RCT design criteria, and should be linked to the parent trial reports."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not a trial report: untitled letter/comment in an ENT journal, no abstract (title)",
+      "records": [
+        {
+          "id": "pubmed:39222631",
+          "title": "[Not Available].",
+          "decision": "uncertain",
+          "reason": "The record has no title or abstract, so none of the criteria can be checked (population, systemic immunomodulator for at least 8 weeks, comparator, randomised design). A human needs to retrieve the full record to decide."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials (dupilumab immunogenicity across 7 RCTs and 2 OLEs)",
+      "records": [
+        {
+          "id": "pubmed:39588375",
+          "title": "Immunogenicity of dupilumab in adult and pediatric patients with atopic dermatitis.",
+          "decision": "included",
+          "reason": "Secondary pooled report of seven phase 3 randomised placebo-controlled trials of subcutaneous dupilumab (a systemic biologic given for at least 8 weeks) in moderate-to-severe atopic dermatitis, so it meets the population, intervention and RCT design criteria. Link it to the parent trials; check at extraction whether per-arm data can be used, since the analysis is grouped by antibody status."
+        }
+      ]
+    }
+  ]
+}
