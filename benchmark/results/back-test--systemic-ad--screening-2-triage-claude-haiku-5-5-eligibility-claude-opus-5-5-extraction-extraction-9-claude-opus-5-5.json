@@ -1,0 +1,2970 @@
+{
+  "livingMetaAnalysis": {
+    "id": "systemic-ad",
+    "title": "Systemic immunomodulatory treatments for atopic dermatitis"
+  },
+  "seed": "Drucker AM et al. Systemic Immunomodulatory Treatments for Atopic Dermatitis: Living Systematic Review and Network Meta-Analysis Update. JAMA Dermatol 2024;160(9):936-944",
+  "asOf": "2021-11-03",
+  "through": "2023-11-03",
+  "ranOn": "2026-12-11",
+  "pipelineVersion": {
+    "label": "screening-2 (triage claude-haiku-5-5, eligibility claude-opus-5-5); extraction extraction-9 (claude-opus-5-5)",
+    "screeningPromptSet": "screening-2",
+    "triageModel": "claude-haiku-5-5",
+    "eligibilityModel": "claude-opus-5-5",
+    "extractionPromptSet": "extraction-9",
+    "extractionModel": "claude-opus-5-5"
+  },
+  "searchQueries": {
+    "pubmed": "(\"Dermatitis, Atopic\"[mh] OR \"Eczema\"[mh] OR eczema*[tiab] OR \"atopic dermatitis\"[tiab] OR neurodermatitis[tiab]) AND (randomized controlled trial[pt] OR controlled clinical trial[pt] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab] OR randomly[tiab] OR trial[tiab] OR groups[tiab] OR drug therapy[sh]) NOT (animals[mh] NOT humans[mh]) NOT preprint[pt]"
+  },
+  "recordsScreened": 2036,
+  "recordsHeldForHuman": 18,
+  "screening": {
+    "sensitivity": {
+      "triage": {
+        "agreed": 16,
+        "total": 16
+      },
+      "eligibility": {
+        "agreed": 16,
+        "total": 16
+      },
+      "overall": {
+        "agreed": 16,
+        "total": 16
+      }
+    },
+    "specificity": {
+      "triage": {
+        "agreed": 1809,
+        "total": 2010
+      },
+      "eligibility": {
+        "agreed": 135,
+        "total": 201
+      },
+      "overall": {
+        "agreed": 1944,
+        "total": 2010
+      }
+    }
+  },
+  "disagreements": [
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:34846636",
+          "title": "Clinical Tailoring of Baricitinib 2 mg in Atopic Dermatitis: Baseline Body Surface Area and Rapid Onset of Action Identifies Response at Week 16.",
+          "decision": "included",
+          "reason": "This is a post-hoc secondary report of BREEZE-AD5 (NCT03435081), a placebo-controlled RCT of the JAK inhibitor baricitinib given for 16 weeks (8 weeks or longer) to adults with moderate-to-severe atopic dermatitis. The underlying trial meets the rule, so the record should be linked to it."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:34806137",
+          "title": "Dupilumab with Topical Corticosteroids Provides Rapid and Sustained Improvement in Adults with Moderate-to-Severe Atopic Dermatitis Across Anatomic Regions Over 52 Weeks.",
+          "decision": "included",
+          "reason": "Post hoc report of LIBERTY AD CHRONOS (NCT02260986), a 52-week randomised trial of dupilumab (a systemic biologic) vs placebo, both with topical corticosteroids, in adults with moderate-to-severe AD. This meets the population, intervention, duration and comparator rules; link it to the main CHRONOS trial so the trial isn't counted twice."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:34779063",
+          "title": "Patient-reported outcomes from the JADE COMPARE randomized phase 3 study of abrocitinib in adults with moderate-to-severe atopic dermatitis.",
+          "decision": "included",
+          "reason": "JADE COMPARE is a parallel-group RCT in adults with moderate-to-severe AD. It compared oral abrocitinib (a JAK inhibitor) and dupilumab (a biologic) with placebo over 16 weeks, which meets the 8-week minimum, and it reports eligible patient-reported outcomes. Background topical therapy was given to every arm, so the systemic drugs are still the intervention being compared."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:34775830",
+          "title": "Comparing abrocitinib and dupilumab in the treatment of atopic dermatitis: a plain language summary.",
+          "decision": "included",
+          "reason": "Plain language summary reporting results of JADE COMPARE (NCT03720470), an RCT of abrocitinib (JAK inhibitor) for 16 weeks vs placebo and dupilumab in adults with moderate-to-severe AD, meeting intervention, duration, comparator and adult population criteria; a secondary report to link to the main trial."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:34767181",
+          "title": "Efficacy of Dupilumab in Atopic Dermatitis: The Patient's Perspective.",
+          "decision": "included",
+          "reason": "This is a secondary analysis of patient-reported outcomes from four eligible parallel-group RCTs (CHRONOS, SOLO 1 and 2, CAFÉ). Each compared dupilumab 300 mg q2w, a systemic biologic, with placebo for 16–52 weeks in adults with moderate-to-severe atopic dermatitis, and results are reported per trial, so it fits as a companion report of included trials."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:34726262",
+          "title": "Nemolizumab plus topical agents in patients with atopic dermatitis (AD) and moderate-to-severe pruritus provide improvement in pruritus and signs of AD for up to 68 weeks: results from two phase III, long-term studies.",
+          "decision": "included",
+          "reason": "Study-JP01 is a randomised trial comparing a systemic biologic (nemolizumab) with placebo for 16 weeks, which meets the 8-week minimum. Its population is people aged 13 or older, presumably mostly adults, with atopic dermatitis and moderate-to-severe itch. Although the abstract focuses on the long-term extension and the single-arm JP02 study, it should be included as a linked report of the JP01 trial."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35086348",
+          "title": "Onset of Symptom Relief Reported in Daily Diaries of Patients With Atopic Dermatitis Treated With Baricitinib in a United States Clinical Trial (BREEZE-AD5).",
+          "decision": "included",
+          "reason": "This is a secondary report of BREEZE-AD5, a placebo-controlled RCT of baricitinib (a JAK inhibitor) given for 16 weeks to adults with moderate-to-severe atopic dermatitis, so it meets the drug, population, comparator and 8-week duration criteria. The 7-day window is only the period this analysis covers, not the treatment length."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35041213",
+          "title": "The contribution of itch and skin severity improvements to the Dermatology Life Quality Index in patients with atopic dermatitis in baricitinib phase III trials.",
+          "decision": "included",
+          "reason": "This is a secondary (post hoc) analysis of three baricitinib phase III placebo-controlled RCTs (BREEZE-AD1/2/5, adults with moderate-to-severe AD, 16 weeks), so it meets the systemic immunomodulator, 8-weeks-or-longer, adult rule. It reports a treatment-versus-placebo effect on DLQI and can be linked to the eligible trials."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35175572",
+          "title": "Effectiveness of Cimetidine as Adjuvant Therapy in the Treatment of Acute-Extrinsic Atopic Dermatitis: A Double-Blind Randomized Controlled Trial.",
+          "decision": "uncertain",
+          "reason": "This 8-week double-blind RCT of systemic cimetidine in patients aged 12–60 is borderline on two points. Cimetidine is an H2 antihistamine given here for its claimed immunomodulatory effect, so it is unclear whether it counts as a systemic immunomodulator. The abstract also does not say whether the atopic dermatitis was moderate to severe or whether most patients were adults."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35354410",
+          "title": "Rapid Improvement in Skin Pain Severity and Its Impact on Quality of Life in Adult Patients With Moderate-to-Severe Atopic Dermatitis From a Double-Blind, Placebo-Controlled Baricitinib Phase 3 Study.",
+          "decision": "included",
+          "reason": "This is a secondary analysis of BREEZE-AD5 (NCT03435081), a randomised, double-blind trial comparing baricitinib (a JAK inhibitor) with placebo for 16 weeks in adults with moderate-to-severe atopic dermatitis. It meets the rule on design, drug class, duration of at least 8 weeks, comparator and adult population, and it reports efficacy outcomes (skin pain and DLQI)."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35297025",
+          "title": "Rapidity of Improvement in Signs/Symptoms of Moderate-to-Severe Atopic Dermatitis by Body Region with Abrocitinib in the Phase 3 JADE COMPARE Study.",
+          "decision": "included",
+          "reason": "This is a post hoc report of JADE COMPARE (NCT03720470), a randomised trial in adults with moderate-to-severe atopic dermatitis. It compared abrocitinib (a JAK inhibitor) with dupilumab (a biologic) and placebo for 16 weeks, so it meets the population, drug, duration and comparator criteria; link it to the main trial record."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35262646",
+          "title": "Efficacy and Safety of Upadacitinib in Patients With Moderate to Severe Atopic Dermatitis: Analysis of Follow-up Data From the Measure Up 1 and Measure Up 2 Randomized Clinical Trials.",
+          "decision": "included",
+          "reason": "Measure Up 1/2 are placebo-controlled RCTs of upadacitinib, a JAK inhibitor, in moderate-to-severe atopic dermatitis. The population is mixed adult and adolescent but mostly adult (mean age 33.8), and the first randomised period lasts 16 weeks (8 weeks or more). This 52-week follow-up report belongs to eligible trials; only the period before the week-16 re-randomisation is usable for comparisons."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35259535",
+          "title": "Dupilumab Demonstrates Rapid Onset of Response Across Three Type 2 Inflammatory Diseases.",
+          "decision": "included",
+          "reason": "The atopic dermatitis part of this post hoc analysis reanalyses phase 3 randomised trials of dupilumab (a biologic) against placebo in moderate-to-severe atopic dermatitis, which fits the drug and comparator criteria. The trials are probably the adult SOLO 1/2 studies, so the record counts as a secondary report of eligible trials, but the full text should confirm which trials were used and that the patients were adults."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35481678",
+          "title": "Interleukin-33 antibody failed to demonstrate benefit in a phase II, double-blind, randomized, placebo-controlled study in adult patients with moderate-to-severe atopic dermatitis.",
+          "decision": "included",
+          "reason": "The title describes a phase II randomised, placebo-controlled trial of a biologic (anti-IL-33 antibody) in adults with moderate-to-severe atopic dermatitis, which meets the rule's design, intervention, comparator and population criteria. There is no abstract, so treatment length can't be checked here; I believe it is the roughly 16-week itepekimab trial, which would meet the 8-week minimum, but this needs confirming in the full text."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35462428",
+          "title": "High threshold efficacy responses in moderate-to-severe atopic dermatitis are associated with additional quality of life benefits: pooled analyses of abrocitinib monotherapy studies in adults and adolescents.",
+          "decision": "included",
+          "reason": "Pooled secondary analysis of three placebo-controlled RCTs (NCT02780167, JADE MONO-1, JADE MONO-2) of abrocitinib, a systemic JAK inhibitor, given for 12 weeks (8 weeks or longer) to mostly adult patients with moderate-to-severe AD. It reports efficacy and QoL outcomes and links to eligible trials via their registry IDs."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35441774",
+          "title": "The effect of baricitinib add-on therapy in atopic dermatitis patients treated with dupilumab.",
+          "decision": "uncertain",
+          "reason": "With no abstract, the study design can't be judged. The title names a systemic immunomodulator (baricitinib added to dupilumab) in atopic dermatitis, but it doesn't say whether this is a randomised controlled trial, how long treatment lasted, or whether patients were adults with moderate-to-severe disease. The wording suggests a case series or observational report, so the full text is needed to check the randomisation requirement."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35490395",
+          "title": "An integrated analysis of herpes virus infections from eight randomized clinical studies of baricitinib in adults with moderate-to-severe atopic dermatitis.",
+          "decision": "uncertain",
+          "reason": "The underlying studies are eligible RCTs (baricitinib, a JAK inhibitor, vs placebo in adults with moderate-to-severe AD), but this record is a pooled secondary safety analysis that also includes non-randomised extension studies. A human should decide whether this counts as an eligible trial report or companion publication with usable placebo-controlled safety data."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35763326",
+          "title": "Abrocitinib monotherapy in Investigator's Global Assessment nonresponders: improvement in signs and symptoms of atopic dermatitis and quality of life.",
+          "decision": "included",
+          "reason": "Secondary pooled analysis of eligible placebo-controlled RCTs of the systemic JAK inhibitor abrocitinib, given for 12 weeks, in mostly adult moderate-to-severe atopic dermatitis (phase 2b, JADE MONO-1, JADE MONO-2). It meets the rule as a report of eligible trials and should be linked to those parent trials."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35714786",
+          "title": "Characterization of acne associated with upadacitinib treatment in patients with moderate-to-severe atopic dermatitis: A post hoc integrated analysis of 3 phase 3 randomized, double-blind, placebo-controlled trials.",
+          "decision": "included",
+          "reason": "Secondary (post hoc safety) analysis of three eligible placebo-controlled RCTs of upadacitinib, a systemic JAK inhibitor, given for 16 weeks (≥8) to a mostly adult population with moderate-to-severe AD. It reports acne adverse events by randomised arm, so it should be linked to the parent trials as a companion report."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35636689",
+          "title": "Effect of Dupilumab on Blood Eosinophil Counts in Patients With Asthma, Chronic Rhinosinusitis With Nasal Polyps, Atopic Dermatitis, or Eosinophilic Esophagitis.",
+          "decision": "uncertain",
+          "reason": "This is a pooled post hoc safety analysis of 11 dupilumab trials across several diseases. It includes eligible placebo-controlled RCTs in adults with moderate-to-severe atopic dermatitis (for example NCT02277743, NCT02277769 and NCT02260986), but its only outcomes are eosinophil counts and eosinophilia-related adverse events. A human should decide whether it counts as a secondary report of eligible trials with a usable safety outcome or should be excluded as a non-primary, multi-disease pooled analysis."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35866910",
+          "title": "Improvements in itch and sleep following treatment with baricitinib in combination with topical corticosteroids are associated with better quality of life and productivity in adult patients with moderate-to-severe atopic dermatitis: a post hoc analysis from BREEZE-AD7.",
+          "decision": "included",
+          "reason": "This is a secondary post hoc report of BREEZE-AD7, a randomised trial of a JAK inhibitor (baricitinib plus topical corticosteroids) against placebo for 16 weeks in adults with moderate-to-severe atopic dermatitis, so the parent trial meets the rule. Because its analyses compare itch and sleep responders with non-responders rather than the randomised arms, it should be linked to the trial as a companion report."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35857179",
+          "title": "Tralokinumab Plus Topical Corticosteroids as Needed Provides Progressive and Sustained Efficacy in Adults with Moderate-to-Severe Atopic Dermatitis Over a 32-Week Period: An ECZTRA 3 Post Hoc Analysis.",
+          "decision": "included",
+          "reason": "Post hoc report of ECZTRA 3 (NCT03363854), an RCT of the biologic tralokinumab versus placebo (both with TCS as needed) over 16 weeks in adults with moderate-to-severe AD. It meets the rule on drug, duration (8 weeks or more), comparator and adult population, and gives randomised Week 16 comparisons with placebo."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35843520",
+          "title": "Patient-oriented measures for phase 3 studies of tralokinumab for the treatment of atopic dermatitis (ECZTRA 1, 2, and 3).",
+          "decision": "included",
+          "reason": "Reports patient-reported outcomes from the randomised placebo-controlled ECZTRA 1, 2 and 3 phase 3 trials of tralokinumab, a biologic given for 8 weeks or longer, in adults with moderate-to-severe atopic dermatitis. It is a secondary report of eligible trials and should be linked to their primary records."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35986664",
+          "title": "Pharmacokinetics, pharmacodynamics, and exposure-efficacy of dupilumab in adults with atopic dermatitis.",
+          "decision": "included",
+          "reason": "This is a secondary PK/exposure-efficacy analysis of an eligible trial: the randomised, placebo-controlled phase IIb trial NCT01859988 of dupilumab, a biologic, given for 16 weeks to adults with moderate-to-severe atopic dermatitis. It reports week-16 efficacy outcomes and should be linked to the trial's primary report."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:35933552",
+          "title": "Durability of Response to Abrocitinib in Patients with Moderate-to-Severe Atopic Dermatitis After Treatment Discontinuation in a Phase 2b Trial.",
+          "decision": "included",
+          "reason": "This is a post hoc report of the placebo-controlled phase 2b RCT of abrocitinib (NCT02780167), a JAK inhibitor given for 12 weeks (8 weeks or longer) to people with moderate-to-severe atopic dermatitis, a trial known to have enrolled adults. It reports efficacy outcomes from that randomised trial (EASI, IGA, itch score)."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36152216",
+          "title": "Tralokinumab Efficacy and Safety, with or without Topical Corticosteroids, in North American Adults with Moderate-to-Severe Atopic Dermatitis: A Subanalysis of Phase 3 Trials ECZTRA 1, 2, and 3.",
+          "decision": "included",
+          "reason": "This is a regional subanalysis of the ECZTRA 1, 2 and 3 parallel-group RCTs, which compared tralokinumab, a systemic biologic, with placebo for 16 weeks or more in adults with moderate-to-severe atopic dermatitis. These trials meet the rule, so the record should be kept as a secondary report linked to them."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36108923",
+          "title": "Magnitude and Time Course of Response to Abrocitinib for Moderate-to-Severe Atopic Dermatitis.",
+          "decision": "included",
+          "reason": "This is a secondary analysis of JADE COMPARE, a randomised controlled trial in adults with moderate-to-severe atopic dermatitis. It compared oral abrocitinib (a JAK inhibitor) and dupilumab (a biologic) against placebo for 16 weeks, so it meets the rule on population, intervention and treatment length (8 weeks or longer)."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36082590",
+          "title": "Safety of tralokinumab in adult patients with moderate-to-severe atopic dermatitis: pooled analysis of five randomized, double-blind, placebo-controlled phase II and phase III trials.",
+          "decision": "included",
+          "reason": "This pooled analysis covers five randomised, placebo-controlled trials of tralokinumab, a systemic biologic, in adults with moderate-to-severe atopic dermatitis, with initial treatment of up to 16 weeks (at least 8 weeks). It is a companion report of eligible trials, so each trial's own data should be taken from the trial reports at full-text stage."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36269503",
+          "title": "Dupilumab Treatment in Adults with Moderate-to-Severe Atopic Dermatitis is Efficacious Regardless of Age of Disease Onset: a Post Hoc Analysis of Two Phase 3 Clinical Trials.",
+          "decision": "included",
+          "reason": "This post hoc analysis reports data from SOLO 1 and SOLO 2. Both are parallel-group randomised trials of dupilumab, a systemic biologic, against placebo for 16 weeks (at least 8 weeks) in adults with moderate-to-severe atopic dermatitis, so it is a report of eligible trials."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36301752",
+          "title": "Improvement of head and neck symptoms in patients with atopic dermatitis treated with baricitinib based on five Phase III clinical trials.",
+          "decision": "included",
+          "reason": "This post hoc analysis reports data from five randomised, placebo-controlled Phase III BREEZE-AD trials of baricitinib, a systemic JAK inhibitor, given for 16 weeks to adults with moderate-to-severe atopic dermatitis. That meets the rule's population, drug, duration (8 weeks or longer) and comparator criteria. It is a secondary report of eligible trials, so it should be linked to the main BREEZE publications."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36512175",
+          "title": "Early Itch Response with Abrocitinib Is Associated with Later Efficacy Outcomes in Patients with Moderate-to-Severe Atopic Dermatitis: Subgroup Analysis of the Randomized Phase III JADE COMPARE Trial.",
+          "decision": "included",
+          "reason": "This is a post-hoc report of JADE COMPARE (NCT03720470), a parallel-group RCT in adults with moderate-to-severe AD. It compares systemic abrocitinib and dupilumab with placebo for 16 weeks (at least 8 weeks), so it meets the rule's population, intervention, comparator and duration criteria. All arms used background topical therapy, but the interventions compared are systemic, so the topical-treatment exclusion does not apply."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36498818",
+          "title": "Phase 1 and 2 Randomized Clinical Studies Determine Lack of Efficacy for Anti-IL-17C Antibody MOR106 in Moderate-Severe Atopic Dermatitis.",
+          "decision": "included",
+          "reason": "The record includes NCT03568071, a randomised, placebo-controlled phase 2 trial of MOR106, a systemic anti-IL-17C biologic, in 207 adults with moderate-to-severe AD. Treatment lasted up to 12 weeks, so it meets the population, intervention and 8-week duration criteria. The other studies (healthy volunteers, single doses) are not relevant, but they don't make the record ineligible."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36473633",
+          "title": "Tralokinumab treatment improves the skin microbiota by increasing the microbial diversity in adults with moderate-to-severe atopic dermatitis: Analysis of microbial diversity in ECZTRA 1, a randomized controlled trial.",
+          "decision": "included",
+          "reason": "This is a secondary analysis of ECZTRA 1 (NCT03131648), a phase 3 trial randomising adults with moderate-to-severe atopic dermatitis to the biologic tralokinumab or placebo for more than 8 weeks, which meets the rule. It reports only microbiome outcomes, but the rule sets no outcome limits, so the record should be linked to the eligible trial."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36779675",
+          "title": "Clinically meaningful improvements in cutaneous lesions and quality of life measures in patients with atopic dermatitis with greater pruritus reductions after treatment with 60 mg nemolizumab subcutaneously every 4 weeks: subgroup analysis from a phase 3, randomized, controlled trial.",
+          "decision": "included",
+          "reason": "Secondary (post-hoc) report of the phase 3 RCT Nemolizumab-JP01: a biologic (nemolizumab) against a control arm for 16 weeks (at least 8) in mostly adult patients with inadequately controlled atopic dermatitis. It meets the intervention, duration, design and population parts of the rule."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36723913",
+          "title": "Efficacy and Safety of Dupilumab in Patients With Erythrodermic Atopic Dermatitis: A Post Hoc Analysis of 6 Randomized Clinical Trials.",
+          "decision": "included",
+          "reason": "Post hoc analysis of six eligible placebo-controlled RCTs of dupilumab (a systemic biologic), run for 16 weeks in mostly adult patients with moderate-to-severe AD. It meets the rule as a secondary report of eligible trials, linked to those trials' registry IDs."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36702801",
+          "title": "Safety of tralokinumab in atopic dermatitis.",
+          "decision": "uncertain",
+          "reason": "Tralokinumab is a biologic for atopic dermatitis, but with no abstract it is unclear whether this is a randomised trial report (e.g. a pooled ECZTRA safety analysis) or a commentary or review. Population severity, age and treatment duration also can't be checked."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36905481",
+          "title": "Nemolizumab Improves Patient-Reported Symptoms of Atopic Dermatitis with Pruritus: Post Hoc Analysis of a Japanese Phase III Randomized Controlled Trial.",
+          "decision": "included",
+          "reason": "This is a post hoc patient-reported-outcome analysis of a randomised, placebo-controlled phase III trial (JapicCTI-173740). The trial tested nemolizumab, a systemic biologic, for 16 weeks in patients aged 13 and over, mostly adults, with atopic dermatitis and moderate-to-severe pruritus, so it meets the drug, duration, comparator and population criteria."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36840396",
+          "title": "Higher levels of response on clinical atopic dermatitis severity measures are associated with meaningful improvements in patient-reported symptom and quality of life measures: Integrated analysis of three Upadacitinib phase 3 trials.",
+          "decision": "included",
+          "reason": "Secondary (post hoc) report of three randomised placebo-controlled trials of upadacitinib, a systemic JAK inhibitor, given for 16 weeks (at least 8) in mostly adult patients with moderate-to-severe AD, so the trials meet the rule. The analysis groups patients by response level rather than by randomised arm, so it should be linked to the parent trials at full-text review."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36808602",
+          "title": "Efficacy and Safety of Dupilumab Maintained in Adults ≥ 60 Years of Age with Moderate-to-Severe Atopic Dermatitis: Analysis of Pooled Data from Four Randomized Clinical Trials.",
+          "decision": "included",
+          "reason": "This record is a post hoc age-subgroup analysis pooled from four eligible parallel-group RCTs (SOLO 1, SOLO 2, CAFÉ and CHRONOS). These trials compared dupilumab, a biologic, with placebo for at least 16 weeks in adults with moderate-to-severe atopic dermatitis. It meets the rule as a secondary report of eligible trials and should be linked to those trials."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37036183",
+          "title": "Efficacy and safety of abrocitinib monotherapy in adolescents and adults: a post hoc analysis of the phase 3 JAK1 atopic dermatitis efficacy and safety (JADE) REGIMEN clinical trial.",
+          "decision": "uncertain",
+          "reason": "JADE REGIMEN randomised a population that was mostly adults (80%) with moderate-to-severe AD to 40 weeks of abrocitinib or placebo. However, only patients who responded to open-label abrocitinib induction were randomised, so the only randomised period is an enriched withdrawal phase. A human should decide whether randomised-withdrawal designs count under the 'first randomised period' rule; this record is also a post hoc age-subgroup report of that trial."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37004878",
+          "title": "IgE Depletion with Ligelizumab Does Not Significantly Improve Clinical Symptoms in Patients with Moderate-to-Severe Atopic Dermatitis.",
+          "decision": "included",
+          "reason": "This is a randomised, double-blind trial in adults with moderate-to-severe atopic dermatitis. It tested ligelizumab, a systemic biologic (anti-IgE), against placebo and cyclosporine A for 12 weeks, so it meets the population, intervention and duration (8 weeks or longer) criteria."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:36997108",
+          "title": "Biological Tipping Point in Patients with Atopic Dermatitis Treated with Different Dosing Intervals of Dupilumab.",
+          "decision": "uncertain",
+          "reason": "Dupilumab (a biologic) in atopic dermatitis fits the intervention rule, but there is no abstract. So it's unclear whether this is a randomised controlled trial (e.g., a secondary analysis of a re-randomised dosing-interval trial) or an observational dose-tapering cohort. The adult moderate-to-severe population can't be confirmed either."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37213005",
+          "title": "Efficacy and Safety of Abrocitinib in Patients with Severe and/or Difficult-to-Treat Atopic Dermatitis: A Post Hoc Analysis of the Randomized Phase 3 JADE COMPARE Trial.",
+          "decision": "included",
+          "reason": "This is a secondary (post hoc subgroup) report of JADE COMPARE (NCT03720470), a parallel-group RCT in adults with moderate-to-severe AD. The trial compared systemic abrocitinib with dupilumab and placebo for 16 weeks (at least 8 weeks), so it meets the rule and should be linked to the main trial."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37184290",
+          "title": "Effect of upadacitinib on atopic hand eczema in patients with moderate-to-severe atopic dermatitis: Results from two randomized phase 3 trials.",
+          "decision": "included",
+          "reason": "This is a secondary analysis of the Measure Up 1 and 2 trials. Both randomised patients aged 12-75 with moderate-to-severe AD, so the population is mostly adults. Patients received upadacitinib, a JAK inhibitor, or placebo for 16 weeks, which meets the systemic-immunomodulator and 8-weeks-or-longer criteria."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37178404",
+          "title": "Lack of effect of benralizumab on signs and symptoms of moderate-to-severe atopic dermatitis: Results from the phase 2 randomized, double-blind, placebo-controlled HILLIER trial.",
+          "decision": "included",
+          "reason": "This is a phase 2 randomised, placebo-controlled trial of a systemic biologic (benralizumab) in moderate-to-severe atopic dermatitis. There is no abstract; from what I recall, HILLIER enrolled adults and treated them for about 16 weeks (more than 8), which needs checking against the full text."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37332021",
+          "title": "Baseline Body Surface Area and Itch Severity Define Response to Baricitinib in Patients with Moderate-to-Severe Atopic Dermatitis at Week 16.",
+          "decision": "included",
+          "reason": "This is a post hoc secondary report of BREEZE-AD7, an RCT in adults with moderate-to-severe AD. It tested baricitinib, a systemic JAK inhibitor, plus topical corticosteroids for 16 weeks against placebo plus topical corticosteroids, which meets the population, intervention, duration and comparator rules. It should be linked to the parent trial."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37315812",
+          "title": "Rapid reduction in Staphylococcus aureus in atopic dermatitis subjects following dupilumab treatment.",
+          "decision": "included",
+          "reason": "This is a randomised, double-blind trial of dupilumab, a systemic biologic, against placebo in people with moderate-to-severe atopic dermatitis, and it reports disease severity outcomes. The abstract does not give the treatment length or the age range. From my recollection rather than this abstract, this Atopic Dermatitis Research Network trial treated adults for 16 weeks, which would meet the 8-week minimum, but the full text should confirm both points."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37247226",
+          "title": "Upadacitinib for moderate-to-severe atopic dermatitis: Stratified analysis from three randomized phase 3 trials by key baseline characteristics.",
+          "decision": "included",
+          "reason": "This post hoc subgroup analysis reports randomised results from Measure Up 1, Measure Up 2 and AD Up. These trials compared upadacitinib, a JAK inhibitor, with placebo for 16 weeks in mixed adult and adolescent patients with moderate-to-severe AD, who were mostly adults, so it counts as a secondary report of eligible RCTs."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37226395",
+          "title": "Results from 1 year of treatment with lebrikizumab for atopic dermatitis.",
+          "decision": "uncertain",
+          "reason": "The intervention qualifies: lebrikizumab is a biologic, and the ADvocate trials enrolled mostly adults with moderate-to-severe atopic dermatitis. With no abstract, though, it can't be told whether this is a trial report or a commentary/news piece, or whether it reports anything beyond the re-randomised maintenance period, and only a first randomised period is eligible."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37458506",
+          "title": "Evaluation of dupilumab dosing regimen in patients with persistently controlled atopic dermatitis.",
+          "decision": "uncertain",
+          "reason": "The record concerns dupilumab, a systemic biologic for atopic dermatitis, but there is no abstract. The title alone doesn't show whether this is a randomised trial (rather than an observational or post hoc dose-tapering study), whether the population is mostly adults, or whether the randomised period lasted at least 8 weeks. A human should check the full text."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37387639",
+          "title": "Tralokinumab in elderly atopic dermatitis.",
+          "decision": "uncertain",
+          "reason": "Tralokinumab is a biologic that fits the intervention criterion, but there is no abstract. The record could be a letter or real-world case series, which would be excluded, or a subgroup analysis of the randomised ECZTRA trials. A human needs to check the full text to see whether it reports randomised trial data."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37345379",
+          "title": "Baricitinib provides rapid and sustained improvements in absolute EASI and SCORAD outcomes in adults with moderate-to-severe atopic dermatitis.",
+          "decision": "included",
+          "reason": "This is a post-hoc secondary report of eligible RCTs (BREEZE-AD1, AD2 and AD7). Those trials gave the systemic JAK inhibitor baricitinib against placebo for 16 weeks, which is 8 weeks or longer, in adults with moderate-to-severe atopic dermatitis. It should be linked to the parent trials rather than counted as a new trial."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37528500",
+          "title": "Upadacitinib treatment withdrawal and retreatment in patients with moderate-to-severe atopic dermatitis: Results from a phase 2b, randomized, controlled trial.",
+          "decision": "included",
+          "reason": "Phase 2b RCT (NCT02925117) of upadacitinib (JAK inhibitor) versus placebo for 16 weeks in adults with moderate-to-severe AD meets the rule. The first randomised period is eligible even though this report focuses on the later re-randomised withdrawal phase."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37700483",
+          "title": "IgE levels in patients with atopic dermatitis steadily decrease during treatment with dupilumab regardless of dose interval.",
+          "decision": "uncertain",
+          "reason": "There is no abstract, so the randomised-design requirement can't be checked. Dupilumab is an eligible biologic, but the title (\"regardless of dose interval\") could describe a real-world dose-tapering cohort, which would be excluded, or a secondary analysis of an RCT comparing dosing regimens, which could be included. A human needs to check the full text."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37691437",
+          "title": "Psychometric evaluation of the Worst Pruritus Numerical Rating Scale (NRS), Atopic Dermatitis Symptom Scale (ADerm-SS), and Atopic Dermatitis Impact Scale (ADerm-IS).",
+          "decision": "included",
+          "reason": "Secondary analysis of AD Up (NCT03568318), a randomised placebo-controlled trial of a JAK inhibitor (upadacitinib) for 16 weeks in a mostly-adult (87%) moderate-to-severe AD population, so the trial meets the rule. This psychometric paper has no comparisons between treatment arms, so link it as a companion report and check at full text whether it has any usable outcome data."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37684078",
+          "title": "Lebrikizumab Monotherapy for the Treatment of Moderate to Severe Atopic Dermatitis.",
+          "decision": "uncertain",
+          "reason": "Lebrikizumab is a systemic biologic for moderate-to-severe atopic dermatitis, so the topic fits the rule. With no abstract, it is unclear whether this is a randomised trial report (e.g., ADvocate 1/2) in a mostly adult population or a commentary or review. A human needs to check the full text."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37682422",
+          "title": "Tralokinumab Efficacy Over 1 Year in Adults with Moderate-to-Severe Atopic Dermatitis: Pooled Data from Two Phase III Trials.",
+          "decision": "included",
+          "reason": "This is a pooled secondary report of ECZTRA 1 and 2. Both are parallel-group RCTs of tralokinumab (a biologic) versus placebo in adults with moderate-to-severe atopic dermatitis, with a first randomised period of 16 weeks, so they meet the rule on design, population, intervention and the 8-week minimum duration."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37668898",
+          "title": "Safety, Pharmacokinetics and Preliminary Efficacy of IL4-Rα Monoclonal Antibody AK120 in Both Healthy and Atopic Dermatitis Subjects: A Phase I, Randomized, Two-Part, Double-Blind, Placebo-Controlled, Dose-Escalation, First-In-Human Clinical Study.",
+          "decision": "uncertain",
+          "reason": "This is a randomised, placebo-controlled trial of an IL-4Rα biologic, and part 2 enrolled people with atopic dermatitis. However, the abstract doesn't say how long treatment lasted in the multiple-dose part, which may be shorter than the required 8 weeks, or whether patients were adults with moderate-to-severe disease. A reviewer needs to check the full text or the registry entry."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37658831",
+          "title": "A detailed evaluation of the effect of dupilumab on sleep in adults with atopic dermatitis.",
+          "decision": "uncertain",
+          "reason": "Dupilumab in adults with atopic dermatitis fits the intervention and population criteria. With no abstract, it is unclear whether this reports a randomised trial (e.g. a placebo-controlled sleep RCT such as DUPISTAD) of 8 weeks or longer in moderate-to-severe AD, or a post-hoc or observational analysis."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37624488",
+          "title": "Interpreting the Relationship Among Itch, Sleep, and Work Productivity in Patients with Moderate-to-Severe Atopic Dermatitis: A Post Hoc Analysis of JADE MONO-2.",
+          "decision": "included",
+          "reason": "Secondary (post hoc) report of JADE MONO-2, a parallel-group RCT of abrocitinib (a systemic JAK1 inhibitor) vs placebo given for 12 weeks in mostly adult patients with moderate-to-severe AD. It reports itch, sleep and work-productivity outcomes, so it meets the rule's intervention, duration, comparator and population criteria."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37620024",
+          "title": "The impact of a dose reduction of dupilumab when treating people with well-controlled atopic dermatitis.",
+          "decision": "uncertain",
+          "reason": "The title describes dupilumab (a biologic) dose reduction in atopic dermatitis, but there is no abstract. It can't be confirmed that this is a randomised trial in adults with moderate-to-severe disease (rather than an observational study or commentary), or what the comparator and duration are."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37610789",
+          "title": "Safety and Efficacy of Tralokinumab in Older Adults With Moderate-to-Severe Atopic Dermatitis: A Secondary Analysis.",
+          "decision": "included",
+          "reason": "This post hoc analysis reports randomised tralokinumab-versus-placebo data from ECZTRA 1, 2 and 3. Those trials meet the rule: a systemic biologic given for 16 weeks (at least 8) to adults with moderate-to-severe atopic dermatitis. The record should be kept as a companion report of eligible RCTs."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37804473",
+          "title": "Tralokinumab Provides Clinically Meaningful Responses at Week 16 in Adults with Moderate-to-Severe Atopic Dermatitis Who Do Not Achieve IGA 0/1.",
+          "decision": "included",
+          "reason": "This post hoc report covers the ECZTRA 1 and 2 RCTs, which compared tralokinumab, a systemic biologic, with placebo for 16 weeks (at least 8 weeks) in adults with moderate-to-severe atopic dermatitis. It is a secondary publication of trials that meet the rule and should be linked to them."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37879745",
+          "title": "Safety and effectiveness of amlitelimab, a potential new treatment for atopic dermatitis: results of a clinical trial.",
+          "decision": "included",
+          "reason": "This appears to be a plain-language summary of an amlitelimab (anti-OX40L biologic) trial in atopic dermatitis. As far as known, those trials are placebo-controlled RCTs of at least 16 weeks in adults with moderate-to-severe disease, so it meets the systemic immunomodulator, at-least-8-weeks and adult population criteria. With no abstract, the full text should confirm which trial it is and that the population is mostly adults."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37870261",
+          "title": "Tralokinumab treatment in atopic dermatitis: Depicting super-responders.",
+          "decision": "uncertain",
+          "reason": "Tralokinumab is an eligible systemic biologic for atopic dermatitis, but with no abstract it is unclear whether this \"super-responder\" analysis reports randomised trial data (e.g., an ECZTRA post hoc analysis) or is an observational or real-world study. A human needs to check the study design and population."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_seed_did_not_include",
+      "study": null,
+      "stage": "eligibility",
+      "seedDecision": null,
+      "seedReason": null,
+      "records": [
+        {
+          "id": "pubmed:37866456",
+          "title": "Safety and efficacy of eblasakimab, an interleukin 13 receptor α1 monoclonal antibody, in adults with moderate-to-severe atopic dermatitis: A phase 1b, multiple-ascending dose study.",
+          "decision": "included",
+          "reason": "This randomised, double-blind, placebo-controlled trial tested eblasakimab, a systemic biologic, for 8 weeks in adults with moderate-to-severe atopic dermatitis. That meets the rule's requirements on treatment duration (8 weeks or longer), population, intervention and comparator."
+        }
+      ]
+    }
+  ],
+  "extraction": {
+    "studies": 12,
+    "outcomes": {
+      "agreed": 29,
+      "total": 93
+    },
+    "arms": {
+      "agreed": 97,
+      "total": 267
+    },
+    "notExtracted": [
+      {
+        "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+        "record": "pubmed:36920778",
+        "reason": "Only a joint report of several trials was included, and extraction gives one study per record."
+      },
+      {
+        "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+        "record": "pubmed:36920778",
+        "reason": "Only a joint report of several trials was included, and extraction gives one study per record."
+      }
+    ],
+    "disagreements": [
+      {
+        "study": "Katoh 2022 (Rising Up)",
+        "record": "pubmed:34988493",
+        "outcome": "withdrawals-adverse-events",
+        "verdict": "different_numbers",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "events": 0,
+            "total": 90
+          },
+          {
+            "treatment": "upadacitinib-15mg-od",
+            "events": 2,
+            "total": 91
+          },
+          {
+            "treatment": "upadacitinib-30mg-od",
+            "events": 0,
+            "total": 91
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "placebo",
+            "events": 1,
+            "total": 90
+          },
+          {
+            "treatment": "upadacitinib-15mg-od",
+            "events": 2,
+            "total": 91
+          },
+          {
+            "treatment": "upadacitinib-30mg-od",
+            "events": 1,
+            "total": 91
+          }
+        ],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+        "record": "pubmed:35484697",
+        "outcome": "easi-50",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "events": 33,
+            "total": 93
+          },
+          {
+            "treatment": "baricitinib-1mg-od",
+            "events": 42,
+            "total": 93
+          },
+          {
+            "treatment": "baricitinib-2mg-od",
+            "events": 95,
+            "total": 185
+          },
+          {
+            "treatment": "baricitinib-4mg-od",
+            "events": 48,
+            "total": 92
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+        "record": "pubmed:35484697",
+        "outcome": "easi-75",
+        "verdict": "different_arms",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "events": 16,
+            "total": 93
+          },
+          {
+            "treatment": "baricitinib-1mg-od",
+            "events": 21,
+            "total": 93
+          },
+          {
+            "treatment": "baricitinib-2mg-od",
+            "events": 51,
+            "total": 185
+          },
+          {
+            "treatment": "baricitinib-4mg-od",
+            "events": 29,
+            "total": 92
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "baricitinib-4mg-od",
+            "events": 29,
+            "total": 92
+          },
+          {
+            "treatment": "placebo",
+            "events": 16,
+            "total": 93
+          }
+        ],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+        "record": "pubmed:35484697",
+        "outcome": "easi-90",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "events": 6,
+            "total": 93
+          },
+          {
+            "treatment": "baricitinib-1mg-od",
+            "events": 8,
+            "total": 93
+          },
+          {
+            "treatment": "baricitinib-2mg-od",
+            "events": 19,
+            "total": 185
+          },
+          {
+            "treatment": "baricitinib-4mg-od",
+            "events": 13,
+            "total": 92
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+        "record": "pubmed:35484697",
+        "outcome": "iga-success",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "events": 9,
+            "total": 93
+          },
+          {
+            "treatment": "baricitinib-1mg-od",
+            "events": 12,
+            "total": 93
+          },
+          {
+            "treatment": "baricitinib-2mg-od",
+            "events": 28,
+            "total": 185
+          },
+          {
+            "treatment": "baricitinib-4mg-od",
+            "events": 20,
+            "total": 92
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+        "record": "pubmed:35484697",
+        "outcome": "easi",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "mean": -13.191209999999998,
+            "sd": 12.321837232082112,
+            "total": 93
+          },
+          {
+            "treatment": "baricitinib-1mg-od",
+            "mean": -20.69662,
+            "sd": 13.290628743880704,
+            "total": 93
+          },
+          {
+            "treatment": "baricitinib-2mg-od",
+            "mean": -17.1513,
+            "sd": 11.46644768297924,
+            "total": 185
+          },
+          {
+            "treatment": "baricitinib-4mg-od",
+            "mean": -20.702370000000002,
+            "sd": 12.301250307318846,
+            "total": 92
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+        "record": "pubmed:35484697",
+        "outcome": "poem",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "baricitinib-1mg-od",
+            "mean": -6.24,
+            "sd": 6.8661348661382995,
+            "total": 62
+          },
+          {
+            "treatment": "baricitinib-2mg-od",
+            "mean": -7.27,
+            "sd": 7.249039936432962,
+            "total": 145
+          },
+          {
+            "treatment": "baricitinib-4mg-od",
+            "mean": -9.27,
+            "sd": 6.998476619950945,
+            "total": 67
+          },
+          {
+            "treatment": "placebo",
+            "mean": -4.18,
+            "sd": 6.726492027795767,
+            "total": 55
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+        "record": "pubmed:35484697",
+        "outcome": "dlqi",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "baricitinib-1mg-od",
+            "mean": -6.18,
+            "sd": 5.661411661414492,
+            "total": 62
+          },
+          {
+            "treatment": "baricitinib-2mg-od",
+            "mean": -6.57,
+            "sd": 5.948547721923394,
+            "total": 145
+          },
+          {
+            "treatment": "baricitinib-4mg-od",
+            "mean": -7.95,
+            "sd": 5.770673704170077,
+            "total": 67
+          },
+          {
+            "treatment": "placebo",
+            "mean": -4.95,
+            "sd": 5.576981262295939,
+            "total": 55
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+        "record": "pubmed:35484697",
+        "outcome": "pp-nrs",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "mean": -1.42,
+            "sd": 2.6423603085120697,
+            "total": 93
+          },
+          {
+            "treatment": "baricitinib-1mg-od",
+            "mean": -2.34,
+            "sd": 2.5459238009021403,
+            "total": 93
+          },
+          {
+            "treatment": "baricitinib-2mg-od",
+            "mean": -2.27,
+            "sd": 2.502670573607322,
+            "total": 185
+          },
+          {
+            "treatment": "baricitinib-4mg-od",
+            "mean": -2.84,
+            "sd": 2.5034240551692393,
+            "total": 92
+          }
+        ],
+        "pipeline": [],
+        "note": "The abstract says only that baricitinib 4 mg + TCS was superior to placebo for improvement in itch. It gives no arm-level means or spread.",
+        "referenceNote": null
+      },
+      {
+        "study": "Reich 2022 NCT04345367 (JADE DARE)",
+        "record": "pubmed:35871814",
+        "outcome": "easi-90",
+        "verdict": "different_numbers",
+        "reference": [
+          {
+            "treatment": "abrocitinib-200mg-od",
+            "events": 194,
+            "total": 357
+          },
+          {
+            "treatment": "dupilumab-600mg-300mg-q2w",
+            "events": 151,
+            "total": 360
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "abrocitinib-200mg-od",
+            "events": 101,
+            "total": 354
+          },
+          {
+            "treatment": "dupilumab-600mg-300mg-q2w",
+            "events": 53,
+            "total": 364
+          }
+        ],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Reich 2022 NCT04345367 (JADE DARE)",
+        "record": "pubmed:35871814",
+        "outcome": "serious-adverse-events",
+        "verdict": "not_in_reference",
+        "reference": [],
+        "pipeline": [
+          {
+            "treatment": "abrocitinib-200mg-od",
+            "events": 6,
+            "total": 362
+          },
+          {
+            "treatment": "dupilumab-600mg-300mg-q2w",
+            "events": 6,
+            "total": 365
+          }
+        ],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Reich 2022 NCT04345367 (JADE DARE)",
+        "record": "pubmed:35871814",
+        "outcome": "withdrawals-adverse-events",
+        "verdict": "not_in_reference",
+        "reference": [],
+        "pipeline": [
+          {
+            "treatment": "abrocitinib-200mg-od",
+            "events": 12,
+            "total": 362
+          },
+          {
+            "treatment": "dupilumab-600mg-300mg-q2w",
+            "events": 9,
+            "total": 365
+          }
+        ],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "NCT03747575 (astegolimab)",
+        "record": "pubmed:36041655",
+        "outcome": "easi-75",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "astegolimab-245mg-490mg-q4w",
+            "events": 9,
+            "total": 33
+          },
+          {
+            "treatment": "placebo",
+            "events": 6,
+            "total": 32
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "NCT03747575 (astegolimab)",
+        "record": "pubmed:36041655",
+        "outcome": "iga-success",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "astegolimab-245mg-490mg-q4w",
+            "events": 5,
+            "total": 33
+          },
+          {
+            "treatment": "placebo",
+            "events": 2,
+            "total": 32
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "NCT03747575 (astegolimab)",
+        "record": "pubmed:36041655",
+        "outcome": "serious-adverse-events",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "astegolimab-245mg-490mg-q4w",
+            "events": 1,
+            "total": 34
+          },
+          {
+            "treatment": "placebo",
+            "events": 0,
+            "total": 31
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "NCT03747575 (astegolimab)",
+        "record": "pubmed:36041655",
+        "outcome": "withdrawals-adverse-events",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "astegolimab-245mg-490mg-q4w",
+            "events": 1,
+            "total": 33
+          },
+          {
+            "treatment": "placebo",
+            "events": 0,
+            "total": 32
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Bissonnette 2023 (Spesolimab)",
+        "record": "pubmed:36376738",
+        "outcome": "easi-50",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "spesolimab-600mg-q4w",
+            "events": 10,
+            "total": 33
+          },
+          {
+            "treatment": "placebo",
+            "events": 1,
+            "total": 18
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Bissonnette 2023 (Spesolimab)",
+        "record": "pubmed:36376738",
+        "outcome": "easi-75",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "spesolimab-600mg-q4w",
+            "events": 5,
+            "total": 33
+          },
+          {
+            "treatment": "placebo",
+            "events": 1,
+            "total": 18
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Bissonnette 2023 (Spesolimab)",
+        "record": "pubmed:36376738",
+        "outcome": "iga-success",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "spesolimab-600mg-q4w",
+            "events": 3,
+            "total": 33
+          },
+          {
+            "treatment": "placebo",
+            "events": 0,
+            "total": 18
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Bissonnette 2023 (Spesolimab)",
+        "record": "pubmed:36376738",
+        "outcome": "serious-adverse-events",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "spesolimab-600mg-q4w",
+            "events": 3,
+            "total": 33
+          },
+          {
+            "treatment": "placebo",
+            "events": 1,
+            "total": 18
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Bissonnette 2023 (Spesolimab)",
+        "record": "pubmed:36376738",
+        "outcome": "withdrawals-adverse-events",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "spesolimab-600mg-q4w",
+            "events": 5,
+            "total": 33
+          },
+          {
+            "treatment": "placebo",
+            "events": 3,
+            "total": 18
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Bissonnette 2023 (Spesolimab)",
+        "record": "pubmed:36376738",
+        "outcome": "easi",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "spesolimab-600mg-q4w",
+            "mean": -10.0435,
+            "sd": 2.5970000000000004,
+            "total": 28
+          },
+          {
+            "treatment": "placebo",
+            "mean": -3.2472000000000003,
+            "sd": 3.7752000000000003,
+            "total": 12
+          }
+        ],
+        "pipeline": [],
+        "note": "The abstract gives only the mean percentage change in EASI from baseline to Week 16 for each arm (-37.9% spesolimab vs -12.3% placebo), the adjusted mean difference (-25.6%, p = 0.149) and a sensitivity analysis. It gives no measure of spread for either arm and no number analysed per arm, and percentage change is not the absolute change on the EASI scale.",
+        "referenceNote": null
+      },
+      {
+        "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+        "record": "pubmed:36509097",
+        "outcome": "dlqi",
+        "verdict": "different_numbers",
+        "reference": [
+          {
+            "treatment": "rocatinlimab-150mg-q4w",
+            "mean": -2.59,
+            "sd": 7.8918873478026486,
+            "total": 52
+          },
+          {
+            "treatment": "rocatinlimab-600mg-q4w",
+            "mean": -4.66,
+            "sd": 8.204619480466155,
+            "total": 52
+          },
+          {
+            "treatment": "rocatinlimab-300mg-q2w",
+            "mean": -6.28,
+            "sd": 7.726323277569028,
+            "total": 52
+          },
+          {
+            "treatment": "rocatinlimab-600mg-q2w",
+            "mean": -4.93,
+            "sd": 7.817265246689877,
+            "total": 54
+          },
+          {
+            "treatment": "placebo",
+            "mean": 0.19,
+            "sd": 7.9929562873386875,
+            "total": 57
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "rocatinlimab-150mg-q4w",
+            "mean": -2.59,
+            "sd": 7.704692177954345,
+            "total": 52
+          },
+          {
+            "treatment": "rocatinlimab-600mg-q4w",
+            "mean": -4.66,
+            "sd": 8.010006320204283,
+            "total": 52
+          },
+          {
+            "treatment": "rocatinlimab-300mg-q2w",
+            "mean": -6.28,
+            "sd": 7.543055279116144,
+            "total": 52
+          },
+          {
+            "treatment": "rocatinlimab-600mg-q2w",
+            "mean": -4.93,
+            "sd": 7.638832821740539,
+            "total": 54
+          },
+          {
+            "treatment": "placebo",
+            "mean": 0.19,
+            "sd": 7.820281559670359,
+            "total": 57
+          }
+        ],
+        "note": "SD derived from the 95% CI of the mean for KHK4083 150 mg SC Q4W, KHK4083 600 mg SC Q4W, KHK4083 300 mg SC Q2W, KHK4083 600 mg SC Q2W, Placebo/KHK4083 600 mg (Cochrane Handbook 6.5.2.2).",
+        "referenceNote": null
+      },
+      {
+        "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+        "record": "pubmed:36509097",
+        "outcome": "pp-nrs",
+        "verdict": "different_numbers",
+        "reference": [
+          {
+            "treatment": "rocatinlimab-150mg-q4w",
+            "mean": -2.04,
+            "sd": 3.1641133422425534,
+            "total": 52
+          },
+          {
+            "treatment": "rocatinlimab-600mg-q4w",
+            "mean": -3.02,
+            "sd": 3.2193013656537603,
+            "total": 52
+          },
+          {
+            "treatment": "rocatinlimab-300mg-q2w",
+            "mean": -3.6,
+            "sd": 3.108925318831347,
+            "total": 52
+          },
+          {
+            "treatment": "rocatinlimab-600mg-q2w",
+            "mean": -2.81,
+            "sd": 3.1306553865640527,
+            "total": 54
+          },
+          {
+            "treatment": "placebo",
+            "mean": -1.31,
+            "sd": 3.1394021080390506,
+            "total": 57
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "rocatinlimab-150mg-q4w",
+            "mean": -2.04,
+            "sd": 3.0890607333523246,
+            "total": 52
+          },
+          {
+            "treatment": "rocatinlimab-600mg-q4w",
+            "mean": -3.02,
+            "sd": 3.142939699631726,
+            "total": 52
+          },
+          {
+            "treatment": "rocatinlimab-300mg-q2w",
+            "mean": -3.6,
+            "sd": 3.035181767072925,
+            "total": 52
+          },
+          {
+            "treatment": "rocatinlimab-600mg-q2w",
+            "mean": -2.81,
+            "sd": 3.059196837483621,
+            "total": 54
+          },
+          {
+            "treatment": "placebo",
+            "mean": -1.31,
+            "sd": 3.0715804680151053,
+            "total": 57
+          }
+        ],
+        "note": "SD derived from the 95% CI of the mean for KHK4083 150 mg SC Q4W, KHK4083 600 mg SC Q4W, KHK4083 300 mg SC Q2W, KHK4083 600 mg SC Q2W, Placebo/KHK4083 600 mg (Cochrane Handbook 6.5.2.2).",
+        "referenceNote": null
+      },
+      {
+        "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+        "record": "pubmed:36588137",
+        "outcome": "withdrawals-adverse-events",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "events": 3,
+            "total": 34
+          },
+          {
+            "treatment": "risankizumab-150mg-wk-0-4",
+            "events": 2,
+            "total": 69
+          },
+          {
+            "treatment": "risankizumab-300mg-wk-0-4",
+            "events": 1,
+            "total": 69
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+        "record": "pubmed:36588137",
+        "outcome": "easi",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "mean": -8.804590000000001,
+            "sd": 11.928610485847587,
+            "total": 17
+          },
+          {
+            "treatment": "risankizumab-150mg-wk-0-4",
+            "mean": -12.069916,
+            "sd": 13.284366615063496,
+            "total": 51
+          },
+          {
+            "treatment": "risankizumab-300mg-wk-0-4",
+            "mean": -13.02693,
+            "sd": 11.952485823470655,
+            "total": 43
+          }
+        ],
+        "pipeline": [],
+        "note": "Held for the Maintainer: Reported as percent change rather than absolute change in EASI score points. The spread is unlabelled but treated as the SE of the LS mean.",
+        "referenceNote": null
+      },
+      {
+        "study": "Simpson 2023 (ADhere)",
+        "record": "pubmed:36630140",
+        "outcome": "easi-50",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "events": 37,
+            "total": 66
+          },
+          {
+            "treatment": "lebrikizumab-500mg-250mg-q2w",
+            "events": 116,
+            "total": 145
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Simpson 2023 (ADhere)",
+        "record": "pubmed:36630140",
+        "outcome": "serious-adverse-events",
+        "verdict": "different_numbers",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "events": 1,
+            "total": 66
+          },
+          {
+            "treatment": "lebrikizumab-500mg-250mg-q2w",
+            "events": 2,
+            "total": 145
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "placebo",
+            "events": 1,
+            "total": 75
+          },
+          {
+            "treatment": "lebrikizumab-500mg-250mg-q2w",
+            "events": 2,
+            "total": 153
+          }
+        ],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Simpson 2023 (ADhere)",
+        "record": "pubmed:36630140",
+        "outcome": "withdrawals-adverse-events",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "events": 0,
+            "total": 66
+          },
+          {
+            "treatment": "lebrikizumab-500mg-250mg-q2w",
+            "events": 3,
+            "total": 145
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Simpson 2023 (ADhere)",
+        "record": "pubmed:36630140",
+        "outcome": "easi",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "mean": -14.0184,
+            "sd": 10.938205308001857,
+            "total": 66
+          },
+          {
+            "treatment": "lebrikizumab-500mg-250mg-q2w",
+            "mean": -21.2736,
+            "sd": 13.675638963134409,
+            "total": 145
+          }
+        ],
+        "pipeline": [],
+        "note": "Held for the Maintainer: The Outcome is the absolute change in EASI score, not the percent change; the spread is given without a type and is taken as the SE of the LS mean.",
+        "referenceNote": null
+      },
+      {
+        "study": "Simpson 2023 (ADhere)",
+        "record": "pubmed:36630140",
+        "outcome": "poem",
+        "verdict": "different_numbers",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "mean": -6.2,
+            "sd": 6.577537533150229,
+            "total": 40
+          },
+          {
+            "treatment": "lebrikizumab-500mg-250mg-q2w",
+            "mean": -10.2,
+            "sd": 7.034912934784622,
+            "total": 101
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "placebo",
+            "mean": -6.24,
+            "sd": 6.564888422509556,
+            "total": 40
+          },
+          {
+            "treatment": "lebrikizumab-500mg-250mg-q2w",
+            "mean": -10.23,
+            "sd": 7.306259576554887,
+            "total": 101
+          }
+        ],
+        "note": "SD derived from the standard error for Placebo +Topical Corticosteroid, Lebrikizumab + Topical Corticosteroid (Cochrane Handbook 6.5.2.2).",
+        "referenceNote": null
+      },
+      {
+        "study": "Simpson 2023 (ADhere)",
+        "record": "pubmed:36630140",
+        "outcome": "dlqi",
+        "verdict": "different_numbers",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "mean": -6.5,
+            "sd": 13.568714014231416,
+            "total": 51
+          },
+          {
+            "treatment": "lebrikizumab-500mg-250mg-q2w",
+            "mean": -9.8,
+            "sd": 18.792551716038993,
+            "total": 109
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "placebo",
+            "mean": -6.46,
+            "sd": 13.247349734946987,
+            "total": 51
+          },
+          {
+            "treatment": "lebrikizumab-500mg-250mg-q2w",
+            "mean": -9.79,
+            "sd": 18.94915631367265,
+            "total": 109
+          }
+        ],
+        "note": "SD derived from the standard error for Placebo +Topical Corticosteroid, Lebrikizumab + Topical Corticosteroid (Cochrane Handbook 6.5.2.2).",
+        "referenceNote": null
+      },
+      {
+        "study": "Simpson 2023 (ADhere)",
+        "record": "pubmed:36630140",
+        "outcome": "pp-nrs",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "mean": -2.414,
+            "sd": 3.45429291172593,
+            "total": 63
+          },
+          {
+            "treatment": "lebrikizumab-500mg-250mg-q2w",
+            "mean": -3.7011000000000003,
+            "sd": 3.8729578812581993,
+            "total": 139
+          }
+        ],
+        "pipeline": [],
+        "note": "Held for the Maintainer: The Outcome is the absolute change in peak pruritus NRS, not the percent change; the spread is given without a type and is taken as the SE of the LS mean.",
+        "referenceNote": null
+      },
+      {
+        "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+        "record": "pubmed:36695074",
+        "outcome": "easi-50",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "etrasimod-1mg-od",
+            "events": 29,
+            "total": 47
+          },
+          {
+            "treatment": "etrasimod-2mg-od",
+            "events": 31,
+            "total": 47
+          },
+          {
+            "treatment": "placebo",
+            "events": 24,
+            "total": 46
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+        "record": "pubmed:36695074",
+        "outcome": "easi-75",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "etrasimod-1mg-od",
+            "events": 13,
+            "total": 47
+          },
+          {
+            "treatment": "etrasimod-2mg-od",
+            "events": 18,
+            "total": 47
+          },
+          {
+            "treatment": "placebo",
+            "events": 12,
+            "total": 46
+          }
+        ],
+        "pipeline": [],
+        "note": "The abstract states only that the EASI-75 response at week 12 was not significant versus placebo, with no counts or percentages.",
+        "referenceNote": null
+      },
+      {
+        "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+        "record": "pubmed:36695074",
+        "outcome": "easi-90",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "etrasimod-1mg-od",
+            "events": 9,
+            "total": 47
+          },
+          {
+            "treatment": "etrasimod-2mg-od",
+            "events": 7,
+            "total": 47
+          },
+          {
+            "treatment": "placebo",
+            "events": 5,
+            "total": 46
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+        "record": "pubmed:36695074",
+        "outcome": "iga-success",
+        "verdict": "different_arms",
+        "reference": [
+          {
+            "treatment": "etrasimod-1mg-od",
+            "events": 7,
+            "total": 47
+          },
+          {
+            "treatment": "etrasimod-2mg-od",
+            "events": 14,
+            "total": 47
+          },
+          {
+            "treatment": "placebo",
+            "events": 6,
+            "total": 46
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "etrasimod-2mg-od",
+            "events": 14,
+            "total": 47
+          },
+          {
+            "treatment": "placebo",
+            "events": 6,
+            "total": 46
+          }
+        ],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+        "record": "pubmed:36695074",
+        "outcome": "withdrawals-adverse-events",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "etrasimod-1mg-od",
+            "events": 2,
+            "total": 47
+          },
+          {
+            "treatment": "etrasimod-2mg-od",
+            "events": 5,
+            "total": 47
+          },
+          {
+            "treatment": "placebo",
+            "events": 0,
+            "total": 46
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+        "record": "pubmed:36695074",
+        "outcome": "easi",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "etrasimod-1mg-od",
+            "mean": -15.027200000000002,
+            "sd": 13.56605070905681,
+            "total": 47
+          },
+          {
+            "treatment": "etrasimod-2mg-od",
+            "mean": -14.586000000000002,
+            "sd": 13.646850980142625,
+            "total": 47
+          },
+          {
+            "treatment": "placebo",
+            "mean": -12.438799999999999,
+            "sd": 14.585045765310179,
+            "total": 46
+          }
+        ],
+        "pipeline": [],
+        "note": "The abstract gives only the mean percent change in EASI at week 12 (-57.2% for 2 mg vs -48.4% for placebo, p = 0.18), with no measure of spread and no data for the 1 mg arm.",
+        "referenceNote": null
+      },
+      {
+        "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+        "record": "pubmed:36695074",
+        "outcome": "poem",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "mean": -4.0,
+            "sd": 9.86224267607811,
+            "total": 46
+          },
+          {
+            "treatment": "etrasimod-1mg-od",
+            "mean": -8.2,
+            "sd": 9.96886461448327,
+            "total": 47
+          },
+          {
+            "treatment": "etrasimod-2mg-od",
+            "mean": -8.4,
+            "sd": 9.619079891168068,
+            "total": 47
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+        "record": "pubmed:36695074",
+        "outcome": "dlqi",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "mean": -4.2,
+            "sd": 8.824111868069888,
+            "total": 46
+          },
+          {
+            "treatment": "etrasimod-1mg-od",
+            "mean": -5.9,
+            "sd": 8.919510444537663,
+            "total": 47
+          },
+          {
+            "treatment": "etrasimod-2mg-od",
+            "mean": -7.6,
+            "sd": 8.744618082880061,
+            "total": 47
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+        "record": "pubmed:36695074",
+        "outcome": "pp-nrs",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "placebo",
+            "mean": -1.8163999999999998,
+            "sd": 4.444584032685869,
+            "total": 46
+          },
+          {
+            "treatment": "etrasimod-1mg-od",
+            "mean": -3.0239999999999996,
+            "sd": 4.589175569895457,
+            "total": 47
+          },
+          {
+            "treatment": "etrasimod-2mg-od",
+            "mean": -2.7962000000000002,
+            "sd": 4.560493222583609,
+            "total": 47
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Weidinger 2023 (Amlitelimab)",
+        "record": "pubmed:37463508",
+        "outcome": "easi-50",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "amlitelimab-200mg-100mg-q4w",
+            "events": 18,
+            "total": 27
+          },
+          {
+            "treatment": "amlitelimab-500mg-250mg-q4w",
+            "events": 19,
+            "total": 27
+          },
+          {
+            "treatment": "placebo",
+            "events": 10,
+            "total": 24
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Weidinger 2023 (Amlitelimab)",
+        "record": "pubmed:37463508",
+        "outcome": "easi-75",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "amlitelimab-200mg-100mg-q4w",
+            "events": 16,
+            "total": 27
+          },
+          {
+            "treatment": "amlitelimab-500mg-250mg-q4w",
+            "events": 14,
+            "total": 27
+          },
+          {
+            "treatment": "placebo",
+            "events": 6,
+            "total": 24
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Weidinger 2023 (Amlitelimab)",
+        "record": "pubmed:37463508",
+        "outcome": "easi-90",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "amlitelimab-200mg-100mg-q4w",
+            "events": 9,
+            "total": 27
+          },
+          {
+            "treatment": "amlitelimab-500mg-250mg-q4w",
+            "events": 8,
+            "total": 27
+          },
+          {
+            "treatment": "placebo",
+            "events": 3,
+            "total": 24
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Weidinger 2023 (Amlitelimab)",
+        "record": "pubmed:37463508",
+        "outcome": "iga-success",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "amlitelimab-200mg-100mg-q4w",
+            "events": 12,
+            "total": 27
+          },
+          {
+            "treatment": "amlitelimab-500mg-250mg-q4w",
+            "events": 10,
+            "total": 27
+          },
+          {
+            "treatment": "placebo",
+            "events": 2,
+            "total": 24
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Weidinger 2023 (Amlitelimab)",
+        "record": "pubmed:37463508",
+        "outcome": "serious-adverse-events",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "amlitelimab-200mg-100mg-q4w",
+            "events": 1,
+            "total": 29
+          },
+          {
+            "treatment": "amlitelimab-500mg-250mg-q4w",
+            "events": 0,
+            "total": 30
+          },
+          {
+            "treatment": "placebo",
+            "events": 0,
+            "total": 29
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Weidinger 2023 (Amlitelimab)",
+        "record": "pubmed:37463508",
+        "outcome": "withdrawals-adverse-events",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "amlitelimab-200mg-100mg-q4w",
+            "events": 0,
+            "total": 29
+          },
+          {
+            "treatment": "amlitelimab-500mg-250mg-q4w",
+            "events": 0,
+            "total": 30
+          },
+          {
+            "treatment": "placebo",
+            "events": 3,
+            "total": 29
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Weidinger 2023 (Amlitelimab)",
+        "record": "pubmed:37463508",
+        "outcome": "easi",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "amlitelimab-200mg-100mg-q4w",
+            "mean": -25.9,
+            "sd": 14.537468830577076,
+            "total": 20
+          },
+          {
+            "treatment": "amlitelimab-500mg-250mg-q4w",
+            "mean": -21.5,
+            "sd": 11.783462988442745,
+            "total": 22
+          },
+          {
+            "treatment": "placebo",
+            "mean": -18.499999999999996,
+            "sd": 17.306646122227146,
+            "total": 16
+          }
+        ],
+        "pipeline": [],
+        "note": "Held for the Maintainer: The source reports percentage change in EASI, not absolute change in EASI score points, so it is not on the scale the Outcome names.",
+        "referenceNote": null
+      },
+      {
+        "study": "Weidinger 2023 (Amlitelimab)",
+        "record": "pubmed:37463508",
+        "outcome": "poem",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "amlitelimab-200mg-100mg-q4w",
+            "mean": -10.3,
+            "sd": 8.980868554878198,
+            "total": 18
+          },
+          {
+            "treatment": "amlitelimab-500mg-250mg-q4w",
+            "mean": -10.8,
+            "sd": 8.676404785393544,
+            "total": 19
+          },
+          {
+            "treatment": "placebo",
+            "mean": -7.699999999999999,
+            "sd": 7.692398845613766,
+            "total": 16
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Weidinger 2023 (Amlitelimab)",
+        "record": "pubmed:37463508",
+        "outcome": "dlqi",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "amlitelimab-200mg-100mg-q4w",
+            "mean": -8.3,
+            "sd": 7.517978451685001,
+            "total": 18
+          },
+          {
+            "treatment": "amlitelimab-500mg-250mg-q4w",
+            "mean": -10.4,
+            "sd": 8.17251491280377,
+            "total": 21
+          },
+          {
+            "treatment": "placebo",
+            "mean": -7.099999999999998,
+            "sd": 7.82099737885137,
+            "total": 16
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Weidinger 2023 (Amlitelimab)",
+        "record": "pubmed:37463508",
+        "outcome": "pp-nrs",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "amlitelimab-200mg-100mg-q4w",
+            "mean": -3.8000000000000003,
+            "sd": 2.4168160873347393,
+            "total": 13
+          },
+          {
+            "treatment": "amlitelimab-500mg-250mg-q4w",
+            "mean": -3.9000000000000004,
+            "sd": 2.508385935218104,
+            "total": 19
+          },
+          {
+            "treatment": "placebo",
+            "mean": -3.1000000000000005,
+            "sd": 2.6126614782631146,
+            "total": 13
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Zhao 2023 (CM310)",
+        "record": "pubmed:37482623",
+        "outcome": "iga-success",
+        "verdict": "different_numbers",
+        "reference": [
+          {
+            "treatment": "cm310-600mg-300mg-q2w",
+            "events": 22,
+            "total": 40
+          },
+          {
+            "treatment": "cm310-300mg-150mg-q2w",
+            "events": 30,
+            "total": 40
+          },
+          {
+            "treatment": "placebo",
+            "events": 12,
+            "total": 40
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "cm310-600mg-300mg-q2w",
+            "events": 9,
+            "total": 40
+          },
+          {
+            "treatment": "cm310-300mg-150mg-q2w",
+            "events": 12,
+            "total": 40
+          },
+          {
+            "treatment": "placebo",
+            "events": 5,
+            "total": 40
+          }
+        ],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Zhao 2023 (CM310)",
+        "record": "pubmed:37482623",
+        "outcome": "withdrawals-adverse-events",
+        "verdict": "different_numbers",
+        "reference": [
+          {
+            "treatment": "cm310-600mg-300mg-q2w",
+            "events": 0,
+            "total": 40
+          },
+          {
+            "treatment": "cm310-300mg-150mg-q2w",
+            "events": 1,
+            "total": 40
+          },
+          {
+            "treatment": "placebo",
+            "events": 0,
+            "total": 40
+          }
+        ],
+        "pipeline": [
+          {
+            "treatment": "cm310-600mg-300mg-q2w",
+            "events": 0,
+            "total": 40
+          },
+          {
+            "treatment": "cm310-300mg-150mg-q2w",
+            "events": 1,
+            "total": 40
+          },
+          {
+            "treatment": "placebo",
+            "events": 1,
+            "total": 40
+          }
+        ],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Zhao 2023 (CM310)",
+        "record": "pubmed:37482623",
+        "outcome": "easi",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "cm310-600mg-300mg-q2w",
+            "mean": -21.49875,
+            "sd": 8.633018012259676,
+            "total": 40
+          },
+          {
+            "treatment": "cm310-300mg-150mg-q2w",
+            "mean": -21.19935,
+            "sd": 10.079507059573897,
+            "total": 40
+          },
+          {
+            "treatment": "placebo",
+            "mean": -13.45536,
+            "sd": 9.806349515288552,
+            "total": 40
+          }
+        ],
+        "pipeline": [],
+        "note": "Held for the Maintainer: This is a percent change, not an absolute change in EASI, and it is at week 24, 8 weeks after treatment stopped, rather than at the week-16 primary timepoint.",
+        "referenceNote": null
+      },
+      {
+        "study": "Zhao 2023 (CM310)",
+        "record": "pubmed:37482623",
+        "outcome": "dlqi",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "cm310-600mg-300mg-q2w",
+            "mean": -10.3,
+            "sd": 6.957010852370436,
+            "total": 40
+          },
+          {
+            "treatment": "cm310-300mg-150mg-q2w",
+            "mean": -6.5,
+            "sd": 6.957010852370436,
+            "total": 40
+          },
+          {
+            "treatment": "placebo",
+            "mean": -4.1,
+            "sd": 7.58946638440411,
+            "total": 40
+          }
+        ],
+        "pipeline": [],
+        "note": "Held for the Maintainer: The change is measured at week 24, after an 8-week off-treatment follow-up, not at the week-16 end of treatment.",
+        "referenceNote": null
+      },
+      {
+        "study": "Zhao 2023 (CM310)",
+        "record": "pubmed:37482623",
+        "outcome": "pp-nrs",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "cm310-600mg-300mg-q2w",
+            "mean": -3.51288,
+            "sd": 2.707162659316946,
+            "total": 40
+          },
+          {
+            "treatment": "cm310-300mg-150mg-q2w",
+            "mean": -2.4684,
+            "sd": 2.7438450801748995,
+            "total": 40
+          },
+          {
+            "treatment": "placebo",
+            "mean": -1.26882,
+            "sd": 3.0034048305215197,
+            "total": 40
+          }
+        ],
+        "pipeline": [],
+        "note": "Held for the Maintainer: This is a percent change, not an absolute change in PP-NRS, and it is measured at week 24 off treatment rather than at week 16.",
+        "referenceNote": null
+      },
+      {
+        "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+        "record": "pubmed:37562034",
+        "outcome": "easi-50",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "dupilumab-600mg-300mg-q2w",
+            "events": 97,
+            "total": 109
+          },
+          {
+            "treatment": "placebo",
+            "events": 28,
+            "total": 48
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+        "record": "pubmed:37562034",
+        "outcome": "easi-75",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "dupilumab-600mg-300mg-q2w",
+            "events": 66,
+            "total": 109
+          },
+          {
+            "treatment": "placebo",
+            "events": 14,
+            "total": 48
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+        "record": "pubmed:37562034",
+        "outcome": "easi-90",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "dupilumab-600mg-300mg-q2w",
+            "events": 44,
+            "total": 109
+          },
+          {
+            "treatment": "placebo",
+            "events": 7,
+            "total": 48
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+        "record": "pubmed:37562034",
+        "outcome": "serious-adverse-events",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "dupilumab-600mg-300mg-q2w",
+            "events": 2,
+            "total": 127
+          },
+          {
+            "treatment": "placebo",
+            "events": 1,
+            "total": 61
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+        "record": "pubmed:37562034",
+        "outcome": "withdrawals-adverse-events",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "dupilumab-600mg-300mg-q2w",
+            "events": 3,
+            "total": 127
+          },
+          {
+            "treatment": "placebo",
+            "events": 1,
+            "total": 61
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+        "record": "pubmed:37562034",
+        "outcome": "easi",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "dupilumab-600mg-300mg-q2w",
+            "mean": -20.1,
+            "sd": 11.607239120479944,
+            "total": 109
+          },
+          {
+            "treatment": "placebo",
+            "mean": -13.2,
+            "sd": 11.52046006025801,
+            "total": 48
+          }
+        ],
+        "pipeline": [],
+        "note": "The abstract lists EASI as a secondary or exploratory endpoint but gives no numbers for it.",
+        "referenceNote": null
+      },
+      {
+        "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+        "record": "pubmed:37562034",
+        "outcome": "poem",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "dupilumab-600mg-300mg-q2w",
+            "mean": -13.63,
+            "sd": 7.496,
+            "total": 90
+          },
+          {
+            "treatment": "placebo",
+            "mean": -4.44,
+            "sd": 6.824000000000001,
+            "total": 39
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+        "record": "pubmed:37562034",
+        "outcome": "dlqi",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "dupilumab-600mg-300mg-q2w",
+            "mean": -11.82,
+            "sd": 6.503,
+            "total": 90
+          },
+          {
+            "treatment": "placebo",
+            "mean": -7.54,
+            "sd": 6.801,
+            "total": 39
+          }
+        ],
+        "pipeline": [],
+        "note": null,
+        "referenceNote": null
+      },
+      {
+        "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+        "record": "pubmed:37562034",
+        "outcome": "pp-nrs",
+        "verdict": "not_extracted",
+        "reference": [
+          {
+            "treatment": "dupilumab-600mg-300mg-q2w",
+            "mean": -3.9375,
+            "sd": 2.295,
+            "total": 110
+          },
+          {
+            "treatment": "placebo",
+            "mean": -1.7708,
+            "sd": 2.2876,
+            "total": 48
+          }
+        ],
+        "pipeline": [],
+        "note": "The abstract gives only the between-group least squares mean difference in percentage change in PP NRS at week 12 (LSMD -27.9%, P < 0.001), with no means or spread for either arm.",
+        "referenceNote": null
+      }
+    ]
+  },
+  "rob": {
+    "overall": {
+      "agreed": 0,
+      "total": 0,
+      "kappa": null
+    },
+    "domains": [],
+    "disagreements": []
+  }
+}
