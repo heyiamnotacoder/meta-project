@@ -117,7 +117,7 @@ def test_the_report_names_the_prompt_set_and_stays_with_the_tuning_reports(
     check = run_seed_study_check(
         BACK_TEST,
         RULE,
-        screening.LIVE_PROMPT_SET,
+        screening.PROMPT_SETS.get("screening-2"),
         pubmed=FakePubMed(),
         llm=ScriptedLlm(),
         ran_on=RAN_ON,
