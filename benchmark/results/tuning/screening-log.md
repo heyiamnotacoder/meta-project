@@ -88,6 +88,22 @@ What it still gets wrong: nothing is lost or wrongly included. Its disagreements
 
 **Overfitting.** screening-4's comparator and pooled-analysis lines answer disagreements seen on the tuning Batches, so its tuning scores flatter it more than screening-3's. They are worded as general readings of the protocol, and #97's Held-out Batches (never run here) measure whether they generalise.
 
+## Held-out run: screening-4, frozen (#97)
+
+#97 locked screening-4 (its fingerprint `sha256:65e2bbdb16f7e0ab63c99831972250a2c21f0038228aebc9b048b0553fdd6285`, the one every tuning report above carries, is in `lock.json`) and made it the live set, then ran it once on each pilot's Held-out Batches, which no Tuning Run had seen. These are the screening figures for the paper and PROSPERO, apart from the tuning scores above. A miss would be reported as it is: the Held-out Batches are not tuned on, and another attempt would need new held-out records.
+
+| Pilot | Held-out Batches | Records | Sensitivity (triage) | Specificity | Uncertain | Report |
+|---|---|---|---|---|---|---|
+| Topical | 7, 8, 9, 12 | 800 | 8/8 = 100% (8/8) | 788/790 = 99.7% | 1/800 = 0.1% | `screening--topical-ad--screening-4--held-out.json` |
+| Systemic | 2, 5, 9, 19 | 799 | not run yet | | | |
+
+**Topical, against the thresholds:** sensitivity at least 95% overall (100%) and 98% at triage (100%), uncertain at most 5% (0.1%), specificity at least 90% (99.7%). It meets all four. Its three disagreements with the reference:
+- **A retracted trial kept.** The reference excludes a tacrolimus versus hydrocortisone trial in children because a later notice retracts it; the trial's own abstract doesn't say so, and the model can't see the notice. In the daily run a retraction raises an Escalation once it is known (ADR-0009).
+- **An economic model kept.** A cost comparison built on two trials' data, which the model read as a secondary analysis of those trials; the reference reads it as a model that only takes trial results as inputs.
+- **One record held as uncertain:** a five-year questionnaire follow-up of children treated with tacrolimus or corticosteroids, with no abstract, which could be a later report of a randomised trial or an observational follow-up.
+
+**Systemic** waits on the Maintainer's answer on child-only trials (#96, ADR-0029): three of the studies its Held-out Batches include are child-only trials, and the Held-out Batches are run once, so they are run under the rule the Maintainer confirms.
+
 ## Cost
 
 Tuning Runs and Seed-study checks on the Claude subscription, 2026-12-10 and 11, logged in `llm-spend/benchmark/2026-12.jsonl` at API-equivalent prices: about $22 for screening-3 and the baselines' Batches (7,207 calls), about $29 more for screening-4 and screening-2 on all tuning Batches (1,258 calls, nearly all eligibility calls, since triage replies were reused), and about $4 for the first baseline runs and the systemic back-test so far (logged in the main checkout, added with the back-test's report). Replies were shared between Prompt Sets through one reply file per pilot, so each candidate reused earlier triage answers wherever the request was the same.
