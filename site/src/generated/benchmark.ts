@@ -186,7 +186,10 @@ export interface ExtractionAgreement {
   arms: Rate;
   notExtracted: {
     study: string;
-    record: string;
+    /**
+     * The record extracted from; null when the study had none.
+     */
+    record: string | null;
     reason: string;
   }[];
   disagreements: ExtractionDisagreement[];

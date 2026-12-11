@@ -611,8 +611,16 @@
                 "minLength": 1
               },
               "record": {
-                "type": "string",
-                "minLength": 1
+                "description": "The record extracted from; null when the study had none.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               },
               "reason": {
                 "type": "string",

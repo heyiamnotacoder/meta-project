@@ -456,6 +456,13 @@ def test_seed_studies_are_extracted_from_their_own_report_fetched_by_pmid(
         ),
         ("Gone", "PubMed no longer has PMID 7."),
     ]
+    report = json.loads(
+        write_extraction_tuning_report(result, tmp_path / "results", "abc123").read_text()
+    )
+    assert [n["record"] for n in report["references"][0]["extraction"]["notExtracted"]] == [
+        None,  # no record of its own to extract it from
+        None,
+    ]
 
 
 def test_reports_go_to_the_tuning_folder_stay_off_the_site_and_held_out_is_written_once(

@@ -99,7 +99,8 @@ DataRowJson = CountArmJson | MeanArmJson | ContrastJson
 
 class NotExtractedJson(TypedDict):
     study: str
-    record: str
+    record: str | None
+    """None when the study had no record to extract it from."""
     reason: str
 
 
@@ -257,7 +258,8 @@ def extraction_agreement_json(
         "outcomes": rate_json(score.outcomes),
         "arms": rate_json(score.arms),
         "notExtracted": [
-            {"study": n.study, "record": n.record, "reason": n.reason} for n in not_extracted
+            {"study": n.study, "record": n.record or None, "reason": n.reason}
+            for n in not_extracted
         ],
         "disagreements": [_outcome_comparison(c) for c in score.disagreements],
     }
