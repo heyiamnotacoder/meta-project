@@ -120,10 +120,11 @@ def from_extraction(
     differently from the Outcome it is closest to. Raised once per record, so a record
     the Maintainer has decided on goes ahead with their decision instead. One Outcome's
     data may be mapped to any other Outcome of its kind that `study` reports nothing for
-    as defined."""
-    if not mismatches:
-        return ()
+    as defined. A trial of an age group the Living Meta-analysis doesn't analyse raises
+    none: no Outcome would pool its data (#121)."""
     definition = state.definition
+    if not mismatches or not definition.analyses(study):
+        return ()
     # Not its own Outcome either: `/include` already puts it there.
     reported = {*study.outcomes, *study.reported_without_data, *(m.outcome for m in mismatches)}
     kinds = {o.id: o.kind for o in definition.outcomes}

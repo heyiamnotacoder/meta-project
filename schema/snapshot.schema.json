@@ -453,7 +453,8 @@
             "no-events-in-any-arm",
             "no-events-in-two-arms",
             "held-for-maintainer",
-            "excluded-by-maintainer"
+            "excluded-by-maintainer",
+            "other-age-group"
           ]
         },
         "reasonLabel": { "type": "string", "minLength": 1 },

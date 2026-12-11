@@ -167,6 +167,8 @@ def _extract(
 ) -> Extraction:
     answer = {
         "study_label": "TRIAL-1",
+        "age_group": "adults",
+        "ages": None,
         "design": dict(design),
         "outcomes": outcomes,
         "outcome_mismatches": mismatches or [],

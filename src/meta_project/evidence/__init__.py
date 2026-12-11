@@ -31,6 +31,7 @@ from meta_project.evidence._files import (
 )
 from meta_project.evidence._ledger import LEDGER_FILE, append_to_ledger, read_ledger
 from meta_project.evidence._types import (
+    AGE_GROUPS,
     DUMMY_SOURCE,
     EFFECT_MEASURES,
     ELIGIBILITY_DECISIONS,
@@ -38,6 +39,7 @@ from meta_project.evidence._types import (
     EXCLUSION_CATEGORIES,
     EXCLUSION_RULES,
     HUMAN_DECISIONS,
+    LEFT_OUT_REASONS,
     OUTCOME_KINDS,
     RECORD_KINDS,
     ROB1_DOMAINS,
@@ -49,6 +51,7 @@ from meta_project.evidence._types import (
     STUDY_DESIGNS,
     STUDY_REPORTS,
     TRIAGE_DECISIONS,
+    AgeGroup,
     Analysis,
     ArmContrast,
     ArmCount,
@@ -75,6 +78,7 @@ from meta_project.evidence._types import (
     HumanDecision,
     IncludedStudy,
     LedgerEntry,
+    LeftOutReason,
     LivingMetaAnalysisDefinition,
     LogNormalVariance,
     NoDataReason,
@@ -119,6 +123,7 @@ from meta_project.evidence._types import (
 )
 
 __all__ = [
+    "AGE_GROUPS",
     "DUMMY_SOURCE",
     "EFFECT_MEASURES",
     "ELIGIBILITY_DECISIONS",
@@ -126,6 +131,7 @@ __all__ = [
     "EXCLUSION_CATEGORIES",
     "EXCLUSION_RULES",
     "HUMAN_DECISIONS",
+    "LEFT_OUT_REASONS",
     "OUTCOME_KINDS",
     "RECORD_KINDS",
     "ROB1_DOMAINS",
@@ -137,6 +143,7 @@ __all__ = [
     "STUDY_DESIGNS",
     "STUDY_REPORTS",
     "TRIAGE_DECISIONS",
+    "AgeGroup",
     "Analysis",
     "ArmContrast",
     "ArmCount",
@@ -164,6 +171,7 @@ __all__ = [
     "HumanDecision",
     "IncludedStudy",
     "LedgerEntry",
+    "LeftOutReason",
     "LivingMetaAnalysisDefinition",
     "LogNormalVariance",
     "NoDataReason",

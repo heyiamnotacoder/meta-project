@@ -27,7 +27,9 @@ model:
       om_scale: 0.20075218015107427
       heterogeneity: {variance: lognormal, meanlog: -2.99, sdlog: 1.74}
 # Screening follows the protocol, so trials of any age are eligible (ADR-0029); the
-# analyses are still the Seed's adult network.
+# analyses are still the Seed's adult network. Trials in children are included but not
+# pooled: the Maintainer chose no children's network for now (2026-12-11, ADR-0031).
+analysed_age_group: adults
 eligibility_rule: >
   The protocol's eligibility criteria (docs/prospero/systemic-ad.md).
   Population: participants of any age with moderate-to-severe atopic dermatitis, as

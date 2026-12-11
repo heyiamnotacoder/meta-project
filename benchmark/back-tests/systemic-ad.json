@@ -226,8 +226,7 @@
     },
     {
       "label": "Paller USA 2022 (LIBERTY AD PRE-SCHOOL; NCT03346434)",
-      "seedDecision": "exclude",
-      "seedReason": "Not in the Seed's adult network: its STUDIES sheet codes this trial C (not adults), and the trial enrolled children aged 6 months to 5 years only.",
+      "seedDecision": "include",
       "pmids": [
         "36116481"
       ],
@@ -240,8 +239,7 @@
     },
     {
       "label": "Torrelo 2023 (BREEZE-AD PEDS)",
-      "seedDecision": "exclude",
-      "seedReason": "Not in the Seed's adult network: its STUDIES sheet codes this trial C (not adults), and the trial enrolled children and adolescents aged 2 to 17 years only.",
+      "seedDecision": "include",
       "pmids": [
         "36999560"
       ],
@@ -254,8 +252,7 @@
     },
     {
       "label": "Paller 2023 NCT03526861 (ECZTRA6)",
-      "seedDecision": "exclude",
-      "seedReason": "Not in the Seed's adult network: its STUDIES sheet codes this trial BC (not adults), and the trial enrolled adolescents aged 12 to 17 years only.",
+      "seedDecision": "include",
       "pmids": [
         "37074705"
       ],
@@ -268,8 +265,7 @@
     },
     {
       "label": "Igarashi 2023 (Nemo Peds)",
-      "seedDecision": "exclude",
-      "seedReason": "Not in the Seed's adult network: its STUDIES sheet codes this trial C (not adults), and the trial enrolled children aged 6 to 12 years only.",
+      "seedDecision": "include",
       "pmids": [
         "37522351"
       ],
@@ -282,8 +278,7 @@
     },
     {
       "label": "Flohr 2023 (TREAT)",
-      "seedDecision": "exclude",
-      "seedReason": "Not in the Seed's adult network: its STUDIES sheet codes this trial C (not adults), and the trial enrolled children and young people aged 2 to 16 years only.",
+      "seedDecision": "include",
       "pmids": [
         "37722926"
       ],

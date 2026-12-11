@@ -52,7 +52,8 @@ outcomes:
     kind: binary
     effect_measure: OR
     better: higher
-eligibility_rule: Randomised trials of any systemic drug vs placebo in adults with the condition.
+eligibility_rule: Randomised trials of any systemic drug vs placebo with the condition.
+analysed_age_group: adults
 search:
   seed_last_search: 2026-10-01
   queries:
@@ -166,7 +167,7 @@ class World:
     def store(self) -> EvidenceStore:
         return EvidenceStore(self.root / "evidence")
 
-    def trial(self, pmid: str, label: str, arms: Arms) -> str:
+    def trial(self, pmid: str, label: str, arms: Arms, age_group: str = "adults") -> str:
         """A new search hit whose extraction gives these responder arms."""
         record = Record(
             source="pubmed",
@@ -179,6 +180,8 @@ class World:
         self.pubmed.records.append(record)
         self.llm.extractions[record.id] = {
             "study_label": label,
+            "age_group": age_group,
+            "ages": None,
             "design": {"kind": "parallel", "mean_cluster_size": None, "icc": None},
             "outcomes": [
                 {
@@ -309,6 +312,24 @@ def test_new_inconsistency_holds_the_whole_update_with_one_escalation(world: Wor
     assert len(world.tracker.issues) == 1, "raised once"
     assert len(world.llm.extracted) == extracted, "a held record is not extracted again"
     assert world.published_files() == before
+
+
+def test_a_trial_in_children_is_not_held_for_inconsistency_it_cannot_bring(
+    world: World,
+) -> None:
+    contradicting = world.trial("6001", "HEAD-TO-HEAD", CONTRADICTING)
+    peds = world.trial("6002", "PEDS-1", CLEARER_ALFADRUG, age_group="children")
+
+    assert world.run(date(2026, 12, 3)) is None, "the update is held"
+
+    state = world.store.load(LMA)
+    assert state.is_held(contradicting)
+    assert not state.is_held(peds), "no Outcome pools it, so it waits without an Escalation"
+    [number] = world.tracker.issues
+    assert "PEDS-1" not in world.tracker.issues[number].body
+    world.tracker.reply(number, "/exclude")
+    assert world.run(date(2026, 12, 5)) == "2026-12-05"
+    assert world.included() == ["PEDS-1"]
 
 
 def test_the_maintainers_include_publishes_the_held_update_without_holding_it_again(

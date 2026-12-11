@@ -229,6 +229,8 @@ def _cluster_estimate() -> dict[str, Any]:
 def _answer(design: str, outcome: dict[str, Any]) -> dict[str, Any]:
     return {
         "study_label": "A trial",
+        "age_group": "adults",
+        "ages": None,
         "design": {"kind": design, "mean_cluster_size": None, "icc": None},
         "outcomes": [outcome],
         "outcome_mismatches": [],
@@ -481,10 +483,11 @@ def test_reports_go_to_the_tuning_folder_stay_off_the_site_and_held_out_is_writt
     path = write_extraction_tuning_report(tuning, results, "abc123")
     write_extraction_tuning_report(held_out, results, "abc123")
 
-    assert path == results / "tuning" / f"extraction--{LMA}--extraction-9--tuning.json"
+    live = extraction.LIVE_PROMPT_SET.id
+    assert path == results / "tuning" / f"extraction--{LMA}--{live}--tuning.json"
     report = json.loads(path.read_text(encoding="utf-8"))
     assert report["promptSet"] == {
-        "id": "extraction-9",
+        "id": live,
         "model": extraction.EXTRACTION_VERSION.model,
         "locked": True,
     }

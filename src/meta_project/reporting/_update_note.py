@@ -222,11 +222,12 @@ def _added(study: AddedStudy, outcomes: dict[str, Outcome]) -> str:
         case unknown:
             assert_never(unknown)
     names = [outcomes[o].name for o in study.outcomes_entered]
-    entered = (
-        f"entered {_join(names)}"
-        if names
-        else "gave no usable data for any Outcome, so it entered none"
-    )
+    if study.other_age_group is not None:
+        entered = f"is a trial in {study.other_age_group}, so it entered no Outcome"
+    elif names:
+        entered = f"entered {_join(names)}"
+    else:
+        entered = "gave no usable data for any Outcome, so it entered none"
     return f"Added {study.label}, from {source}; it {entered}."
 
 
@@ -243,6 +244,7 @@ NOT_POOLED_FACTS: dict[UnpooledReason, str] = {
     "no-events-in-two-arms": "is included but not pooled: arms without events can't be compared",
     "held-for-maintainer": "is included but not pooled while it is held for the Maintainer",
     "excluded-by-maintainer": "is included but not pooled: the Maintainer excluded it",
+    "other-age-group": "is included but not pooled: this network analyses another age group",
 }
 """How a fact states each reason. Without number words, so that the prose guard (which
 reads "two" or "first" as numbers) is not loosened by every note that lists one."""

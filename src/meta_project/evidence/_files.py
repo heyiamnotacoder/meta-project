@@ -28,7 +28,8 @@ It may list Outcomes it reports without usable data, each with one sentence for 
     not_extractable: {<outcome>: <why>}     reported, but no numbers could be extracted
     unusable_design: {<outcome>: <why>}     e.g. a crossover trial without paired data
 
-It may also record its `design`, where each Outcome's numbers came from (`sources`),
+It may also record its `design`, its `age_group` (adults or children) with its `ages` as
+the source states them (ADR-0031), where each Outcome's numbers came from (`sources`),
 RoB 2 per Outcome (`rob2`) and, for a Seed that used the original tool, the study's RoB 1
 judgement (`rob1`).
 """
@@ -46,6 +47,7 @@ import yaml
 from meta_project.evidence._escalations import ESCALATIONS_DIR, read_escalations
 from meta_project.evidence._ledger import LEDGER_FILE, read_ledger
 from meta_project.evidence._types import (
+    AGE_GROUPS,
     EFFECT_MEASURES,
     PURPOSES,
     REPUBLISH,
@@ -56,6 +58,7 @@ from meta_project.evidence._types import (
     SOURCE_KINDS,
     STUDY_DESIGNS,
     STUDY_REPORTS,
+    AgeGroup,
     Analysis,
     ArmContrast,
     ArmCount,
@@ -476,6 +479,7 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         seed=seed,
         prospero=None if prospero is None else str(prospero),
         proof_of_concept=_sign_off(data.get("proof_of_concept"), "proof_of_concept"),
+        analysed_age_group=_age_group(data.get("analysed_age_group"), "analysed_age_group"),
     )
 
 
@@ -621,6 +625,9 @@ def _parse_study(
                 raise EvidenceError(f"{path}: unknown Treatment {treatment!r}")
         outcomes[str(outcome_id)] = parsed
     provenance = data.get("extraction")
+    age_group, ages = data.get("age_group"), data.get("ages")
+    if ages is not None and age_group is None:
+        raise EvidenceError(f"{path}: ages without an age_group")
     pmid = data.get("pmid")
     design = data.get("design")
     sources = {str(o): _parse_source(src) for o, src in (data.get("sources") or {}).items()}
@@ -647,7 +654,15 @@ def _parse_study(
         rob1=None if data.get("rob1") is None else _parse_rob1(data["rob1"]),
         doi=_optional(data.get("doi")),
         extraction=None if provenance is None else _parse_provenance(provenance),
+        age_group=_age_group(age_group, f"{path}: age_group"),
+        ages=_optional(ages),
     )
+
+
+def _age_group(value: object, where: str) -> AgeGroup | None:
+    if value is None:
+        return None
+    return cast(AgeGroup, _one_of(value, AGE_GROUPS, where))
 
 
 _ARM_FIELDS: dict[OutcomeKind, set[str]] = {
@@ -906,6 +921,9 @@ def _serialise_study(study: IncludedStudy) -> dict[str, Any]:
         data["report"] = study.report
     if study.design is not None:
         data["design"] = study.design
+    for key, value in (("age_group", study.age_group), ("ages", study.ages)):
+        if value is not None:
+            data[key] = value
     data["outcomes"] = {
         outcome_id: _serialise_outcome_data(outcome_data)
         for outcome_id, outcome_data in study.outcomes.items()

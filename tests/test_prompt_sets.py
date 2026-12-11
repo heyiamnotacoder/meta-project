@@ -48,17 +48,18 @@ class RecordingModel:
 
 def test_the_live_sets_are_the_chosen_locked_sets_and_the_pipeline_version_names_them() -> None:
     # screening-4: chosen by screening tuning (#96), locked and made live by #97.
+    # extraction-10: extraction-9 plus each trial's age group (#121).
     assert screening.LIVE_PROMPT_SET.id == "screening-4"
-    assert extraction.LIVE_PROMPT_SET.id == "extraction-9"
+    assert extraction.LIVE_PROMPT_SET.id == "extraction-10"
     assert screening.PROMPT_SETS.is_locked(screening.LIVE_PROMPT_SET)
     assert extraction.PROMPT_SETS.is_locked(extraction.LIVE_PROMPT_SET)
     assert screening.SCREENING_VERSION.label == (
         "screening-4 (triage claude-haiku-5-5, eligibility claude-opus-5-5)"
     )
-    assert extraction.EXTRACTION_VERSION.label == "extraction-9 (claude-opus-5-5)"
+    assert extraction.EXTRACTION_VERSION.label == "extraction-10 (claude-opus-5-5)"
     assert pipeline.PIPELINE_VERSION.label == (
         "screening-4 (triage claude-haiku-5-5, eligibility claude-opus-5-5); "
-        "extraction extraction-9 (claude-opus-5-5)"
+        "extraction extraction-10 (claude-opus-5-5)"
     )
 
 

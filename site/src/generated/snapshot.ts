@@ -245,7 +245,8 @@ export interface NotPooledStudy {
     | "no-events-in-any-arm"
     | "no-events-in-two-arms"
     | "held-for-maintainer"
-    | "excluded-by-maintainer";
+    | "excluded-by-maintainer"
+    | "other-age-group";
   reasonLabel: string;
   /**
    * One sentence on this study's case, when there is more to say than the reason.

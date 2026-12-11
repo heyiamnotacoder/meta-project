@@ -149,6 +149,8 @@ def _extraction_reply() -> dict[str, object]:
     ]
     return {
         "study_label": "Found 2022",
+        "age_group": "adults",
+        "ages": None,
         "design": {"kind": "parallel", "mean_cluster_size": None, "icc": None},
         "outcomes": [{"outcome": "responder", "arms": arms, "rob2": ROB2} | as_reported],
         "reported_without_numbers": [],
