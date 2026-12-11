@@ -1,0 +1,51 @@
+id: nct04598269
+label: ATI-1777-AD-201 2024 (NCT04598269)
+pmid: '38299059'
+registry_ids:
+- NCT04598269
+report: journal_publication
+design: parallel
+outcomes:
+  clinician-signs-binary:
+  - treatment: ati-1777-2pct
+    events: 15
+    total: 23
+  - treatment: placebo
+    events: 6
+    total: 25
+not_extractable:
+  clinician-signs-continuous: Only change from baseline is reported (EASI as a percent change, body surface
+    area as a change in points), not end-of-treatment scores.
+  patient-symptoms-continuous: Only change from baseline in peak pruritus NRS is reported, not end-of-treatment
+    scores.
+  iga-success: IGA is reported only as the LS mean change from baseline in IGA score, not as the proportion
+    clear or almost clear.
+sources:
+  clinician-signs-binary:
+    file: NCT04598269
+    rows: []
+    note: Secondary outcome measure "EASI-75 by Week 4", week 4 (the only time point in the window and
+      the end of treatment), full analysis set (all randomised and dosed); EASI-75 chosen over EASI-50/EASI-90
+      by the procedure
+rob2:
+  clinician-signs-binary:
+    overall: some-concerns
+    overall_support: The registry results give no details of randomisation, allocation concealment or
+      blinding.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: some-concerns
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The trial is randomised but the registry results describe neither sequence generation
+        nor allocation concealment, and no baseline data are given.
+      deviations_from_intended_interventions: Vehicle-controlled comparison analysed in the full analysis
+        set of all randomised participants who received study medication.
+      missing_outcome_data: All participants in the full analysis set (23 and 25) are counted in the analysis.
+      measurement_of_the_outcome: EASI is investigator-assessed and the registry results do not state
+        that assessors were blinded, although a vehicle comparator makes blinding plausible.
+      selection_of_the_reported_result: EASI-75 at week 4 is a prespecified registered secondary outcome
+        reported with EASI-50 and EASI-90.
+unusable_design: {}

@@ -1,0 +1,64 @@
+treatments:
+- {id: cendakimab-high-dose-q1w, name: Cendakimab (CC-93538) high dose qweek (dose in mg not given in the registry results), version: reference-extraction, study: nct04800315}
+- {id: cendakimab-high-dose-q2w, name: Cendakimab (CC-93538) high dose q2weeks (dose in mg not given in the registry results), version: reference-extraction, study: nct04800315}
+- {id: cendakimab-low-dose-q2w, name: Cendakimab (CC-93538) low dose q2weeks (dose in mg not given in the registry results), version: reference-extraction, study: nct04800315}
+- {id: dupilumab-200-300mg-q4w, name: Dupilumab 200 mg (5 to <15 kg) or 300 mg (15 to <30 kg) SC q4weeks without loading dose, version: reference-extraction, study: nct03346434}
+- {id: rademikibart-600mg-300mg-q2w, name: Rademikibart (CBP-201) 600 mg SC on day 1 then 300 mg SC q2w, version: reference-extraction, study: nct05017480}
+- {id: dupilumab-paediatric-dose, name: 'Dupilumab in paediatric dosing for ages 6 months to <18 years (dose and interval not reported in the abstract)', version: reference-extraction, study: nct04678882}
+- {id: cmk389-10mg-q4w, name: CMK389 10 mg/kg IV monthly, version: reference-extraction, study: nct04836858}
+- {id: cmk389-300mg-q4w, name: CMK389 300 mg SC monthly, version: reference-extraction, study: nct04836858}
+- {id: benralizumab-30mg-q4w, name: Benralizumab 30 mg SC monthly (days 0, 28 and 56), version: reference-extraction, study: nct03563066}
+- {id: lirentelimab-300mg-q2w, name: Lirentelimab (AK002) 300 mg SC q2weeks, version: reference-extraction, study: nct05155085}
+- {id: amlitelimab-250mg-q4w, name: Amlitelimab (KY1005) 250 mg SC q4w without loading dose, version: reference-extraction, study: nct05131477}
+- {id: amlitelimab-125mg-q4w, name: Amlitelimab (KY1005) 125 mg SC q4w, version: reference-extraction, study: nct05131477}
+- {id: amlitelimab-625mg-q4w, name: Amlitelimab (KY1005) 62.5 mg SC q4w, version: reference-extraction, study: nct05131477}
+- {id: baricitinib-05-1mg-od, name: 'Baricitinib low dose PO OD by age: 0.5 mg (2 to <10 years, oral suspension) or 1 mg (10 to <18 years, tablet)', version: reference-extraction, study: nct03952559}
+- {id: baricitinib-1-2mg-od, name: 'Baricitinib medium dose PO OD by age: 1 mg (2 to <10 years, oral suspension) or 2 mg (10 to <18 years, tablet)', version: reference-extraction, study: nct03952559}
+- {id: baricitinib-2-4mg-od, name: 'Baricitinib high dose PO OD by age: 2 mg (2 to <10 years, oral suspension) or 4 mg (10 to <18 years, tablet)', version: reference-extraction, study: nct03952559}
+- {id: orismilast-20mg-bid, name: Orismilast modified-release 20 mg PO BID, version: reference-extraction, study: nct05469464}
+- {id: orismilast-30mg-bid, name: Orismilast modified-release 30 mg PO BID, version: reference-extraction, study: nct05469464}
+- {id: orismilast-40mg-bid, name: Orismilast modified-release 40 mg PO BID, version: reference-extraction, study: nct05469464}
+- {id: zabedosertib-bid, name: Zabedosertib (BAY1834845) PO BID for 12 weeks (dose in mg not given in the registry results), version: reference-extraction, study: nct05656911}
+- {id: tralokinumab-300mg-150mg-q2w, name: Tralokinumab 300 mg loading dose then 150 mg SC q2weeks, version: reference-extraction, study: nct03526861}
+- {id: 611-600mg-300mg-q2w, name: 611 (anti-IL-4Ra antibody) 600 mg loading dose then 300 mg SC q2w, version: reference-extraction, study: nct05544591}
+- {id: 611-600mg-300mg-q4w, name: 611 (anti-IL-4Ra antibody) 600 mg loading dose then 300 mg SC q4w, version: reference-extraction, study: nct05544591}
+- {id: leo138559-dose-not-reported, name: LEO 138559 SC from week 0 to week 16 (dose and interval not given in the registry results), version: reference-extraction, study: nct05470114}
+- {id: dupilumab-dose-not-reported, name: Dupilumab (Dupixent) SC in adults from week 0 to week 16 (dose and interval not given in the registry results), version: reference-extraction, study: nct05470114}
+- {id: ucenprubart-500mg-q2w, name: Ucenprubart (LY3454738) 500 mg IV q2weeks for 12 weeks, version: reference-extraction, study: nct03750643}
+- {id: mk6194-low-dose-q2w, name: MK-6194 low dose SC q2weeks for 7 doses (dose in mg not given in the registry results), version: reference-extraction, study: nct05450198}
+- {id: mk6194-high-dose-q2w, name: MK-6194 high dose SC q2weeks for 7 doses (dose in mg not given in the registry results), version: reference-extraction, study: nct05450198}
+- {id: mk6194-high-dose-q4w, name: MK-6194 high dose SC q4weeks for 4 doses (dose in mg not given in the registry results), version: reference-extraction, study: nct05450198}
+- {id: rocatinlimab-300mg-300mg-q4w, name: Rocatinlimab (AMG 451) 300 mg SC q4w with an additional 300 mg loading dose at week 2, version: reference-extraction, study: nct05651711}
+- {id: mgk10-150mg-q4w, name: MG-K10 (anti-IL-4Ra antibody) 150 mg SC q4w for 16 weeks (no loading dose stated), version: reference-extraction, study: nct05466877}
+- {id: mgk10-300mg-q2w, name: MG-K10 (anti-IL-4Ra antibody) 300 mg SC q2w for 16 weeks (no loading dose stated), version: reference-extraction, study: nct05466877}
+- {id: mgk10-300mg-q4w, name: MG-K10 (anti-IL-4Ra antibody) 300 mg SC q4w for 16 weeks (no loading dose stated), version: reference-extraction, study: nct05466877}
+- {id: ucenprubart-75mg-q2w, name: Ucenprubart (LY3454738) 75 mg SC q2weeks to week 14, version: reference-extraction, study: nct05911841}
+- {id: ucenprubart-300mg-q2w, name: Ucenprubart (LY3454738) 300 mg SC q2weeks to week 14, version: reference-extraction, study: nct05911841}
+- {id: ucenprubart-800mg-q2w, name: Ucenprubart (LY3454738) 800 mg SC q2weeks to week 14, version: reference-extraction, study: nct05911841}
+- {id: rocatinlimab-150mg-150mg-q4w, name: Rocatinlimab (AMG 451) 150 mg SC q4w with an additional 150 mg loading dose at week 2, version: reference-extraction, study: nct05398445}
+- {id: scd044-low-dose, name: SCD-044 low dose (Dose 1) PO tablets for 16 weeks (dose in mg and frequency not given in the registry results), version: reference-extraction, study: nct04684485}
+- {id: scd044-intermediate-dose, name: SCD-044 intermediate dose (Dose 2) PO tablets for 16 weeks (dose in mg and frequency not given in the registry results), version: reference-extraction, study: nct04684485}
+- {id: scd044-high-dose, name: SCD-044 high dose (Dose 3) PO tablets for 16 weeks (dose in mg and frequency not given in the registry results), version: reference-extraction, study: nct04684485}
+- {id: leo138559-dosea-q1w-dosea-q2w, name: 'LEO 138559 (temtokibart) dose A (highest) SC weekly weeks 0 to 3, then dose A q2weeks weeks 4 to 16 (doses in mg not given in the registry results)', version: reference-extraction, study: nct05923099}
+- {id: leo138559-doseb-q1w-doseb-q2w, name: 'LEO 138559 (temtokibart) dose B (medium-high) SC weekly weeks 0 to 2, then dose B q2weeks weeks 4 to 16 (doses in mg not given in the registry results)', version: reference-extraction, study: nct05923099}
+- {id: leo138559-dosea-dosec-q2w, name: 'LEO 138559 (temtokibart) dose A (highest) SC at weeks 0 and 2, then dose C (medium-low) q2weeks weeks 4 to 16 (doses in mg not given in the registry results)', version: reference-extraction, study: nct05923099}
+- {id: leo138559-dosec-dosed-q2w, name: 'LEO 138559 (temtokibart) dose C (medium-low) SC at weeks 0 and 2, then dose D (lowest) q2weeks weeks 4 to 16 (doses in mg not given in the registry results)', version: reference-extraction, study: nct05923099}
+- {id: rpt193-50mg-od, name: RPT193 50 mg PO OD for 16 weeks, version: reference-extraction, study: nct05399368}
+- {id: rpt193-200mg-od, name: RPT193 200 mg PO OD for 16 weeks, version: reference-extraction, study: nct05399368}
+- {id: rpt193-400mg-od, name: RPT193 400 mg PO OD for 16 weeks, version: reference-extraction, study: nct05399368}
+- {id: jnj67484703-3mg-3mg-q2w, name: 'JNJ-67484703 (PD-1 agonist) 3 mg/kg SC at weeks 0, 1 (loading dose) and 2, then q2weeks to week 10', version: reference-extraction, study: euctr2022-001528-14}
+- {id: shr1819-600mg-300mg-q2w, name: SHR-1819 (anti-IL-4Ra antibody) 600 mg SC loading dose then 300 mg q2w for 16 weeks, version: reference-extraction, study: nct05549947}
+- {id: shr1819-600mg-q2w, name: SHR-1819 (anti-IL-4Ra antibody) 600 mg SC q2w for 16 weeks (no loading dose stated), version: reference-extraction, study: nct05549947}
+- {id: shr1819-600mg-q4w, name: SHR-1819 (anti-IL-4Ra antibody) 600 mg SC q4w for 16 weeks (no loading dose stated), version: reference-extraction, study: nct05549947}
+- {id: opscf-600mg-q2w, name: OpSCF 600 mg SC q2weeks up to week 14, version: reference-extraction, study: nct06101823}
+- {id: qy201-5mg-bid, name: QY201 (oral JAK1/TYK2 inhibitor) 5 mg PO BID for 12 weeks, version: reference-extraction, study: nct05525715}
+- {id: qy201-10mg-bid, name: QY201 (oral JAK1/TYK2 inhibitor) 10 mg PO BID for 12 weeks, version: reference-extraction, study: nct05525715}
+- {id: qy201-20mg-bid, name: QY201 (oral JAK1/TYK2 inhibitor) 20 mg PO BID for 12 weeks, version: reference-extraction, study: nct05525715}
+- {id: ly3844583-1000mg-q2w, name: LY3844583 1000 mg IV q2weeks for 12 weeks, version: reference-extraction, study: nct05486208}
+- {id: gsk1070806-dose1, name: GSK1070806 dose level 1 (lowest) SC for 16 weeks (dose in mg and frequency not given in the registry results), version: reference-extraction, study: nct05999799}
+- {id: gsk1070806-dose2, name: GSK1070806 dose level 2 (above dose level 1) SC for 16 weeks (dose in mg and frequency not given in the registry results), version: reference-extraction, study: nct05999799}
+- {id: gsk1070806-dose3, name: GSK1070806 dose level 3 (above dose level 2) SC for 16 weeks (dose in mg and frequency not given in the registry results), version: reference-extraction, study: nct05999799}
+- {id: gsk1070806-dose4, name: GSK1070806 dose level 4 (highest) SC for 16 weeks (dose in mg and frequency not given in the registry results), version: reference-extraction, study: nct05999799}
+- {id: sar444656-high-dose, name: SAR444656 Dose Level 1 (the higher dose) PO tablets from day 1 to week 16 (dose in mg and frequency not given in the registry results), version: reference-extraction, study: nct06058156}
+- {id: sar444656-low-dose, name: SAR444656 Dose Level 2 (the lower dose) PO tablets from day 1 to week 16 (dose in mg and frequency not given in the registry results), version: reference-extraction, study: nct06058156}
+- {id: lebrikizumab-250mg-q2w, name: Lebrikizumab 250 mg SC q2weeks to week 16 (no loading dose stated), version: reference-extraction, study: nct06280716}

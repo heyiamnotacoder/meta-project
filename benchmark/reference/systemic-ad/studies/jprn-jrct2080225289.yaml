@@ -1,0 +1,11 @@
+id: jprn-jrct2080225289
+label: Nemolizumab paediatric phase III long-term report 2024 (jRCT2080225289)
+pmid: '39607831'
+registry_ids:
+- JPRN-jRCT2080225289
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  easi: The abstract gives only the week 68 mean percentage change in EASI in patients on nemolizumab
+    throughout; no week 16 randomised comparison and no change in points.

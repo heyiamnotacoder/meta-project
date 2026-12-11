@@ -1,0 +1,47 @@
+id: nct05155085
+label: Lirentelimab SC phase 2 2024 (NCT05155085)
+registry_ids: [NCT05155085]
+report: registry_result
+design: parallel
+outcomes:
+  easi-75:
+  - {treatment: lirentelimab-300mg-q2w, events: 14, total: 61}
+  - {treatment: placebo, events: 11, total: 61}
+  iga-success:
+  - {treatment: lirentelimab-300mg-q2w, events: 7, total: 61}
+  - {treatment: placebo, events: 5, total: 61}
+  serious-adverse-events:
+  - {treatment: lirentelimab-300mg-q2w, events: 1, total: 65}
+  - {treatment: placebo, events: 3, total: 65}
+not_extractable:
+  easi: Only the LS mean percentage change in EASI from baseline to week 14 is reported, not a change in points.
+  withdrawals-adverse-events: Adverse events leading to study drug discontinuation are reported only for the open-label extension, where every group received AK002; none are given for the randomised main study.
+sources:
+  easi-75:
+    file: NCT05155085
+    rows: []
+    note: Primary outcome measure "EASI-75 at Week 14", baseline to week 14, modified intent-to-treat population (61 per arm), missing-data handling not stated; events = percentage x total, rounded half up
+  iga-success:
+    file: NCT05155085
+    rows: []
+    note: Secondary outcome measure "IGA score of 0 or 1 and a 2-point improvement at Week 14", modified intent-to-treat population, missing-data handling not stated; events = percentage x total, rounded half up
+  serious-adverse-events:
+    file: NCT05155085
+    rows: []
+    note: Adverse-events module, groups "AK002 SC 300 mg (Main Study)" and "Placebo (Main Study)" (65 at risk each), reported apart from the open-label extension groups; the main study period is taken as the randomised 14-week treatment period
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: Allocation methods are not described and 4 of 65 participants per arm are outside the modified ITT population, with missing-data handling not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.', deviations_from_intended_interventions: 'Double-blind, with placebo given SC on the same q2w schedule; analysed in a modified ITT population.', missing_outcome_data: 'The modified ITT population has 61 of 65 randomised per arm, and how missing week 14 data were handled is not stated.', measurement_of_the_outcome: Investigator-assessed EASI under double-blind placebo control., selection_of_the_reported_result: The registered primary outcome measure reported at its prespecified week 14 time point.}
+  iga-success:
+    overall: some-concerns
+    overall_support: Allocation methods are not described and 4 of 65 participants per arm are outside the modified ITT population, with missing-data handling not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.', deviations_from_intended_interventions: 'Double-blind, with placebo given SC on the same q2w schedule; analysed in a modified ITT population.', missing_outcome_data: 'The modified ITT population has 61 of 65 randomised per arm, and how missing week 14 data were handled is not stated.', measurement_of_the_outcome: Investigator-assessed IGA under double-blind placebo control., selection_of_the_reported_result: A registered secondary outcome measure reported at its prespecified week 14 time point.}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Only the randomisation domain raises some concerns, because the registry results do not describe allocation.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.', deviations_from_intended_interventions: Double-blind and placebo-controlled; events counted in all participants at risk in each arm., missing_outcome_data: Serious adverse events are counted in all 65 treated participants per arm., measurement_of_the_outcome: Serious adverse events are recorded the same way in both arms under blinding., selection_of_the_reported_result: Taken from the registered adverse-events module for the main study.}

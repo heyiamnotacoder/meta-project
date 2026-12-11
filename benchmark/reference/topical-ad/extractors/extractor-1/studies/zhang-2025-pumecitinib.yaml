@@ -1,0 +1,14 @@
+id: zhang-2025-pumecitinib
+label: Zhang 2025
+pmid: '40973120'
+registry_ids: []
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: The abstract says only that IGA 0/1 with at least a 2-point improvement at week 8 was improved with pumecitinib 3% gel versus placebo, with no percentages or counts per arm.
+  clinician-signs-binary: The abstract says only that EASI-75 at week 8 was improved with pumecitinib 3% gel versus placebo, with no percentages or counts per arm.
+  clinician-signs-continuous: EASI at week 8 is reported only as the mean percentage change from baseline, with no end-of-treatment scores or spread.
+  application-site-reactions: The abstract says only that local tolerability was monitored and treatment was well tolerated, with no counts of application-site reactions per arm.
+sources: {}
+rob2: {}

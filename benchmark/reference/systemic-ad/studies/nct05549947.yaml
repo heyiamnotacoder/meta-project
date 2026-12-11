@@ -1,0 +1,119 @@
+id: nct05549947
+label: SHR-1819 phase 2 2026 (NCT05549947)
+pmid: '42210243'
+registry_ids:
+- NCT05549947
+report: journal_publication
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: shr1819-600mg-300mg-q2w
+    events: 33
+    total: 39
+  - treatment: shr1819-600mg-q2w
+    events: 37
+    total: 40
+  - treatment: shr1819-600mg-q4w
+    events: 40
+    total: 41
+  - treatment: placebo
+    events: 20
+    total: 37
+  easi-75:
+  - treatment: shr1819-600mg-300mg-q2w
+    events: 27
+    total: 39
+  - treatment: shr1819-600mg-q2w
+    events: 30
+    total: 40
+  - treatment: shr1819-600mg-q4w
+    events: 35
+    total: 41
+  - treatment: placebo
+    events: 14
+    total: 37
+  easi-90:
+  - treatment: shr1819-600mg-300mg-q2w
+    events: 21
+    total: 39
+  - treatment: shr1819-600mg-q2w
+    events: 23
+    total: 40
+  - treatment: shr1819-600mg-q4w
+    events: 26
+    total: 41
+  - treatment: placebo
+    events: 6
+    total: 37
+  iga-success:
+  - treatment: shr1819-600mg-300mg-q2w
+    events: 21
+    total: 39
+  - treatment: shr1819-600mg-q2w
+    events: 20
+    total: 40
+  - treatment: shr1819-600mg-q4w
+    events: 27
+    total: 41
+  - treatment: placebo
+    events: 6
+    total: 37
+not_extractable:
+  serious-adverse-events: Serious adverse events are given only for the three SHR-1819 dose groups pooled
+    (and placebo); the per-dose counts are in a supplementary table that is not part of the source.
+  withdrawals-adverse-events: Treatment discontinuations for adverse events are given only for the three
+    SHR-1819 dose groups pooled (and placebo), not per dose group.
+  easi: Only the LS mean percentage change from baseline in EASI is given in the text; the absolute change
+    is in a supplementary table that is not part of the source.
+  dlqi: DLQI change is said to favour SHR-1819, but the numbers are in a supplementary table that is not
+    part of the source.
+  pp-nrs: Only the proportions with a 4-point or greater reduction in weekly average daily PP-NRS (and
+    a percentage-change figure) are reported, not the mean change in points.
+sources:
+  easi-50:
+    file: pmc:PMC13439910
+    rows: []
+    note: Results text, Efficacy (and Fig. 2A), week 16 (the primary endpoint time), all treated (39,
+      40, 41, 37), NRI for missing data and rescue; events = percentage x total, rounded half up. For
+      300 mg Q2W the Results print 86.4%, which no count of 39 gives; the Discussion gives 84.6% (33/39),
+      used here
+  easi-75:
+    file: pmc:PMC13439910
+    rows: []
+    note: Results text and abstract (with Wilson 95% CIs), week 16 (the primary endpoint time), all treated
+      (39, 40, 41, 37), rescue as non-response and missing data by NRI; events = percentage x total, rounded
+      half up; arms SHR-1819 300 mg Q2W (600 mg loading dose), 600 mg Q2W, 600 mg Q4W and placebo
+  easi-90:
+    file: pmc:PMC13439910
+    rows: []
+    note: Results text, Efficacy (and Fig. 2A), week 16, all treated (39, 40, 41, 37), NRI; events = percentage
+      x total, rounded half up
+  iga-success:
+    file: pmc:PMC13439910
+    rows: []
+    note: Results text, IGA 0/1 with a reduction of at least 2 points (and Fig. 3A), week 16, all treated
+      (39, 40, 41, 37), NRI; events = percentage x total, rounded half up
+rob2:
+  easi-50: &id001
+    overall: low
+    overall_support: Central concealed randomisation, double-blind with identical injections, and non-responder
+      imputation with few dropouts.
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: Stratified block randomisation through a central system with a sequence generated
+        by a randomisation specialist; baselines well balanced (Table 1).
+      deviations_from_intended_interventions: Double-blind with visually identical injections; 157 of
+        158 randomised were treated and analysed.
+      missing_outcome_data: 145 of 157 completed treatment; missing data and rescue use (more on placebo)
+        were counted as non-response.
+      measurement_of_the_outcome: Investigator-assessed with investigators blinded to treatment.
+      selection_of_the_reported_result: Prespecified week 16 endpoints analysed by the method in the statistical
+        analysis plan.
+  easi-75: *id001
+  easi-90: *id001
+  iga-success: *id001

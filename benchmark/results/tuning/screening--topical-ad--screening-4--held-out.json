@@ -1,0 +1,136 @@
+{
+  "livingMetaAnalysis": "topical-ad",
+  "promptSet": {
+    "id": "screening-4",
+    "fingerprint": "sha256:65e2bbdb16f7e0ab63c99831972250a2c21f0038228aebc9b048b0553fdd6285",
+    "locked": true,
+    "label": "screening-4 (triage claude-haiku-5-5, eligibility claude-opus-5-5)",
+    "triageModel": "claude-haiku-5-5",
+    "eligibilityModel": "claude-opus-5-5"
+  },
+  "eligibilityRule": "The protocol's eligibility criteria (docs/prospero/topical-ad.md). Population: people of any age, sex, ethnicity or disease severity with a clinical diagnosis of atopic eczema (atopic dermatitis), established by diagnostic criteria (or a modified version) or by a healthcare professional. Trials that include other participants are eligible only if data for the participants with atopic eczema are reported separately. Excluded: clinically infected eczema; other forms of eczema (irritant or allergic contact eczema, hand eczema, discoid, asteatotic, frictional, stasis, photosensitive or seborrhoeic eczema). Intervention: topical anti-inflammatory treatments used for at least one week in a standard licensed regimen (once or twice daily), including topical corticosteroids (alone or combined with an antimicrobial or salicylic acid), topical calcineurin inhibitors (tacrolimus, pimecrolimus), topical PDE-4 inhibitors (e.g. crisaborole, roflumilast, difamilast), topical JAK inhibitors (e.g. ruxolitinib, delgocitinib), topical aryl hydrocarbon receptor activators (e.g. tapinarof) and any other well-characterised novel topical anti-inflammatory treatment. Excluded: emollients alone; topical antibiotics alone; complementary therapies; topical probiotics; bandaging or wet wraps; phototherapy; lasers; systemic treatments, including trials that combine a systemic treatment with the topical treatment; historical treatments no longer used (e.g. coal tar); regimens used for less than one week or outside licensed frequency; trials where both arms use oral antihistamines; trials comparing the same treatment applied in different ways. Comparator: another eligible topical anti-inflammatory treatment; placebo, vehicle or emollient; or no treatment. Excluded: comparisons of the same treatment with a different method of application. Study design: randomised controlled trials, including within-participant (e.g. left-right), multi-arm, crossover and cluster-randomised trials; results from journal publications and results posted on ClinicalTrials.gov are eligible. Excluded: non-randomised or quasi-randomised studies, and preprints.",
+  "batches": [
+    7,
+    8,
+    9,
+    12
+  ],
+  "heldOut": true,
+  "ranOn": "2026-12-11",
+  "codeVersion": "f27695b",
+  "snapshot": {
+    "searchedFrom": "2023-06-29",
+    "through": "2026-12-05",
+    "takenOn": "2026-12-06"
+  },
+  "referenceSignedOff": {
+    "by": "Dhruvik",
+    "date": "2026-12-10"
+  },
+  "recordsScreened": 800,
+  "recordsHeldForHuman": 1,
+  "screening": {
+    "sensitivity": {
+      "triage": {
+        "agreed": 8,
+        "total": 8
+      },
+      "eligibility": {
+        "agreed": 8,
+        "total": 8
+      },
+      "overall": {
+        "agreed": 8,
+        "total": 8
+      }
+    },
+    "specificity": {
+      "triage": {
+        "agreed": 740,
+        "total": 790
+      },
+      "eligibility": {
+        "agreed": 48,
+        "total": 50
+      },
+      "overall": {
+        "agreed": 788,
+        "total": 790
+      }
+    }
+  },
+  "byRecordKind": [
+    {
+      "kind": "journal_article",
+      "recordsScreened": 786,
+      "recordsHeldForHuman": 1,
+      "specificity": {
+        "triage": {
+          "agreed": 732,
+          "total": 777
+        },
+        "eligibility": {
+          "agreed": 43,
+          "total": 45
+        },
+        "overall": {
+          "agreed": 775,
+          "total": 777
+        }
+      }
+    },
+    {
+      "kind": "registry_result",
+      "recordsScreened": 14,
+      "recordsHeldForHuman": 0,
+      "specificity": {
+        "triage": {
+          "agreed": 8,
+          "total": 13
+        },
+        "eligibility": {
+          "agreed": 5,
+          "total": 5
+        },
+        "overall": {
+          "agreed": 13,
+          "total": 13
+        }
+      }
+    }
+  ],
+  "abstractsChanged": [],
+  "abstractsUnavailable": [],
+  "disagreements": [
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT05324618",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: retracted: tacrolimus vs hydrocortisone RCT in children, retracted (retraction notice pubmed:42953135)",
+      "records": [
+        {
+          "id": "pubmed:37799965",
+          "title": "A comparative randomized clinical trial evaluating the efficacy and safety of tacrolimus versus hydrocortisone as a topical treatment of atopic dermatitis in children.",
+          "decision": "included",
+          "reason": "This is a randomised controlled trial in 200 children diagnosed with atopic dermatitis. It compares two eligible topical anti-inflammatory treatments, 0.03% tacrolimus ointment and 1% hydrocortisone cream, each used twice daily for 3 weeks, so population, intervention, comparator and design all meet the rule."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not a trial report: cost model of ruxolitinib cream vs dupilumab built on TRuE-AD1/2 data",
+      "records": [
+        {
+          "id": "pubmed:41288926",
+          "title": "Use of Ruxolitinib Cream Results in Economic Benefits Compared with Dupilumab in Treatment of Patients with Atopic Dermatitis Meeting Severity Thresholds for Systemic Therapy.",
+          "decision": "included",
+          "reason": "This is a post hoc economic analysis that draws new subgroup data (tube use and baseline traits) from patients in TRuE-AD1/2. Those two trials compared ruxolitinib cream with vehicle in atopic dermatitis and had their first full results published together. Under the rule, a secondary economic or subgroup analysis of an eligible trial's own data counts as a report of that trial. It is not a model that only takes published results as inputs."
+        }
+      ]
+    }
+  ]
+}

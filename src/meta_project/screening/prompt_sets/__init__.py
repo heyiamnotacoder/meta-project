@@ -9,6 +9,6 @@ Dummy Studies and the back-test screen with it, and only a locked set may be liv
 from meta_project.prompt_registry import load_registry
 from meta_project.screening._prompt_set import PromptSet
 
-LIVE = "screening-2"
+LIVE = "screening-4"
 
 PROMPT_SETS = load_registry(__name__, PromptSet, LIVE)

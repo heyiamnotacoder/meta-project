@@ -1,0 +1,144 @@
+id: nct05375929
+label: Abrocitinib 100 mg vs 200 mg open-label study in India 2024 (NCT05375929)
+registry_ids:
+- NCT05375929
+report: registry_result
+design: parallel
+outcomes:
+  easi-75:
+  - treatment: abrocitinib-200mg-od
+    events: 71
+    total: 99
+  - treatment: abrocitinib-100mg-od
+    events: 69
+    total: 100
+  iga-success:
+  - treatment: abrocitinib-200mg-od
+    events: 48
+    total: 99
+  - treatment: abrocitinib-100mg-od
+    events: 50
+    total: 100
+  serious-adverse-events:
+  - treatment: abrocitinib-200mg-od
+    events: 0
+    total: 99
+  - treatment: abrocitinib-100mg-od
+    events: 1
+    total: 101
+  poem:
+  - treatment: abrocitinib-200mg-od
+    mean: -14.2
+    sd: 5.88
+    total: 92
+  - treatment: abrocitinib-100mg-od
+    mean: -12.4
+    sd: 6.02
+    total: 93
+sources:
+  easi-75:
+    file: NCT05375929
+    rows: []
+    note: Secondary outcome measure "EASI response >= 75% improvement from baseline at Week 12 - Main
+      Study", week 12 (end of treatment), full analysis set with NRI (99 and 100 analysed); events = percentage
+      x total, rounded half up
+  iga-success:
+    file: NCT05375929
+    rows: []
+    note: Secondary outcome measure "IGA clear (0) or almost clear (1) and >= 2 points improvement at
+      Week 12 - Main Study", week 12, full analysis set with NRI (99 and 100 analysed); events = percentage
+      x total, rounded half up
+  serious-adverse-events:
+    file: NCT05375929
+    rows: []
+    note: Primary outcome measure "Number of participants with AEs and SAEs - Main Study" (SAEs row),
+      from day 1 up to 4 weeks after the last dose (up to week 16), safety analysis set by treatment received;
+      matches the main-study groups of the adverse-events module
+  poem:
+    file: NCT05375929
+    rows: []
+    note: Secondary outcome measure "Change from baseline in POEM score - Main Study", week 12 row, full
+      analysis set, participants evaluable at week 12 (92 and 93 of 100 per arm), observed data; mean
+      with spread, dispersion type not named on the page and taken as the SD (paramType MEAN)
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: Open-label with investigator-assessed EASI, and allocation methods not described
+      in the registry results.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: some-concerns
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Open-label, but both arms take the same oral drug for 12
+        weeks and the full analysis set is analysed by randomised arm.
+      missing_outcome_data: Non-responder imputation in the full analysis set with 99 and 100 of the randomised
+        participants analysed.
+      measurement_of_the_outcome: Open-label trial, so investigators assessing EASI knew the dose, which
+        could influence a subjective score.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        12 time point.
+  iga-success:
+    overall: some-concerns
+    overall_support: Open-label with investigator-assessed IGA, and allocation methods not described in
+      the registry results.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: some-concerns
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Open-label, but both arms take the same oral drug for 12
+        weeks and the full analysis set is analysed by randomised arm.
+      missing_outcome_data: Non-responder imputation in the full analysis set with 99 and 100 of the randomised
+        participants analysed.
+      measurement_of_the_outcome: Open-label trial, so investigators assessing IGA knew the dose, which
+        could influence a subjective score.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        12 time point.
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Only the randomisation domain raises some concerns, because the registry results
+      do not describe allocation.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Both arms take the same oral drug; events are counted in
+        all treated participants by treatment received.
+      missing_outcome_data: Serious adverse events are counted in all 99 and 101 treated participants.
+      measurement_of_the_outcome: Serious adverse events are defined by objective criteria, so knowing
+        the dose is unlikely to affect their recording.
+      selection_of_the_reported_result: The registered primary safety outcome measure for the main study.
+  poem:
+    overall: some-concerns
+    overall_support: Open-label with a patient-reported score, about 8% of participants without week 12
+      data analysed as observed, and allocation not described.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: some-concerns
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Open-label, but both arms take the same oral drug for 12
+        weeks and the full analysis set is analysed by randomised arm.
+      missing_outcome_data: 8 and 7 of 100 participants per arm have no week 12 POEM, and only observed
+        data are analysed.
+      measurement_of_the_outcome: Participants reporting POEM knew their dose in this open-label trial.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified time
+        points including week 12.

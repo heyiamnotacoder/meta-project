@@ -1,0 +1,21 @@
+id: nct05399368
+label: RPT193 monotherapy phase 2, 2026 (NCT05399368)
+registry_ids: [NCT05399368]
+report: registry_result
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - {treatment: rpt193-400mg-od, events: 2, total: 59}
+  - {treatment: rpt193-200mg-od, events: 0, total: 57}
+  - {treatment: rpt193-50mg-od, events: 1, total: 57}
+  - {treatment: placebo, events: 0, total: 56}
+not_extractable:
+  easi: Only the mean percentage change from baseline in EASI at week 16 is reported, not a change in points.
+sources:
+  serious-adverse-events: {file: NCT05399368, rows: [], note: 'Registry adverse event table (seriousNumAffected / seriousNumAtRisk), participants at risk as totals; the adverse event time frame is not printed (treatment and the TEAE outcome measure run 16 weeks)'}
+rob2:
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Matching placebo tablets; every participant at risk in each group is counted.', missing_outcome_data: 'Serious adverse events are counted for every participant at risk.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event table.'}

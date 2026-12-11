@@ -1,0 +1,181 @@
+{
+  "livingMetaAnalysis": "systemic-ad",
+  "promptSet": {
+    "id": "screening-4",
+    "fingerprint": "sha256:65e2bbdb16f7e0ab63c99831972250a2c21f0038228aebc9b048b0553fdd6285",
+    "locked": true,
+    "label": "screening-4 (triage claude-haiku-5-5, eligibility claude-opus-5-5)",
+    "triageModel": "claude-haiku-5-5",
+    "eligibilityModel": "claude-opus-5-5"
+  },
+  "eligibilityRule": "The protocol's eligibility criteria (docs/prospero/systemic-ad.md). Population: participants of any age with moderate-to-severe atopic dermatitis, as defined by each trial. Excluded: trials limited to other forms of eczema or dermatitis (e.g. contact, seborrhoeic or hand eczema), and trials in mild atopic dermatitis only. Intervention: systemic (oral, subcutaneous, intramuscular or intravenous) immunomodulatory medications given for at least 8 weeks, including biologics (e.g. dupilumab, tralokinumab, lebrikizumab, nemolizumab, amlitelimab, rocatinlimab), oral JAK inhibitors (e.g. upadacitinib, abrocitinib, baricitinib) and conventional immunosuppressants (e.g. ciclosporin, methotrexate, azathioprine, mycophenolate), alone or with topical anti-inflammatory treatment; drugs of new classes are included when they meet this definition. Excluded: treatments given for less than 8 weeks; treatments that are not systemic immunomodulators (e.g. phototherapy, antihistamines, dietary supplements, probiotics); topical treatments alone. Comparator: any comparator: placebo, another eligible systemic immunomodulatory treatment, or a different dose of the same drug. Study design: randomised controlled trials, including multi-arm, crossover and cluster-randomised trials; results from journal publications and results posted on ClinicalTrials.gov are eligible. Excluded: non-randomised or quasi-randomised studies, and preprints.",
+  "batches": [
+    2,
+    5,
+    9,
+    19
+  ],
+  "heldOut": true,
+  "ranOn": "2026-12-11",
+  "codeVersion": "0e8580b",
+  "snapshot": {
+    "searchedFrom": "2023-11-03",
+    "through": "2026-12-05",
+    "takenOn": "2026-12-06"
+  },
+  "referenceSignedOff": {
+    "by": "Dhruvik",
+    "date": "2026-12-10"
+  },
+  "recordsScreened": 799,
+  "recordsHeldForHuman": 3,
+  "screening": {
+    "sensitivity": {
+      "triage": {
+        "agreed": 19,
+        "total": 19
+      },
+      "eligibility": {
+        "agreed": 19,
+        "total": 19
+      },
+      "overall": {
+        "agreed": 19,
+        "total": 19
+      }
+    },
+    "specificity": {
+      "triage": {
+        "agreed": 703,
+        "total": 763
+      },
+      "eligibility": {
+        "agreed": 55,
+        "total": 60
+      },
+      "overall": {
+        "agreed": 758,
+        "total": 763
+      }
+    }
+  },
+  "byRecordKind": [
+    {
+      "kind": "journal_article",
+      "recordsScreened": 782,
+      "recordsHeldForHuman": 3,
+      "specificity": {
+        "triage": {
+          "agreed": 697,
+          "total": 756
+        },
+        "eligibility": {
+          "agreed": 54,
+          "total": 59
+        },
+        "overall": {
+          "agreed": 751,
+          "total": 756
+        }
+      }
+    },
+    {
+      "kind": "registry_result",
+      "recordsScreened": 17,
+      "recordsHeldForHuman": 0,
+      "specificity": {
+        "triage": {
+          "agreed": 6,
+          "total": 7
+        },
+        "eligibility": {
+          "agreed": 1,
+          "total": 1
+        },
+        "overall": {
+          "agreed": 7,
+          "total": 7
+        }
+      }
+    }
+  ],
+  "abstractsChanged": [],
+  "abstractsUnavailable": [],
+  "disagreements": [
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not a trial report: observational evaluation of dupilumab (title)",
+      "records": [
+        {
+          "id": "pubmed:38345292",
+          "title": "Multi-dimensional evaluation of dupilumab efficacy in atopic dermatitis patients with a high disease burden.",
+          "decision": "uncertain",
+          "reason": "The record has no abstract. The title shows a dupilumab efficacy analysis in atopic dermatitis but not the study design: it could be a post-hoc analysis of one eligible RCT, a pooled analysis of separately reported trials, or an observational study, so the design criterion needs the full text."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT03389893",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "intervention: treatment given for less than 8 weeks (ADRN-09: dupilumab or placebo on days 0-28, compared at day 42)",
+      "records": [
+        {
+          "id": "pubmed:39343173",
+          "title": "CERS1 is a biomarker of Staphylococcus aureus abundance and atopic dermatitis severity.",
+          "decision": "included",
+          "reason": "This is a secondary biomarker analysis of ADRN-09 (NCT03389893), a randomised, double-blind, placebo-controlled trial of dupilumab in adults with moderate-to-severe atopic dermatitis. Under the rule, a secondary report is judged by the trial it reports on, and this trial meets the population, intervention and comparator criteria. The abstract does not give the treatment length; the 16-week double-blind period comes from my memory of the trial and should be checked to confirm the 8-week minimum."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT03389893",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "intervention: treatment given for less than 8 weeks (ADRN-09: dupilumab or placebo on days 0-28, compared at day 42)",
+      "records": [
+        {
+          "id": "pubmed:42578672",
+          "title": "Innate host defense lysozyme may help control Staphylococcus aureus in atopic dermatitis.",
+          "decision": "included",
+          "reason": "Secondary biomarker analysis of a blinded placebo-controlled dupilumab trial (systemic biologic) in atopic dermatitis with an open-label phase; under the rule, a secondary report of an eligible RCT is included. Randomisation, moderate-to-severe severity and the 8-week minimum are not stated in the abstract but are likely for this dupilumab trial."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not a trial report: study of metabolic effects of upadacitinib (title)",
+      "records": [
+        {
+          "id": "pubmed:38695939",
+          "title": "Metabolic effects of upadacitinib in patients with psoriasis and atopic dermatitis.",
+          "decision": "uncertain",
+          "reason": "No abstract is available, so the study design can't be judged: the title could describe a trial report, a pooled analysis of several trials across psoriasis and atopic dermatitis, or an observational cohort. Upadacitinib is an eligible intervention, but the randomised-design and population criteria need full-text checking."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not a trial report: untitled one-page item in an ENT journal digest, no abstract (title)",
+      "records": [
+        {
+          "id": "pubmed:39222630",
+          "title": "[Not Available].",
+          "decision": "uncertain",
+          "reason": "The record has no title and no abstract, so the population, intervention, comparator and study design can't be checked. It also can't be confirmed as a trial report, so a human needs to look at the full record."
+        }
+      ]
+    }
+  ]
+}

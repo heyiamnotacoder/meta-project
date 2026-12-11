@@ -1,0 +1,14 @@
+id: ntr6679
+label: van Halewijn 2025 (Rotterdam Eczema Study)
+pmid: '39806719'
+registry_ids: [NTR6679]
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: EASI at week 4 is reported only as medians with interquartile ranges.
+  patient-symptoms-continuous: POEM is reported only as medians with interquartile ranges (at week 1, and as the mean over the first 4 weeks), with no week-4 score.
+  application-site-reactions: One participant in the potent TCS group reported stinging on application, but only over the whole 24-week study and with no count given for the mild TCS group.
+  skin-thinning: One participant in the potent TCS group reported telangiectasia, but only over the whole 24-week study and with no count given for the mild TCS group.
+sources: {}
+rob2: {}

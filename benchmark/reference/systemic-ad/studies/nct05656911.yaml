@@ -1,0 +1,243 @@
+id: nct05656911
+label: Zabedosertib phase II 2025 (NCT05656911)
+pmid: '40906353'
+registry_ids:
+- NCT05656911
+report: journal_publication
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: zabedosertib-bid
+    events: 25
+    total: 47
+  - treatment: placebo
+    events: 12
+    total: 22
+  easi-75:
+  - treatment: zabedosertib-bid
+    events: 15
+    total: 47
+  - treatment: placebo
+    events: 8
+    total: 22
+  easi-90:
+  - treatment: zabedosertib-bid
+    events: 7
+    total: 47
+  - treatment: placebo
+    events: 4
+    total: 22
+  iga-success:
+  - treatment: zabedosertib-bid
+    events: 7
+    total: 47
+  - treatment: placebo
+    events: 6
+    total: 22
+  serious-adverse-events:
+  - treatment: zabedosertib-bid
+    events: 0
+    total: 52
+  - treatment: placebo
+    events: 0
+    total: 25
+  pp-nrs:
+  - treatment: zabedosertib-bid
+    mean: 5.759
+    sd: 2.218
+    total: 47
+  - treatment: placebo
+    mean: 5.36
+    sd: 2.311
+    total: 22
+not_extractable:
+  easi: Only the percentage change from baseline in EASI is reported (week 12 LS means with 95% CIs),
+    not the change in points.
+sources:
+  easi-50:
+    file: NCT05656911
+    rows: []
+    note: Outcome measure "Achievement of EASI 50 Response at Week 12 (Day 84)", week 12 (day 84, the
+      primary endpoint time), per protocol set (the only analysis set given for efficacy); composite estimand
+      with rescue from day 56, systemic treatment and stopping for lack of efficacy as non-response; the
+      percentages are Bayesian model estimates, not observed proportions; events = percentage x total,
+      rounded half up; arms zabedosertib (BAY1834845) PO BID for 12 weeks (dose not given on the page)
+      and matching placebo BID
+  easi-75:
+    file: NCT05656911
+    rows: []
+    note: Primary outcome measure "Achievement of 75% Reduction From Baseline in EASI (EASI 75 Response)
+      at Week 12 (Day 84)", week 12 (day 84, the primary endpoint time), per protocol set (the only analysis
+      set given for efficacy); composite estimand with rescue from day 56, systemic treatment and stopping
+      for lack of efficacy as non-response; the percentages are Bayesian model estimates, not observed
+      proportions; events = percentage x total, rounded half up; arms zabedosertib (BAY1834845) PO BID
+      for 12 weeks (dose not given on the page) and matching placebo BID
+  easi-90:
+    file: NCT05656911
+    rows: []
+    note: Outcome measure "Achievement of EASI 90 Response at Week 12 (Day 84)", week 12 (day 84, the
+      primary endpoint time), per protocol set (the only analysis set given for efficacy); composite estimand
+      with rescue from day 56, systemic treatment and stopping for lack of efficacy as non-response; the
+      percentages are Bayesian model estimates, not observed proportions; events = percentage x total,
+      rounded half up; arms zabedosertib (BAY1834845) PO BID for 12 weeks (dose not given on the page)
+      and matching placebo BID
+  iga-success:
+    file: NCT05656911
+    rows: []
+    note: Outcome measure "Achievement of a vIGA-AD Response (Score 0 or 1 and >= 2 Points Improvement)
+      at Week 12 (Day 84)", week 12 (day 84, the primary endpoint time), per protocol set (the only analysis
+      set given for efficacy); composite estimand with rescue from day 56, systemic treatment and stopping
+      for lack of efficacy as non-response; the percentages are Bayesian model estimates, not observed
+      proportions; events = percentage x total, rounded half up; arms zabedosertib (BAY1834845) PO BID
+      for 12 weeks (dose not given on the page) and matching placebo BID
+  serious-adverse-events:
+    file: NCT05656911
+    rows: []
+    note: Outcome measure "Frequency and Severity of TEAEs", row "Any SAE" (same as the adverse-events
+      module), safety analysis set, from first dose to 7 days after the last dose (about 91 days); no
+      events in either arm; arms zabedosertib (BAY1834845) PO BID for 12 weeks (dose not given on the
+      page) and matching placebo BID
+  pp-nrs:
+    file: NCT05656911
+    rows: []
+    note: 'Outcome measure "Absolute Values of Weekly Average of the Peak Pruritus 0-10 NRS Score at Week
+      12 (Day 84)": a follow-up (end of treatment) score, entered because the change from baseline is
+      given only as a percentage; per protocol set, same estimand strategies as the primary endpoint;
+      mean with spread, dispersion type not named on the page and taken as the SD (paramType MEAN); arms
+      zabedosertib (BAY1834845) PO BID for 12 weeks (dose not given on the page) and matching placebo
+      BID'
+rob2:
+  easi-50:
+    overall: some-concerns
+    overall_support: Allocation methods are not described, and the per protocol analysis with unstated
+      handling of missing data raises some concerns in several domains, though exclusions were small and
+      balanced.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind with matching placebo tablets, but efficacy
+        is analysed in the per protocol set, leaving out about 1 in 10 of the treated participants (47
+        of 52 and 22 of 25).
+      missing_outcome_data: The per protocol set omits about 10% of treated participants per arm, and
+        how other missing week 12 data were handled is not stated beyond the composite estimand.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind trial with matching placebo
+        tablets.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        12 time point and estimand.
+  easi-75:
+    overall: some-concerns
+    overall_support: Allocation methods are not described, and the per protocol analysis with unstated
+      handling of missing data raises some concerns in several domains, though exclusions were small and
+      balanced.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind with matching placebo tablets, but efficacy
+        is analysed in the per protocol set, leaving out about 1 in 10 of the treated participants (47
+        of 52 and 22 of 25).
+      missing_outcome_data: The per protocol set omits about 10% of treated participants per arm, and
+        how other missing week 12 data were handled is not stated beyond the composite estimand.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind trial with matching placebo
+        tablets.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        12 time point and estimand.
+  easi-90:
+    overall: some-concerns
+    overall_support: Allocation methods are not described, and the per protocol analysis with unstated
+      handling of missing data raises some concerns in several domains, though exclusions were small and
+      balanced.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind with matching placebo tablets, but efficacy
+        is analysed in the per protocol set, leaving out about 1 in 10 of the treated participants (47
+        of 52 and 22 of 25).
+      missing_outcome_data: The per protocol set omits about 10% of treated participants per arm, and
+        how other missing week 12 data were handled is not stated beyond the composite estimand.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind trial with matching placebo
+        tablets.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        12 time point and estimand.
+  iga-success:
+    overall: some-concerns
+    overall_support: Allocation methods are not described, and the per protocol analysis with unstated
+      handling of missing data raises some concerns in several domains, though exclusions were small and
+      balanced.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind with matching placebo tablets, but efficacy
+        is analysed in the per protocol set, leaving out about 1 in 10 of the treated participants (47
+        of 52 and 22 of 25).
+      missing_outcome_data: The per protocol set omits about 10% of treated participants per arm, and
+        how other missing week 12 data were handled is not stated beyond the composite estimand.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind trial with matching placebo
+        tablets.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        12 time point and estimand.
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Allocation methods are not described in the registry results; the event count itself
+      is at low risk.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind with matching placebo; counted in the safety
+        analysis set.
+      missing_outcome_data: Counted in all treated participants.
+      measurement_of_the_outcome: Serious adverse events are defined by regulatory criteria and recorded
+        in a double-blind trial.
+      selection_of_the_reported_result: Reported for both arms in a registered safety outcome measure
+        and the adverse-events module.
+  pp-nrs:
+    overall: some-concerns
+    overall_support: Allocation methods are not described, and the per protocol analysis with unstated
+      handling of missing data raises some concerns in several domains, though exclusions were small and
+      balanced.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: some-concerns
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind with matching placebo tablets, but efficacy
+        is analysed in the per protocol set, leaving out about 1 in 10 of the treated participants (47
+        of 52 and 22 of 25).
+      missing_outcome_data: The per protocol set omits about 10% of treated participants per arm, and
+        how other missing week 12 data were handled is not stated beyond the composite estimand.
+      measurement_of_the_outcome: Participant-reported in a double-blind trial with matching placebo tablets.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        12 time point and estimand.

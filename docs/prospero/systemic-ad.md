@@ -120,6 +120,12 @@ The outcomes are the Seed's. Time point: the Seed's short-term window (8 to 16 w
 
 > Only records added to the databases (or updated, for ClinicalTrials.gov) after the Seed Meta-analysis's last search, on 3 November 2023, are searched. Earlier studies come from the Seed Meta-analysis.
 
+### Other relevant information about searching and screening
+
+Paste after the common text from `common-fields.md`:
+
+> Accuracy of the frozen screening prompt set on held-out records: the screening prompts were developed on records from this review's search period (3 November 2023 to 5 December 2026) scored against a reference screening: two independent AI reviewers (Claude models, like the pipeline's, so they may share its blind spots), with every disagreement between them, every included record and a random sample of 100 records both excluded checked by a human reviewer. About a fifth of those records (799, in batches drawn at random before development began) were held out of development. After the prompts were frozen (prompt set screening-4), they were screened once: sensitivity 19 of 19 included studies (100%), specificity 758 of 763 records (99.3%), and 3 records (0.4%) held for a human as uncertain. Of the 5 records wrongly kept, 3 were held for a human as uncertain (two with no abstract, one with neither title nor abstract), and 2 were secondary analyses of a trial whose four-week treatment period is shorter than this review's minimum; their abstracts do not give it.
+
 ---
 
 ## Planned data synthesis

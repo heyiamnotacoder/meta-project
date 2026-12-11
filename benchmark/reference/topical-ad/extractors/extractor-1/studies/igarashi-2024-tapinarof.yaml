@@ -1,0 +1,9 @@
+id: igarashi-2024-tapinarof
+label: Igarashi 2024 (ZBB4-1)
+pmid: '39269202'
+registry_ids: []
+report: journal_publication
+design: parallel
+not_extractable:
+  iga-success: The abstract gives only the percentages with IGA treatment success at week 8 (tapinarof 1% versus vehicle), not the number analysed in each arm (only N = 216 randomised 2:1), so events and totals cannot be entered.
+  clinician-signs-binary: The abstract gives only the percentages with EASI-75 at week 8 (tapinarof 1% versus vehicle), not the number analysed in each arm (only N = 216 randomised 2:1), so events and totals cannot be entered.

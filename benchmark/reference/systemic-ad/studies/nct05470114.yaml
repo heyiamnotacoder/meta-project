@@ -1,0 +1,42 @@
+id: nct05470114
+label: LEO 138559 vs dupilumab multi-omics trial 2025 (NCT05470114)
+registry_ids:
+- NCT05470114
+report: registry_result
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - treatment: leo138559-unspecified-dose
+    events: 0
+    total: 9
+  - treatment: dupilumab-unspecified-dose
+    events: 0
+    total: 4
+sources:
+  serious-adverse-events:
+    file: NCT05470114
+    rows: []
+    note: Adverse-events module, groups "LEO 138559" and "Dupixent" (9 and 4 at risk), weeks 0 to 16 of
+      randomised treatment; no serious adverse events in either arm; doses of both antibodies are not
+      given in the source
+rob2:
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: 'Only the randomisation domain raises some concerns: allocation is not described
+      in a very small single-site trial.'
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table, and the arms are 9 and 4 participants.
+      deviations_from_intended_interventions: Double-blind active-comparator trial; events counted in
+        all participants at risk in each arm.
+      missing_outcome_data: Serious adverse events are counted in all 13 treated participants.
+      measurement_of_the_outcome: Serious adverse events are recorded the same way in both arms under
+        blinding.
+      selection_of_the_reported_result: Taken from the registered adverse-events module covering the 16-week
+        randomised treatment.

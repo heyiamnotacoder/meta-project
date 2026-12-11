@@ -1,0 +1,13 @@
+id: nct05018806
+label: Rilzabrutinib phase 2, 2025 (NCT05018806)
+pmid: '40317187'
+registry_ids: [NCT05018806]
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  easi: Only the least-squares mean difference in percentage change in EASI to week 16 is reported, not a change in points.
+  easi-75: The abstract says only that EASI-75 at week 16 did not improve significantly versus placebo, with no numbers.
+  iga-success: The abstract says only that IGA 0 or 1 at week 16 did not improve significantly versus placebo, with no numbers.
+  pp-nrs: The abstract says only that the absolute change in weekly average daily PP-NRS improved rapidly with rilzabrutinib, with no numbers.
+  serious-adverse-events: The abstract reports only a low incidence of serious adverse events, with no counts.

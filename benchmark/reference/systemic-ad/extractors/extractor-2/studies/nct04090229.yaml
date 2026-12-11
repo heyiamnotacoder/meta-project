@@ -1,0 +1,14 @@
+id: nct04090229
+label: Eblasakimab phase Ib, 2024 (NCT04090229, serum biomarker report)
+pmid: '39404994'
+registry_ids: [NCT04090229]
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  easi-50: The report only says in the Discussion that more patients on eblasakimab 600 mg reached EASI-50 at week 8 than on placebo, citing an earlier publication; no numbers are given.
+  easi-75: The report only says in the Discussion that more patients on eblasakimab 600 mg reached EASI-75 at week 8 than on placebo, citing an earlier publication; no numbers are given.
+  iga-success: The report only says in the Discussion that more patients on eblasakimab 600 mg reached IGA 0/1 at week 8 than on placebo, citing an earlier publication; no numbers are given.
+  easi: The report only describes improvements in EASI qualitatively, citing an earlier publication; no numbers are given.
+  poem: The report only describes improvements in POEM qualitatively, citing an earlier publication; no numbers are given.
+  withdrawals-adverse-events: The text mentions one 400-mg patient who discontinued the study because of an adverse event, but gives no counts for the other arms (the patient flowchart is a figure without numbers in the text).

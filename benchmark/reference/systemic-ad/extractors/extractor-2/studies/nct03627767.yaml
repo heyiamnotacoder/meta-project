@@ -1,0 +1,81 @@
+id: nct03627767
+label: Abrocitinib randomised withdrawal, 2024 (JADE REGIMEN)
+pmid: '38752592'
+registry_ids: [NCT03627767]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-50:
+  - {treatment: abrocitinib-200mg-od, events: 225, total: 262}
+  - {treatment: abrocitinib-100mg-od, events: 177, total: 260}
+  - {treatment: placebo, events: 61, total: 267}
+  easi-75:
+  - {treatment: abrocitinib-200mg-od, events: 211, total: 262}
+  - {treatment: abrocitinib-100mg-od, events: 157, total: 260}
+  - {treatment: placebo, events: 48, total: 267}
+  easi-90:
+  - {treatment: abrocitinib-200mg-od, events: 169, total: 262}
+  - {treatment: abrocitinib-100mg-od, events: 122, total: 260}
+  - {treatment: placebo, events: 28, total: 267}
+  iga-success:
+  - {treatment: abrocitinib-200mg-od, events: 162, total: 262}
+  - {treatment: abrocitinib-100mg-od, events: 117, total: 260}
+  - {treatment: placebo, events: 28, total: 267}
+  serious-adverse-events:
+  - {treatment: abrocitinib-200mg-od, events: 14, total: 266}
+  - {treatment: abrocitinib-100mg-od, events: 9, total: 265}
+  - {treatment: placebo, events: 3, total: 267}
+  dlqi:
+  - {treatment: abrocitinib-200mg-od, mean: 0.9, sd: 4.509, total: 217}
+  - {treatment: abrocitinib-100mg-od, mean: 2.1, sd: 4.863, total: 215}
+  - {treatment: placebo, mean: 6.1, sd: 7.892, total: 217}
+  poem:
+  - {treatment: abrocitinib-200mg-od, mean: 1.6, sd: 6.619, total: 263}
+  - {treatment: abrocitinib-100mg-od, mean: 3.7, sd: 7.447, total: 263}
+  - {treatment: placebo, mean: 8.3, sd: 11.628, total: 265}
+not_extractable:
+  pp-nrs: Peak (worst) itch NRS is reported only as the percentage of participants with a 4-point improvement, not as a change in points.
+sources:
+  easi-50: {file: NCT03627767, rows: [], note: 'Outcome measure "EASI >=50% Improvement From Baseline ... Double-blind Period", week 28 = 16 weeks after randomisation at week 12 (the latest time in the 8-16-week window of randomised treatment; week 16 is only 4 weeks after randomisation), FAS-RA (responders to 12-week open-label abrocitinib 200 mg randomised at week 12); missing-data handling not stated; totals = number analysed at week 28; events = percentage x total, rounded half up'}
+  easi-75: {file: NCT03627767, rows: [], note: 'Outcome measure "EASI >=75% Improvement From Baseline ... Double-blind Period", week 28 (16 weeks after randomisation at week 12), FAS-RA; missing-data handling not stated; totals = number analysed at week 28; events = percentage x total, rounded half up'}
+  easi-90: {file: NCT03627767, rows: [], note: 'Outcome measure "EASI >=90% Improvement From Baseline ... Double-blind Period", week 28 (16 weeks after randomisation at week 12), FAS-RA; missing-data handling not stated; totals = number analysed at week 28; events = percentage x total, rounded half up'}
+  iga-success: {file: NCT03627767, rows: [], note: 'Outcome measure "IGA 0 or 1 and a reduction >= 2 points from baseline ... Double-blind Period", week 28 (16 weeks after randomisation at week 12), FAS-RA; totals = number analysed at week 28; events = percentage x total, rounded half up'}
+  serious-adverse-events: {file: NCT03627767, rows: [], note: 'Registry adverse event table, double-blind groups (placebo, 100 mg, 200 mg), participants at risk; counted over the whole double-blind period (up to 40 weeks), as no count to week 28 is given; the open-label run-in and rescue period are separate groups'}
+  dlqi: {file: NCT03627767, rows: [], note: 'Outcome measure "Change From Baseline in DLQI for Adults ... Double-blind Period", LS means at week 28, adults only (adolescents had the CDLQI), FAS-RA; the week-16 to week-52 values are changes from the week-12 randomisation value (the week-12 row is the change from study baseline and later rows are small and positive), so this is the change over 16 weeks of randomised treatment; SD from the 95% CI'}
+  poem: {file: NCT03627767, rows: [], note: 'Outcome measure "Change From Baseline in POEM ... Double-blind Period", LS means at week 28, FAS-RA; the week-16 to week-52 values are changes from the week-12 randomisation value (the week-12 row is the change from study baseline and later rows are small and positive), so this is the change over 16 weeks of randomised treatment; SD from the 95% CI'}
+rob2:
+  easi-50:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results and the handling of missing responses is not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Open-label responders were randomised at week 12, but the registry results give no detail of sequence generation, concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matching placebo tablets; all randomised and treated participants analysed (FAS-RA).', missing_outcome_data: 'Nearly all randomised participants are analysed at week 28, but how missing responses (including after rescue) were handled is not stated.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind conditions.', selection_of_the_reported_result: 'A registered secondary outcome reported at all its prespecified time points.'}
+  easi-75:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results and the handling of missing responses is not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Open-label responders were randomised at week 12, but the registry results give no detail of sequence generation, concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matching placebo tablets; all randomised and treated participants analysed (FAS-RA).', missing_outcome_data: 'Nearly all randomised participants are analysed at week 28, but how missing responses (including after rescue) were handled is not stated.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind conditions.', selection_of_the_reported_result: 'A registered secondary outcome reported at all its prespecified time points.'}
+  easi-90:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results and the handling of missing responses is not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Open-label responders were randomised at week 12, but the registry results give no detail of sequence generation, concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matching placebo tablets; all randomised and treated participants analysed (FAS-RA).', missing_outcome_data: 'Nearly all randomised participants are analysed at week 28, but how missing responses (including after rescue) were handled is not stated.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind conditions.', selection_of_the_reported_result: 'A registered secondary outcome reported at all its prespecified time points.'}
+  iga-success:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results and the handling of missing responses is not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Open-label responders were randomised at week 12, but the registry results give no detail of sequence generation, concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matching placebo tablets; all randomised and treated participants analysed (FAS-RA).', missing_outcome_data: 'Nearly all randomised participants are analysed at week 28, but how missing responses (including after rescue) were handled is not stated.', measurement_of_the_outcome: 'Investigator-assessed IGA under double-blind conditions.', selection_of_the_reported_result: 'A registered secondary outcome reported at all its prespecified time points.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Open-label responders were randomised at week 12, but the registry results give no detail of sequence generation, concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matching placebo tablets; every treated participant is counted in the group they were randomised to.', missing_outcome_data: 'Serious adverse events are counted for every participant at risk in the double-blind period.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event tables.'}
+  dlqi:
+    overall: some-concerns
+    overall_support: Randomisation is not described, the handling of missing scores is not stated, and only adults contribute.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Open-label responders were randomised at week 12, but the registry results give no detail of sequence generation, concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matching placebo tablets; analysed by randomised group (FAS-RA).', missing_outcome_data: 'LS means for the adults of the FAS-RA; how missing scores (including after rescue) were handled is not stated.', measurement_of_the_outcome: 'Participant-reported DLQI with participants masked to treatment.', selection_of_the_reported_result: 'A registered secondary outcome reported at all its prespecified time points.'}
+  poem:
+    overall: some-concerns
+    overall_support: Randomisation is not described and the handling of missing scores is not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Open-label responders were randomised at week 12, but the registry results give no detail of sequence generation, concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matching placebo tablets; analysed by randomised group (FAS-RA).', missing_outcome_data: 'LS means for nearly all of the FAS-RA; how missing scores (including after rescue) were handled is not stated.', measurement_of_the_outcome: 'Participant-reported POEM with participants masked to treatment.', selection_of_the_reported_result: 'A registered secondary outcome reported at all its prespecified time points.'}

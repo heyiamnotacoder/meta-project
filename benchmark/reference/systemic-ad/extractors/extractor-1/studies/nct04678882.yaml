@@ -1,0 +1,34 @@
+id: nct04678882
+label: Japanese paediatric dupilumab phase 3 2024 (NCT04678882)
+pmid: '38735810'
+registry_ids: [NCT04678882]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-75:
+  - {treatment: dupilumab-weight-based, events: 13, total: 30}
+  - {treatment: placebo, events: 6, total: 32}
+  iga-success:
+  - {treatment: dupilumab-weight-based, events: 3, total: 30}
+  - {treatment: placebo, events: 3, total: 32}
+not_extractable: {easi: Only the LS mean difference in percentage change in EASI at week 16 and its p-value are reported., pp-nrs: Only the LS mean difference in percentage change in worst daily itch NRS at week 16 (ages 6 to <12) and its p-value are reported.}
+sources:
+  easi-75:
+    file: pubmed:38735810
+    rows: []
+    note: Abstract results, week 16 (primary endpoint), randomised groups (n = 30 and 32 taken as analysed); events = percentage x total, rounded half up
+  iga-success:
+    file: pubmed:38735810
+    rows: []
+    note: Abstract results, week 16, IGA 0/1 only (no >=2-point reduction stated); randomised groups (n = 30 and 32 taken as analysed); events = percentage x total, rounded half up
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: 'Only an abstract is available: allocation methods and missing-data handling are not described.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Described as randomised, but the abstract gives no sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: Double-blind and placebo-controlled with concomitant TCS in both arms., missing_outcome_data: The abstract gives only percentages of the randomised groups and does not say how missing week 16 data or rescue were handled., measurement_of_the_outcome: Investigator-assessed in a double-blind trial., selection_of_the_reported_result: EASI-75 at week 16 is the stated primary endpoint and IGA 0/1 a stated key secondary endpoint.}
+  iga-success:
+    overall: some-concerns
+    overall_support: 'Only an abstract is available: allocation methods and missing-data handling are not described.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Described as randomised, but the abstract gives no sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: Double-blind and placebo-controlled with concomitant TCS in both arms., missing_outcome_data: The abstract gives only percentages of the randomised groups and does not say how missing week 16 data or rescue were handled., measurement_of_the_outcome: Investigator-assessed in a double-blind trial., selection_of_the_reported_result: EASI-75 at week 16 is the stated primary endpoint and IGA 0/1 a stated key secondary endpoint.}

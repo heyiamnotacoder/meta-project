@@ -1,0 +1,374 @@
+id: nct05999799
+label: GSK1070806 phase 2b dose-finding trial (NCT05999799)
+registry_ids:
+- NCT05999799
+report: registry_result
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: placebo
+    events: 11
+    total: 39
+  - treatment: gsk1070806-dose1
+    events: 7
+    total: 20
+  - treatment: gsk1070806-dose2
+    events: 14
+    total: 21
+  - treatment: gsk1070806-dose3
+    events: 8
+    total: 18
+  - treatment: gsk1070806-dose4
+    events: 19
+    total: 38
+  easi-75:
+  - treatment: placebo
+    events: 5
+    total: 39
+  - treatment: gsk1070806-dose1
+    events: 4
+    total: 20
+  - treatment: gsk1070806-dose2
+    events: 10
+    total: 21
+  - treatment: gsk1070806-dose3
+    events: 3
+    total: 18
+  - treatment: gsk1070806-dose4
+    events: 10
+    total: 38
+  easi-90:
+  - treatment: placebo
+    events: 2
+    total: 39
+  - treatment: gsk1070806-dose1
+    events: 1
+    total: 20
+  - treatment: gsk1070806-dose2
+    events: 8
+    total: 21
+  - treatment: gsk1070806-dose3
+    events: 0
+    total: 18
+  - treatment: gsk1070806-dose4
+    events: 6
+    total: 38
+  iga-success:
+  - treatment: placebo
+    events: 3
+    total: 39
+  - treatment: gsk1070806-dose1
+    events: 4
+    total: 20
+  - treatment: gsk1070806-dose2
+    events: 5
+    total: 21
+  - treatment: gsk1070806-dose3
+    events: 0
+    total: 18
+  - treatment: gsk1070806-dose4
+    events: 6
+    total: 38
+  serious-adverse-events:
+  - treatment: placebo
+    events: 0
+    total: 46
+  - treatment: gsk1070806-dose1
+    events: 0
+    total: 21
+  - treatment: gsk1070806-dose2
+    events: 0
+    total: 25
+  - treatment: gsk1070806-dose3
+    events: 1
+    total: 21
+  - treatment: gsk1070806-dose4
+    events: 1
+    total: 46
+  poem:
+  - treatment: placebo
+    mean: -4.36
+    sd: 7.427
+    total: 25
+  - treatment: gsk1070806-dose1
+    mean: -4.59
+    sd: 5.917
+    total: 17
+  - treatment: gsk1070806-dose2
+    mean: -8.58
+    sd: 7.058
+    total: 19
+  - treatment: gsk1070806-dose3
+    mean: -4.63
+    sd: 4.745
+    total: 16
+  - treatment: gsk1070806-dose4
+    mean: -7.68
+    sd: 8.759
+    total: 37
+  dlqi:
+  - treatment: placebo
+    mean: -5.0
+    sd: 8.477
+    total: 30
+  - treatment: gsk1070806-dose1
+    mean: -4.63
+    sd: 8.321
+    total: 19
+  - treatment: gsk1070806-dose2
+    mean: -8.48
+    sd: 8.424
+    total: 21
+  - treatment: gsk1070806-dose3
+    mean: -3.94
+    sd: 6.458
+    total: 18
+  - treatment: gsk1070806-dose4
+    mean: -7.56
+    sd: 7.201
+    total: 36
+  pp-nrs:
+  - treatment: placebo
+    mean: -2.15
+    sd: 2.745
+    total: 26
+  - treatment: gsk1070806-dose1
+    mean: -1.77
+    sd: 2.24
+    total: 18
+  - treatment: gsk1070806-dose2
+    mean: -3.09
+    sd: 2.129
+    total: 20
+  - treatment: gsk1070806-dose3
+    mean: -2.55
+    sd: 2.586
+    total: 16
+  - treatment: gsk1070806-dose4
+    mean: -2.09
+    sd: 2.376
+    total: 31
+not_extractable:
+  easi: Only the percentage change from baseline in EASI is reported (primary outcome measure), not the
+    change in points.
+sources:
+  easi-50:
+    file: NCT05999799
+    rows: []
+    note: Outcome measure "Number of Participants Who Achieved Reduction of >=50%, >=90% or 100% in EASI
+      Score From Baseline at Week 16", >=50% row, week 16 (the primary endpoint time), modified FAS (randomised
+      and dosed, randomised at least 16 weeks before the decision to stop the study), number analysed;
+      missing-data handling not stated; arms placebo and GSK1070806 SC dose levels 1 to 4 (mg and frequency
+      not given)
+  easi-75:
+    file: NCT05999799
+    rows: []
+    note: Outcome measure "Number of Participants Who Achieved Reduction of >=75% in EASI Score From Baseline
+      at Week 16", week 16, modified FAS, number analysed; missing-data handling not stated; arms placebo
+      and GSK1070806 SC dose levels 1 to 4 (mg and frequency not given)
+  easi-90:
+    file: NCT05999799
+    rows: []
+    note: Outcome measure "Number of Participants Who Achieved Reduction of >=50%, >=90% or 100% in EASI
+      Score From Baseline at Week 16", >=90% row, week 16, modified FAS, number analysed; missing-data
+      handling not stated; arms placebo and GSK1070806 SC dose levels 1 to 4 (mg and frequency not given)
+  iga-success:
+    file: NCT05999799
+    rows: []
+    note: Outcome measure "Number of Participants Who Achieved IGA Score of 0 or 1 and Had a Reduction
+      of >=2 Points From Baseline at Week 16", week 16, modified FAS, number analysed; arms placebo and
+      GSK1070806 SC dose levels 1 to 4 (mg and frequency not given)
+  serious-adverse-events:
+    file: NCT05999799
+    rows: []
+    note: 'Outcome measure "Number of Participants With AEs, SAEs, and AESI", SAEs row, safety analysis
+      set (all dosed, as treated: 46, 21, 25, 21, 46), up to week 28 (16 weeks of treatment plus follow-up;
+      no separate treatment-period count); same counts in the adverse-events module; arms placebo and
+      GSK1070806 SC dose levels 1 to 4 (mg and frequency not given)'
+  poem:
+    file: NCT05999799
+    rows: []
+    note: Outcome measure "Change From Baseline in POEM at Week 16", arithmetic mean change, week 16,
+      modified FAS observed cases (number analysed); the dispersion type is not printed, the spread is
+      taken as the SD (its size fits an SD, not an SE); arms placebo and GSK1070806 SC dose levels 1 to
+      4 (mg and frequency not given)
+  dlqi:
+    file: NCT05999799
+    rows: []
+    note: Outcome measure "Change From Baseline in DLQI Score at Week 16", arithmetic mean change, week
+      16, modified FAS observed cases (number analysed); the dispersion type is not printed, the spread
+      is taken as the SD (its size fits an SD, not an SE); arms placebo and GSK1070806 SC dose levels
+      1 to 4 (mg and frequency not given)
+  pp-nrs:
+    file: NCT05999799
+    rows: []
+    note: Outcome measure "Change From Baseline in PP-NRS Score at Week 16" (worst itch in the past 24
+      hours, weekly average of the daily scores), arithmetic mean change, week 16, modified FAS observed
+      cases (number analysed); the dispersion type is not printed, the spread is taken as the SD (its
+      size fits an SD, not an SE); arms placebo and GSK1070806 SC dose levels 1 to 4 (mg and frequency
+      not given)
+rob2:
+  easi-50:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results, and the analysis set leaves
+      out some randomised participants with no stated handling of missing week 16 data.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind and placebo-controlled; analysed as randomised
+        in the modified FAS (those randomised at least 16 weeks before the decision to stop the study),
+        an administrative restriction.
+      missing_outcome_data: Of 46, 21, 25, 21 and 46 treated, 39, 20, 21, 18 and 38 were analysed in the
+        modified FAS; how missing week 16 values were handled is not stated.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind trial.
+      selection_of_the_reported_result: A registered week 16 outcome measure reported for every arm.
+  easi-75:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results, and the analysis set leaves
+      out some randomised participants with no stated handling of missing week 16 data.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind and placebo-controlled; analysed as randomised
+        in the modified FAS (those randomised at least 16 weeks before the decision to stop the study),
+        an administrative restriction.
+      missing_outcome_data: Of 46, 21, 25, 21 and 46 treated, 39, 20, 21, 18 and 38 were analysed in the
+        modified FAS; how missing week 16 values were handled is not stated.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind trial.
+      selection_of_the_reported_result: A registered week 16 outcome measure reported for every arm.
+  easi-90:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results, and the analysis set leaves
+      out some randomised participants with no stated handling of missing week 16 data.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind and placebo-controlled; analysed as randomised
+        in the modified FAS (those randomised at least 16 weeks before the decision to stop the study),
+        an administrative restriction.
+      missing_outcome_data: Of 46, 21, 25, 21 and 46 treated, 39, 20, 21, 18 and 38 were analysed in the
+        modified FAS; how missing week 16 values were handled is not stated.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind trial.
+      selection_of_the_reported_result: A registered week 16 outcome measure reported for every arm.
+  iga-success:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results, and the analysis set leaves
+      out some randomised participants with no stated handling of missing week 16 data.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind and placebo-controlled; analysed as randomised
+        in the modified FAS (those randomised at least 16 weeks before the decision to stop the study),
+        an administrative restriction.
+      missing_outcome_data: Of 46, 21, 25, 21 and 46 treated, 39, 20, 21, 18 and 38 were analysed in the
+        modified FAS; how missing week 16 values were handled is not stated.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind trial.
+      selection_of_the_reported_result: A registered week 16 outcome measure reported for every arm.
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the other domains are at
+      low risk for an adverse-event count.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind and placebo-controlled; counted in all dosed
+        participants.
+      missing_outcome_data: Events are counted in the whole safety analysis set.
+      measurement_of_the_outcome: Serious adverse events are recorded the same way in every arm under
+        blinding.
+      selection_of_the_reported_result: Reported in a registered outcome measure and the adverse-events
+        module for every arm.
+  poem:
+    overall: high
+    overall_support: Week-16 data are missing much more often with placebo and are analysed as observed,
+      and randomisation is not described.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The registry results give no detail of sequence generation, allocation concealment
+        or baseline balance.
+      deviations_from_intended_interventions: Double-blind and placebo-controlled; the modified FAS keeps
+        participants in their randomised groups and leaves out only those randomised too late to reach
+        week 16 before the sponsor stopped the study.
+      missing_outcome_data: Week-16 POEM is missing for 14 of 39 placebo participants against 1 to 3 per
+        GSK1070806 group, observed cases only; missingness this unbalanced may depend on the outcome (e.g.
+        placebo dropout for lack of effect).
+      measurement_of_the_outcome: Participant-reported POEM with participants blinded to treatment.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week-16
+        time point.
+  dlqi:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results, and the analysis set leaves
+      out some randomised participants with no stated handling of missing week 16 data.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind and placebo-controlled; analysed as randomised
+        in the modified FAS (those randomised at least 16 weeks before the decision to stop the study),
+        an administrative restriction.
+      missing_outcome_data: 'Observed cases only: 30, 19, 21, 18, 36 analysed of 39, 20, 21, 18 and 38
+        in the modified FAS for the binary outcomes, so up to a third of an arm is missing without imputation.'
+      measurement_of_the_outcome: Participant-reported in a double-blind trial.
+      selection_of_the_reported_result: A registered week 16 outcome measure reported for every arm.
+  pp-nrs:
+    overall: high
+    overall_support: Week-16 data are missing much more often with placebo and are analysed as observed,
+      and randomisation is not described.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The registry results give no detail of sequence generation, allocation concealment
+        or baseline balance.
+      deviations_from_intended_interventions: Double-blind and placebo-controlled; the modified FAS keeps
+        participants in their randomised groups and leaves out only those randomised too late to reach
+        week 16 before the sponsor stopped the study.
+      missing_outcome_data: Week-16 itch scores are missing for about a third of placebo participants
+        (26 analysed of 39) against fewer in the GSK1070806 groups, observed cases only; missingness this
+        unbalanced may depend on the outcome.
+      measurement_of_the_outcome: Participant-reported itch with participants blinded to treatment.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week-16
+        time point.

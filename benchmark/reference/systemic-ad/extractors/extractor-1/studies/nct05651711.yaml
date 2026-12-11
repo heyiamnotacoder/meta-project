@@ -1,0 +1,80 @@
+id: nct05651711
+label: ROCKET-Horizon 2026 (NCT05651711)
+registry_ids: [NCT05651711]
+report: registry_result
+design: parallel
+outcomes:
+  easi-75:
+  - {treatment: rocatinlimab-300mg-q4w, events: 159, total: 543}
+  - {treatment: placebo, events: 23, total: 183}
+  iga-success:
+  - {treatment: rocatinlimab-300mg-q4w, events: 69, total: 543}
+  - {treatment: placebo, events: 5, total: 183}
+  serious-adverse-events:
+  - {treatment: rocatinlimab-300mg-q4w, events: 10, total: 544}
+  - {treatment: placebo, events: 8, total: 180}
+  pp-nrs:
+  - {treatment: rocatinlimab-300mg-q4w, mean: -1.59, sd: 3.495, total: 543}
+  - {treatment: placebo, mean: -0.38, sd: 2.841, total: 183}
+not_extractable:
+  easi-90: 'EASI-90 is reported only at week 24; nothing falls in the 8 to 16 week window.'
+  poem: 'Change in POEM is reported only at week 24; nothing falls in the 8 to 16 week window.'
+  dlqi: 'Change in DLQI is reported only at week 24; nothing falls in the 8 to 16 week window.'
+sources:
+  easi-75:
+    file: NCT05651711
+    rows: []
+    note: 'Outcome measure "Number of Participants Who Achieved EASI 75 at Week 16", week 16 (the latest time point in the 8 to 16 week window; the primary endpoint, EASI-75 and rIGA 0/1, is at week 24), FAS (all randomised, as randomised), counts as printed; rescue = non-responder at all later times; arms rocatinlimab 300 mg SC q4w with an extra 300 mg dose at week 2, and matching placebo'
+  iga-success:
+    file: NCT05651711
+    rows: []
+    note: 'Outcome measure "Number of Participants Who Achieved a vIGA-AD Score of 0 (Clear) or 1 (Almost Clear) (vIGA-AD 0/1) at Week 16"; its description defines success as 0 or 1 with a >=2-point reduction; week 16 (latest time point in the window; primary endpoint at week 24), FAS (all randomised, as randomised), counts as printed; rescue = non-responder at all later times'
+  serious-adverse-events:
+    file: NCT05651711
+    rows: []
+    note: 'Adverse-events module, serious adverse events, participants at risk (180 placebo, 544 rocatinlimab); the module gives no time frame and covers the whole 24-week trial, so no count for the first 16 weeks alone is given'
+  pp-nrs:
+    file: NCT05651711
+    rows: []
+    note: 'Outcome measure "Change From Baseline in Weekly Average of Daily Worst Pruritus NRS Score at Week 16", week 16 (latest time point in the window; primary endpoint at week 24), FAS (all randomised, as randomised); LS means, WOCF after rescue; spread unlabelled on the page and taken as the SE (its size fits an SE of an LS mean, not an SD); SD from the SE; n = FAS denominators'
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and handling of missing data other than rescue is not stated.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised (about 3:1), but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo SC injections on the same schedule; analysed as randomised in the FAS.'
+      missing_outcome_data: 'All randomised participants are analysed with rescue counted as non-response, but the page does not say how other missing week 16 data were handled.'
+      measurement_of_the_outcome: 'Investigator-assessed EASI in a double-blind trial with matching placebo injections.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure reported at its prespecified week 16 time point.'
+  iga-success:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and handling of missing data other than rescue is not stated.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised (about 3:1), but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo SC injections on the same schedule; analysed as randomised in the FAS.'
+      missing_outcome_data: 'All randomised participants are analysed with rescue counted as non-response, but the page does not say how other missing week 16 data were handled.'
+      measurement_of_the_outcome: 'Investigator-assessed vIGA-AD in a double-blind trial with matching placebo injections.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure reported at its prespecified week 16 time point.'
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described, and the count covers the whole 24-week trial rather than the first 16 weeks.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised (about 3:1), but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo SC injections on the same schedule.'
+      missing_outcome_data: 'Serious adverse events are counted in all treated participants at risk (180 and 544), nearly all of those randomised.'
+      measurement_of_the_outcome: 'Serious adverse events are defined by regulatory criteria and recorded in a double-blind trial.'
+      selection_of_the_reported_result: 'The mandatory adverse-events module reports serious adverse events for both arms.'
+  pp-nrs:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described, and missing data other than after rescue are handled in a way the page does not state.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised (about 3:1), but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo SC injections on the same schedule; analysed as randomised in the FAS.'
+      missing_outcome_data: 'All randomised participants are analysed, with the worst observation carried forward after rescue; how other missing week 16 diary data were handled is not stated.'
+      measurement_of_the_outcome: 'Patient-reported daily itch diary by participants blinded to treatment.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure reported at its prespecified week 16 time point.'

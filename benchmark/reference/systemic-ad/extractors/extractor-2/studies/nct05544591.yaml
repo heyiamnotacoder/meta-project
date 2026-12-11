@@ -1,0 +1,74 @@
+id: nct05544591
+label: 611 (anti-IL-4Ra) phase 2 in Chinese adults, 2025 (NCT05544591)
+pmid: '40057938'
+registry_ids: [NCT05544591]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-75:
+  - {treatment: 611-600mg-300mg-q2w, events: 18, total: 30}
+  - {treatment: 611-600mg-300mg-q4w, events: 15, total: 31}
+  - {treatment: placebo, events: 5, total: 32}
+  easi-90:
+  - {treatment: 611-600mg-300mg-q2w, events: 10, total: 30}
+  - {treatment: 611-600mg-300mg-q4w, events: 9, total: 31}
+  - {treatment: placebo, events: 3, total: 32}
+  iga-success:
+  - {treatment: 611-600mg-300mg-q2w, events: 10, total: 30}
+  - {treatment: 611-600mg-300mg-q4w, events: 11, total: 31}
+  - {treatment: placebo, events: 3, total: 32}
+  serious-adverse-events:
+  - {treatment: 611-600mg-300mg-q2w, events: 1, total: 30}
+  - {treatment: 611-600mg-300mg-q4w, events: 1, total: 31}
+  - {treatment: placebo, events: 0, total: 32}
+  withdrawals-adverse-events:
+  - {treatment: 611-600mg-300mg-q2w, events: 0, total: 30}
+  - {treatment: 611-600mg-300mg-q4w, events: 0, total: 31}
+  - {treatment: placebo, events: 0, total: 32}
+  dlqi:
+  - {treatment: 611-600mg-300mg-q2w, mean: -4.8, sd: 5.142, total: 30}
+  - {treatment: 611-600mg-300mg-q4w, mean: -5.5, sd: 4.785, total: 31}
+  - {treatment: placebo, mean: -3.1, sd: 4.701, total: 32}
+not_extractable:
+  easi-50: EASI-50 is named as a secondary endpoint, but no results for it are given in the text (only in the supplement, which is not part of the source).
+  easi: Only the LS-mean percentage change in EASI from baseline to week 16 is reported, not a change in points.
+  poem: POEM is said to have been evaluated, but no week-16 results are given in the text.
+  pp-nrs: Only the proportions with a >=4-point improvement in weekly average peak pruritus NRS are reported, not the mean change.
+sources:
+  easi-75: {file: pmc:PMC11971068, rows: [], note: 'Results text and Fig. 2A legend, week 16 (primary endpoint), ITT (all randomised: 30, 31, 32) with NRI; Group B is 48.4% in the results and 48.8% in the abstract, both giving 15 of 31; events = percentage x ITT number, rounded half up'}
+  easi-90: {file: pmc:PMC11971068, rows: [], note: 'Results text, week 16, ITT with NRI; events = percentage x ITT number, rounded half up'}
+  iga-success: {file: pmc:PMC11971068, rows: [], note: 'Results text and Fig. 3A legend, IGA 0/1 with >=2-point reduction, week 16, ITT with NRI; events = percentage x ITT number, rounded half up'}
+  serious-adverse-events: {file: pmc:PMC11971068, rows: [], note: 'Table 2 "Any SAE", safety population (arm sizes 30, 31, 32 as given in the table), treatment-emergent over the 16-week treatment and 8-week follow-up'}
+  withdrawals-adverse-events: {file: pmc:PMC11971068, rows: [], note: 'Table 2 "Any TEAE leading to treatment discontinuation", safety population (30, 31, 32); no events in any arm'}
+  dlqi: {file: pmc:PMC11971068, rows: [], note: 'Results text, LS-mean change from baseline to week 16 (ANCOVA; intercurrent events BOCF, other missing data by multiple imputation), ITT (all randomised) taken as the number analysed; SD from the 95% CI'}
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: Sequence generation and allocation concealment are not described, though baselines are balanced; otherwise low risk.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Stratified 1:1:1 randomisation by baseline IGA, but the method of sequence generation and allocation concealment are not reported; baseline characteristics are balanced.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; ITT analysis of all randomised participants.', missing_outcome_data: 'All randomised analysed with NRI; the 9 withdrawals (7 on placebo) were for lack of efficacy, so non-response is appropriate.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind placebo control.', selection_of_the_reported_result: 'The prespecified primary endpoint at week 16.'}
+  easi-90:
+    overall: some-concerns
+    overall_support: Sequence generation and allocation concealment are not described, though baselines are balanced; otherwise low risk.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Stratified 1:1:1 randomisation by baseline IGA, but the method of sequence generation and allocation concealment are not reported; baseline characteristics are balanced.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; ITT analysis of all randomised participants.', missing_outcome_data: 'All randomised analysed with NRI; the 9 withdrawals (7 on placebo) were for lack of efficacy, so non-response is appropriate.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind placebo control.', selection_of_the_reported_result: 'A prespecified secondary endpoint at week 16.'}
+  iga-success:
+    overall: some-concerns
+    overall_support: Sequence generation and allocation concealment are not described, though baselines are balanced; otherwise low risk.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Stratified 1:1:1 randomisation by baseline IGA, but the method of sequence generation and allocation concealment are not reported; baseline characteristics are balanced.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; ITT analysis of all randomised participants.', missing_outcome_data: 'All randomised analysed with NRI; the 9 withdrawals (7 on placebo) were for lack of efficacy, so non-response is appropriate.', measurement_of_the_outcome: 'Investigator-assessed IGA under double-blind placebo control.', selection_of_the_reported_result: 'A prespecified secondary endpoint at week 16.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Sequence generation and allocation concealment are not described; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Stratified 1:1:1 randomisation by baseline IGA, but the method of sequence generation and allocation concealment are not reported; baseline characteristics are balanced.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; safety population by treatment group.', missing_outcome_data: 'Serious adverse events are counted for all treated participants.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full TEAE summary table.'}
+  withdrawals-adverse-events:
+    overall: some-concerns
+    overall_support: Sequence generation and allocation concealment are not described; the counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Stratified 1:1:1 randomisation by baseline IGA, but the method of sequence generation and allocation concealment are not reported; baseline characteristics are balanced.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; safety population by treatment group.', missing_outcome_data: 'Treatment discontinuation for adverse events is counted for all treated participants.', measurement_of_the_outcome: 'Discontinuation of treatment is a recorded event, little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full TEAE summary table.'}
+  dlqi:
+    overall: some-concerns
+    overall_support: Sequence generation and allocation concealment are not described, and up to 7 of 32 placebo participants withdrew, handled by BOCF and multiple imputation.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Stratified 1:1:1 randomisation by baseline IGA, but the method of sequence generation and allocation concealment are not reported; baseline characteristics are balanced.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; ITT analysis of all randomised participants.', missing_outcome_data: 'Withdrawals (7 on placebo, 1 per active arm) and rescue use were imputed with BOCF and multiple imputation, which rely on assumptions about the missing values.', measurement_of_the_outcome: 'Patient-reported DLQI, blinded to treatment.', selection_of_the_reported_result: 'A prespecified efficacy measure reported at week 16 with the planned ANCOVA.'}

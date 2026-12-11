@@ -1,0 +1,13 @@
+id: zhang-2025-pumecitinib
+label: Zhang 2025 (pumecitinib 3% gel, phase IIb)
+pmid: '40973120'
+registry_ids: []
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: The abstract names IGA 0 or 1 with a >=2-point improvement at week 8 as an endpoint but gives no proportions or counts per arm, only that other efficacy endpoints improved with pumecitinib.
+  clinician-signs-binary: EASI-50, EASI-75 and EASI-90 at week 8 are named as endpoints, but the abstract gives no proportions or counts per arm.
+  clinician-signs-continuous: EASI at week 8 is reported only as mean percentage change from baseline, with no end-of-treatment scores or SDs.
+sources: {}
+rob2: {}

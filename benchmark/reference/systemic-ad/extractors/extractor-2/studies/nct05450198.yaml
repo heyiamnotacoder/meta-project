@@ -1,0 +1,30 @@
+id: nct05450198
+label: MK-6194 multiple rising dose trial, 2025 (MK-6194-008)
+registry_ids: [NCT05450198]
+report: registry_result
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - {treatment: mk6194-low-dose-q2w, events: 0, total: 6}
+  - {treatment: mk6194-high-dose-q2w, events: 2, total: 36}
+  - {treatment: mk6194-high-dose-q4w, events: 0, total: 12}
+  - {treatment: placebo, events: 0, total: 18}
+  withdrawals-adverse-events:
+  - {treatment: mk6194-low-dose-q2w, events: 1, total: 6}
+  - {treatment: mk6194-high-dose-q2w, events: 2, total: 36}
+  - {treatment: mk6194-high-dose-q4w, events: 0, total: 12}
+  - {treatment: placebo, events: 0, total: 18}
+sources:
+  serious-adverse-events: {file: NCT05450198, rows: [], note: 'Registry adverse event table, groups Placebo (pooled over panels A-F), MK-6194 Low Dose (Panel A), High Dose (Panels B-E, q2w) and High Dose (Panel F, q4w), participants at risk (all who received a dose) as the totals; the "MK-6194 Total" group left out; the table gives no time frame (the AE outcome measure runs to about 169 days, 12 weeks of treatment plus follow-up)'}
+  withdrawals-adverse-events: {file: NCT05450198, rows: [], note: 'Primary outcome measure "Number of Participants Who Discontinue Study Intervention Due to an AE", up to about 85 days (the 12-week treatment period), all participants who received a dose; the "MK-6194 Total" group left out'}
+rob2:
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described, and the placebo group is pooled across sequential dose panels, so the low-dose and q4w arms are compared partly with non-concurrent controls.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Rising-dose panels randomised to MK-6194 or placebo, with placebo pooled across panels; sequence generation and concealment are not described.', deviations_from_intended_interventions: 'Double-blind, placebo-controlled; all dosed participants analysed in their group.', missing_outcome_data: 'Serious adverse events are counted for every participant who received a dose.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event table.'}
+  withdrawals-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described, and the placebo group is pooled across sequential dose panels, so the low-dose and q4w arms are compared partly with non-concurrent controls.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Rising-dose panels randomised to MK-6194 or placebo, with placebo pooled across panels; sequence generation and concealment are not described.', deviations_from_intended_interventions: 'Double-blind, placebo-controlled; all dosed participants analysed in their group.', missing_outcome_data: 'Discontinuations are counted for every participant who received a dose.', measurement_of_the_outcome: 'Stopping treatment for an adverse event is recorded under blinding, so knowledge of the arm is unlikely to have shaped it.', selection_of_the_reported_result: 'A registered primary outcome reported for its prespecified period.'}

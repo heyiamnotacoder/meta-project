@@ -1,0 +1,11 @@
+id: nct06277765
+label: Stapokibart in adolescents phase 3, 2026 (NCT06277765)
+pmid: '41697953'
+registry_ids: [NCT06277765]
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  easi-75: EASI 75 is reported only at week 18 (the co-primary endpoint time), outside the 8-to-16-week window.
+  iga-success: IGA response (0 or 1 with a 2-point reduction) is reported only at week 18, outside the 8-to-16-week window.
+  pp-nrs: Peak pruritus NRS is reported only as the proportion with a 4-point reduction at week 18, not as a change in points and outside the window.

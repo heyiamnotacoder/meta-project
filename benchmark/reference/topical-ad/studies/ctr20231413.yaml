@@ -1,0 +1,181 @@
+id: ctr20231413
+label: Benvitimod phase III 2025 (CTR20231413)
+pmid: '40960153'
+registry_ids:
+- CTR20231413
+report: journal_publication
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tapinarof-1pct
+    events: 85
+    total: 183
+  - treatment: placebo
+    events: 19
+    total: 88
+  clinician-signs-binary:
+  - treatment: tapinarof-1pct
+    events: 100
+    total: 183
+  - treatment: placebo
+    events: 22
+    total: 88
+  patient-symptoms-binary:
+  - treatment: tapinarof-1pct
+    events: 47
+    total: 87
+  - treatment: placebo
+    events: 12
+    total: 43
+  application-site-reactions:
+  - treatment: tapinarof-1pct
+    events: 16
+    total: 183
+  - treatment: placebo
+    events: 1
+    total: 88
+  withdrawals-adverse-events:
+  - treatment: tapinarof-1pct
+    events: 8
+    total: 183
+  - treatment: placebo
+    events: 3
+    total: 88
+not_extractable:
+  clinician-signs-continuous: EASI and BSA over time are shown only in a figure (MMRM, Figure 3) and a
+    supplementary table that is not in the text, with no numbers per arm.
+  patient-symptoms-continuous: PP-NRS over time is shown only in a figure (MMRM, Figure 3) and a supplementary
+    table that is not in the text, with no numbers per arm.
+sources:
+  iga-success:
+    file: pmc:PMC13682827
+    rows: []
+    note: Results text and abstract, IGA 0/1 with at least 2-point reduction (key secondary endpoint),
+      week 8 (end of the double-blind period, latest time point), ITT/FAS (183 and 88; 1 randomised vehicle
+      patient never treated) with multiple imputation (primary handling); events = percentage x total,
+      rounded half up (46.2%, 21.4%). Benvitimod is tapinarof (stated in the paper), 1% twice daily, mapped
+      to tapinarof-1pct.
+  clinician-signs-binary:
+    file: pmc:PMC13682827
+    rows: []
+    note: Results text and abstract, EASI-75 (primary endpoint), week 8, ITT/FAS (183 and 88) with multiple
+      imputation; events = percentage x total, rounded half up (54.4%, 25.5%). EASI-90 (58/171 vs 10/74)
+      not used.
+  patient-symptoms-binary:
+    file: pmc:PMC13682827
+    rows: []
+    note: Results text, PP-NRS reduction of at least 3 points (the only itch threshold reported; no POEM),
+      week 8, patients aged 12 years or older, counts as printed (47/87, 12/43); handling of missing data
+      not stated.
+  application-site-reactions:
+    file: pmc:PMC13682827
+    rows: []
+    note: Table 2, "Application site reaction" (application site pain, pruritus, papules and swelling),
+      8-week double-blind period, safety set (183 and 88).
+  withdrawals-adverse-events:
+    file: pmc:PMC13682827
+    rows: []
+    note: Table 2, "Patient with TEAEs led to trial discontinuation", 8-week double-blind period, safety
+      set (183 and 88).
+rob2:
+  iga-success:
+    overall: some-concerns
+    overall_support: Well-concealed randomisation and full blinding, but dropout was twice as high on
+      vehicle (15.9%) as on benvitimod (7.1%) and missing values were multiply imputed, with sensitivity
+      results not shown.
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: Stratified block sequence from an independent statistician, concealed by a central
+        IWRS; baseline characteristics similar apart from sex.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled period analysed in the ITT/FAS
+        by randomised group.
+      missing_outcome_data: Dropout 7.1% versus 15.9%, handled by multiple imputation under missing at
+        random; NRI and LOCF sensitivity analyses are said to agree but are not shown.
+      measurement_of_the_outcome: IGA rated by outcome assessors unaware of the assignment.
+      selection_of_the_reported_result: IGA 0/1 at week 8 is the pre-specified key secondary endpoint,
+        analysed as planned.
+  clinician-signs-binary:
+    overall: some-concerns
+    overall_support: Well-concealed randomisation and full blinding, but dropout was twice as high on
+      vehicle (15.9%) as on benvitimod (7.1%) and missing values were multiply imputed, with sensitivity
+      results not shown.
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: Stratified block sequence from an independent statistician, concealed by a central
+        IWRS; baseline characteristics similar apart from sex.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled period analysed in the ITT/FAS
+        by randomised group.
+      missing_outcome_data: Dropout 7.1% versus 15.9%, handled by multiple imputation of EASI under missing
+        at random; NRI and LOCF sensitivity analyses are said to agree but are not shown.
+      measurement_of_the_outcome: EASI rated by outcome assessors unaware of the assignment.
+      selection_of_the_reported_result: EASI-75 at week 8 is the pre-specified primary endpoint, analysed
+        as planned.
+  patient-symptoms-binary:
+    overall: some-concerns
+    overall_support: About a fifth of participants aged 12 or older are missing from the itch analysis
+      in each arm, with no imputation described.
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: Stratified block sequence from an independent statistician, concealed by a central
+        IWRS; baseline characteristics similar apart from sex.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled period analysed by randomised
+        group.
+      missing_outcome_data: 87 of 110 and 43 of about 53 participants aged 12 or older are analysed, and
+        how missing or ineligible participants were handled is not stated.
+      measurement_of_the_outcome: Itch is self-reported by participants unaware of the assignment.
+      selection_of_the_reported_result: The 3-point PP-NRS response is a pre-specified secondary endpoint.
+  application-site-reactions:
+    overall: low
+    overall_support: Well-concealed randomisation, full blinding, and events counted over the whole safety
+      set.
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: Stratified block sequence from an independent statistician, concealed by a central
+        IWRS; baseline characteristics similar apart from sex.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled period, events counted by
+        treatment received in all treated participants.
+      missing_outcome_data: Events are counted over all 183 and 88 treated participants.
+      measurement_of_the_outcome: Adverse events recorded by investigators and participants unaware of
+        the assignment.
+      selection_of_the_reported_result: Local application-site tolerability is a pre-specified safety
+        assessment and is reported.
+  withdrawals-adverse-events:
+    overall: low
+    overall_support: Well-concealed randomisation, full blinding, and withdrawals counted over the whole
+      safety set.
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: Stratified block sequence from an independent statistician, concealed by a central
+        IWRS; baseline characteristics similar apart from sex.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled period, counted in all treated
+        participants.
+      missing_outcome_data: Withdrawals are counted over all 183 and 88 treated participants.
+      measurement_of_the_outcome: Discontinuation because of an adverse event is recorded the same way
+        in both masked arms.
+      selection_of_the_reported_result: Adverse events leading to discontinuation are a pre-specified
+        safety analysis and are reported.

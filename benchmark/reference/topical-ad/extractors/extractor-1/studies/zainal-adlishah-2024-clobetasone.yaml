@@ -1,0 +1,11 @@
+id: zainal-adlishah-2024-clobetasone
+label: Zainal Adlishah 2024
+pmid: '39220237'
+registry_ids: []
+report: journal_publication
+design: within-participant
+unusable_design:
+  clinician-signs-continuous: Within-participant (left versus right lesion) trial reporting M-EASI at 6 weeks only as medians (IQR) per site, with no paired estimate.
+  patient-symptoms-continuous: Within-participant (left versus right lesion) trial reporting the lesional itch VAS at 6 weeks only as medians (IQR) per site, with no paired estimate.
+  skin-thinning: Within-participant trial; skin atrophy and telangiectasia are reported as not observed at any treated site, with no paired data.
+  pigmentation-changes: Within-participant trial; hypopigmentation is reported as not observed at any treated site, with no paired data.

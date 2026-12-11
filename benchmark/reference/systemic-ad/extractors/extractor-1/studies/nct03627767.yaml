@@ -1,0 +1,101 @@
+id: nct03627767
+label: JADE REGIMEN 2024 (NCT03627767)
+pmid: '38752592'
+registry_ids: [NCT03627767]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-50:
+  - {treatment: abrocitinib-200mg-od, events: 225, total: 262}
+  - {treatment: abrocitinib-100mg-od, events: 177, total: 260}
+  - {treatment: placebo, events: 61, total: 267}
+  easi-75:
+  - {treatment: abrocitinib-200mg-od, events: 211, total: 262}
+  - {treatment: abrocitinib-100mg-od, events: 157, total: 260}
+  - {treatment: placebo, events: 48, total: 267}
+  easi-90:
+  - {treatment: abrocitinib-200mg-od, events: 169, total: 262}
+  - {treatment: abrocitinib-100mg-od, events: 122, total: 260}
+  - {treatment: placebo, events: 28, total: 267}
+  iga-success:
+  - {treatment: abrocitinib-200mg-od, events: 162, total: 262}
+  - {treatment: abrocitinib-100mg-od, events: 117, total: 260}
+  - {treatment: placebo, events: 28, total: 267}
+  serious-adverse-events:
+  - {treatment: abrocitinib-200mg-od, events: 14, total: 266}
+  - {treatment: abrocitinib-100mg-od, events: 9, total: 265}
+  - {treatment: placebo, events: 3, total: 267}
+  dlqi:
+  - {treatment: abrocitinib-200mg-od, mean: 0.9, sd: 4.5095, total: 217}
+  - {treatment: abrocitinib-100mg-od, mean: 2.1, sd: 4.8627, total: 215}
+  - {treatment: placebo, mean: 6.1, sd: 7.8916, total: 217}
+  poem:
+  - {treatment: abrocitinib-200mg-od, mean: 1.6, sd: 6.6193, total: 263}
+  - {treatment: abrocitinib-100mg-od, mean: 3.7, sd: 7.4467, total: 263}
+  - {treatment: placebo, mean: 8.3, sd: 11.6277, total: 265}
+not_extractable: {pp-nrs: 'In the double-blind period only the percentage with a >=4-point improvement in pruritus NRS is reported, not a mean change.'}
+sources:
+  easi-50:
+    file: NCT03627767
+    rows: []
+    note: Outcome measure "EASI Response >=50% Improvement From Baseline ... Double-blind Period", week 28, i.e. 16 weeks after randomisation at week 12 (the latest time point with 8 to 16 weeks of randomised treatment; study week 16 is only 4 weeks after randomisation), FAS-RA (all randomised at week 12 who took at least one DB dose), number analysed at that visit; events = percentage x total, rounded half up
+  easi-75:
+    file: NCT03627767
+    rows: []
+    note: Outcome measure "EASI Response >=75% Improvement From Baseline ... Double-blind Period", week 28, i.e. 16 weeks after randomisation at week 12 (the latest time point with 8 to 16 weeks of randomised treatment; study week 16 is only 4 weeks after randomisation), FAS-RA (all randomised at week 12 who took at least one DB dose), number analysed at that visit; events = percentage x total, rounded half up
+  easi-90:
+    file: NCT03627767
+    rows: []
+    note: Outcome measure "EASI Response >=90% Improvement From Baseline ... Double-blind Period", week 28, i.e. 16 weeks after randomisation at week 12 (the latest time point with 8 to 16 weeks of randomised treatment; study week 16 is only 4 weeks after randomisation), FAS-RA (all randomised at week 12 who took at least one DB dose), number analysed at that visit; events = percentage x total, rounded half up
+  iga-success:
+    file: NCT03627767
+    rows: []
+    note: Outcome measure "IGA 0 or 1 and a reduction >=2 points from baseline ... Double-blind Period", week 28, i.e. 16 weeks after randomisation at week 12 (the latest time point with 8 to 16 weeks of randomised treatment; study week 16 is only 4 weeks after randomisation), FAS-RA (all randomised at week 12 who took at least one DB dose), number analysed at that visit; events = percentage x total, rounded half up
+  serious-adverse-events:
+    file: NCT03627767
+    rows: []
+    note: Adverse-events module, DB-period groups (OL to placebo, OL to 100 mg, OL to 200 mg), over the whole double-blind period (up to 40 weeks); no count at week 28 is given
+  dlqi:
+    file: NCT03627767
+    rows: []
+    note: Outcome measure "Change From Baseline in DLQI Score for Adults ... Double-blind Period", LS means with 95% CI, week 28, i.e. 16 weeks after randomisation at week 12 (the latest time point with 8 to 16 weeks of randomised treatment; study week 16 is only 4 weeks after randomisation); adults only (adolescents had CDLQI); FAS-RA adults evaluable; DB-visit changes appear to be from the week 12 randomisation visit; SD from the 95% CI
+  poem:
+    file: NCT03627767
+    rows: []
+    note: Outcome measure "Change From Baseline in POEM Score ... Double-blind Period", LS means with 95% CI, week 28, i.e. 16 weeks after randomisation at week 12 (the latest time point with 8 to 16 weeks of randomised treatment; study week 16 is only 4 weeks after randomisation); FAS-RA evaluable; DB-visit changes appear to be from the week 12 randomisation visit; SD from the 95% CI
+rob2:
+  easi-50:
+    overall: some-concerns
+    overall_support: Allocation methods and the handling of rescued or missing participants are not described in the registry results.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: Responders to 12 weeks of open-label abrocitinib were randomised at week 12; the registry results do not describe sequence generation or allocation concealment., deviations_from_intended_interventions: 'Double-blind, with matched placebo tablets (100 mg arm took 100 mg plus placebo); analysed in the FAS-RA as randomised.', missing_outcome_data: 'Almost all randomised participants are analysed at week 28, but how missing data and flares moved to rescue were handled is not stated.', measurement_of_the_outcome: Investigator-assessed in a double-blind period with matched placebo., selection_of_the_reported_result: 'A registered secondary outcome measure reported at all its prespecified visits (weeks 12, 16, 28, 40 and 52).'}
+  easi-75:
+    overall: some-concerns
+    overall_support: Allocation methods and the handling of rescued or missing participants are not described in the registry results.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: Responders to 12 weeks of open-label abrocitinib were randomised at week 12; the registry results do not describe sequence generation or allocation concealment., deviations_from_intended_interventions: 'Double-blind, with matched placebo tablets (100 mg arm took 100 mg plus placebo); analysed in the FAS-RA as randomised.', missing_outcome_data: 'Almost all randomised participants are analysed at week 28, but how missing data and flares moved to rescue were handled is not stated.', measurement_of_the_outcome: Investigator-assessed in a double-blind period with matched placebo., selection_of_the_reported_result: 'A registered secondary outcome measure reported at all its prespecified visits (weeks 12, 16, 28, 40 and 52).'}
+  easi-90:
+    overall: some-concerns
+    overall_support: Allocation methods and the handling of rescued or missing participants are not described in the registry results.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: Responders to 12 weeks of open-label abrocitinib were randomised at week 12; the registry results do not describe sequence generation or allocation concealment., deviations_from_intended_interventions: 'Double-blind, with matched placebo tablets (100 mg arm took 100 mg plus placebo); analysed in the FAS-RA as randomised.', missing_outcome_data: 'Almost all randomised participants are analysed at week 28, but how missing data and flares moved to rescue were handled is not stated.', measurement_of_the_outcome: Investigator-assessed in a double-blind period with matched placebo., selection_of_the_reported_result: 'A registered secondary outcome measure reported at all its prespecified visits (weeks 12, 16, 28, 40 and 52).'}
+  iga-success:
+    overall: some-concerns
+    overall_support: Allocation methods and the handling of rescued or missing participants are not described in the registry results.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: Responders to 12 weeks of open-label abrocitinib were randomised at week 12; the registry results do not describe sequence generation or allocation concealment., deviations_from_intended_interventions: 'Double-blind, with matched placebo tablets (100 mg arm took 100 mg plus placebo); analysed in the FAS-RA as randomised.', missing_outcome_data: 'Almost all randomised participants are analysed at week 28, but how missing data and flares moved to rescue were handled is not stated.', measurement_of_the_outcome: Investigator-assessed in a double-blind period with matched placebo., selection_of_the_reported_result: 'A registered secondary outcome measure reported at all its prespecified visits (weeks 12, 16, 28, 40 and 52).'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Only the randomisation domain raises some concerns, because the registry results do not describe allocation.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: Responders to 12 weeks of open-label abrocitinib were randomised at week 12; the registry results do not describe sequence generation or allocation concealment., deviations_from_intended_interventions: Double-blind with matched placebo; events counted in all participants treated in the DB period., missing_outcome_data: 'Serious adverse events are counted in all participants at risk in each DB group, so no outcome data are missing.', measurement_of_the_outcome: Serious adverse events are recorded the same way in every arm., selection_of_the_reported_result: Taken from the registered adverse-events module.}
+  dlqi:
+    overall: some-concerns
+    overall_support: Allocation methods and the handling of rescued or missing participants are not described in the registry results.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: Responders to 12 weeks of open-label abrocitinib were randomised at week 12; the registry results do not describe sequence generation or allocation concealment., deviations_from_intended_interventions: 'Double-blind, with matched placebo tablets (100 mg arm took 100 mg plus placebo); analysed in the FAS-RA as randomised.', missing_outcome_data: The number analysed per visit and the handling of missing data and of participants moved to rescue are not stated., measurement_of_the_outcome: Patient-reported under double-blind matched placebo., selection_of_the_reported_result: 'A registered secondary outcome measure reported at all its prespecified visits (weeks 12, 16, 28, 40 and 52).'}
+  poem:
+    overall: some-concerns
+    overall_support: Allocation methods and the handling of rescued or missing participants are not described in the registry results.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: Responders to 12 weeks of open-label abrocitinib were randomised at week 12; the registry results do not describe sequence generation or allocation concealment., deviations_from_intended_interventions: 'Double-blind, with matched placebo tablets (100 mg arm took 100 mg plus placebo); analysed in the FAS-RA as randomised.', missing_outcome_data: The number analysed per visit and the handling of missing data and of participants moved to rescue are not stated., measurement_of_the_outcome: Patient-reported under double-blind matched placebo., selection_of_the_reported_result: 'A registered secondary outcome measure reported at all its prespecified visits (weeks 12, 16, 28, 40 and 52).'}

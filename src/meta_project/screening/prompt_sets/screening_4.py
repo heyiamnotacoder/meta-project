@@ -1,4 +1,9 @@
-"""screening-4: a tuning candidate (#96), screening-3 with its review's corrections.
+"""screening-4: chosen by screening tuning (#96) and locked by #97.
+screening-3 with its review's corrections. Its tuning and held-out scores are in
+benchmark/results/tuning/screening-log.md.
+
+Released and locked (ADR-0023): nothing here may change, since ledger entries name it. A
+new set is a new file in this package.
 
 Targets, from the review of screening-3 (PR 116) and its disagreements on all tuning Batches:
 - screening-3 widened the hand-eczema reading to any one body site, and its population line
@@ -9,8 +14,7 @@ Targets, from the review of screening-3 (PR 116) and its disagreements on all tu
 - pooled analyses that give results trial by trial, or add a separately reported trial to
   trials published together, were included.
 
-A candidate until it is locked (ADR-0023). No trial or drug names, and nothing copied from
-a Batch's records (#96)."""
+No trial or drug names, and nothing copied from a Batch's records (#96)."""
 
 from meta_project.screening._prompt_set import PromptSet, ScreeningCall
 from meta_project.screening.prompt_sets import screening_2

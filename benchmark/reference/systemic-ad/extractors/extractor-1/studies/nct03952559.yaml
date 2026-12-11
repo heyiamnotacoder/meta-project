@@ -1,0 +1,180 @@
+id: nct03952559
+label: Baricitinib paediatric trial 2024 (NCT03952559)
+pmid: '39522957'
+registry_ids: [NCT03952559]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-50:
+  - {treatment: baricitinib-05-1mg-od, events: 72, total: 121}
+  - {treatment: baricitinib-1-2mg-od, events: 73, total: 120}
+  - {treatment: baricitinib-2-4mg-od, events: 86, total: 120}
+  - {treatment: placebo, events: 68, total: 122}
+  easi-75:
+  - {treatment: baricitinib-05-1mg-od, events: 39, total: 121}
+  - {treatment: baricitinib-1-2mg-od, events: 48, total: 120}
+  - {treatment: baricitinib-2-4mg-od, events: 63, total: 120}
+  - {treatment: placebo, events: 39, total: 122}
+  easi-90:
+  - {treatment: baricitinib-05-1mg-od, events: 14, total: 121}
+  - {treatment: baricitinib-1-2mg-od, events: 26, total: 120}
+  - {treatment: baricitinib-2-4mg-od, events: 36, total: 120}
+  - {treatment: placebo, events: 15, total: 122}
+  iga-success:
+  - {treatment: baricitinib-05-1mg-od, events: 22, total: 121}
+  - {treatment: baricitinib-1-2mg-od, events: 31, total: 120}
+  - {treatment: baricitinib-2-4mg-od, events: 50, total: 120}
+  - {treatment: placebo, events: 20, total: 122}
+  serious-adverse-events:
+  - {treatment: baricitinib-05-1mg-od, events: 2, total: 120}
+  - {treatment: baricitinib-1-2mg-od, events: 1, total: 120}
+  - {treatment: baricitinib-2-4mg-od, events: 1, total: 120}
+  - {treatment: placebo, events: 5, total: 122}
+  easi:
+  - {treatment: baricitinib-05-1mg-od, mean: -15.67, sd: 10.336, total: 109}
+  - {treatment: baricitinib-1-2mg-od, mean: -15.83, sd: 10.396, total: 113}
+  - {treatment: baricitinib-2-4mg-od, mean: -16.88, sd: 10.552, total: 115}
+  - {treatment: placebo, mean: -14.16, sd: 10.257, total: 105}
+  poem:
+  - {treatment: baricitinib-05-1mg-od, mean: -3.93, sd: 7.282, total: 107}
+  - {treatment: baricitinib-1-2mg-od, mean: -4.58, sd: 7.366, total: 112}
+  - {treatment: baricitinib-2-4mg-od, mean: -4.58, sd: 7.429, total: 112}
+  - {treatment: placebo, mean: -3.02, sd: 7.22, total: 104}
+  dlqi:
+  - {treatment: baricitinib-05-1mg-od, mean: -3.73, sd: 4.765, total: 105}
+  - {treatment: baricitinib-1-2mg-od, mean: -3.7, sd: 4.752, total: 111}
+  - {treatment: baricitinib-2-4mg-od, mean: -3.36, sd: 4.836, total: 111}
+  - {treatment: placebo, mean: -3.06, sd: 4.727, total: 97}
+  pp-nrs:
+  - {treatment: baricitinib-05-1mg-od, mean: -1.8, sd: 2.21, total: 69}
+  - {treatment: baricitinib-1-2mg-od, mean: -1.65, sd: 2.305, total: 78}
+  - {treatment: baricitinib-2-4mg-od, mean: -2.25, sd: 2.293, total: 79}
+  - {treatment: placebo, mean: -1.15, sd: 2.225, total: 65}
+sources:
+  easi-50:
+    file: NCT03952559
+    rows: []
+    note: 'Outcome measure "Percentage of Participants Achieving EASI50", week 16 (the primary endpoint time); all randomised participants in the double-blind period; events = percentage x total, rounded half up; arms baricitinib low (1 mg, or 0.5 mg under 10 years), medium (2 mg or 1 mg) and high (4 mg or 2 mg) dose QD and placebo, double-blind period; the page states non-responder imputation for EASI75 and EASI90'
+  easi-75:
+    file: NCT03952559
+    rows: []
+    note: 'Outcome measure "Percentage of Participants Achieving Eczema Area and Severity Index 75 (EASI75)", week 16, non-responder imputation; all randomised participants in the double-blind period; events = percentage x total, rounded half up; arms baricitinib low (1 mg, or 0.5 mg under 10 years), medium (2 mg or 1 mg) and high (4 mg or 2 mg) dose QD and placebo, double-blind period'
+  easi-90:
+    file: NCT03952559
+    rows: []
+    note: 'Outcome measure "Percentage of Participants Achieving EASI90", week 16, non-responder imputation; all randomised participants in the double-blind period; events = percentage x total, rounded half up; arms baricitinib low (1 mg, or 0.5 mg under 10 years), medium (2 mg or 1 mg) and high (4 mg or 2 mg) dose QD and placebo, double-blind period'
+  iga-success:
+    file: NCT03952559
+    rows: []
+    note: 'Primary outcome measure "Percentage of Participants Achieving IGA of 0 or 1 With a >=2 Point Improvement", week 16; all randomised participants in the double-blind period; events = percentage x total, rounded half up; arms baricitinib low (1 mg, or 0.5 mg under 10 years), medium (2 mg or 1 mg) and high (4 mg or 2 mg) dose QD and placebo, double-blind period'
+  serious-adverse-events:
+    file: NCT03952559
+    rows: []
+    note: 'Adverse-events module, serious adverse events in the double-blind groups (placebo, low, mid and high dose; participants at risk); the module gives no time frame, and the groups are labelled double-blind (16 weeks); the open-label PK lead-in group was left out; arms baricitinib low (1 mg, or 0.5 mg under 10 years), medium (2 mg or 1 mg) and high (4 mg or 2 mg) dose QD and placebo, double-blind period'
+  easi:
+    file: NCT03952559
+    rows: []
+    note: 'Outcome measure "Change From Baseline in EASI Score", week 16, randomised participants with evaluable EASI data; LS means (MMRM), spread unlabelled on the page and taken as the SE (LS means; its size fits an SE); SD from the SE; arms baricitinib low (1 mg, or 0.5 mg under 10 years), medium (2 mg or 1 mg) and high (4 mg or 2 mg) dose QD and placebo, double-blind period'
+  poem:
+    file: NCT03952559
+    rows: []
+    note: 'Outcome measure "Change From Baseline on the Patient-Oriented Eczema Measure (POEM) Total Score", week 16, randomised participants with evaluable POEM data; LS means (MMRM), spread unlabelled on the page and taken as the SE (LS means; its size fits an SE); SD from the SE; arms baricitinib low (1 mg, or 0.5 mg under 10 years), medium (2 mg or 1 mg) and high (4 mg or 2 mg) dose QD and placebo, double-blind period'
+  dlqi:
+    file: NCT03952559
+    rows: []
+    note: 'Outcome measure "Change From Baseline in the Children''s Dermatology Life Quality Index (CDLQI) at Week 16 for Participants 4 to <18 Years" (children''s DLQI; participants under 4 had IDQOL, not used), week 16, randomised participants aged 4 to <18 with evaluable data; LS means (MMRM), spread unlabelled on the page and taken as the SE (LS means; its size fits an SE); SD from the SE; arms baricitinib low (1 mg, or 0.5 mg under 10 years), medium (2 mg or 1 mg) and high (4 mg or 2 mg) dose QD and placebo, double-blind period'
+  pp-nrs:
+    file: NCT03952559
+    rows: []
+    note: 'Outcome measure "Change From Baseline in Itch NRS for Participants 10 to <18 Years at Study Entry" (daily worst itch in the past 24 hours), week 16, randomised participants aged 10 to <18 with evaluable data only (younger children had PRISM, not used); LS means (MMRM), spread unlabelled on the page and taken as the SE (LS means; its size fits an SE); SD from the SE; arms baricitinib low (1 mg, or 0.5 mg under 10 years), medium (2 mg or 1 mg) and high (4 mg or 2 mg) dose QD and placebo, double-blind period'
+rob2:
+  easi-50:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and up to about 1 in 7 participants per arm lacked week 16 data and were counted as non-responders.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind and placebo-controlled, with placebo tablets or suspension to keep the blind; analysed by randomised group.'
+      missing_outcome_data: 'Participants who stopped treatment or the study were counted as non-responders; the number is not given, but 4 to 14% per arm lacked week 16 EASI data.'
+      measurement_of_the_outcome: 'Investigator-assessed in a double-blind trial with matching placebo.'
+      selection_of_the_reported_result: 'A registered outcome measure reported at its prespecified week 16 time point.'
+  easi-75:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and up to about 1 in 7 participants per arm lacked week 16 data and were counted as non-responders.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind and placebo-controlled, with placebo tablets or suspension to keep the blind; analysed by randomised group.'
+      missing_outcome_data: 'Participants who stopped treatment or the study were counted as non-responders; the number is not given, but 4 to 14% per arm lacked week 16 EASI data.'
+      measurement_of_the_outcome: 'Investigator-assessed in a double-blind trial with matching placebo.'
+      selection_of_the_reported_result: 'A registered outcome measure reported at its prespecified week 16 time point.'
+  easi-90:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and up to about 1 in 7 participants per arm lacked week 16 data and were counted as non-responders.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind and placebo-controlled, with placebo tablets or suspension to keep the blind; analysed by randomised group.'
+      missing_outcome_data: 'Participants who stopped treatment or the study were counted as non-responders; the number is not given, but 4 to 14% per arm lacked week 16 EASI data.'
+      measurement_of_the_outcome: 'Investigator-assessed in a double-blind trial with matching placebo.'
+      selection_of_the_reported_result: 'A registered outcome measure reported at its prespecified week 16 time point.'
+  iga-success:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and up to about 1 in 7 participants per arm lacked week 16 data and were counted as non-responders.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind and placebo-controlled, with placebo tablets or suspension to keep the blind; analysed by randomised group.'
+      missing_outcome_data: 'Participants who stopped treatment or the study were counted as non-responders; the number is not given, but 4 to 14% per arm lacked week 16 EASI data.'
+      measurement_of_the_outcome: 'Investigator-assessed in a double-blind trial with matching placebo.'
+      selection_of_the_reported_result: 'A registered outcome measure reported at its prespecified week 16 time point.'
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results; the event count itself is at low risk.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind and placebo-controlled, with placebo tablets or suspension to keep the blind; analysed by randomised group.'
+      missing_outcome_data: 'Counted in all treated participants of the double-blind groups.'
+      measurement_of_the_outcome: 'Serious adverse events are defined by regulatory criteria and recorded in a double-blind trial.'
+      selection_of_the_reported_result: 'Serious adverse events are reported for every group in the registry adverse-events module.'
+  easi:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and an MMRM analysis of observed data leaves a modest, unequal share of participants missing.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind and placebo-controlled, with placebo tablets or suspension to keep the blind; analysed by randomised group.'
+      missing_outcome_data: '86 to 96% of randomised participants per arm were analysed (MMRM); fewer analysed in placebo (86%) than in the high dose (96%).'
+      measurement_of_the_outcome: 'Investigator-assessed in a double-blind trial with matching placebo.'
+      selection_of_the_reported_result: 'A registered outcome measure reported at its prespecified week 16 time point.'
+  poem:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and an MMRM analysis of observed data leaves a modest, unequal share of participants missing.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind and placebo-controlled, with placebo tablets or suspension to keep the blind; analysed by randomised group.'
+      missing_outcome_data: '85 to 93% of randomised participants per arm were analysed (MMRM), with fewer in placebo.'
+      measurement_of_the_outcome: 'Patient- or caregiver-reported in a double-blind trial with matching placebo.'
+      selection_of_the_reported_result: 'A registered outcome measure reported at its prespecified week 16 time point.'
+  dlqi:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and an MMRM analysis of observed data leaves a modest, unequal share of participants missing.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind and placebo-controlled, with placebo tablets or suspension to keep the blind; analysed by randomised group.'
+      missing_outcome_data: 'Analysed in participants aged 4 to <18 with evaluable data; the number eligible per arm is not given, and placebo had fewer analysed (97) than the active arms (105 to 111).'
+      measurement_of_the_outcome: 'Patient- or caregiver-reported in a double-blind trial with matching placebo.'
+      selection_of_the_reported_result: 'A registered outcome measure reported at its prespecified week 16 time point.'
+  pp-nrs:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and an MMRM analysis of observed data leaves a modest, unequal share of participants missing.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind and placebo-controlled, with placebo tablets or suspension to keep the blind; analysed by randomised group.'
+      missing_outcome_data: 'Analysed in participants aged 10 to <18 with evaluable data; the number eligible per arm is not given, and placebo had fewer analysed (65) than the higher doses (78 and 79).'
+      measurement_of_the_outcome: 'Patient- or caregiver-reported in a double-blind trial with matching placebo.'
+      selection_of_the_reported_result: 'A registered outcome measure reported at its prespecified week 16 time point.'

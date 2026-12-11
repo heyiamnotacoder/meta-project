@@ -1,0 +1,81 @@
+id: nct05149313
+label: Lebrikizumab with TCS in ciclosporin-failed or -ineligible patients, 2025 (ADvantage)
+pmid: '40985295'
+registry_ids: [NCT05149313]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-50:
+  - {treatment: lebrikizumab-500mg-250mg-q2w, events: 182, total: 220}
+  - {treatment: placebo, events: 72, total: 111}
+  easi-75:
+  - {treatment: lebrikizumab-500mg-250mg-q2w, events: 150, total: 220}
+  - {treatment: placebo, events: 45, total: 111}
+  easi-90:
+  - {treatment: lebrikizumab-500mg-250mg-q2w, events: 94, total: 220}
+  - {treatment: placebo, events: 23, total: 111}
+  iga-success:
+  - {treatment: lebrikizumab-500mg-250mg-q2w, events: 92, total: 220}
+  - {treatment: placebo, events: 27, total: 111}
+  serious-adverse-events:
+  - {treatment: lebrikizumab-500mg-250mg-q2w, events: 3, total: 220}
+  - {treatment: placebo, events: 1, total: 111}
+  poem:
+  - {treatment: lebrikizumab-500mg-250mg-q2w, mean: -11.9, sd: 8.01, total: 196}
+  - {treatment: placebo, mean: -5.8, sd: 7.18, total: 87}
+  dlqi:
+  - {treatment: lebrikizumab-500mg-250mg-q2w, mean: -9.5, sd: 7.4, total: 175}
+  - {treatment: placebo, mean: -8.1, sd: 7.62, total: 79}
+  pp-nrs:
+  - {treatment: lebrikizumab-500mg-250mg-q2w, mean: -3.476, sd: 2.5453, total: 203}
+  - {treatment: placebo, mean: -2.183, sd: 2.4246, total: 92}
+sources:
+  easi-50: {file: NCT05149313, rows: [], note: 'Outcome measure "Double-blind Induction Period: Percentage of Participants Who Achieved EASI 50 ... at Weeks 2, 4, 8, 12 and 16", week 16 row, FAS (all randomised, as randomised); missing-data handling not stated; events = percentage x number analysed, rounded half up'}
+  easi-75: {file: NCT05149313, rows: [], note: 'Primary outcome measure "Percentage of Participants Who Achieved EASI 75 ... at Week 16", FAS (all randomised, as randomised); missing-data handling not stated; events = percentage x number analysed, rounded half up'}
+  easi-90: {file: NCT05149313, rows: [], note: 'Outcome measure "Percentage of Participants Who Achieved EASI 90 ... at Weeks 2, 4, 8, 12 and 16", week 16 row, FAS (all randomised, as randomised); missing-data handling not stated; events = percentage x number analysed, rounded half up'}
+  iga-success: {file: NCT05149313, rows: [], note: 'Outcome measure "Percentage of Participants Who Achieved IGA Score of 0 or 1 and 2-point Improvement at Week 16", FAS (all randomised, as randomised); missing-data handling not stated; events = percentage x number analysed, rounded half up'}
+  serious-adverse-events: {file: NCT05149313, rows: [], note: 'Registry adverse event table, double-blind induction period groups (lebrikizumab + TCS, placebo + TCS) over the 16 weeks; participants at risk as the totals (open-label maintenance groups left out)'}
+  poem: {file: NCT05149313, rows: [], note: 'Outcome measure "Change From Baseline in POEM Total Score at Weeks 4, 8, 12 and 16", week 16 row with its number analysed, arithmetic means, FAS participants evaluable at week 16 (observed cases); the registry gives the spread without naming it, taken as the SD'}
+  dlqi: {file: NCT05149313, rows: [], note: 'Outcome measure "Change From Baseline in DLQI Total Score at Weeks 2, 4, 8, 12 and 16", week 16 row with its number analysed, arithmetic means, FAS participants evaluable at week 16 (observed cases; younger adolescents had the CDLQI, reported separately and not used); the registry gives the spread without naming it, taken as the SD'}
+  pp-nrs: {file: NCT05149313, rows: [], note: 'Outcome measure "Change From Baseline in Pruritus NRS by Week up to Week 16" (worst itch over the past 24 hours, 0-10, by week), week 16 row with its number analysed, arithmetic means, FAS participants evaluable at week 16 (observed cases); the registry gives the spread without naming it, taken as the SD'}
+rob2:
+  easi-50:
+    overall: some-concerns
+    overall_support: The registry results describe neither the randomisation nor how missing week-16 responses were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with lebrikizumab-matched placebo injections; all randomised participants analysed as randomised.', missing_outcome_data: 'All randomised participants are in the denominator, but the handling of missing week-16 responses is not stated.', measurement_of_the_outcome: 'Investigator-assessed EASI with a matched placebo, so assessors were masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at the prespecified week-16 time point.'}
+  easi-75:
+    overall: some-concerns
+    overall_support: The registry results describe neither the randomisation nor how missing week-16 responses were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with lebrikizumab-matched placebo injections; all randomised participants analysed as randomised.', missing_outcome_data: 'All randomised participants are in the denominator, but the handling of missing week-16 responses is not stated.', measurement_of_the_outcome: 'Investigator-assessed EASI with a matched placebo, so assessors were masked.', selection_of_the_reported_result: 'The registered primary outcome reported at its prespecified week-16 time point.'}
+  easi-90:
+    overall: some-concerns
+    overall_support: The registry results describe neither the randomisation nor how missing week-16 responses were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with lebrikizumab-matched placebo injections; all randomised participants analysed as randomised.', missing_outcome_data: 'All randomised participants are in the denominator, but the handling of missing week-16 responses is not stated.', measurement_of_the_outcome: 'Investigator-assessed EASI with a matched placebo, so assessors were masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at the prespecified week-16 time point.'}
+  iga-success:
+    overall: some-concerns
+    overall_support: The registry results describe neither the randomisation nor how missing week-16 responses were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with lebrikizumab-matched placebo injections; all randomised participants analysed as randomised.', missing_outcome_data: 'All randomised participants are in the denominator, but the handling of missing week-16 responses is not stated.', measurement_of_the_outcome: 'Investigator-assessed IGA with a matched placebo, so assessors were masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at the prespecified week-16 time point.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matched placebo; every participant at risk in each randomised group is counted.', missing_outcome_data: 'Serious adverse events are counted for all participants at risk, who equal the randomised groups.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event table for the induction period.'}
+  poem:
+    overall: some-concerns
+    overall_support: Randomisation is not described, and the week-16 means are observed cases missing 11% and 22% of the arms.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with lebrikizumab-matched placebo injections; analysed as randomised.', missing_outcome_data: 'Observed cases at week 16 (196 of 220 and 87 of 111), with more missing on placebo, where missingness may relate to poor response.', measurement_of_the_outcome: 'Participant-reported POEM with a matched placebo, so participants were masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at the prespecified week-16 time point.'}
+  dlqi:
+    overall: some-concerns
+    overall_support: Randomisation is not described, and the week-16 means are observed cases from a reduced set.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with lebrikizumab-matched placebo injections; analysed as randomised.', missing_outcome_data: 'Observed cases at week 16 (175 and 79), partly because younger adolescents answered the CDLQI, but also from missing visits, more so on placebo.', measurement_of_the_outcome: 'Participant-reported DLQI with a matched placebo, so participants were masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at the prespecified week-16 time point.'}
+  pp-nrs:
+    overall: some-concerns
+    overall_support: Randomisation is not described, and the week-16 means are observed cases missing 8% and 17% of the arms.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with lebrikizumab-matched placebo injections; analysed as randomised.', missing_outcome_data: 'Observed cases at week 16 (203 of 220 and 92 of 111), with more missing on placebo, where missingness may relate to poor response.', measurement_of_the_outcome: 'Participant-reported itch with a matched placebo, so participants were masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at the prespecified week-16 time point.'}

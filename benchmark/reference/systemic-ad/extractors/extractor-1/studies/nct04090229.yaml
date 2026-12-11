@@ -1,0 +1,12 @@
+id: nct04090229
+label: Eblasakimab phase Ib multiple ascending dose trial, biomarker report 2024 (NCT04090229)
+pmid: '39404994'
+registry_ids: [NCT04090229]
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  easi-50: The report only says that more patients on eblasakimab 600 mg than on placebo reached EASI-50 at week 8, citing an earlier publication; no counts are given.
+  easi-75: The report only says that more patients on eblasakimab 600 mg than on placebo reached EASI-75 at week 8, citing an earlier publication; no counts are given.
+  iga-success: The report only says that more patients on eblasakimab 600 mg than on placebo reached IGA 0/1 at week 8, citing an earlier publication; no counts are given.
+  withdrawals-adverse-events: Only one discontinuation for an adverse event (in the 400 mg group) is mentioned in passing; the per-arm counts in the patient flowchart (Fig. 2) are not in the text.

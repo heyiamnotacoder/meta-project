@@ -1,0 +1,10 @@
+id: chictr2300068163
+label: Li 2026 (acupoint autohemotherapy vs dupilumab, ChiCTR2300068163)
+pmid: '42010987'
+registry_ids: [ChiCTR2300068163]
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  serious-adverse-events: Only one arm is eligible (dupilumab); the comparator, intramuscular injection of autologous whole blood into acupoints, is not a systemic immunomodulatory medication, so no comparison is left (the adverse event table is also inconsistent, listing serious adverse events that the text says did not occur).
+  withdrawals-adverse-events: Only one arm is eligible (dupilumab); the comparator, intramuscular injection of autologous whole blood into acupoints, is not a systemic immunomodulatory medication, so no comparison is left.

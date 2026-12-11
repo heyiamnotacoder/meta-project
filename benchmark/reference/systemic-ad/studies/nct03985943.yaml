@@ -1,0 +1,110 @@
+id: nct03985943
+label: Nemolizumab ARCADIA 2025 (NCT03985943)
+pmid: '40360966'
+registry_ids:
+- NCT03985943
+report: journal_publication
+design: parallel
+outcomes:
+  easi-75:
+  - treatment: nemolizumab-60mg-30mg-q4w
+    events: 270
+    total: 620
+  - treatment: placebo
+    events: 93
+    total: 321
+  iga-success:
+  - treatment: nemolizumab-60mg-30mg-q4w
+    events: 221
+    total: 620
+  - treatment: placebo
+    events: 79
+    total: 321
+  serious-adverse-events:
+  - treatment: nemolizumab-60mg-30mg-q4w
+    events: 6
+    total: 616
+  - treatment: placebo
+    events: 4
+    total: 321
+not_extractable:
+  pp-nrs: Only the percentages with a >=4-point improvement and with a score <2 in weekly average PP NRS
+    are reported, not a mean change.
+sources:
+  easi-75:
+    file: NCT03985943
+    rows: []
+    note: 'Primary outcome measure "EASI-75 at Week 16: ITT Population", week 16, ITT (all randomised),
+      rescue = failure and missing = non-responder; events = percentage x total, rounded half up. Nemolizumab
+      30 mg given as 2 SC injections (60 mg) on day 1 then 30 mg q4w'
+  iga-success:
+    file: NCT03985943
+    rows: []
+    note: 'Primary outcome measure "IGA Success (IGA 0 or 1 and >=2-point reduction): ITT Population",
+      week 16, ITT (all randomised), rescue = failure and missing = non-responder; events = percentage
+      x total, rounded half up'
+  serious-adverse-events:
+    file: NCT03985943
+    rows: []
+    note: Adverse-events module, groups "Initial Treatment Period (Baseline - Week 16 Predose)", serious
+      adverse events, participants at risk (treated)
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: Randomisation and blinding are not described in the registry results; missing data
+      were handled by non-responder imputation in the ITT population.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The trial is randomised, but the registry results give no allocation method or baseline
+        table.
+      deviations_from_intended_interventions: Placebo-controlled with matching SC injections, analysed
+        in all randomised participants (ITT).
+      missing_outcome_data: All randomised participants analysed, with rescue use and missing week 16
+        data counted as non-response.
+      measurement_of_the_outcome: Investigator-assessed EASI against an identical-schedule placebo injection.
+      selection_of_the_reported_result: A registered primary outcome reported at its prespecified week
+        16 time point in the ITT population.
+  iga-success:
+    overall: some-concerns
+    overall_support: Randomisation and blinding are not described in the registry results; missing data
+      were handled by non-responder imputation in the ITT population.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The trial is randomised, but the registry results give no allocation method or baseline
+        table.
+      deviations_from_intended_interventions: Placebo-controlled with matching SC injections, analysed
+        in all randomised participants (ITT).
+      missing_outcome_data: All randomised participants analysed, with rescue use and missing week 16
+        data counted as non-response.
+      measurement_of_the_outcome: Investigator-assessed IGA against an identical-schedule placebo injection.
+      selection_of_the_reported_result: A registered primary outcome reported at its prespecified week
+        16 time point in the ITT population.
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the other domains are at
+      low risk for an adverse-event count.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The trial is randomised, but the registry results give no allocation method or baseline
+        table.
+      deviations_from_intended_interventions: Placebo-controlled, and counted in all treated participants
+        by arm over the initial 16-week period.
+      missing_outcome_data: Events are counted in all treated participants, so no outcome data are missing.
+      measurement_of_the_outcome: Serious adverse events are recorded the same way in every arm.
+      selection_of_the_reported_result: Reported in the registry adverse-events module for the initial
+        treatment period.

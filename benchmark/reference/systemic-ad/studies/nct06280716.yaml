@@ -1,0 +1,198 @@
+id: nct06280716
+label: Lebrikizumab with and without TCS phase 3 2026 (NCT06280716)
+registry_ids:
+- NCT06280716
+report: registry_result
+design: parallel
+outcomes:
+  easi-75:
+  - treatment: lebrikizumab-250mg-q2w
+    events: 110
+    total: 201
+  - treatment: placebo
+    events: 29
+    total: 100
+  easi-90:
+  - treatment: lebrikizumab-250mg-q2w
+    events: 65
+    total: 201
+  - treatment: placebo
+    events: 16
+    total: 100
+  iga-success:
+  - treatment: lebrikizumab-250mg-q2w
+    events: 52
+    total: 201
+  - treatment: placebo
+    events: 13
+    total: 100
+  serious-adverse-events:
+  - treatment: lebrikizumab-250mg-q2w
+    events: 3
+    total: 201
+  - treatment: placebo
+    events: 2
+    total: 100
+  dlqi:
+  - treatment: lebrikizumab-250mg-q2w
+    mean: -5.868
+    sd: 5.681
+    total: 165
+  - treatment: placebo
+    mean: -3.76
+    sd: 5.507
+    total: 82
+not_extractable:
+  easi: Only the LS mean percentage change in EASI to week 16 is reported, not a change in points.
+  pp-nrs: Only the LS mean percentage change in the itch NRS (worst itch over 24 hours) to week 16 and
+    a 4-point responder rate are reported, not a change in points.
+sources:
+  easi-75:
+    file: NCT06280716
+    rows: []
+    note: Outcome measure "Percentage of Participants Achieving EASI-75 at Week 16", week 16 (the primary
+      endpoint time), all participants who received a dose (56, 112, 44, 89 for placebo + TCS, lebrikizumab
+      + TCS, placebo, lebrikizumab); only percentages are given (37.8, 57.5, 18.5, 51.7), not whole fractions
+      of these totals (missing-data handling not stated), so events = percentage x total / 100, rounded
+      half up, per arm, then added across cohorts; two separately described cohorts, each 2:1 lebrikizumab
+      250 mg SC q2w (no loading dose stated) vs matching placebo q2w to week 16, one with TCS and one
+      without; the TCS and no-TCS arms of each Treatment are combined
+  easi-90:
+    file: NCT06280716
+    rows: []
+    note: Outcome measure "Percentage of Participants Achieving Response of EASI-90 at Week 16", week
+      16 (the primary endpoint time), all participants who received a dose (56, 112, 44, 89 for placebo
+      + TCS, lebrikizumab + TCS, placebo, lebrikizumab); only percentages are given (19.1, 33.9, 11.5,
+      30.3), not whole fractions of these totals (missing-data handling not stated), so events = percentage
+      x total / 100, rounded half up, per arm, then added across cohorts; two separately described cohorts,
+      each 2:1 lebrikizumab 250 mg SC q2w (no loading dose stated) vs matching placebo q2w to week 16,
+      one with TCS and one without; the TCS and no-TCS arms of each Treatment are combined
+  iga-success:
+    file: NCT06280716
+    rows: []
+    note: Outcome measure "Percentage of Participants With a Response of IGA Score 0 or 1 and a Reduction
+      of >=2 Points From Baseline to Week 16", week 16 (the primary endpoint time), all participants who
+      received a dose (56, 112, 44, 89 for placebo + TCS, lebrikizumab + TCS, placebo, lebrikizumab);
+      only percentages are given (17.2, 25.0, 7.1, 27.0), not whole fractions of these totals (missing-data
+      handling not stated), so events = percentage x total / 100, rounded half up, per arm, then added
+      across cohorts; two separately described cohorts, each 2:1 lebrikizumab 250 mg SC q2w (no loading
+      dose stated) vs matching placebo q2w to week 16, one with TCS and one without; the TCS and no-TCS
+      arms of each Treatment are combined
+  serious-adverse-events:
+    file: NCT06280716
+    rows: []
+    note: Adverse-events module, serious adverse events, participants at risk (56, 112, 44, 89); the module
+      gives no time frame (treatment runs to week 16); counts added across cohorts; two separately described
+      cohorts, each 2:1 lebrikizumab 250 mg SC q2w (no loading dose stated) vs matching placebo q2w to
+      week 16, one with TCS and one without; the TCS and no-TCS arms of each Treatment are combined
+  dlqi:
+    file: NCT06280716
+    rows: []
+    note: Outcome measure "Change From Baseline in DLQI Total Score", week 16 (the primary endpoint time),
+      participants who received a dose with evaluable data (45, 90, 37, 75 for placebo + TCS, lebrikizumab
+      + TCS, placebo, lebrikizumab; DLQI for participants 16 years or older); MMRM LS means; spread unlabelled
+      on the page and taken as the SE (LS means; its size fits an SE); SD from the SE per arm, then the
+      TCS and no-TCS arms of each Treatment combined with the procedure formula; two separately described
+      cohorts, each 2:1 lebrikizumab 250 mg SC q2w (no loading dose stated) vs matching placebo q2w to
+      week 16, one with TCS and one without; the TCS and no-TCS arms of each Treatment are combined
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: Allocation methods are not described in the registry results, and the handling of
+      missing week 16 data is not stated.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with placebo SC injections on the same q2w
+        schedule; analysed in all who received a dose.
+      missing_outcome_data: Percentages are given over all who received a dose, but they are not whole
+        fractions of those totals and the handling of missing week 16 data is not stated.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind trial with placebo injections.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.
+  easi-90:
+    overall: some-concerns
+    overall_support: Allocation methods are not described in the registry results, and the handling of
+      missing week 16 data is not stated.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with placebo SC injections on the same q2w
+        schedule; analysed in all who received a dose.
+      missing_outcome_data: Percentages are given over all who received a dose, but they are not whole
+        fractions of those totals and the handling of missing week 16 data is not stated.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind trial with placebo injections.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.
+  iga-success:
+    overall: some-concerns
+    overall_support: Allocation methods are not described in the registry results, and the handling of
+      missing week 16 data is not stated.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with placebo SC injections on the same q2w
+        schedule; analysed in all who received a dose.
+      missing_outcome_data: Percentages are given over all who received a dose, but they are not whole
+        fractions of those totals and the handling of missing week 16 data is not stated.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind trial with placebo injections.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Allocation methods are not described in the registry results; the event counts themselves
+      are at low risk.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with placebo SC injections on the same q2w
+        schedule; analysed in all who received a dose.
+      missing_outcome_data: Counted in all participants at risk in each arm.
+      measurement_of_the_outcome: Serious adverse events are recorded the same way in all arms under blinding.
+      selection_of_the_reported_result: Taken from the registered adverse-events module, given for every
+        arm.
+  dlqi:
+    overall: some-concerns
+    overall_support: Allocation methods are not described in the registry results, and some participants
+      lack week 16 DLQI data.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with placebo SC injections on the same q2w
+        schedule; analysed in all who received a dose.
+      missing_outcome_data: MMRM LS means in participants with evaluable data (82 of 100 placebo, 165
+        of 201 lebrikizumab), partly because DLQI applies only to those 16 or older; how many lacked week
+        16 data otherwise is not stated.
+      measurement_of_the_outcome: Participant-reported in a double-blind trial with placebo injections.
+      selection_of_the_reported_result: A registered secondary outcome measure reported at its prespecified
+        week 16 time point.

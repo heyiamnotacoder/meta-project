@@ -1,0 +1,65 @@
+id: nct05656911
+label: Zabedosertib phase 2, 2025 (NCT05656911)
+pmid: '40906353'
+registry_ids: [NCT05656911]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-50:
+  - {treatment: zabedosertib-bid, events: 25, total: 47}
+  - {treatment: placebo, events: 12, total: 22}
+  easi-75:
+  - {treatment: zabedosertib-bid, events: 15, total: 47}
+  - {treatment: placebo, events: 8, total: 22}
+  easi-90:
+  - {treatment: zabedosertib-bid, events: 7, total: 47}
+  - {treatment: placebo, events: 4, total: 22}
+  iga-success:
+  - {treatment: zabedosertib-bid, events: 7, total: 47}
+  - {treatment: placebo, events: 6, total: 22}
+  serious-adverse-events:
+  - {treatment: zabedosertib-bid, events: 0, total: 52}
+  - {treatment: placebo, events: 0, total: 25}
+  pp-nrs:
+  - {treatment: zabedosertib-bid, mean: 5.759, sd: 2.218, total: 47}
+  - {treatment: placebo, mean: 5.36, sd: 2.311, total: 22}
+not_extractable:
+  easi: Only the LS-mean percentage change in EASI from baseline to week 12 is reported, not a change in points.
+sources:
+  easi-50: {file: NCT05656911, rows: [], note: 'Outcome measure "Achievement of EASI 50 Response at Week 12 (Day 84)", week 12 (the primary endpoint time), per protocol set (the only set reported; 47 and 22 of 52 and 25 treated); Bayesian model-based response percentages under the composite estimand (stopping for lack of efficacy, rescue from day 56 or systemic treatment = non-response); events = percentage x number analysed, rounded half up'}
+  easi-75: {file: NCT05656911, rows: [], note: 'Primary outcome measure "EASI 75 Response at Week 12 (Day 84)", per protocol set (the only set reported); Bayesian model-based response percentages under the composite estimand (stopping for lack of efficacy, rescue from day 56 or systemic treatment = non-response); events = percentage x number analysed, rounded half up'}
+  easi-90: {file: NCT05656911, rows: [], note: 'Outcome measure "Achievement of EASI 90 Response at Week 12 (Day 84)", per protocol set (the only set reported); Bayesian model-based response percentages under the composite estimand; events = percentage x number analysed, rounded half up'}
+  iga-success: {file: NCT05656911, rows: [], note: 'Outcome measure "vIGA-AD Response (Score 0 or 1 and >= 2 Points Improvement) at Week 12", per protocol set (the only set reported); Bayesian model-based response percentages under the composite estimand; events = percentage x number analysed, rounded half up'}
+  serious-adverse-events: {file: NCT05656911, rows: [], note: 'Registry adverse event table (seriousNumAffected / seriousNumAtRisk), safety analysis set, first dose to 7 days after the last dose (about 91 days); same as the "Any SAE" row of the TEAE outcome measure; no serious adverse events in either arm'}
+  pp-nrs: {file: NCT05656911, rows: [], note: 'Outcome measure "Absolute Values of Weekly Average of the Peak Pruritus 0-10 NRS Score at Week 12 (Day 84)": a follow-up (end-of-treatment) score, entered because the change from baseline is reported only as a percentage change; arithmetic means with spread taken as the SD (dispersion type not printed; an SE of about 2.2 would imply an SD of about 15 on a 0-10 scale), per protocol set'}
+rob2:
+  easi-50:
+    overall: high
+    overall_support: The analysis is per protocol and the responses are Bayesian model estimates rather than observed counts, with randomisation not described.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: high, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: some-concerns}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Only the per protocol set (47 of 52 and 22 of 25 treated) is analysed, which is not appropriate for the effect of assignment to treatment.', missing_outcome_data: 'Participants outside the per protocol set are excluded, and the handling of other missing data under the estimand is not fully described.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind placebo control.', selection_of_the_reported_result: 'Only Bayesian model-based percentages are presented; the observed responder counts are not reported.'}
+  easi-75:
+    overall: high
+    overall_support: The analysis is per protocol and the responses are Bayesian model estimates rather than observed counts, with randomisation not described.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: high, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: some-concerns}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Only the per protocol set (47 of 52 and 22 of 25 treated) is analysed, which is not appropriate for the effect of assignment to treatment.', missing_outcome_data: 'Participants outside the per protocol set are excluded, and the handling of other missing data under the estimand is not fully described.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind placebo control.', selection_of_the_reported_result: 'Only Bayesian model-based percentages are presented; the observed responder counts are not reported.'}
+  easi-90:
+    overall: high
+    overall_support: The analysis is per protocol and the responses are Bayesian model estimates rather than observed counts, with randomisation not described.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: high, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: some-concerns}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Only the per protocol set (47 of 52 and 22 of 25 treated) is analysed, which is not appropriate for the effect of assignment to treatment.', missing_outcome_data: 'Participants outside the per protocol set are excluded, and the handling of other missing data under the estimand is not fully described.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind placebo control.', selection_of_the_reported_result: 'Only Bayesian model-based percentages are presented; the observed responder counts are not reported.'}
+  iga-success:
+    overall: high
+    overall_support: The analysis is per protocol and the responses are Bayesian model estimates rather than observed counts, with randomisation not described.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: high, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: some-concerns}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Only the per protocol set (47 of 52 and 22 of 25 treated) is analysed, which is not appropriate for the effect of assignment to treatment.', missing_outcome_data: 'Participants outside the per protocol set are excluded, and the handling of other missing data under the estimand is not fully described.', measurement_of_the_outcome: 'Investigator-assessed vIGA-AD under double-blind placebo control.', selection_of_the_reported_result: 'Only Bayesian model-based percentages are presented; the observed responder counts are not reported.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; all treated participants counted in their randomised group.', missing_outcome_data: 'Serious adverse events are counted for every treated participant (52 and 25).', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event tables, which match the TEAE outcome measure.'}
+  pp-nrs:
+    overall: high
+    overall_support: The analysis is per protocol, with randomisation not described and the handling of missing diary data not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: high, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Only the per protocol set (47 of 52 and 22 of 25 treated) is analysed, which is not appropriate for the effect of assignment to treatment.', missing_outcome_data: 'Participants outside the per protocol set are excluded and how missing week-12 diary data were handled is not stated.', measurement_of_the_outcome: 'Patient-reported peak pruritus NRS, blinded to treatment.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-12 time point.'}

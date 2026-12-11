@@ -1,0 +1,13 @@
+id: nct05507580
+label: Flex Up 2025 (NCT05507580)
+pmid: '40581082'
+registry_ids:
+- NCT05507580
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  easi-90: The abstract gives EASI-90 only at week 24, after the week 12 dose escalation or reduction,
+    by dose sequence; the week 12 rates of the randomised upadacitinib 15 mg and 30 mg arms are not given.
+  pp-nrs: Itch is reported only as the share reaching a worst pruritus NRS of 0 or 1 at week 24, by dose
+    sequence; no change in points and nothing in the 8 to 16 week window.
