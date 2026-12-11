@@ -24,6 +24,11 @@ purpose is `benchmark` may hold one (spec #1: a Dummy Study never enters a Livin
 Meta-analysis)."""
 OutcomeKind = Literal["binary", "continuous"]
 OUTCOME_KINDS: tuple[OutcomeKind, ...] = get_args(OutcomeKind)
+AgeGroup = Literal["adults", "children"]
+"""The protocol's split of trials by age, which its Seed analyses as separate networks:
+`children` when every participant is under 18 (children, adolescents or both) or most
+are; `adults` otherwise, including mixed adult and adolescent trials of mostly adults."""
+AGE_GROUPS: tuple[AgeGroup, ...] = get_args(AgeGroup)
 EffectMeasure = Literal["OR", "MD", "SMD"]
 EFFECT_MEASURES: dict[OutcomeKind, tuple[EffectMeasure, ...]] = {
     "binary": ("OR",),
@@ -204,6 +209,10 @@ class LivingMetaAnalysisDefinition:
     when the unregistered runs began once `prospero` is added."""
     seed: SeedMetaAnalysis | None = None
     """None for a Living Meta-analysis without a Seed (the Skeleton)."""
+    analysed_age_group: AgeGroup | None = None
+    """The one age group its networks analyse, when its protocol analyses each apart. A
+    trial of the other stays an Included Study but no Outcome pools it. None analyses
+    every trial (#121)."""
 
     @property
     def registration(self) -> Registration:
@@ -220,6 +229,12 @@ class LivingMetaAnalysisDefinition:
     @property
     def effects(self) -> Effects:
         return self.analysis.effects
+
+    def analyses(self, study: "IncludedStudy") -> bool:
+        """Whether its networks pool `study`, by age group: a study with no recorded age
+        group (such as a Seed's, loaded by the Seed's own rule) is analysed."""
+        group = study.age_group
+        return self.analysed_age_group is None or group is None or group == self.analysed_age_group
 
     def treatment(self, treatment_id: str) -> Treatment:
         return next(t for t in self.treatments if t.id == treatment_id)
@@ -498,6 +513,10 @@ class IncludedStudy:
     """The study's RoB 1 judgement, for a Seed that assessed bias with RoB 1."""
     extraction: ExtractionProvenance | None = None
     """None for studies entered by hand, such as a Seed's."""
+    age_group: AgeGroup | None = None
+    """The trial's age group, as extraction judged it; None when not recorded."""
+    ages: str | None = None
+    """The trial's ages as its source states them, such as "6 to 11 years"."""
 
     def risk_of_bias(self, outcome_id: str) -> "RoBJudgement | None":
         """The judgement for the study's result on the Outcome: its RoB 2 for that Outcome,
@@ -1023,11 +1042,14 @@ class EvidenceState:
 
     def pooled_studies(self, outcome_id: str) -> tuple[IncludedStudy, ...]:
         """The Included Studies that enter this Outcome's estimates: those reporting it,
-        less any held by an open Escalation or excluded by the Maintainer."""
+        less any held by an open Escalation or excluded by the Maintainer, and any of an age
+        group the Living Meta-analysis doesn't analyse."""
         return tuple(
             s
             for s in self.studies_reporting(outcome_id)
-            if not self.is_held(s.id) and self.human_decision(s.id) != "exclude"
+            if not self.is_held(s.id)
+            and self.human_decision(s.id) != "exclude"
+            and self.definition.analyses(s)
         )
 
     def is_held(self, subject: str) -> bool:

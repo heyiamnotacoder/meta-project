@@ -72,8 +72,12 @@ An Included Study's effect estimates for one Outcome instead of its arms: each a
 _Avoid_: summary data, aggregate data (both also describe arm-level data)
 
 **Included but not pooled**:
-An Included Study that reports an Outcome but adds nothing to its pooled estimate, listed on the site with the reason: reported but data not extractable, an unusable design, or not connected to the network (it joins once a linking trial arrives).
+An Included Study that reports an Outcome but adds nothing to its pooled estimate, listed on the site with the reason: reported but data not extractable, an unusable design, not connected to the network (it joins once a linking trial arrives), or a trial of an Age Group the Living Meta-analysis doesn't analyse.
 _Avoid_: excluded (it is still an Included Study), dropped
+
+**Age Group**:
+The protocol's split of trials by age, analysed as separate networks: children when every participant is under 18 (children, adolescents or both) or most are; adults otherwise, including mixed adult and adolescent trials of mostly adults. Extraction records each trial's; a Living Meta-analysis may analyse only one, and lists trials of the other as included but not pooled (ADR-0031).
+_Avoid_: population (the eligibility criterion), subgroup
 
 **Design Rule**:
 A Cochrane Handbook rule that turns a multi-arm, crossover, cluster or split-body trial's reported arms into data that counts no patient twice: arms on one Treatment combined, a crossover trial's paired estimate or else its first-period data, a cluster trial's cluster-adjusted estimate or else its arms divided by its design effect, a split-body (within-participant) trial divided by the design effect of a pair, 1 + ICC (ADR-0006).

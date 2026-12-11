@@ -22,16 +22,18 @@ Running that query over the window on 2026-12-06 returned 2,047 records. It retr
 
 ## Included studies
 
-The Seed's main analyses are its adult network: a study is Seed-included here when its `include` code contains "A", the rule its own code (and our Seed loading, #10) uses. 16 such studies have a report in the window.
+A study is Seed-included here when the Seed's `STUDIES` sheet lists it: 21 such studies have a report in the window. 16 are in its adult network (their `include` code contains "A", the rule its own code and our Seed loading, #10, use). 5 are trials in children or adolescents only, which the Seed reviewed and analysed apart from its adult network (see below).
 
-- `evidenceStudy` names the study file in `evidence/systemic-ad/studies/` holding the Seed's data, loaded by `meta-project seed-load systemic-ad`. Those studies' extraction and RoB are scored. Vyas 2023 has no Seed data loaded, so it is scored for screening only.
+- `evidenceStudy` names the study file in `evidence/systemic-ad/studies/` holding the Seed's data, loaded by `meta-project seed-load systemic-ad`. Those studies' extraction and RoB are scored. Vyas 2023 and the 5 trials in children have no Seed data loaded, so they are scored for screening only.
 - **ADvocate1 and ADvocate2** share one report (PMID 36920778, NEJM 2023). The record counts for both trials: a joint report is a record of every trial it reports, so keeping it keeps both (ADR-0008). Extraction gives one study per record, so neither trial's extraction is scored from that report; if no report of one trial alone is kept, the back-test lists it as not extracted.
 - **Astegolimab (NCT03747575):** the Seed took this trial from ClinicalTrials.gov. Its report (Maurer 2022, PMID 36041655) names no registration, so PubMed does not link the two. It was matched by drug, sponsor, design and size (a 16-week phase 2 placebo-controlled trial of 65 adults, as registered).
 - **Danto 2023 (NCT02743871):** the Seed gives no PMID. Its report is the one the Seed names (J Clin Pharmacol, PMID 37772436), which ClinicalTrials.gov links to the trial.
 
-## Excluded studies
+## Trials in children
 
-The supplement has no list of studies the Seed excluded at screening, so the set has none of those. What it does record is each reviewed trial's population, in the `include` code of its `STUDIES` sheet. Five trials with a report in the window are coded C or BC: children, or adolescents, only. The Seed reviewed them but analysed them apart from its adult network, and the systemic Living Meta-analysis, like that network, covers adults (and mixed populations that are mostly adults). They are listed as excluded, and their `seedReason` gives that code and the trial's age range: Paller 2022 (LIBERTY AD PRE-SCHOOL), Torrelo 2023 (BREEZE-AD PEDS), Paller 2023 (ECZTRA 6, adolescents only), Igarashi 2023 (nemolizumab in children) and Flohr 2023 (TREAT). Reading "included" as "in the adult network" is ours, not a decision the supplement states; it is the rule the Seed's own analysis code applies, and the one Seed loading uses (#10).
+The supplement has no list of studies the Seed excluded at screening, so the set has no exclusions. What it does record is each reviewed trial's population, in the `include` code of its `STUDIES` sheet. Five trials with a report in the window are coded C or BC: children, or adolescents, only. They are Paller 2022 (LIBERTY AD PRE-SCHOOL), Torrelo 2023 (BREEZE-AD PEDS), Paller 2023 (ECZTRA 6, adolescents only), Igarashi 2023 (nemolizumab in children) and Flohr 2023 (TREAT).
+
+The set first (#95) listed them as excluded, reading "included" as "in the adult network". Since 2026-12-11 they are included: the systemic protocol's population is people of any age, screening follows it (ADR-0029, the Maintainer's decision of 2026-12-11), and the Seed reviewed these trials too. Listed as excluded, they would count against specificity whenever screening keeps them, as it should. The adult network still leaves them out, after extraction (ADR-0031, #121), which this set's screening scores do not test. The systemic back-test report of PR 119 was scored with the earlier set.
 
 The Seed gives TREAT's registration as `ISRCTN1583774`, a digit short. The set uses the registry's number, ISRCTN15837754, which the report also names.
 

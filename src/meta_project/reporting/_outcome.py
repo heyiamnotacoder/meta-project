@@ -32,10 +32,12 @@ from meta_project.stats import (
 )
 
 EscalationReason = Literal["held-for-maintainer", "excluded-by-maintainer"]
-UnpooledReason = NotPooledReason | NoDataReason | EscalationReason
+AgeGroupReason = Literal["other-age-group"]
+UnpooledReason = NotPooledReason | NoDataReason | EscalationReason | AgeGroupReason
 """Why an Included Study adds nothing to an Outcome's estimates: a reason from `stats`
-(it has data the engine can't pool), from the evidence (it has no usable data), or an
-Escalation (held for the Maintainer, or excluded by them)."""
+(it has data the engine can't pool), from the evidence (it has no usable data), an
+Escalation (held for the Maintainer, or excluded by them), or its age group (a trial of
+an age group the Living Meta-analysis doesn't analyse, #121)."""
 
 UNPOOLED_LABELS: dict[UnpooledReason, str] = {
     "not-connected": "Not connected to the network",
@@ -46,6 +48,7 @@ UNPOOLED_LABELS: dict[UnpooledReason, str] = {
     "no-events-in-two-arms": "Two arms with no events (or only events)",
     "held-for-maintainer": "Held for the Maintainer's decision",
     "excluded-by-maintainer": "Excluded by the Maintainer",
+    "other-age-group": "Not in this network's age group",
 }
 
 

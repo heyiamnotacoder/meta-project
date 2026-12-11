@@ -10,9 +10,11 @@ from datetime import date
 from typing import Any, cast
 
 from meta_project.evidence import (
+    AGE_GROUPS,
     ROB2_LEVELS,
     ROB2_PARALLEL_DOMAINS,
     STUDY_DESIGNS,
+    AgeGroup,
     ArmCount,
     ArmData,
     ArmMean,
@@ -116,6 +118,7 @@ def extract(
     if not isinstance(raw_outcomes, list):
         raise LlmError(f"{record.id}: the extraction has no list of outcomes")
     kind, design = _design(data.get("design"), record.id)
+    age_group, ages = _age_group(data, record.id)
     treatments = _TreatmentMap(definition.treatments)
     reported: dict[str, ReportedOutcome] = {}
     parsed_outcomes: dict[str, _Parsed] = {}
@@ -181,6 +184,8 @@ def extract(
             registry_ids=record.registry_ids,
             report=study_report(record.kind),
             design=kind,
+            age_group=age_group,
+            ages=ages,
             rob2={o: judgement for o, judgement in rob2.items() if o in outcomes},
             extraction=ExtractionProvenance(
                 record=record.id,
@@ -330,6 +335,20 @@ def _design(raw: object, record_id: str) -> tuple[DesignKind, StudyDesign]:
         f"{record_id}: the extraction gives no known design ({kind!r}, not one of "
         f"{', '.join(STUDY_DESIGNS)})"
     )
+
+
+def _age_group(data: Mapping[str, Any], record_id: str) -> tuple[AgeGroup | None, str | None]:
+    """The trial's age group and its ages as stated: both None from a Prompt Set that
+    doesn't ask (extraction-9), and `LlmError` for an age group that isn't one (#121)."""
+    group = data.get("age_group")
+    if group is None:
+        return None, None
+    if group not in AGE_GROUPS:
+        raise LlmError(
+            f"{record_id}: the extraction gives no known age group ({group!r}, not one of "
+            f"{', '.join(AGE_GROUPS)})"
+        )
+    return cast(AgeGroup, group), _text(data.get("ages"))
 
 
 @dataclass(frozen=True)

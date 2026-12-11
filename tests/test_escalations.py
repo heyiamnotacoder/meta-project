@@ -147,6 +147,8 @@ def _extraction(
     )
     return {
         "study_label": "GAMMA-1",
+        "age_group": "adults",
+        "ages": None,
         "design": {"kind": "parallel", "mean_cluster_size": None, "icc": None},
         "outcomes": outcomes,
         "outcome_mismatches": mismatches or [],

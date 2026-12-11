@@ -89,6 +89,8 @@ def _extracted(
     arms, a paired estimate), and Outcomes reported without numbers, with why."""
     return {
         "study_label": "SCRIPTED",
+        "age_group": "adults",
+        "ages": None,
         "design": {"kind": design, "mean_cluster_size": None, "icc": None},
         "outcomes": [
             {

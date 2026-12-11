@@ -108,7 +108,8 @@ def _analyse_outcome(
 ) -> OutcomeAnalysis:
     """Fit one Outcome's network. A study enters only the Outcomes it has data for, and not
     while an Escalation holds it or after the Maintainer excluded it (#17). Studies that
-    report the Outcome but add nothing to its estimates are listed with the reason (#15)."""
+    report the Outcome but add nothing to its estimates are listed with the reason (#15),
+    and so are trials of an age group it doesn't analyse (#121)."""
     pooled = state.pooled_studies(outcome.id)
     network = _network(state.definition.reference_treatment, outcome, pooled)
     fit: stats.NetworkFit | None
@@ -138,14 +139,27 @@ def _analyse_outcome(
                 for study, without in state.reported_without_data(outcome.id)
             ),
             *(
-                UnpooledStudy(
-                    study.id,
-                    "held-for-maintainer" if state.is_held(study.id) else "excluded-by-maintainer",
-                )
+                _left_out(state, study)
                 for study in state.studies_reporting(outcome.id)
                 if study not in pooled
             ),
         ),
+    )
+
+
+def _left_out(state: EvidenceState, study: IncludedStudy) -> UnpooledStudy:
+    """Why a study that reports an Outcome is not in its network: an Escalation holds it,
+    the Maintainer excluded it, or it is a trial of an age group not analysed here."""
+    if state.is_held(study.id):
+        return UnpooledStudy(study.id, "held-for-maintainer")
+    if state.human_decision(study.id) == "exclude":
+        return UnpooledStudy(study.id, "excluded-by-maintainer")
+    ages = "" if study.ages is None else f" ({study.ages})"
+    return UnpooledStudy(
+        study.id,
+        "other-age-group",
+        f"A trial in {study.age_group}{ages}; this network analyses "
+        f"{state.definition.analysed_age_group}.",
     )
 
 

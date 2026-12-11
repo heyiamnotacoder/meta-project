@@ -9,6 +9,6 @@ Dummy Studies and the back-test extract with it, and only a locked set may be li
 from meta_project.extraction._prompt_set import PromptSet
 from meta_project.prompt_registry import load_registry
 
-LIVE = "extraction-9"
+LIVE = "extraction-10"
 
 PROMPT_SETS = load_registry(__name__, PromptSet, LIVE)

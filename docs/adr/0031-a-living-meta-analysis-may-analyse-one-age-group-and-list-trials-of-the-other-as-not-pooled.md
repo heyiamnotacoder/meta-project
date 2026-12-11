@@ -1,0 +1,20 @@
+# A Living Meta-analysis may analyse one age group, and lists trials of the other as included but not pooled
+
+The systemic pilot's protocol (`docs/prospero/systemic-ad.md`) covers people of any age, and screening follows it (ADR-0029; the Maintainer confirmed on 2026-12-11 that trials in children are eligible). Its analyses, like its Seed's (Drucker 2024), are an adult network: "trials in adults (including mixed adult and adolescent trials where most participants are adults) and trials in children are analysed in separate networks." The Seed's own code keeps a trial out of its adult network by its `include` code; our Seed loading does the same (#10). Nothing kept a trial in children, found by the daily run, out of it. On 2026-12-11 the Maintainer chose to leave such trials out of the adult analysis and to build no children's network for now (#121).
+
+**Extraction says which age group a trial is in; code decides what follows.** A trial's **Age Group** is the protocol's split: `children` when every participant is under 18 (children, adolescents or both) or most are, `adults` otherwise, including a mixed adult and adolescent trial of mostly adults. The extraction model reads it from the source, with the trial's ages as stated, in the same call that extracts the trial's data (Prompt Set `extraction-10`, extraction-9 plus these two fields, locked and live). An Included Study keeps both (`age_group`, `ages`); a study with none recorded (every Seed study, every study extracted with extraction-9) is analysed, since the Seed's own rule chose its studies.
+
+**A definition may name the one age group it analyses** (`analysed_age_group`; `systemic-ad` sets `adults`, `topical-ad` names none and analyses every trial, as the Cochrane Seed does). A trial of the other group stays an Included Study, since it meets the eligibility criteria and PRISMA counts it, but `EvidenceState.pooled_studies` leaves it out of every Outcome. Each Outcome it reports lists it as included but not pooled, reason `other-age-group`, with its group and ages. The update that adds it is published like any other, and its Update Note says it entered no Outcome. An Outcome mismatch in such a trial raises no Escalation: no Outcome would pool the data, so there is nothing for the Maintainer to decide. Its arms still map to the network's Treatments, and a drug new to the network still becomes a Treatment, which no estimate shows until an analysed trial has data on it.
+
+## Considered Options
+
+- **Screen trials in children out.** The protocol and the signed-off Reference Set include them, and the Maintainer chose to keep screening to the protocol (ADR-0029).
+- **Read the ages from the trial registry.** ClinicalTrials.gov gives each trial's minimum and maximum age, without a model. Not every trial is registered there (TREAT is on ISRCTN, the nemolizumab trial in children on jRCT), "most participants" needs the report, and extraction reads the report anyway.
+- **A separate model call for the age group.** One more Prompt Set to tune and freeze, for a question the extraction call already reads the source for.
+- **Do not include the trial at all.** It would wait in the Screening Ledger for ever, and the review would under-count its included trials. Leaving it included keeps its data for a children's network the protocol plans.
+
+## Consequences
+
+- The live extraction Prompt Set is `extraction-10`. Prompt tuning (#100) starts from it; the Reference Extraction (#98) has no age group, so tuning scores the age group only once a reference gives one. A back-test does not score it either: the Seed's data covers adult-network studies only.
+- The systemic back-test set lists its 5 trials in children as Seed inclusions (screening only), not exclusions (see `benchmark/back-tests/systemic-ad.md`), so screening that keeps them, as the protocol says, no longer counts against specificity.
+- A children's network, when wanted, is a second Living Meta-analysis (or a second `analysed_age_group`) over the same Included Studies; nothing has to be extracted again.

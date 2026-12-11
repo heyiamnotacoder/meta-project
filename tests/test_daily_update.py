@@ -30,7 +30,7 @@ from meta_project.evidence import (
 )
 from meta_project.issues import Issue, IssueComment, IssueRef
 from meta_project.llm import LlmReply, LlmRequest
-from meta_project.pipeline import build_site_data, daily_run
+from meta_project.pipeline import analyse, build_site_data, daily_run
 from meta_project.retrieval import (
     ClinicalTrialsGovResults,
     EuropePmcArticles,
@@ -97,12 +97,16 @@ ITCH = """\
 SEED_ITCH = {"placebo": (-1.0, 2.5), "alfadrug": (-2.5, 2.6), "betadrug": (-3.0, 2.4)}
 
 
-def _store(tmp_path: Path, itch: bool = False) -> EvidenceStore:
+def _store(
+    tmp_path: Path, itch: bool = False, analysed_age_group: str | None = None
+) -> EvidenceStore:
     folder = tmp_path / "evidence" / LMA
     (folder / "studies").mkdir(parents=True)
     definition = (
         DEFINITION.replace("eligibility_rule:", f"{ITCH}eligibility_rule:") if itch else DEFINITION
     )
+    if analysed_age_group is not None:
+        definition += f"analysed_age_group: {analysed_age_group}\n"
     (folder / "living-meta-analysis.yaml").write_text(definition, encoding="utf-8")
     for study_id, arms in SEED_STUDIES.items():
         lines = [f"id: {study_id}", f"label: Seed trial {study_id[-1]}", "outcomes:"]
@@ -198,6 +202,8 @@ def _extracted(
     sae: list[tuple[str, int, int]] | None = None,
     design: Mapping[str, Any] = PARALLEL,
     outcomes: list[dict[str, Any]] | None = None,
+    age_group: str = "adults",
+    ages: str | None = "18 years and older",
 ) -> dict[str, Any]:
     """A scripted extraction. An arm whose treatment starts with `new:` is a drug not yet in
     the network, named after the colon at the network's level of detail. `outcomes`, built
@@ -205,6 +211,8 @@ def _extracted(
     return {
         "study_label": label,
         "design": dict(design),
+        "age_group": age_group,
+        "ages": ages,
         "outcomes": outcomes
         if outcomes is not None
         else [
@@ -395,6 +403,60 @@ def test_an_eligible_record_is_included_refitted_and_published_as_a_dated_versio
     domains = {d["domain"]: d for d in rob[study.id]["domains"]}
     assert domains["deviations_from_intended_interventions"]["support"] == OPEN_LABEL
     assert [u["version"] for u in analysis["updates"]] == ["2026-12-03"]
+
+
+def test_a_trial_in_children_is_included_but_not_pooled_in_an_adult_network(
+    tmp_path: Path,
+) -> None:
+    store = _store(tmp_path, analysed_age_group="adults")
+    record = _record("701", date(2026, 11, 20))
+    llm = FakeLlm()
+    answer = _extracted(
+        "PEDS-1",
+        [("placebo", 5, 60), ("new:Gammadrug 5 mg", 30, 60)],
+        sae=[("placebo", 1, 60), ("new:Gammadrug 5 mg", 2, 60)],
+        age_group="children",
+        ages="6 to 11 years",
+    )
+    # Data that may not match an Outcome would be escalated in a trial the network pools.
+    answer["outcome_mismatches"] = [
+        {
+            "outcome": "responder",
+            "reported_as": "Response at week 4",
+            "why": "The Outcome is response at week 12; the trial reports week 4 only.",
+            "arms": _arms([("placebo", 3, 60), ("alfadrug", 20, 60)]),
+        }
+    ]
+    llm.script[(EXTRACTOR, record.id)] = answer
+    llm.script[(NOTE_WRITER, f"{LMA}:2026-12-03")] = {
+        "prose": "PEDS-1, a trial in children, is included but not pooled in this network."
+    }
+    before = {o.outcome.id: o.fit for o in analyse(store.load(LMA)).outcomes}
+
+    version = _update(store, date(2026, 12, 3), [record], llm, _retriever())
+
+    # Published: the review includes it (PRISMA counts it), with its age group recorded...
+    assert version == "2026-12-03"
+    state = store.load(LMA)
+    [study] = [s for s in state.studies if s.id not in SEED_STUDIES]
+    assert (study.age_group, study.ages) == ("children", "6 to 11 years")
+    assert set(study.outcomes) == {"responder", "sae"}
+    assert state.escalations == (), "nothing of it is pooled, so nothing to decide"
+    # ...but no Outcome pools it, and the adult estimates are as they were.
+    after = analyse(state)
+    for outcome in after.outcomes:
+        assert study not in state.pooled_studies(outcome.outcome.id)
+        assert [(u.study_id, u.reason) for u in outcome.unpooled] == [(study.id, "other-age-group")]
+        assert outcome.fit == before[outcome.outcome.id]
+    [note] = state.update_notes
+    facts = "\n".join(note.facts)
+    assert "Added PEDS-1, from the PubMed abstract (pubmed:701); it is a trial in children, " in (
+        facts
+    )
+    assert "Treatment response: PEDS-1 is included but not pooled: this network analyses " in (
+        facts
+    )
+    assert "Alfadrug" not in facts, "no estimate moved"
 
 
 def test_old_versions_stay_reachable_by_date_after_a_new_update(tmp_path: Path) -> None:

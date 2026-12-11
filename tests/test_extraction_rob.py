@@ -78,6 +78,8 @@ def test_an_unusable_rob_2_answer_leaves_only_that_outcome_unassessed(
         OneReply(
             {
                 "study_label": "T1",
+                "age_group": "adults",
+                "ages": None,
                 "design": parallel,
                 "outcomes": [response, sae],
                 "reported_without_numbers": [],

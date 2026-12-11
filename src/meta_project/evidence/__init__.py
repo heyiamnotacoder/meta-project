@@ -31,6 +31,7 @@ from meta_project.evidence._files import (
 )
 from meta_project.evidence._ledger import LEDGER_FILE, append_to_ledger, read_ledger
 from meta_project.evidence._types import (
+    AGE_GROUPS,
     DUMMY_SOURCE,
     EFFECT_MEASURES,
     ELIGIBILITY_DECISIONS,
@@ -49,6 +50,7 @@ from meta_project.evidence._types import (
     STUDY_DESIGNS,
     STUDY_REPORTS,
     TRIAGE_DECISIONS,
+    AgeGroup,
     Analysis,
     ArmContrast,
     ArmCount,
@@ -119,6 +121,7 @@ from meta_project.evidence._types import (
 )
 
 __all__ = [
+    "AGE_GROUPS",
     "DUMMY_SOURCE",
     "EFFECT_MEASURES",
     "ELIGIBILITY_DECISIONS",
@@ -137,6 +140,7 @@ __all__ = [
     "STUDY_DESIGNS",
     "STUDY_REPORTS",
     "TRIAGE_DECISIONS",
+    "AgeGroup",
     "Analysis",
     "ArmContrast",
     "ArmCount",

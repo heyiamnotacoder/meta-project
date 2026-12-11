@@ -8,6 +8,7 @@ from dataclasses import dataclass
 
 from meta_project import stats
 from meta_project.evidence import (
+    AgeGroup,
     EffectMeasure,
     Escalation,
     IncludedStudy,
@@ -32,6 +33,9 @@ class AddedStudy:
     data_notes: tuple[tuple[str, str], ...] = ()
     """(Outcome id, sentence) for each Outcome entered whose numbers differ from what the
     source reports: a design rule's adjustment or a derived SD (ADR-0006, ADR-0016)."""
+    other_age_group: AgeGroup | None = None
+    """The study's age group, when the Living Meta-analysis analyses another: it then
+    enters no Outcome (#121)."""
 
 
 @dataclass(frozen=True)
@@ -143,14 +147,18 @@ def difference(
         changes = _pooling_changes(old, new, labels)
         newly_pooled = {c.study_id for c in changes if c.not_pooled is None}
         left = _pooled(old) - _pooled(new)
-        moved = (*added, *(s for s in after.studies if s.id in newly_pooled | left))
+        moved = tuple(
+            s
+            for s in (*added, *(s for s in after.studies if s.id in newly_pooled | left))
+            if after.definition.analyses(s)
+        )
         pooling += changes
         if any(outcome_id in study.outcomes for study in moved):
             estimates += _estimate_changes(outcome_id, old, new, moved)
             ranks += _rank_changes(outcome_id, old, new)
     return VersionDifference(
         treatments_added=_treatments_added(before, after, labels),
-        studies_added=tuple(_added(study, outcome_order) for study in added),
+        studies_added=tuple(_added(study, after) for study in added),
         pooling_changes=tuple(pooling),
         escalated=_escalated(before, after, added, pooling),
         estimate_changes=tuple(estimates),
@@ -199,11 +207,16 @@ def _pooling_changes(
     ]
 
 
-def _added(study: IncludedStudy, outcome_order: list[str]) -> AddedStudy:
+def _added(study: IncludedStudy, after: AnalysedLivingMetaAnalysis) -> AddedStudy:
+    """The Outcomes it entered are those whose network it is in, in the definition's order:
+    a trial of an age group the network doesn't analyse enters none."""
+    analysed = after.definition.analyses(study)
+    outcome_order = [o.id for o in after.definition.outcomes if analysed]
     provenance = study.extraction
     return AddedStudy(
         id=study.id,
         label=study.label,
+        other_age_group=None if analysed else study.age_group,
         outcomes_entered=tuple(o for o in outcome_order if o in study.outcomes),
         source_kind=None if provenance is None else provenance.source_kind,
         source_ref=None if provenance is None else provenance.source_ref,

@@ -179,6 +179,8 @@ class World:
         self.pubmed.records.append(record)
         self.llm.extractions[record.id] = {
             "study_label": label,
+            "age_group": "adults",
+            "ages": None,
             "design": {"kind": "parallel", "mean_cluster_size": None, "icc": None},
             "outcomes": [
                 {
