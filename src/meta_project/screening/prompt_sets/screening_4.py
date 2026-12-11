@@ -1,4 +1,4 @@
-"""screening-4: chosen by screening tuning (#96), locked and live since #97.
+"""screening-4: chosen by screening tuning (#96) and locked by #97.
 screening-3 with its review's corrections. Its tuning and held-out scores are in
 benchmark/results/tuning/screening-log.md.
 

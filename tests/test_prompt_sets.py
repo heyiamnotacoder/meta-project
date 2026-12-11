@@ -43,7 +43,7 @@ class RecordingModel:
         return LlmReply(self.answer, request.model)
 
 
-# The live sets: today's text and labels
+# The live sets and the Pipeline Version
 
 
 def test_the_live_sets_are_the_chosen_locked_sets_and_the_pipeline_version_names_them() -> None:

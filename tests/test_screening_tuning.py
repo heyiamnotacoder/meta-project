@@ -326,13 +326,13 @@ def test_scoring_a_held_out_batch_with_an_unlocked_prompt_set_is_refused(
 
 
 def test_held_out_batches_are_scored_once_together_and_alone(tmp_path: Path) -> None:
-    live, results = screening.PROMPT_SETS.get("screening-2"), tmp_path / "results"
+    locked, results = screening.PROMPT_SETS.get("screening-2"), tmp_path / "results"
     with pytest.raises(BenchmarkError, match="apart"):
-        _run(tmp_path, batches=(2, 3, 4), prompt_set=live)
+        _run(tmp_path, batches=(2, 3, 4), prompt_set=locked)
     with pytest.raises(BenchmarkError, match=r"every Held-out Batch together"):
-        _run(tmp_path, batches=(3,), prompt_set=live)
+        _run(tmp_path, batches=(3,), prompt_set=locked)
 
-    held_out = _run(tmp_path, batches=(3, 4), prompt_set=live)
+    held_out = _run(tmp_path, batches=(3, 4), prompt_set=locked)
     written = write_screening_tuning_report(held_out, results, code_version="abc1234")
 
     assert written.name == "screening--test-lma--screening-2--held-out.json"
