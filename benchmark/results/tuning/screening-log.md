@@ -95,15 +95,21 @@ What it still gets wrong: nothing is lost or wrongly included. Its disagreements
 | Pilot | Held-out Batches | Records | Sensitivity (triage) | Specificity | Uncertain | Report |
 |---|---|---|---|---|---|---|
 | Topical | 7, 8, 9, 12 | 800 | 8/8 = 100% (8/8) | 788/790 = 99.7% | 1/800 = 0.1% | `screening--topical-ad--screening-4--held-out.json` |
-| Systemic | 2, 5, 9, 19 | 799 | not run yet | | | |
+| Systemic | 2, 5, 9, 19 | 799 | 19/19 = 100% (19/19) | 758/763 = 99.3% | 3/799 = 0.4% | `screening--systemic-ad--screening-4--held-out.json` |
 
 **Topical, against the thresholds:** sensitivity at least 95% overall (100%) and 98% at triage (100%), uncertain at most 5% (0.1%), specificity at least 90% (99.7%). It meets all four. Its three disagreements with the reference:
 - **A retracted trial kept.** The reference excludes a tacrolimus versus hydrocortisone trial in children because a later notice retracts it; the trial's own abstract doesn't say so, and the model can't see the notice. In the daily run a retraction raises an Escalation once it is known (ADR-0009).
 - **An economic model kept.** A cost comparison built on two trials' data, which the model read as a secondary analysis of those trials; the reference reads it as a model that only takes trial results as inputs.
 - **One record held as uncertain:** a five-year questionnaire follow-up of children treated with tacrolimus or corticosteroids, with no abstract, which could be a later report of a randomised trial or an observational follow-up.
 
-**Systemic** waits on the Maintainer's answer on child-only trials (#96, ADR-0029): three of the studies its Held-out Batches include are child-only trials, and the Held-out Batches are run once, so they are run under the rule the Maintainer confirms.
+**Systemic, against the thresholds:** sensitivity at least 95% overall (100%) and 98% at triage (100%), uncertain at most 5% (0.4%), specificity at least 90% (99.3%). It meets all four. It ran only after the Maintainer confirmed, on 2026-12-11, that systemic screening includes trials of any age, as the protocol says (#96, ADR-0029): three of the studies its Held-out Batches include are child-only trials, and the Held-out Batches are run once, so they had to run under the final rule. Its five disagreements with the reference:
+- **Two secondary analyses of a four-week trial kept.** Two biomarker papers from a dupilumab trial that treated for four weeks, which the Maintainer's strict reading excludes (8 weeks at least, #93). Neither abstract gives the treatment period, so the model judged them by the trial's other features.
+- **Three records held as uncertain:** two with a title but no abstract (an evaluation of dupilumab, and the metabolic effects of upadacitinib in psoriasis and atopic dermatitis), whose design can't be told from the title, and one untitled item with no abstract.
+
+Both pilots meet every threshold on their held-out records, so screening-4 stays frozen and live. The PROSPERO drafts name it with its fingerprint (`docs/prospero/common-fields.md`) and give each pilot's held-out figure (`docs/prospero/systemic-ad.md`, `docs/prospero/topical-ad.md`).
 
 ## Cost
 
 Tuning Runs and Seed-study checks on the Claude subscription, 2026-12-10 and 11, logged in `llm-spend/benchmark/2026-12.jsonl` at API-equivalent prices: about $22 for screening-3 and the baselines' Batches (7,207 calls), about $29 more for screening-4 and screening-2 on all tuning Batches (1,258 calls, nearly all eligibility calls, since triage replies were reused), and about $11 for the first baseline runs and the systemic back-test (2,781 calls, run from a checkout of the old rule's evidence and merged into the same log). Replies were shared between Prompt Sets through one reply file per pilot, so each candidate reused earlier triage answers wherever the request was the same.
+
+The held-out runs (#97) cost about $1.75 topical (860 calls) and $2.58 systemic (895 calls) at API-equivalent prices, in the same spend log.
