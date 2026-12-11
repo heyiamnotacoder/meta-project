@@ -1,8 +1,9 @@
 """Prompt Sets: named, locked and selectable for screening and extraction (#90, ADR-0023).
 
-The live sets are the ones the pipeline ran with before Prompt Sets were values, byte for
-byte (their fingerprints in the lock files were taken from that code), so every ledger
-entry and study still names what made it. `screen` and `extract` send whichever set they
+screening-2 and extraction-9 are the sets the pipeline ran with before Prompt Sets were
+values, byte for byte (their fingerprints in the lock files were taken from that code), so
+every ledger entry and study still names what made it. screening-4, chosen by tuning (#96),
+is locked and live since #97. `screen` and `extract` send whichever set they
 are given (Seam 1, scripted model). A released set can't change; a new one can be added.
 """
 
@@ -45,20 +46,25 @@ class RecordingModel:
 # The live sets: today's text and labels
 
 
-def test_the_live_sets_are_todays_released_sets_with_the_same_labels() -> None:
-    assert screening.LIVE_PROMPT_SET.id == "screening-2"
+def test_the_live_sets_are_the_chosen_locked_sets_and_the_pipeline_version_names_them() -> None:
+    # screening-4: chosen by screening tuning (#96), locked and made live by #97.
+    assert screening.LIVE_PROMPT_SET.id == "screening-4"
     assert extraction.LIVE_PROMPT_SET.id == "extraction-9"
-    # Locked with the fingerprint of the code before #90: same text, schemas, efforts, models.
     assert screening.PROMPT_SETS.is_locked(screening.LIVE_PROMPT_SET)
     assert extraction.PROMPT_SETS.is_locked(extraction.LIVE_PROMPT_SET)
     assert screening.SCREENING_VERSION.label == (
-        "screening-2 (triage claude-haiku-5-5, eligibility claude-opus-5-5)"
+        "screening-4 (triage claude-haiku-5-5, eligibility claude-opus-5-5)"
     )
     assert extraction.EXTRACTION_VERSION.label == "extraction-9 (claude-opus-5-5)"
     assert pipeline.PIPELINE_VERSION.label == (
-        "screening-2 (triage claude-haiku-5-5, eligibility claude-opus-5-5); "
+        "screening-4 (triage claude-haiku-5-5, eligibility claude-opus-5-5); "
         "extraction extraction-9 (claude-opus-5-5)"
     )
+
+
+def test_released_sets_stay_locked_after_the_live_set_moves_on() -> None:
+    # Ledger entries name screening-2 (#13 to #97): it stays locked and findable.
+    assert screening.PROMPT_SETS.is_locked(screening.PROMPT_SETS.get("screening-2"))
 
 
 def test_no_locked_prompt_set_has_changed() -> None:
@@ -68,7 +74,7 @@ def test_no_locked_prompt_set_has_changed() -> None:
 
 
 def test_a_set_is_found_by_its_id() -> None:
-    assert screening.PROMPT_SETS.get("screening-2") is screening.LIVE_PROMPT_SET
+    assert screening.PROMPT_SETS.get("screening-4") is screening.LIVE_PROMPT_SET
     with pytest.raises(UnknownPromptSet):
         extraction.PROMPT_SETS.get("extraction-0")
 

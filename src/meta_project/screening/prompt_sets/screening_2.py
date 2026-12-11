@@ -1,4 +1,5 @@
-"""screening-2: the screening Prompt Set the pipeline has run since #13.
+"""screening-2: the screening Prompt Set the pipeline ran from #13 until #97 made screening-4
+live.
 
 Released and locked (ADR-0023): nothing here may change, since ledger entries name it. A
 new set is a new file in this package."""

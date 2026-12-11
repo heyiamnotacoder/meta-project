@@ -326,7 +326,7 @@ def test_scoring_a_held_out_batch_with_an_unlocked_prompt_set_is_refused(
 
 
 def test_held_out_batches_are_scored_once_together_and_alone(tmp_path: Path) -> None:
-    live, results = screening.LIVE_PROMPT_SET, tmp_path / "results"
+    live, results = screening.PROMPT_SETS.get("screening-2"), tmp_path / "results"
     with pytest.raises(BenchmarkError, match="apart"):
         _run(tmp_path, batches=(2, 3, 4), prompt_set=live)
     with pytest.raises(BenchmarkError, match=r"every Held-out Batch together"):
