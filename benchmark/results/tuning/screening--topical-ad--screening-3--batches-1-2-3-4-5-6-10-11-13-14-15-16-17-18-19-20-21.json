@@ -1,0 +1,269 @@
+{
+  "livingMetaAnalysis": "topical-ad",
+  "promptSet": {
+    "id": "screening-3",
+    "fingerprint": "sha256:4f982a6d66079ba81a7821f2b677ca0fa3acc063828c552aafed2861f83765c2",
+    "locked": false,
+    "label": "screening-3 (triage claude-haiku-5-5, eligibility claude-opus-5-5)",
+    "triageModel": "claude-haiku-5-5",
+    "eligibilityModel": "claude-opus-5-5"
+  },
+  "eligibilityRule": "The protocol's eligibility criteria (docs/prospero/topical-ad.md). Population: people of any age, sex, ethnicity or disease severity with a clinical diagnosis of atopic eczema (atopic dermatitis), established by diagnostic criteria (or a modified version) or by a healthcare professional. Trials that include other participants are eligible only if data for the participants with atopic eczema are reported separately. Excluded: clinically infected eczema; other forms of eczema (irritant or allergic contact eczema, hand eczema, discoid, asteatotic, frictional, stasis, photosensitive or seborrhoeic eczema). Intervention: topical anti-inflammatory treatments used for at least one week in a standard licensed regimen (once or twice daily), including topical corticosteroids (alone or combined with an antimicrobial or salicylic acid), topical calcineurin inhibitors (tacrolimus, pimecrolimus), topical PDE-4 inhibitors (e.g. crisaborole, roflumilast, difamilast), topical JAK inhibitors (e.g. ruxolitinib, delgocitinib), topical aryl hydrocarbon receptor activators (e.g. tapinarof) and any other well-characterised novel topical anti-inflammatory treatment. Excluded: emollients alone; topical antibiotics alone; complementary therapies; topical probiotics; bandaging or wet wraps; phototherapy; lasers; systemic treatments, including trials that combine a systemic treatment with the topical treatment; historical treatments no longer used (e.g. coal tar); regimens used for less than one week or outside licensed frequency; trials where both arms use oral antihistamines; trials comparing the same treatment applied in different ways. Comparator: another eligible topical anti-inflammatory treatment; placebo, vehicle or emollient; or no treatment. Excluded: comparisons of the same treatment with a different method of application. Study design: randomised controlled trials, including within-participant (e.g. left-right), multi-arm, crossover and cluster-randomised trials; results from journal publications and results posted on ClinicalTrials.gov are eligible. Excluded: non-randomised or quasi-randomised studies, and preprints.",
+  "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "heldOut": false,
+  "ranOn": "2026-12-10",
+  "codeVersion": "f94ecf4",
+  "snapshot": {
+    "searchedFrom": "2023-06-29",
+    "through": "2026-12-05",
+    "takenOn": "2026-12-06"
+  },
+  "referenceSignedOff": {
+    "by": "Dhruvik",
+    "date": "2026-12-10"
+  },
+  "recordsScreened": 3396,
+  "recordsHeldForHuman": 11,
+  "screening": {
+    "sensitivity": {
+      "triage": {
+        "agreed": 33,
+        "total": 33
+      },
+      "eligibility": {
+        "agreed": 33,
+        "total": 33
+      },
+      "overall": {
+        "agreed": 33,
+        "total": 33
+      }
+    },
+    "specificity": {
+      "triage": {
+        "agreed": 3090,
+        "total": 3336
+      },
+      "eligibility": {
+        "agreed": 236,
+        "total": 246
+      },
+      "overall": {
+        "agreed": 3326,
+        "total": 3336
+      }
+    }
+  },
+  "byRecordKind": [
+    {
+      "kind": "journal_article",
+      "recordsScreened": 3297,
+      "recordsHeldForHuman": 9,
+      "specificity": {
+        "triage": {
+          "agreed": 3053,
+          "total": 3255
+        },
+        "eligibility": {
+          "agreed": 193,
+          "total": 202
+        },
+        "overall": {
+          "agreed": 3246,
+          "total": 3255
+        }
+      }
+    },
+    {
+      "kind": "registry_result",
+      "recordsScreened": 99,
+      "recordsHeldForHuman": 2,
+      "specificity": {
+        "triage": {
+          "agreed": 37,
+          "total": 81
+        },
+        "eligibility": {
+          "agreed": 43,
+          "total": 44
+        },
+        "overall": {
+          "agreed": 80,
+          "total": 81
+        }
+      }
+    }
+  ],
+  "abstractsChanged": [],
+  "abstractsUnavailable": [],
+  "disagreements": [
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: intraocular pressure across 3 RCTs, including the betamethasone vs tacrolimus trial reported on its own",
+      "records": [
+        {
+          "id": "pubmed:42126851",
+          "title": "Intraocular Pressure During Short-Term Topical or Systemic Corticosteroid Treatment: Analysis of 3 Randomized Clinical Trials.",
+          "decision": "included",
+          "reason": "Study 2 is a double-blind RCT in people with atopic dermatitis comparing whole-body betamethasone valerate plus placebo with betamethasone valerate plus tacrolimus. Both arms are eligible topical anti-inflammatory regimens: twice daily for 2 weeks, then twice weekly. This record reports that trial's predefined secondary IOP endpoint separately from the other two studies rather than pooling them, so it counts as a secondary report of an eligible trial."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not a trial report: untitled letter/comment in an ENT journal, no abstract (title)",
+      "records": [
+        {
+          "id": "pubmed:39222631",
+          "title": "[Not Available].",
+          "decision": "uncertain",
+          "reason": "The record has no title and no abstract, so none of the criteria (population, intervention, comparator, randomised design) can be checked. A human needs to retrieve the full text or other bibliographic details to decide."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not a trial report: laboratory study",
+      "records": [
+        {
+          "id": "pubmed:42335903",
+          "title": "Commensal Cutibacterium acnes-derived indolelactic acid safeguards skin barrier function through the aryl hydrocarbon receptor.",
+          "decision": "uncertain",
+          "reason": "This mainly mechanistic paper includes a registered proof-of-concept AD trial (ChiCTR2400090988) of topical indolelactic acid, an AhR activator (a class the protocol lists). The abstract doesn't say whether the trial was randomised or what the comparator and treatment period were, and it's unclear whether this bacterial metabolite counts as a well-characterised novel anti-inflammatory."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT03985943+NCT03989349",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not a trial report: commentary on the ARCADIA nemolizumab trials (title; no abstract)",
+      "records": [
+        {
+          "id": "pubmed:39068954",
+          "title": "A novel treatment approach for atopic dermatitis.",
+          "decision": "uncertain",
+          "reason": "With no abstract, it is unclear whether this is a report of trial NCT03989206 or a commentary on it (which would make it not a trial report). The record also does not name the intervention or design, so it can't be checked against the topical anti-inflammatory and RCT criteria; the full text or registry entry is needed."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT04023084",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not randomised: open-label single-arm crisaborole biomarker study (registry NCT04023084)",
+      "records": [
+        {
+          "id": "pubmed:37924950",
+          "title": "Biomarkers of response to topical crisaborole in patients with mild/moderate pediatric atopic dermatitis from minimally invasive tape strip transcriptome.",
+          "decision": "uncertain",
+          "reason": "The population (paediatric atopic dermatitis) and intervention (topical crisaborole) are eligible, but there is no abstract. The record does not say whether the biomarker data come from a randomised vehicle-controlled trial or from an open-label single-arm study, so the design criterion needs a human to check."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT05253755",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "intervention: DBI-001 gel is a topical live microbiome (probiotic-type) product, not a topical anti-inflammatory",
+      "records": [
+        {
+          "id": "clinicaltrials.gov:NCT05253755",
+          "title": "A Randomized, Observer-Blinded, Within Patient Bilateral Comparison to Study the Safety and Efficacy of Daily Application for 4 Weeks of DBI-001 Gel Versus Aqueous Gel in Subjects With Atopic Dermatitis",
+          "decision": "uncertain",
+          "reason": "Randomised within-patient trial in atopic dermatitis: 4 weeks of once-daily treatment against aqueous gel (vehicle). Eligibility depends on the intervention criterion, because the record doesn't say whether DBI-001 is a well-characterised topical anti-inflammatory or an excluded product (for example an antimicrobial, probiotic or microbiome modulator)."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not a trial report: untitled one-page item in an ENT journal digest, no abstract (title)",
+      "records": [
+        {
+          "id": "pubmed:39222630",
+          "title": "[Not Available].",
+          "decision": "uncertain",
+          "reason": "The record has no title and no abstract, so none of the criteria (population, intervention, comparator, randomised design) can be checked. A human needs to retrieve the full text or other bibliographic details to decide."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not a trial report: laboratory research letter on epidermal dendritic cell TLR2 response",
+      "records": [
+        {
+          "id": "pubmed:37746739",
+          "title": "Evidence for a restoration of TLR2 response in epidermal dendritic cells in atopic dermatitis by topical anti-inflammatory therapy.",
+          "decision": "uncertain",
+          "reason": "The record is about patients with atopic dermatitis treated with topical anti-inflammatory therapy, so the population and intervention may fit. Without an abstract, the study design can't be judged: it could be a mechanistic sub-study of a randomised trial (for example, tacrolimus versus a corticosteroid) or a non-randomised before-and-after study."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT01779258",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "intervention: secondary analysis of the Pierre Fabre RCT of emollient maintenance vs no emollient (NCT01779258); emollients are not eligible",
+      "records": [
+        {
+          "id": "pubmed:37669855",
+          "title": "The Patient-Oriented Scoring of Atopic Dermatitis and SCORAD in young children: New data on interpretability and clinical usefulness.",
+          "decision": "uncertain",
+          "reason": "This is a secondary measurement analysis of a 12-week RCT in 335 children aged 2–6 with atopic dermatitis, so it should be judged by the parent trial. The abstract never names the trial's intervention or comparator, so we can't tell whether it tested an eligible topical anti-inflammatory or something excluded, such as an emollient or cosmetic product. A human needs to identify the parent trial."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT04599946",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not a trial report: letter on the GIraFFE goat milk formula prevention trial (title; no abstract)",
+      "records": [
+        {
+          "id": "pubmed:42946602",
+          "title": "Standardised and unstandardised atopic dermatitis outcomes in the GIraFFE trial.",
+          "decision": "uncertain",
+          "reason": "The record is an outcome-measurement report from the GIraFFE trial in atopic dermatitis, and there is no abstract. Whether it counts depends on the GIraFFE trial itself: was it randomised, and did it compare an eligible topical anti-inflammatory treatment with an eligible comparator? The title doesn't say, so a human needs to check the trial."
+        }
+      ]
+    }
+  ]
+}
