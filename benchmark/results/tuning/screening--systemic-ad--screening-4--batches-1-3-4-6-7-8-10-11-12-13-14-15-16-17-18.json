@@ -1,0 +1,269 @@
+{
+  "livingMetaAnalysis": "systemic-ad",
+  "promptSet": {
+    "id": "screening-4",
+    "fingerprint": "sha256:65e2bbdb16f7e0ab63c99831972250a2c21f0038228aebc9b048b0553fdd6285",
+    "locked": false,
+    "label": "screening-4 (triage claude-haiku-5-5, eligibility claude-opus-5-5)",
+    "triageModel": "claude-haiku-5-5",
+    "eligibilityModel": "claude-opus-5-5"
+  },
+  "eligibilityRule": "The protocol's eligibility criteria (docs/prospero/systemic-ad.md). Population: participants of any age with moderate-to-severe atopic dermatitis, as defined by each trial. Excluded: trials limited to other forms of eczema or dermatitis (e.g. contact, seborrhoeic or hand eczema), and trials in mild atopic dermatitis only. Intervention: systemic (oral, subcutaneous, intramuscular or intravenous) immunomodulatory medications given for at least 8 weeks, including biologics (e.g. dupilumab, tralokinumab, lebrikizumab, nemolizumab, amlitelimab, rocatinlimab), oral JAK inhibitors (e.g. upadacitinib, abrocitinib, baricitinib) and conventional immunosuppressants (e.g. ciclosporin, methotrexate, azathioprine, mycophenolate), alone or with topical anti-inflammatory treatment; drugs of new classes are included when they meet this definition. Excluded: treatments given for less than 8 weeks; treatments that are not systemic immunomodulators (e.g. phototherapy, antihistamines, dietary supplements, probiotics); topical treatments alone. Comparator: any comparator: placebo, another eligible systemic immunomodulatory treatment, or a different dose of the same drug. Study design: randomised controlled trials, including multi-arm, crossover and cluster-randomised trials; results from journal publications and results posted on ClinicalTrials.gov are eligible. Excluded: non-randomised or quasi-randomised studies, and preprints.",
+  "batches": [
+    1,
+    3,
+    4,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "heldOut": false,
+  "ranOn": "2026-12-11",
+  "codeVersion": "a81d3b8-dirty",
+  "snapshot": {
+    "searchedFrom": "2023-11-03",
+    "through": "2026-12-05",
+    "takenOn": "2026-12-06"
+  },
+  "referenceSignedOff": {
+    "by": "Dhruvik",
+    "date": "2026-12-10"
+  },
+  "recordsScreened": 2996,
+  "recordsHeldForHuman": 15,
+  "screening": {
+    "sensitivity": {
+      "triage": {
+        "agreed": 67,
+        "total": 67
+      },
+      "eligibility": {
+        "agreed": 67,
+        "total": 67
+      },
+      "overall": {
+        "agreed": 67,
+        "total": 67
+      }
+    },
+    "specificity": {
+      "triage": {
+        "agreed": 2642,
+        "total": 2836
+      },
+      "eligibility": {
+        "agreed": 184,
+        "total": 194
+      },
+      "overall": {
+        "agreed": 2826,
+        "total": 2836
+      }
+    }
+  },
+  "byRecordKind": [
+    {
+      "kind": "journal_article",
+      "recordsScreened": 2913,
+      "recordsHeldForHuman": 9,
+      "specificity": {
+        "triage": {
+          "agreed": 2615,
+          "total": 2796
+        },
+        "eligibility": {
+          "agreed": 175,
+          "total": 181
+        },
+        "overall": {
+          "agreed": 2790,
+          "total": 2796
+        }
+      }
+    },
+    {
+      "kind": "registry_result",
+      "recordsScreened": 83,
+      "recordsHeldForHuman": 6,
+      "specificity": {
+        "triage": {
+          "agreed": 27,
+          "total": 40
+        },
+        "eligibility": {
+          "agreed": 9,
+          "total": 13
+        },
+        "overall": {
+          "agreed": 36,
+          "total": 40
+        }
+      }
+    }
+  ],
+  "abstractsChanged": [
+    "pubmed:42918299"
+  ],
+  "abstractsUnavailable": [],
+  "disagreements": [
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT06144424",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "intervention: oral EP262 given for 6 weeks only (less than 8 weeks)",
+      "records": [
+        {
+          "id": "clinicaltrials.gov:NCT06144424",
+          "title": "Phase 2a, Randomized, Double-Blind, Placebo-Controlled Study to Evaluate the Safety, Tolerability, and Pharmacodynamics of EP262 in Subjects With Atopic Dermatitis (EASE)",
+          "decision": "uncertain",
+          "reason": "This randomised placebo-controlled trial of oral EP262 in atopic dermatitis leaves the intervention criterion open: it may not be a systemic immunomodulator (it is thought to be an MRGPRX2 mast-cell antagonist), and the treatment period may be under 8 weeks (reportedly about 6). The severity of the population is also not stated."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT06119529",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "population: only healthy volunteers dosed (part A); the AD multiple-dose part was never started (study terminated)",
+      "records": [
+        {
+          "id": "clinicaltrials.gov:NCT06119529",
+          "title": "A Phase 1, Multicenter, Randomized, Placebo-Controlled, Double-Blind, Single-Ascending Dose Study of LY3872386 in Healthy Participants, a Multiple-Ascending Dose Study of LY3872386 in Patients With Atopic Dermatitis, and an Open-Label Multiple-Dose Evaluation of the Safety and Tolerability of Prednisone in Healthy Participants.",
+          "decision": "uncertain",
+          "reason": "Part B is a randomised, placebo-controlled multiple-ascending-dose study of LY3872386 in people with atopic dermatitis. The record does not say whether LY3872386 is a systemic immunomodulator, whether participants had moderate-to-severe disease, or whether treatment lasted at least 8 weeks; it gives only a 183-day study period, which may include follow-up. These are the intervention, population and minimum-duration criteria, and a human needs to check them."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT04599946",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not a trial report: letter on the GIraFFE goat milk formula prevention trial (title; no abstract)",
+      "records": [
+        {
+          "id": "pubmed:42946602",
+          "title": "Standardised and unstandardised atopic dermatitis outcomes in the GIraFFE trial.",
+          "decision": "uncertain",
+          "reason": "This appears to be a measurement analysis of a single trial (GIraFFE), which would count as a trial report. With no abstract, the title doesn't show whether GIraFFE was randomised, whether it enrolled people with moderate-to-severe atopic dermatitis, or whether it tested a systemic immunomodulator for at least 8 weeks, so a human needs to check the trial."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "other: pooled analysis of several trials: reanalysis notice (no abstract) apparently for the adolescent analysis of Measure Up 1/2 and AD Up after removing one site's participants",
+      "records": [
+        {
+          "id": "pubmed:38506791",
+          "title": "Reanalysis of Study After Removal of Participants in 1 Trial of Upadacitinib for Atopic Dermatitis.",
+          "decision": "uncertain",
+          "reason": "The record looks like a correction or reanalysis notice for an upadacitinib atopic dermatitis study, and it has no abstract. Correction notices are excluded unless they report new results, and this reanalysis may do so. It is also unclear whether the original study is a report of an eligible randomised trial or a pooled analysis of trials reported separately, so a human needs to check the full text."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT05984784",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not randomised: posted results cover only an open-label IMG-007 cohort (3 IV doses over 4 weeks), no randomised comparison",
+      "records": [
+        {
+          "id": "clinicaltrials.gov:NCT05984784",
+          "title": "A Phase1b/2a Study to Evaluate the Safety, Pharmacokinetics, and Efficacy of IMG-007 in Adult Participants With Moderate-to-Severe Atopic Dermatitis",
+          "decision": "uncertain",
+          "reason": "Randomised placebo-controlled trial of IMG-007 (anti-OX40 antibody, a systemic immunomodulator) in moderate-to-severe AD, but the record does not state the planned treatment period; the decision turns on the ≥8-week treatment criterion, since the drug may have been given as only a few IV doses followed by observation."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT05564221",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "intervention: treatment given for less than 8 weeks not shown (lesigercept every 2 weeks, number of doses not reported)",
+      "records": [
+        {
+          "id": "pubmed:42594832",
+          "title": "A multiple ascending dose, phase1b study to evaluate safety, tolerability, pharmacokinetics, and pharmacodynamics of lesigercept, a long-acting IgETrap-Fc fusion protein, in participants with atopy or allergic diseases.",
+          "decision": "uncertain",
+          "reason": "Cohort 5 randomised adults with moderate-to-severe atopic dermatitis to lesigercept, a systemic anti-IgE fusion protein, or placebo. However, the abstract gives only the 141-day follow-up, not the number of Q2W doses. A human needs to check whether the planned treatment period met the 8-week minimum."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT04668066",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "intervention: treatment given for less than 8 weeks (one intravenous dose of PF-07242813)",
+      "records": [
+        {
+          "id": "clinicaltrials.gov:NCT04668066",
+          "title": "A PHASE 1 FIRST IN HUMAN, RANDOMIZED, DOUBLE BLIND, SPONSOR OPEN, PLACEBO-CONTROLLED, SINGLE- AND MULTIPLE DOSE ESCALATION, PARALLEL GROUP STUDY TO EVALUATE THE SAFETY, TOLERABILITY, PHARMACOKINETICS AND PHARMACODYNAMICS OF PF 07242813 IN HEALTHY PARTICIPANTS AND PARTICIPANTS WITH ATOPIC DERMATITIS",
+          "decision": "uncertain",
+          "reason": "This is a randomised, placebo-controlled trial of a new systemic biologic, PF-07242813, and it includes participants with moderate-to-severe atopic dermatitis, so the population and design fit. The entry does not give the length of repeat dosing in the atopic dermatitis group, and the single-dose arms would not qualify, so whether the rule's minimum of 8 weeks of treatment is met needs a human to check."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": "NCT04392154",
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not randomised: ADjoin long-term extension, registered as non-randomised; its dose groups were randomised in the parent trials",
+      "records": [
+        {
+          "id": "pubmed:42315763",
+          "title": "Three-Year Efficacy and Safety of Lebrikizumab in Patients with Moderate-to-Severe Atopic Dermatitis: A Long-Term Extension (ADjoin).",
+          "decision": "uncertain",
+          "reason": "ADjoin is a long-term extension whose results combine treatment time from the parent trials (ADvocate1&2, ADhere), which points to exclusion as an extension or pooled analysis. But ADhere responders were re-randomised to lebrikizumab every 2 vs every 4 weeks on entering ADjoin, so it may be an eligible randomised dose-comparison trial, and a human should decide on the design criterion."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not a trial report: one-page letter by two medical students on tralokinumab in adolescents (no abstract)",
+      "records": [
+        {
+          "id": "pubmed:38013585",
+          "title": "Effectiveness Of Treatment Of Tralokinumab In Treatment Of Atopic Dermatitis In Adolescents.",
+          "decision": "uncertain",
+          "reason": "Tralokinumab in adolescents with atopic dermatitis fits the population and intervention criteria. With no abstract, the design (RCT such as ECZTRA 6, observational study, or review) and treatment duration can't be confirmed, so a human must check the full text."
+        }
+      ]
+    },
+    {
+      "kind": "kept_record_not_included",
+      "study": null,
+      "stage": "eligibility",
+      "referenceDecision": "exclude",
+      "referenceReason": "not a trial report: untitled letter/comment in an ENT journal, no abstract (title)",
+      "records": [
+        {
+          "id": "pubmed:39222631",
+          "title": "[Not Available].",
+          "decision": "uncertain",
+          "reason": "The record has no title or abstract, so none of the criteria (population, systemic immunomodulator for at least 8 weeks, comparator, randomised design) can be judged. A human needs to identify the record and screen it from its full text."
+        }
+      ]
+    }
+  ]
+}
