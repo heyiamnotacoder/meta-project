@@ -1,6 +1,6 @@
 # Reference Extraction sign-off, 2026-12-11 (#98)
 
-Dhruvik answered the 14 calls below in the project chat on 2026-12-11: "do recommended for rest", and for call 13 "do as dose not reported". Call 1 was asked about first: both trials give a spread with the IGA score (ATI-1777 an SE of the mean change, NTR6679 interquartile ranges), but a score can't give the share clear or almost clear, so the recommended label stands. Each answer is a `by: Dhruvik` line in `<pilot>/extraction-verdicts.jsonl`; the other 78 differences were settled by an agent (`by: agent`), and a fixed random sample of 20 of those was sent to Dhruvik to spot-check (`sign-off-extraction --check`).
+Dhruvik answered the 14 calls below in the project chat on 2026-12-11: "do recommended for rest", and for call 13 "do as dose not reported". Call 1 was asked about first: both trials give a spread with the IGA score (ATI-1777 an SE of the mean change, NTR6679 interquartile ranges), but a score can't give the share clear or almost clear, so the recommended label stands. Each answer is a `by: Dhruvik` line in `<pilot>/extraction-verdicts.jsonl`; the other 78 differences were settled by an agent (`by: agent`), and a fixed random sample of 20 of those was sent to Dhruvik to spot-check (`sign-off-extraction --check`); he found nothing wrong ("looks fine to me", 2026-12-11).
 
 ### Trial-specific calls
 
