@@ -128,6 +128,24 @@ Paste after the common text from `common-fields.md`:
 
 ---
 
+## Data collection process
+
+### Data extraction from published articles and reports
+
+Paste after the common text from `common-fields.md`. These are the rules the extraction model reads, word for word (the Living Meta-analysis's `extraction_rule`):
+
+> Time point: the short-term window, 8 to 16 weeks of treatment: the trial's primary endpoint time if it falls in the window, otherwise the latest time point in the window. Weeks of treatment count from randomisation: a trial that randomises after an open-label period takes them in its randomised period. An Outcome reported only outside the window is reported without numbers.
+>
+> Which numbers: the randomised comparison of the trial's first randomised period, in its primary analysis set (full analysis set or intention to treat), with its primary handling of missing data (for responders, non-responder imputation when that is primary). The number analysed is the number in that analysis for that Outcome and arm. A responder percentage gives events = percentage x number analysed, rounded half up; when the source gives no number analysed for an arm, the number randomised to it (from the total and the allocation ratio, if that is all it gives). Responder rates given only as a model's estimates (adjusted, imputed or posterior proportions) are used as given. Serious adverse events and withdrawals due to adverse events are counted in the safety population over the same period; when the trial counts them only over a longer period (all of treatment, or treatment and follow-up), that period is used.
+>
+> Outcomes: EASI-50, EASI-75 and EASI-90 are participants with at least that improvement in EASI. IGA success is IGA (or vIGA-AD) 0 or 1 with at least a 2-point reduction; when the trial reports only "IGA 0 or 1", that is used. Serious adverse events are participants with at least one; withdrawals due to adverse events are participants who stopped the study treatment because of an adverse event. EASI, POEM, DLQI and peak pruritus NRS are changes from baseline in points on each score's own scale (the children's versions of DLQI count as DLQI); an end-of-treatment score may be given when no change is; a percentage change is not a change in points. Peak pruritus NRS is the worst-itch numeric rating scale, including a weekly average of daily worst itch.
+>
+> Treatments: each arm maps to its drug, dose and frequency, including any loading dose; the same dose without its loading dose is a different Treatment, and a dose the source does not give is its own Treatment ("dose not reported"). A background topical treatment, or rescue treatment, that every arm may get is ignored (drug with topical corticosteroids against placebo with topical corticosteroids is drug against placebo). Two cohorts of one trial randomised separately to the same arms (for example with and without topical corticosteroids) are combined arm by arm. An arm outside the eligibility rule (an ineligible drug, phototherapy, an emollient) is left out.
+>
+> Spread: a spread a trial registry gives without saying what it is is the standard error for least-squares means and the standard deviation otherwise.
+
+---
+
 ## Planned data synthesis
 
 ### Strategy for data synthesis

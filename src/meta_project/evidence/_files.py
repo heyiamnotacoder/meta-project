@@ -451,6 +451,7 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
     if reference not in {t.id for t in treatments}:
         raise EvidenceError(f"reference treatment {reference!r} is not a Treatment")
     eligibility_rule = data.get("eligibility_rule")
+    extraction_rule = data.get("extraction_rule")
     search = _parse_search(data["search"]) if "search" in data else None
     seed = _parse_seed(data["seed"]) if "seed" in data else None
     if search is not None and not eligibility_rule:
@@ -474,6 +475,7 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         treatments=treatments,
         outcomes=outcomes,
         eligibility_rule=None if eligibility_rule is None else str(eligibility_rule).strip(),
+        extraction_rule=None if extraction_rule is None else str(extraction_rule).strip(),
         search=search,
         purpose=cast(Purpose, _one_of(data.get("purpose", "real"), PURPOSES, "purpose")),
         seed=seed,
