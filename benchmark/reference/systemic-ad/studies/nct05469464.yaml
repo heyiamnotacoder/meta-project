@@ -1,0 +1,399 @@
+id: nct05469464
+label: ADESOS 2025 (NCT05469464)
+pmid: '39847538'
+registry_ids:
+- NCT05469464
+report: journal_publication
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: orismilast-20mg-bid
+    events: 25
+    total: 39
+  - treatment: orismilast-30mg-bid
+    events: 21
+    total: 35
+  - treatment: orismilast-40mg-bid
+    events: 30
+    total: 38
+  - treatment: placebo
+    events: 27
+    total: 43
+  easi-75:
+  - treatment: orismilast-20mg-bid
+    events: 18
+    total: 58
+  - treatment: orismilast-30mg-bid
+    events: 16
+    total: 61
+  - treatment: orismilast-40mg-bid
+    events: 21
+    total: 59
+  - treatment: placebo
+    events: 20
+    total: 55
+  easi-90:
+  - treatment: orismilast-20mg-bid
+    events: 7
+    total: 39
+  - treatment: orismilast-30mg-bid
+    events: 7
+    total: 35
+  - treatment: orismilast-40mg-bid
+    events: 10
+    total: 38
+  - treatment: placebo
+    events: 7
+    total: 43
+  iga-success:
+  - treatment: orismilast-20mg-bid
+    events: 15
+    total: 58
+  - treatment: orismilast-30mg-bid
+    events: 15
+    total: 61
+  - treatment: orismilast-40mg-bid
+    events: 18
+    total: 59
+  - treatment: placebo
+    events: 5
+    total: 55
+  serious-adverse-events:
+  - treatment: orismilast-20mg-bid
+    events: 1
+    total: 58
+  - treatment: orismilast-30mg-bid
+    events: 0
+    total: 61
+  - treatment: orismilast-40mg-bid
+    events: 1
+    total: 59
+  - treatment: placebo
+    events: 0
+    total: 55
+  withdrawals-adverse-events:
+  - treatment: orismilast-20mg-bid
+    events: 8
+    total: 58
+  - treatment: orismilast-30mg-bid
+    events: 16
+    total: 61
+  - treatment: orismilast-40mg-bid
+    events: 14
+    total: 59
+  - treatment: placebo
+    events: 2
+    total: 55
+  poem:
+  - treatment: orismilast-20mg-bid
+    mean: -9.8
+    sd: 5.82
+    total: 36
+  - treatment: orismilast-30mg-bid
+    mean: -9.1
+    sd: 5.798
+    total: 35
+  - treatment: orismilast-40mg-bid
+    mean: -10.1
+    sd: 5.856
+    total: 38
+  - treatment: placebo
+    mean: -7.5
+    sd: 6.027
+    total: 42
+  dlqi:
+  - treatment: orismilast-20mg-bid
+    mean: -7.5
+    sd: 5.22
+    total: 36
+  - treatment: orismilast-30mg-bid
+    mean: -8.2
+    sd: 5.265
+    total: 35
+  - treatment: orismilast-40mg-bid
+    mean: -9.0
+    sd: 5.301
+    total: 38
+  - treatment: placebo
+    mean: -7.5
+    sd: 5.379
+    total: 42
+  pp-nrs:
+  - treatment: orismilast-20mg-bid
+    mean: -3.8
+    sd: 2.28
+    total: 36
+  - treatment: orismilast-30mg-bid
+    mean: -4.2
+    sd: 2.307
+    total: 35
+  - treatment: orismilast-40mg-bid
+    mean: -4.2
+    sd: 2.342
+    total: 38
+  - treatment: placebo
+    mean: -3.2
+    sd: 2.398
+    total: 42
+not_extractable:
+  easi: Only the percentage change from baseline in EASI is reported (week 16 LS means), not the change
+    in points.
+sources:
+  easi-50:
+    file: NCT05469464
+    rows: []
+    note: Outcome measure "Number of Participants Achieving 50% Reduction in EASI (EASI 50) at Weeks 2,
+      4, 8, 12, 16, and 20", week 16 rows (the primary endpoint time), counts of responders among the
+      participants analysed at week 16 (n per arm, observed cases; 57 to 78% of the ITT population); arms
+      orismilast modified release 20, 30 and 40 mg BID and placebo BID
+  easi-75:
+    file: NCT05469464
+    rows: []
+    note: Outcome measure "Percentage of Participants Achieving 75% Reduction in EASI (EASI75) Response
+      at Week 16", week 16 (the primary endpoint time), ITT population (all randomised participants who
+      received at least one dose); the page gives percentages only, which are not whole counts of the
+      ITT denominators (the handling of missing data is not stated); events = percentage x total, rounded
+      half up; arms orismilast modified release 20, 30 and 40 mg BID and placebo BID
+  easi-90:
+    file: NCT05469464
+    rows: []
+    note: Outcome measure "Number of Participants Achieving 90% Reduction in EASI (EASI 90) at Weeks 2,
+      4, 8, 12, 16, and 20", week 16 rows (the primary endpoint time), counts of responders among the
+      participants analysed at week 16 (n per arm, observed cases; 57 to 78% of the ITT population); arms
+      orismilast modified release 20, 30 and 40 mg BID and placebo BID
+  iga-success:
+    file: NCT05469464
+    rows: []
+    note: Outcome measure "Percentage of Participants Achieving a Score of Clear (0) or Almost Clear (1)
+      and At Least a 2-point Improvement in IGA-AD at Week 16", week 16, ITT population (all randomised
+      participants who received at least one dose); the page gives percentages only, which are not whole
+      counts of the ITT denominators (the handling of missing data is not stated); events = percentage
+      x total, rounded half up; arms orismilast modified release 20, 30 and 40 mg BID and placebo BID
+  serious-adverse-events:
+    file: NCT05469464
+    rows: []
+    note: Outcome measure "Number of Participants With TEAE", row "Any Treatment Emergent Serious Adverse
+      Events (TESAEs)" (same counts as the adverse-events module), safety population, from baseline through
+      week 20 (the only period given; it runs 4 weeks past the week 16 primary endpoint); arms orismilast
+      modified release 20, 30 and 40 mg BID and placebo BID
+  withdrawals-adverse-events:
+    file: NCT05469464
+    rows: []
+    note: Outcome measure "Number of Participants With TEAE", row "TEAEs leading to study drug discontinuation",
+      safety population, from baseline through week 20; arms orismilast modified release 20, 30 and 40
+      mg BID and placebo BID
+  poem:
+    file: NCT05469464
+    rows: []
+    note: Outcome measure "Change From Baseline in POEM Score at Weeks 2, 4, 8, 12, 16, and 20", week
+      16 row (the primary endpoint time), LS means among participants analysed at week 16 (n per arm,
+      57 to 76% of the ITT population); spread unlabelled on the page and taken as the SE (LS means; its
+      size fits an SE); SD from the SE; arms orismilast modified release 20, 30 and 40 mg BID and placebo
+      BID
+  dlqi:
+    file: NCT05469464
+    rows: []
+    note: Outcome measure "Change From Baseline in DLQI Score at Weeks 8, 16, and 20", week 16 row (the
+      primary endpoint time), LS means among participants analysed at week 16 (n per arm, 57 to 76% of
+      the ITT population); spread unlabelled on the page and taken as the SE (LS means; its size fits
+      an SE); SD from the SE; arms orismilast modified release 20, 30 and 40 mg BID and placebo BID
+  pp-nrs:
+    file: NCT05469464
+    rows: []
+    note: Outcome measure "Change From Baseline in the Peak Pruritus NRS Score at Weeks 1, 2, 4, 8, 12,
+      16, and 20" (worst itch over the past 24 hours), week 16 row (the primary endpoint time), LS means
+      among participants analysed at week 16 (n per arm, 57 to 76% of the ITT population); spread unlabelled
+      on the page and taken as the SE (LS means; its size fits an SE); SD from the SE; arms orismilast
+      modified release 20, 30 and 40 mg BID and placebo BID
+rob2:
+  easi-50:
+    overall: high
+    overall_support: Observed-case analysis with a third of participants missing at week 16, more on orismilast,
+      puts the result at high risk from missing outcome data.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with matching placebo tablets on the same
+        BID schedule; analysed by randomised group in all dosed participants.
+      missing_outcome_data: 'Observed cases only: 57 to 78% of participants per arm were analysed at week
+        16, with more missing on orismilast (treatment stopped for adverse events in 14 to 26% versus
+        4% on placebo), so missingness is large, unequal and plausibly related to response.'
+      measurement_of_the_outcome: Investigator-assessed in a double-blind trial with matching placebo
+        tablets.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.
+  easi-75:
+    overall: some-concerns
+    overall_support: Allocation methods are not described, and a third of participants lacked week 16
+      data, more on orismilast, with no stated handling of missing data.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with matching placebo tablets on the same
+        BID schedule; analysed by randomised group in all dosed participants.
+      missing_outcome_data: Only 57 to 78% of participants per arm had week 16 EASI data, with more missing
+        on orismilast (treatment stopped for adverse events in 14 to 26% versus 4% on placebo); the percentages
+        cover the ITT population, but how missing data were handled is not stated.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind trial with matching placebo
+        tablets.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.
+  easi-90:
+    overall: high
+    overall_support: Observed-case analysis with a third of participants missing at week 16, more on orismilast,
+      puts the result at high risk from missing outcome data.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with matching placebo tablets on the same
+        BID schedule; analysed by randomised group in all dosed participants.
+      missing_outcome_data: 'Observed cases only: 57 to 78% of participants per arm were analysed at week
+        16, with more missing on orismilast (treatment stopped for adverse events in 14 to 26% versus
+        4% on placebo), so missingness is large, unequal and plausibly related to response.'
+      measurement_of_the_outcome: Investigator-assessed in a double-blind trial with matching placebo
+        tablets.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.
+  iga-success:
+    overall: some-concerns
+    overall_support: Allocation methods are not described, and a third of participants lacked week 16
+      data, more on orismilast, with no stated handling of missing data.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with matching placebo tablets on the same
+        BID schedule; analysed by randomised group in all dosed participants.
+      missing_outcome_data: Only 57 to 78% of participants per arm had week 16 EASI data, with more missing
+        on orismilast (treatment stopped for adverse events in 14 to 26% versus 4% on placebo); the percentages
+        cover the ITT population, but how missing data were handled is not stated.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind trial with matching placebo
+        tablets.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Allocation methods are not described in the registry results; the event counts themselves
+      are at low risk.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with matching placebo tablets on the same
+        BID schedule; analysed by randomised group in all dosed participants.
+      missing_outcome_data: Counted in the whole safety population (all dosed participants).
+      measurement_of_the_outcome: Serious adverse events and treatment stops for adverse events are recorded
+        events in a double-blind trial.
+      selection_of_the_reported_result: Reported for every arm in a registered safety outcome measure
+        and the adverse-events module.
+  withdrawals-adverse-events:
+    overall: some-concerns
+    overall_support: Allocation methods are not described in the registry results; the event counts themselves
+      are at low risk.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with matching placebo tablets on the same
+        BID schedule; analysed by randomised group in all dosed participants.
+      missing_outcome_data: Counted in the whole safety population (all dosed participants).
+      measurement_of_the_outcome: Serious adverse events and treatment stops for adverse events are recorded
+        events in a double-blind trial.
+      selection_of_the_reported_result: Reported for every arm in a registered safety outcome measure
+        and the adverse-events module.
+  poem:
+    overall: high
+    overall_support: Observed-case analysis with a third of participants missing at week 16, more on orismilast,
+      puts the result at high risk from missing outcome data.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with matching placebo tablets on the same
+        BID schedule; analysed by randomised group in all dosed participants.
+      missing_outcome_data: 'Observed cases only: 57 to 78% of participants per arm were analysed at week
+        16, with more missing on orismilast (treatment stopped for adverse events in 14 to 26% versus
+        4% on placebo), so missingness is large, unequal and plausibly related to response.'
+      measurement_of_the_outcome: Participant-reported in a double-blind trial with matching placebo tablets.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.
+  dlqi:
+    overall: high
+    overall_support: Observed-case analysis with a third of participants missing at week 16, more on orismilast,
+      puts the result at high risk from missing outcome data.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with matching placebo tablets on the same
+        BID schedule; analysed by randomised group in all dosed participants.
+      missing_outcome_data: 'Observed cases only: 57 to 78% of participants per arm were analysed at week
+        16, with more missing on orismilast (treatment stopped for adverse events in 14 to 26% versus
+        4% on placebo), so missingness is large, unequal and plausibly related to response.'
+      measurement_of_the_outcome: Participant-reported in a double-blind trial with matching placebo tablets.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.
+  pp-nrs:
+    overall: high
+    overall_support: Observed-case analysis with a third of participants missing at week 16, more on orismilast,
+      puts the result at high risk from missing outcome data.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with matching placebo tablets on the same
+        BID schedule; analysed by randomised group in all dosed participants.
+      missing_outcome_data: 'Observed cases only: 57 to 78% of participants per arm were analysed at week
+        16, with more missing on orismilast (treatment stopped for adverse events in 14 to 26% versus
+        4% on placebo), so missingness is large, unequal and plausibly related to response.'
+      measurement_of_the_outcome: Participant-reported in a double-blind trial with matching placebo tablets.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.

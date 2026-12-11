@@ -1,0 +1,89 @@
+id: nct06101823
+label: OpSCF phase 2a, 2026 (NCT06101823)
+registry_ids: [NCT06101823]
+report: registry_result
+design: parallel
+outcomes:
+  easi-50:
+  - {treatment: opscf-600mg-q2w, events: 18, total: 26}
+  - {treatment: placebo, events: 15, total: 24}
+  easi-75:
+  - {treatment: opscf-600mg-q2w, events: 16, total: 26}
+  - {treatment: placebo, events: 12, total: 24}
+  easi-90:
+  - {treatment: opscf-600mg-q2w, events: 11, total: 26}
+  - {treatment: placebo, events: 4, total: 24}
+  iga-success:
+  - {treatment: opscf-600mg-q2w, events: 10, total: 26}
+  - {treatment: placebo, events: 1, total: 24}
+  serious-adverse-events:
+  - {treatment: opscf-600mg-q2w, events: 0, total: 26}
+  - {treatment: placebo, events: 0, total: 24}
+  easi:
+  - {treatment: opscf-600mg-q2w, mean: -15.862, sd: 10.814, total: 24}
+  - {treatment: placebo, mean: -10.578, sd: 10.825, total: 23}
+  poem:
+  - {treatment: opscf-600mg-q2w, mean: -7.3, sd: 8.585, total: 23}
+  - {treatment: placebo, mean: -4.6, sd: 8.844, total: 21}
+  dlqi:
+  - {treatment: opscf-600mg-q2w, mean: -6.0, sd: 8.114, total: 22}
+  - {treatment: placebo, mean: -3.3, sd: 8.34, total: 21}
+  pp-nrs:
+  - {treatment: opscf-600mg-q2w, mean: -2.03, sd: 1.769, total: 18}
+  - {treatment: placebo, mean: -1.53, sd: 1.846, total: 18}
+sources:
+  easi-50: {file: NCT06101823, rows: [], note: 'Outcome measure "Percentage of Participants Achieving At-Least 50% Improvement From Baseline in EASI (EASI50)", week 16 (the primary endpoint time), mITT (all randomised who received a dose); percentages only, events = percentage x total / 100 rounded half up; handling of missing data not stated'}
+  easi-75: {file: NCT06101823, rows: [], note: 'Outcome measure "Percentage of Participants Achieving At-Least 75% Improvement From Baseline in EASI (EASI75)", week 16, mITT; events from the percentage, rounded half up; handling of missing data not stated'}
+  easi-90: {file: NCT06101823, rows: [], note: 'Outcome measure "Percentage of Participants Achieving At-Least 90% Improvement From Baseline in EASI (EASI90)", week 16, mITT; events from the percentage, rounded half up; handling of missing data not stated'}
+  iga-success: {file: NCT06101823, rows: [], note: 'Outcome measure "Percentage of Participants Achieving At-Least a 2-grade Reduction From Baseline to Clear (0) or Almost Clear (1) in vIGA-AD", week 16, mITT; events from the percentage, rounded half up; handling of missing data not stated'}
+  serious-adverse-events: {file: NCT06101823, rows: [], note: 'Registry adverse event table, placebo-controlled period groups (OpSCF 600 mg and matching placebo), safety set; agrees with the outcome measure "Number of Participants Who Experienced At-Least One TEAE and SAEs" for those groups; the open-label extension groups are left out'}
+  easi: {file: NCT06101823, rows: [], note: 'Outcome measure "Change From Baseline in EASI at Weeks 2, 4, 6, 8, 10, 12, 14, and 16", week 16 row, LS means, mITT participants with data at week 16; the registry spread is taken as the SE (dispersion type not printed; an SD near 2 is implausible for the EASI change), SD from the SE'}
+  poem: {file: NCT06101823, rows: [], note: 'Outcome measure "Change From Baseline in POEM at Weeks 2, 4, 8, 12, and 16", week 16 row, LS means, mITT participants with data at week 16; spread taken as the SE (dispersion type not printed), SD from the SE'}
+  dlqi: {file: NCT06101823, rows: [], note: 'Outcome measure "Change From Baseline in DLQI at Weeks 2, 4, 8, 12, and 16", week 16 row, LS means, mITT participants with data at week 16; spread taken as the SE (dispersion type not printed), SD from the SE'}
+  pp-nrs: {file: NCT06101823, rows: [], note: 'Outcome measure "Change From Baseline in Weekly Average of the Daily Peak Pruritus NRS (PP-NRS)", week 16 row, LS means, mITT participants with data at week 16; spread taken as the SE (dispersion type not printed; an SD near 0.4 is implausible), SD from the SE'}
+rob2:
+  easi-50:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation or how missing week-16 responses were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matching placebo; analysed in the mITT set of all randomised participants who received a dose.', missing_outcome_data: 'Up to 2 participants per arm lack week-16 assessments in the continuous outcomes and the responder analysis does not say how they were counted.', measurement_of_the_outcome: 'Investigator-assessed outcome in a double-blind trial with matching placebo.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}
+  easi-75:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation or how missing week-16 responses were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matching placebo; analysed in the mITT set of all randomised participants who received a dose.', missing_outcome_data: 'Up to 2 participants per arm lack week-16 assessments in the continuous outcomes and the responder analysis does not say how they were counted.', measurement_of_the_outcome: 'Investigator-assessed outcome in a double-blind trial with matching placebo.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}
+  easi-90:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation or how missing week-16 responses were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matching placebo; analysed in the mITT set of all randomised participants who received a dose.', missing_outcome_data: 'Up to 2 participants per arm lack week-16 assessments in the continuous outcomes and the responder analysis does not say how they were counted.', measurement_of_the_outcome: 'Investigator-assessed outcome in a double-blind trial with matching placebo.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}
+  iga-success:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation or how missing week-16 responses were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matching placebo; analysed in the mITT set of all randomised participants who received a dose.', missing_outcome_data: 'Up to 2 participants per arm lack week-16 assessments in the continuous outcomes and the responder analysis does not say how they were counted.', measurement_of_the_outcome: 'Investigator-assessed outcome in a double-blind trial with matching placebo.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matching placebo; every participant who received a dose is counted.', missing_outcome_data: 'Serious adverse events are counted for every participant at risk.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event table.'}
+  easi:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation, and the analysis uses only participants with week-16 data.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matching placebo; analysed in the mITT set.', missing_outcome_data: 'Week-16 EASI is available for 24 of 26 and 23 of 24 participants; the reasons for missing data are not given.', measurement_of_the_outcome: 'Investigator-assessed EASI in a double-blind trial with matching placebo.', selection_of_the_reported_result: 'A registered secondary outcome reported at every prespecified visit to week 16.'}
+  poem:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation, and the analysis uses only participants with week-16 data.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matching placebo; analysed in the mITT set.', missing_outcome_data: 'Week-16 POEM is available for 23 of 26 and 21 of 24 participants; the reasons for missing data are not given.', measurement_of_the_outcome: 'Participant-reported outcome in a double-blind trial with matching placebo.', selection_of_the_reported_result: 'A registered secondary outcome reported at every prespecified visit to week 16.'}
+  dlqi:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation, and the analysis uses only participants with week-16 data.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matching placebo; analysed in the mITT set.', missing_outcome_data: 'Week-16 DLQI is available for 22 of 26 and 21 of 24 participants; the reasons for missing data are not given.', measurement_of_the_outcome: 'Participant-reported outcome in a double-blind trial with matching placebo.', selection_of_the_reported_result: 'A registered secondary outcome reported at every prespecified visit to week 16.'}
+  pp-nrs:
+    overall: high
+    overall_support: Week-16 itch data are missing for about a quarter of participants in each arm, with no reasons or sensitivity analysis, on top of an undescribed randomisation.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: high, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matching placebo; analysed in the mITT set.', missing_outcome_data: 'Week-16 PP-NRS is available for only 18 of 26 and 18 of 24 participants, and missingness may relate to itch.', measurement_of_the_outcome: 'Participant-reported itch in a double-blind trial with matching placebo.', selection_of_the_reported_result: 'A registered secondary outcome reported at every prespecified visit to week 16.'}

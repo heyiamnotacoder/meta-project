@@ -1,0 +1,38 @@
+id: nct04836858
+label: CMK389 phase 2, 2024 (NCT04836858)
+registry_ids: [NCT04836858]
+report: registry_result
+design: parallel
+outcomes:
+  iga-success:
+  - {treatment: cmk389-10mg-q4w, events: 5, total: 34}
+  - {treatment: cmk389-300mg-q4w, events: 2, total: 17}
+  - {treatment: placebo, events: 0, total: 16}
+  serious-adverse-events:
+  - {treatment: cmk389-10mg-q4w, events: 1, total: 34}
+  - {treatment: cmk389-300mg-q4w, events: 1, total: 17}
+  - {treatment: placebo, events: 0, total: 16}
+  withdrawals-adverse-events:
+  - {treatment: cmk389-10mg-q4w, events: 0, total: 34}
+  - {treatment: cmk389-300mg-q4w, events: 0, total: 17}
+  - {treatment: placebo, events: 0, total: 16}
+sources:
+  iga-success: {file: NCT04836858, rows: [], note: 'Primary outcome measure "Number of Participants With IGA Response" (vIGA-AD clear or almost clear with at least a 2-point reduction), week 16, safety analysis set (all who received study drug); missing-data handling not stated; placebo i.v. and placebo s.c. arms combined (events and totals added), which equals the registry''s pooled placebo group'}
+  serious-adverse-events: {file: NCT04836858, rows: [], note: 'Registry adverse event table (seriousNumAffected / seriousNumAtRisk), safety set, from first dose to the end of the 12-week follow-up (whole study, about 197 days; no 16-week split is given); placebo i.v. and s.c. combined, equal to the pooled placebo group'}
+  withdrawals-adverse-events: {file: NCT04836858, rows: [], note: 'Secondary outcome measure "Number of Participants With Treatment Emergent AEs and SAEs", row "AEs leading to discontinuation of study treatment", safety set, from first dose to the end of follow-up; placebo i.v. and s.c. arms combined (events and totals added)'}
+rob2:
+  iga-success:
+    overall: some-concerns
+    overall_support: The registry results describe neither the randomisation nor how missing week-16 assessments were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Participant- and investigator-blinded placebo by the same route; all treated participants are analysed in their randomised groups.', missing_outcome_data: 'The denominators are the whole safety set, but how participants without a week-16 assessment were counted is not stated.', measurement_of_the_outcome: 'vIGA-AD rated by investigators who were blinded to treatment.', selection_of_the_reported_result: 'The registered primary outcome reported at its prespecified week-16 time point.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Blinded placebo by the same route; every treated participant is counted in the randomised group.', missing_outcome_data: 'Serious adverse events are counted for every participant at risk.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event table.'}
+  withdrawals-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Blinded placebo by the same route; every treated participant is counted in the randomised group.', missing_outcome_data: 'Discontinuations due to adverse events are counted for every treated participant.', measurement_of_the_outcome: 'Stopping treatment for an adverse event is recorded with blinding of participants and investigators.', selection_of_the_reported_result: 'A registered secondary outcome reported in full for all arms.'}

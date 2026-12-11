@@ -1,0 +1,14 @@
+id: chictr2100054340
+label: Crisaborole proactive therapy in children 2025 (ChiCTR2100054340)
+pmid: '39873962'
+registry_ids:
+- ChiCTR2100054340
+report: journal_publication
+design: parallel
+not_extractable:
+  iga-success: The abstract reports only that IGA improved more with proactive crisaborole than with emollient
+    alone at week 12 (P < 0.05), with no numbers per arm.
+  clinician-signs-continuous: The abstract reports only that EASI improved more with proactive crisaborole
+    than with emollient alone at week 12 (P < 0.05), with no scores per arm.
+  patient-symptoms-continuous: The abstract reports only that POEM (and PP-NRS) improved more with proactive
+    crisaborole than with emollient alone at week 12 (P < 0.05), with no scores per arm.

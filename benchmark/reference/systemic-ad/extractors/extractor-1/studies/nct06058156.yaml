@@ -1,0 +1,152 @@
+id: nct06058156
+label: SAR444656 phase 2 2026 (NCT06058156)
+registry_ids: [NCT06058156]
+report: registry_result
+design: parallel
+outcomes:
+  easi-50:
+  - {treatment: sar444656-dose1, events: 12, total: 28}
+  - {treatment: sar444656-dose2, events: 6, total: 14}
+  - {treatment: placebo, events: 13, total: 28}
+  easi-75:
+  - {treatment: sar444656-dose1, events: 7, total: 28}
+  - {treatment: sar444656-dose2, events: 6, total: 14}
+  - {treatment: placebo, events: 5, total: 28}
+  easi-90:
+  - {treatment: sar444656-dose1, events: 7, total: 28}
+  - {treatment: sar444656-dose2, events: 2, total: 14}
+  - {treatment: placebo, events: 3, total: 28}
+  iga-success:
+  - {treatment: sar444656-dose1, events: 7, total: 28}
+  - {treatment: sar444656-dose2, events: 6, total: 14}
+  - {treatment: placebo, events: 3, total: 28}
+  serious-adverse-events:
+  - {treatment: sar444656-dose1, events: 2, total: 28}
+  - {treatment: sar444656-dose2, events: 0, total: 14}
+  - {treatment: placebo, events: 0, total: 28}
+  withdrawals-adverse-events:
+  - {treatment: sar444656-dose1, events: 3, total: 28}
+  - {treatment: sar444656-dose2, events: 0, total: 14}
+  - {treatment: placebo, events: 1, total: 28}
+  easi:
+  - {treatment: sar444656-dose1, mean: -9.68, sd: 11.28, total: 28}
+  - {treatment: sar444656-dose2, mean: -9.4, sd: 15.55, total: 14}
+  - {treatment: placebo, mean: -7.65, sd: 10.34, total: 28}
+  pp-nrs:
+  - {treatment: sar444656-dose1, mean: -0.85, sd: 2.24, total: 27}
+  - {treatment: sar444656-dose2, mean: -2.53, sd: 3.23, total: 14}
+  - {treatment: placebo, mean: -0.9, sd: 1.68, total: 28}
+sources:
+  easi-50:
+    file: NCT06058156
+    rows: []
+    note: 'Outcome measure 5 (secondary), week 16 (end of treatment), efficacy population (all randomised who took at least 1 dose; 28, 28 and 14 analysed); percentages 42.9, 42.9 and 46.4, events = percentage x total, rounded half up; handling of missing data not stated. Arms SAR444656 Dose Level 1 (highest) and Dose Level 2 (lower) oral tablets and matching placebo, Day 1 to Week 16.'
+  easi-75:
+    file: NCT06058156
+    rows: []
+    note: 'Outcome measure 3 (secondary), week 16 (end of treatment), efficacy population (all randomised who took at least 1 dose; 28, 28 and 14 analysed); percentages 25.0, 42.9 and 17.9, events = percentage x total, rounded half up; handling of missing data not stated. Arms SAR444656 Dose Level 1 (highest) and Dose Level 2 (lower) oral tablets and matching placebo, Day 1 to Week 16.'
+  easi-90:
+    file: NCT06058156
+    rows: []
+    note: 'Outcome measure 6 (secondary), week 16 (end of treatment), efficacy population (all randomised who took at least 1 dose; 28, 28 and 14 analysed); percentages 25.0, 14.3 and 10.7, events = percentage x total, rounded half up; handling of missing data not stated. Arms SAR444656 Dose Level 1 (highest) and Dose Level 2 (lower) oral tablets and matching placebo, Day 1 to Week 16.'
+  iga-success:
+    file: NCT06058156
+    rows: []
+    note: 'Outcome measure 2 (secondary), vIGA-AD 0 or 1 with a reduction of at least 2 points at week 16 (end of treatment), efficacy population (all randomised who took at least 1 dose; 28, 28 and 14 analysed); percentages 25.0, 42.9 and 10.7, events = percentage x total, rounded half up; handling of missing data not stated. Arms SAR444656 Dose Level 1 (highest) and Dose Level 2 (lower) oral tablets and matching placebo.'
+  serious-adverse-events:
+    file: NCT06058156
+    rows: []
+    note: 'Outcome measure 11, participants with any treatment-emergent serious adverse event from Day 1 up to week 20 (16 weeks of treatment plus follow-up), safety population (all randomised who took at least 1 dose; 28, 28 and 14); the adverse-events module gives the same counts. Arms SAR444656 Dose Level 1 (highest) and Dose Level 2 (lower) oral tablets and matching placebo.'
+  withdrawals-adverse-events:
+    file: NCT06058156
+    rows: []
+    note: 'Outcome measure 11, participants with any TEAE leading to study drug discontinuation from Day 1 up to week 20, safety population (all randomised who took at least 1 dose; 28, 28 and 14). Arms SAR444656 Dose Level 1 (highest) and Dose Level 2 (lower) oral tablets and matching placebo.'
+  easi:
+    file: NCT06058156
+    rows: []
+    note: 'Outcome measure 4 (secondary), absolute change from baseline in EASI at week 16 (end of treatment), efficacy population (28, 28 and 14 analysed); the registry gives the spread without naming it: taken as the SD (as an SE it would imply SDs of about 55 to 60, beyond the 0 to 72 scale); handling of missing data not stated. The primary endpoint, percentage change in EASI, is not a change in points. Arms SAR444656 Dose Level 1 (highest) and Dose Level 2 (lower) oral tablets and matching placebo.'
+  pp-nrs:
+    file: NCT06058156
+    rows: []
+    note: 'Outcome measure 10 (secondary), absolute change from baseline in the weekly average of daily peak pruritus NRS at week 16 (end of treatment), efficacy population with data at baseline and week 16 (28, 27 and 14 analysed); the registry gives the spread without naming it: taken as the SD (as an SE it would imply SDs of about 9 to 12 on a 0 to 10 scale). Arms SAR444656 Dose Level 1 (highest) and Dose Level 2 (lower) oral tablets and matching placebo.'
+rob2:
+  easi-50:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and the handling of missing data for responders is not stated.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The registry results give no sequence generation, allocation concealment or baseline table; the arms are 28, 28 and 14 (an unequal 2:2:1 split).'
+      deviations_from_intended_interventions: 'Double-blind with matching placebo tablets from Day 1 to Week 16; analysed in all randomised participants who took at least 1 dose.'
+      missing_outcome_data: 'All treated participants are counted, but how participants without week 16 data or who took rescue treatment were handled is not stated.'
+      measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind matched placebo.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure reported at its prespecified week 16 time point, alongside EASI-75 and EASI-90.'
+  easi-75:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and the handling of missing data for responders is not stated.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The registry results give no sequence generation, allocation concealment or baseline table; the arms are 28, 28 and 14 (an unequal 2:2:1 split).'
+      deviations_from_intended_interventions: 'Double-blind with matching placebo tablets from Day 1 to Week 16; analysed in all randomised participants who took at least 1 dose.'
+      missing_outcome_data: 'All treated participants are counted, but how participants without week 16 data or who took rescue treatment were handled is not stated.'
+      measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind matched placebo.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure reported at its prespecified week 16 time point.'
+  easi-90:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and the handling of missing data for responders is not stated.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The registry results give no sequence generation, allocation concealment or baseline table; the arms are 28, 28 and 14 (an unequal 2:2:1 split).'
+      deviations_from_intended_interventions: 'Double-blind with matching placebo tablets from Day 1 to Week 16; analysed in all randomised participants who took at least 1 dose.'
+      missing_outcome_data: 'All treated participants are counted, but how participants without week 16 data or who took rescue treatment were handled is not stated.'
+      measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind matched placebo.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure reported at its prespecified week 16 time point.'
+  iga-success:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and the handling of missing data for responders is not stated.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The registry results give no sequence generation, allocation concealment or baseline table; the arms are 28, 28 and 14 (an unequal 2:2:1 split).'
+      deviations_from_intended_interventions: 'Double-blind with matching placebo tablets from Day 1 to Week 16; analysed in all randomised participants who took at least 1 dose.'
+      missing_outcome_data: 'All treated participants are counted, but how participants without week 16 data or who took rescue treatment were handled is not stated.'
+      measurement_of_the_outcome: 'Investigator-assessed vIGA-AD under double-blind matched placebo.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure with the standard definition, reported at its prespecified week 16 time point.'
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results; the event counts are otherwise at low risk.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The registry results give no sequence generation, allocation concealment or baseline table; the arms are 28, 28 and 14 (an unequal 2:2:1 split).'
+      deviations_from_intended_interventions: 'Double-blind with matching placebo tablets; counted in all treated participants.'
+      missing_outcome_data: 'Serious adverse events are counted in all 70 treated participants.'
+      measurement_of_the_outcome: 'Serious adverse events are defined by regulatory criteria and recorded the same way in every arm under blinding.'
+      selection_of_the_reported_result: 'A registered outcome measure that matches the mandatory adverse-events module.'
+  withdrawals-adverse-events:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results; the event counts are otherwise at low risk.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The registry results give no sequence generation, allocation concealment or baseline table; the arms are 28, 28 and 14 (an unequal 2:2:1 split).'
+      deviations_from_intended_interventions: 'Double-blind with matching placebo tablets; counted in all treated participants.'
+      missing_outcome_data: 'Discontinuations for adverse events are counted in all 70 treated participants.'
+      measurement_of_the_outcome: 'Stopping the study drug for an adverse event is recorded the same way in every arm under blinding.'
+      selection_of_the_reported_result: 'A registered outcome measure category reported for every arm.'
+  easi:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described, the handling of missing data is not stated, and the type of spread is not named.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The registry results give no sequence generation, allocation concealment or baseline table; the arms are 28, 28 and 14 (an unequal 2:2:1 split).'
+      deviations_from_intended_interventions: 'Double-blind with matching placebo tablets from Day 1 to Week 16; analysed in all randomised participants who took at least 1 dose.'
+      missing_outcome_data: 'All treated participants are reported as analysed, but how missing week 16 values or rescue treatment were handled is not stated.'
+      measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind matched placebo.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure reported at its prespecified week 16 time point, beside the primary percentage change.'
+  pp-nrs:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described, and the analysis includes only participants with week 16 data without stating how missing data were handled.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The registry results give no sequence generation, allocation concealment or baseline table; the arms are 28, 28 and 14 (an unequal 2:2:1 split).'
+      deviations_from_intended_interventions: 'Double-blind with matching placebo tablets from Day 1 to Week 16; analysed as randomised among those treated.'
+      missing_outcome_data: 'Reported only for participants with data at baseline and week 16 (69 of 70 treated), with no stated handling of missing or post-rescue values.'
+      measurement_of_the_outcome: 'Patient-reported itch under double-blind matched placebo.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure reported at its prespecified week 16 time point, beside the percentage change and the responder analysis.'

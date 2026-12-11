@@ -1,0 +1,37 @@
+id: nct04845620
+label: NCT04845620 (INTEGUMENT-PED)
+pmid: '39980188'
+registry_ids: [NCT04845620]
+report: journal_publication
+design: parallel
+outcomes:
+  iga-success:
+  - {treatment: roflumilast-0-05pct, events: 111, total: 436}
+  - {treatment: placebo, events: 23, total: 215}
+  clinician-signs-binary:
+  - {treatment: roflumilast-0-05pct, events: 172, total: 436}
+  - {treatment: placebo, events: 44, total: 215}
+sources:
+  iga-success: {file: NCT04845620, rows: [], note: 'Primary outcome measure 1, vIGA-AD success (clear or almost clear plus >=2-grade improvement) at week 4 (the latest time point reported, after weeks 1 and 2), all randomised except one roflumilast participant treated before randomisation (436, 215); events from percentages (25.4%, 10.7%), which look like imputed estimates.'}
+  clinician-signs-binary: {file: NCT04845620, rows: [], note: 'Secondary outcome measure 3, EASI-75 at week 4. The title says participants with moderate baseline vIGA, but the population and denominators are all randomised except one (436, 215; the moderate subgroup is 333, 171 in measure 2), so taken as the whole ITT; events from percentages (39.4%, 20.6%).'}
+rob2:
+  iga-success:
+    overall: some-concerns
+    overall_support: Registry results give no randomisation method and no count of missing week-4 assessments or how they were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: Described as randomised, but sequence generation, concealment and baseline characteristics are not in the registry results.
+      deviations_from_intended_interventions: Vehicle-controlled; all randomised analysed except one participant treated before randomisation.
+      missing_outcome_data: The number of participants without a week-4 assessment and the imputation method are not given; the non-integer percentages suggest imputation.
+      measurement_of_the_outcome: vIGA-AD assessed by investigators in a vehicle-controlled trial.
+      selection_of_the_reported_result: vIGA-AD success at week 4 is the registered primary outcome.
+  clinician-signs-binary:
+    overall: some-concerns
+    overall_support: Registry results give no randomisation method or missing-data handling, and the measure's title and population disagree.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: Described as randomised, but sequence generation, concealment and baseline characteristics are not in the registry results.
+      deviations_from_intended_interventions: Vehicle-controlled; all randomised analysed except one participant treated before randomisation.
+      missing_outcome_data: The number of participants without a week-4 assessment and the imputation method are not given.
+      measurement_of_the_outcome: EASI assessed by investigators in a vehicle-controlled trial.
+      selection_of_the_reported_result: EASI-75 at week 4 is a registered secondary outcome; the subgroup wording in its title looks like a labelling error rather than a selected analysis.

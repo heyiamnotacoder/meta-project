@@ -1,0 +1,9 @@
+id: nct05507580
+label: Upadacitinib dose escalation and reduction, 2025 (Flex Up)
+pmid: '40581082'
+registry_ids: [NCT05507580]
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  easi-90: The abstract gives EASI 90 only at week 24, outside the 8-16 week window and after doses were changed by week-12 response (no longer the randomised UPA15 vs UPA30 comparison); week-12 EASI 90 by randomised arm is not reported.

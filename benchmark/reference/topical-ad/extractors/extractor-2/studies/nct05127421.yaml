@@ -1,0 +1,23 @@
+id: nct05127421
+label: Ruxolitinib cream facial/neck AD phase 2 2025
+pmid: '40132224'
+registry_ids: [NCT05127421]
+report: journal_publication
+design: parallel
+outcomes:
+  clinician-signs-binary:
+  - {treatment: ruxolitinib-1-5pct, events: 14, total: 48}
+  - {treatment: placebo, events: 6, total: 18}
+sources:
+  clinician-signs-binary: {file: NCT05127421, rows: [], note: 'Secondary outcome measure "Overall EASI75 at Weeks 2, 4, and 8", week 4 (end of the double-blind period; week 8 is open-label), Full Analysis Population with available data. The registry lists 17 and 45 analysed at week 4, but the percentages and exact 95% CIs (33.3% [13.3, 59.0]; 29.2% [17.0, 44.1]) match only 6/18 and 14/48, the week-2 denominators, so those are entered. Whole-body EASI-75 chosen over the primary head-and-neck EASI-75 (FAS with NRI).'}
+rob2:
+  clinician-signs-binary:
+    overall: some-concerns
+    overall_support: Randomisation is not described and the outcome is analysed only in participants with data, with more missing in the vehicle arm.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: The registry results do not describe sequence generation, allocation concealment or baseline characteristics.
+      deviations_from_intended_interventions: Double-blind comparison with matching vehicle cream, analysed in the full analysis population of all who applied study drug.
+      missing_outcome_data: Week-4 EASI-75 is missing for 5 of 23 vehicle and 6 of 54 ruxolitinib participants, analysed as observed with no reasons given.
+      measurement_of_the_outcome: EASI is investigator-assessed during the double-blind period with a matching vehicle.
+      selection_of_the_reported_result: Overall EASI-75 at weeks 2, 4 and 8 is a registered secondary outcome and all time points are reported.

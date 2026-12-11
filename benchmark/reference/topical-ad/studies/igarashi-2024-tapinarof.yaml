@@ -1,0 +1,74 @@
+id: igarashi-2024-tapinarof
+label: Igarashi 2024 (ZBB4-1)
+pmid: '39269202'
+registry_ids: []
+report: journal_publication
+design: parallel
+not_extractable: {}
+outcomes:
+  iga-success:
+  - treatment: tapinarof-1pct
+    events: 29
+    total: 144
+  - treatment: placebo
+    events: 2
+    total: 72
+  clinician-signs-binary:
+  - treatment: tapinarof-1pct
+    events: 58
+    total: 144
+  - treatment: placebo
+    events: 3
+    total: 72
+sources:
+  iga-success:
+    file: pubmed:39269202
+    rows: []
+    note: 'Abstract, ZBB4-1 period 1 (8-week double-blind, vehicle-controlled), IGA 0/1 with >=2-grade
+      improvement at week 8 (primary end point): 20.24% tapinarof 1% vs 2.24% vehicle. Arm sizes are not
+      given: totals assumed from N = 216 randomised 2:1 (144 vs 72); events from the percentages (29.1
+      -> 29, 1.6 -> 2). The non-integer percentages suggest imputed rates. ZBB4-2 (open-label, single-arm)
+      and period 2 (all on tapinarof) are not used.'
+  clinician-signs-binary:
+    file: pubmed:39269202
+    rows: []
+    note: 'Abstract, ZBB4-1 period 1, EASI-75 at week 8 (key secondary end point): 40.3% tapinarof 1%
+      vs 4.3% vehicle. Totals assumed from N = 216 randomised 2:1 (144 vs 72); events from the percentages
+      (58.0 -> 58, 3.1 -> 3).'
+unusable_design: {}
+rob2:
+  iga-success:
+    overall: some-concerns
+    overall_support: Only the abstract is available, so the randomisation method and the handling of missing
+      data are not described.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: Randomised 2:1, but the sequence generation, allocation concealment and baseline
+        balance are not described in the abstract.
+      deviations_from_intended_interventions: Double-blind, vehicle-controlled period 1.
+      missing_outcome_data: The number analysed and the handling of dropouts are not reported; the non-integer
+        percentages suggest imputation.
+      measurement_of_the_outcome: IGA was assessed by investigators under double blinding.
+      selection_of_the_reported_result: IGA treatment success at week 8 was the stated primary end point.
+  clinician-signs-binary:
+    overall: some-concerns
+    overall_support: Only the abstract is available, so the randomisation method and the handling of missing
+      data are not described.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: Randomised 2:1, but the sequence generation, allocation concealment and baseline
+        balance are not described in the abstract.
+      deviations_from_intended_interventions: Double-blind, vehicle-controlled period 1.
+      missing_outcome_data: The number analysed and the handling of dropouts are not reported.
+      measurement_of_the_outcome: EASI was assessed by investigators under double blinding.
+      selection_of_the_reported_result: EASI-75 at week 8 was the stated key secondary end point.

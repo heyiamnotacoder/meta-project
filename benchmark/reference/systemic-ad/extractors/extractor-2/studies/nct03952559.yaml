@@ -1,0 +1,99 @@
+id: nct03952559
+label: Baricitinib in children and adolescents, 2024 (NCT03952559)
+pmid: '39522957'
+registry_ids: [NCT03952559]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-50:
+  - {treatment: baricitinib-2-4mg-od, events: 86, total: 120}
+  - {treatment: baricitinib-1-2mg-od, events: 73, total: 120}
+  - {treatment: baricitinib-05-1mg-od, events: 72, total: 121}
+  - {treatment: placebo, events: 68, total: 122}
+  easi-75:
+  - {treatment: baricitinib-2-4mg-od, events: 63, total: 120}
+  - {treatment: baricitinib-1-2mg-od, events: 48, total: 120}
+  - {treatment: baricitinib-05-1mg-od, events: 39, total: 121}
+  - {treatment: placebo, events: 39, total: 122}
+  easi-90:
+  - {treatment: baricitinib-2-4mg-od, events: 36, total: 120}
+  - {treatment: baricitinib-1-2mg-od, events: 26, total: 120}
+  - {treatment: baricitinib-05-1mg-od, events: 14, total: 121}
+  - {treatment: placebo, events: 15, total: 122}
+  iga-success:
+  - {treatment: baricitinib-2-4mg-od, events: 50, total: 120}
+  - {treatment: baricitinib-1-2mg-od, events: 31, total: 120}
+  - {treatment: baricitinib-05-1mg-od, events: 22, total: 121}
+  - {treatment: placebo, events: 20, total: 122}
+  serious-adverse-events:
+  - {treatment: baricitinib-2-4mg-od, events: 1, total: 120}
+  - {treatment: baricitinib-1-2mg-od, events: 1, total: 120}
+  - {treatment: baricitinib-05-1mg-od, events: 2, total: 120}
+  - {treatment: placebo, events: 5, total: 122}
+  easi:
+  - {treatment: baricitinib-2-4mg-od, mean: -16.88, sd: 10.552, total: 115}
+  - {treatment: baricitinib-1-2mg-od, mean: -15.83, sd: 10.396, total: 113}
+  - {treatment: baricitinib-05-1mg-od, mean: -15.67, sd: 10.336, total: 109}
+  - {treatment: placebo, mean: -14.16, sd: 10.257, total: 105}
+  poem:
+  - {treatment: baricitinib-2-4mg-od, mean: -4.58, sd: 7.429, total: 112}
+  - {treatment: baricitinib-1-2mg-od, mean: -4.58, sd: 7.366, total: 112}
+  - {treatment: baricitinib-05-1mg-od, mean: -3.93, sd: 7.282, total: 107}
+  - {treatment: placebo, mean: -3.02, sd: 7.22, total: 104}
+  pp-nrs:
+  - {treatment: baricitinib-2-4mg-od, mean: -2.25, sd: 2.293, total: 79}
+  - {treatment: baricitinib-1-2mg-od, mean: -1.65, sd: 2.305, total: 78}
+  - {treatment: baricitinib-05-1mg-od, mean: -1.8, sd: 2.21, total: 69}
+  - {treatment: placebo, mean: -1.15, sd: 2.225, total: 65}
+not_extractable:
+  dlqi: The DLQI is not used; quality of life is reported only as the Children's DLQI (ages 4 to <18) and the Infants' Dermatology Quality of Life Index (ages 2 to <4).
+sources:
+  easi-50: {file: NCT03952559, rows: [], note: 'Outcome measure "Percentage of Participants Achieving EASI50", week 16, all randomised participants of the double-blind period; missing-data handling not stated for EASI50 (NRI is stated for EASI75 and EASI90); age-based doses: low 1 mg (10 to <18) or 0.5 mg (2 to <10), medium 2 mg or 1 mg, high 4 mg or 2 mg QD; events = percentage x number analysed, rounded half up'}
+  easi-75: {file: NCT03952559, rows: [], note: 'Outcome measure "Percentage of Participants Achieving EASI75", week 16, all randomised participants of the double-blind period, NRI; events = percentage x number analysed, rounded half up'}
+  easi-90: {file: NCT03952559, rows: [], note: 'Outcome measure "Percentage of Participants Achieving EASI90", week 16, all randomised participants of the double-blind period, NRI; events = percentage x number analysed, rounded half up'}
+  iga-success: {file: NCT03952559, rows: [], note: 'Primary outcome measure "IGA of 0 or 1 With a >=2 Point Improvement", week 16, all randomised participants of the double-blind period; missing-data handling not stated; events = percentage x number analysed, rounded half up'}
+  serious-adverse-events: {file: NCT03952559, rows: [], note: 'Registry adverse event table (seriousNumAffected / seriousNumAtRisk), double-blind groups (placebo, low, mid, high dose; the open-label PK lead-in group excluded); participants at risk as the totals; adverse event time frame not given'}
+  easi: {file: NCT03952559, rows: [], note: 'Outcome measure "Change From Baseline in EASI Score", week 16, LS means (MMRM), randomised participants with evaluable EASI data; the registry spread is taken as the SE (dispersion type not printed; an SD of about 1 point is implausible for the EASI change), SD from the SE'}
+  poem: {file: NCT03952559, rows: [], note: 'Outcome measure "Change From Baseline on the POEM Total Score", week 16, LS means (MMRM), randomised participants with evaluable POEM data; the registry spread is taken as the SE (dispersion type not printed; an SD under 1 point is implausible for POEM), SD from the SE'}
+  pp-nrs: {file: NCT03952559, rows: [], note: 'Outcome measure "Change From Baseline in Itch NRS for Participants 10 to <18 Years" (worst itch in the past 24 hours, daily diary), week 16, LS means (MMRM), randomised participants aged 10 to <18 with evaluable itch NRS only; the registry spread is taken as the SE (dispersion type not printed; magnitude implies an SE), SD from the SE'}
+rob2:
+  easi-50:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results and the handling of missing EASI50 responses is not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled (placebo tablets or suspension to keep the blind); all randomised participants analysed by randomised group.', missing_outcome_data: 'All randomised participants are counted, but how missing week-16 responses were handled is not stated for EASI50.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind placebo control.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}
+  easi-75:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; otherwise low risk with NRI in all randomised participants.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; all randomised participants analysed by randomised group.', missing_outcome_data: 'All randomised participants analysed with non-responder imputation for those who discontinued treatment or the study.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind placebo control.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}
+  easi-90:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; otherwise low risk with NRI in all randomised participants.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; all randomised participants analysed by randomised group.', missing_outcome_data: 'All randomised participants analysed with non-responder imputation for those who discontinued treatment or the study.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind placebo control.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}
+  iga-success:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results and the handling of missing IGA responses is not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; all randomised participants analysed by randomised group.', missing_outcome_data: 'All randomised participants are counted, but how missing week-16 responses were handled is not stated for the IGA outcome.', measurement_of_the_outcome: 'Investigator-assessed IGA under double-blind placebo control.', selection_of_the_reported_result: 'The registered primary outcome reported at its prespecified week-16 time point.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; all participants at risk in each double-blind group are counted.', missing_outcome_data: 'Serious adverse events are counted for all participants at risk (120 to 122 per group).', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event tables.'}
+  easi:
+    overall: some-concerns
+    overall_support: Randomisation is not described, and 6% to 14% of randomised participants per arm are not in the MMRM analysis, more on placebo.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; analysed by randomised group.', missing_outcome_data: 'Only participants with evaluable EASI data are analysed (105 of 122 on placebo to 115 of 120 on high dose); MMRM assumes missing at random and missingness is higher on placebo.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind placebo control.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}
+  poem:
+    overall: some-concerns
+    overall_support: Randomisation is not described, and 7% to 15% of randomised participants per arm are not in the MMRM analysis, more on placebo.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; analysed by randomised group.', missing_outcome_data: 'Only participants with evaluable POEM data are analysed (104 of 122 on placebo to 112 of 120 on the medium and high doses); MMRM assumes missing at random.', measurement_of_the_outcome: 'Patient- or caregiver-reported POEM, blinded to treatment.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}
+  pp-nrs:
+    overall: some-concerns
+    overall_support: Randomisation is not described, and the analysis covers only the 10 to <18 age group with evaluable itch data, with denominators of that subgroup not given.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; analysed by randomised group.', missing_outcome_data: 'Only participants aged 10 to <18 with evaluable itch NRS are analysed; the number randomised in that age group is not given, so the share missing cannot be judged.', measurement_of_the_outcome: 'Self-reported itch NRS in a daily diary, blinded to treatment.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point, in the age group it was planned for.'}

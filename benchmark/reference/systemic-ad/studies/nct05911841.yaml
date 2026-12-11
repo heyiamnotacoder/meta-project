@@ -1,0 +1,218 @@
+id: nct05911841
+label: Ucenprubart (LY3454738) phase 2 2025 (NCT05911841)
+registry_ids:
+- NCT05911841
+report: registry_result
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: ucenprubart-75mg-q2w
+    events: 12
+    total: 30
+  - treatment: ucenprubart-300mg-q2w
+    events: 7
+    total: 29
+  - treatment: ucenprubart-800mg-q2w
+    events: 27
+    total: 60
+  - treatment: placebo
+    events: 10
+    total: 35
+  easi-75:
+  - treatment: ucenprubart-75mg-q2w
+    events: 6
+    total: 30
+  - treatment: ucenprubart-300mg-q2w
+    events: 5
+    total: 29
+  - treatment: ucenprubart-800mg-q2w
+    events: 11
+    total: 60
+  - treatment: placebo
+    events: 5
+    total: 35
+  easi-90:
+  - treatment: ucenprubart-75mg-q2w
+    events: 1
+    total: 30
+  - treatment: ucenprubart-300mg-q2w
+    events: 3
+    total: 29
+  - treatment: ucenprubart-800mg-q2w
+    events: 7
+    total: 60
+  - treatment: placebo
+    events: 3
+    total: 35
+  iga-success:
+  - treatment: ucenprubart-75mg-q2w
+    events: 2
+    total: 30
+  - treatment: ucenprubart-300mg-q2w
+    events: 2
+    total: 29
+  - treatment: ucenprubart-800mg-q2w
+    events: 9
+    total: 60
+  - treatment: placebo
+    events: 3
+    total: 35
+  serious-adverse-events:
+  - treatment: ucenprubart-75mg-q2w
+    events: 1
+    total: 31
+  - treatment: ucenprubart-300mg-q2w
+    events: 1
+    total: 45
+  - treatment: ucenprubart-800mg-q2w
+    events: 1
+    total: 93
+  - treatment: placebo
+    events: 3
+    total: 65
+not_extractable:
+  easi: Only the LS mean percentage change from baseline in EASI at week 16 is reported, not the change
+    in points.
+  pp-nrs: Only the proportions with a 4-point or greater improvement in itch NRS at week 16 are reported,
+    not the mean change.
+sources:
+  easi-50:
+    file: NCT05911841
+    rows: []
+    note: Outcome measure "Percentage of Biologic and Small Molecule Naive Participants Achieving EASI-50
+      at Week 16", week 16 (end of the induction period; primary endpoint time), biologic- and small-molecule-naive
+      participants randomised and dosed (the primary analysis population); missing-data handling not stated;
+      events = percentage x total, rounded half up; arms LY3454738 (ucenprubart) 75, 300 and 800 mg SC
+      q2w and placebo q2w, dosed to week 14
+  easi-75:
+    file: NCT05911841
+    rows: []
+    note: Primary outcome measure "Percentage of Biologic and Small Molecule Naive Participants Achieving
+      EASI 75 at Week 16", week 16, biologic- and small-molecule-naive participants randomised and dosed;
+      missing-data handling not stated; events = percentage x total, rounded half up. EASI-75 is also
+      given for experienced participants (30, 1, 16 and 33 per arm), a separate outcome measure, not combined
+      here
+  easi-90:
+    file: NCT05911841
+    rows: []
+    note: Outcome measure "Percentage of Biologic and Small Molecule Naive Participants Achieving EASI-90
+      at Week 16", week 16, biologic- and small-molecule-naive participants randomised and dosed; missing-data
+      handling not stated; events = percentage x total, rounded half up
+  iga-success:
+    file: NCT05911841
+    rows: []
+    note: 'Outcome measure "Percentage of Biologic and Small Molecule Naive Participants Achieving vIGA-AD
+      of 0 or 1 at Week 16": vIGA-AD 0/1 only, no 2-point reduction stated; week 16, biologic- and small-molecule-naive
+      participants randomised and dosed; missing-data handling not stated; events = percentage x total,
+      rounded half up'
+  serious-adverse-events:
+    file: NCT05911841
+    rows: []
+    note: 'Adverse-events module, groups "Induction - Placebo Q2W" and "Induction - LY3454738 75/300/800
+      mg Q2W" (65, 31, 45 and 93 at risk: naive and experienced participants together), induction period
+      baseline to week 16, reported apart from the maintenance and escape periods'
+rob2:
+  easi-50:
+    overall: some-concerns
+    overall_support: Allocation methods are not described, and how missing week 16 data were handled is
+      not stated.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table, and the arm sizes are uneven (35, 30, 29, 60 naive; only 1 experienced
+        participant on 75 mg).
+      deviations_from_intended_interventions: Double-blind, with placebo SC injections on the same q2w
+        schedule; participants analysed as randomised once dosed.
+      missing_outcome_data: All naive participants randomised and dosed are analysed, but the page does
+        not say how missing week 16 data or rescue were handled.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind, placebo-controlled trial.
+      selection_of_the_reported_result: A registered outcome measure reported for every arm at its prespecified
+        week 16 time point.
+  easi-75:
+    overall: some-concerns
+    overall_support: Allocation methods are not described, and how missing week 16 data were handled is
+      not stated.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table, and the arm sizes are uneven (35, 30, 29, 60 naive; only 1 experienced
+        participant on 75 mg).
+      deviations_from_intended_interventions: Double-blind, with placebo SC injections on the same q2w
+        schedule; participants analysed as randomised once dosed.
+      missing_outcome_data: All naive participants randomised and dosed are analysed, but the page does
+        not say how missing week 16 data or rescue were handled.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind, placebo-controlled trial.
+      selection_of_the_reported_result: A registered outcome measure reported for every arm at its prespecified
+        week 16 time point.
+  easi-90:
+    overall: some-concerns
+    overall_support: Allocation methods are not described, and how missing week 16 data were handled is
+      not stated.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table, and the arm sizes are uneven (35, 30, 29, 60 naive; only 1 experienced
+        participant on 75 mg).
+      deviations_from_intended_interventions: Double-blind, with placebo SC injections on the same q2w
+        schedule; participants analysed as randomised once dosed.
+      missing_outcome_data: All naive participants randomised and dosed are analysed, but the page does
+        not say how missing week 16 data or rescue were handled.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind, placebo-controlled trial.
+      selection_of_the_reported_result: A registered outcome measure reported for every arm at its prespecified
+        week 16 time point.
+  iga-success:
+    overall: some-concerns
+    overall_support: Allocation methods are not described, and how missing week 16 data were handled is
+      not stated.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table, and the arm sizes are uneven (35, 30, 29, 60 naive; only 1 experienced
+        participant on 75 mg).
+      deviations_from_intended_interventions: Double-blind, with placebo SC injections on the same q2w
+        schedule; participants analysed as randomised once dosed.
+      missing_outcome_data: All naive participants randomised and dosed are analysed, but the page does
+        not say how missing week 16 data or rescue were handled.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind, placebo-controlled trial.
+      selection_of_the_reported_result: A registered outcome measure reported for every arm at its prespecified
+        week 16 time point.
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Allocation methods are not described in the registry results.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with placebo SC injections on the same q2w
+        schedule.
+      missing_outcome_data: Serious adverse events are counted in all treated participants over the 16-week
+        induction period.
+      measurement_of_the_outcome: Serious adverse events are defined by regulatory criteria and recorded
+        in a double-blind trial.
+      selection_of_the_reported_result: The mandatory adverse-events module reports serious adverse events
+        for every induction arm.

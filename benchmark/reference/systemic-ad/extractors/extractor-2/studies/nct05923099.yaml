@@ -1,0 +1,22 @@
+id: nct05923099
+label: LEO 138559 (temtokibart) phase 2b dose-finding, 2026 (NCT05923099)
+registry_ids: [NCT05923099]
+report: registry_result
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - {treatment: leo138559-dosea-q1w-dosea-q2w, events: 1, total: 52}
+  - {treatment: leo138559-doseb-q1w-doseb-q2w, events: 2, total: 53}
+  - {treatment: leo138559-dosea-dosec-q2w, events: 1, total: 52}
+  - {treatment: leo138559-dosec-dosed-q2w, events: 2, total: 53}
+  - {treatment: placebo, events: 0, total: 52}
+not_extractable:
+  easi: Only the least-squares mean percentage change from baseline in EASI at week 16 is reported, not a change in points.
+sources:
+  serious-adverse-events: {file: NCT05923099, rows: [], note: 'Registry adverse event table (seriousNumAffected / seriousNumAtRisk), five randomised regimens, participants at risk as totals (equal to the safety analysis set); the adverse event time frame is not printed (treatment ran to week 16)'}
+rob2:
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo injections on the same schedule as the most frequent active regimen; every participant at risk in each group is counted.', missing_outcome_data: 'Serious adverse events are counted for every participant at risk.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event table.'}

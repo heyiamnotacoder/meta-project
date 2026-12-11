@@ -1,0 +1,13 @@
+id: tingting-2025-corticosteroid
+label: Tingting 2025
+pmid: '39993425'
+registry_ids: []
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: The abstract says only that both arms (antimicrobial-corticosteroid combination
+    and corticosteroid alone) improved the severity of AD, without naming the instrument, the time point
+    or any numbers per arm.
+sources: {}
+rob2: {}

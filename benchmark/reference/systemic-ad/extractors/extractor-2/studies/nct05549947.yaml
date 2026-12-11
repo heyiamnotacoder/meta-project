@@ -1,0 +1,59 @@
+id: nct05549947
+label: SHR-1819 phase 2, 2026 (NCT05549947)
+pmid: '42210243'
+registry_ids: [NCT05549947]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-50:
+  - {treatment: shr1819-600mg-300mg-q2w, events: 33, total: 39}
+  - {treatment: shr1819-600mg-q2w, events: 37, total: 40}
+  - {treatment: shr1819-600mg-q4w, events: 40, total: 41}
+  - {treatment: placebo, events: 20, total: 37}
+  easi-75:
+  - {treatment: shr1819-600mg-300mg-q2w, events: 27, total: 39}
+  - {treatment: shr1819-600mg-q2w, events: 30, total: 40}
+  - {treatment: shr1819-600mg-q4w, events: 35, total: 41}
+  - {treatment: placebo, events: 14, total: 37}
+  easi-90:
+  - {treatment: shr1819-600mg-300mg-q2w, events: 21, total: 39}
+  - {treatment: shr1819-600mg-q2w, events: 23, total: 40}
+  - {treatment: shr1819-600mg-q4w, events: 26, total: 41}
+  - {treatment: placebo, events: 6, total: 37}
+  iga-success:
+  - {treatment: shr1819-600mg-300mg-q2w, events: 21, total: 39}
+  - {treatment: shr1819-600mg-q2w, events: 20, total: 40}
+  - {treatment: shr1819-600mg-q4w, events: 27, total: 41}
+  - {treatment: placebo, events: 6, total: 37}
+not_extractable:
+  serious-adverse-events: Serious adverse events are given only for the three SHR-1819 groups pooled against placebo; the counts by dose are in Supplementary Table S2, which is not in the text.
+  withdrawals-adverse-events: Treatment discontinuations due to adverse events are given only for the three SHR-1819 groups pooled against placebo, not by dose.
+  easi: The text gives only the LS-mean percentage change in EASI at week 16; the absolute change is in Supplementary Table S1, which is not in the text.
+  dlqi: The change in DLQI is reported only in Supplementary Table S1, which is not in the text.
+  pp-nrs: Peak pruritus NRS is reported as a >= 4-point responder rate and as a percentage change shown only in a figure; no change in points is given.
+sources:
+  easi-50: {file: pmc:PMC13439910, rows: [], note: 'Results text (EASI-50 at week 16), all treated participants (39, 40, 41, 37); rescue and missing data as non-response (NRI); events = percentage x n, rounded half up, except SHR-1819 300 mg Q2W: the results print 86.4%, which is no whole number of 39, while the discussion gives the lowest SHR-1819 EASI-50 rate as 84.6% (= 33/39), so 33 is entered (86.4% would give 34)'}
+  easi-75: {file: pmc:PMC13439910, rows: [], note: 'Abstract and results text (primary endpoint, EASI-75 at week 16), all treated participants (39, 40, 41, 37); rescue as non-response (composite strategy), missing data by NRI; events = percentage x n, rounded half up'}
+  easi-90: {file: pmc:PMC13439910, rows: [], note: 'Results text (EASI-90 at week 16), all treated participants; NRI; events = percentage x n, rounded half up'}
+  iga-success: {file: pmc:PMC13439910, rows: [], note: 'Results text (IGA 0 or 1 with a reduction of >= 2 points at week 16), all treated participants; NRI; events = percentage x n, rounded half up'}
+rob2:
+  easi-50:
+    overall: low
+    overall_support: 'Centrally randomised, double-blind trial with non-responder imputation for missing data and rescue.'
+    domains: {randomisation: low, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Central randomisation system with a SAS-generated stratified block sequence; baseline characteristics well balanced.', deviations_from_intended_interventions: 'Double-blind with visually identical injections; all treated participants (157 of 158 randomised) analysed in their randomised groups.', missing_outcome_data: 'Missing week-16 data and rescue treated as non-response (NRI); 145 of 157 completed treatment.', measurement_of_the_outcome: 'Investigator-assessed EASI with participants and investigators blinded.', selection_of_the_reported_result: 'A secondary endpoint prespecified in the registered protocol and statistical analysis plan, reported at week 16.'}
+  easi-75:
+    overall: low
+    overall_support: 'Centrally randomised, double-blind trial with non-responder imputation for missing data and rescue.'
+    domains: {randomisation: low, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Central randomisation system with a SAS-generated stratified block sequence; baseline characteristics well balanced.', deviations_from_intended_interventions: 'Double-blind with visually identical injections; all treated participants (157 of 158 randomised) analysed in their randomised groups.', missing_outcome_data: 'Missing week-16 data and rescue treated as non-response (NRI); 145 of 157 completed treatment.', measurement_of_the_outcome: 'Investigator-assessed EASI with participants and investigators blinded.', selection_of_the_reported_result: 'The primary endpoint prespecified in the registered protocol and statistical analysis plan, reported at week 16.'}
+  easi-90:
+    overall: low
+    overall_support: 'Centrally randomised, double-blind trial with non-responder imputation for missing data and rescue.'
+    domains: {randomisation: low, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Central randomisation system with a SAS-generated stratified block sequence; baseline characteristics well balanced.', deviations_from_intended_interventions: 'Double-blind with visually identical injections; all treated participants (157 of 158 randomised) analysed in their randomised groups.', missing_outcome_data: 'Missing week-16 data and rescue treated as non-response (NRI); 145 of 157 completed treatment.', measurement_of_the_outcome: 'Investigator-assessed EASI with participants and investigators blinded.', selection_of_the_reported_result: 'A secondary endpoint prespecified in the registered protocol and statistical analysis plan, reported at week 16.'}
+  iga-success:
+    overall: low
+    overall_support: 'Centrally randomised, double-blind trial with non-responder imputation for missing data and rescue.'
+    domains: {randomisation: low, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Central randomisation system with a SAS-generated stratified block sequence; baseline characteristics well balanced.', deviations_from_intended_interventions: 'Double-blind with visually identical injections; all treated participants (157 of 158 randomised) analysed in their randomised groups.', missing_outcome_data: 'Missing week-16 data and rescue treated as non-response (NRI); 145 of 157 completed treatment.', measurement_of_the_outcome: 'Investigator-assessed IGA with participants and investigators blinded.', selection_of_the_reported_result: 'A secondary endpoint prespecified in the registered protocol and statistical analysis plan, reported at week 16.'}

@@ -1,0 +1,46 @@
+id: nct05450198
+label: MK-6194-008 2025 (NCT05450198)
+registry_ids: [NCT05450198]
+report: registry_result
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - {treatment: mk6194-low-dose-q2w, events: 0, total: 6}
+  - {treatment: mk6194-high-dose-q2w, events: 2, total: 36}
+  - {treatment: mk6194-high-dose-q4w, events: 0, total: 12}
+  - {treatment: placebo, events: 0, total: 18}
+  withdrawals-adverse-events:
+  - {treatment: mk6194-low-dose-q2w, events: 1, total: 6}
+  - {treatment: mk6194-high-dose-q2w, events: 2, total: 36}
+  - {treatment: mk6194-high-dose-q4w, events: 0, total: 12}
+  - {treatment: placebo, events: 0, total: 18}
+sources:
+  serious-adverse-events:
+    file: NCT05450198
+    rows: []
+    note: 'Adverse-events module, serious adverse events by group (all participants who received at least one dose); the period is not stated for the module (the all-AE outcome measure runs up to about day 169, past the 12-week dosing period, the only period given); arms MK-6194 low dose q2w x7 (Panel A), high dose q2w x7 (Panels B-E pooled, as prespecified), high dose q4w x4 (Panel F), and placebo (q2w or q4w, all panels pooled into one group on the page); doses in mg are not given'
+  withdrawals-adverse-events:
+    file: NCT05450198
+    rows: []
+    note: 'Primary outcome measure "Number of Participants Who Discontinue Study Intervention Due to an AE", up to about day 85 (the dosing period), all participants who received at least one dose; arms MK-6194 low dose q2w x7 (Panel A), high dose q2w x7 (Panels B-E pooled, as prespecified), high dose q4w x4 (Panel F), and placebo (q2w or q4w, all panels pooled into one group on the page); doses in mg are not given'
+rob2:
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results; the event counts themselves are at low risk.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table, and arms are very small (6 to 36).'
+      deviations_from_intended_interventions: 'Double-blind, with placebo SC on the same schedules; counted in all dosed participants by group.'
+      missing_outcome_data: 'Counted in all participants at risk (all dosed participants) in each group.'
+      measurement_of_the_outcome: 'Serious adverse events are recorded the same way in all arms under blinding.'
+      selection_of_the_reported_result: 'Taken from the registered adverse-events module, given for every group.'
+  withdrawals-adverse-events:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results; the event counts themselves are at low risk.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table, and arms are very small (6 to 36).'
+      deviations_from_intended_interventions: 'Double-blind, with placebo SC on the same schedules; counted in all dosed participants by group.'
+      missing_outcome_data: 'Counted in all participants who received at least one dose in each group.'
+      measurement_of_the_outcome: 'Stopping study intervention for an adverse event is a recorded event in a double-blind trial.'
+      selection_of_the_reported_result: 'A registered primary outcome measure reported for every group over its prespecified period.'

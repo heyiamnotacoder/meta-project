@@ -1,0 +1,22 @@
+id: nct05466877
+label: MG-K10 phase II, 2025 (NCT05466877)
+pmid: '41189512'
+registry_ids: [NCT05466877]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-75:
+  - {treatment: mgk10-300mg-q4w, events: 33, total: 41}
+  - {treatment: mgk10-300mg-q2w, events: 27, total: 41}
+  - {treatment: mgk10-150mg-q4w, events: 22, total: 41}
+  - {treatment: placebo, events: 12, total: 40}
+not_extractable:
+  easi: The primary endpoint is given only as the difference in percentage change in EASI from baseline to week 16 against placebo, not as a change in points.
+sources:
+  easi-75: {file: pubmed:41189512, rows: [], note: 'Abstract results, EASI-75 at week 16 as percentages only; totals are the randomised numbers (41, 41 and 40 stated; the 150 mg Q4W arm is 163 - 41 - 41 - 40 = 41), as the number analysed is not given (the percentages fit 31/39, 26/39, 21/39 and 11/38, so a few per arm may not have been analysed); missing-data handling not stated; events = percentage x total, rounded half up'}
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: Only the abstract is available, which gives no detail of randomisation, the number analysed or the handling of missing data.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: some-concerns}
+    support: {randomisation: 'Described as randomised, with no detail of sequence generation, allocation concealment or baseline balance in the abstract.', deviations_from_intended_interventions: 'Double-blind, placebo-controlled trial.', missing_outcome_data: 'The percentages do not match the randomised numbers, suggesting a few participants per arm were not analysed; the handling of missing data is not stated.', measurement_of_the_outcome: 'Investigator-assessed EASI in a double-blind trial, so assessors were presumably masked.', selection_of_the_reported_result: 'EASI-75 at week 16 is reported for every arm, but with only the abstract the prespecified analysis plan cannot be checked.'}

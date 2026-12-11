@@ -1,0 +1,14 @@
+id: jprn-jrcts031240119
+label: JPRN-jRCTs031240119 (delgocitinib with TCS vs TCS in children) 2026
+pmid: '42270460'
+registry_ids: [JPRN-jRCTs031240119]
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: EASI after up to 4 weeks is reported only as mean percentage reduction from baseline and its between-group difference, with no end-of-treatment scores or SDs.
+  iga-success: vIGA is named as an assessment, but the abstract gives no vIGA results.
+  patient-symptoms-continuous: POEM and itch NRS are named as assessments, but the abstract gives no results for them.
+  application-site-reactions: Adverse drug reactions with delgocitinib are described only as expected local events, with no counts per arm.
+sources: {}
+rob2: {}

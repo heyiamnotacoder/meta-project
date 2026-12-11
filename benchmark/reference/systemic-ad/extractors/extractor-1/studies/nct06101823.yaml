@@ -1,0 +1,161 @@
+id: nct06101823
+label: OpSCF phase 2a 2026 (NCT06101823)
+registry_ids: [NCT06101823]
+report: registry_result
+design: parallel
+outcomes:
+  easi-50:
+  - {treatment: opscf-600mg-q2w, events: 18, total: 26}
+  - {treatment: placebo, events: 15, total: 24}
+  easi-75:
+  - {treatment: opscf-600mg-q2w, events: 16, total: 26}
+  - {treatment: placebo, events: 12, total: 24}
+  easi-90:
+  - {treatment: opscf-600mg-q2w, events: 11, total: 26}
+  - {treatment: placebo, events: 4, total: 24}
+  iga-success:
+  - {treatment: opscf-600mg-q2w, events: 10, total: 26}
+  - {treatment: placebo, events: 1, total: 24}
+  serious-adverse-events:
+  - {treatment: opscf-600mg-q2w, events: 0, total: 26}
+  - {treatment: placebo, events: 0, total: 24}
+  easi:
+  - {treatment: opscf-600mg-q2w, mean: -15.862, sd: 10.814, total: 24}
+  - {treatment: placebo, mean: -10.578, sd: 10.825, total: 23}
+  poem:
+  - {treatment: opscf-600mg-q2w, mean: -7.3, sd: 8.585, total: 23}
+  - {treatment: placebo, mean: -4.6, sd: 8.844, total: 21}
+  dlqi:
+  - {treatment: opscf-600mg-q2w, mean: -6.0, sd: 8.114, total: 22}
+  - {treatment: placebo, mean: -3.3, sd: 8.34, total: 21}
+  pp-nrs:
+  - {treatment: opscf-600mg-q2w, mean: -2.03, sd: 1.769, total: 18}
+  - {treatment: placebo, mean: -1.53, sd: 1.846, total: 18}
+sources:
+  easi-50:
+    file: NCT06101823
+    rows: []
+    note: 'Outcome measure "Percentage of Participants Achieving At-Least 50% Improvement From Baseline in EASI (EASI50)", week 16 (end of the placebo-controlled period, the primary endpoint time), mITT (all randomised who received a dose; 26 and 24); only percentages are given, so events = percentage x 26 or 24 / 100, rounded half up (69.2% and 62.5%); handling of missing data not stated; arms OpSCF 600 mg SC q2w (up to week 14) and matching placebo'
+  easi-75:
+    file: NCT06101823
+    rows: []
+    note: 'Outcome measure "Percentage of Participants Achieving At-Least 75% Improvement From Baseline in EASI (EASI75)", week 16 (end of the placebo-controlled period, the primary endpoint time), mITT (26 and 24); only percentages are given, so events = percentage x total / 100, rounded half up (61.5% and 50.0%); handling of missing data not stated; arms OpSCF 600 mg SC q2w (up to week 14) and matching placebo'
+  easi-90:
+    file: NCT06101823
+    rows: []
+    note: 'Outcome measure "Percentage of Participants Achieving At-Least 90% Improvement From Baseline in EASI (EASI90)", week 16 (end of the placebo-controlled period, the primary endpoint time), mITT (26 and 24); only percentages are given, so events = percentage x total / 100, rounded half up (42.3% and 16.7%); handling of missing data not stated; arms OpSCF 600 mg SC q2w (up to week 14) and matching placebo'
+  iga-success:
+    file: NCT06101823
+    rows: []
+    note: 'Outcome measure "Percentage of Participants Achieving At-Least a 2-grade Reduction From Baseline to Clear (0) or Almost Clear (1) in vIGA-AD", week 16 (end of the placebo-controlled period, the primary endpoint time), mITT (26 and 24); only percentages are given, so events = percentage x total / 100, rounded half up (38.5% and 4.2%); handling of missing data not stated; arms OpSCF 600 mg SC q2w (up to week 14) and matching placebo'
+  serious-adverse-events:
+    file: NCT06101823
+    rows: []
+    note: 'Outcome measure "Number of Participants Who Experienced At-Least One TEAE and SAEs", class SAEs, placebo-controlled period groups (safety set, all who received a dose: 26 and 24; the same counts and totals appear in the adverse-events module); OLE groups left out; arms OpSCF 600 mg SC q2w (up to week 14) and matching placebo'
+  easi:
+    file: NCT06101823
+    rows: []
+    note: 'Outcome measure "Change From Baseline in EASI at Weeks 2 to 16", change at week 16 (end of the placebo-controlled period, the primary endpoint time), mITT participants with week 16 data (24 and 23); LS means; spread unlabelled on the page and taken as the SE (LS means; its size fits an SE); SD from the SE; arms OpSCF 600 mg SC q2w (up to week 14) and matching placebo'
+  poem:
+    file: NCT06101823
+    rows: []
+    note: 'Outcome measure "Change From Baseline in POEM at Weeks 2, 4, 8, 12, and 16", change at week 16 (end of the placebo-controlled period, the primary endpoint time), mITT participants with week 16 data (23 and 21); LS means; spread unlabelled on the page and taken as the SE (LS means; its size fits an SE); SD from the SE; arms OpSCF 600 mg SC q2w (up to week 14) and matching placebo'
+  dlqi:
+    file: NCT06101823
+    rows: []
+    note: 'Outcome measure "Change From Baseline in DLQI at Weeks 2, 4, 8, 12, and 16", change at week 16 (end of the placebo-controlled period, the primary endpoint time), mITT participants with week 16 data (22 and 21); LS means; spread unlabelled on the page and taken as the SE (LS means; its size fits an SE); SD from the SE; arms OpSCF 600 mg SC q2w (up to week 14) and matching placebo'
+  pp-nrs:
+    file: NCT06101823
+    rows: []
+    note: 'Outcome measure "Change From Baseline in Weekly Average of the Daily Peak Pruritus NRS (PP-NRS)" (worst itch in the previous 24 hours), change at week 16 (end of the placebo-controlled period, the primary endpoint time), mITT participants with week 16 data (18 and 18); LS means; spread unlabelled on the page and taken as the SE (LS means; its size fits an SE); SD from the SE; arms OpSCF 600 mg SC q2w (up to week 14) and matching placebo'
+rob2:
+  easi-50:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and the handling of missing week 16 data is not stated.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo SC injections on the same schedule; analysed as randomised in the mITT (all randomised participants who received a dose).'
+      missing_outcome_data: 'Percentages are given over the whole mITT (26 and 24), but the page does not say how missing week 16 data were handled.'
+      measurement_of_the_outcome: 'Investigator-assessed in a double-blind trial with matching placebo injections.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure reported at its prespecified week 16 time point.'
+  easi-75:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and the handling of missing week 16 data is not stated.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo SC injections on the same schedule; analysed as randomised in the mITT (all randomised participants who received a dose).'
+      missing_outcome_data: 'Percentages are given over the whole mITT (26 and 24), but the page does not say how missing week 16 data were handled.'
+      measurement_of_the_outcome: 'Investigator-assessed in a double-blind trial with matching placebo injections.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure reported at its prespecified week 16 time point.'
+  easi-90:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and the handling of missing week 16 data is not stated.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo SC injections on the same schedule; analysed as randomised in the mITT (all randomised participants who received a dose).'
+      missing_outcome_data: 'Percentages are given over the whole mITT (26 and 24), but the page does not say how missing week 16 data were handled.'
+      measurement_of_the_outcome: 'Investigator-assessed in a double-blind trial with matching placebo injections.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure reported at its prespecified week 16 time point.'
+  iga-success:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and the handling of missing week 16 data is not stated.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo SC injections on the same schedule; analysed as randomised in the mITT (all randomised participants who received a dose).'
+      missing_outcome_data: 'Percentages are given over the whole mITT (26 and 24), but the page does not say how missing week 16 data were handled.'
+      measurement_of_the_outcome: 'Investigator-assessed in a double-blind trial with matching placebo injections.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure reported at its prespecified week 16 time point.'
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results; the event counts themselves are at low risk.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo SC injections on the same schedule; analysed as treated in the safety set.'
+      missing_outcome_data: 'Counted in all participants who received a dose in each arm.'
+      measurement_of_the_outcome: 'Serious adverse events are recorded the same way in both arms under blinding.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure, matching the adverse-events module.'
+  easi:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results; nearly all participants have week 16 data.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo SC injections on the same schedule; analysed as randomised in the mITT (all randomised participants who received a dose).'
+      missing_outcome_data: 'LS means in the 24 and 23 participants with week 16 data out of 26 and 24 in the mITT; no imputation is described.'
+      measurement_of_the_outcome: 'Investigator-assessed in a double-blind trial with matching placebo injections.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure reported at its prespecified week 16 time point.'
+  poem:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results; nearly all participants have week 16 data.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo SC injections on the same schedule; analysed as randomised in the mITT (all randomised participants who received a dose).'
+      missing_outcome_data: 'LS means in the 23 and 21 participants with week 16 data out of 26 and 24 in the mITT; no imputation is described.'
+      measurement_of_the_outcome: 'Participant-reported in a double-blind trial with matching placebo injections.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure reported at its prespecified week 16 time point.'
+  dlqi:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and some participants lack week 16 data with no imputation described.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo SC injections on the same schedule; analysed as randomised in the mITT (all randomised participants who received a dose).'
+      missing_outcome_data: 'LS means in the 22 and 21 participants with week 16 data out of 26 and 24 in the mITT; no imputation is described.'
+      measurement_of_the_outcome: 'Participant-reported in a double-blind trial with matching placebo injections.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure reported at its prespecified week 16 time point.'
+  pp-nrs:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and about a quarter of participants lack week 16 itch data with no imputation described.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo SC injections on the same schedule; analysed as randomised in the mITT (all randomised participants who received a dose).'
+      missing_outcome_data: 'LS means in the 18 and 18 participants with week 16 data out of 26 and 24 in the mITT (about a quarter missing in each arm); no imputation is described.'
+      measurement_of_the_outcome: 'Participant-reported daily diary in a double-blind trial with matching placebo injections.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure reported at its prespecified week 16 time point.'

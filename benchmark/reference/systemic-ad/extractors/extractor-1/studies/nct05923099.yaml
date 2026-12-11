@@ -1,0 +1,30 @@
+id: nct05923099
+label: LEO 138559 (temtokibart) phase 2b 2026 (NCT05923099)
+registry_ids: [NCT05923099]
+report: registry_result
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - {treatment: leo138559-dosea-q1w-to-wk3-q2w, events: 1, total: 52}
+  - {treatment: leo138559-doseb-q1w-to-wk2-q2w, events: 2, total: 53}
+  - {treatment: leo138559-dosea-dosec-q2w, events: 1, total: 52}
+  - {treatment: leo138559-dosec-dosed-q2w, events: 2, total: 53}
+  - {treatment: placebo, events: 0, total: 52}
+not_extractable:
+  easi: 'Only the LS mean percentage change from baseline in EASI at week 16 (with 95% CIs) is reported, not the change in points.'
+sources:
+  serious-adverse-events:
+    file: NCT05923099
+    rows: []
+    note: 'Adverse-events module, serious adverse events by group (Dose Regimens 1 to 4 and Placebo Regimen; 52, 53, 52, 53 and 52 at risk, the same as the safety analysis set of the week 0 to 16 TEAE outcome measure); the module gives no time frame, and treatment ran to week 16; arms LEO 138559 (temtokibart) SC: Dose A weekly weeks 0 to 3 then q2w; Dose B weekly weeks 0 to 2 then q2w; Dose A at weeks 0 and 2 then Dose C q2w; Dose C at weeks 0 and 2 then Dose D q2w; placebo weekly to week 3 then q2w; doses in mg not given'
+rob2:
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described, and the period the adverse-events module covers is not stated.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with placebo SC injections on the most intensive schedule (weekly to week 3, then q2w).'
+      missing_outcome_data: 'Serious adverse events are counted in the whole safety analysis set (262 treated).'
+      measurement_of_the_outcome: 'Serious adverse events are defined by regulatory criteria and recorded in a double-blind trial.'
+      selection_of_the_reported_result: 'The mandatory adverse-events module reports serious adverse events for every arm.'

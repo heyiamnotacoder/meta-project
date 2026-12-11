@@ -1,0 +1,18 @@
+id: nct03563066
+label: Benralizumab allergen-challenge study, 2024 (NCT03563066)
+pmid: '39234416'
+registry_ids: [NCT03563066]
+report: journal_publication
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - {treatment: benralizumab-30mg-q4w, events: 0, total: 9}
+  - {treatment: placebo, events: 0, total: 11}
+sources:
+  serious-adverse-events: {file: NCT03563066, rows: [], note: 'Registry adverse event table (seriousNumAffected / seriousNumAtRisk), benralizumab 30 mg SC on days 0, 28 and 56 vs identical placebo; participants at risk as totals; the adverse event time frame is not given (outcomes measured at day 65)'}
+rob2:
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results and the adverse event period is not stated; the counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo identical in form to benralizumab on the same schedule; participants counted in their randomised groups.', missing_outcome_data: 'Serious adverse events are counted for every participant at risk.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event table.'}

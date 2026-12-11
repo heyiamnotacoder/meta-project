@@ -1,0 +1,13 @@
+id: nct03334435
+label: Baricitinib long-term re-randomised substudy 2025 (NCT03334435)
+pmid: '41306112'
+registry_ids:
+- NCT03334435
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  easi-75: The abstract gives EASI-75 rates only at weeks 52 and 200 for the baricitinib 4 mg arm of the
+    week 52 re-randomised substudy; no comparison in the 8 to 16 week window.
+  iga-success: The abstract gives vIGA-AD (0,1) rates only at weeks 52 and 200 for the baricitinib 4 mg
+    arm of the week 52 re-randomised substudy; no comparison in the 8 to 16 week window.

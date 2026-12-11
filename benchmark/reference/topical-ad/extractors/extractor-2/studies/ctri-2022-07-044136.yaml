@@ -1,0 +1,68 @@
+id: ctri-2022-07-044136
+label: CTRI/2022/07/044136 (tofacitinib 2% ointment vs pimecrolimus 1% cream) 2026
+pmid: '41585823'
+registry_ids: [CTRI/2022/07/044136]
+report: journal_publication
+design: parallel
+outcomes:
+  iga-success:
+  - {treatment: tofacitinib-2pct, events: 40, total: 89}
+  - {treatment: pimecrolimus-1pct, events: 31, total: 92}
+  clinician-signs-binary:
+  - {treatment: tofacitinib-2pct, events: 40, total: 89}
+  - {treatment: pimecrolimus-1pct, events: 40, total: 92}
+  application-site-reactions:
+  - {treatment: tofacitinib-2pct, events: 1, total: 92}
+  - {treatment: pimecrolimus-1pct, events: 0, total: 92}
+  withdrawals-adverse-events:
+  - {treatment: tofacitinib-2pct, events: 0, total: 92}
+  - {treatment: pimecrolimus-1pct, events: 0, total: 92}
+not_extractable:
+  clinician-signs-continuous: Week-4 EASI is given only as mean scores in the text (and as percentage change with SEs), with no SD, SE or CI of the end-of-treatment score; affected BSA is given only as change from baseline.
+  patient-symptoms-continuous: The pruritus score (0-3 scale) is reported only as change from baseline at week 4, not as an end-of-treatment score.
+sources:
+  iga-success: {file: 'pmc:PMC12830026', rows: [], note: 'Table 2, vIGA-AD 0 or 1 with >=2-point improvement at week 4 (the end of treatment; week 2 also reported), full analysis set (89, 92), counts as printed.'}
+  clinician-signs-binary: {file: 'pmc:PMC12830026', rows: [], note: 'Table 2, EASI-75 at week 4, full analysis set (89, 92), counts as printed; the printed Tof-O percentage (44.4%) matches 40/90 rather than 40/89, but the column n is 89 and EASI-50 (65, 73%) matches 89.'}
+  application-site-reactions: {file: 'pmc:PMC12830026', rows: [], note: 'Safety section text, safety population (all 184 randomised, 92 per arm), 4 weeks: one application-site pruritus with Tof-O; the two Pim-C events are described as mainly pyrexia, so none counted; the Tof-O application-site eczema is not counted as a reaction.'}
+  withdrawals-adverse-events: {file: 'pmc:PMC12830026', rows: [], note: 'Safety section text: no patient discontinued from the trial due to an AE; safety population (92, 92), 4 weeks.'}
+rob2:
+  iga-success:
+    overall: some-concerns
+    overall_support: Open-label trial with investigator-assessed outcome and no description of allocation concealment.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: some-concerns, selection_of_the_reported_result: low}
+    support:
+      randomisation: Computer-generated sequence by a biostatistician, but allocation concealment is not described; baseline characteristics are balanced.
+      deviations_from_intended_interventions: Open-label, but no deviations arising from the trial context are reported; the FAS omits only 3 of 92 Tof-O participants.
+      missing_outcome_data: Outcome data available for 89/92 and 92/92 randomised participants.
+      measurement_of_the_outcome: vIGA-AD assessed by investigators aware of the assigned treatment in an open-label trial.
+      selection_of_the_reported_result: vIGA-AD success at weeks 2 and 4 is a prespecified secondary outcome in a prospectively registered trial, reported at both time points.
+  clinician-signs-binary:
+    overall: some-concerns
+    overall_support: Open-label trial with investigator-assessed outcome and no description of allocation concealment.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: some-concerns, selection_of_the_reported_result: low}
+    support:
+      randomisation: Computer-generated sequence by a biostatistician, but allocation concealment is not described; baseline characteristics are balanced.
+      deviations_from_intended_interventions: Open-label, but no deviations arising from the trial context are reported; the FAS omits only 3 of 92 Tof-O participants.
+      missing_outcome_data: Outcome data available for 89/92 and 92/92 randomised participants.
+      measurement_of_the_outcome: EASI assessed by investigators aware of the assigned treatment in an open-label trial.
+      selection_of_the_reported_result: EASI-50/75/90 at weeks 2 and 4 are prespecified secondary outcomes, all reported.
+  application-site-reactions:
+    overall: some-concerns
+    overall_support: Open-label trial with self-reported adverse events and no description of allocation concealment.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: some-concerns, selection_of_the_reported_result: some-concerns}
+    support:
+      randomisation: Computer-generated sequence by a biostatistician, but allocation concealment is not described; baseline characteristics are balanced.
+      deviations_from_intended_interventions: Open-label, but no deviations arising from the trial context are reported.
+      missing_outcome_data: Safety reported for all 184 randomised participants.
+      measurement_of_the_outcome: Adverse events reported and recorded with knowledge of the assigned treatment.
+      selection_of_the_reported_result: Adverse events are listed only in the text, and the comparator's events are described loosely as mainly pyrexia.
+  withdrawals-adverse-events:
+    overall: some-concerns
+    overall_support: Open-label trial with no description of allocation concealment.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: Computer-generated sequence by a biostatistician, but allocation concealment is not described; baseline characteristics are balanced.
+      deviations_from_intended_interventions: Open-label, but no deviations arising from the trial context are reported.
+      missing_outcome_data: Discontinuations reported for all 184 randomised participants.
+      measurement_of_the_outcome: Discontinuation due to an adverse event is an objective event.
+      selection_of_the_reported_result: Discontinuations due to AEs are stated plainly for the whole trial.

@@ -1,0 +1,47 @@
+id: nct04836858
+label: CMK389 2024 (NCT04836858)
+registry_ids: [NCT04836858]
+report: registry_result
+design: parallel
+outcomes:
+  iga-success:
+  - {treatment: cmk389-10mg-q4w, events: 5, total: 34}
+  - {treatment: cmk389-300mg-q4w, events: 2, total: 17}
+  - {treatment: placebo, events: 0, total: 16}
+  serious-adverse-events:
+  - {treatment: cmk389-10mg-q4w, events: 1, total: 34}
+  - {treatment: cmk389-300mg-q4w, events: 1, total: 17}
+  - {treatment: placebo, events: 0, total: 16}
+  withdrawals-adverse-events:
+  - {treatment: cmk389-10mg-q4w, events: 0, total: 34}
+  - {treatment: cmk389-300mg-q4w, events: 0, total: 17}
+  - {treatment: placebo, events: 0, total: 16}
+sources:
+  iga-success:
+    file: NCT04836858
+    rows: []
+    note: Primary outcome measure "Number of Participants With IGA Response" (vIGA-AD 0 or 1 with >=2-point reduction), week 16, safety analysis set (all who received study drug); missing-data handling not stated; placebo i.v. and placebo s.c. arms combined (events and totals added; equals the registry's Pooled Placebo group)
+  serious-adverse-events:
+    file: NCT04836858
+    rows: []
+    note: Secondary outcome measure "Number of Participants With Treatment Emergent AEs and SAEs", row "Serious Adverse Events" (matches the adverse-events module), safety analysis set, from first dose to end of the 12-week follow-up (up to ~197 days); no count for the 16-week treatment period alone; placebo i.v. and s.c. arms combined
+  withdrawals-adverse-events:
+    file: NCT04836858
+    rows: []
+    note: Secondary outcome measure "Number of Participants With Treatment Emergent AEs and SAEs", row "AEs leading to discontinuation of study treatment", safety analysis set, from first dose to end of follow-up (up to ~197 days); placebo i.v. and s.c. arms combined
+rob2:
+  iga-success:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results, and how missing week 16 responses were handled is not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.', deviations_from_intended_interventions: Subject- and investigator-blinded and placebo-controlled; analysed in all treated participants by arm., missing_outcome_data: 'Denominators are all treated participants, but the handling of participants without a week 16 assessment is not stated.', measurement_of_the_outcome: Investigator-assessed vIGA-AD with subject and investigator blinded., selection_of_the_reported_result: The registered primary outcome measure reported at its prespecified week 16 time point.}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the other domains are at low risk for an adverse-event count.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.', deviations_from_intended_interventions: 'Blinded and placebo-controlled, and counted in all treated participants by arm.', missing_outcome_data: 'Events are counted in all treated participants (safety set), so no outcome data are missing.', measurement_of_the_outcome: Serious adverse events are recorded the same way in every arm under blinding., selection_of_the_reported_result: Reported in the registered adverse-event outcome measure and the adverse-events module.}
+  withdrawals-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the other domains are at low risk for an adverse-event count.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.', deviations_from_intended_interventions: 'Blinded and placebo-controlled, and counted in all treated participants by arm.', missing_outcome_data: 'Events are counted in all treated participants (safety set), so no outcome data are missing.', measurement_of_the_outcome: Treatment discontinuations due to adverse events are recorded the same way in every arm under blinding., selection_of_the_reported_result: Reported in the registered adverse-event outcome measure.}

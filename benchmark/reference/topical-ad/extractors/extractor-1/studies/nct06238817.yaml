@@ -1,0 +1,54 @@
+id: nct06238817
+label: Ruxolitinib cream after failure of other topicals 2026 (NCT06238817)
+pmid: '42473690'
+registry_ids: [NCT06238817]
+report: journal_publication
+design: parallel
+outcomes:
+  iga-success:
+  - {treatment: ruxolitinib-1-5pct, events: 98, total: 160}
+  - {treatment: placebo, events: 11, total: 81}
+  clinician-signs-binary:
+  - {treatment: ruxolitinib-1-5pct, events: 112, total: 160}
+  - {treatment: placebo, events: 15, total: 81}
+  patient-symptoms-binary:
+  - {treatment: ruxolitinib-1-5pct, events: 100, total: 160}
+  - {treatment: placebo, events: 16, total: 81}
+not_extractable:
+  clinician-signs-continuous: EASI, SCORAD and affected %BSA at week 8 are reported only as changes from baseline (LS means).
+  patient-symptoms-continuous: POEM and itch NRS at week 8 are reported only as changes from baseline (LS means).
+sources:
+  iga-success: {file: NCT06238817, rows: [], note: 'Primary outcome measure IGA-TS (IGA 0/1 with at least 2-grade improvement), week 8 (end of the 8-week vehicle-controlled period; later visits cover only EASI50 responders who continued blinded treatment, so they are not the randomised comparison), ITT with NRI; events = percentage x total, rounded half up (61.3%, 13.6%)'}
+  clinician-signs-binary: {file: NCT06238817, rows: [], note: 'Primary outcome measure EASI-75, week 8 (end of the vehicle-controlled period), ITT with NRI; events = percentage x total, rounded half up (70.0%, 18.5%)'}
+  patient-symptoms-binary: {file: NCT06238817, rows: [], note: 'Secondary outcome measure ITCH4 (at least 4-point improvement in the daily worst-itch NRS, 7-day average), week 8, ITT with NRI (denominators are all randomised, not only those with baseline itch of 4 or more); POEM has no responder measure; events = percentage x total, rounded half up (62.5%, 19.8%)'}
+rob2:
+  iga-success:
+    overall: some-concerns
+    overall_support: The posted results give no detail of the randomisation process or of how many participants had missing week-8 assessments.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: The registry results give no information on sequence generation, allocation concealment or baseline balance.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled period analysed in the ITT population by randomised assignment.
+      missing_outcome_data: Missing week-8 values were imputed as non-response, but the number missing in each arm is not given.
+      measurement_of_the_outcome: IGA is investigator-rated under double blinding with a matching vehicle.
+      selection_of_the_reported_result: IGA-TS at week 8 is a registered primary outcome.
+  clinician-signs-binary:
+    overall: some-concerns
+    overall_support: The posted results give no detail of the randomisation process or of how many participants had missing week-8 assessments.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: The registry results give no information on sequence generation, allocation concealment or baseline balance.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled period analysed in the ITT population by randomised assignment.
+      missing_outcome_data: Missing week-8 values were imputed as non-response, but the number missing in each arm is not given.
+      measurement_of_the_outcome: EASI is investigator-rated under double blinding with a matching vehicle.
+      selection_of_the_reported_result: EASI-75 at week 8 is a registered primary outcome.
+  patient-symptoms-binary:
+    overall: some-concerns
+    overall_support: The posted results give no detail of the randomisation process or of how many participants had missing week-8 itch data.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: The registry results give no information on sequence generation, allocation concealment or baseline balance.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled period analysed in the ITT population by randomised assignment.
+      missing_outcome_data: Missing week-8 values were imputed as non-response, but the number missing in each arm is not given.
+      measurement_of_the_outcome: Itch NRS is patient-reported by participants blinded to treatment with a matching vehicle.
+      selection_of_the_reported_result: ITCH4 at week 8 is a registered secondary outcome, reported alongside the other itch time points.

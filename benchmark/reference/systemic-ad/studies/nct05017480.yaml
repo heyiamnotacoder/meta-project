@@ -1,0 +1,180 @@
+id: nct05017480
+label: SEASIDE CHINA 2025 (NCT05017480)
+pmid: '40892481'
+registry_ids:
+- NCT05017480
+report: journal_publication
+design: parallel
+outcomes:
+  easi-75:
+  - treatment: rademikibart-600mg-300mg-q2w
+    events: 128
+    total: 219
+  - treatment: placebo
+    events: 25
+    total: 111
+  easi-90:
+  - treatment: rademikibart-600mg-300mg-q2w
+    events: 73
+    total: 219
+  - treatment: placebo
+    events: 7
+    total: 111
+  iga-success:
+  - treatment: rademikibart-600mg-300mg-q2w
+    events: 64
+    total: 219
+  - treatment: placebo
+    events: 7
+    total: 111
+  serious-adverse-events:
+  - treatment: rademikibart-600mg-300mg-q2w
+    events: 1
+    total: 219
+  - treatment: placebo
+    events: 3
+    total: 111
+  pp-nrs:
+  - treatment: rademikibart-600mg-300mg-q2w
+    mean: -2.95
+    sd: 2.4916
+    total: 219
+  - treatment: placebo
+    mean: -0.99
+    sd: 2.4995
+    total: 111
+sources:
+  easi-75:
+    file: NCT05017480
+    rows: []
+    note: Outcome measure "Eczema Area and Severity Index (EASI)-75", baseline to week 16, groups A and
+      B (randomised period), analysis population and missing-data handling not stated in the registry
+      results; events = percentage x total, rounded half up
+  easi-90:
+    file: NCT05017480
+    rows: []
+    note: Outcome measure "Eczema Area and Severity Index (EASI)-90", baseline to week 16, groups A and
+      B, analysis population and missing-data handling not stated in the registry results; events = percentage
+      x total, rounded half up
+  iga-success:
+    file: NCT05017480
+    rows: []
+    note: 'Primary outcome measure "Investigator Global Assessment (IGA) (0-1)": vIGA-AD 0-1 and decreased
+      by >=2 points, baseline to week 16, groups A and B, analysis population and missing-data handling
+      not stated in the registry results; events = percentage x total, rounded half up'
+  pp-nrs:
+    file: NCT05017480
+    rows: []
+    note: Outcome measure "Change in the Weekly Average Peak Pruritus NRS", LS means with 95% CI, baseline
+      to week 16, groups A and B, analysis population and missing-data handling not stated in the registry
+      results; SD from the 95% CI
+  serious-adverse-events:
+    file: NCT05017480
+    rows: []
+    note: Adverse-events module, groups A (CBP-201 300mg Q2W) and B (placebo), which are reported apart
+      from the later double-blind and open-label groups C to E; the period is not stated in the source
+      and is taken as the 16-week randomised period
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: Allocation methods and the handling of missing week 16 data are not described in
+      the registry results.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method, analysis population or baseline table.
+      deviations_from_intended_interventions: Placebo was given by SC injection in matching volumes on
+        the same schedule; the analysis set is not named, though denominators match the number treated.
+      missing_outcome_data: The registry results do not say how missing week 16 data or rescue use were
+        handled.
+      measurement_of_the_outcome: Investigator-assessed against a volume-matched placebo, so the assessor
+        is presumably masked.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.
+  easi-90:
+    overall: some-concerns
+    overall_support: Allocation methods and the handling of missing week 16 data are not described in
+      the registry results.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method, analysis population or baseline table.
+      deviations_from_intended_interventions: Placebo was given by SC injection in matching volumes on
+        the same schedule; the analysis set is not named, though denominators match the number treated.
+      missing_outcome_data: The registry results do not say how missing week 16 data or rescue use were
+        handled.
+      measurement_of_the_outcome: Investigator-assessed against a volume-matched placebo, so the assessor
+        is presumably masked.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.
+  iga-success:
+    overall: some-concerns
+    overall_support: Allocation methods and the handling of missing week 16 data are not described in
+      the registry results.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method, analysis population or baseline table.
+      deviations_from_intended_interventions: Placebo was given by SC injection in matching volumes on
+        the same schedule; the analysis set is not named, though denominators match the number treated.
+      missing_outcome_data: The registry results do not say how missing week 16 data or rescue use were
+        handled.
+      measurement_of_the_outcome: Investigator-assessed against a volume-matched placebo, so the assessor
+        is presumably masked.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.
+  pp-nrs:
+    overall: some-concerns
+    overall_support: Allocation methods and the handling of missing week 16 data are not described in
+      the registry results.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method, analysis population or baseline table.
+      deviations_from_intended_interventions: Placebo was given by SC injection in matching volumes on
+        the same schedule; the analysis set is not named, though denominators match the number treated.
+      missing_outcome_data: The registry results do not say how missing week 16 itch diaries or rescue
+        use were handled.
+      measurement_of_the_outcome: Patient-reported under a volume-matched placebo, so participants are
+        presumably masked.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Only the randomisation domain raises some concerns, because the registry results
+      do not describe allocation.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method, analysis population or baseline table.
+      deviations_from_intended_interventions: Placebo-controlled; events counted in all participants at
+        risk in each arm.
+      missing_outcome_data: Serious adverse events are counted in all treated participants, so no outcome
+        data are missing.
+      measurement_of_the_outcome: Serious adverse events are recorded the same way in both arms.
+      selection_of_the_reported_result: Taken from the registered adverse-events module.

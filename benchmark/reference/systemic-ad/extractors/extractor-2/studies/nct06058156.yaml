@@ -1,0 +1,88 @@
+id: nct06058156
+label: SAR444656 phase 2, 2026 (NCT06058156)
+registry_ids: [NCT06058156]
+report: registry_result
+design: parallel
+outcomes:
+  easi-50:
+  - {treatment: sar444656-high-dose, events: 12, total: 28}
+  - {treatment: sar444656-low-dose, events: 6, total: 14}
+  - {treatment: placebo, events: 13, total: 28}
+  easi-75:
+  - {treatment: sar444656-high-dose, events: 7, total: 28}
+  - {treatment: sar444656-low-dose, events: 6, total: 14}
+  - {treatment: placebo, events: 5, total: 28}
+  easi-90:
+  - {treatment: sar444656-high-dose, events: 7, total: 28}
+  - {treatment: sar444656-low-dose, events: 2, total: 14}
+  - {treatment: placebo, events: 3, total: 28}
+  iga-success:
+  - {treatment: sar444656-high-dose, events: 7, total: 28}
+  - {treatment: sar444656-low-dose, events: 6, total: 14}
+  - {treatment: placebo, events: 3, total: 28}
+  serious-adverse-events:
+  - {treatment: sar444656-high-dose, events: 2, total: 28}
+  - {treatment: sar444656-low-dose, events: 0, total: 14}
+  - {treatment: placebo, events: 0, total: 28}
+  withdrawals-adverse-events:
+  - {treatment: sar444656-high-dose, events: 3, total: 28}
+  - {treatment: sar444656-low-dose, events: 0, total: 14}
+  - {treatment: placebo, events: 1, total: 28}
+  easi:
+  - {treatment: sar444656-high-dose, mean: -9.68, sd: 11.28, total: 28}
+  - {treatment: sar444656-low-dose, mean: -9.4, sd: 15.55, total: 14}
+  - {treatment: placebo, mean: -7.65, sd: 10.34, total: 28}
+  pp-nrs:
+  - {treatment: sar444656-high-dose, mean: -0.85, sd: 2.24, total: 27}
+  - {treatment: sar444656-low-dose, mean: -2.53, sd: 3.23, total: 14}
+  - {treatment: placebo, mean: -0.9, sd: 1.68, total: 28}
+sources:
+  easi-50: {file: NCT06058156, rows: [], note: 'Outcome measure "Percentage of Participants Achieving 50% Reduction From Baseline in EASI (EASI-50) at Week 16", week 16 (primary endpoint time), efficacy population (all randomised who took at least 1 dose); missing-data handling not stated; events = percentage x number analysed, rounded half up'}
+  easi-75: {file: NCT06058156, rows: [], note: 'Outcome measure "Percentage of Participants Achieving 75% Reduction From Baseline in EASI (EASI-75) at Week 16", week 16, efficacy population (all randomised and dosed); missing-data handling not stated; events = percentage x number analysed, rounded half up'}
+  easi-90: {file: NCT06058156, rows: [], note: 'Outcome measure "Percentage of Participants Achieving 90% Reduction From Baseline in EASI (EASI-90) at Week 16", week 16, efficacy population (all randomised and dosed); missing-data handling not stated; events = percentage x number analysed, rounded half up'}
+  iga-success: {file: NCT06058156, rows: [], note: 'Outcome measure "Percentage of Participants With vIGA-AD of 0 or 1 and a Reduction From Baseline of >=2 Points at Week 16", week 16, efficacy population (all randomised and dosed); missing-data handling not stated; events = percentage x number analysed, rounded half up'}
+  serious-adverse-events: {file: NCT06058156, rows: [], note: 'Registry adverse event table (seriousNumAffected / seriousNumAtRisk), safety population (all randomised and dosed); same counts as the "Any TESAE" row of the TEAE outcome measure, day 1 up to week 20 (16 weeks of treatment and follow-up)'}
+  withdrawals-adverse-events: {file: NCT06058156, rows: [], note: 'TEAE outcome measure, row "Any TEAE Leading to Study Drug Discontinuation", safety population (all randomised and dosed), day 1 up to week 20 (treatment ends at week 16)'}
+  easi: {file: NCT06058156, rows: [], note: 'Outcome measure "Absolute Change From Baseline in EASI at Week 16", week 16, efficacy population (all randomised and dosed); means with the registry spread taken as the SD (dispersion type not printed; as an SE it would imply an SD of 55 to 60 points on a 0-72 scale)'}
+  pp-nrs: {file: NCT06058156, rows: [], note: 'Outcome measure "Absolute Change From Baseline in Weekly Average of Daily PP-NRS at Week 16", week 16, efficacy population with baseline and week-16 data (28, 27 and 14 analysed); means with the registry spread taken as the SD (dispersion type not printed; as an SE it would imply an SD of 9 to 12 points on a 0-10 scale)'}
+rob2:
+  easi-50:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results and the handling of missing week-16 data is not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; all randomised and dosed participants analysed by randomised group.', missing_outcome_data: 'All dosed participants are in the denominator, but the number with week-16 EASI and the imputation method are not stated.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind placebo control.', selection_of_the_reported_result: 'A registered secondary outcome reported at the prespecified week-16 time point.'}
+  easi-75:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results and the handling of missing week-16 data is not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; all randomised and dosed participants analysed by randomised group.', missing_outcome_data: 'All dosed participants are in the denominator, but the number with week-16 EASI and the imputation method are not stated.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind placebo control.', selection_of_the_reported_result: 'A registered secondary outcome reported at the prespecified week-16 time point.'}
+  easi-90:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results and the handling of missing week-16 data is not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; all randomised and dosed participants analysed by randomised group.', missing_outcome_data: 'All dosed participants are in the denominator, but the number with week-16 EASI and the imputation method are not stated.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind placebo control.', selection_of_the_reported_result: 'A registered secondary outcome reported at the prespecified week-16 time point.'}
+  iga-success:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results and the handling of missing week-16 data is not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; all randomised and dosed participants analysed by randomised group.', missing_outcome_data: 'All dosed participants are in the denominator, but the number with a week-16 assessment and the imputation method are not stated.', measurement_of_the_outcome: 'Investigator-assessed vIGA-AD under double-blind placebo control.', selection_of_the_reported_result: 'A registered secondary outcome reported at the prespecified week-16 time point.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; all dosed participants counted in their randomised group.', missing_outcome_data: 'Serious adverse events are counted for every dosed participant.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event tables, which match the TEAE outcome measure.'}
+  withdrawals-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; all dosed participants counted in their randomised group.', missing_outcome_data: 'Discontinuation of study drug for adverse events is counted for every dosed participant.', measurement_of_the_outcome: 'Discontinuation of study drug is a recorded event, little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the registered adverse event outcome measure.'}
+  easi:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results and the handling of missing week-16 data is not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; all randomised and dosed participants analysed by randomised group.', missing_outcome_data: 'Every dosed participant is counted as analysed, but how missing week-16 values were handled is not stated.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind placebo control.', selection_of_the_reported_result: 'A registered secondary outcome reported at the prespecified week-16 time point.'}
+  pp-nrs:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; outcome data are nearly complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; analysed by randomised group.', missing_outcome_data: 'Week-16 peak pruritus NRS is analysed for 28 of 28, 27 of 28 and 14 of 14 dosed participants.', measurement_of_the_outcome: 'Patient-reported itch NRS, blinded to treatment.', selection_of_the_reported_result: 'A registered secondary outcome reported at the prespecified week-16 time point.'}

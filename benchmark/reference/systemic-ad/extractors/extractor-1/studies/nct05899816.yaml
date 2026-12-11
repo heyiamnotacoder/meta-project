@@ -1,0 +1,8 @@
+id: nct05899816
+label: ROCKET-VOYAGER (rocatinlimab vaccine response, NCT05899816)
+registry_ids: [NCT05899816]
+report: registry_result
+design: parallel
+outcomes: {}
+not_extractable:
+  serious-adverse-events: 'Serious adverse events are given only in the adverse-events module over the whole 24-week treatment period (no time frame, no week 16 count), not over the 8 to 16 week period.'

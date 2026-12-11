@@ -1,0 +1,54 @@
+id: nct05017480
+label: Rademikibart phase II, 2025 (SEASIDE CHINA)
+pmid: '40892481'
+registry_ids: [NCT05017480]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-75:
+  - {treatment: rademikibart-600mg-300mg-q2w, events: 128, total: 219}
+  - {treatment: placebo, events: 25, total: 111}
+  easi-90:
+  - {treatment: rademikibart-600mg-300mg-q2w, events: 73, total: 219}
+  - {treatment: placebo, events: 7, total: 111}
+  iga-success:
+  - {treatment: rademikibart-600mg-300mg-q2w, events: 64, total: 219}
+  - {treatment: placebo, events: 7, total: 111}
+  serious-adverse-events:
+  - {treatment: rademikibart-600mg-300mg-q2w, events: 1, total: 219}
+  - {treatment: placebo, events: 3, total: 111}
+  pp-nrs:
+  - {treatment: rademikibart-600mg-300mg-q2w, mean: -2.95, sd: 2.492, total: 219}
+  - {treatment: placebo, mean: -0.99, sd: 2.5, total: 111}
+sources:
+  easi-75: {file: NCT05017480, rows: [], note: 'Outcome measure "EASI-75", baseline to week 16, randomised groups A (CBP-201) and B (placebo) of the first 16-week period; analysis set and missing-data handling not stated; events = percentage x number analysed, rounded half up'}
+  easi-90: {file: NCT05017480, rows: [], note: 'Outcome measure "EASI-90", baseline to week 16, groups A and B; analysis set and missing-data handling not stated; events = percentage x number analysed, rounded half up'}
+  iga-success: {file: NCT05017480, rows: [], note: 'Primary outcome measure "IGA (0-1)": vIGA-AD 0-1 and decreased by >= 2 points, baseline to week 16, groups A and B; analysis set and missing-data handling not stated; events = percentage x number analysed, rounded half up'}
+  serious-adverse-events: {file: NCT05017480, rows: [], note: 'Registry adverse event table, groups A (CBP-201 300 mg Q2W) and B (placebo), the randomised first-period groups (later maintenance and open-label periods are separate groups C to E); participants at risk as the totals'}
+  pp-nrs: {file: NCT05017480, rows: [], note: 'Outcome measure "Change in the Weekly Average PP-NRS", LS means, baseline to week 16, groups A and B; SD from the 95% CI'}
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: The registry results describe neither the randomisation nor how missing week-16 responses were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo injections matched in volume to CBP-201; the analysed numbers equal the groups as randomised.', missing_outcome_data: 'The analysis set and the handling of missing week-16 responses are not stated.', measurement_of_the_outcome: 'Investigator-assessed EASI against a volume-matched placebo, so assessors were presumably masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}
+  easi-90:
+    overall: some-concerns
+    overall_support: The registry results describe neither the randomisation nor how missing week-16 responses were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo injections matched in volume to CBP-201; the analysed numbers equal the groups as randomised.', missing_outcome_data: 'The analysis set and the handling of missing week-16 responses are not stated.', measurement_of_the_outcome: 'Investigator-assessed EASI against a volume-matched placebo, so assessors were presumably masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}
+  iga-success:
+    overall: some-concerns
+    overall_support: The registry results describe neither the randomisation nor how missing week-16 responses were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo injections matched in volume to CBP-201; the analysed numbers equal the groups as randomised.', missing_outcome_data: 'The analysis set and the handling of missing week-16 responses are not stated.', measurement_of_the_outcome: 'Investigator-assessed vIGA-AD against a volume-matched placebo, so assessors were presumably masked.', selection_of_the_reported_result: 'The registered primary outcome reported at its prespecified week-16 time point.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Volume-matched placebo; all participants at risk in each randomised group are counted.', missing_outcome_data: 'Serious adverse events are counted for every participant at risk.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event tables.'}
+  pp-nrs:
+    overall: some-concerns
+    overall_support: The registry results describe neither the randomisation nor how missing itch diaries were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo injections matched in volume to CBP-201; the analysed numbers equal the groups as randomised.', missing_outcome_data: 'LS means for all randomised participants, but the handling of missing weekly diary scores is not stated.', measurement_of_the_outcome: 'Participant-reported itch with a volume-matched placebo, so participants were presumably masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}

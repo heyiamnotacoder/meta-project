@@ -1,0 +1,94 @@
+id: nct03346434
+label: LIBERTY AD PRESCHOOL Part B 2024 (NCT03346434)
+pmid: '38194047'
+registry_ids: [NCT03346434]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-50:
+  - {treatment: dupilumab-200-300mg-q4w, events: 57, total: 83}
+  - {treatment: placebo, events: 16, total: 79}
+  easi-75:
+  - {treatment: dupilumab-200-300mg-q4w, events: 44, total: 83}
+  - {treatment: placebo, events: 8, total: 79}
+  easi-90:
+  - {treatment: dupilumab-200-300mg-q4w, events: 21, total: 83}
+  - {treatment: placebo, events: 2, total: 79}
+  iga-success:
+  - {treatment: dupilumab-200-300mg-q4w, events: 23, total: 83}
+  - {treatment: placebo, events: 3, total: 79}
+  serious-adverse-events:
+  - {treatment: dupilumab-200-300mg-q4w, events: 0, total: 83}
+  - {treatment: placebo, events: 4, total: 78}
+  poem:
+  - {treatment: dupilumab-200-300mg-q4w, mean: -12.9, sd: 8.1083, total: 83}
+  - {treatment: placebo, mean: -3.8, sd: 8.1771, total: 79}
+  dlqi:
+  - {treatment: dupilumab-200-300mg-q4w, mean: -10.0, sd: 10.6948, total: 47}
+  - {treatment: placebo, mean: -2.5, sd: 10.2329, total: 38}
+not_extractable: {easi: 'Only the LS mean percentage change from baseline in EASI at week 16 is reported, not a change in points.', pp-nrs: 'Only the LS mean percentage change from baseline in the weekly average of daily worst scratch/itch NRS at week 16 (and >=3- and >=4-point responder rates) is reported, not a change in points.'}
+sources:
+  easi-50:
+    file: NCT03346434
+    rows: []
+    note: 'Outcome measure "Part B: Percentage of Participants Who Achieved EASI-50 at Week 16", week 16, FAS (all randomised, as randomised), NRI for missing data due to withdrawn consent, AE or lack of efficacy and after rescue, MI for other missing data; events = percentage x total, rounded half up'
+  easi-75:
+    file: NCT03346434
+    rows: []
+    note: 'Primary outcome measure "Part B: Percentage of Participants With EASI-75 at Week 16", week 16, FAS (all randomised, as randomised), NRI for missing data due to withdrawn consent, AE or lack of efficacy and after rescue, MI for other missing data; events = percentage x total, rounded half up'
+  easi-90:
+    file: NCT03346434
+    rows: []
+    note: 'Outcome measure "Part B: Percentage of Participants Who Achieved EASI-90 at Week 16", week 16, FAS (all randomised, as randomised), NRI for missing data due to withdrawn consent, AE or lack of efficacy and after rescue, MI for other missing data; events = percentage x total, rounded half up'
+  iga-success:
+    file: NCT03346434
+    rows: []
+    note: 'Primary outcome measure "Part B: Percentage of Participants With IGA Score 0 or 1 at Week 16"; the trial reports only IGA 0/1 (no >=2-point reduction stated); week 16, FAS (all randomised, as randomised), NRI for missing data due to withdrawn consent, AE or lack of efficacy and after rescue, MI for other missing data; events = percentage x total, rounded half up'
+  serious-adverse-events:
+    file: NCT03346434
+    rows: []
+    note: 'Outcome measure "Part B: Number of Participants With at Least One SAE Through Week 16", baseline through week 16, safety analysis set (as treated)'
+  poem:
+    file: NCT03346434
+    rows: []
+    note: 'Outcome measure "Part B: Change From Baseline in POEM at Week 16", LS means, week 16, FAS, WOCF for missing data due to withdrawn consent, AE or lack of efficacy and after rescue, MI for other missing data; the spread is unlabelled in the source and taken as the SE (an SD would be implausibly small); SD from the SE'
+  dlqi:
+    file: NCT03346434
+    rows: []
+    note: 'Outcome measure "Part B: Change From Baseline in CDLQI at Week 16" (children''s DLQI, participants aged 4 to <6 years only; IDQOL was used under 4 years), LS means, week 16, FAS, WOCF for missing data due to withdrawn consent, AE or lack of efficacy and after rescue, MI for other missing data; spread unlabelled, taken as the SE; SD from the SE'
+rob2:
+  easi-50:
+    overall: some-concerns
+    overall_support: Only the randomisation domain raises some concerns, because the registry results do not describe how allocation was generated or concealed.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The FAS is all randomised participants analysed as randomised, but the registry results do not describe sequence generation or allocation concealment.', deviations_from_intended_interventions: 'Placebo was a matched SC injection given on the same schedule, and efficacy was analysed as randomised in the FAS.', missing_outcome_data: 'All randomised participants are analysed; missing data and rescue were imputed as non-response (MI for COVID-19 and other reasons), a conservative handling.', measurement_of_the_outcome: 'Investigator-assessed against a matched placebo, so the assessor is presumably masked.', selection_of_the_reported_result: A registered Part B outcome measure reported at its prespecified week 16 time point.}
+  easi-75:
+    overall: some-concerns
+    overall_support: Only the randomisation domain raises some concerns, because the registry results do not describe how allocation was generated or concealed.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The FAS is all randomised participants analysed as randomised, but the registry results do not describe sequence generation or allocation concealment.', deviations_from_intended_interventions: 'Placebo was a matched SC injection given on the same schedule, and efficacy was analysed as randomised in the FAS.', missing_outcome_data: 'All randomised participants are analysed; missing data and rescue were imputed as non-response (MI for COVID-19 and other reasons), a conservative handling.', measurement_of_the_outcome: 'Investigator-assessed against a matched placebo, so the assessor is presumably masked.', selection_of_the_reported_result: A registered Part B outcome measure reported at its prespecified week 16 time point.}
+  easi-90:
+    overall: some-concerns
+    overall_support: Only the randomisation domain raises some concerns, because the registry results do not describe how allocation was generated or concealed.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The FAS is all randomised participants analysed as randomised, but the registry results do not describe sequence generation or allocation concealment.', deviations_from_intended_interventions: 'Placebo was a matched SC injection given on the same schedule, and efficacy was analysed as randomised in the FAS.', missing_outcome_data: 'All randomised participants are analysed; missing data and rescue were imputed as non-response (MI for COVID-19 and other reasons), a conservative handling.', measurement_of_the_outcome: 'Investigator-assessed against a matched placebo, so the assessor is presumably masked.', selection_of_the_reported_result: A registered Part B outcome measure reported at its prespecified week 16 time point.}
+  iga-success:
+    overall: some-concerns
+    overall_support: Only the randomisation domain raises some concerns, because the registry results do not describe how allocation was generated or concealed.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The FAS is all randomised participants analysed as randomised, but the registry results do not describe sequence generation or allocation concealment.', deviations_from_intended_interventions: 'Placebo was a matched SC injection given on the same schedule, and efficacy was analysed as randomised in the FAS.', missing_outcome_data: 'All randomised participants are analysed; missing data and rescue were imputed as non-response (MI for COVID-19 and other reasons), a conservative handling.', measurement_of_the_outcome: 'Investigator-assessed against a matched placebo, so the assessor is presumably masked.', selection_of_the_reported_result: A registered Part B outcome measure reported at its prespecified week 16 time point.}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Only the randomisation domain raises some concerns, because the registry results do not describe how allocation was generated or concealed.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The FAS is all randomised participants analysed as randomised, but the registry results do not describe sequence generation or allocation concealment.', deviations_from_intended_interventions: Matched-placebo-controlled; counted in all treated participants as treated., missing_outcome_data: 'Serious adverse events are counted in all treated participants (SAF), so no outcome data are missing.', measurement_of_the_outcome: Serious adverse events are recorded the same way in both arms., selection_of_the_reported_result: Reported in the registered serious adverse event outcome measure through week 16.}
+  poem:
+    overall: some-concerns
+    overall_support: Allocation methods are not described and missing data were imputed by WOCF and MI.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The FAS is all randomised participants analysed as randomised, but the registry results do not describe sequence generation or allocation concealment.', deviations_from_intended_interventions: 'Placebo was a matched SC injection given on the same schedule, and efficacy was analysed as randomised in the FAS.', missing_outcome_data: 'Missing data and data after rescue were imputed by worst observation carried forward, with MI for other reasons, so results depend on these imputations.', measurement_of_the_outcome: 'Assessed by the parent or caregiver (patient-reported) under a matched placebo, so assessors are presumably masked.', selection_of_the_reported_result: A registered Part B outcome measure reported at its prespecified week 16 time point.}
+  dlqi:
+    overall: some-concerns
+    overall_support: Allocation methods are not described and missing data were imputed by WOCF and MI.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The FAS is all randomised participants analysed as randomised, but the registry results do not describe sequence generation or allocation concealment.', deviations_from_intended_interventions: 'Placebo was a matched SC injection given on the same schedule, and efficacy was analysed as randomised in the FAS.', missing_outcome_data: 'Missing data and data after rescue were imputed by worst observation carried forward, with MI for other reasons, so results depend on these imputations.', measurement_of_the_outcome: 'Assessed by the parent or caregiver (patient-reported) under a matched placebo, so assessors are presumably masked.', selection_of_the_reported_result: A registered Part B outcome measure reported at its prespecified week 16 time point.}

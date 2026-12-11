@@ -1,0 +1,110 @@
+id: nct05469464
+label: Orismilast phase 2b, 2025 (ADESOS, NCT05469464)
+pmid: '39847538'
+registry_ids: [NCT05469464]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-50:
+  - {treatment: orismilast-20mg-bid, events: 25, total: 39}
+  - {treatment: orismilast-30mg-bid, events: 21, total: 35}
+  - {treatment: orismilast-40mg-bid, events: 30, total: 38}
+  - {treatment: placebo, events: 27, total: 43}
+  easi-75:
+  - {treatment: orismilast-20mg-bid, events: 18, total: 58}
+  - {treatment: orismilast-30mg-bid, events: 16, total: 61}
+  - {treatment: orismilast-40mg-bid, events: 21, total: 59}
+  - {treatment: placebo, events: 20, total: 55}
+  easi-90:
+  - {treatment: orismilast-20mg-bid, events: 7, total: 39}
+  - {treatment: orismilast-30mg-bid, events: 7, total: 35}
+  - {treatment: orismilast-40mg-bid, events: 10, total: 38}
+  - {treatment: placebo, events: 7, total: 43}
+  iga-success:
+  - {treatment: orismilast-20mg-bid, events: 15, total: 58}
+  - {treatment: orismilast-30mg-bid, events: 15, total: 61}
+  - {treatment: orismilast-40mg-bid, events: 18, total: 59}
+  - {treatment: placebo, events: 5, total: 55}
+  serious-adverse-events:
+  - {treatment: orismilast-20mg-bid, events: 1, total: 58}
+  - {treatment: orismilast-30mg-bid, events: 0, total: 61}
+  - {treatment: orismilast-40mg-bid, events: 1, total: 59}
+  - {treatment: placebo, events: 0, total: 55}
+  withdrawals-adverse-events:
+  - {treatment: orismilast-20mg-bid, events: 8, total: 58}
+  - {treatment: orismilast-30mg-bid, events: 16, total: 61}
+  - {treatment: orismilast-40mg-bid, events: 14, total: 59}
+  - {treatment: placebo, events: 2, total: 55}
+  poem:
+  - {treatment: orismilast-20mg-bid, mean: -9.8, sd: 5.82, total: 36}
+  - {treatment: orismilast-30mg-bid, mean: -9.1, sd: 5.798, total: 35}
+  - {treatment: orismilast-40mg-bid, mean: -10.1, sd: 5.856, total: 38}
+  - {treatment: placebo, mean: -7.5, sd: 6.027, total: 42}
+  dlqi:
+  - {treatment: orismilast-20mg-bid, mean: -7.5, sd: 5.22, total: 36}
+  - {treatment: orismilast-30mg-bid, mean: -8.2, sd: 5.265, total: 35}
+  - {treatment: orismilast-40mg-bid, mean: -9.0, sd: 5.301, total: 38}
+  - {treatment: placebo, mean: -7.5, sd: 5.379, total: 42}
+  pp-nrs:
+  - {treatment: orismilast-20mg-bid, mean: -3.8, sd: 2.28, total: 36}
+  - {treatment: orismilast-30mg-bid, mean: -4.2, sd: 2.307, total: 35}
+  - {treatment: orismilast-40mg-bid, mean: -4.2, sd: 2.342, total: 38}
+  - {treatment: placebo, mean: -3.2, sd: 2.398, total: 42}
+not_extractable:
+  easi: Only the LS-mean percentage change in EASI from baseline to week 16 is reported, not a change in points.
+sources:
+  easi-50: {file: NCT05469464, rows: [], note: 'Outcome measure "Number of Participants Achieving EASI 50 at Weeks 2, 4, 8, 12, 16, and 20", week 16 rows, counts of responders among those analysed at week 16 (observed cases within the ITT population of all randomised and dosed); no imputed week-16 EASI 50 is given'}
+  easi-75: {file: NCT05469464, rows: [], note: 'Outcome measure "Percentage of Participants Achieving EASI75 Response at Week 16", ITT population (all randomised who received at least 1 dose); missing-data handling not stated (the percentages are not whole-number fractions of the ITT counts, so imputed); events = percentage x ITT number, rounded half up'}
+  easi-90: {file: NCT05469464, rows: [], note: 'Outcome measure "Number of Participants Achieving EASI 90 at Weeks 2, 4, 8, 12, 16, and 20", week 16 rows, counts of responders among those analysed at week 16 (observed cases within the ITT population); no imputed week-16 EASI 90 is given'}
+  iga-success: {file: NCT05469464, rows: [], note: 'Outcome measure "IGA-AD 0 or 1 and At Least a 2-point Improvement at Week 16", ITT population; missing-data handling not stated; events = percentage x ITT number, rounded half up'}
+  serious-adverse-events: {file: NCT05469464, rows: [], note: 'Registry adverse event table (seriousNumAffected / seriousNumAtRisk), safety population; same counts as the "Any TESAEs" row of the TEAE outcome measure, baseline through week 20 (16 weeks of treatment and 4 weeks of follow-up)'}
+  withdrawals-adverse-events: {file: NCT05469464, rows: [], note: 'Outcome measure "Number of Participants With TEAE", row "TEAEs leading to study drug discontinuation", safety population (all randomised and dosed), baseline through week 20 (treatment ends at week 16)'}
+  poem: {file: NCT05469464, rows: [], note: 'Outcome measure "Change From Baseline in POEM Score", week 16 row with its number analysed, LS means, ITT population with observed week-16 data; the registry spread is taken as the SE (dispersion type not printed; an SD under 1 point is implausible for POEM), SD from the SE'}
+  dlqi: {file: NCT05469464, rows: [], note: 'Outcome measure "Change From Baseline in DLQI Score", week 16 row with its number analysed, LS means, ITT population with observed week-16 data; the registry spread is taken as the SE (dispersion type not printed; magnitude implies an SE), SD from the SE'}
+  pp-nrs: {file: NCT05469464, rows: [], note: 'Outcome measure "Change From Baseline in the Peak Pruritus NRS Score" (worst itch over the past 24 hours), week 16 row with its number analysed, LS means, ITT population with observed week-16 data; the registry spread is taken as the SE (dispersion type not printed; magnitude implies an SE), SD from the SE'}
+rob2:
+  easi-50:
+    overall: high
+    overall_support: Only observed week-16 responders are counted, with 22% to 43% of the dosed participants missing per arm, more on orismilast, where discontinuation for adverse events was frequent.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: high, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; analysed by randomised group.', missing_outcome_data: 'Week-16 EASI is available for 39 of 58, 35 of 61, 38 of 59 and 43 of 55; missingness is larger and differential on orismilast and likely related to tolerability and response.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind placebo control.', selection_of_the_reported_result: 'A registered secondary outcome reported at the prespecified week-16 time point.'}
+  easi-75:
+    overall: some-concerns
+    overall_support: Randomisation is not described and the handling of the many missing week-16 responses is not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; ITT population analysed by randomised group.', missing_outcome_data: 'All dosed participants are in the denominator, but up to 43% per arm have no week-16 EASI and the imputation method is not stated.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind placebo control.', selection_of_the_reported_result: 'A registered secondary outcome reported at the prespecified week-16 time point.'}
+  easi-90:
+    overall: high
+    overall_support: Only observed week-16 responders are counted, with 22% to 43% of the dosed participants missing per arm, more on orismilast, where discontinuation for adverse events was frequent.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: high, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; analysed by randomised group.', missing_outcome_data: 'Week-16 EASI is available for 39 of 58, 35 of 61, 38 of 59 and 43 of 55; missingness is larger and differential on orismilast and likely related to tolerability and response.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind placebo control.', selection_of_the_reported_result: 'A registered secondary outcome reported at the prespecified week-16 time point.'}
+  iga-success:
+    overall: some-concerns
+    overall_support: Randomisation is not described and the handling of the many missing week-16 responses is not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; ITT population analysed by randomised group.', missing_outcome_data: 'All dosed participants are in the denominator, but up to 43% per arm have no week-16 assessment and the imputation method is not stated.', measurement_of_the_outcome: 'Investigator-assessed IGA-AD under double-blind placebo control.', selection_of_the_reported_result: 'A registered secondary outcome reported at the prespecified week-16 time point.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; all dosed participants counted in their randomised group.', missing_outcome_data: 'Serious adverse events are counted for every dosed participant.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event tables, which match the TEAE outcome measure.'}
+  withdrawals-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; all dosed participants counted in their randomised group.', missing_outcome_data: 'Discontinuation of study drug for adverse events is counted for every dosed participant.', measurement_of_the_outcome: 'Discontinuation of study drug is a recorded event, little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the registered adverse event outcome measure.'}
+  poem:
+    overall: high
+    overall_support: Week-16 changes are missing for 24% to 43% of the dosed participants per arm, more on orismilast, where discontinuation for adverse events was frequent.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: high, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; analysed by randomised group.', missing_outcome_data: 'Week-16 POEM is analysed for 36 of 58, 35 of 61, 38 of 59 and 42 of 55; missingness is large, differential and likely related to tolerability and response.', measurement_of_the_outcome: 'Patient-reported POEM, blinded to treatment.', selection_of_the_reported_result: 'A registered secondary outcome reported at the prespecified week-16 time point.'}
+  dlqi:
+    overall: high
+    overall_support: Week-16 changes are missing for 24% to 43% of the dosed participants per arm, more on orismilast, where discontinuation for adverse events was frequent.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: high, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; analysed by randomised group.', missing_outcome_data: 'Week-16 DLQI is analysed for 36 of 58, 35 of 61, 38 of 59 and 42 of 55; missingness is large, differential and likely related to tolerability and response.', measurement_of_the_outcome: 'Patient-reported DLQI, blinded to treatment.', selection_of_the_reported_result: 'A registered secondary outcome reported at the prespecified week-16 time point.'}
+  pp-nrs:
+    overall: high
+    overall_support: Week-16 changes are missing for 24% to 43% of the dosed participants per arm, more on orismilast, where discontinuation for adverse events was frequent.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: high, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; analysed by randomised group.', missing_outcome_data: 'Week-16 peak pruritus NRS is analysed for 36 of 58, 35 of 61, 38 of 59 and 42 of 55; missingness is large, differential and likely related to tolerability and response.', measurement_of_the_outcome: 'Patient-reported itch NRS, blinded to treatment.', selection_of_the_reported_result: 'A registered secondary outcome reported at the prespecified week-16 time point.'}

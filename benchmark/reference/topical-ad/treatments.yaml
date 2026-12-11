@@ -1,0 +1,33 @@
+treatments:
+- id: ati-1777-2pct
+  name: ATI-1777 2%
+  version: reference-extraction
+  study: nct04598269
+- id: pf-07038124-0-03pct
+  name: PF-07038124 0.03%
+  version: reference-extraction
+  study: nct05375955
+- id: tapinarof-0-5pct
+  name: tapinarof 0.5%
+  version: reference-extraction
+  study: jprn-jrct2031210257
+- id: roflumilast-0-05pct
+  name: roflumilast 0.05%
+  version: reference-extraction
+  study: nct04845620
+- id: ruxolitinib-0-75pct
+  name: ruxolitinib 0.75%
+  version: reference-extraction
+  study: nct04921969
+- id: amtx-100-1-1pct
+  name: AMTX-100 CF 1.1%
+  version: reference-extraction
+  study: nct04313400
+- id: ivarmacitinib-0-5pct
+  name: ivarmacitinib 0.5%
+  version: reference-extraction
+  study: nct04717310
+- id: ivarmacitinib-1pct
+  name: ivarmacitinib 1%
+  version: reference-extraction
+  study: nct04717310

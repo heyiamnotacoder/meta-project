@@ -1,0 +1,44 @@
+id: nct05486208
+label: LY3844583 phase 1 2026 (NCT05486208, Part C)
+registry_ids:
+- NCT05486208
+report: registry_result
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - treatment: ly3844583-1000mg-q2w
+    events: 0
+    total: 18
+  - treatment: placebo
+    events: 0
+    total: 6
+sources:
+  serious-adverse-events:
+    file: NCT05486208
+    rows: []
+    note: 'Outcome measure "Number of Participants With One or More AEs - TEAEs and SAEs", class SAEs,
+      Part C groups only (participants with AD: LY3844583 1000 mg IV q2w for 12 weeks, 18; placebo IV
+      q2w, 6; all randomised who received a dose); the same counts appear in the adverse-events module;
+      the time frame runs to follow-up (up to 183 days), so no count for the 12-week treatment period
+      alone is given; Parts A and B (healthy participants, single and multiple ascending doses) left out'
+rob2:
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Allocation methods are not described in the registry results; the event counts themselves
+      are at low risk.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised and placebo-controlled, but the registry results
+        give no allocation method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with matching placebo IV infusions on the
+        same schedule; analysed in all who received a dose.
+      missing_outcome_data: Counted in all Part C participants who received a dose in each arm.
+      measurement_of_the_outcome: Serious adverse events are recorded the same way in both arms under
+        blinding.
+      selection_of_the_reported_result: The registered primary outcome measure, matching the adverse-events
+        module.

@@ -1,0 +1,12 @@
+id: nct05579899
+label: NCT05579899 (EVO101 cream vs vehicle) 2025
+registry_ids: [NCT05579899]
+report: registry_result
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: IGA response is reported only as a reduction of at least 2 points from baseline at week 8, not as clear or almost clear (IGA 0 or 1).
+  clinician-signs-continuous: EASI at week 8 is reported only as percent change from baseline and BSA only as change from baseline; no end-of-treatment scores are given.
+  patient-symptoms-continuous: Worst-itch pruritus NRS at week 8 is reported only as change from baseline; no end-of-treatment scores are given.
+sources: {}
+rob2: {}

@@ -1,0 +1,302 @@
+id: nct05149313
+label: ADvantage 2025 (NCT05149313)
+pmid: '40985295'
+registry_ids:
+- NCT05149313
+report: journal_publication
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 182
+    total: 220
+  - treatment: placebo
+    events: 72
+    total: 111
+  easi-75:
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 150
+    total: 220
+  - treatment: placebo
+    events: 45
+    total: 111
+  easi-90:
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 94
+    total: 220
+  - treatment: placebo
+    events: 23
+    total: 111
+  iga-success:
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 92
+    total: 220
+  - treatment: placebo
+    events: 27
+    total: 111
+  serious-adverse-events:
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    events: 3
+    total: 220
+  - treatment: placebo
+    events: 1
+    total: 111
+  poem:
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    mean: -11.9
+    sd: 8.01
+    total: 196
+  - treatment: placebo
+    mean: -5.8
+    sd: 7.18
+    total: 87
+  dlqi:
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    mean: -9.5
+    sd: 7.4
+    total: 175
+  - treatment: placebo
+    mean: -8.1
+    sd: 7.62
+    total: 79
+  pp-nrs:
+  - treatment: lebrikizumab-500mg-250mg-q2w
+    mean: -3.476
+    sd: 2.5453
+    total: 203
+  - treatment: placebo
+    mean: -2.183
+    sd: 2.4246
+    total: 92
+sources:
+  easi-50:
+    file: NCT05149313
+    rows: []
+    note: Outcome measure "Percentage of Participants Who Achieved EASI 50 at Weeks 2, 4, 8, 12 and 16",
+      week 16 row (the primary endpoint time), double-blind induction period, full analysis set (all randomised,
+      as randomised; 220 and 111); the page gives percentages only, which are not whole counts of the
+      FAS (missing-data handling not stated); events = percentage x total, rounded half up; arms lebrikizumab
+      500 mg at day 1 and week 2 then 250 mg q2w, and placebo q2w, both with TCS
+  easi-75:
+    file: NCT05149313
+    rows: []
+    note: Primary outcome measure "Percentage of Participants Who Achieved EASI 75 at Week 16", week 16
+      row (the primary endpoint time), double-blind induction period, full analysis set (all randomised,
+      as randomised; 220 and 111); the page gives percentages only, which are not whole counts of the
+      FAS (missing-data handling not stated); events = percentage x total, rounded half up; arms lebrikizumab
+      500 mg at day 1 and week 2 then 250 mg q2w, and placebo q2w, both with TCS
+  easi-90:
+    file: NCT05149313
+    rows: []
+    note: Outcome measure "Percentage of Participants Who Achieved EASI 90 at Weeks 2, 4, 8, 12 and 16",
+      week 16 row (the primary endpoint time), double-blind induction period, full analysis set (all randomised,
+      as randomised; 220 and 111); the page gives percentages only, which are not whole counts of the
+      FAS (missing-data handling not stated); events = percentage x total, rounded half up; arms lebrikizumab
+      500 mg at day 1 and week 2 then 250 mg q2w, and placebo q2w, both with TCS
+  iga-success:
+    file: NCT05149313
+    rows: []
+    note: Outcome measure "Percentage of Participants Who Achieved IGA Score of 0 or 1 and 2-point Improvement
+      at Week 16", week 16 row (the primary endpoint time), double-blind induction period, full analysis
+      set (all randomised, as randomised; 220 and 111); the page gives percentages only, which are not
+      whole counts of the FAS (missing-data handling not stated); events = percentage x total, rounded
+      half up; arms lebrikizumab 500 mg at day 1 and week 2 then 250 mg q2w, and placebo q2w, both with
+      TCS
+  serious-adverse-events:
+    file: NCT05149313
+    rows: []
+    note: 'Adverse-events module, groups "Double-blind Induction Period: Lebrikizumab +TCS" and "Double-blind
+      Induction Period: Placebo +TCS" (220 and 111 at risk), the 16-week double-blind induction period,
+      reported apart from the open-label maintenance period; arms lebrikizumab 500 mg at day 1 and week
+      2 then 250 mg q2w, and placebo q2w, both with TCS'
+  poem:
+    file: NCT05149313
+    rows: []
+    note: Outcome measure "Change From Baseline in POEM Total Score at Weeks 4, 8, 12 and 16", week 16
+      row (the primary endpoint time), double-blind induction period, FAS participants evaluable at week
+      16 (number analysed at week 16); mean with spread, dispersion type not named on the page and taken
+      as the SD (paramType MEAN, its size fits an SD); arms lebrikizumab 500 mg at day 1 and week 2 then
+      250 mg q2w, and placebo q2w, both with TCS
+  dlqi:
+    file: NCT05149313
+    rows: []
+    note: Outcome measure "Change From Baseline in DLQI Total Score at Weeks 2, 4, 8, 12 and 16" (DLQI
+      respondents only; adolescents under 16 had the CDLQI, reported separately and not used), week 16
+      row (the primary endpoint time), double-blind induction period, FAS participants evaluable at week
+      16 (number analysed at week 16); mean with spread, dispersion type not named on the page and taken
+      as the SD (paramType MEAN, its size fits an SD); arms lebrikizumab 500 mg at day 1 and week 2 then
+      250 mg q2w, and placebo q2w, both with TCS
+  pp-nrs:
+    file: NCT05149313
+    rows: []
+    note: Outcome measure "Change From Baseline in Pruritus NRS by Week up to Week 16" (worst itch over
+      the past 24 hours, by week), week 16 row (the primary endpoint time), double-blind induction period,
+      FAS participants evaluable at week 16 (number analysed at week 16); mean with spread, dispersion
+      type not named on the page and taken as the SD (paramType MEAN, its size fits an SD); arms lebrikizumab
+      500 mg at day 1 and week 2 then 250 mg q2w, and placebo q2w, both with TCS
+rob2:
+  easi-50:
+    overall: some-concerns
+    overall_support: Allocation methods are not described in the registry results, and missing week 16
+      data were handled by a method the page does not state.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with lebrikizumab-matched placebo injections
+        on the same q2w schedule; analysed as randomised in the FAS.
+      missing_outcome_data: Percentages are of the whole FAS but are not whole counts of it, so missing
+        week 16 data were imputed by a method the page does not state.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind trial with matching placebo
+        injections.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.
+  easi-75:
+    overall: some-concerns
+    overall_support: Allocation methods are not described in the registry results, and missing week 16
+      data were handled by a method the page does not state.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with lebrikizumab-matched placebo injections
+        on the same q2w schedule; analysed as randomised in the FAS.
+      missing_outcome_data: Percentages are of the whole FAS but are not whole counts of it, so missing
+        week 16 data were imputed by a method the page does not state.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind trial with matching placebo
+        injections.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.
+  easi-90:
+    overall: some-concerns
+    overall_support: Allocation methods are not described in the registry results, and missing week 16
+      data were handled by a method the page does not state.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with lebrikizumab-matched placebo injections
+        on the same q2w schedule; analysed as randomised in the FAS.
+      missing_outcome_data: Percentages are of the whole FAS but are not whole counts of it, so missing
+        week 16 data were imputed by a method the page does not state.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind trial with matching placebo
+        injections.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.
+  iga-success:
+    overall: some-concerns
+    overall_support: Allocation methods are not described in the registry results, and missing week 16
+      data were handled by a method the page does not state.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with lebrikizumab-matched placebo injections
+        on the same q2w schedule; analysed as randomised in the FAS.
+      missing_outcome_data: Percentages are of the whole FAS but are not whole counts of it, so missing
+        week 16 data were imputed by a method the page does not state.
+      measurement_of_the_outcome: Investigator-assessed in a double-blind trial with matching placebo
+        injections.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Allocation methods are not described in the registry results; the event counts themselves
+      are at low risk.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with lebrikizumab-matched placebo injections
+        on the same q2w schedule; analysed as randomised in the FAS.
+      missing_outcome_data: Counted in all participants at risk in each arm of the double-blind induction
+        period.
+      measurement_of_the_outcome: Serious adverse events are recorded the same way in both arms under
+        blinding.
+      selection_of_the_reported_result: Taken from the registered adverse-events module for the double-blind
+        induction period.
+  poem:
+    overall: some-concerns
+    overall_support: Allocation methods are not described, and the observed-case analysis misses more
+      placebo than lebrikizumab participants at week 16.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with lebrikizumab-matched placebo injections
+        on the same q2w schedule; analysed as randomised in the FAS.
+      missing_outcome_data: 'Observed data only: 89% of the lebrikizumab and 78% of the placebo arm contributed
+        week 16 POEM, more missing on placebo.'
+      measurement_of_the_outcome: Participant-reported in a double-blind trial with matching placebo injections.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.
+  dlqi:
+    overall: some-concerns
+    overall_support: Allocation methods are not described, and the observed-case analysis misses more
+      placebo than lebrikizumab participants at week 16.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with lebrikizumab-matched placebo injections
+        on the same q2w schedule; analysed as randomised in the FAS.
+      missing_outcome_data: 'Observed data only: 175 of 220 lebrikizumab and 79 of 111 placebo participants
+        contributed week 16 DLQI, with adolescents on the CDLQI and more missing on placebo.'
+      measurement_of_the_outcome: Participant-reported in a double-blind trial with matching placebo injections.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.
+  pp-nrs:
+    overall: some-concerns
+    overall_support: Allocation methods are not described, and the observed-case analysis misses more
+      placebo than lebrikizumab participants at week 16.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with lebrikizumab-matched placebo injections
+        on the same q2w schedule; analysed as randomised in the FAS.
+      missing_outcome_data: 'Observed data only: 92% of the lebrikizumab and 83% of the placebo arm contributed
+        week 16 itch scores, more missing on placebo.'
+      measurement_of_the_outcome: Participant-reported in a double-blind trial with matching placebo injections.
+      selection_of_the_reported_result: A registered outcome measure reported at its prespecified week
+        16 time point.

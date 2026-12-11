@@ -1,0 +1,51 @@
+id: nct05399368
+label: RPT193 monotherapy phase 2 2026 (NCT05399368)
+registry_ids:
+- NCT05399368
+report: registry_result
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - treatment: rpt193-400mg-od
+    events: 2
+    total: 59
+  - treatment: rpt193-200mg-od
+    events: 0
+    total: 57
+  - treatment: rpt193-50mg-od
+    events: 1
+    total: 57
+  - treatment: placebo
+    events: 0
+    total: 56
+not_extractable:
+  easi: Only the mean percentage change from baseline in EASI at week 16 is reported, not the change in
+    points.
+sources:
+  serious-adverse-events:
+    file: NCT05399368
+    rows: []
+    note: Adverse-events module, serious adverse events by group (59, 57, 57 and 56 at risk, the same
+      numbers as the 16-week TEAE outcome measure); the module gives no time frame, and treatment ran
+      for 16 weeks; arms RPT193 400, 200 and 50 mg oral tablets once daily and matching placebo tablets
+      daily
+rob2:
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Allocation methods are not described, and the period the adverse-events module covers
+      is not stated.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The registry results give no allocation method or baseline table; arm sizes are balanced
+        (56 to 59).
+      deviations_from_intended_interventions: Matching placebo tablets given daily on the same schedule.
+      missing_outcome_data: Serious adverse events are counted in all 229 treated participants.
+      measurement_of_the_outcome: Serious adverse events are defined by regulatory criteria and recorded
+        against a matching placebo.
+      selection_of_the_reported_result: The mandatory adverse-events module reports serious adverse events
+        for every arm.

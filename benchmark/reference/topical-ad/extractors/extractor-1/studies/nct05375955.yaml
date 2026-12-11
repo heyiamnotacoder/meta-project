@@ -1,0 +1,70 @@
+id: nct05375955
+label: PF-07038124 phase 2b 2024 (NCT05375955)
+registry_ids: [NCT05375955]
+report: registry_result
+design: parallel
+outcomes:
+  iga-success:
+  - {treatment: pf-07038124-0-01pct, events: 10, total: 42}
+  - {treatment: pf-07038124-0-03pct, events: 9, total: 42}
+  - {treatment: placebo, events: 5, total: 44}
+  clinician-signs-binary:
+  - {treatment: pf-07038124-0-01pct, events: 11, total: 42}
+  - {treatment: pf-07038124-0-03pct, events: 12, total: 42}
+  - {treatment: placebo, events: 6, total: 44}
+  patient-symptoms-binary:
+  - {treatment: pf-07038124-0-01pct, events: 10, total: 38}
+  - {treatment: pf-07038124-0-03pct, events: 12, total: 34}
+  - {treatment: placebo, events: 6, total: 40}
+  application-site-reactions:
+  - {treatment: pf-07038124-0-01pct, events: 0, total: 42}
+  - {treatment: pf-07038124-0-03pct, events: 0, total: 42}
+  - {treatment: placebo, events: 0, total: 44}
+not_extractable:
+  clinician-signs-continuous: Only the percent change from baseline in EASI (and in affected BSA) is reported, not end-of-treatment scores.
+sources:
+  iga-success: {file: NCT05375955, rows: [], note: 'Primary outcome measure (IGA 0/1 with >=2-point reduction), week 12 (end of treatment), atopic dermatitis arms only, ITT (all randomised); events = percentage x ITT total, rounded half up (11.4%, 23.8%, 21.4%); psoriasis arms not used'}
+  clinician-signs-binary: {file: NCT05375955, rows: [], note: 'Secondary outcome measure EASI-75, week 12, atopic dermatitis arms, ITT (all randomised); events = percentage x ITT total, rounded half up (13.6%, 26.2%, 28.6%)'}
+  patient-symptoms-binary: {file: NCT05375955, rows: [], note: 'Secondary outcome measure ">= 4 points reduction in weekly average PP-NRS", week 12, atopic dermatitis arms, ITT participants with baseline PP-NRS >= 4 (40, 38, 34); events = percentage x total, rounded half up (15.0%, 26.3%, 35.3%); no POEM reported'}
+  application-site-reactions: {file: NCT05375955, rows: [], note: 'Secondary outcome measure "worst severity grades in local skin tolerability" (investigator-graded erythema/oedema at the application site), day 1 to week 12, safety analysis set, atopic dermatitis arms; events = grade 1 or worse (all participants grade 0)'}
+rob2:
+  iga-success:
+    overall: some-concerns
+    overall_support: The posted results give no detail of the randomisation process, and about a fifth of participants had no week-12 assessment with the handling of their missing outcomes not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: The registry describes a randomised, double-blind, vehicle-controlled trial but gives no information on sequence generation, allocation concealment or baseline balance.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled comparison analysed in the ITT set of all randomised participants.
+      missing_outcome_data: Percentages are given over all randomised participants, but only 34, 34 and 29 participants had week-12 EASI data, and how missing IGA outcomes were handled is not stated.
+      measurement_of_the_outcome: IGA is assessed by a blinded clinical evaluator against a standard 5-point scale.
+      selection_of_the_reported_result: IGA success at week 12 is the registered primary outcome, reported for every arm.
+  clinician-signs-binary:
+    overall: some-concerns
+    overall_support: The posted results give no detail of the randomisation process, and about a fifth of participants had no week-12 EASI with the handling of their missing outcomes not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: The registry describes a randomised, double-blind, vehicle-controlled trial but gives no information on sequence generation, allocation concealment or baseline balance.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled comparison analysed in the ITT set of all randomised participants.
+      missing_outcome_data: EASI-75 percentages are over all randomised participants, but only 34, 34 and 29 had a week-12 EASI, and the handling of missing responses is not stated.
+      measurement_of_the_outcome: EASI is assessed by a blinded investigator with a standard method.
+      selection_of_the_reported_result: EASI-75 at week 12 is a registered secondary outcome, reported at every scheduled visit for every arm.
+  patient-symptoms-binary:
+    overall: some-concerns
+    overall_support: The posted results give no detail of the randomisation process, and the handling of missing itch diaries at week 12 is not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: The registry describes a randomised, double-blind, vehicle-controlled trial but gives no information on sequence generation, allocation concealment or baseline balance.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled comparison analysed in ITT participants with a baseline PP-NRS of 4 or more.
+      missing_outcome_data: Responses are given over all ITT participants with baseline PP-NRS >= 4, but week-12 attendance was incomplete and how missing diaries were handled is not stated.
+      measurement_of_the_outcome: Itch is self-reported by participants who were blinded to their treatment.
+      selection_of_the_reported_result: The PP-NRS 4-point response at week 12 is a registered secondary outcome, reported at every scheduled visit.
+  application-site-reactions:
+    overall: some-concerns
+    overall_support: The posted results give no detail of the randomisation process; the other domains are low.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: The registry describes a randomised, double-blind, vehicle-controlled trial but gives no information on sequence generation, allocation concealment or baseline balance.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled comparison in the safety set of all randomised participants who received study treatment.
+      missing_outcome_data: Local tolerability is reported for every participant in the safety set, with no missing grades in the atopic dermatitis arms.
+      measurement_of_the_outcome: Tolerability is graded by a blinded investigator on a standard scale after each application.
+      selection_of_the_reported_result: Local skin tolerability is a registered secondary outcome, reported in every grade for every arm.

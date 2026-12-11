@@ -1,0 +1,58 @@
+id: nct03750643
+label: Ucenprubart phase 1 2025 (NCT03750643, Part C)
+pmid: '40312358'
+registry_ids: [NCT03750643]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-75:
+  - {treatment: ucenprubart-500mg-q2w, events: 10, total: 28}
+  - {treatment: placebo, events: 3, total: 12}
+  iga-success:
+  - {treatment: ucenprubart-500mg-q2w, events: 9, total: 28}
+  - {treatment: placebo, events: 2, total: 12}
+  serious-adverse-events:
+  - {treatment: ucenprubart-500mg-q2w, events: 0, total: 28}
+  - {treatment: placebo, events: 0, total: 12}
+  withdrawals-adverse-events:
+  - {treatment: ucenprubart-500mg-q2w, events: 0, total: 28}
+  - {treatment: placebo, events: 0, total: 12}
+not_extractable: {easi-50: 'EASI-50 is a prespecified secondary endpoint, but its week 12 counts are only in Fig. 5g, whose numbers are not in the text.', easi-90: Only the number of ucenprubart patients with EASI-90 at week 12 can be read from the text (as the base of the maintenance analysis); the placebo count is only in Fig. 5g., easi: 'Only the mean percentage change in EASI from baseline to week 12 is reported, not a change in points.'}
+sources:
+  easi-75:
+    file: pmc:PMC12046042
+    rows: []
+    note: 'Results, "Phase 1 clinical study" (Part C, patients with AD): EASI-75 at week 12, 3/12 placebo and 10/28 ucenprubart; all randomised Part C patients, missing data handled by NRI (Fig. 5 legend)'
+  iga-success:
+    file: pmc:PMC12046042
+    rows: []
+    note: 'Results, "Phase 1 clinical study" (Part C): vIGA-AD 0/1 with a 2-point or greater improvement at week 12 (primary endpoint), 2/12 placebo and 9/28 ucenprubart; all randomised Part C patients, NRI (Fig. 5 legend)'
+  serious-adverse-events:
+    file: pmc:PMC12046042
+    rows: []
+    note: 'Table 1 (safety summary in Part C), "Serious AEs": 0 in both arms; placebo IV N = 12, ucenprubart 500 mg IV N = 28; 12-week treatment period'
+  withdrawals-adverse-events:
+    file: pmc:PMC12046042
+    rows: []
+    note: 'Table 1 (safety summary in Part C), "AEs leading to discontinuation": 0 in both arms; placebo IV N = 12, ucenprubart 500 mg IV N = 28'
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: Allocation methods are not described, and 20% of patients did not complete treatment, with missing data imputed as non-response.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Part C randomised 2:1, but the text does not describe sequence generation or allocation concealment; baseline age, sex, BMI and EASI are broadly similar.', deviations_from_intended_interventions: Triple-blind with treatment-matched IV placebo; all 40 randomised Part C patients are analysed., missing_outcome_data: 3 of 12 placebo and 5 of 28 ucenprubart patients did not complete treatment (2 placebo for lack of efficacy); missing data were imputed as non-response., measurement_of_the_outcome: Investigator-assessed under triple-blind placebo control., selection_of_the_reported_result: A prespecified secondary endpoint (EASI-50/75/90 through week 12) reported at week 12.}
+  iga-success:
+    overall: some-concerns
+    overall_support: Allocation methods are not described, and 20% of patients did not complete treatment, with missing data imputed as non-response.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Part C randomised 2:1, but the text does not describe sequence generation or allocation concealment; baseline age, sex, BMI and EASI are broadly similar.', deviations_from_intended_interventions: Triple-blind with treatment-matched IV placebo; all 40 randomised Part C patients are analysed., missing_outcome_data: 3 of 12 placebo and 5 of 28 ucenprubart patients did not complete treatment (2 placebo for lack of efficacy); missing data were imputed as non-response., measurement_of_the_outcome: Investigator-assessed under triple-blind placebo control., selection_of_the_reported_result: The prespecified primary endpoint at its prespecified week 12 time point.}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Only the randomisation domain raises some concerns, because allocation methods are not described.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Part C randomised 2:1, but the text does not describe sequence generation or allocation concealment; baseline age, sex, BMI and EASI are broadly similar.', deviations_from_intended_interventions: Triple-blind with treatment-matched IV placebo; all 40 randomised Part C patients are analysed., missing_outcome_data: Adverse events are counted in all treated Part C patients (N = 12 and 28)., measurement_of_the_outcome: Adverse events are recorded the same way in both arms under blinding., selection_of_the_reported_result: 'Taken from the Part C safety summary (Table 1), which reports both counts.'}
+  withdrawals-adverse-events:
+    overall: some-concerns
+    overall_support: Only the randomisation domain raises some concerns, because allocation methods are not described.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Part C randomised 2:1, but the text does not describe sequence generation or allocation concealment; baseline age, sex, BMI and EASI are broadly similar.', deviations_from_intended_interventions: Triple-blind with treatment-matched IV placebo; all 40 randomised Part C patients are analysed., missing_outcome_data: Adverse events are counted in all treated Part C patients (N = 12 and 28)., measurement_of_the_outcome: Adverse events are recorded the same way in both arms under blinding., selection_of_the_reported_result: 'Taken from the Part C safety summary (Table 1), which reports both counts.'}

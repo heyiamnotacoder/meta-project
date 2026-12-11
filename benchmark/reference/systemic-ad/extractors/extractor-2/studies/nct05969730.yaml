@@ -1,0 +1,50 @@
+id: nct05969730
+label: Baricitinib vs azathioprine with TCS, 2025 (NCT05969730)
+pmid: '41239194'
+registry_ids: [NCT05969730]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-75:
+  - {treatment: baricitinib-4mg-od, events: 13, total: 20}
+  - {treatment: azathioprine-15-25-od, events: 3, total: 20}
+  serious-adverse-events:
+  - {treatment: baricitinib-4mg-od, events: 0, total: 20}
+  - {treatment: azathioprine-15-25-od, events: 0, total: 20}
+  withdrawals-adverse-events:
+  - {treatment: baricitinib-4mg-od, events: 0, total: 20}
+  - {treatment: azathioprine-15-25-od, events: 0, total: 20}
+  easi:
+  - {treatment: baricitinib-4mg-od, mean: 5.6, sd: 7.51, total: 20}
+  - {treatment: azathioprine-15-25-od, mean: 12.61, sd: 7.51, total: 20}
+not_extractable:
+  iga-success: The abstract says only that vIGA-AD improved in both groups with no significant difference, without numbers.
+  poem: The abstract says only that POEM improved in both groups with no significant difference, without numbers.
+  dlqi: The abstract says only that DLQI improved in both groups with no significant difference, without numbers.
+  pp-nrs: The abstract says only that the itch NRS (not stated to be peak itch) improved in both groups with no significant difference, without numbers.
+sources:
+  easi-75: {file: pubmed:41239194, rows: [], note: 'Abstract results, EASI 75 at week 12 (primary endpoint, end of treatment), 13/20 vs 3/20 of all randomised; missing-data handling not stated'}
+  serious-adverse-events: {file: pubmed:41239194, rows: [], note: 'Abstract results: "no serious adverse events or discontinuations recorded" over the 12 weeks; totals are the randomised arms (20 each)'}
+  withdrawals-adverse-events: {file: pubmed:41239194, rows: [], note: 'Abstract results: "no serious adverse events or discontinuations recorded" over the 12 weeks, so no discontinuations for adverse events; totals are the randomised arms (20 each)'}
+  easi: {file: pubmed:41239194, rows: [], note: 'Abstract results, baseline-adjusted post-treatment mean (SD) EASI at week 12: a follow-up (end-of-treatment) score, entered because no change from baseline is given; totals are the randomised arms (20 each)'}
+rob2:
+  easi-75:
+    overall: high
+    overall_support: An open-label single-centre trial with investigator-assessed EASI, known only from its abstract, raises some concerns in several domains that together lower confidence.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: some-concerns, missing_outcome_data: low, measurement_of_the_outcome: some-concerns, selection_of_the_reported_result: some-concerns}
+    support: {randomisation: 'Randomised 1:1, but the abstract gives no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Open-label, so participants and clinicians knew the treatment; no information on deviations, though all randomised participants appear to be analysed.', missing_outcome_data: 'The primary endpoint is given for all 20 randomised in each arm, and no discontinuations were recorded.', measurement_of_the_outcome: 'Investigator-assessed EASI in an open-label trial; masking of the assessor is not stated in the abstract.', selection_of_the_reported_result: 'The primary endpoint at its stated week-12 time point, but with only the abstract the analysis plan cannot be checked.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the abstract and the trial was open-label; serious adverse events are little open to bias otherwise.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: some-concerns, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Randomised 1:1, but the abstract gives no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Open-label, with no information on deviations.', missing_outcome_data: 'No discontinuations were recorded, so all participants were followed for safety.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'The abstract states plainly that none occurred in either arm.'}
+  withdrawals-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the abstract and the trial was open-label, which could affect decisions to stop treatment.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: some-concerns, missing_outcome_data: low, measurement_of_the_outcome: some-concerns, selection_of_the_reported_result: low}
+    support: {randomisation: 'Randomised 1:1, but the abstract gives no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Open-label, with no information on deviations.', missing_outcome_data: 'No discontinuations were recorded, so all participants are accounted for.', measurement_of_the_outcome: 'Stopping treatment is a decision by unmasked participants and clinicians, though none occurred.', selection_of_the_reported_result: 'The abstract states plainly that none occurred in either arm.'}
+  easi:
+    overall: high
+    overall_support: An open-label single-centre trial with investigator-assessed EASI, known only from its abstract, raises some concerns in several domains that together lower confidence.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: some-concerns, missing_outcome_data: low, measurement_of_the_outcome: some-concerns, selection_of_the_reported_result: some-concerns}
+    support: {randomisation: 'Randomised 1:1, but the abstract gives no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Open-label, so participants and clinicians knew the treatment; no information on deviations.', missing_outcome_data: 'No discontinuations were recorded, so week-12 EASI should be available for all randomised.', measurement_of_the_outcome: 'Investigator-assessed EASI in an open-label trial; masking of the assessor is not stated in the abstract.', selection_of_the_reported_result: 'A baseline-adjusted secondary analysis known only from the abstract, so the analysis plan cannot be checked.'}

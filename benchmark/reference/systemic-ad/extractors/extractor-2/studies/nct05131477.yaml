@@ -1,0 +1,117 @@
+id: nct05131477
+label: Weidinger 2024 (STREAM-AD)
+pmid: '39522654'
+registry_ids: [NCT05131477]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-50:
+  - {treatment: amlitelimab-500mg-250mg-q4w, events: 49, total: 77}
+  - {treatment: amlitelimab-250mg-q4w, events: 41, total: 78}
+  - {treatment: amlitelimab-125mg-q4w, events: 44, total: 77}
+  - {treatment: amlitelimab-625mg-q4w, events: 52, total: 79}
+  - {treatment: placebo, events: 22, total: 79}
+  easi-75:
+  - {treatment: amlitelimab-500mg-250mg-q4w, events: 31, total: 77}
+  - {treatment: amlitelimab-250mg-q4w, events: 30, total: 78}
+  - {treatment: amlitelimab-125mg-q4w, events: 33, total: 77}
+  - {treatment: amlitelimab-625mg-q4w, events: 32, total: 79}
+  - {treatment: placebo, events: 9, total: 79}
+  easi-90:
+  - {treatment: amlitelimab-500mg-250mg-q4w, events: 12, total: 77}
+  - {treatment: amlitelimab-250mg-q4w, events: 11, total: 78}
+  - {treatment: amlitelimab-125mg-q4w, events: 13, total: 77}
+  - {treatment: amlitelimab-625mg-q4w, events: 15, total: 79}
+  - {treatment: placebo, events: 3, total: 79}
+  iga-success:
+  - {treatment: amlitelimab-500mg-250mg-q4w, events: 17, total: 77}
+  - {treatment: amlitelimab-250mg-q4w, events: 11, total: 78}
+  - {treatment: amlitelimab-125mg-q4w, events: 15, total: 77}
+  - {treatment: amlitelimab-625mg-q4w, events: 20, total: 79}
+  - {treatment: placebo, events: 4, total: 79}
+  serious-adverse-events:
+  - {treatment: amlitelimab-500mg-250mg-q4w, events: 2, total: 77}
+  - {treatment: amlitelimab-250mg-q4w, events: 0, total: 78}
+  - {treatment: amlitelimab-125mg-q4w, events: 1, total: 77}
+  - {treatment: amlitelimab-625mg-q4w, events: 5, total: 78}
+  - {treatment: placebo, events: 1, total: 78}
+  easi:
+  - {treatment: amlitelimab-500mg-250mg-q4w, mean: -19.71, sd: 12.731, total: 70}
+  - {treatment: amlitelimab-250mg-q4w, mean: -16.31, sd: 12.329, total: 69}
+  - {treatment: amlitelimab-125mg-q4w, mean: -15.7, sd: 14.226, total: 73}
+  - {treatment: amlitelimab-625mg-q4w, mean: -17.82, sd: 11.73, total: 76}
+  - {treatment: placebo, mean: -7.47, sd: 11.338, total: 69}
+  poem:
+  - {treatment: amlitelimab-500mg-250mg-q4w, mean: -8.28, sd: 7.286, total: 69}
+  - {treatment: amlitelimab-250mg-q4w, mean: -7.23, sd: 7.744, total: 69}
+  - {treatment: amlitelimab-125mg-q4w, mean: -7.19, sd: 7.72, total: 73}
+  - {treatment: amlitelimab-625mg-q4w, mean: -7.32, sd: 7.017, total: 76}
+  - {treatment: placebo, mean: -2.37, sd: 6.867, total: 68}
+  dlqi:
+  - {treatment: amlitelimab-500mg-250mg-q4w, mean: -7.79, sd: 6.832, total: 67}
+  - {treatment: amlitelimab-250mg-q4w, mean: -6.25, sd: 6.246, total: 67}
+  - {treatment: amlitelimab-125mg-q4w, mean: -6.47, sd: 7.835, total: 73}
+  - {treatment: amlitelimab-625mg-q4w, mean: -7.76, sd: 6.265, total: 76}
+  - {treatment: placebo, mean: -2.35, sd: 6.069, total: 68}
+  pp-nrs:
+  - {treatment: amlitelimab-500mg-250mg-q4w, mean: -2.06, sd: 2.539, total: 72}
+  - {treatment: amlitelimab-250mg-q4w, mean: -2.09, sd: 2.497, total: 68}
+  - {treatment: amlitelimab-125mg-q4w, mean: -2.22, sd: 2.275, total: 71}
+  - {treatment: amlitelimab-625mg-q4w, mean: -2.31, sd: 2.301, total: 75}
+  - {treatment: placebo, mean: -0.54, sd: 2.077, total: 66}
+sources:
+  easi-50: {file: NCT05131477, rows: [], note: 'Outcome measure "EASI 50 (Part 1)", week 16 (the primary endpoint time), full analysis set FAS1 with NRI; arms 250 mg with 500 mg loading dose, 250 mg, 125 mg and 62.5 mg q4w (no loading dose; placebo at baseline to mask it) and placebo; events = percentage x number analysed, rounded half up'}
+  easi-75: {file: NCT05131477, rows: [], note: 'Outcome measures "EASI 75 at Week 16 and Week 24 (Part 1)" and "EASI 75 (Part 1)" (same week-16 values), full analysis set FAS1 with NRI; events = percentage x number analysed, rounded half up'}
+  easi-90: {file: NCT05131477, rows: [], note: 'Outcome measure "EASI 90 (Part 1)", week 16, full analysis set FAS1 with NRI; events = percentage x number analysed, rounded half up'}
+  iga-success: {file: NCT05131477, rows: [], note: 'Outcome measure "IGA 0 or 1 and a reduction from baseline >= 2 points (Part 1)", week 16, full analysis set FAS1 with NRI; events = percentage x number analysed, rounded half up'}
+  serious-adverse-events: {file: NCT05131477, rows: [], note: 'Registry adverse event table, Part 1 groups (the placebo-controlled first period, baseline to week 24; Part 2 re-randomised groups excluded); counts match outcome measure "TEAE and any serious TEAE (Part 1)", safety set SAF1; participants at risk as the totals'}
+  easi: {file: NCT05131477, rows: [], note: 'Outcome measure "Absolute change from baseline in EASI (Part 1)", week 16 row with its number analysed, FAS1 observed cases (the primary endpoint is the percentage change, LS means with multiple imputation); the registry gives the spread without naming it, taken as the SD'}
+  poem: {file: NCT05131477, rows: [], note: 'Outcome measure "Absolute change in POEM from baseline (Part 1)", week 16 row with its number analysed, FAS1 observed cases; spread taken as the SD'}
+  dlqi: {file: NCT05131477, rows: [], note: 'Outcome measure "Absolute change in DLQI from baseline (Part 1)", week 16 row with its number analysed, FAS1 observed cases; spread taken as the SD'}
+  pp-nrs: {file: NCT05131477, rows: [], note: 'Outcome measure "Absolute change in weekly average of pruritus NRS from baseline (Part 1)" (0 no itch to 10 worst itch imaginable; not stated to be the daily peak itch), week 16 row with its number analysed, FAS1 observed cases; spread taken as the SD'}
+rob2:
+  easi-50:
+    overall: some-concerns
+    overall_support: 'Randomisation is not described, and missing week-16 responses (up to about 13% per arm) are imputed as non-response.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo-controlled, with placebo given at baseline in the no-loading-dose arms to mask the loading dose; analysed by randomised allocation in FAS1.', missing_outcome_data: 'Non-responder imputation for all randomised participants, with about 4-13% per arm lacking week-16 assessments.', measurement_of_the_outcome: 'Investigator-assessed EASI against matched placebo, so assessors were presumably masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point, among many time points all reported.'}
+  easi-75:
+    overall: some-concerns
+    overall_support: 'Randomisation is not described, and missing week-16 responses (up to about 13% per arm) are imputed as non-response.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo-controlled, with placebo given at baseline in the no-loading-dose arms to mask the loading dose; analysed by randomised allocation in FAS1.', missing_outcome_data: 'Non-responder imputation for all randomised participants, with about 4-13% per arm lacking week-16 assessments.', measurement_of_the_outcome: 'Investigator-assessed EASI against matched placebo, so assessors were presumably masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point, among many time points all reported.'}
+  easi-90:
+    overall: some-concerns
+    overall_support: 'Randomisation is not described, and missing week-16 responses (up to about 13% per arm) are imputed as non-response.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo-controlled, with placebo given at baseline in the no-loading-dose arms to mask the loading dose; analysed by randomised allocation in FAS1.', missing_outcome_data: 'Non-responder imputation for all randomised participants, with about 4-13% per arm lacking week-16 assessments.', measurement_of_the_outcome: 'Investigator-assessed EASI against matched placebo, so assessors were presumably masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point, among many time points all reported.'}
+  iga-success:
+    overall: some-concerns
+    overall_support: 'Randomisation is not described, and missing week-16 responses (up to about 13% per arm) are imputed as non-response.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo-controlled, with placebo given at baseline in the no-loading-dose arms to mask the loading dose; analysed by randomised allocation in FAS1.', missing_outcome_data: 'Non-responder imputation for all randomised participants, with about 4-13% per arm lacking week-16 assessments.', measurement_of_the_outcome: 'Investigator-assessed IGA against matched placebo, so assessors were presumably masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point, among many time points all reported.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: 'Randomisation is not described in the registry results; the safety counts are otherwise complete.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo-controlled, with placebo given at baseline in the no-loading-dose arms to mask the loading dose; analysed by randomised allocation in FAS1.', missing_outcome_data: 'Serious adverse events are counted for every treated participant in Part 1.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event tables.'}
+  easi:
+    overall: some-concerns
+    overall_support: 'Randomisation is not described, and the absolute change is reported for observed cases only.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo-controlled, with placebo given at baseline in the no-loading-dose arms to mask the loading dose; analysed by randomised allocation in FAS1.', missing_outcome_data: 'Observed cases only: EASI at week 16 is missing for about 4-17% per arm, with no imputation.', measurement_of_the_outcome: 'Investigator-assessed EASI against matched placebo, so assessors were presumably masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point, among many time points all reported.'}
+  poem:
+    overall: some-concerns
+    overall_support: 'Randomisation is not described, and the absolute change is reported for observed cases only.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo-controlled, with placebo given at baseline in the no-loading-dose arms to mask the loading dose; analysed by randomised allocation in FAS1.', missing_outcome_data: 'Observed cases only: POEM at week 16 is missing for about 4-17% per arm, with no imputation.', measurement_of_the_outcome: 'Participant-reported POEM against matched placebo, so participants were presumably masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point, among many time points all reported.'}
+  dlqi:
+    overall: some-concerns
+    overall_support: 'Randomisation is not described, and the absolute change is reported for observed cases only.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo-controlled, with placebo given at baseline in the no-loading-dose arms to mask the loading dose; analysed by randomised allocation in FAS1.', missing_outcome_data: 'Observed cases only: DLQI at week 16 is missing for about 4-17% per arm, with no imputation.', measurement_of_the_outcome: 'Participant-reported DLQI against matched placebo, so participants were presumably masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point, among many time points all reported.'}
+  pp-nrs:
+    overall: some-concerns
+    overall_support: 'Randomisation is not described, and the absolute change is reported for observed cases only.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo-controlled, with placebo given at baseline in the no-loading-dose arms to mask the loading dose; analysed by randomised allocation in FAS1.', missing_outcome_data: 'Observed cases only: The itch NRS at week 16 is missing for about 4-17% per arm, with no imputation.', measurement_of_the_outcome: 'Participant-reported itch NRS against matched placebo, so participants were presumably masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point, among many time points all reported.'}

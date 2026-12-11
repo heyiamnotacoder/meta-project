@@ -1,0 +1,17 @@
+id: nct05470114
+label: LEO 138559 vs dupilumab mechanistic trial, 2025 (NCT05470114)
+registry_ids: [NCT05470114]
+report: registry_result
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - {treatment: leo138559-dose-not-reported, events: 0, total: 9}
+  - {treatment: dupilumab-dose-not-reported, events: 0, total: 4}
+sources:
+  serious-adverse-events: {file: NCT05470114, rows: [], note: 'Registry adverse event table (seriousNumAffected / seriousNumAtRisk), groups "LEO 138559" and "Dupixent", treated week 0 to week 16; participants at risk as the totals; doses of both antibodies are not given in the registry results'}
+rob2:
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Described only as randomised; the registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blinded active-comparator design; all participants at risk in each group are counted.', missing_outcome_data: 'Serious adverse events are counted for every participant at risk (9 and 4).', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event tables.'}

@@ -1,0 +1,38 @@
+id: nct05155085
+label: Lirentelimab phase 2, 2024 (NCT05155085)
+registry_ids: [NCT05155085]
+report: registry_result
+design: parallel
+outcomes:
+  easi-75:
+  - {treatment: lirentelimab-300mg-q2w, events: 14, total: 61}
+  - {treatment: placebo, events: 11, total: 61}
+  iga-success:
+  - {treatment: lirentelimab-300mg-q2w, events: 7, total: 61}
+  - {treatment: placebo, events: 5, total: 61}
+  serious-adverse-events:
+  - {treatment: lirentelimab-300mg-q2w, events: 1, total: 65}
+  - {treatment: placebo, events: 3, total: 65}
+not_extractable:
+  easi: Only the LS-mean percentage change in EASI from baseline to week 14 is reported, not a change in points.
+  withdrawals-adverse-events: Adverse events leading to study-drug discontinuation are reported only for the open-label extension period, not for the randomised 14-week main study.
+sources:
+  easi-75: {file: NCT05155085, rows: [], note: 'Primary outcome measure "EASI-75 at Week 14", baseline to week 14, modified ITT population; missing-data handling not stated; events = percentage x number analysed, rounded half up'}
+  iga-success: {file: NCT05155085, rows: [], note: 'Secondary outcome measure "IGA score of 0 or 1 and a 2-point improvement at Week 14", modified ITT population; missing-data handling not stated; events = percentage x number analysed, rounded half up'}
+  serious-adverse-events: {file: NCT05155085, rows: [], note: 'Registry adverse event table, groups "AK002 SC 300 mg (Main Study)" and "Placebo (Main Study)" (the randomised period; OLE groups excluded); participants at risk as the totals'}
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation, and 4 of the 65 treated per arm are outside the modified ITT set with no stated handling of missing responses.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; analysed in the modified ITT population by randomised group.', missing_outcome_data: 'The modified ITT set (61 per arm) excludes 4 of the 65 treated per arm, and the handling of missing week-14 responses is not stated.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind placebo control.', selection_of_the_reported_result: 'The registered primary outcome reported at its prespecified week-14 time point.'}
+  iga-success:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation, and 4 of the 65 treated per arm are outside the modified ITT set with no stated handling of missing responses.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; analysed in the modified ITT population by randomised group.', missing_outcome_data: 'The modified ITT set (61 per arm) excludes 4 of the 65 treated per arm, and the handling of missing week-14 responses is not stated.', measurement_of_the_outcome: 'Investigator-assessed IGA under double-blind placebo control.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-14 time point.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; all participants at risk in each main-study group are counted.', missing_outcome_data: 'Serious adverse events are counted for every participant at risk (65 per arm).', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event tables.'}

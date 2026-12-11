@@ -1,0 +1,46 @@
+id: nct04684485
+label: SCD-044 phase 2, 2025 (NCT04684485)
+registry_ids: [NCT04684485]
+report: registry_result
+design: parallel
+outcomes:
+  easi-75:
+  - {treatment: scd044-low-dose, events: 13, total: 72}
+  - {treatment: scd044-intermediate-dose, events: 8, total: 64}
+  - {treatment: scd044-high-dose, events: 8, total: 53}
+  - {treatment: placebo, events: 6, total: 61}
+  iga-success:
+  - {treatment: scd044-low-dose, events: 7, total: 72}
+  - {treatment: scd044-intermediate-dose, events: 8, total: 64}
+  - {treatment: scd044-high-dose, events: 5, total: 53}
+  - {treatment: placebo, events: 4, total: 61}
+  serious-adverse-events:
+  - {treatment: scd044-low-dose, events: 0, total: 72}
+  - {treatment: scd044-intermediate-dose, events: 0, total: 64}
+  - {treatment: scd044-high-dose, events: 0, total: 53}
+  - {treatment: placebo, events: 0, total: 61}
+not_extractable:
+  easi: Only the mean percentage change in EASI at week 32 is reported (after placebo participants were switched to SCD-044 at week 16), not a change in points within the window.
+  dlqi: The change in DLQI is reported only at week 32, outside the window and after placebo participants were switched to SCD-044 at week 16.
+  poem: The change in POEM is reported only at week 32, outside the window and after placebo participants were switched to SCD-044 at week 16.
+  pp-nrs: Peak pruritus NRS is reported only as the percentage with a 4-point improvement at week 32, not as a change in points within the window.
+sources:
+  easi-75: {file: NCT04684485, rows: [], note: 'Primary outcome measure "Proportion of Subjects Who Achieve >=75% Overall Improvement in EASI Score From Baseline to Week 16", Part 1, week 16; analysis population not described (numbers analysed equal the randomised and safety numbers); missing-data handling not stated; events = percentage x number analysed, rounded half up'}
+  iga-success: {file: NCT04684485, rows: [], note: 'Outcome measure "Proportion of Subjects Who Achieve Score of 0 (Clear) or 1 (Almost Clear) on a 5-point vIGA Scale and >=2 Point Reduction From Baseline to Week 16", Part 1, week 16; analysis population not described; missing-data handling not stated; events = percentage x number analysed, rounded half up'}
+  serious-adverse-events: {file: NCT04684485, rows: [], note: 'Registry adverse event table, Part 1 groups (baseline to week 16, before re-randomisation of placebo), seriousNumAffected / seriousNumAtRisk; agrees with the outcome measure "Adverse Events" (subjects with serious TEAE, Part 1); Part 2 groups not used'}
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: The registry results describe neither the randomisation, the analysis population nor how missing week-16 responses were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo tablets matching SCD-044 in a double-blind trial; the numbers analysed equal the groups randomised.', missing_outcome_data: 'The analysis population and the handling of missing week-16 responses are not stated.', measurement_of_the_outcome: 'Investigator-assessed EASI in a double-blind, placebo-controlled trial.', selection_of_the_reported_result: 'The registered primary outcome reported at its prespecified week-16 time point.'}
+  iga-success:
+    overall: some-concerns
+    overall_support: The registry results describe neither the randomisation, the analysis population nor how missing week-16 responses were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo tablets matching SCD-044 in a double-blind trial; the numbers analysed equal the groups randomised.', missing_outcome_data: 'The analysis population and the handling of missing week-16 responses are not stated.', measurement_of_the_outcome: 'Investigator-assessed vIGA in a double-blind, placebo-controlled trial.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Matching placebo tablets; every participant at risk in each Part 1 group is counted.', missing_outcome_data: 'Serious adverse events are counted for every participant at risk in Part 1.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event table, consistent with the adverse event outcome measure.'}

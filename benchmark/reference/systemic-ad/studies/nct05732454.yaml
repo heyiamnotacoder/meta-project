@@ -1,0 +1,142 @@
+id: nct05732454
+label: Etrasimod after systemic treatment failure 2025 (NCT05732454, Part 1)
+registry_ids:
+- NCT05732454
+report: registry_result
+design: parallel
+outcomes:
+  easi-75:
+  - treatment: etrasimod-2mg-od
+    events: 7
+    total: 30
+  - treatment: placebo
+    events: 4
+    total: 28
+  iga-success:
+  - treatment: etrasimod-2mg-od
+    events: 1
+    total: 30
+  - treatment: placebo
+    events: 2
+    total: 28
+  serious-adverse-events:
+  - treatment: etrasimod-2mg-od
+    events: 0
+    total: 30
+  - treatment: placebo
+    events: 0
+    total: 28
+  withdrawals-adverse-events:
+  - treatment: etrasimod-2mg-od
+    events: 1
+    total: 30
+  - treatment: placebo
+    events: 0
+    total: 28
+not_extractable:
+  easi: Only the LS mean percentage change in EASI from baseline to week 16 is reported, not a change
+    in points.
+sources:
+  easi-75:
+    file: NCT05732454
+    rows: []
+    note: 'Outcome measure "Part 1, DB Period: Percentage of Participants Who Achieved EASI-75 at Week
+      16", week 16, FAS (all randomised, analysed as randomised), missing-data handling not stated; events
+      = percentage x total, rounded half up; the page also prints an unexplained "lowerLimit" beside each
+      percentage, not used'
+  iga-success:
+    file: NCT05732454
+    rows: []
+    note: 'Primary outcome measure "Part 1, DB Period: Percentage of Participants Achieving IGA Response
+      at Week 16" (IGA 0/1 with a reduction of 2 points or more), week 16, FAS with baseline IGA of 2
+      or more (30 and 28), missing-data handling not stated; events = percentage x total, rounded half
+      up; the page also prints an unexplained "lowerLimit" beside each percentage, not used'
+  serious-adverse-events:
+    file: NCT05732454
+    rows: []
+    note: 'Outcome measure "Part 1, DB Period: Number of Participants With Treatment Emergent SAEs" (agrees
+      with the adverse-events module), DB period up to week 16, safety analysis set'
+  withdrawals-adverse-events:
+    file: NCT05732454
+    rows: []
+    note: 'Outcome measure "Part 1, DB Period: Number of Participants With TEAEs Leading to Study Treatment
+      Discontinuation", DB period up to week 16, safety analysis set'
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: Allocation methods are not described and the handling of missing week 16 data is
+      not stated.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls Part 1 randomised and double-blind, but the registry results give
+        no allocation method or baseline table.
+      deviations_from_intended_interventions: Double-blind with matched oral placebo; analysed in the
+        FAS as randomised.
+      missing_outcome_data: Percentages are of the whole FAS, but how missing week 16 data were handled
+        is not stated.
+      measurement_of_the_outcome: Investigator-assessed under double-blind placebo control.
+      selection_of_the_reported_result: A registered secondary outcome measure at its prespecified week
+        16 time point.
+  iga-success:
+    overall: some-concerns
+    overall_support: Allocation methods are not described and the handling of missing week 16 data is
+      not stated.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls Part 1 randomised and double-blind, but the registry results give
+        no allocation method or baseline table.
+      deviations_from_intended_interventions: Double-blind with matched oral placebo; analysed in the
+        FAS as randomised.
+      missing_outcome_data: Percentages are of the whole FAS, but how missing week 16 data were handled
+        is not stated.
+      measurement_of_the_outcome: Investigator-assessed under double-blind placebo control.
+      selection_of_the_reported_result: The registered primary outcome measure at its prespecified week
+        16 time point.
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Only the randomisation domain raises some concerns, because the registry results
+      do not describe allocation.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls Part 1 randomised and double-blind, but the registry results give
+        no allocation method or baseline table.
+      deviations_from_intended_interventions: Double-blind with matched oral placebo once daily; events
+        counted in all treated participants.
+      missing_outcome_data: Counted in the whole DB-period safety analysis set (30 and 28).
+      measurement_of_the_outcome: Adverse events are recorded the same way in both arms under blinding.
+      selection_of_the_reported_result: A registered outcome measure of the DB period, agreeing with the
+        adverse-events module.
+  withdrawals-adverse-events:
+    overall: some-concerns
+    overall_support: Only the randomisation domain raises some concerns, because the registry results
+      do not describe allocation.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls Part 1 randomised and double-blind, but the registry results give
+        no allocation method or baseline table.
+      deviations_from_intended_interventions: Double-blind with matched oral placebo once daily; events
+        counted in all treated participants.
+      missing_outcome_data: Counted in the whole DB-period safety analysis set (30 and 28).
+      measurement_of_the_outcome: Adverse events are recorded the same way in both arms under blinding.
+      selection_of_the_reported_result: A registered outcome measure of the DB period, agreeing with the
+        adverse-events module.

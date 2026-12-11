@@ -1,0 +1,49 @@
+id: nct05127421
+label: NCT05127421 2025 (ruxolitinib cream for facial and/or neck AD)
+pmid: '40132224'
+registry_ids:
+- NCT05127421
+report: journal_publication
+design: parallel
+outcomes:
+  clinician-signs-binary:
+  - treatment: ruxolitinib-1-5pct
+    events: 20
+    total: 54
+  - treatment: placebo
+    events: 4
+    total: 23
+sources:
+  clinician-signs-binary:
+    file: NCT05127421
+    rows: []
+    note: Primary outcome measure "EASI75 of the Head and Neck Region at Week 4", week 4 (end of the 4-week
+      double-blind period; week 8 follows the open-label switch), full analysis population with missing
+      values as non-responders; events = 37.0% x 54 and 17.4% x 23, rounded half up. Head-and-neck EASI-75
+      (the trial primary, in the target region) chosen over overall EASI-75, which is given only for participants
+      with data and whose week-4 percentages (33.3%, 29.2%) do not match the printed week-4 denominators
+      (17, 45).
+rob2:
+  clinician-signs-binary:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the posted results and a sizeable share of participants
+      lacked post-baseline data and were counted as non-responders.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The posted results give no information on sequence generation, allocation concealment
+        or baseline characteristics; arm sizes (23 vs 54) are consistent with unequal allocation but this
+        is not stated.
+      deviations_from_intended_interventions: Double-blind period with a matching vehicle cream, analysed
+        in the full analysis population of all participants who applied study drug.
+      missing_outcome_data: Only about 18 of 23 and 48 of 54 participants had post-baseline EASI data
+        in this decentralised trial; missing values were imputed as non-responders without a reported
+        sensitivity analysis.
+      measurement_of_the_outcome: EASI was scored during a double-blind period with a matching vehicle,
+        so assessors were unlikely to know the allocation.
+      selection_of_the_reported_result: Head-and-neck EASI-75 at week 4 is the registered primary outcome,
+        reported with the other registered time points and the overall EASI-75.

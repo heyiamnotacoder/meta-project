@@ -1,0 +1,67 @@
+id: nct04313400
+label: NCT04313400 (AMTX-100 CF phase I/II) 2025
+registry_ids: [NCT04313400]
+report: registry_result
+design: parallel
+outcomes:
+  iga-success:
+  - {treatment: amtx-100-1-1pct, events: 1, total: 26}
+  - {treatment: placebo, events: 3, total: 31}
+  clinician-signs-binary:
+  - {treatment: amtx-100-1-1pct, events: 5, total: 33}
+  - {treatment: placebo, events: 6, total: 32}
+  patient-symptoms-binary:
+  - {treatment: amtx-100-1-1pct, events: 7, total: 33}
+  - {treatment: placebo, events: 11, total: 32}
+  withdrawals-adverse-events:
+  - {treatment: amtx-100-1-1pct, events: 1, total: 33}
+  - {treatment: placebo, events: 1, total: 32}
+not_extractable:
+  clinician-signs-continuous: EASI (and treated BSA) are reported only as percent change from baseline, with no end-of-treatment or follow-up scores.
+  patient-symptoms-continuous: The weekly average of peak daily pruritus NRS is reported only as percent change from baseline, with no end-of-treatment or follow-up scores.
+sources:
+  iga-success: {file: NCT04313400, rows: [], note: 'Outcome measure 2 (Part 2 primary), vIGA-AD 0/1 with >=2-point reduction at Day 28 (end of treatment, the only time point with this definition; rescue = non-responder); Part 2 randomised groups as analysed (26 and 31 of 33 and 32; "missing subjects in both groups"); events from percentages (3.8%, 9.7%) x totals, rounded half up'}
+  clinician-signs-binary: {file: NCT04313400, rows: [], note: 'Outcome measure 6, EASI-75 at Day 42 (6 weeks after starting a 4-week course, post-treatment follow-up; closest to 12 weeks); Day 28 (end of treatment) is also reported; totals are the denominators the registry prints (33 and 32) although it says subjects were missing and the percentages (14.8%, 20.0%) fit smaller per-visit denominators; events = percentage x total, rounded half up'}
+  patient-symptoms-binary: {file: NCT04313400, rows: [], note: 'Outcome measure 9, >=3-point improvement in the weekly average of peak daily pruritus NRS at Day 42 (post-treatment follow-up, closest to 12 weeks); no POEM and no >=4-point threshold reported; totals are the printed denominators (33 and 32) although the percentages (20.0%, 34.5%) fit smaller per-visit denominators; events = percentage x total, rounded half up'}
+  withdrawals-adverse-events: {file: NCT04313400, rows: [], note: 'Outcome measure 16, Part 2 withdrawals from the study due to TEAEs, baseline through Day 42; all Part 2 participants (adverse-event table at risk 33 and 32)'}
+rob2:
+  iga-success:
+    overall: high
+    overall_support: Outcome data are missing for 7 of 33 active and 1 of 32 vehicle participants without reasons, and the record does not describe how randomisation was done.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: high, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: The record names Part 2 as double-blind and randomised but gives no detail on sequence generation, allocation concealment or baseline balance.
+      deviations_from_intended_interventions: Double-blind comparison with a matched vehicle applied the same way twice daily for 28 days.
+      missing_outcome_data: Only 26 of 33 active and 31 of 32 vehicle participants were analysed, an imbalanced loss with no reasons given, so missingness could depend on the outcome.
+      measurement_of_the_outcome: vIGA-AD rated by investigators in a double-blind trial.
+      selection_of_the_reported_result: The registered Part 2 primary outcome is reported at its prespecified time point.
+  clinician-signs-binary:
+    overall: some-concerns
+    overall_support: The record does not describe randomisation, and the number analysed at each visit is not given although participants were missing in both groups.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: The record names Part 2 as double-blind and randomised but gives no detail on sequence generation, allocation concealment or baseline balance.
+      deviations_from_intended_interventions: Double-blind comparison with a matched vehicle applied the same way twice daily for 28 days.
+      missing_outcome_data: The registry says subjects were missing in both groups but does not say how many at Day 42 or how they were handled.
+      measurement_of_the_outcome: EASI rated by investigators in a double-blind trial.
+      selection_of_the_reported_result: A registered secondary outcome reported at all its prespecified visits.
+  patient-symptoms-binary:
+    overall: some-concerns
+    overall_support: The record does not describe randomisation, and the number analysed at each visit is not given although participants were missing in both groups.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: The record names Part 2 as double-blind and randomised but gives no detail on sequence generation, allocation concealment or baseline balance.
+      deviations_from_intended_interventions: Double-blind comparison with a matched vehicle applied the same way twice daily for 28 days.
+      missing_outcome_data: The registry says subjects were missing in both groups but does not say how many diaries were missing at Day 42 or how they were handled.
+      measurement_of_the_outcome: Itch NRS is self-reported by participants blinded to treatment.
+      selection_of_the_reported_result: A registered secondary outcome reported at its prespecified visits (Day 28 and Day 42).
+  withdrawals-adverse-events:
+    overall: some-concerns
+    overall_support: Only the randomisation process has some concerns, because the record does not describe it.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: The record names Part 2 as double-blind and randomised but gives no detail on sequence generation, allocation concealment or baseline balance.
+      deviations_from_intended_interventions: Double-blind comparison with a matched vehicle applied the same way twice daily for 28 days.
+      missing_outcome_data: Withdrawals are counted for every Part 2 participant (33 and 32).
+      measurement_of_the_outcome: Withdrawal for an adverse event is recorded by blinded investigators and is not open to judgement about the treatment.
+      selection_of_the_reported_result: A registered safety outcome reported over the whole Part 2 period.

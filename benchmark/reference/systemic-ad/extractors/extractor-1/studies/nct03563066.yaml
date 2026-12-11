@@ -1,0 +1,21 @@
+id: nct03563066
+label: Benralizumab intradermal allergen challenge trial 2024 (NCT03563066)
+pmid: '39234416'
+registry_ids: [NCT03563066]
+report: journal_publication
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - {treatment: benralizumab-30mg-q4w, events: 0, total: 9}
+  - {treatment: placebo, events: 0, total: 11}
+sources:
+  serious-adverse-events:
+    file: NCT03563066
+    rows: []
+    note: 'Adverse-events module, serious adverse events, participants at risk; the time frame of adverse-event collection is not stated (treatment on days 0, 28 and 56, last outcome assessment on day 65)'
+rob2:
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the other domains are at low risk for an adverse-event count.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no allocation method or baseline table.', deviations_from_intended_interventions: 'Placebo injections identical in form to benralizumab, and events counted in all participants at risk by arm.', missing_outcome_data: 'Events are counted in all participants at risk (the full analysis set), so no outcome data are missing.', measurement_of_the_outcome: Serious adverse events are recorded the same way in every arm under an identical-appearing placebo., selection_of_the_reported_result: Reported in the registry adverse-events module; no selection among analyses is possible for this count.}

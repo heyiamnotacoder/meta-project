@@ -1,0 +1,99 @@
+id: nct03526861
+label: Tralokinumab in adolescents, 2025 (ECZTRA 6, NCT03526861)
+pmid: '40721559'
+registry_ids: [NCT03526861]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-50:
+  - {treatment: tralokinumab-600mg-300mg-q2w, events: 50, total: 97}
+  - {treatment: tralokinumab-300mg-150mg-q2w, events: 45, total: 98}
+  - {treatment: placebo, events: 13, total: 94}
+  easi-75:
+  - {treatment: tralokinumab-600mg-300mg-q2w, events: 27, total: 97}
+  - {treatment: tralokinumab-300mg-150mg-q2w, events: 28, total: 98}
+  - {treatment: placebo, events: 6, total: 94}
+  easi-90:
+  - {treatment: tralokinumab-600mg-300mg-q2w, events: 17, total: 97}
+  - {treatment: tralokinumab-300mg-150mg-q2w, events: 19, total: 98}
+  - {treatment: placebo, events: 4, total: 94}
+  iga-success:
+  - {treatment: tralokinumab-600mg-300mg-q2w, events: 17, total: 97}
+  - {treatment: tralokinumab-300mg-150mg-q2w, events: 21, total: 98}
+  - {treatment: placebo, events: 4, total: 94}
+  serious-adverse-events:
+  - {treatment: tralokinumab-600mg-300mg-q2w, events: 1, total: 97}
+  - {treatment: tralokinumab-300mg-150mg-q2w, events: 3, total: 98}
+  - {treatment: placebo, events: 5, total: 94}
+  easi:
+  - {treatment: tralokinumab-600mg-300mg-q2w, mean: -18.1, sd: 12.804, total: 97}
+  - {treatment: tralokinumab-300mg-150mg-q2w, mean: -18.1, sd: 13.859, total: 98}
+  - {treatment: placebo, mean: -8.7, sd: 15.513, total: 94}
+  poem:
+  - {treatment: tralokinumab-600mg-300mg-q2w, mean: -8.4, sd: 7.756, total: 94}
+  - {treatment: tralokinumab-300mg-150mg-q2w, mean: -7.8, sd: 7.797, total: 95}
+  - {treatment: placebo, mean: -2.4, sd: 9.327, total: 87}
+  dlqi:
+  - {treatment: tralokinumab-600mg-300mg-q2w, mean: -6.7, sd: 5.817, total: 94}
+  - {treatment: tralokinumab-300mg-150mg-q2w, mean: -6.1, sd: 5.848, total: 95}
+  - {treatment: placebo, mean: -4.1, sd: 6.604, total: 89}
+  pp-nrs:
+  - {treatment: tralokinumab-600mg-300mg-q2w, mean: -3.0, sd: 2.939, total: 96}
+  - {treatment: tralokinumab-300mg-150mg-q2w, mean: -2.7, sd: 2.939, total: 96}
+  - {treatment: placebo, mean: -1.5, sd: 2.877, total: 92}
+sources:
+  easi-50: {file: NCT03526861, rows: [], note: 'Outcome measure "Subjects With at Least 50% Reduction in EASI (EASI50) at Week 16", week 16 (primary endpoint time), full analysis set (randomised and exposed, excluding sites with GCP issues); missing-data handling not stated; initial treatment period arms 300 mg q2w (600 mg loading), 150 mg q2w (300 mg loading), placebo'}
+  easi-75: {file: NCT03526861, rows: [], note: 'Primary outcome measure "Subjects With at Least 75% Reduction in EASI (EASI75) at Week 16", week 16, full analysis set; missing-data handling not stated'}
+  easi-90: {file: NCT03526861, rows: [], note: 'Outcome measure "Subjects With at Least 90% Reduction in EASI (EASI90) at Week 16", week 16, full analysis set; missing-data handling not stated'}
+  iga-success: {file: NCT03526861, rows: [], note: 'Primary outcome measure "Subjects With IGA Score of 0 (Clear) or 1 (Almost Clear) at Week 16", week 16, full analysis set; the registry reports only IGA 0/1 (no 2-point reduction stated); missing-data handling not stated'}
+  serious-adverse-events: {file: NCT03526861, rows: [], note: 'Registry adverse event table, groups "Initial Treatment Period" (week 0 to 16) tralokinumab 300 Q2W, 150 Q2W and placebo; maintenance, open-label and follow-up groups not used; participants at risk as the totals'}
+  easi: {file: NCT03526861, rows: [], note: 'Outcome measure "Change in EASI Score From Baseline to Week 16", LS means, week 16, full analysis set; the registry spread is taken as the SE (dispersion type not printed; an SD under 2 points is implausible for the EASI change), SD from the SE'}
+  poem: {file: NCT03526861, rows: [], note: 'Outcome measure "Change in POEM From Baseline to Week 16", LS means, week 16, FAS with non-missing baseline POEM; the registry spread is taken as the SE (dispersion type not printed; an SD under 1 point is implausible for POEM), SD from the SE'}
+  dlqi: {file: NCT03526861, rows: [], note: 'Outcome measure "Change in Children''s Dermatology Life Quality Index (CDLQI) Score From Baseline to Week 16" (the children''s DLQI, 0-30; adolescent trial, no adult DLQI), LS means, week 16, FAS with non-missing baseline CDLQI; the registry spread is taken as the SE (dispersion type not printed; magnitude implies an SE), SD from the SE'}
+  pp-nrs: {file: NCT03526861, rows: [], note: 'Outcome measure "Change in Adolescent Worst Pruritus NRS (Weekly Average) From Baseline to Week 16" (worst itch over the past 24 hours, 0-10, weekly average), LS means, week 16, FAS with non-missing baseline NRS; the registry spread is taken as the SE (dispersion type not printed; an SD of 0.3 is implausible), SD from the SE'}
+rob2:
+  easi-50:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation, and the analysis set excludes participants from sites with GCP issues with no stated handling of missing week-16 data.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled with matching injections; analysed by randomised group in the full analysis set.', missing_outcome_data: 'The full analysis set leaves out participants randomised at sites with substantial GCP issues, and the handling of missing week-16 data is not stated.', measurement_of_the_outcome: 'Investigator-assessed scores under double-blind placebo control.', selection_of_the_reported_result: 'Registered outcomes reported at their prespecified week-16 time point.'}
+  easi-75:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation, and the analysis set excludes participants from sites with GCP issues with no stated handling of missing week-16 data.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled with matching injections; analysed by randomised group in the full analysis set.', missing_outcome_data: 'The full analysis set leaves out participants randomised at sites with substantial GCP issues, and the handling of missing week-16 data is not stated.', measurement_of_the_outcome: 'Investigator-assessed scores under double-blind placebo control.', selection_of_the_reported_result: 'Registered outcomes reported at their prespecified week-16 time point.'}
+  easi-90:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation, and the analysis set excludes participants from sites with GCP issues with no stated handling of missing week-16 data.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled with matching injections; analysed by randomised group in the full analysis set.', missing_outcome_data: 'The full analysis set leaves out participants randomised at sites with substantial GCP issues, and the handling of missing week-16 data is not stated.', measurement_of_the_outcome: 'Investigator-assessed scores under double-blind placebo control.', selection_of_the_reported_result: 'Registered outcomes reported at their prespecified week-16 time point.'}
+  iga-success:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation, and the analysis set excludes participants from sites with GCP issues with no stated handling of missing week-16 data.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled with matching injections; analysed by randomised group in the full analysis set.', missing_outcome_data: 'The full analysis set leaves out participants randomised at sites with substantial GCP issues, and the handling of missing week-16 data is not stated.', measurement_of_the_outcome: 'Investigator-assessed scores under double-blind placebo control.', selection_of_the_reported_result: 'Registered outcomes reported at their prespecified week-16 time point.'}
+  easi:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation, and the analysis set excludes participants from sites with GCP issues with no stated handling of missing week-16 data.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled with matching injections; analysed by randomised group in the full analysis set.', missing_outcome_data: 'The full analysis set leaves out participants randomised at sites with substantial GCP issues, and the handling of missing week-16 data is not stated.', measurement_of_the_outcome: 'Investigator-assessed scores under double-blind placebo control.', selection_of_the_reported_result: 'Registered outcomes reported at their prespecified week-16 time point.'}
+  poem:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation, and the analysis set excludes participants from sites with GCP issues with no stated handling of missing week-16 data.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled with matching injections; analysed by randomised group in the full analysis set.', missing_outcome_data: 'The full analysis set leaves out participants randomised at sites with substantial GCP issues, and the handling of missing week-16 data is not stated.', measurement_of_the_outcome: 'Patient-reported outcome; participants were blinded to treatment.', selection_of_the_reported_result: 'Registered outcomes reported at their prespecified week-16 time point.'}
+  dlqi:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation, and the analysis set excludes participants from sites with GCP issues with no stated handling of missing week-16 data.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled with matching injections; analysed by randomised group in the full analysis set.', missing_outcome_data: 'The full analysis set leaves out participants randomised at sites with substantial GCP issues, and the handling of missing week-16 data is not stated.', measurement_of_the_outcome: 'Patient-reported outcome; participants were blinded to treatment.', selection_of_the_reported_result: 'Registered outcomes reported at their prespecified week-16 time point.'}
+  pp-nrs:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation, and the analysis set excludes participants from sites with GCP issues with no stated handling of missing week-16 data.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled with matching injections; analysed by randomised group in the full analysis set.', missing_outcome_data: 'The full analysis set leaves out participants randomised at sites with substantial GCP issues, and the handling of missing week-16 data is not stated.', measurement_of_the_outcome: 'Patient-reported outcome; participants were blinded to treatment.', selection_of_the_reported_result: 'Registered outcomes reported at their prespecified week-16 time point.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind placebo-controlled; all participants at risk in each initial-period group are counted.', missing_outcome_data: 'Serious adverse events are counted for every participant at risk in the initial treatment period.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event tables.'}
