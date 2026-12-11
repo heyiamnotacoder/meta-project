@@ -25,8 +25,8 @@ JOINT_REPORT = (
 @dataclass(frozen=True)
 class NotExtracted:
     study: str
-    record: str
-    """Empty when there was no record to extract from."""
+    record: str | None
+    """None when there was no record to extract from."""
     reason: str
 
 
