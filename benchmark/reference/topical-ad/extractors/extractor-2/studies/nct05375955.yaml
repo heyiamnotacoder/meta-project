@@ -1,0 +1,70 @@
+id: nct05375955
+label: NCT05375955 (PF-07038124 phase 2b)
+registry_ids: [NCT05375955]
+report: registry_result
+design: parallel
+outcomes:
+  iga-success:
+  - {treatment: pf-07038124-0-01pct, events: 10, total: 42}
+  - {treatment: pf-07038124-0-03pct, events: 9, total: 42}
+  - {treatment: placebo, events: 5, total: 44}
+  clinician-signs-binary:
+  - {treatment: pf-07038124-0-01pct, events: 11, total: 42}
+  - {treatment: pf-07038124-0-03pct, events: 12, total: 42}
+  - {treatment: placebo, events: 6, total: 44}
+  patient-symptoms-binary:
+  - {treatment: pf-07038124-0-01pct, events: 10, total: 38}
+  - {treatment: pf-07038124-0-03pct, events: 12, total: 34}
+  - {treatment: placebo, events: 6, total: 40}
+  application-site-reactions:
+  - {treatment: pf-07038124-0-01pct, events: 0, total: 42}
+  - {treatment: pf-07038124-0-03pct, events: 0, total: 42}
+  - {treatment: placebo, events: 0, total: 44}
+not_extractable:
+  clinician-signs-continuous: EASI (and affected BSA) are reported only as percent change from baseline, not as end-of-treatment scores.
+sources:
+  iga-success: {file: NCT05375955, rows: [], note: 'Primary outcome measure 1, IGA 0/1 with >=2-point reduction at week 12, ITT (all randomised AD participants: 44, 42, 42); events from percentages (11.4%, 23.8%, 21.4%). Psoriasis cohort arms left out.'}
+  clinician-signs-binary: {file: NCT05375955, rows: [], note: 'Secondary outcome measure 3, EASI-75 at week 12, ITT (44, 42, 42); events from percentages (13.6%, 26.2%, 28.6%).'}
+  patient-symptoms-binary: {file: NCT05375955, rows: [], note: 'Secondary outcome measure 11, >=4-point reduction in weekly average PP-NRS at week 12, ITT participants with baseline PP-NRS >=4 (40, 38, 34); events from percentages (15.0%, 26.3%, 35.3%). No POEM reported.'}
+  application-site-reactions: {file: NCT05375955, rows: [], note: 'Secondary outcome measure 19, worst local skin tolerability grade (investigator-assessed erythema/oedema at the application site) day 1 to week 12, safety set: every AD participant grade 0. Counted as grade >=1. The adverse event section gives only totals per arm, no event terms.'}
+rob2:
+  iga-success:
+    overall: some-concerns
+    overall_support: Randomisation method not described and about a fifth of participants lacked week-12 assessments with the imputation not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: Described as randomised and double-blind, but sequence generation, concealment and baseline characteristics are not given in the registry results.
+      deviations_from_intended_interventions: Double-blind, vehicle-controlled, analysed in the ITT set of all randomised participants.
+      missing_outcome_data: All randomised participants are in the denominator, but only 34, 34 and 29 had week-12 EASI assessments; the handling of missing responses is not stated.
+      measurement_of_the_outcome: IGA assessed by a blinded clinical evaluator.
+      selection_of_the_reported_result: IGA success at week 12 is the registered primary outcome.
+  clinician-signs-binary:
+    overall: some-concerns
+    overall_support: Randomisation method not described and about a fifth of participants lacked week-12 assessments with the imputation not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: Described as randomised and double-blind, but sequence generation, concealment and baseline characteristics are not given in the registry results.
+      deviations_from_intended_interventions: Double-blind, vehicle-controlled, analysed in the ITT set of all randomised participants.
+      missing_outcome_data: All randomised participants are in the denominator, but only 34, 34 and 29 had week-12 EASI assessments; the handling of missing responses is not stated.
+      measurement_of_the_outcome: EASI assessed by a blinded clinical evaluator.
+      selection_of_the_reported_result: EASI-75 is a registered secondary outcome reported at every planned week.
+  patient-symptoms-binary:
+    overall: some-concerns
+    overall_support: Randomisation method not described and missing week-12 diary data with the handling not stated.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: Described as randomised and double-blind, but sequence generation, concealment and baseline characteristics are not given in the registry results.
+      deviations_from_intended_interventions: Double-blind, vehicle-controlled, analysed in the ITT participants with baseline PP-NRS >=4.
+      missing_outcome_data: About a fifth of participants had no week-12 assessment and the handling of missing diary data is not stated.
+      measurement_of_the_outcome: Self-reported itch by participants blinded to treatment.
+      selection_of_the_reported_result: The PP-NRS responder outcome is registered and reported at every planned week.
+  application-site-reactions:
+    overall: some-concerns
+    overall_support: Randomisation method not described in the registry results.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: Described as randomised and double-blind, but sequence generation, concealment and baseline characteristics are not given in the registry results.
+      deviations_from_intended_interventions: Double-blind, vehicle-controlled, assessed in all treated participants.
+      missing_outcome_data: No AD participant has a missing tolerability grade.
+      measurement_of_the_outcome: Tolerability graded by investigators blinded to treatment.
+      selection_of_the_reported_result: Local skin tolerability is a registered secondary outcome reported for every arm.

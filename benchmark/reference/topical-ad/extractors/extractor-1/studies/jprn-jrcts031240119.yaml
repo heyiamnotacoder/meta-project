@@ -1,0 +1,12 @@
+id: jprn-jrcts031240119
+label: Delgocitinib with TCS in children 2026 (jRCTs031240119)
+pmid: '42270460'
+registry_ids: [jRCTs031240119]
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: EASI is reported only as the percentage reduction from baseline after up to 4 weeks (and its difference between groups), with no end-of-treatment scores or spread.
+  application-site-reactions: The abstract says only that the adverse drug reactions with delgocitinib plus TCS were expected local events, with no counts per arm.
+sources: {}
+rob2: {}

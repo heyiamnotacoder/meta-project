@@ -1,0 +1,44 @@
+id: nct05899816
+label: ROCKET-VOYAGER (rocatinlimab vaccine response, NCT05899816)
+registry_ids:
+- NCT05899816
+report: registry_result
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - treatment: rocatinlimab-300mg-300mg-q4w
+    events: 3
+    total: 128
+  - treatment: placebo
+    events: 0
+    total: 68
+not_extractable: {}
+sources:
+  serious-adverse-events:
+    file: NCT05899816
+    rows: []
+    note: Registry adverse event table (seriousNumAffected / seriousNumAtRisk), participants at risk as
+      the totals; rocatinlimab 300 mg SC q4w with a loading dose at week 2; the adverse event time frame
+      is not printed, so the counts are taken to cover the whole 24-week study, as no count to week 16
+      is given
+unusable_design: {}
+rob2:
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise
+      complete.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The registry results give no detail of sequence generation, allocation concealment
+        or baseline balance.
+      deviations_from_intended_interventions: Double-blind with matching placebo injections; every participant
+        at risk in each group is counted.
+      missing_outcome_data: Serious adverse events are counted for every participant at risk.
+      measurement_of_the_outcome: Serious adverse events follow regulatory criteria and are little open
+        to assessor judgement.
+      selection_of_the_reported_result: Taken from the full registry adverse event table.

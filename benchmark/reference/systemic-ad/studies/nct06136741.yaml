@@ -1,0 +1,13 @@
+id: nct06136741
+label: REZOLVE-AD 2026 (rezpegaldesleukin phase 2b, NCT06136741)
+pmid: '42628554'
+registry_ids:
+- NCT06136741
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  easi: Only the mean percentage change in EASI at week 16 (with SEs) and its differences from placebo
+    are reported, not a change in points.
+  serious-adverse-events: The abstract only says there was no evidence of an increased risk of serious
+    or severe adverse events; no counts are given.

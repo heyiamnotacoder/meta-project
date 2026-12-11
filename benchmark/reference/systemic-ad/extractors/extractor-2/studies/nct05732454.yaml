@@ -1,0 +1,46 @@
+id: nct05732454
+label: Etrasimod phase 2/3 Part 1, 2025 (NCT05732454)
+registry_ids: [NCT05732454]
+report: registry_result
+design: parallel
+outcomes:
+  easi-75:
+  - {treatment: etrasimod-2mg-od, events: 7, total: 30}
+  - {treatment: placebo, events: 4, total: 28}
+  iga-success:
+  - {treatment: etrasimod-2mg-od, events: 1, total: 30}
+  - {treatment: placebo, events: 2, total: 28}
+  serious-adverse-events:
+  - {treatment: etrasimod-2mg-od, events: 0, total: 30}
+  - {treatment: placebo, events: 0, total: 28}
+  withdrawals-adverse-events:
+  - {treatment: etrasimod-2mg-od, events: 1, total: 30}
+  - {treatment: placebo, events: 0, total: 28}
+not_extractable:
+  easi: Only the LS-mean percentage change in EASI from baseline to week 16 is reported, not a change in points.
+sources:
+  easi-75: {file: NCT05732454, rows: [], note: 'Outcome measure "Part 1, DB Period: Percentage of Participants Who Achieved EASI-75 at Week 16", week 16 (primary endpoint time), FAS (all randomised, analysed as randomised); missing-data handling not stated; events = percentage x number analysed, rounded half up'}
+  iga-success: {file: NCT05732454, rows: [], note: 'Primary outcome measure "Part 1, DB Period: Percentage of Participants Achieving IGA Response at Week 16" (IGA 0 or 1 with >=2-point reduction), week 16, FAS with baseline IGA >=2; missing-data handling not stated; events = percentage x number analysed, rounded half up'}
+  serious-adverse-events: {file: NCT05732454, rows: [], note: 'Outcome measure "Part 1, DB Period: Number of Participants With Treatment Emergent SAEs", first dose to 16 weeks, DB safety analysis set; same counts as the DB-period groups of the registry adverse event table; OLE groups not used'}
+  withdrawals-adverse-events: {file: NCT05732454, rows: [], note: 'Outcome measure "Part 1, DB Period: Number of Participants With TEAEs Leading to Study Treatment Discontinuation", first dose to 16 weeks, DB safety analysis set'}
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation or how missing week-16 responses were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matched oral placebo; FAS analysed as randomised.', missing_outcome_data: 'All randomised participants are in the denominator, but the number with missing week-16 EASI and its handling are not stated.', measurement_of_the_outcome: 'Investigator-assessed EASI under double-blind placebo control.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}
+  iga-success:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation or how missing week-16 responses were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matched oral placebo; FAS analysed as randomised.', missing_outcome_data: 'All randomised participants with baseline IGA >=2 are in the denominator, but the number with missing week-16 IGA and its handling are not stated.', measurement_of_the_outcome: 'Investigator-assessed IGA under double-blind placebo control.', selection_of_the_reported_result: 'The registered primary outcome at its prespecified week-16 time point.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matched oral placebo; every treated participant counted.', missing_outcome_data: 'Serious adverse events are counted for every participant in the DB safety analysis set (30 and 28).', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'A registered outcome over the prespecified 16-week DB period.'}
+  withdrawals-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matched oral placebo; every treated participant counted.', missing_outcome_data: 'Discontinuations for adverse events are counted for every participant in the DB safety analysis set (30 and 28).', measurement_of_the_outcome: 'Stopping treatment because of an adverse event is recorded under blinding and little open to judgement.', selection_of_the_reported_result: 'A registered outcome over the prespecified 16-week DB period.'}

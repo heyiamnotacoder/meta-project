@@ -1,0 +1,79 @@
+id: nct04678882
+label: Japanese paediatric dupilumab phase 3 2024 (NCT04678882)
+pmid: '38735810'
+registry_ids:
+- NCT04678882
+report: journal_publication
+design: parallel
+outcomes:
+  easi-75:
+  - treatment: dupilumab-paediatric-dose
+    events: 13
+    total: 30
+  - treatment: placebo
+    events: 6
+    total: 32
+  iga-success:
+  - treatment: dupilumab-paediatric-dose
+    events: 3
+    total: 30
+  - treatment: placebo
+    events: 3
+    total: 32
+not_extractable:
+  easi: Only the LS mean difference in percentage change in EASI at week 16 and its p-value are reported.
+  pp-nrs: Only the LS mean difference in percentage change in worst daily itch NRS at week 16 (ages 6
+    to <12) and its p-value are reported.
+sources:
+  easi-75:
+    file: pubmed:38735810
+    rows: []
+    note: Abstract results, primary endpoint, week 16; percentages of the randomised arms (n = 30 and
+      32); analysis set and missing-data handling not stated; events = percentage x arm size, rounded
+      half up
+  iga-success:
+    file: pubmed:38735810
+    rows: []
+    note: Abstract results, week 16; the abstract reports only IGA 0/1 (no 2-point reduction stated),
+      used as such; percentages of the randomised arms (n = 30 and 32); events = percentage x arm size,
+      rounded half up
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: Only the abstract is available, so the randomisation and the handling of missing
+      data cannot be checked.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: Described as randomised, with no detail of sequence generation, allocation concealment
+        or baseline balance in the abstract.
+      deviations_from_intended_interventions: Double-blind and placebo-controlled; the percentages are
+        of the arms as randomised.
+      missing_outcome_data: The abstract does not say how many week-16 responses were missing or how they
+        were handled.
+      measurement_of_the_outcome: Investigator-assessed EASI in a double-blind trial.
+      selection_of_the_reported_result: The stated primary endpoint at its stated week-16 time point.
+  iga-success:
+    overall: some-concerns
+    overall_support: Only the abstract is available, so the randomisation and the handling of missing
+      data cannot be checked.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: Described as randomised, with no detail of sequence generation, allocation concealment
+        or baseline balance in the abstract.
+      deviations_from_intended_interventions: Double-blind and placebo-controlled; the percentages are
+        of the arms as randomised.
+      missing_outcome_data: The abstract does not say how many week-16 responses were missing or how they
+        were handled.
+      measurement_of_the_outcome: Investigator-assessed IGA in a double-blind trial.
+      selection_of_the_reported_result: A stated key secondary endpoint at its stated week-16 time point.
+unusable_design: {}

@@ -1,0 +1,70 @@
+id: nct04684485
+label: SCD-044 phase 2 2025 (NCT04684485)
+registry_ids: [NCT04684485]
+report: registry_result
+design: parallel
+outcomes:
+  easi-75:
+  - {treatment: scd044-dose1, events: 13, total: 72}
+  - {treatment: scd044-dose2, events: 8, total: 64}
+  - {treatment: scd044-dose3, events: 8, total: 53}
+  - {treatment: placebo, events: 6, total: 61}
+  iga-success:
+  - {treatment: scd044-dose1, events: 7, total: 72}
+  - {treatment: scd044-dose2, events: 8, total: 64}
+  - {treatment: scd044-dose3, events: 5, total: 53}
+  - {treatment: placebo, events: 4, total: 61}
+  serious-adverse-events:
+  - {treatment: scd044-dose1, events: 0, total: 72}
+  - {treatment: scd044-dose2, events: 0, total: 64}
+  - {treatment: scd044-dose3, events: 0, total: 53}
+  - {treatment: placebo, events: 0, total: 61}
+not_extractable:
+  easi: 'Only the mean percentage change in EASI at week 32 is reported (after placebo participants had switched to SCD-044), not a change in points, and nothing falls in the 8 to 16 week window.'
+  poem: 'Change in POEM is reported only at week 32 (Part 2, after placebo participants had switched to SCD-044); nothing falls in the 8 to 16 week window.'
+  dlqi: 'Change in DLQI is reported only at week 32 (Part 2, after placebo participants had switched to SCD-044); nothing falls in the 8 to 16 week window.'
+  pp-nrs: 'Only the proportion with a 4-point or greater improvement in PP-NRS at week 32 is reported, not the mean change, and nothing falls in the 8 to 16 week window.'
+sources:
+  easi-75:
+    file: NCT04684485
+    rows: []
+    note: 'Primary outcome measure "Proportion of Subjects Who Achieve >=75% Overall Improvement in EASI Score From Baseline to Week 16", week 16 (Part 1 randomised period; primary endpoint time); analysis population not named (denominators equal the Part 1 safety groups, 61, 72, 64, 53), missing-data handling not stated; events = percentage x total, rounded half up; arms SCD-044 tablets low, intermediate and high dose (Doses 1 to 3; doses in mg and frequency not given) and matching placebo tablets'
+  iga-success:
+    file: NCT04684485
+    rows: []
+    note: 'Outcome measure "Proportion of Subjects Who Achieve Score of 0 or 1 on a 5-point vIGA Scale and >=2 Point Reduction From Baseline to Week 16", week 16 (Part 1); analysis population not named (same denominators as EASI-75), missing-data handling not stated; events = percentage x total, rounded half up'
+  serious-adverse-events:
+    file: NCT04684485
+    rows: []
+    note: 'Adverse-events module, Part 1 groups (61, 72, 64 and 53 at risk), the 16-week randomised Part 1, reported apart from the Part 2 extension groups; no serious adverse events in any Part 1 arm (outcome measure "Adverse Events", row "Subjects with serious TEAE", gives the same)'
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: 'Allocation methods, the analysis population and the handling of missing week 16 data are not described in the registry results.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo tablets; denominators equal the numbers treated in Part 1.'
+      missing_outcome_data: 'Percentages are given over all treated participants, but the page does not say how missing week 16 data were handled.'
+      measurement_of_the_outcome: 'Investigator-assessed in a double-blind, placebo-controlled trial.'
+      selection_of_the_reported_result: 'A registered outcome measure reported for every arm at its prespecified week 16 time point.'
+  iga-success:
+    overall: some-concerns
+    overall_support: 'Allocation methods, the analysis population and the handling of missing week 16 data are not described in the registry results.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo tablets; denominators equal the numbers treated in Part 1.'
+      missing_outcome_data: 'Percentages are given over all treated participants, but the page does not say how missing week 16 data were handled.'
+      measurement_of_the_outcome: 'Investigator-assessed in a double-blind, placebo-controlled trial.'
+      selection_of_the_reported_result: 'A registered outcome measure reported for every arm at its prespecified week 16 time point.'
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo tablets.'
+      missing_outcome_data: 'Serious adverse events are counted in all treated participants of Part 1.'
+      measurement_of_the_outcome: 'Serious adverse events are defined by regulatory criteria and recorded in a double-blind trial.'
+      selection_of_the_reported_result: 'The mandatory adverse-events module reports serious adverse events for every Part 1 arm, matching the registered adverse-event outcome measure.'

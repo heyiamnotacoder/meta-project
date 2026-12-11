@@ -1,0 +1,86 @@
+id: nct03832010
+label: NCT03832010 2024 (Steroid-reducing Effects of Crisaborole)
+registry_ids:
+- NCT03832010
+report: registry_result
+design: parallel
+outcomes:
+  clinician-signs-continuous:
+  - treatment: crisaborole-2pct
+    mean: 25.78
+    sd: 7.9
+    total: 4
+  - treatment: placebo
+    mean: 18.3
+    sd: 9.62
+    total: 13
+  patient-symptoms-continuous:
+  - treatment: crisaborole-2pct
+    mean: 4.0
+    sd: 1.73
+    total: 3
+  - treatment: placebo
+    mean: 2.38
+    sd: 2.26
+    total: 13
+sources:
+  clinician-signs-continuous:
+    file: NCT03832010
+    rows: []
+    note: Secondary outcome measure "Eczema Severity Assessed by SCORAD Score", Day 90 (closest to 12
+      weeks; Day 30 is the other in-window visit), participants with data (no imputation; 4, 5 and 8 of
+      8, 7 and 9 randomised); spread taken as the SD (the dispersion type is not printed; values match
+      the baseline SDs). Vehicle (17.20, 8.74, n=5) and the Aquaphor emollient control (18.99, 10.66,
+      n=8) both map to placebo and are combined (n=13, mean 18.30, SD 9.62). Crisaborole concentration
+      is not stated (FDA-approved crisaborole). Triamcinolone 0.1% and hydrocortisone 2.5% as second-line
+      TCS in every arm are ignored as background.
+  patient-symptoms-continuous:
+    file: NCT03832010
+    rows: []
+    note: Secondary outcome measure "Severity of Itching as Assessed by Pruritus Score" (0-10 itch NRS,
+      not stated as peak itch, so an other itch scale; no POEM reported), Day 90, participants with data
+      (3, 5 and 8); spread taken as the SD. Vehicle (2.8, 2.17, n=5) and Aquaphor control (2.125, 2.42,
+      n=8) combined as placebo (n=13, mean 2.38, SD 2.26). Background TCS in every arm ignored.
+rob2:
+  clinician-signs-continuous:
+    overall: high
+    overall_support: Half of the crisaborole arm and some of the vehicle arm have no day-90 SCORAD, with
+      no imputation.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: Randomisation and allocation concealment are not described; baseline SCORAD is similar
+        but CDLQI differs between arms.
+      deviations_from_intended_interventions: Crisaborole and vehicle were supplied in unidentifiable
+        packaging with identical instructions, so participants and carers were blinded.
+      missing_outcome_data: Day-90 SCORAD is available for 4 of 8 crisaborole and 5 of 7 vehicle participants
+        (withdrawals and losses to follow-up), analysed as observed.
+      measurement_of_the_outcome: SCORAD is clinician-assessed, and the allocation was blinded by unidentifiable
+        packaging.
+      selection_of_the_reported_result: SCORAD at days 0, 30 and 90 is a registered secondary outcome
+        and all three time points are reported.
+  patient-symptoms-continuous:
+    overall: high
+    overall_support: Day 90 itch scores are available for only 16 of 24 randomised participants, 3 of
+      8 in the crisaborole arm.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: high
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The posted results give no information on sequence generation or allocation concealment;
+        baseline itch scores are similar across arms.
+      deviations_from_intended_interventions: Study creams were supplied in unidentifiable packaging with
+        identical instructions in every arm, so participants and carers were unlikely to know the allocation.
+      missing_outcome_data: Day 90 itch scores are available for 3 of 8, 5 of 7 and 8 of 9 participants,
+        with no imputation; missingness may relate to disease course.
+      measurement_of_the_outcome: Itch is self-reported by participants or carers who received the study
+        creams in unidentifiable packaging.
+      selection_of_the_reported_result: The pruritus score is a registered secondary outcome reported
+        at every planned visit.

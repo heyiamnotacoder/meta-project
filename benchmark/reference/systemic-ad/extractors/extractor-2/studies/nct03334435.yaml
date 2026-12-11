@@ -1,0 +1,10 @@
+id: nct03334435
+label: Baricitinib 200-week re-randomised substudy, 2025 (NCT03334435)
+pmid: '41306112'
+registry_ids: [NCT03334435]
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: Only vIGA-AD (0,1) rates at weeks 52 and 200 in patients continuing baricitinib 4 mg are reported, with no numbers in the 8-16-week window and none for the down-titration or placebo arms of the week-52 re-randomisation.
+  easi-75: Only EASI-75 rates at weeks 52 and 200 in patients continuing baricitinib 4 mg are reported, with no numbers in the 8-16-week window and none for the down-titration or placebo arms of the week-52 re-randomisation.

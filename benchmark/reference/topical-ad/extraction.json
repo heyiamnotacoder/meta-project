@@ -1,0 +1,352 @@
+{
+  "livingMetaAnalysis": "topical-ad",
+  "studies": [
+    {
+      "study": "nct04598269",
+      "trial": "NCT04598269",
+      "record": "pubmed:38299059",
+      "split": "held-out",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT04598269",
+        "sha256": "a77e3a5135f9e74fd686617f8e90aa61c607d748ae58d657f9a30bcfa6149d16"
+      }
+    },
+    {
+      "study": "nct04615962",
+      "trial": "NCT04615962",
+      "record": "pubmed:38047249",
+      "split": "tuning",
+      "source": {
+        "kind": "pmc_xml",
+        "ref": "PMC10690700",
+        "sha256": "84114ccabb0ab58b14b5e87a5b035a73723e351ae4984dc59d68c2906afd2095"
+      }
+    },
+    {
+      "study": "ntr6679",
+      "trial": "NTR6679",
+      "record": "pubmed:39806719",
+      "split": "tuning",
+      "source": {
+        "kind": "pmc_xml",
+        "ref": "PMC11667327",
+        "sha256": "ca11468c4f94d7222c70c8ed5bbc1b4c90463804dc2d1a1e0fc9c7b90f14b586"
+      }
+    },
+    {
+      "study": "nct03832010",
+      "trial": "NCT03832010",
+      "record": "clinicaltrials.gov:NCT03832010",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT03832010",
+        "sha256": "f3f105d7176a6a8977125862f85567e538480ab283283c077fb05821b01dd003"
+      }
+    },
+    {
+      "study": "nct05607901",
+      "trial": "NCT05607901",
+      "record": "pubmed:39114823",
+      "split": "tuning",
+      "source": {
+        "kind": "pmc_xml",
+        "ref": "PMC11303293",
+        "sha256": "0618dfce8221e2d86b270998b911e3aabfffb8a0c3e2c13c0dcb93f6209073b3"
+      }
+    },
+    {
+      "study": "nct05127421",
+      "trial": "NCT05127421",
+      "record": "pubmed:40132224",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05127421",
+        "sha256": "977833bb253790de1003ecae5f2f0752bc2bd33d1b517a213b32712ce977e666"
+      }
+    },
+    {
+      "study": "zainal-adlishah-2024-clobetasone",
+      "trial": "zainal-adlishah-2024-clobetasone",
+      "record": "pubmed:39220237",
+      "split": "held-out",
+      "source": {
+        "kind": "pmc_xml",
+        "ref": "PMC11366279",
+        "sha256": "f31547a81b7575f201b349d9fdd0eace35eb12b4552c7a8c7e503cb8286871ea"
+      }
+    },
+    {
+      "study": "igarashi-2024-tapinarof",
+      "trial": "igarashi-2024-tapinarof",
+      "record": "pubmed:39269202",
+      "split": "held-out",
+      "source": {
+        "kind": "abstract",
+        "ref": "pubmed:39269202",
+        "sha256": "1d1d04b745c220c02ff87b461b73a55d19ceef37e82501ca4976a9d3e21e882d"
+      }
+    },
+    {
+      "study": "nct05375955",
+      "trial": "NCT05375955",
+      "record": "clinicaltrials.gov:NCT05375955",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05375955",
+        "sha256": "6590753a301488b6594cf6f7a6b04b981db6be3488b85a9c6a475d8a0db4e1fd"
+      }
+    },
+    {
+      "study": "jprn-jrct2031210257",
+      "trial": "JPRN-jRCT2031210257",
+      "record": "pubmed:39676466",
+      "split": "held-out",
+      "source": {
+        "kind": "pmc_xml",
+        "ref": "PMC11807361",
+        "sha256": "bf2d918618e3fd7bd8e8080370dfc552cef8971207ef626066c1a2fe89e4fb77"
+      }
+    },
+    {
+      "study": "chictr2100054340",
+      "trial": "ChiCTR2100054340",
+      "record": "pubmed:39873962",
+      "split": "tuning",
+      "source": {
+        "kind": "abstract",
+        "ref": "pubmed:39873962",
+        "sha256": "79d4f9a13e85ee639f00a53e59c6dabbfd60d975aebf4e880425202881f29b8d"
+      }
+    },
+    {
+      "study": "nct04845620",
+      "trial": "NCT04845620",
+      "record": "pubmed:39980188",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT04845620",
+        "sha256": "b89d0e6429bd2fcac817c0eae0676e010265ba3beaee222b356df74602a1d158"
+      }
+    },
+    {
+      "study": "tingting-2025-corticosteroid",
+      "trial": "tingting-2025-corticosteroid",
+      "record": "pubmed:39993425",
+      "split": "tuning",
+      "source": {
+        "kind": "abstract",
+        "ref": "pubmed:39993425",
+        "sha256": "8d184e2ef823925cec9e6f259fd5862487749713dd7a7963c982aa5b8c061771"
+      }
+    },
+    {
+      "study": "nct05579899",
+      "trial": "NCT05579899",
+      "record": "clinicaltrials.gov:NCT05579899",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05579899",
+        "sha256": "c3e22632e3f1c8478292cf775d3ea2407c7ea05e91aa11a3235dd91442189aeb"
+      }
+    },
+    {
+      "study": "nct05200403",
+      "trial": "NCT05200403",
+      "record": "clinicaltrials.gov:NCT05200403",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05200403",
+        "sha256": "6d36b76137e8e6b92e841eb5e5139f5a7e4ef545c16e87237e2810e4fb7aed09"
+      }
+    },
+    {
+      "study": "nct04921969",
+      "trial": "NCT04921969",
+      "record": "pubmed:40378883",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT04921969",
+        "sha256": "f26fca5526fb4cf0c74913a846bcf6c7350515d193dc08169a5edac4bf0b42aa"
+      }
+    },
+    {
+      "study": "nct04313400",
+      "trial": "NCT04313400",
+      "record": "clinicaltrials.gov:NCT04313400",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT04313400",
+        "sha256": "4c0568a832eb149882c99ad918d758fe2d17344e9ff84ec6e74b7af3635d769f"
+      }
+    },
+    {
+      "study": "ctr20231413",
+      "trial": "CTR20231413",
+      "record": "pubmed:40960153",
+      "split": "tuning",
+      "source": {
+        "kind": "pmc_xml",
+        "ref": "PMC13682827",
+        "sha256": "3d3517e2afa16e5dd1ade286cb1e51f7c95a662015b04da280272753890fccb6"
+      }
+    },
+    {
+      "study": "zhang-2025-pumecitinib",
+      "trial": "zhang-2025-pumecitinib",
+      "record": "pubmed:40973120",
+      "split": "tuning",
+      "source": {
+        "kind": "abstract",
+        "ref": "pubmed:40973120",
+        "sha256": "6e5c33afdea1da9a6e9ac84c3ab8d769fe02836111fc228bf6bce199968b3266"
+      }
+    },
+    {
+      "study": "nct04717310",
+      "trial": "NCT04717310",
+      "record": "pubmed:41317338",
+      "split": "tuning",
+      "source": {
+        "kind": "abstract",
+        "ref": "pubmed:41317338",
+        "sha256": "15605d1c15bc6a51b0c20a87dffe907a0008f8a8f3701b51f2c6102135eb9976"
+      }
+    },
+    {
+      "study": "ctri-2022-07-044136",
+      "trial": "CTRI/2022/07/044136",
+      "record": "pubmed:41585823",
+      "split": "tuning",
+      "source": {
+        "kind": "pmc_xml",
+        "ref": "PMC12830026",
+        "sha256": "7acf423a3b250bd6d2236a523f8611a78f52cf66f5aeb30e20903c537d3a61a6"
+      }
+    },
+    {
+      "study": "jprn-jrcts031240119",
+      "trial": "JPRN-jRCTs031240119",
+      "record": "pubmed:42270460",
+      "split": "tuning",
+      "source": {
+        "kind": "abstract",
+        "ref": "pubmed:42270460",
+        "sha256": "ba3d89a09dfc4595f4f7f3bf2ba22b269728b47d77d15e6d21ecb6ec4eac132d"
+      }
+    },
+    {
+      "study": "nct06238817",
+      "trial": "NCT06238817",
+      "record": "pubmed:42473690",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT06238817",
+        "sha256": "fcc1449fe29935a69cc16593f656eac04116b1df8d2b98325248efae4b06b8de"
+      }
+    }
+  ],
+  "leftOut": [
+    {
+      "trial": "NCT00120523",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03745638",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03745651",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT04664153",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT02118766",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT02118792",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03645057",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT04040192",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT04360187",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT05014568",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT05032859",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT04114097",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT04773587",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT04773600",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT01037881",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03725722",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT04530643",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03011892",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "EUCTR2012-002412-95",
+      "reason": "no source text: the daily run finds no posted results, open full text or abstract for its record (its PubMed record has no abstract)"
+    },
+    {
+      "trial": "chakraborty-2024-crisaborole",
+      "reason": "no source text: the daily run finds no posted results, open full text or abstract for its record (its PubMed record has no abstract)"
+    },
+    {
+      "trial": "NCT04992546",
+      "reason": "no source text: the daily run finds no posted results, open full text or abstract for its record (its PubMed record has no abstract)"
+    },
+    {
+      "trial": "gowda-2026-tofacitinib",
+      "reason": "no source text: the daily run finds no posted results, open full text or abstract for its record (its PubMed record has no abstract)"
+    }
+  ],
+  "signedOff": {
+    "by": "Dhruvik",
+    "date": "2026-12-11"
+  }
+}

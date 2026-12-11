@@ -1,0 +1,15 @@
+id: nct05607901
+label: Bahaa 2024
+pmid: '39114823'
+registry_ids: [NCT05607901]
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: mEASI is reported (mean and SD) only at baseline and after four months of treatment (about 17 weeks), outside the 1 to 16 week window; earlier visits appear only in Figure 2 without numbers.
+  application-site-reactions: Burning sensation and erythema (Table 3) are counted only over the whole four months of treatment (about 17 weeks), outside the 1 to 16 week window.
+  pigmentation-changes: Hypopigmentation is reported only as a p-value comparing the arms over four months, with no counts.
+  skin-thinning: Skin atrophy (Table 3) is counted only over the whole four months of treatment (about 17 weeks), outside the 1 to 16 week window.
+  withdrawals-adverse-events: Two tacrolimus participants left after developing asthma that needed inhaled steroids, counted only over the whole four months of treatment, outside the 1 to 16 week window.
+sources: {}
+rob2: {}

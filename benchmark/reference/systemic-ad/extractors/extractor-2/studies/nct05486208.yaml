@@ -1,0 +1,17 @@
+id: nct05486208
+label: LY3844583 phase 1, 2026 (NCT05486208)
+registry_ids: [NCT05486208]
+report: registry_result
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - {treatment: ly3844583-1000mg-q2w, events: 0, total: 18}
+  - {treatment: placebo, events: 0, total: 6}
+sources:
+  serious-adverse-events: {file: NCT05486208, rows: [], note: 'Primary outcome measure "Number of Participants With One or More AEs - TEAEs and SAEs" (SAE row) and the registry adverse event table, Part C only (participants with atopic dermatitis, 1000 mg IV q2w or placebo IV q2w for 12 weeks); Parts A and B (healthy participants) left out; all randomised who received a dose; counted from baseline to follow-up (up to 183 days), as no count to week 12 is given'}
+rob2:
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matching placebo infusions; every participant who received a dose is counted.', missing_outcome_data: 'Serious adverse events are counted for every participant at risk.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'The registered primary safety outcome, matching the full registry adverse event table.'}

@@ -1,0 +1,67 @@
+id: nct04313400
+label: NCT04313400 2025 (AMTX-100 CF, Part 2)
+registry_ids: [NCT04313400]
+report: registry_result
+design: parallel
+outcomes:
+  iga-success:
+  - {treatment: amtx-100-1-1pct, events: 1, total: 26}
+  - {treatment: placebo, events: 3, total: 31}
+  clinician-signs-binary:
+  - {treatment: amtx-100-1-1pct, events: 4, total: 27}
+  - {treatment: placebo, events: 6, total: 30}
+  patient-symptoms-binary:
+  - {treatment: amtx-100-1-1pct, events: 5, total: 25}
+  - {treatment: placebo, events: 10, total: 29}
+  withdrawals-adverse-events:
+  - {treatment: amtx-100-1-1pct, events: 1, total: 33}
+  - {treatment: placebo, events: 1, total: 32}
+not_extractable:
+  clinician-signs-continuous: EASI (and treated BSA) is reported only as percent change from baseline, with no end-of-treatment or follow-up scores.
+  patient-symptoms-continuous: The weekly average of peak daily pruritus NRS is reported only as percent change from baseline, with no end-of-treatment or follow-up scores.
+sources:
+  iga-success: {file: NCT04313400, rows: [], note: 'Part 2 (randomised, double-blind) primary outcome measure: vIGA-AD 0/1 with at least 2-point reduction, Day 28 (end of treatment; the only time point for this definition, and the 0/1 with at least 1-point reduction measure also stops at Day 28), participants with Day 28 data (26 of 33 and 31 of 32 randomised; rescue-treated counted as non-responders); events = percentage x total, rounded half up (3.8%, 9.7%). Part 1 is a non-randomised dose escalation and is left out.'}
+  clinician-signs-binary: {file: NCT04313400, rows: [], note: 'Part 2 secondary outcome measure EASI-75, Day 42 (6 weeks after starting treatment, 2 weeks after the 4-week treatment ended; the in-window time point closest to 12 weeks), participants with Day 42 data (27 and 30); events = percentage x total, rounded half up (14.8%, 20.0%). At Day 28 (end of treatment) it is 7.7% of 26 and 12.9% of 31.'}
+  patient-symptoms-binary: {file: NCT04313400, rows: [], note: 'Part 2 secondary outcome measure: weekly average of peak daily pruritus NRS improved by at least 3 points (the only threshold reported; no POEM, no 4-point response), Day 42 (follow-up, closest to 12 weeks), participants with data (25 and 29); events = percentage x total, rounded half up (20.0%, 34.5%). Day 28 gives the same counts (18.5% of 27, 32.3% of 31).'}
+  withdrawals-adverse-events: {file: NCT04313400, rows: [], note: 'Part 2 other pre-specified measure "Incidence of Withdrawals From the Study Due to TEAEs", baseline through Day 42 follow-up, all Part 2 participants treated (33 and 32); withdrawal from the study, not stated separately as stopping treatment.'}
+rob2:
+  iga-success:
+    overall: high
+    overall_support: Outcome data are missing for 7 of 33 participants on AMTX-100 but 1 of 32 on vehicle, with no reasons or imputation, and the randomisation process is not described.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: high, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: The registry results give no information on sequence generation, allocation concealment or baseline balance.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled comparison, with rescue treatment counted as non-response.
+      missing_outcome_data: Only participants with Day 28 data are analysed (26 of 33 versus 31 of 32), an imbalance with no reasons given that could relate to response or tolerability.
+      measurement_of_the_outcome: vIGA-AD is rated by investigators masked to treatment in a double-blind vehicle-controlled trial.
+      selection_of_the_reported_result: vIGA-AD success at Day 28 is the registered primary outcome.
+  clinician-signs-binary:
+    overall: high
+    overall_support: Outcome data are missing for 6 of 33 participants on AMTX-100 but 2 of 32 on vehicle at Day 42, with no reasons or imputation, and the randomisation process is not described.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: high, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: The registry results give no information on sequence generation, allocation concealment or baseline balance.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled comparison analysed by randomised group.
+      missing_outcome_data: Only participants with Day 42 data are analysed (27 of 33 versus 30 of 32), an imbalance with no reasons given that could relate to response or tolerability.
+      measurement_of_the_outcome: EASI is rated by investigators masked to treatment in a double-blind vehicle-controlled trial.
+      selection_of_the_reported_result: EASI-75 at Days 7 to 42 is a registered secondary outcome, reported at every registered time point.
+  patient-symptoms-binary:
+    overall: high
+    overall_support: Outcome data are missing for 8 of 33 participants on AMTX-100 but 3 of 32 on vehicle at Day 42, with no reasons or imputation, and the randomisation process is not described.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: high, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: The registry results give no information on sequence generation, allocation concealment or baseline balance.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled comparison analysed by randomised group.
+      missing_outcome_data: Only participants with Day 42 diary data are analysed (25 of 33 versus 29 of 32), an imbalance with no reasons given that could relate to response or tolerability.
+      measurement_of_the_outcome: Itch is self-reported by participants masked to treatment in a double-blind vehicle-controlled trial.
+      selection_of_the_reported_result: The 3-point pruritus NRS response at Days 28 and 42 is a registered secondary outcome, reported at both time points.
+  withdrawals-adverse-events:
+    overall: some-concerns
+    overall_support: The randomisation process is not described; the count covers all treated participants.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: The registry results give no information on sequence generation, allocation concealment or baseline balance.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled comparison analysed by randomised group.
+      missing_outcome_data: Withdrawals are counted over all 33 and 32 treated participants.
+      measurement_of_the_outcome: Withdrawal because of an adverse event is recorded the same way in both masked arms.
+      selection_of_the_reported_result: Withdrawals due to TEAEs are a pre-specified safety measure.

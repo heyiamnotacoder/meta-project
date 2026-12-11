@@ -1,0 +1,154 @@
+id: nct05969730
+label: Baricitinib vs azathioprine open-label trial 2025 (NCT05969730)
+pmid: '41239194'
+registry_ids:
+- NCT05969730
+report: journal_publication
+design: parallel
+outcomes:
+  easi-75:
+  - treatment: baricitinib-4mg-od
+    events: 13
+    total: 20
+  - treatment: azathioprine-15-25-od
+    events: 3
+    total: 20
+  serious-adverse-events:
+  - treatment: baricitinib-4mg-od
+    events: 0
+    total: 20
+  - treatment: azathioprine-15-25-od
+    events: 0
+    total: 20
+  withdrawals-adverse-events:
+  - treatment: baricitinib-4mg-od
+    events: 0
+    total: 20
+  - treatment: azathioprine-15-25-od
+    events: 0
+    total: 20
+  easi:
+  - treatment: baricitinib-4mg-od
+    mean: 5.6
+    sd: 7.51
+    total: 20
+  - treatment: azathioprine-15-25-od
+    mean: 12.61
+    sd: 7.51
+    total: 20
+not_extractable:
+  iga-success: The abstract says only that vIGA-AD improved in both groups, with no significant difference;
+    no numbers are given.
+  poem: The abstract says only that POEM improved in both groups, with no significant difference; no numbers
+    are given.
+  dlqi: The abstract says only that DLQI improved in both groups, with no significant difference; no numbers
+    are given.
+  pp-nrs: The abstract says only that the itch NRS improved in both groups, with no significant difference;
+    no numbers are given (and it does not say the NRS is peak itch).
+sources:
+  easi-75:
+    file: pubmed:41239194
+    rows: []
+    note: Abstract results, week 12 (end of treatment and primary endpoint), counts as printed (13/20
+      and 3/20, all randomised); arms baricitinib 4 mg daily and azathioprine 1.5 to 2.5 mg/kg daily,
+      both with TCS and urea 10% cream
+  serious-adverse-events:
+    file: pubmed:41239194
+    rows: []
+    note: 'Abstract results: "no serious adverse events or discontinuations recorded" over the 12 weeks;
+      entered as 0 of 20 per arm (all randomised); arms baricitinib 4 mg daily and azathioprine 1.5 to
+      2.5 mg/kg daily, both with TCS and urea 10% cream'
+  withdrawals-adverse-events:
+    file: pubmed:41239194
+    rows: []
+    note: 'Abstract results: "no serious adverse events or discontinuations recorded" over the 12 weeks,
+      so no participant stopped treatment for an adverse event; entered as 0 of 20 per arm (all randomised);
+      arms baricitinib 4 mg daily and azathioprine 1.5 to 2.5 mg/kg daily, both with TCS and urea 10%
+      cream'
+  easi:
+    file: pubmed:41239194
+    rows: []
+    note: 'Abstract results, week 12: baseline-adjusted post-treatment mean (SD) EASI scores, a follow-up
+      (end-of-treatment) score entered because no change from baseline is given; 20 per arm taken as analysed
+      (no discontinuations recorded); arms baricitinib 4 mg daily and azathioprine 1.5 to 2.5 mg/kg daily,
+      both with TCS and urea 10% cream'
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: Allocation methods are not described, and EASI was assessed in an open-label trial
+      without a stated blinded assessor.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: some-concerns
+      selection_of_the_reported_result: low
+    support:
+      randomisation: Described as randomised 1:1, but the abstract gives no sequence generation, allocation
+        concealment or baseline balance.
+      deviations_from_intended_interventions: Open-label, but both groups received the assigned 12-week
+        treatment with no discontinuations recorded, analysed as randomised.
+      missing_outcome_data: No discontinuations were recorded, so all 20 randomised per arm are analysed.
+      measurement_of_the_outcome: EASI is investigator-assessed in an open-label trial, and the abstract
+        does not say the assessor was blinded.
+      selection_of_the_reported_result: The registered primary endpoint, reported at its prespecified
+        week 12 time point.
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Allocation methods are not described in the abstract; the zero event counts are otherwise
+      at low risk.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: Described as randomised 1:1, but the abstract gives no sequence generation, allocation
+        concealment or baseline balance.
+      deviations_from_intended_interventions: Open-label, but both groups received the assigned 12-week
+        treatment with no discontinuations recorded, analysed as randomised.
+      missing_outcome_data: All randomised participants are accounted for, with no discontinuations recorded.
+      measurement_of_the_outcome: Serious adverse events are recorded events, and none occurred in either
+        arm.
+      selection_of_the_reported_result: Stated for both arms over the whole 12-week treatment period.
+  withdrawals-adverse-events:
+    overall: some-concerns
+    overall_support: Allocation methods are not described in the abstract; the zero event counts are otherwise
+      at low risk.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: Described as randomised 1:1, but the abstract gives no sequence generation, allocation
+        concealment or baseline balance.
+      deviations_from_intended_interventions: Open-label, but both groups received the assigned 12-week
+        treatment with no discontinuations recorded, analysed as randomised.
+      missing_outcome_data: All randomised participants are accounted for, with no discontinuations recorded.
+      measurement_of_the_outcome: Treatment discontinuations are recorded events, and none occurred in
+        either arm.
+      selection_of_the_reported_result: Stated for both arms over the whole 12-week treatment period.
+  easi:
+    overall: some-concerns
+    overall_support: Allocation methods are not described, EASI was assessed in an open-label trial without
+      a stated blinded assessor, and this baseline-adjusted secondary analysis is known only from the
+      abstract.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: some-concerns
+      selection_of_the_reported_result: some-concerns
+    support:
+      randomisation: Described as randomised 1:1, but the abstract gives no sequence generation, allocation
+        concealment or baseline balance.
+      deviations_from_intended_interventions: Open-label, but both groups received the assigned 12-week
+        treatment with no discontinuations recorded, analysed as randomised.
+      missing_outcome_data: No discontinuations were recorded, so all 20 randomised per arm are analysed.
+      measurement_of_the_outcome: EASI is investigator-assessed in an open-label trial, and the abstract
+        does not say the assessor was blinded.
+      selection_of_the_reported_result: A baseline-adjusted secondary analysis of week 12 EASI known only
+        from the abstract, so the analysis plan cannot be checked.

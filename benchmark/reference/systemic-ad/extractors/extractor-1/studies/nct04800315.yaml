@@ -1,0 +1,80 @@
+id: nct04800315
+label: Cendakimab phase 2 2024 (NCT04800315)
+pmid: '39018038'
+registry_ids: [NCT04800315]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-75:
+  - {treatment: cendakimab-high-dose-q1w, events: 27, total: 54}
+  - {treatment: cendakimab-high-dose-q2w, events: 27, total: 55}
+  - {treatment: cendakimab-low-dose-q2w, events: 29, total: 55}
+  - {treatment: placebo, events: 15, total: 56}
+  easi-90:
+  - {treatment: cendakimab-high-dose-q1w, events: 17, total: 54}
+  - {treatment: cendakimab-high-dose-q2w, events: 13, total: 55}
+  - {treatment: cendakimab-low-dose-q2w, events: 16, total: 55}
+  - {treatment: placebo, events: 8, total: 56}
+  iga-success:
+  - {treatment: cendakimab-high-dose-q1w, events: 18, total: 54}
+  - {treatment: cendakimab-high-dose-q2w, events: 13, total: 55}
+  - {treatment: cendakimab-low-dose-q2w, events: 21, total: 55}
+  - {treatment: placebo, events: 5, total: 56}
+  serious-adverse-events:
+  - {treatment: cendakimab-high-dose-q1w, events: 2, total: 54}
+  - {treatment: cendakimab-high-dose-q2w, events: 1, total: 55}
+  - {treatment: cendakimab-low-dose-q2w, events: 2, total: 55}
+  - {treatment: placebo, events: 4, total: 56}
+  withdrawals-adverse-events:
+  - {treatment: cendakimab-high-dose-q1w, events: 4, total: 54}
+  - {treatment: cendakimab-high-dose-q2w, events: 2, total: 55}
+  - {treatment: cendakimab-low-dose-q2w, events: 1, total: 55}
+  - {treatment: placebo, events: 2, total: 56}
+not_extractable: {easi: 'Only the mean percentage change from baseline in EASI at week 16 is reported, not a change in points.', pp-nrs: 'Only the mean percentage change from baseline in pruritus NRS at week 16 (and a >=4-point responder rate) is reported, not a change in points.'}
+sources:
+  easi-75:
+    file: NCT04800315
+    rows: []
+    note: Outcome measure "Percentage of EASI-75 Responders at Week 16", week 16, mITT, multiple imputation (MAR); events = percentage x total, rounded half up
+  easi-90:
+    file: NCT04800315
+    rows: []
+    note: Outcome measure "Percentage of EASI-90 Responders at Week 16", week 16, mITT, multiple imputation (MAR); events = percentage x total, rounded half up
+  iga-success:
+    file: NCT04800315
+    rows: []
+    note: Outcome measure "vIGA-AD 0 or 1 and a reduction >=2 points at Week 16", week 16, mITT, multiple imputation (MAR); events = percentage x total, rounded half up
+  serious-adverse-events:
+    file: NCT04800315
+    rows: []
+    note: Outcome measure "Number of Participants With TEAEs", row "Any TESAE" (matches the adverse-events module), mITT, from first treatment to end of follow-up (~32 weeks); no count for the 16-week period alone
+  withdrawals-adverse-events:
+    file: NCT04800315
+    rows: []
+    note: Outcome measure "Number of Participants With TEAEs", row "Any TEAE leading to discontinuation", mITT, from first treatment to end of follow-up (~32 weeks)
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results, and missing week 16 responses were multiply imputed under MAR.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.', deviations_from_intended_interventions: 'Placebo-controlled, and analysed in the mITT population with participants in their randomised arms.', missing_outcome_data: Missing week 16 responses (discontinuations and COVID-19) were handled by multiple imputation assuming MAR; the amount missing is not given., measurement_of_the_outcome: 'Investigator-assessed against a placebo arm; blinding is not stated in the results, but a placebo comparator implies masking.', selection_of_the_reported_result: A registered outcome measure reported at its prespecified week 16 time point.}
+  easi-90:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results, and missing week 16 responses were multiply imputed under MAR.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.', deviations_from_intended_interventions: 'Placebo-controlled, and analysed in the mITT population with participants in their randomised arms.', missing_outcome_data: Missing week 16 responses (discontinuations and COVID-19) were handled by multiple imputation assuming MAR; the amount missing is not given., measurement_of_the_outcome: 'Investigator-assessed against a placebo arm; blinding is not stated in the results, but a placebo comparator implies masking.', selection_of_the_reported_result: A registered outcome measure reported at its prespecified week 16 time point.}
+  iga-success:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results, and missing week 16 responses were multiply imputed under MAR.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.', deviations_from_intended_interventions: 'Placebo-controlled, and analysed in the mITT population with participants in their randomised arms.', missing_outcome_data: Missing week 16 responses (discontinuations and COVID-19) were handled by multiple imputation assuming MAR; the amount missing is not given., measurement_of_the_outcome: 'Investigator-assessed against a placebo arm; blinding is not stated in the results, but a placebo comparator implies masking.', selection_of_the_reported_result: A registered outcome measure reported at its prespecified week 16 time point.}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the other domains are at low risk for an adverse-event count.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.', deviations_from_intended_interventions: 'Placebo-controlled, and counted in all treated participants by arm.', missing_outcome_data: 'Events are counted in all treated participants (mITT), so no outcome data are missing.', measurement_of_the_outcome: Serious adverse events and treatment discontinuations are recorded the same way in every arm., selection_of_the_reported_result: Reported in the registered adverse-event outcome measure and the adverse-events module.}
+  withdrawals-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the other domains are at low risk for an adverse-event count.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.', deviations_from_intended_interventions: 'Placebo-controlled, and counted in all treated participants by arm.', missing_outcome_data: 'Events are counted in all treated participants (mITT), so no outcome data are missing.', measurement_of_the_outcome: Serious adverse events and treatment discontinuations are recorded the same way in every arm., selection_of_the_reported_result: Reported in the registered adverse-event outcome measure and the adverse-events module.}

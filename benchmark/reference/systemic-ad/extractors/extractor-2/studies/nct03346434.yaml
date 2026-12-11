@@ -1,0 +1,67 @@
+id: nct03346434
+label: Dupilumab in children 6 months to 5 years, 2024 (LIBERTY AD PRESCHOOL)
+pmid: '38194047'
+registry_ids: [NCT03346434]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-50:
+  - {treatment: dupilumab-200-300mg-q4w, events: 57, total: 83}
+  - {treatment: placebo, events: 16, total: 79}
+  easi-75:
+  - {treatment: dupilumab-200-300mg-q4w, events: 44, total: 83}
+  - {treatment: placebo, events: 8, total: 79}
+  easi-90:
+  - {treatment: dupilumab-200-300mg-q4w, events: 21, total: 83}
+  - {treatment: placebo, events: 2, total: 79}
+  iga-success:
+  - {treatment: dupilumab-200-300mg-q4w, events: 23, total: 83}
+  - {treatment: placebo, events: 3, total: 79}
+  serious-adverse-events:
+  - {treatment: dupilumab-200-300mg-q4w, events: 0, total: 83}
+  - {treatment: placebo, events: 4, total: 78}
+  poem:
+  - {treatment: dupilumab-200-300mg-q4w, mean: -12.9, sd: 8.108, total: 83}
+  - {treatment: placebo, mean: -3.8, sd: 8.177, total: 79}
+not_extractable:
+  easi: Only the least-squares mean percentage change from baseline in EASI at week 16 is reported, not a change in points.
+  pp-nrs: Only the percentage change from baseline in the weekly average of daily worst scratch/itch NRS at week 16 (and 3- and 4-point responders) is reported, not a change in points.
+  dlqi: The DLQI is not used; quality of life is reported only as the Children's DLQI (older children) and the Infants' Dermatology Quality of Life Index (younger children).
+sources:
+  easi-50: {file: NCT03346434, rows: [], note: 'Outcome measure "Part B: Percentage of Participants Who Achieved EASI-50 at Week 16", week 16, Part B FAS (all randomised); non-responder imputation for missing data due to withdrawn consent, AE or lack of efficacy and after rescue, multiple imputation for other missing data; events = percentage x FAS total, rounded half up'}
+  easi-75: {file: NCT03346434, rows: [], note: 'Primary outcome measure "Part B: Percentage of Participants With EASI-75 at Week 16", week 16, Part B FAS; non-responder imputation (withdrawal, AE, lack of efficacy, rescue) plus multiple imputation for other missing data; events = percentage x FAS total, rounded half up'}
+  easi-90: {file: NCT03346434, rows: [], note: 'Outcome measure "Part B: Percentage of Participants Who Achieved EASI-90 at Week 16", week 16, Part B FAS; non-responder imputation plus multiple imputation as for EASI-75; events = percentage x FAS total, rounded half up'}
+  iga-success: {file: NCT03346434, rows: [], note: 'Primary outcome measure "Part B: Percentage of Participants With IGA Score 0 or 1 at Week 16"; the registry defines success only as IGA 0/1 (no 2-point reduction stated), used as such; week 16, Part B FAS, non-responder imputation plus multiple imputation; events = percentage x FAS total, rounded half up'}
+  serious-adverse-events: {file: NCT03346434, rows: [], note: 'Outcome measure "Part B: Number of Participants With at Least One SAE Through Week 16", baseline to week 16, safety analysis set (as treated; one randomised placebo participant not treated)'}
+  poem: {file: NCT03346434, rows: [], note: 'Outcome measure "Part B: Change From Baseline in POEM at Week 16", LS means, week 16, Part B FAS; WOCF after withdrawal for AE/lack of efficacy/consent and after rescue, multiple imputation otherwise; the registry spread is taken as the SE (dispersion type not printed; an SD of under 1 point is implausible for POEM), SD from the SE'}
+rob2:
+  easi-50:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the rest of the comparison is at low risk.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo matched to dupilumab, with the full analysis set analysed as randomised.', missing_outcome_data: 'All randomised participants are analysed; withdrawal-related missing data and rescue are counted as non-response, the rest multiply imputed.', measurement_of_the_outcome: 'Investigator-assessed EASI with a matched placebo, so assessors were masked to allocation.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}
+  easi-75:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the rest of the comparison is at low risk.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo matched to dupilumab, with the full analysis set analysed as randomised.', missing_outcome_data: 'All randomised participants are analysed; withdrawal-related missing data and rescue are counted as non-response, the rest multiply imputed.', measurement_of_the_outcome: 'Investigator-assessed EASI with a matched placebo, so assessors were masked to allocation.', selection_of_the_reported_result: 'The registered primary outcome reported at its prespecified week-16 time point.'}
+  easi-90:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the rest of the comparison is at low risk.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo matched to dupilumab, with the full analysis set analysed as randomised.', missing_outcome_data: 'All randomised participants are analysed; withdrawal-related missing data and rescue are counted as non-response, the rest multiply imputed.', measurement_of_the_outcome: 'Investigator-assessed EASI with a matched placebo, so assessors were masked to allocation.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}
+  iga-success:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the rest of the comparison is at low risk.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo matched to dupilumab, with the full analysis set analysed as randomised.', missing_outcome_data: 'All randomised participants are analysed; withdrawal-related missing data and rescue are counted as non-response, the rest multiply imputed.', measurement_of_the_outcome: 'Investigator-assessed IGA with a matched placebo, so assessors were masked to allocation.', selection_of_the_reported_result: 'The registered primary outcome reported at its prespecified week-16 time point.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo matched to dupilumab; all treated participants are counted as treated.', missing_outcome_data: 'Serious adverse events are counted for every treated participant through week 16.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'A registered secondary outcome, also matching the registry adverse event tables.'}
+  poem:
+    overall: some-concerns
+    overall_support: Randomisation is not described, and missing POEM scores were filled by worst observation carried forward or multiple imputation.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Placebo matched to dupilumab, with the full analysis set analysed as randomised.', missing_outcome_data: 'Missing week-16 scores were imputed by worst observation carried forward or multiple imputation; how many were missing is not reported.', measurement_of_the_outcome: 'POEM is reported for the child against a matched placebo, so those rating it were masked to allocation.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}

@@ -1,0 +1,15 @@
+id: nct06509243
+label: Dupilumab and house dust mite sublingual immunotherapy trial 2024 (NCT06509243)
+pmid: '39340076'
+registry_ids:
+- NCT06509243
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  easi: EASI is reported only at baseline and after 12 months of treatment, and the 12-month scores only
+    in a figure (Figure 2); nothing falls in the 8 to 16 week window.
+  iga-success: IsGA success (a >=2-grade improvement, not IsGA 0/1) is reported only after 12 months of
+    treatment; nothing falls in the 8 to 16 week window.
+  dlqi: DLQI is reported only at baseline and after 12 months of treatment (Table 2); nothing falls in
+    the 8 to 16 week window.

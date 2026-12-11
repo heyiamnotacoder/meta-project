@@ -1,0 +1,52 @@
+id: nct05398445
+label: Rocatinlimab monotherapy phase 3, 2026 (ROCKET-IGNITE)
+registry_ids: [NCT05398445]
+report: registry_result
+design: parallel
+outcomes:
+  easi-75:
+  - {treatment: rocatinlimab-150mg-150mg-q4w, events: 69, total: 215}
+  - {treatment: rocatinlimab-300mg-300mg-q4w, events: 125, total: 326}
+  - {treatment: placebo, events: 30, total: 219}
+  iga-success:
+  - {treatment: rocatinlimab-150mg-150mg-q4w, events: 27, total: 215}
+  - {treatment: rocatinlimab-300mg-300mg-q4w, events: 56, total: 326}
+  - {treatment: placebo, events: 12, total: 219}
+  serious-adverse-events:
+  - {treatment: rocatinlimab-150mg-150mg-q4w, events: 6, total: 214}
+  - {treatment: rocatinlimab-300mg-300mg-q4w, events: 15, total: 326}
+  - {treatment: placebo, events: 12, total: 218}
+  pp-nrs:
+  - {treatment: rocatinlimab-150mg-150mg-q4w, mean: -1.86, sd: 2.639, total: 215}
+  - {treatment: rocatinlimab-300mg-300mg-q4w, mean: -2.02, sd: 2.708, total: 326}
+  - {treatment: placebo, mean: -0.4, sd: 2.664, total: 219}
+not_extractable:
+  easi-90: Only week 24 is reported, outside the 8-16 week window.
+  poem: Only week 24 is reported (change from baseline in POEM), outside the 8-16 week window.
+  dlqi: Only week 24 is reported (change from baseline in DLQI), outside the 8-16 week window.
+sources:
+  easi-75: {file: NCT05398445, rows: [], note: 'Outcome measure "Number of Participants Who Achieved EASI 75 at Week 16" (the primary endpoint is at week 24, outside the window, so the latest in-window time point), FAS (all randomised), rescue = non-responder'}
+  iga-success: {file: NCT05398445, rows: [], note: 'Outcome measure "Number of Participants Who Achieved vIGA-AD 0/1 at Week 16" (0 or 1 with a >= 2-point reduction), FAS (all randomised), rescue = non-responder; week 16 is the latest in-window time point'}
+  serious-adverse-events: {file: NCT05398445, rows: [], note: 'Registry adverse event table, participants at risk as the totals (218, 214, 326); the table gives no time frame and covers the 24-week treatment period (no week-16 count is given)'}
+  pp-nrs: {file: NCT05398445, rows: [], note: 'Outcome measure "Change From Baseline in Weekly Average of Daily Worst Pruritus NRS Score at Week 16", LS means, FAS (all randomised), WOCF after rescue; the registry spread is taken as the SE (dispersion type not printed; an SD under 0.2 is implausible), SD from the SE'}
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation or how missing (not rescue-related) week-16 responses were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Matching placebo injections with the same week-2 loading schedule; all randomised analysed as randomised.', missing_outcome_data: 'All randomised are in the denominator with rescue counted as non-response, but the handling of other missing week-16 data is not stated.', measurement_of_the_outcome: 'Investigator-assessed EASI with a matching placebo, so assessors were masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}
+  iga-success:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation or how missing (not rescue-related) week-16 responses were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Matching placebo injections with the same week-2 loading schedule; all randomised analysed as randomised.', missing_outcome_data: 'All randomised are in the denominator with rescue counted as non-response, but the handling of other missing week-16 data is not stated.', measurement_of_the_outcome: 'Investigator-assessed vIGA-AD with a matching placebo, so assessors were masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind with matching placebo; every participant at risk is counted.', missing_outcome_data: 'Serious adverse events are counted for all participants at risk, nearly all of those randomised.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event table.'}
+  pp-nrs:
+    overall: some-concerns
+    overall_support: The registry results do not describe the randomisation or how missing diary data unrelated to rescue were handled.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Matching placebo injections with the same week-2 loading schedule; all randomised analysed as randomised.', missing_outcome_data: 'LS means for all randomised with WOCF after rescue, but the handling of other missing weekly diary scores is not stated.', measurement_of_the_outcome: 'Participant-reported itch with a matching placebo, so participants were masked.', selection_of_the_reported_result: 'A registered secondary outcome reported at its prespecified week-16 time point.'}

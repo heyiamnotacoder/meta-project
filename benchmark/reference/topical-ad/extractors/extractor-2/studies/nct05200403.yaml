@@ -1,0 +1,22 @@
+id: nct05200403
+label: NCT05200403 (crisaborole scratch and sleep study) 2025
+registry_ids: [NCT05200403]
+report: registry_result
+design: parallel
+outcomes:
+  patient-symptoms-continuous:
+  - {treatment: crisaborole-2pct, mean: 3.91, sd: 2.45, total: 20}
+  - {treatment: placebo, mean: 3.53, sd: 2.05, total: 14}
+sources:
+  patient-symptoms-continuous: {file: NCT05200403, rows: [], note: 'Outcome measure 3 (Scratch Assessment by Adult Caregiver), Observer Reported Itch Assessment 0-10, score (not change) at 2 weeks, the only itch scale reported ("other itch scale", caregiver-reported); participants with at-home data (one per arm withdrew after visit 1); spread taken as SD, the page does not state the dispersion type'}
+rob2:
+  patient-symptoms-continuous:
+    overall: some-concerns
+    overall_support: The registry record gives no detail on how the sequence was generated or concealed, or on who was blinded.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: some-concerns, selection_of_the_reported_result: low}
+    support:
+      randomisation: The record says only that participants were randomised to crisaborole or vehicle, with no detail on sequence generation, concealment or baseline balance.
+      deviations_from_intended_interventions: The vehicle is the crisaborole ointment's own excipients applied the same way twice daily, and participants were analysed in their randomised arms.
+      missing_outcome_data: Only one participant per arm (1 of 21 and 1 of 15) has no at-home data, after withdrawing at visit 1.
+      measurement_of_the_outcome: The itch score is rated by the caregiver who applies the ointment, and the record does not say whether caregivers were masked, though the vehicle is a matched non-medicated ointment.
+      selection_of_the_reported_result: The caregiver itch assessment at 2 weeks is a registered primary outcome reported as prespecified.

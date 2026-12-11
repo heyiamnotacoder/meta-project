@@ -1,0 +1,15 @@
+id: zainal-adlishah-2024-clobetasone
+label: Zainal Adlishah 2024
+pmid: '39220237'
+registry_ids: []
+report: journal_publication
+design: within-participant
+outcomes: {}
+unusable_design:
+  clinician-signs-continuous: Within-participant (left/right lesion) trial of clobetasone butyrate plus aqueous cream vs aqueous cream alone; modified EASI at 6 weeks is given only as each side's median (IQR), with no paired estimate.
+  patient-symptoms-continuous: Within-participant (left/right lesion) trial; lesional itch VAS at 6 weeks is given only as each side's median (IQR), with no paired estimate.
+  application-site-reactions: Within-participant (left/right lesion) trial; no cutaneous adverse effects were seen at either site over 6 weeks, and no paired estimate is given.
+  pigmentation-changes: Within-participant (left/right lesion) trial; no hypopigmentation was seen at the TCS sites and no cutaneous adverse effects at either site over 6 weeks, and no paired estimate is given.
+  skin-thinning: Within-participant (left/right lesion) trial; no skin atrophy or telangiectasia was seen at the TCS sites and no cutaneous adverse effects at either site over 6 weeks, and no paired estimate is given.
+sources: {}
+rob2: {}

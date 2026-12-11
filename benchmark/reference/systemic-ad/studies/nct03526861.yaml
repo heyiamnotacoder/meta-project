@@ -1,0 +1,352 @@
+id: nct03526861
+label: Tralokinumab in adolescents 2025 (ECZTRA 6, NCT03526861)
+pmid: '40721559'
+registry_ids:
+- NCT03526861
+report: journal_publication
+design: parallel
+outcomes:
+  easi-50:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 50
+    total: 97
+  - treatment: tralokinumab-300mg-150mg-q2w
+    events: 45
+    total: 98
+  - treatment: placebo
+    events: 13
+    total: 94
+  easi-75:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 27
+    total: 97
+  - treatment: tralokinumab-300mg-150mg-q2w
+    events: 28
+    total: 98
+  - treatment: placebo
+    events: 6
+    total: 94
+  easi-90:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 17
+    total: 97
+  - treatment: tralokinumab-300mg-150mg-q2w
+    events: 19
+    total: 98
+  - treatment: placebo
+    events: 4
+    total: 94
+  iga-success:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 17
+    total: 97
+  - treatment: tralokinumab-300mg-150mg-q2w
+    events: 21
+    total: 98
+  - treatment: placebo
+    events: 4
+    total: 94
+  serious-adverse-events:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    events: 1
+    total: 97
+  - treatment: tralokinumab-300mg-150mg-q2w
+    events: 3
+    total: 98
+  - treatment: placebo
+    events: 5
+    total: 94
+  easi:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    mean: -18.1
+    sd: 12.8035
+    total: 97
+  - treatment: tralokinumab-300mg-150mg-q2w
+    mean: -18.1
+    sd: 13.8593
+    total: 98
+  - treatment: placebo
+    mean: -8.7
+    sd: 15.5126
+    total: 94
+  poem:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    mean: -8.4
+    sd: 7.7563
+    total: 94
+  - treatment: tralokinumab-300mg-150mg-q2w
+    mean: -7.8
+    sd: 7.7974
+    total: 95
+  - treatment: placebo
+    mean: -2.4
+    sd: 9.3274
+    total: 87
+  dlqi:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    mean: -6.7
+    sd: 5.8172
+    total: 94
+  - treatment: tralokinumab-300mg-150mg-q2w
+    mean: -6.1
+    sd: 5.8481
+    total: 95
+  - treatment: placebo
+    mean: -4.1
+    sd: 6.6038
+    total: 89
+  pp-nrs:
+  - treatment: tralokinumab-600mg-300mg-q2w
+    mean: -3.0
+    sd: 2.9394
+    total: 96
+  - treatment: tralokinumab-300mg-150mg-q2w
+    mean: -2.7
+    sd: 2.9394
+    total: 96
+  - treatment: placebo
+    mean: -1.5
+    sd: 2.8775
+    total: 92
+sources:
+  easi-50:
+    file: NCT03526861
+    rows: []
+    note: Outcome measure "Subjects With at Least 50% Reduction in EASI (EASI50) at Week 16", week 16,
+      full analysis set (randomised, exposed, excluding sites with GCP issues), arms "Tralokinumab 300
+      mg Q2W" (600 mg loading dose), "Tralokinumab 150 mg Q2W" (300 mg loading dose) and placebo of the
+      initial treatment period; missing-data handling not stated
+  easi-75:
+    file: NCT03526861
+    rows: []
+    note: Primary outcome measure "Subjects With at Least 75% Reduction in EASI (EASI75) at Week 16",
+      week 16, full analysis set (randomised, exposed, excluding sites with GCP issues), arms "Tralokinumab
+      300 mg Q2W" (600 mg loading dose), "Tralokinumab 150 mg Q2W" (300 mg loading dose) and placebo of
+      the initial treatment period; missing-data handling not stated
+  easi-90:
+    file: NCT03526861
+    rows: []
+    note: Outcome measure "Subjects With at Least 90% Reduction in EASI (EASI90) at Week 16", week 16,
+      full analysis set (randomised, exposed, excluding sites with GCP issues), arms "Tralokinumab 300
+      mg Q2W" (600 mg loading dose), "Tralokinumab 150 mg Q2W" (300 mg loading dose) and placebo of the
+      initial treatment period; missing-data handling not stated
+  iga-success:
+    file: NCT03526861
+    rows: []
+    note: Primary outcome measure "Subjects With IGA Score of 0 (Clear) or 1 (Almost Clear) at Week 16",
+      week 16, full analysis set (randomised, exposed, excluding sites with GCP issues), arms "Tralokinumab
+      300 mg Q2W" (600 mg loading dose), "Tralokinumab 150 mg Q2W" (300 mg loading dose) and placebo of
+      the initial treatment period; missing-data handling not stated; IGA 0/1 only (no 2-point reduction
+      stated)
+  serious-adverse-events:
+    file: NCT03526861
+    rows: []
+    note: Adverse-events module, groups "Initial Treatment Period" (weeks 0 to 16), safety analysis set
+      (identical to the full analysis set)
+  easi:
+    file: NCT03526861
+    rows: []
+    note: Outcome measure "Change in EASI Score From Baseline to Week 16", week 16, full analysis set
+      (randomised, exposed, excluding sites with GCP issues), LS means; spread unlabelled on the page,
+      taken as the SE (LS means; its size fits an SE); SD from the SE
+  poem:
+    file: NCT03526861
+    rows: []
+    note: Outcome measure "Change in POEM From Baseline to Week 16", week 16, full analysis set (randomised,
+      exposed, excluding sites with GCP issues) with non-missing baseline POEM, LS means; spread unlabelled
+      on the page, taken as the SE (LS means; its size fits an SE); SD from the SE
+  dlqi:
+    file: NCT03526861
+    rows: []
+    note: Outcome measure "Change in Children's Dermatology Life Quality Index (CDLQI) Score From Baseline
+      to Week 16" (children's DLQI, adolescents), week 16, full analysis set (randomised, exposed, excluding
+      sites with GCP issues) with non-missing baseline CDLQI, LS means; spread unlabelled on the page,
+      taken as the SE (LS means; its size fits an SE); SD from the SE
+  pp-nrs:
+    file: NCT03526861
+    rows: []
+    note: Outcome measure "Change in Adolescent Worst Pruritus NRS (Weekly Average) From Baseline to Week
+      16", week 16, full analysis set (randomised, exposed, excluding sites with GCP issues) with non-missing
+      baseline NRS, LS means; spread unlabelled on the page, taken as the SE (LS means; its size fits
+      an SE); SD from the SE
+rob2:
+  easi-50:
+    overall: some-concerns
+    overall_support: Allocation methods are not described and the handling of missing week 16 data is
+      not stated.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with placebo injections matching the tralokinumab
+        schedule; analysed in the full analysis set.
+      missing_outcome_data: Responders in the full analysis set, but how missing week 16 data and rescue
+        treatment were handled is not stated.
+      measurement_of_the_outcome: Investigator-assessed under double-blind placebo control.
+      selection_of_the_reported_result: A registered secondary outcome measure at its prespecified week
+        16 time point.
+  easi-75:
+    overall: some-concerns
+    overall_support: Allocation methods are not described and the handling of missing week 16 data is
+      not stated.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with placebo injections matching the tralokinumab
+        schedule; analysed in the full analysis set.
+      missing_outcome_data: Responders in the full analysis set, but how missing week 16 data and rescue
+        treatment were handled is not stated.
+      measurement_of_the_outcome: Investigator-assessed under double-blind placebo control.
+      selection_of_the_reported_result: A registered primary outcome measure at its prespecified week
+        16 time point.
+  easi-90:
+    overall: some-concerns
+    overall_support: Allocation methods are not described and the handling of missing week 16 data is
+      not stated.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with placebo injections matching the tralokinumab
+        schedule; analysed in the full analysis set.
+      missing_outcome_data: Responders in the full analysis set, but how missing week 16 data and rescue
+        treatment were handled is not stated.
+      measurement_of_the_outcome: Investigator-assessed under double-blind placebo control.
+      selection_of_the_reported_result: A registered secondary outcome measure at its prespecified week
+        16 time point.
+  iga-success:
+    overall: some-concerns
+    overall_support: Allocation methods are not described and the handling of missing week 16 data is
+      not stated.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with placebo injections matching the tralokinumab
+        schedule; analysed in the full analysis set.
+      missing_outcome_data: Responders in the full analysis set, but how missing week 16 data and rescue
+        treatment were handled is not stated.
+      measurement_of_the_outcome: Investigator-assessed under double-blind placebo control.
+      selection_of_the_reported_result: A registered primary outcome measure at its prespecified week
+        16 time point.
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Only the randomisation domain raises some concerns, because the registry results
+      do not describe allocation.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind and placebo-controlled; events counted in all
+        exposed participants of each arm.
+      missing_outcome_data: Serious adverse events are counted in the whole safety analysis set of each
+        arm.
+      measurement_of_the_outcome: Serious adverse events are recorded the same way in all arms under blinding.
+      selection_of_the_reported_result: Taken from the registered adverse-events module for the initial
+        treatment period.
+  easi:
+    overall: some-concerns
+    overall_support: Allocation methods are not described and the handling of missing week 16 data is
+      not stated.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with placebo injections matching the tralokinumab
+        schedule; analysed in the full analysis set.
+      missing_outcome_data: LS means from a model in the full analysis set (or those with a baseline score);
+        how missing week 16 values were handled is not stated.
+      measurement_of_the_outcome: Investigator-assessed under double-blind placebo control.
+      selection_of_the_reported_result: A registered secondary outcome measure at its prespecified week
+        16 time point.
+  poem:
+    overall: some-concerns
+    overall_support: Allocation methods are not described and the handling of missing week 16 data is
+      not stated.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with placebo injections matching the tralokinumab
+        schedule; analysed in the full analysis set.
+      missing_outcome_data: LS means from a model in the full analysis set (or those with a baseline score);
+        how missing week 16 values were handled is not stated.
+      measurement_of_the_outcome: Patient-reported under double-blind placebo control.
+      selection_of_the_reported_result: A registered secondary outcome measure at its prespecified week
+        16 time point.
+  dlqi:
+    overall: some-concerns
+    overall_support: Allocation methods are not described and the handling of missing week 16 data is
+      not stated.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with placebo injections matching the tralokinumab
+        schedule; analysed in the full analysis set.
+      missing_outcome_data: LS means from a model in the full analysis set (or those with a baseline score);
+        how missing week 16 values were handled is not stated.
+      measurement_of_the_outcome: Patient-reported under double-blind placebo control.
+      selection_of_the_reported_result: A registered secondary outcome measure at its prespecified week
+        16 time point.
+  pp-nrs:
+    overall: some-concerns
+    overall_support: Allocation methods are not described and the handling of missing week 16 data is
+      not stated.
+    domains:
+      randomisation: some-concerns
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: The record calls the trial randomised, but the registry results give no allocation
+        method or baseline table.
+      deviations_from_intended_interventions: Double-blind, with placebo injections matching the tralokinumab
+        schedule; analysed in the full analysis set.
+      missing_outcome_data: LS means from a model in the full analysis set (or those with a baseline score);
+        how missing week 16 values were handled is not stated.
+      measurement_of_the_outcome: Patient-reported under double-blind placebo control.
+      selection_of_the_reported_result: A registered secondary outcome measure at its prespecified week
+        16 time point.

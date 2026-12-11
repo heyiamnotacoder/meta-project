@@ -1,0 +1,47 @@
+id: nct05525715
+label: QY201 phase 2 2026 (NCT05525715)
+pmid: '42901423'
+registry_ids: [NCT05525715]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-75:
+  - {treatment: qy201-5mg-bid, events: 36, total: 50}
+  - {treatment: qy201-10mg-bid, events: 42, total: 50}
+  - {treatment: qy201-20mg-bid, events: 41, total: 50}
+  - {treatment: placebo, events: 9, total: 50}
+  iga-success:
+  - {treatment: qy201-5mg-bid, events: 22, total: 50}
+  - {treatment: qy201-10mg-bid, events: 32, total: 50}
+  - {treatment: qy201-20mg-bid, events: 36, total: 50}
+  - {treatment: placebo, events: 6, total: 50}
+sources:
+  easi-75:
+    file: pubmed:42901423
+    rows: []
+    note: 'Abstract results, week 12 (end of treatment and primary endpoint): EASI-75 response rates 72.9%, 84.7%, 81.4% and 18.5%; arm sizes are not given, so each total is 50, from 200 adults randomised 1:1:1:1; events = percentage x 50, rounded half up. The percentages do not fit whole numbers out of about 50 (they may be imputed or adjusted rates), and the TEAE percentages suggest safety-set sizes of about 50, 49, 52 and 49; missing-data handling not stated. Arms QY201 5, 10 and 20 mg orally twice daily and placebo.'
+  iga-success:
+    file: pubmed:42901423
+    rows: []
+    note: 'Abstract results: "Investigator''s Global Assessment response rates" 44.7%, 64.3%, 71.3% and 12.4%; the abstract does not define IGA response (score 0/1, with or without a 2-point reduction) and does not state the time point, taken as week 12 (the end of treatment, the time point of the results sentence before it). Arm sizes are not given, so each total is 50, from 200 adults randomised 1:1:1:1; events = percentage x 50, rounded half up; the percentages do not fit whole numbers out of about 50. Arms QY201 5, 10 and 20 mg orally twice daily and placebo.'
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: 'Only an abstract is available: allocation methods are not described, and the number analysed per arm and the handling of missing data are not given.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'Described as a multicentre randomised 1:1:1:1 trial, but the abstract gives no sequence generation, allocation concealment or baseline balance.'
+      deviations_from_intended_interventions: 'Double-blind and placebo-controlled over the 12-week treatment period.'
+      missing_outcome_data: 'The abstract gives only percentages, which do not fit whole numbers out of the about 50 randomised per arm, and does not say how many were analysed or how missing week 12 data were handled.'
+      measurement_of_the_outcome: 'Investigator-assessed EASI in a double-blind trial.'
+      selection_of_the_reported_result: 'The prespecified primary endpoint, reported at its week 12 time point for every arm.'
+  iga-success:
+    overall: some-concerns
+    overall_support: 'Only an abstract is available: allocation methods, the number analysed, the handling of missing data and the definition of IGA response are not given.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: some-concerns}
+    support:
+      randomisation: 'Described as a multicentre randomised 1:1:1:1 trial, but the abstract gives no sequence generation, allocation concealment or baseline balance.'
+      deviations_from_intended_interventions: 'Double-blind and placebo-controlled over the 12-week treatment period.'
+      missing_outcome_data: 'The abstract gives only percentages, which do not fit whole numbers out of the about 50 randomised per arm, and does not say how many were analysed or how missing data were handled.'
+      measurement_of_the_outcome: 'Investigator-assessed IGA in a double-blind trial.'
+      selection_of_the_reported_result: 'A secondary endpoint whose definition and time point are not stated in the abstract, so selection among IGA definitions cannot be ruled out.'

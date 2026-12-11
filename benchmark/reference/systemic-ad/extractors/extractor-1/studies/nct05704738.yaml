@@ -1,0 +1,84 @@
+id: nct05704738
+label: Rocatinlimab in adolescents phase 3 2026 (NCT05704738)
+registry_ids: [NCT05704738]
+report: registry_result
+design: parallel
+outcomes:
+  easi-75:
+  - {treatment: rocatinlimab-150mg-q4w, events: 83, total: 158}
+  - {treatment: rocatinlimab-300mg-q4w, events: 113, total: 217}
+  - {treatment: placebo, events: 43, total: 157}
+  iga-success:
+  - {treatment: rocatinlimab-150mg-q4w, events: 34, total: 158}
+  - {treatment: rocatinlimab-300mg-q4w, events: 60, total: 217}
+  - {treatment: placebo, events: 20, total: 157}
+  serious-adverse-events:
+  - {treatment: rocatinlimab-150mg-q4w, events: 2, total: 156}
+  - {treatment: rocatinlimab-300mg-q4w, events: 4, total: 216}
+  - {treatment: placebo, events: 6, total: 157}
+  pp-nrs:
+  - {treatment: rocatinlimab-150mg-q4w, mean: -2.44, sd: 3.52, total: 158}
+  - {treatment: rocatinlimab-300mg-q4w, mean: -2.61, sd: 3.683, total: 217}
+  - {treatment: placebo, mean: -1.16, sd: 3.508, total: 157}
+not_extractable:
+  easi-90: 'EASI-90 is reported only at week 24; nothing falls in the 8 to 16 week window.'
+  poem: 'Change in POEM is reported only at week 24; nothing falls in the 8 to 16 week window.'
+  dlqi: 'Change in DLQI (participants 16 years or older) is reported only at week 24; nothing falls in the 8 to 16 week window.'
+sources:
+  easi-75:
+    file: NCT05704738
+    rows: []
+    note: 'Outcome measure "Number of Participants Who Achieved EASI 75 at Week 16", week 16 (the latest time point in the 8 to 16 week window; the primary endpoint is at week 24), FAS (all randomised, as randomised), initiation period arms, counts as printed; rescue = non-responder at all later times; arms rocatinlimab 150 mg and 300 mg SC q4w, each with an extra dose of the same size at week 2, and matching placebo, with TCS/TCI in the combination therapy cohort of every arm (ignored); the 150 mg arm is mapped to the existing rocatinlimab-150mg-q4w node'
+  iga-success:
+    file: NCT05704738
+    rows: []
+    note: 'Outcome measure "Number of Participants Who Achieved vIGA-AD 0/1 at Week 16" (0 or 1 with a >=2-point reduction, per its description), week 16 (the latest time point in the 8 to 16 week window; the primary endpoint is at week 24), FAS (all randomised, as randomised), initiation period arms, counts as printed; rescue = non-responder at all later times; arms rocatinlimab 150 mg and 300 mg SC q4w, each with an extra dose of the same size at week 2, and matching placebo, with TCS/TCI in the combination therapy cohort of every arm (ignored); the 150 mg arm is mapped to the existing rocatinlimab-150mg-q4w node'
+  serious-adverse-events:
+    file: NCT05704738
+    rows: []
+    note: 'Adverse-events module, initiation period groups, serious adverse events, participants at risk (157, 156, 216); the module gives no time frame and the initiation period lasts 24 weeks, so no count for the first 16 weeks alone is given; maintenance and open-label period groups left out; arms rocatinlimab 150 mg and 300 mg SC q4w, each with an extra dose of the same size at week 2, and matching placebo; the 150 mg arm is mapped to the existing rocatinlimab-150mg-q4w node'
+  pp-nrs:
+    file: NCT05704738
+    rows: []
+    note: 'Outcome measure "Change From Baseline in Weekly Average of Daily Worst Pruritus NRS Score at Week 16", week 16 (the latest time point in the 8 to 16 week window; the primary endpoint is at week 24), FAS (all randomised, as randomised), initiation period arms; LS means, WOCF after rescue; spread unlabelled on the page and taken as the SE (LS means; its size fits an SE); SD from the SE; n = FAS denominators; arms rocatinlimab 150 mg and 300 mg SC q4w, each with an extra dose of the same size at week 2, and matching placebo, with TCS/TCI in the combination therapy cohort of every arm (ignored); the 150 mg arm is mapped to the existing rocatinlimab-150mg-q4w node'
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and handling of missing data other than rescue is not stated.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo SC injections on the same schedule; analysed as randomised in the FAS.'
+      missing_outcome_data: 'All randomised participants are analysed with rescue counted as non-response, but the page does not say how other missing week 16 data were handled.'
+      measurement_of_the_outcome: 'Investigator-assessed in a double-blind trial with matching placebo injections.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure reported at its prespecified week 16 time point.'
+  iga-success:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and handling of missing data other than rescue is not stated.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo SC injections on the same schedule; analysed as randomised in the FAS.'
+      missing_outcome_data: 'All randomised participants are analysed with rescue counted as non-response, but the page does not say how other missing week 16 data were handled.'
+      measurement_of_the_outcome: 'Investigator-assessed in a double-blind trial with matching placebo injections.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure reported at its prespecified week 16 time point.'
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results; the event counts themselves are at low risk.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo SC injections on the same schedule; analysed as randomised.'
+      missing_outcome_data: 'Counted in all participants at risk in each arm.'
+      measurement_of_the_outcome: 'Serious adverse events are recorded the same way in all arms under blinding.'
+      selection_of_the_reported_result: 'Taken from the registered adverse-events module, given for every arm.'
+  pp-nrs:
+    overall: some-concerns
+    overall_support: 'Allocation methods are not described in the registry results, and handling of missing diary data other than after rescue is not stated.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind, with matching placebo SC injections on the same schedule; analysed as randomised in the FAS.'
+      missing_outcome_data: 'LS means over the whole FAS with WOCF after rescue; how other missing week 16 diaries were handled is not stated.'
+      measurement_of_the_outcome: 'Participant-reported daily diary in a double-blind trial with matching placebo injections.'
+      selection_of_the_reported_result: 'A registered secondary outcome measure reported at its prespecified week 16 time point.'

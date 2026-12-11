@@ -1,0 +1,10 @@
+id: jprn-jrct2080225289
+label: Nemolizumab paediatric phase III, 2024 (jRCT2080225289, 68-week report)
+pmid: '39607831'
+registry_ids: [JPRN-jRCT2080225289]
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  easi: The abstract gives no week-16 numbers for the randomised comparison; it reports only the week-68 percentage change in EASI in patients treated with nemolizumab throughout.
+  pp-nrs: The abstract gives no week-16 numbers; it reports only the week-68 percentage change in the average (not peak) pruritus NRS, and a 5-level itch score, in nemolizumab-treated patients.

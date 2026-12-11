@@ -1,0 +1,25 @@
+id: nct04365387
+label: Nemolizumab vaccine response trial (NCT04365387)
+registry_ids: [NCT04365387]
+report: registry_result
+design: parallel
+outcomes:
+  serious-adverse-events:
+  - {treatment: nemolizumab-60mg-30mg-q4w, events: 0, total: 119}
+  - {treatment: placebo, events: 1, total: 115}
+sources:
+  serious-adverse-events:
+    file: NCT04365387
+    rows: []
+    note: 'Registry adverse-events module, participants with serious adverse events, all at risk (119 and 115, the treated population); the module gives no time frame, so the period is the whole study (16 weeks of treatment, the last dose at week 12); nemolizumab 60 mg loading dose then 30 mg SC q4w vs placebo'
+rob2:
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: 'Randomisation is not described in the registry results; the other domains are at low risk for an adverse-event count.'
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: 'The record calls the trial randomised, but the registry results give no allocation method or baseline table.'
+      deviations_from_intended_interventions: 'Double-blind with matching placebo injections; counted in all treated participants by arm.'
+      missing_outcome_data: 'Events are counted in all participants at risk, so no outcome data are missing.'
+      measurement_of_the_outcome: 'Serious adverse events are recorded the same way in every arm under blinding.'
+      selection_of_the_reported_result: 'Reported in the registry adverse-events module for each arm.'

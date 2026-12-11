@@ -1,0 +1,153 @@
+id: jprn-jrct2031210257
+label: Igarashi 2024 (jRCT2031210257)
+pmid: '39676466'
+registry_ids:
+- jRCT2031210257
+report: journal_publication
+design: parallel
+outcomes:
+  iga-success:
+  - treatment: tapinarof-0-5pct
+    events: 13
+    total: 40
+  - treatment: tapinarof-1pct
+    events: 18
+    total: 41
+  - treatment: placebo
+    events: 7
+    total: 40
+  clinician-signs-binary:
+  - treatment: tapinarof-0-5pct
+    events: 31
+    total: 40
+  - treatment: tapinarof-1pct
+    events: 29
+    total: 41
+  - treatment: placebo
+    events: 6
+    total: 40
+  application-site-reactions:
+  - treatment: tapinarof-0-5pct
+    events: 2
+    total: 40
+  - treatment: tapinarof-1pct
+    events: 3
+    total: 41
+  - treatment: placebo
+    events: 5
+    total: 40
+  withdrawals-adverse-events:
+  - treatment: tapinarof-0-5pct
+    events: 1
+    total: 40
+  - treatment: tapinarof-1pct
+    events: 1
+    total: 41
+  - treatment: placebo
+    events: 7
+    total: 40
+not_extractable:
+  clinician-signs-continuous: Only the percent change from baseline in EASI is reported (and the change
+    in BSA only in the supplement), not end-of-treatment scores.
+  patient-symptoms-continuous: The pruritus score is reported only as change from baseline in a figure
+    and the supplement, not as end-of-treatment scores.
+sources:
+  iga-success:
+    file: pmc:PMC11807361
+    rows: []
+    note: Results text and Figure 4b, IGA 0/1 with >=2-grade improvement, week 8 (end of treatment), FAS
+      (all 121 randomised), first of 100 multiple-imputation datasets (primary handling); events = percentage
+      x total, rounded half up (32.5%, 43.9%, 17.5%)
+  clinician-signs-binary:
+    file: pmc:PMC11807361
+    rows: []
+    note: Results text and Figure 4a, EASI-75, week 8, FAS, first multiple-imputation dataset; events
+      = percentage x total, rounded half up (77.5%, 70.7%, 15.0%)
+  application-site-reactions:
+    file: pmc:PMC11807361
+    rows: []
+    note: Table 2, "Application site irritation" under all AEs, 8-week treatment period, safety analysis
+      population (all randomised)
+  withdrawals-adverse-events:
+    file: pmc:PMC11807361
+    rows: []
+    note: Table 2, "AEs leading to discontinuation" (trial discontinuation), 8-week treatment period,
+      safety analysis population
+rob2:
+  iga-success:
+    overall: some-concerns
+    overall_support: Randomisation and blinding are sound, but more vehicle patients dropped out (11 versus
+      5 per tapinarof arm), largely for AD worsening, and their outcomes were multiply imputed.
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: Computer-generated randomisation with dynamic allocation balancing age and IGA; baseline
+        characteristics similar across groups.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled trial analysed in the FAS
+        of all randomised patients.
+      missing_outcome_data: 11 vehicle and 5 tapinarof patients per arm discontinued, mostly from AEs
+        such as worsening AD, so missingness may relate to the outcome; multiple imputation was used.
+      measurement_of_the_outcome: IGA is assessed by blinded investigators on a standard 5-point scale.
+      selection_of_the_reported_result: IGA treatment success at week 8 is a pre-specified key secondary
+        endpoint, analysed as planned.
+  clinician-signs-binary:
+    overall: some-concerns
+    overall_support: Randomisation and blinding are sound, but more vehicle patients dropped out (11 versus
+      5 per tapinarof arm), largely for AD worsening, and their outcomes were multiply imputed.
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: some-concerns
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: Computer-generated randomisation with dynamic allocation balancing age and IGA; baseline
+        characteristics similar across groups.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled trial analysed in the FAS
+        of all randomised patients.
+      missing_outcome_data: 11 vehicle and 5 tapinarof patients per arm discontinued, mostly from AEs
+        such as worsening AD, so missingness may relate to the outcome; multiple imputation was used.
+      measurement_of_the_outcome: EASI is assessed by blinded investigators with a standard method.
+      selection_of_the_reported_result: EASI-75 at week 8 is a pre-specified key secondary endpoint, analysed
+        as planned.
+  application-site-reactions:
+    overall: low
+    overall_support: Randomised, double-blind trial with AEs counted in every randomised patient.
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: Computer-generated randomisation with dynamic allocation balancing age and IGA; baseline
+        characteristics similar across groups.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled trial with safety counted
+        in all randomised patients who applied treatment.
+      missing_outcome_data: AEs are counted in the whole safety population (all randomised patients).
+      measurement_of_the_outcome: AEs are reported by blinded investigators and coded with MedDRA.
+      selection_of_the_reported_result: Application site irritation is given in the table of AEs occurring
+        in two or more patients, with all AEs in the supplement.
+  withdrawals-adverse-events:
+    overall: low
+    overall_support: Randomised, double-blind trial with discontinuations due to AEs counted in every
+      randomised patient.
+    domains:
+      randomisation: low
+      deviations_from_intended_interventions: low
+      missing_outcome_data: low
+      measurement_of_the_outcome: low
+      selection_of_the_reported_result: low
+    support:
+      randomisation: Computer-generated randomisation with dynamic allocation balancing age and IGA; baseline
+        characteristics similar across groups.
+      deviations_from_intended_interventions: Double-blind vehicle-controlled trial with safety counted
+        in all randomised patients who applied treatment.
+      missing_outcome_data: Discontinuations are known for every randomised patient.
+      measurement_of_the_outcome: Discontinuation due to an AE is recorded by blinded investigators.
+      selection_of_the_reported_result: AEs leading to discontinuation are a standard row of the AE summary,
+        reported for every arm.

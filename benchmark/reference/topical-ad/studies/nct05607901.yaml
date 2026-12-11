@@ -1,0 +1,22 @@
+id: nct05607901
+label: NCT05607901 2024 (tacrolimus vs hydrocortisone in children, Tanta)
+pmid: '39114823'
+registry_ids:
+- NCT05607901
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  clinician-signs-continuous: Modified EASI is reported only at baseline and after four months of treatment
+    (about 17 weeks), outside the 1-to-16-week window.
+  application-site-reactions: Burning sensation is counted only over the whole four months of treatment
+    (about 17 weeks), outside the 1-to-16-week window.
+  skin-thinning: Skin atrophy is counted only over the whole four months of treatment (about 17 weeks),
+    outside the 1-to-16-week window.
+  pigmentation-changes: Hypopigmentation is reported only as a p-value, with no counts, over the whole
+    four months of treatment.
+  withdrawals-adverse-events: Two tacrolimus participants left after developing asthma that needed inhaled
+    steroids, counted only over the whole four months of treatment, outside the 1 to 16 week window.
+sources: {}
+rob2: {}
+unusable_design: {}

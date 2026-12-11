@@ -1,0 +1,9 @@
+id: nct05601882
+label: Level Up, upadacitinib vs dupilumab, 2024 (NCT05601882)
+pmid: '39438067'
+registry_ids: [NCT05601882]
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  easi-90: The abstract gives EASI 90 only as part of the composite primary endpoint (simultaneous EASI 90 and WP-NRS 0/1 at week 16, as percentages without arm sizes); EASI 90 alone and the ranked secondary skin responses are given without numbers.

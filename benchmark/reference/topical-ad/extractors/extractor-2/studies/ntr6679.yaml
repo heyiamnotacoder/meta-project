@@ -1,0 +1,15 @@
+id: ntr6679
+label: van Halewijn 2025 (Rotterdam Eczema Study)
+pmid: '39806719'
+registry_ids: [NTR6679]
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: IGA is reported only as median scores (IQR) at weeks 1, 4 and 24, not as the proportion clear or almost clear.
+  clinician-signs-continuous: EASI at week 4 is reported only as medians with IQR, not means with SDs.
+  patient-symptoms-continuous: POEM (week 1, and mean over 4 weeks) and itch NRS are reported only as medians with IQR, not means with SDs.
+  application-site-reactions: The one case of stinging on application (potent TCS group) is reported only for the whole 24-week trial, not within 16 weeks.
+  skin-thinning: The one unconfirmed report of telangiectasia (potent TCS group) is reported only for the whole 24-week trial, not within 16 weeks.
+sources: {}
+rob2: {}

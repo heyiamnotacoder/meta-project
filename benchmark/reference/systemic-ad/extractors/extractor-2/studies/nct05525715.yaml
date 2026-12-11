@@ -1,0 +1,31 @@
+id: nct05525715
+label: QY201 phase 2 dose-finding, 2026 (NCT05525715)
+pmid: '42901423'
+registry_ids: [NCT05525715]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-75:
+  - {treatment: qy201-5mg-bid, events: 36, total: 50}
+  - {treatment: qy201-10mg-bid, events: 42, total: 50}
+  - {treatment: qy201-20mg-bid, events: 41, total: 50}
+  - {treatment: placebo, events: 9, total: 50}
+  iga-success:
+  - {treatment: qy201-5mg-bid, events: 22, total: 50}
+  - {treatment: qy201-10mg-bid, events: 32, total: 50}
+  - {treatment: qy201-20mg-bid, events: 36, total: 50}
+  - {treatment: placebo, events: 6, total: 50}
+sources:
+  easi-75: {file: pubmed:42901423, rows: [], note: 'Abstract results, EASI-75 at week 12 (primary endpoint) as percentages only; the abstract gives no number per arm, so totals are 50 per arm from 200 adults randomised 1:1:1:1 (the percentages are not whole-number fractions of 50, so likely imputed or model-based); analysis set and missing-data handling not stated; events = percentage x 50, rounded half up'}
+  iga-success: {file: pubmed:42901423, rows: [], note: 'Abstract results, "Investigator''s Global Assessment response rates" as percentages only; the response definition (IGA 0/1, with or without a 2-point reduction) is not given, and the time point is taken as week 12, the end of treatment named in the same sentence group; totals are 50 per arm from 200 randomised 1:1:1:1, as the number per arm is not given; events = percentage x 50, rounded half up'}
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: Only the abstract is available, which gives no detail of randomisation, the number analysed per arm or the handling of missing data.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Described as randomised 1:1:1:1, with no detail of sequence generation, allocation concealment or baseline balance in the abstract.', deviations_from_intended_interventions: 'Double-blind, placebo-controlled trial.', missing_outcome_data: 'The number analysed per arm and the handling of missing data are not stated; the percentages are not whole-number fractions of the planned 50 per arm.', measurement_of_the_outcome: 'Investigator-assessed EASI in a double-blind trial, so assessors were presumably masked.', selection_of_the_reported_result: 'EASI-75 at week 12 is the stated primary end point and is reported for every arm.'}
+  iga-success:
+    overall: some-concerns
+    overall_support: Only the abstract is available, which gives no detail of randomisation, the number analysed per arm, the handling of missing data or the definition of IGA response.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: some-concerns}
+    support: {randomisation: 'Described as randomised 1:1:1:1, with no detail of sequence generation, allocation concealment or baseline balance in the abstract.', deviations_from_intended_interventions: 'Double-blind, placebo-controlled trial.', missing_outcome_data: 'The number analysed per arm and the handling of missing data are not stated; the percentages are not whole-number fractions of the planned 50 per arm.', measurement_of_the_outcome: 'Investigator-assessed IGA in a double-blind trial, so assessors were presumably masked.', selection_of_the_reported_result: 'IGA response is reported for every arm, but its definition and time point are not given in the abstract and the prespecified plan cannot be checked.'}

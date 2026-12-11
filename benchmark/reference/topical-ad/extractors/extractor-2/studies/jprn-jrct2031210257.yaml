@@ -1,0 +1,72 @@
+id: jprn-jrct2031210257
+label: Igarashi 2025
+pmid: '39676466'
+registry_ids: [JPRN-jRCT2031210257]
+report: journal_publication
+design: parallel
+outcomes:
+  iga-success:
+  - {treatment: tapinarof-0-5pct, events: 13, total: 40}
+  - {treatment: tapinarof-1pct, events: 18, total: 41}
+  - {treatment: placebo, events: 7, total: 40}
+  clinician-signs-binary:
+  - {treatment: tapinarof-0-5pct, events: 31, total: 40}
+  - {treatment: tapinarof-1pct, events: 29, total: 41}
+  - {treatment: placebo, events: 6, total: 40}
+  application-site-reactions:
+  - {treatment: tapinarof-0-5pct, events: 2, total: 40}
+  - {treatment: tapinarof-1pct, events: 3, total: 41}
+  - {treatment: placebo, events: 5, total: 40}
+  withdrawals-adverse-events:
+  - {treatment: tapinarof-0-5pct, events: 1, total: 40}
+  - {treatment: tapinarof-1pct, events: 1, total: 41}
+  - {treatment: placebo, events: 7, total: 40}
+not_extractable:
+  clinician-signs-continuous: EASI at week 8 is reported only as least-squares mean percent change from baseline; end-of-treatment scores are in Supporting Table S2, which is not in the source.
+  patient-symptoms-continuous: The pruritus score is reported only as change from baseline in a figure; the week-8 values are in Supporting Table S2, which is not in the source.
+sources:
+  iga-success: {file: pmc:PMC11807361, rows: [], note: 'Results, Efficacy text and Figure 4b: IGA 0/1 with >=2-grade improvement at week 8 (end of treatment), FAS (all randomised: 40, 41, 40), missing data by multiple imputation (first of 100 imputed datasets); events from percentages (32.5%, 43.9%, 17.5%).'}
+  clinician-signs-binary: {file: pmc:PMC11807361, rows: [], note: 'Results, Efficacy text and Figure 4a: EASI-75 at week 8, FAS (40, 41, 40), multiple imputation (first imputed dataset); events from percentages (77.5%, 70.7%, 15.0%).'}
+  application-site-reactions: {file: pmc:PMC11807361, rows: [], note: 'Table 2, application site irritation (any AE), 8 weeks, safety population (all randomised). Table 2 lists only terms in >=2 patients in a group; contact dermatitis (not an application-site term) is not counted.'}
+  withdrawals-adverse-events: {file: pmc:PMC11807361, rows: [], note: 'Table 2, AEs leading to discontinuation (trial discontinuation), 8 weeks, safety population (all randomised).'}
+rob2:
+  iga-success:
+    overall: some-concerns
+    overall_support: More vehicle patients dropped out, mostly for worsening AD, and missing responses were imputed from a single multiple-imputation dataset.
+    domains: {randomisation: low, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: Computer-generated dynamic allocation balancing age and IGA; baseline characteristics similar.
+      deviations_from_intended_interventions: Double-blind, vehicle-controlled; all randomised patients in the FAS.
+      missing_outcome_data: 11 of 40 vehicle vs 5 per tapinarof group discontinued, mainly for AEs such as worsening AD, which relate to the outcome; imputed by MI.
+      measurement_of_the_outcome: IGA assessed by investigators blinded to treatment.
+      selection_of_the_reported_result: IGA treatment success at week 8 was a prespecified key secondary endpoint.
+  clinician-signs-binary:
+    overall: some-concerns
+    overall_support: More vehicle patients dropped out, mostly for worsening AD, and missing responses were imputed from a single multiple-imputation dataset.
+    domains: {randomisation: low, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: Computer-generated dynamic allocation balancing age and IGA; baseline characteristics similar.
+      deviations_from_intended_interventions: Double-blind, vehicle-controlled; all randomised patients in the FAS.
+      missing_outcome_data: 11 of 40 vehicle vs 5 per tapinarof group discontinued, mainly for AEs such as worsening AD, which relate to the outcome; imputed by MI.
+      measurement_of_the_outcome: EASI assessed by investigators blinded to treatment.
+      selection_of_the_reported_result: EASI-75 at week 8 was a prespecified key secondary endpoint.
+  application-site-reactions:
+    overall: low
+    overall_support: Randomised, double-blind trial with AEs recorded in all treated patients.
+    domains: {randomisation: low, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: Computer-generated dynamic allocation balancing age and IGA; baseline characteristics similar.
+      deviations_from_intended_interventions: Double-blind, and safety was analysed in all randomised patients, who all received treatment.
+      missing_outcome_data: AEs were recorded for every randomised patient up to discontinuation.
+      measurement_of_the_outcome: AEs reported by investigators blinded to treatment and coded with MedDRA.
+      selection_of_the_reported_result: AEs are summarised in full, with all AEs in a supplementary table.
+  withdrawals-adverse-events:
+    overall: low
+    overall_support: Randomised, double-blind trial with discontinuations reported for all randomised patients.
+    domains: {randomisation: low, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: Computer-generated dynamic allocation balancing age and IGA; baseline characteristics similar.
+      deviations_from_intended_interventions: Double-blind, and safety was analysed in all randomised patients, who all received treatment.
+      missing_outcome_data: Disposition and reasons for discontinuation are given for every randomised patient.
+      measurement_of_the_outcome: Discontinuation is an objective event.
+      selection_of_the_reported_result: AEs leading to discontinuation are reported by arm and by term.

@@ -1,0 +1,777 @@
+{
+  "livingMetaAnalysis": "systemic-ad",
+  "studies": [
+    {
+      "study": "jprn-jrct2080225289",
+      "trial": "JPRN-jRCT2080225289",
+      "record": "pubmed:39607831",
+      "split": "held-out",
+      "source": {
+        "kind": "abstract",
+        "ref": "pubmed:39607831",
+        "sha256": "a216d39e793e16ad8f2a1cfc56ca994a89b6484973cad1e8f1ef5a7493228135"
+      }
+    },
+    {
+      "study": "nct04800315",
+      "trial": "NCT04800315",
+      "record": "pubmed:39018038",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT04800315",
+        "sha256": "87a65152fd9a1b6f0ef0e06b69e316788f715ae96285d961d22428974bddaa32"
+      }
+    },
+    {
+      "study": "nct03346434",
+      "trial": "NCT03346434",
+      "record": "pubmed:38194047",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT03346434",
+        "sha256": "299afb1ca03adfbbda5d992cefd0db39c76f3f0e581da928557cda0515ad0e79"
+      }
+    },
+    {
+      "study": "nct05017480",
+      "trial": "NCT05017480",
+      "record": "pubmed:40892481",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05017480",
+        "sha256": "0dcb4b4d59ef4f4a9137c8a27eb58c4ef8e725894ec898d6495b0e8382310456"
+      }
+    },
+    {
+      "study": "nct04678882",
+      "trial": "NCT04678882",
+      "record": "pubmed:38735810",
+      "split": "held-out",
+      "source": {
+        "kind": "abstract",
+        "ref": "pubmed:38735810",
+        "sha256": "9754c4d61aed3b6dd445ad2bea282793e19ee711b0e16ad1256790d1a5cd6bcb"
+      }
+    },
+    {
+      "study": "nct03627767",
+      "trial": "NCT03627767",
+      "record": "pubmed:38752592",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT03627767",
+        "sha256": "1857f2a5cfe38a1b42cb4d743e29b74bcbd1f9289bee8d836d1b74f727b1e964"
+      }
+    },
+    {
+      "study": "nct04836858",
+      "trial": "NCT04836858",
+      "record": "clinicaltrials.gov:NCT04836858",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT04836858",
+        "sha256": "a0c16a56ae4c10a0fe1e7b95997e7d5ee1f8eeac55499733baa72d783c87dc9a"
+      }
+    },
+    {
+      "study": "nct04878770",
+      "trial": "NCT04878770",
+      "record": "pubmed:39038586",
+      "split": "tuning",
+      "source": {
+        "kind": "abstract",
+        "ref": "pubmed:39038586",
+        "sha256": "a9cb49b46d0dffdf1d2e0fdd83ea21bb74cfb65b8fb4aac2b08afb582e09ff98"
+      }
+    },
+    {
+      "study": "nct03985943",
+      "trial": "NCT03985943",
+      "record": "pubmed:40360966",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT03985943",
+        "sha256": "90b335139d86d3c6915636168f1ee848147dd6ee709e919dfc9128db0e5c9209"
+      }
+    },
+    {
+      "study": "nct03989349",
+      "trial": "NCT03989349",
+      "record": "clinicaltrials.gov:NCT03989349",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT03989349",
+        "sha256": "36982f93c1be7237fcc45446e7e6a2d122d2d5c94921696c639898f0afa421bb"
+      }
+    },
+    {
+      "study": "nct03334435",
+      "trial": "NCT03334435",
+      "record": "pubmed:41306112",
+      "split": "tuning",
+      "source": {
+        "kind": "abstract",
+        "ref": "pubmed:41306112",
+        "sha256": "519aab4f01dd4f5f0b36e03df5fc20c6a93719e3d29a7daf4d520f3811733ce4"
+      }
+    },
+    {
+      "study": "nct03563066",
+      "trial": "NCT03563066",
+      "record": "pubmed:39234416",
+      "split": "held-out",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT03563066",
+        "sha256": "416b591e9b8442fda8aad16f31d1c018b846c39830ed69eb5f222992a30463af"
+      }
+    },
+    {
+      "study": "nct06509243",
+      "trial": "NCT06509243",
+      "record": "pubmed:39340076",
+      "split": "tuning",
+      "source": {
+        "kind": "pmc_xml",
+        "ref": "PMC11435717",
+        "sha256": "cec4f3b9977714ddb0ab2e803ac09794ddea65396cfd6b85d44a76019bf52405"
+      }
+    },
+    {
+      "study": "nct05155085",
+      "trial": "NCT05155085",
+      "record": "clinicaltrials.gov:NCT05155085",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05155085",
+        "sha256": "b91138727e8b88774051c431157ce8f5e016436347fa82024e2c20ce08fdb87d"
+      }
+    },
+    {
+      "study": "nct05375929",
+      "trial": "NCT05375929",
+      "record": "clinicaltrials.gov:NCT05375929",
+      "split": "held-out",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05375929",
+        "sha256": "be2303a87fb4ce4b31bd9ce6c29e58b527126935f4445c6ccf4ee26db5885a57"
+      }
+    },
+    {
+      "study": "nct04090229",
+      "trial": "NCT04090229",
+      "record": "pubmed:39404994",
+      "split": "tuning",
+      "source": {
+        "kind": "pmc_xml",
+        "ref": "PMC11530511",
+        "sha256": "57a2dea5e619edf776ea40aaa440c71db3203ce6235d10b33715d7484c5fc865"
+      }
+    },
+    {
+      "study": "nct05601882",
+      "trial": "NCT05601882",
+      "record": "pubmed:39438067",
+      "split": "tuning",
+      "source": {
+        "kind": "abstract",
+        "ref": "pubmed:39438067",
+        "sha256": "eb3e2e601fe80e25b1b3ebd01712b160f8d563bf6ab330063f029c4a1aaa4f42"
+      }
+    },
+    {
+      "study": "nct05131477",
+      "trial": "NCT05131477",
+      "record": "pubmed:39522654",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05131477",
+        "sha256": "5536bcf6e86f6ec675055a2c77d87a0e45821904bbb933edf972cb9c39e681d3"
+      }
+    },
+    {
+      "study": "nct03952559",
+      "trial": "NCT03952559",
+      "record": "pubmed:39522957",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT03952559",
+        "sha256": "17f337c3d4df879571f311f618c2a6a145c2afee73a3459babe582b2215011f6"
+      }
+    },
+    {
+      "study": "nct05469464",
+      "trial": "NCT05469464",
+      "record": "pubmed:39847538",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05469464",
+        "sha256": "a73bf1fa9f505ccac93313de510c7af3c3e83d6d5ff5e2a8097f8db3c63944b6"
+      }
+    },
+    {
+      "study": "nct05656911",
+      "trial": "NCT05656911",
+      "record": "pubmed:40906353",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05656911",
+        "sha256": "11cbe3d4c4a7165224e49631dc083c0ff8cda165e2796468db5dd34b47d2f1b4"
+      }
+    },
+    {
+      "study": "nct05544591",
+      "trial": "NCT05544591",
+      "record": "pubmed:40057938",
+      "split": "tuning",
+      "source": {
+        "kind": "pmc_xml",
+        "ref": "PMC11971068",
+        "sha256": "5d74b6986a8e5090f92db824210b9ffc28c5c0d7e448e449acbfcaf8cb781a34"
+      }
+    },
+    {
+      "study": "nct03526861",
+      "trial": "NCT03526861",
+      "record": "pubmed:40721559",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT03526861",
+        "sha256": "3f353f3921d436ed2dd7b881e365f9fd0b8a282da61a2d8fec130e2b199e8fdd"
+      }
+    },
+    {
+      "study": "nct05470114",
+      "trial": "NCT05470114",
+      "record": "clinicaltrials.gov:NCT05470114",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05470114",
+        "sha256": "6f1bb716293642d93ccb42d6f456eef9f589b76108376563f271d33d534ce6f6"
+      }
+    },
+    {
+      "study": "chang-2025-abrocitinib",
+      "trial": "chang-2025-abrocitinib",
+      "record": "pubmed:40246083",
+      "split": "tuning",
+      "source": {
+        "kind": "abstract",
+        "ref": "pubmed:40246083",
+        "sha256": "ae5d2fec6fa154647727db35d31d553aa519c05c38d33745e9f1acdda4a56100"
+      }
+    },
+    {
+      "study": "nct03750643",
+      "trial": "NCT03750643",
+      "record": "pubmed:40312358",
+      "split": "tuning",
+      "source": {
+        "kind": "pmc_xml",
+        "ref": "PMC12046042",
+        "sha256": "7ed8860bdf1a93ba1ecae144257d46b2adcfe9d525f894d7492cda701abdd47b"
+      }
+    },
+    {
+      "study": "nct05018806",
+      "trial": "NCT05018806",
+      "record": "pubmed:40317187",
+      "split": "tuning",
+      "source": {
+        "kind": "abstract",
+        "ref": "pubmed:40317187",
+        "sha256": "b466e11e8b4d558bc562169e408edd406fe5a0a66abd34976f0f582955e30bf8"
+      }
+    },
+    {
+      "study": "nct05732454",
+      "trial": "NCT05732454",
+      "record": "clinicaltrials.gov:NCT05732454",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05732454",
+        "sha256": "fcf2cd4ddd526fc1a0444e823f81a97f248492df3c14600e75bf12eb6cb00a05"
+      }
+    },
+    {
+      "study": "nct05149313",
+      "trial": "NCT05149313",
+      "record": "pubmed:40985295",
+      "split": "held-out",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05149313",
+        "sha256": "4d843b6205ab64774f23c16e83606857be7524200be4f04d14aa5b6bc43a9422"
+      }
+    },
+    {
+      "study": "nct05450198",
+      "trial": "NCT05450198",
+      "record": "clinicaltrials.gov:NCT05450198",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05450198",
+        "sha256": "7ea722a8bb1efa9dfb51551e0131c5c7b7d8cc18c5a9e0eb465c1ea2d9fdf3f1"
+      }
+    },
+    {
+      "study": "nct05507580",
+      "trial": "NCT05507580",
+      "record": "pubmed:40581082",
+      "split": "tuning",
+      "source": {
+        "kind": "abstract",
+        "ref": "pubmed:40581082",
+        "sha256": "25b05307d1241743618f7c897df9107b947f4e91eeb92a8c00051c6fcd66d87e"
+      }
+    },
+    {
+      "study": "nct05466877",
+      "trial": "NCT05466877",
+      "record": "pubmed:41189512",
+      "split": "tuning",
+      "source": {
+        "kind": "abstract",
+        "ref": "pubmed:41189512",
+        "sha256": "6388cd05ecd13274e9503fcc87c0d207bfbdef9a9febc54e6af243a4fb90c2ae"
+      }
+    },
+    {
+      "study": "nct05969730",
+      "trial": "NCT05969730",
+      "record": "pubmed:41239194",
+      "split": "held-out",
+      "source": {
+        "kind": "abstract",
+        "ref": "pubmed:41239194",
+        "sha256": "b8ff5863a297d87cc09d2ace79de9130c1c5e3a4f3a7612633dce3c6c0b1944d"
+      }
+    },
+    {
+      "study": "nct05398445",
+      "trial": "NCT05398445",
+      "record": "clinicaltrials.gov:NCT05398445",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05398445",
+        "sha256": "68143b88fe90ab3aba4a72d2c7e242ee7e6f64630725a64db6eb51a995d31a5c"
+      }
+    },
+    {
+      "study": "nct05651711",
+      "trial": "NCT05651711",
+      "record": "clinicaltrials.gov:NCT05651711",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05651711",
+        "sha256": "13c85240616a568c1a473196bc41b2d682466a0147759da1b672f28e37527f21"
+      }
+    },
+    {
+      "study": "nct05911841",
+      "trial": "NCT05911841",
+      "record": "clinicaltrials.gov:NCT05911841",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05911841",
+        "sha256": "89038d53c48c1ea8c613d280558e18f2fbb62b8d9c4e311d85a461472831e739"
+      }
+    },
+    {
+      "study": "nct04684485",
+      "trial": "NCT04684485",
+      "record": "clinicaltrials.gov:NCT04684485",
+      "split": "held-out",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT04684485",
+        "sha256": "06b1b08ea1f29297ee071b10e86ae0cad047bcc09f31fabaec2a7a325e51d0e0"
+      }
+    },
+    {
+      "study": "nct05923099",
+      "trial": "NCT05923099",
+      "record": "clinicaltrials.gov:NCT05923099",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05923099",
+        "sha256": "bbfea9fe66715389f2d8eac0b13032fd52c60d52b265ada497ed42d2f29439bc"
+      }
+    },
+    {
+      "study": "nct06277765",
+      "trial": "NCT06277765",
+      "record": "pubmed:41697953",
+      "split": "tuning",
+      "source": {
+        "kind": "abstract",
+        "ref": "pubmed:41697953",
+        "sha256": "a11a8ff96cd2c6396e7017e80d964890ca38391ebb051a8a8ecf4523f7cd8e33"
+      }
+    },
+    {
+      "study": "nct05399368",
+      "trial": "NCT05399368",
+      "record": "clinicaltrials.gov:NCT05399368",
+      "split": "held-out",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05399368",
+        "sha256": "12746416b07027c8f49bd3d19b0fa4dcd7ec4bdc09bd2de92908b4399856be28"
+      }
+    },
+    {
+      "study": "euctr2022-001528-14",
+      "trial": "EUCTR2022-001528-14",
+      "record": "europepmc:MED/42008057",
+      "split": "held-out",
+      "source": {
+        "kind": "pmc_xml",
+        "ref": "PMC13237295",
+        "sha256": "5805a1c202410fc82158685d5500d92e76de26f7fce4d2a581be90590a5039e3"
+      }
+    },
+    {
+      "study": "chictr2300068163",
+      "trial": "ChiCTR2300068163",
+      "record": "pubmed:42010987",
+      "split": "tuning",
+      "source": {
+        "kind": "pmc_xml",
+        "ref": "PMC13096715",
+        "sha256": "e4356410f5f31438197f944f6df728fbebd72dfb7751c3adeb82ba361d141efe"
+      }
+    },
+    {
+      "study": "nct05549947",
+      "trial": "NCT05549947",
+      "record": "pubmed:42210243",
+      "split": "tuning",
+      "source": {
+        "kind": "pmc_xml",
+        "ref": "PMC13439910",
+        "sha256": "bb7e2a6b9c138ee50ebc478d5d376af6e0b2170ef5758a3025cb88228cfb1b73"
+      }
+    },
+    {
+      "study": "nct04365387",
+      "trial": "NCT04365387",
+      "record": "clinicaltrials.gov:NCT04365387",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT04365387",
+        "sha256": "a33c4170ce07f196d9ca32b8df5c1d5a348d4f3af09b0ea74a5e4f69bf3b7db6"
+      }
+    },
+    {
+      "study": "nct05999799",
+      "trial": "NCT05999799",
+      "record": "clinicaltrials.gov:NCT05999799",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05999799",
+        "sha256": "c98867ac244f165a63cdee6b29fc33fbdb3f3ebda5836a9ad6c8947e45865866"
+      }
+    },
+    {
+      "study": "nct05899816",
+      "trial": "NCT05899816",
+      "record": "clinicaltrials.gov:NCT05899816",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05899816",
+        "sha256": "c7e5d496cc98ff0764edb72714a247ca3521c562c1bbae0dfc62b23877351879"
+      }
+    },
+    {
+      "study": "nct05724199",
+      "trial": "NCT05724199",
+      "record": "clinicaltrials.gov:NCT05724199",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05724199",
+        "sha256": "6488fdb3b1256cbc9958a86887901101dc57fdf69550269e945bacd4f784f5bf"
+      }
+    },
+    {
+      "study": "nct06136741",
+      "trial": "NCT06136741",
+      "record": "pubmed:42628554",
+      "split": "tuning",
+      "source": {
+        "kind": "abstract",
+        "ref": "pubmed:42628554",
+        "sha256": "0788f3b6b1cf6d2314a1ab15f8df768dfac95d74ca02563ec417304f8f7c68a9"
+      }
+    },
+    {
+      "study": "nct05704738",
+      "trial": "NCT05704738",
+      "record": "clinicaltrials.gov:NCT05704738",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05704738",
+        "sha256": "0d5588e139891dc3c6d56eafbb11d710ac8c809de83a3aa7b1d14e15d226c3e6"
+      }
+    },
+    {
+      "study": "nct06101823",
+      "trial": "NCT06101823",
+      "record": "clinicaltrials.gov:NCT06101823",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT06101823",
+        "sha256": "660f9933c13511b0486d7eccf25b6b6ac7170314d3d3d6309be62bece943f0c4"
+      }
+    },
+    {
+      "study": "nct05486208",
+      "trial": "NCT05486208",
+      "record": "clinicaltrials.gov:NCT05486208",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT05486208",
+        "sha256": "c05a2b7af93dedf72df0609151c2a37602d6abbed5d83aa2d5467ee1919ef300"
+      }
+    },
+    {
+      "study": "nct06280716",
+      "trial": "NCT06280716",
+      "record": "clinicaltrials.gov:NCT06280716",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT06280716",
+        "sha256": "1784b3c7289b08d553c3bbbb0dc7d4d605472a6868628923cd2dfeaf9c4de160"
+      }
+    },
+    {
+      "study": "nct05525715",
+      "trial": "NCT05525715",
+      "record": "pubmed:42901423",
+      "split": "tuning",
+      "source": {
+        "kind": "abstract",
+        "ref": "pubmed:42901423",
+        "sha256": "45313886e4f84a1b521cdbe2223d4d0a1a7db89656d098d4784e0fb4b68ea879"
+      }
+    },
+    {
+      "study": "nct06058156",
+      "trial": "NCT06058156",
+      "record": "clinicaltrials.gov:NCT06058156",
+      "split": "tuning",
+      "source": {
+        "kind": "registry_results",
+        "ref": "NCT06058156",
+        "sha256": "731218344c3520cb43aca5334bd6e9b6bdce49c014c18fe64ad3c0ddd00ad39d"
+      }
+    }
+  ],
+  "leftOut": [
+    {
+      "trial": "NCT04146363",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT04178967",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT04033367",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03703102",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03915496",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03912259",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03661138",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT04444752",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03568162",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03738397",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03443024",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03569293",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03607422",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03568318",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03428100",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03733301",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT04626297",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03736967",
+      "reason": "only in a joint report: extraction gives one study per record"
+    },
+    {
+      "trial": "NCT03738423",
+      "reason": "only in a joint report: extraction gives one study per record"
+    },
+    {
+      "trial": "NCT03496974",
+      "reason": "only in a joint report: extraction gives one study per record"
+    },
+    {
+      "trial": "NCT04021862",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT04791319",
+      "reason": "only in a joint report: extraction gives one study per record"
+    },
+    {
+      "trial": "NCT04990440",
+      "reason": "only in a joint report: extraction gives one study per record"
+    },
+    {
+      "trial": "NCT02743871",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT04760314",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT04081350",
+      "reason": "only in a joint report: extraction gives one study per record"
+    },
+    {
+      "trial": "NCT04119557",
+      "reason": "only in a joint report: extraction gives one study per record"
+    },
+    {
+      "trial": "NCT04212169",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03131648",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03160885",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03363854",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03562377",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03761537",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT04587453",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT04922021",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT02260986",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT03822832",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT04345367",
+      "reason": "a Seed trial: already in the evidence store"
+    },
+    {
+      "trial": "NCT06130566",
+      "reason": "only in a joint report: extraction gives one study per record"
+    },
+    {
+      "trial": "NCT06181435",
+      "reason": "only in a joint report: extraction gives one study per record"
+    },
+    {
+      "trial": "ISRCTN15837754",
+      "reason": "no source text: its first article (pubmed:39009427) reports kidney function only, and the NIHR report that gives its results (europepmc:MED/41587291) has no text the daily run can read"
+    },
+    {
+      "trial": "NCT05265923",
+      "reason": "no source text: the daily run finds no posted results, open full text or abstract for its record (pubmed:39038559 has no abstract)"
+    },
+    {
+      "trial": "NCT04875169",
+      "reason": "no source text: Europe PMC fails on its full text (PMC12044538, HTTP 500 and time-outs on 2026-12-10), so the daily run would retry it"
+    }
+  ],
+  "signedOff": {
+    "by": "Dhruvik",
+    "date": "2026-12-11"
+  }
+}

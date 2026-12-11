@@ -1,0 +1,75 @@
+id: euctr2022-001528-14
+label: JNJ-67484703 phase 2a, 2026 (RESTORE-AD, EudraCT 2022-001528-14)
+pmid: '42008057'
+registry_ids: [EUCTR2022-001528-14]
+report: journal_publication
+design: parallel
+outcomes:
+  easi-50:
+  - {treatment: jnj67484703-3mg-3mg-q2w, events: 16, total: 32}
+  - {treatment: placebo, events: 5, total: 17}
+  easi-75:
+  - {treatment: jnj67484703-3mg-3mg-q2w, events: 8, total: 32}
+  - {treatment: placebo, events: 2, total: 17}
+  easi-90:
+  - {treatment: jnj67484703-3mg-3mg-q2w, events: 3, total: 32}
+  - {treatment: placebo, events: 1, total: 17}
+  iga-success:
+  - {treatment: jnj67484703-3mg-3mg-q2w, events: 2, total: 32}
+  - {treatment: placebo, events: 1, total: 17}
+  serious-adverse-events:
+  - {treatment: jnj67484703-3mg-3mg-q2w, events: 1, total: 34}
+  - {treatment: placebo, events: 0, total: 17}
+  withdrawals-adverse-events:
+  - {treatment: jnj67484703-3mg-3mg-q2w, events: 2, total: 34}
+  - {treatment: placebo, events: 1, total: 17}
+  dlqi:
+  - {treatment: jnj67484703-3mg-3mg-q2w, mean: -3.4, sd: 7.253, total: 30}
+  - {treatment: placebo, mean: -2.2, sd: 6.817, total: 15}
+not_extractable:
+  easi: Only the LS-mean percentage change in EASI from baseline to week 12 is reported, not a change in points.
+  pp-nrs: Itch is reported only as an eczema-related itch NRS (Eczema Skin Pain and Itch NRS item 2) percentage change at weeks 1, 4 and 6 and as a 4-point responder rate at week 12, not as a change in points.
+sources:
+  easi-50: {file: pmc:PMC13237295, rows: [], note: 'Results text (EASI-50 50.0% vs 29.4%), week 12 (primary endpoint time), efficacy set of randomised and dosed participants with a post-baseline measurement (n = 32 and 17, Table 2 header); rescue, prohibited medication or discontinuation for lack of efficacy or worsening AD as non-response, observed data otherwise; events = percentage x n, rounded half up'}
+  easi-75: {file: pmc:PMC13237295, rows: [], note: 'Abstract and results text (25.0% vs 11.8%, primary endpoint), week 12, efficacy set (n = 32 and 17, Table 2 header); rescue etc. as non-response; events = percentage x n, rounded half up'}
+  easi-90: {file: pmc:PMC13237295, rows: [], note: 'Table 2, EASI-90 response at week 12, n (%), efficacy set (n = 32 and 17); rescue etc. as non-response'}
+  iga-success: {file: pmc:PMC13237295, rows: [], note: 'Table 2, vIGA-AD 0/1 response at week 12 (defined in the methods as 0 or 1 with a >= 2-point reduction), n (%), efficacy set (n = 32 and 17); rescue etc. as non-response'}
+  serious-adverse-events: {file: pmc:PMC13237295, rows: [], note: 'Table 3, serious TEAEs, safety population (randomised and dosed, n = 34 and 17); counted through week 36 (12 weeks of treatment and 24 weeks of follow-up), as no count to week 12 is given'}
+  withdrawals-adverse-events: {file: pmc:PMC13237295, rows: [], note: 'Table 3, TEAEs leading to study treatment discontinuation, safety population (n = 34 and 17); counted through week 36 (treatment ended at week 10)'}
+  dlqi: {file: pmc:PMC13237295, rows: [], note: 'Table 2, DLQI change from baseline at week 12, LS means with 90% CIs, n analysed 30 and 15; post-event changes set to zero after rescue etc., observed data otherwise; SD from the SE, the SE worked out from the 90% CI with the t distribution (df n - 1) and then sd_from'}
+rob2:
+  easi-50:
+    overall: some-concerns
+    overall_support: Allocation concealment is not described, and about one in six participants left before week 12 with observed data used for most of them.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Computer-generated schedule with permuted blocks stratified by baseline EASI, but allocation concealment is not described; baseline characteristics broadly similar.', deviations_from_intended_interventions: 'Double-blind, placebo-controlled; analysed in randomised groups, only 2 dosed participants with no post-baseline visit excluded.', missing_outcome_data: '82% completed week 12; discontinuations for lack of efficacy counted as non-response, but observed data used for other reasons, so outcomes for some dropouts may be missing.', measurement_of_the_outcome: 'Investigator-assessed EASI with participants and assessors blinded.', selection_of_the_reported_result: 'A prespecified exploratory endpoint at its planned week-12 time point.'}
+  easi-75:
+    overall: some-concerns
+    overall_support: Allocation concealment is not described, and about one in six participants left before week 12 with observed data used for most of them.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Computer-generated schedule with permuted blocks stratified by baseline EASI, but allocation concealment is not described; baseline characteristics broadly similar.', deviations_from_intended_interventions: 'Double-blind, placebo-controlled; analysed in randomised groups, only 2 dosed participants with no post-baseline visit excluded.', missing_outcome_data: '82% completed week 12; discontinuations for lack of efficacy counted as non-response, but observed data used for other reasons, so outcomes for some dropouts may be missing.', measurement_of_the_outcome: 'Investigator-assessed EASI with participants and assessors blinded.', selection_of_the_reported_result: 'The prespecified primary endpoint at its planned week-12 time point.'}
+  easi-90:
+    overall: some-concerns
+    overall_support: Allocation concealment is not described, and about one in six participants left before week 12 with observed data used for most of them.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Computer-generated schedule with permuted blocks stratified by baseline EASI, but allocation concealment is not described; baseline characteristics broadly similar.', deviations_from_intended_interventions: 'Double-blind, placebo-controlled; analysed in randomised groups, only 2 dosed participants with no post-baseline visit excluded.', missing_outcome_data: '82% completed week 12; discontinuations for lack of efficacy counted as non-response, but observed data used for other reasons, so outcomes for some dropouts may be missing.', measurement_of_the_outcome: 'Investigator-assessed EASI with participants and assessors blinded.', selection_of_the_reported_result: 'A prespecified key secondary endpoint at its planned week-12 time point.'}
+  iga-success:
+    overall: some-concerns
+    overall_support: Allocation concealment is not described, and about one in six participants left before week 12 with observed data used for most of them.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Computer-generated schedule with permuted blocks stratified by baseline EASI, but allocation concealment is not described; baseline characteristics broadly similar.', deviations_from_intended_interventions: 'Double-blind, placebo-controlled; analysed in randomised groups, only 2 dosed participants with no post-baseline visit excluded.', missing_outcome_data: '82% completed week 12; discontinuations for lack of efficacy counted as non-response, but observed data used for other reasons, so outcomes for some dropouts may be missing.', measurement_of_the_outcome: 'Investigator-assessed vIGA-AD with participants and assessors blinded.', selection_of_the_reported_result: 'A prespecified key secondary endpoint at its planned week-12 time point.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Allocation concealment is not described; the safety counts cover every dosed participant.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Computer-generated schedule with permuted blocks stratified by baseline EASI, but allocation concealment is not described; baseline characteristics broadly similar.', deviations_from_intended_interventions: 'Double-blind, placebo-controlled; all randomised and dosed participants counted in their randomised group.', missing_outcome_data: 'Adverse events are reported for the whole safety population.', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full summary of treatment-emergent adverse events.'}
+  withdrawals-adverse-events:
+    overall: some-concerns
+    overall_support: Allocation concealment is not described; the safety counts cover every dosed participant.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Computer-generated schedule with permuted blocks stratified by baseline EASI, but allocation concealment is not described; baseline characteristics broadly similar.', deviations_from_intended_interventions: 'Double-blind, placebo-controlled; all randomised and dosed participants counted in their randomised group.', missing_outcome_data: 'Adverse events are reported for the whole safety population.', measurement_of_the_outcome: 'Discontinuation because of an adverse event is recorded in a blinded trial and is little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full summary of treatment-emergent adverse events.'}
+  dlqi:
+    overall: some-concerns
+    overall_support: Allocation concealment is not described, and DLQI at week 12 is missing for about one in eight participants.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'Computer-generated schedule with permuted blocks stratified by baseline EASI, but allocation concealment is not described; baseline characteristics broadly similar.', deviations_from_intended_interventions: 'Double-blind, placebo-controlled; analysed in randomised groups.', missing_outcome_data: 'Week-12 DLQI analysed for 30 of 34 and 15 of 17 randomised participants, with no imputation for those missing for other reasons.', measurement_of_the_outcome: 'Participant-reported, with participants blinded to treatment.', selection_of_the_reported_result: 'A prespecified exploratory endpoint reported at all its planned time points (weeks 12, 16 and 36).'}

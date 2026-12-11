@@ -1,0 +1,13 @@
+id: chictr2100054340
+label: ChiCTR2100054340 (crisaborole proactive therapy in children)
+pmid: '39873962'
+registry_ids: [ChiCTR2100054340]
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  iga-success: The abstract says only that IGA scores improved more with crisaborole at 12 weeks (P < 0.05), with no proportion clear or almost clear.
+  clinician-signs-continuous: EASI at 12 weeks is reported only as a significant difference (P < 0.05), with no scores.
+  patient-symptoms-continuous: POEM and PP-NRS at 12 weeks are reported only as significant differences (P < 0.05), with no scores.
+sources: {}
+rob2: {}

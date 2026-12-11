@@ -1,0 +1,35 @@
+id: nct03989349
+label: Nemolizumab phase 3, 2024 (NCT03989349)
+registry_ids: [NCT03989349]
+report: registry_result
+design: parallel
+outcomes:
+  easi-75:
+  - {treatment: nemolizumab-60mg-30mg-q4w, events: 220, total: 522}
+  - {treatment: placebo, events: 80, total: 265}
+  iga-success:
+  - {treatment: nemolizumab-60mg-30mg-q4w, events: 197, total: 522}
+  - {treatment: placebo, events: 69, total: 265}
+  serious-adverse-events:
+  - {treatment: nemolizumab-60mg-30mg-q4w, events: 13, total: 519}
+  - {treatment: placebo, events: 3, total: 263}
+sources:
+  easi-75: {file: NCT03989349, rows: [], note: 'Primary outcome measure "EASI-75 at Week 16: ITT Population", Initial Treatment Period (baseline to week 16), ITT (all randomised); rescue therapy = failure, missing = non-responder; events = percentage x number analysed, rounded half up. Nemolizumab 30 mg arm had 2 SC injections (60 mg) on day 1, then 30 mg Q4W'}
+  iga-success: {file: NCT03989349, rows: [], note: 'Primary outcome measure "IGA Success at Week 16: ITT Population" (IGA 0 or 1 and >=2-grade improvement), ITT (all randomised); rescue therapy = failure, missing = non-responder; events = percentage x number analysed, rounded half up'}
+  serious-adverse-events: {file: NCT03989349, rows: [], note: 'Registry adverse event table, groups "Initial Treatment Period (Baseline - Week 16 Predose)" nemolizumab 30 mg and placebo; participants at risk (safety set) as totals; maintenance-period groups not used'}
+rob2:
+  easi-75:
+    overall: some-concerns
+    overall_support: The registry results do not describe how the randomisation was done; the analysis is otherwise sound.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind, with placebo given by the same SC injection schedule; analysis of all randomised participants (ITT).', missing_outcome_data: 'All randomised participants analysed, with missing week-16 data and rescue use counted as non-response.', measurement_of_the_outcome: 'Investigator-rated EASI in a double-blind trial.', selection_of_the_reported_result: 'A registered primary outcome reported at its prespecified week-16 time point in the ITT population.'}
+  iga-success:
+    overall: some-concerns
+    overall_support: The registry results do not describe how the randomisation was done; the analysis is otherwise sound.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind, with placebo given by the same SC injection schedule; analysis of all randomised participants (ITT).', missing_outcome_data: 'All randomised participants analysed, with missing week-16 data and rescue use counted as non-response.', measurement_of_the_outcome: 'Investigator-rated IGA in a double-blind trial.', selection_of_the_reported_result: 'A registered primary outcome reported at its prespecified week-16 time point in the ITT population.'}
+  serious-adverse-events:
+    overall: some-concerns
+    overall_support: Randomisation is not described in the registry results; the safety counts are otherwise complete.
+    domains: {randomisation: some-concerns, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support: {randomisation: 'The registry results give no detail of sequence generation, allocation concealment or baseline balance.', deviations_from_intended_interventions: 'Double-blind, matched SC placebo; treated participants counted in their randomised groups.', missing_outcome_data: 'Serious adverse events are counted for every participant at risk in the initial 16-week period (519 of 522 and 263 of 265 randomised).', measurement_of_the_outcome: 'Serious adverse events follow regulatory criteria and are little open to assessor judgement.', selection_of_the_reported_result: 'Taken from the full registry adverse event table for the initial treatment period.'}

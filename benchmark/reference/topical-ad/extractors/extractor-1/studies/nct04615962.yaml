@@ -1,0 +1,28 @@
+id: nct04615962
+label: Samuelov 2023
+pmid: '38047249'
+registry_ids: [NCT04615962]
+report: journal_publication
+design: parallel
+outcomes:
+  iga-success:
+  - {treatment: tcs-mild, events: 22, total: 37}
+  - {treatment: tcs-potent, events: 10, total: 18}
+not_extractable:
+  clinician-signs-binary: SCORAD-75 is given only as approximate percentages ("approximately 60%" and "40%"), with the counts in a supplementary table that is not in the source.
+  clinician-signs-continuous: The text gives only percentage change from baseline in EASI and SCORAD; end-of-treatment scores are in a supplementary table that is not in the source.
+  patient-symptoms-continuous: The text gives only percentage (mean or median) change from baseline in POEM and itch NRS; end-of-treatment scores are in a supplementary table that is not in the source.
+  withdrawals-adverse-events: One SNG100 participant stopped because of a disease flare, but the number in each arm of the safety population is not given (60 randomised, arm sizes given only for completers).
+sources:
+  iga-success: {file: PMC10690700, rows: [], note: 'Results, Exploratory outcomes: IGA 0/1 at day 14 (visit 4, end of treatment) as percentages (SNG100 58.8%, hydrocortisone 1% 60%, mometasone furoate 55.5%), events = percentage x arm n from Table 1 (17, 20, 18; completers, per-protocol efficacy set) rounded half up; the day-28 off-treatment visit reports only the share with IGA 3. SNG100 (hydrocortisone 1% in an SPS cream base, BID) and hydrocortisone 1% cream BID both map to tcs-mild and are combined (10/17 + 12/20); mometasone furoate 0.1% cream QD is tcs-potent. Success is IGA 0 or 1 from a baseline IGA of 3 in every participant, so it is also a 2-point improvement.'}
+rob2:
+  iga-success:
+    overall: high
+    overall_support: Efficacy was analysed per protocol in completers only, a participant who stopped for a flare was excluded, and the efficacy endpoints were exploratory; together these concerns substantially lower confidence in the result.
+    domains: {randomisation: low, deviations_from_intended_interventions: some-concerns, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: some-concerns}
+    support:
+      randomisation: Central block randomisation by an external vendor with treatment kit numbers; no significant baseline differences between arms.
+      deviations_from_intended_interventions: Participants were blinded to treatment but not to dosing frequency (once vs twice daily), and efficacy was analysed in the per-protocol set rather than all randomised participants.
+      missing_outcome_data: About 5 of 60 randomised participants are not in the efficacy analysis, including an SNG100 participant who stopped because of a disease flare, with no imputation or sensitivity analysis.
+      measurement_of_the_outcome: IGA was assessed by investigators blinded to both treatment and dosing frequency.
+      selection_of_the_reported_result: Efficacy endpoints were exploratory in a phase I trial with many scores and visits and no pre-specified efficacy analysis plan described.

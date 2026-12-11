@@ -1,0 +1,11 @@
+id: nct06509243
+label: Dupilumab and SLIT-HDM vs cyclosporine, 2024 (NCT06509243)
+pmid: '39340076'
+registry_ids: [NCT06509243]
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  easi: EASI is shown only before and after 12 months of treatment, in a figure without numbers; nothing is reported in the 8-16-week window.
+  iga-success: Only the proportion with a >=2-grade IsGA improvement after 12 months is reported (Results 3.1); nothing is reported in the 8-16-week window.
+  dlqi: Only DLQI scores before and after 12 months are reported (Table 2); nothing is reported in the 8-16-week window.

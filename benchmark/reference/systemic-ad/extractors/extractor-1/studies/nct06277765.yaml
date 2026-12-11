@@ -1,0 +1,11 @@
+id: nct06277765
+label: Stapokibart in adolescents phase 3 2026 (NCT06277765)
+pmid: '41697953'
+registry_ids: [NCT06277765]
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  easi-75: 'EASI-75 is reported only at week 18 (the co-primary endpoint, end of the 18-week double-blind period); nothing falls in the 8 to 16 week window.'
+  iga-success: 'IGA 0/1 with a >=2-point reduction is reported only at week 18; nothing falls in the 8 to 16 week window.'
+  pp-nrs: 'Only the proportion with a 4-point or greater reduction in weekly average peak pruritus NRS at week 18 is reported, not the mean change, and nothing falls in the 8 to 16 week window.'

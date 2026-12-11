@@ -1,0 +1,41 @@
+id: nct04615962
+label: Samuelov 2023
+pmid: '38047249'
+registry_ids: [NCT04615962]
+report: journal_publication
+design: parallel
+outcomes:
+  iga-success:
+  - {treatment: tcs-mild, events: 22, total: 37}
+  - {treatment: tcs-potent, events: 10, total: 18}
+  withdrawals-adverse-events:
+  - {treatment: tcs-mild, events: 1, total: 39}
+  - {treatment: tcs-potent, events: 0, total: 18}
+not_extractable:
+  clinician-signs-binary: SCORAD-75 is given only as approximate percentages in the text ("approximately 60%" and "40%"); the counts are in Table S6, which is not in the source.
+  clinician-signs-continuous: The text gives only percent changes from baseline in EASI and SCORAD and GEE differences with p-values; the end-of-treatment scores are in Table S4, which is not in the source.
+  patient-symptoms-continuous: The text gives only percent changes from baseline in POEM and itch NRS; the end-of-treatment scores are in Table S4, which is not in the source.
+sources:
+  iga-success: {file: pmc:PMC10690700, rows: [], note: 'Results, Exploratory outcomes text: IGA 0/1 at day 14 (visit 4, end of treatment), per-protocol efficacy set (Table 1 n: SNG100 17, hydrocortisone 1% 20, mometasone 18); events from percentages (58.8% of 17 = 10, 60% of 20 = 12, 55.5% of 18 = 10). SNG100 (hydrocortisone 1% in a polysaccharide cream base, BID) and hydrocortisone 1% cream BID both map to tcs-mild and are combined (10+12 of 17+20); mometasone furoate 0.1% QD is tcs-potent. Day 28 (visit 5) is 2 weeks off treatment and has no IGA 0/1 numbers.'}
+  withdrawals-adverse-events: {file: pmc:PMC10690700, rows: [], note: 'Results, Participants and Primary outcome: one SNG100 participant discontinued because of a disease flare (the TEAE of worsening AD); none in the other arms. Safety (ITT) denominators worked out as completers in Table 1 plus the two SNG100 discontinuations (SNG100 19, hydrocortisone 1% 20, mometasone 18; 57 in all, consistent with 55 completers = 96.5%). SNG100 and hydrocortisone 1% combined as tcs-mild (1+0 of 19+20).'}
+rob2:
+  iga-success:
+    overall: some-concerns
+    overall_support: Efficacy was analysed per protocol, excluding two SNG100 participants, one of whom stopped because of a disease flare.
+    domains: {randomisation: low, deviations_from_intended_interventions: some-concerns, missing_outcome_data: some-concerns, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: Central block randomisation by an external vendor with treatment kit numbers; no significant baseline differences.
+      deviations_from_intended_interventions: Double-blind to treatment, but participants could tell the dosing frequency (QD vs BID) and efficacy was analysed in the per-protocol set rather than all randomised.
+      missing_outcome_data: Two of 19 SNG100 participants (about 10%) were excluded, one because of a disease flare, which may be related to the outcome.
+      measurement_of_the_outcome: IGA was assessed by investigators blinded to treatment and dosing frequency.
+      selection_of_the_reported_result: IGA was a planned exploratory outcome and IGA 0/1 is reported at every visit.
+  withdrawals-adverse-events:
+    overall: low
+    overall_support: Randomised, double-blind trial with safety assessed in all treated participants.
+    domains: {randomisation: low, deviations_from_intended_interventions: low, missing_outcome_data: low, measurement_of_the_outcome: low, selection_of_the_reported_result: low}
+    support:
+      randomisation: Central block randomisation by an external vendor with treatment kit numbers; no significant baseline differences.
+      deviations_from_intended_interventions: Double-blind to treatment, and safety was analysed in the intention-to-treat set.
+      missing_outcome_data: Discontinuations and their reasons are reported for every randomised participant who was treated.
+      measurement_of_the_outcome: Withdrawal is an objective event recorded by investigators blinded to treatment.
+      selection_of_the_reported_result: Safety was the primary endpoint and all adverse events and discontinuations are described.

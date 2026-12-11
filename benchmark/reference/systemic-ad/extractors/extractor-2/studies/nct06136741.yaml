@@ -1,0 +1,10 @@
+id: nct06136741
+label: Rezpegaldesleukin phase 2b, 2026 (REZOLVE-AD, NCT06136741)
+pmid: '42628554'
+registry_ids: [NCT06136741]
+report: journal_publication
+design: parallel
+outcomes: {}
+not_extractable:
+  easi: Only the percentage change from baseline in EASI (with its SE) is reported, not a change in points.
+  serious-adverse-events: The abstract says only that there was no evidence of an increased risk of serious adverse events, without counts by group.
