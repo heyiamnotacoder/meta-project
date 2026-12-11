@@ -43,10 +43,10 @@ The full systemic back-test with the live set (#95's set, real models) is runnin
 |---|---|---|---|---|---|
 | Systemic | 1, 3 | 9/9 (9/9) | 371/372 | 0/400 | 8/9 (9/9), 368/372, 0/400 |
 | Topical | 1, 2 | 4/4 (4/4) | 394/395 | 0/400 | 4/4 (4/4), 394/395, 0/400 |
-| Systemic | all 15 tuning Batches | 66/67 = 98.5% (67/67 = 100%) | 2,822/2,836 = 99.5% | 13/2,996 = 0.4% | 65/67 (67/67), 2,789/2,836, 28/2,996 |
-| Topical | all 17 tuning Batches | 33/33 = 100% (33/33 = 100%) | 3,326/3,336 = 99.7% | 11/3,396 = 0.3% | 33/33 (33/33), 3,324/3,336, 14/3,396 |
+| Systemic | all 15 tuning Batches | 66/67 = 98.5% (67/67 = 100%) | 2,822/2,836 = 99.5% | 13/2,996 = 0.4% | see candidate 2 |
+| Topical | all 17 tuning Batches | 33/33 = 100% (33/33 = 100%) | 3,326/3,336 = 99.7% | 11/3,396 = 0.3% | see candidate 2 |
 
-screening-2's scores on all tuning Batches were run with candidate 2 (below).
+screening-2's scores on all tuning Batches were run with candidate 2, and are in its table below.
 
 Seed-study check: systemic 16/16, topical 11/11, the same as screening-2; no study lost.
 
@@ -80,7 +80,9 @@ All three sets on every tuning Batch (systemic 15 Batches, 67 included studies, 
 
 On all tuning Batches the live set also meets the thresholds, narrowly on systemic sensitivity: it loses two studies (the measurement analyses of one trial, and the trial compared with a procedure) and includes 26 systemic records the reference excludes, all of them pooled analyses. screening-3 removed most of those; screening-4 removes the rest.
 
-**Against the thresholds, on every tuning Batch together:** sensitivity at least 95% overall (100%, 100%) and 98% at triage (100%, 100%), uncertain at most 5% (0.5%, 0.3%), specificity at least 90% (99.6%, 99.8%). It keeps every Seed study the live set keeps. screening-4 is the set #97 locks and scores on the Held-out Batches, and tuning stops here (#96: "Stop when a candidate meets the thresholds").
+**Against the thresholds, on every tuning Batch together:** sensitivity at least 95% overall (100%, 100%) and 98% at triage (100%, 100%), uncertain at most 5% (0.5%, 0.3%), specificity at least 90% (99.6%, 99.8%). It keeps every Seed study the live set keeps in the Seed-study check, which stands in for the back-tests here (ADR-0029). screening-4 is the set #97 locks and scores on the Held-out Batches, and tuning stops here (#96: "Stop when a candidate meets the thresholds ... without losing a back-test study the live set kept"), subject to the systemic back-test with the live set: if its report, still running, shows a study the Seed-study check did not cover, this log takes it up again.
+
+The Seed-study checks ran before the set's file was committed; their reports carry the same Prompt Set fingerprint as the Tuning Runs, so they scored the committed text.
 
 What it still gets wrong: nothing is lost or wrongly included. Its disagreements are all records held for a human that the reference excludes (10 systemic, 7 topical): records with no abstract (untitled items, letters, a commentary, a reanalysis notice), trial records that don't give the treatment length, part or drug class (three of them under the Maintainer's strict 8-week reading, held as uncertain for the reason given under candidate 1), a long-term extension that re-randomised some participants, a laboratory letter, a probiotic-type gel, and a measurement analysis whose abstract doesn't name the trial's treatment. Each is a record a human settles in seconds from the full text.
 
