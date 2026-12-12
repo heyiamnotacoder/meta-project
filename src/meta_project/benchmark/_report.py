@@ -99,7 +99,8 @@ DataRowJson = CountArmJson | MeanArmJson | ContrastJson
 
 class NotExtractedJson(TypedDict):
     study: str
-    record: str
+    record: str | None
+    """None when the study had no record to extract it from."""
     reason: str
 
 

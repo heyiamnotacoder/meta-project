@@ -136,7 +136,7 @@ def _score(
     not_extracted: list[NotExtracted] = []
     for study in reference.studies:
         if isinstance(study.record, Unavailable):
-            not_extracted.append(NotExtracted(study.label, "", study.record.reason))
+            not_extracted.append(NotExtracted(study.label, None, study.record.reason))
             continue
         found = extract_pair(
             study.label,

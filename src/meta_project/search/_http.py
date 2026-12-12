@@ -1,5 +1,6 @@
 """HTTP for the source adapters: retries on transient failures, and polite request spacing."""
 
+import http.client
 import time
 import urllib.error
 import urllib.parse
@@ -46,8 +47,12 @@ def _send(request: urllib.request.Request, attempts: int = 4) -> bytes:
         except urllib.error.HTTPError as error:
             if error.code not in RETRIED_STATUSES or attempt == attempts - 1:
                 raise SourceError(f"{url} answered HTTP {error.code}") from error
-        except urllib.error.URLError as error:
+        except http.client.InvalidURL as error:  # a malformed address, which no retry mends
+            raise SourceError(f"{url} is not a valid address: {error}") from error
+        except (OSError, http.client.HTTPException) as error:
+            # Unreachable (URLError is an OSError), reset, timed out or cut off midway.
             if attempt == attempts - 1:
-                raise SourceError(f"{url} unreachable: {error.reason}") from error
+                reason = error.reason if isinstance(error, urllib.error.URLError) else repr(error)
+                raise SourceError(f"{url} unreachable: {reason}") from error
         time.sleep(2**attempt)
     raise AssertionError("unreachable")
