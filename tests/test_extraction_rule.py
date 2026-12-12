@@ -9,6 +9,7 @@ from pathlib import Path
 from meta_project import extraction
 from meta_project.evidence import EvidenceStore, LivingMetaAnalysisDefinition
 from meta_project.extraction._specimens import SPECIMEN_DEFINITIONS
+from meta_project.extraction.prompt_sets import extraction_12
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -74,3 +75,19 @@ def test_each_pilots_rule_is_the_text_of_its_prospero_draft() -> None:
             line.removeprefix(">").strip() for line in field.splitlines() if line.startswith(">")
         )
         assert " ".join(quoted.split()) == " ".join(rule.removeprefix(opening).split())
+
+
+def test_extraction_12_holds_only_a_measure_that_differs_and_reads_none_as_zero() -> None:
+    """extraction-12 is extraction-11 plus two sentences, word for word otherwise."""
+    for definition in (
+        SPECIMEN_DEFINITIONS[0],
+        replace(SPECIMEN_DEFINITIONS[0], extraction_rule=None),
+    ):
+        new = extraction.PROMPT_SETS.get("extraction-12").system(definition)
+        old = extraction.PROMPT_SETS.get("extraction-11").system(definition)
+
+        assert extraction_12.ZERO_EVENTS in new and extraction_12.ONLY_A_MEASURE in new
+        assert (
+            new.replace(extraction_12.ZERO_EVENTS, "").replace(extraction_12.ONLY_A_MEASURE, "")
+            == old
+        )
