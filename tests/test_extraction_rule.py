@@ -94,3 +94,25 @@ def test_extraction_12_holds_only_a_measure_that_differs_and_reads_none_as_zero(
             )
             == old
         )
+
+
+def test_extraction_13_extracts_what_the_rules_settle() -> None:
+    """extraction-13 is extraction-12 plus three sentences, word for word otherwise."""
+    from meta_project.extraction.prompt_sets import extraction_13
+
+    added = (
+        extraction_13.RULES_CHOOSE_THE_VISIT,
+        extraction_13.ANY_LISTED_EVENT,
+        extraction_13.NONE_OVER_A_LONGER_PERIOD,
+    )
+    for definition in (
+        SPECIMEN_DEFINITIONS[0],
+        replace(SPECIMEN_DEFINITIONS[0], extraction_rule=None),
+    ):
+        new = extraction.PROMPT_SETS.get("extraction-13").system(definition)
+        old = extraction.PROMPT_SETS.get("extraction-12").system(definition)
+
+        for sentence in added:
+            assert new.count(sentence) == 1
+            new = new.replace(sentence, "")
+        assert new == old
