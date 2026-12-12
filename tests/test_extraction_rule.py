@@ -9,7 +9,7 @@ from pathlib import Path
 from meta_project import extraction
 from meta_project.evidence import EvidenceStore, LivingMetaAnalysisDefinition
 from meta_project.extraction._specimens import SPECIMEN_DEFINITIONS
-from meta_project.extraction.prompt_sets import extraction_12
+from meta_project.extraction.prompt_sets import extraction_12, extraction_13
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -98,8 +98,6 @@ def test_extraction_12_holds_only_a_measure_that_differs_and_reads_none_as_zero(
 
 def test_extraction_13_extracts_what_the_rules_settle() -> None:
     """extraction-13 is extraction-12 plus three sentences, word for word otherwise."""
-    from meta_project.extraction.prompt_sets import extraction_13
-
     added = (
         extraction_13.RULES_CHOOSE_THE_VISIT,
         extraction_13.ANY_LISTED_EVENT,

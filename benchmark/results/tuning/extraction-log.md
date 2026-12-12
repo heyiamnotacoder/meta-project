@@ -92,14 +92,14 @@ Spend: about $21 for this candidate; December's Benchmark spend is about $130 of
 
 **What it changes.** extraction-12 plus three sentences in the Prompt Set (the extraction rules are unchanged): the visit the protocol's rules choose is not a different timepoint, since a visit reports an Outcome only when it gives numbers the Outcome can use; one listed event meets an Outcome defined by a list of events; none over a longer period that contains the Outcome's period is none over it too. No trial or drug is named.
 
-**Targets.** extraction-12's topical holds of data the rules settle: an IGA whose rule-chosen visit is not the nearest one, and "no application-site irritation" stated over the whole trial.
+**Targets.** extraction-12's topical holds of data the rules settle: an IGA whose rule-chosen visit is not the nearest one, and an abstract that names only application-site irritation (one of the listed events) and says none occurred over the whole trial. The visit sentence restates, for the model, how the rules choose a visit (candidate 2's clarification); the list sentence covers a source that names one listed event, and says nothing about adding up several.
 
 | Pilot | Reference Outcomes | Arms | RoB 2 overall | Seed Outcomes | extraction-12 |
 |---|---|---|---|---|---|
 | Systemic | 155/157 = 98.7% | 479/487 | 148/155, kappa 0.74 | 32/95 | 155/157 |
 | Topical | 31/34 = 91.2% | 74/79 | 28/33, kappa 0.66 | 2/22 | 30/34 |
 
-Seed check: the same Seed Outcomes as extraction-12 on both pilots.
+Seed check: the same number of Seed Outcomes agree as under extraction-12 on both pilots; one topical Seed Outcome moved from held to `different_numbers` (Saeki 2019 IGA success). Topical RoB 2 agreement fell (30/32, kappa 0.84, to 28/33, kappa 0.66); systemic rose (147/156, 0.69, to 148/155, 0.74).
 
 Run note: Europe PMC answered 503 for two topical studies during the first pass; they were run again once it was back, and the report is the full run.
 
@@ -110,6 +110,6 @@ Run note: Europe PMC answered 503 for two topical studies during the first pass;
 - **Topical, regression, 1:** the tofacitinib trial's application-site reactions: the comparator's two adverse events are described only as "mainly pyrexia", which the reference reads as no application-site reaction and extraction-13 reports without numbers.
 - **Topical, carried over, 2:** the facial ruxolitinib trial's overall EASI-75 against the reference's primary head-and-neck EASI-75; the tofacitinib trial's column-header n (89) that the reference takes as a typo for 90 from the printed percentage.
 
-All three topical misses are the reference's judgement on one trial's reporting. ADR-0032 keeps one-trial answers out of the rules, and a sentence for any of them would fit the prompt to that trial. So general fixes have little left to reach in the topical pilot: its best is 32/34 (94.1%) unless a run happens to read a judgement call the reference's way, as extraction-11 did for the facial trial.
+All three topical misses are the reference's judgement on one trial's reporting, and ADR-0032 keeps one-trial answers out of the rules: a sentence for any of them would fit the prompt to that trial. Two of them vary from run to run (extraction-11 agreed on the facial trial's EASI-75, extraction-11 and extraction-12 on the tofacitinib trial's site reactions); only the column-header typo has been missed by every candidate. So 33/34 is within reach of a run's chance reading, but no general fix left targets these misses.
 
 Spend: about $21 for this candidate; December's Benchmark spend is about $151 of its $200 cap.
