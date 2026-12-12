@@ -47,11 +47,13 @@ For comparison, the systemic back-test with the live screening set (`screening-l
 
 Seed check: systemic lost one Seed Outcome the baseline agreed on (a rocatinlimab phase 2b trial's EASI change, now not extracted, with no note) and gained one (JADE DARE EASI-90); topical the same Outcomes as the baseline.
 
-**Against the threshold:** neither pilot reaches 95%. Every time-point disagreement of the baseline is gone, as are the CDLQI, percentage and model-estimate ones. What is left:
+**Against the threshold:** neither pilot reaches 95%. Every time-point disagreement of the baseline is gone, as are the CDLQI, percentage and model-estimate ones. But candidate 1 also lost Outcomes the baseline agreed on, so the gains are net of these regressions:
 
-- **Systemic, one trial, 9 Outcomes:** STREAM-AD gives the same doses as a Treatment the network has, but subcutaneously where the network's name says intravenous, so the model made a new Treatment for one arm (8 Outcomes, `different_arms`); its weekly average of daily itch, not called "peak" in the registry, was held (1).
-- **Systemic, 1:** a randomised-withdrawal trial gives DLQI for its adults and CDLQI for its adolescents; the model held it, the reference uses the adults'.
-- **Topical, 4 held for a person:** an IGA reported at day 14 but not at the visit closest to 12 weeks (the model read the rule as asking for that visit, which has no IGA); an investigator-graded application-site tolerability scale; a registry EASI-75 whose title says "moderate subgroup" while its denominators are the whole trial's; an abstract that says only that no application-site irritation occurred.
-- **Topical, 1:** the reference's judgement that a column header's n is a typo (40/90 against the printed 89).
+- **Systemic, regression, 8 Outcomes:** STREAM-AD gives the same doses as a Treatment the network has, but subcutaneously where the network's name says intravenous; extraction-10 mapped them to it, extraction-11 made a new Treatment for one arm (`different_arms`).
+- **Topical, regressions, 3 held for a person:** an IGA reported at day 14 but not at the visit closest to 12 weeks (the model read the rule as asking for that visit, which has no IGA); a registry EASI-75 whose title says "moderate subgroup" while its denominators are the whole trial's; an abstract that says only that no application-site irritation occurred. extraction-10 extracted all three.
+- **Systemic, carried over, 2 held:** STREAM-AD's weekly average of daily itch, not called "peak" in the registry; a randomised-withdrawal trial that gives DLQI for its adults and CDLQI for its adolescents (the reference uses the adults').
+- **Topical, carried over, 2:** an investigator-graded application-site tolerability scale (held); the reference's judgement that a column header's n is a typo (40/90 against the printed 89).
 
 Most of what is left is data the model held for a person although its measure fits the Outcome, which counts as not extracted. Candidate 2 targets that and the route.
+
+**Awaiting the Maintainer.** Some of the rules in `extraction_rule` generalise answers the Maintainer gave for one trial in #98 (calls 1, 2, 5 and 7) and two readings of the reference extractors (time from randomisation; model-estimated rates go to a person). They are asked whether these hold for every trial; if not, the rules change and the candidate that uses them is rerun before it is chosen.

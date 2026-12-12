@@ -498,6 +498,7 @@ def test_reports_go_to_the_tuning_folder_stay_off_the_site_and_held_out_is_writt
         "model": extraction.EXTRACTION_VERSION.model,
         "locked": True,
     }
+    assert report["extractionRule"] == definition.extraction_rule
     [reference] = report["references"]
     assert reference["extraction"]["outcomes"] == {"agreed": 2, "total": 3}
     site = json.loads(build_benchmark_site_data(results, tmp_path / "site").read_text())

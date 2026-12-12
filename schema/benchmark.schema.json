@@ -972,6 +972,18 @@
             }
           }
         },
+        "extractionRule": {
+          "description": "The Living Meta-analysis's extraction rule when the run was made, which Prompt Sets from extraction-11 send to the model (ADR-0032); null when it had none. Absent from reports written before ADR-0032.",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "studies": {
           "description": "Which studies: the tuning ones (reference extraction and Seed studies) or the held-out ones (scored once, with a locked Prompt Set).",
           "enum": [

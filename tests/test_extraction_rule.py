@@ -10,6 +10,8 @@ from meta_project import extraction
 from meta_project.evidence import EvidenceStore, LivingMetaAnalysisDefinition
 from meta_project.extraction._specimens import SPECIMEN_DEFINITIONS
 
+REPO = Path(__file__).resolve().parent.parent
+
 DEFINITION = """\
 id: rules
 title: Extraction rule test
@@ -39,15 +41,6 @@ def test_a_definition_keeps_its_protocols_extraction_rule(tmp_path: Path) -> Non
     assert _definition(tmp_path / "none", DEFINITION).extraction_rule is None
 
 
-def test_both_pilots_extract_by_their_protocols_rule() -> None:
-    store = EvidenceStore(Path("evidence"))
-    for lma in ("systemic-ad", "topical-ad"):
-        rule = store.load(lma).definition.extraction_rule
-        assert rule is not None and rule.startswith(
-            f"The protocol's rules (docs/prospero/{lma}.md)"
-        )
-
-
 def test_the_model_reads_the_rule_and_takes_its_time_point_from_it() -> None:
     rule = "Time point: the visit closest to week 12, within 1 to 16 weeks."
     definition = replace(SPECIMEN_DEFINITIONS[0], extraction_rule=rule)
@@ -58,24 +51,26 @@ def test_the_model_reads_the_rule_and_takes_its_time_point_from_it() -> None:
     assert "primary timepoint of the Outcome as the trial defines it" not in system
 
 
-def test_without_a_rule_the_model_is_told_the_trials_primary_time_point() -> None:
-    system = extraction.PROMPT_SETS.get("extraction-11").system(SPECIMEN_DEFINITIONS[1])
-
-    assert "The protocol's rules" not in system
-    assert "the trial's primary time point" in system
+def test_without_a_rule_the_model_gets_extraction_10s_text() -> None:
+    for definition in SPECIMEN_DEFINITIONS:
+        bare = replace(definition, extraction_rule=None)
+        assert extraction.PROMPT_SETS.get("extraction-11").system(
+            bare
+        ) == extraction.PROMPT_SETS.get("extraction-10").system(bare)
 
 
 def test_each_pilots_rule_is_the_text_of_its_prospero_draft() -> None:
-    """The model reads the protocol, word for word: the rule after its opening sentence
-    is the draft's data extraction field."""
-    store = EvidenceStore(Path("evidence"))
+    """The model reads the protocol, word for word: each pilot's rule is its opening
+    sentence, naming the draft, then the draft's data extraction field."""
+    store = EvidenceStore(REPO / "evidence")
     for lma in ("systemic-ad", "topical-ad"):
         rule = store.load(lma).definition.extraction_rule
-        assert rule is not None
-        _, body = rule.split(" for the data each Outcome takes. ", 1)
-        draft = Path(f"docs/prospero/{lma}.md").read_text(encoding="utf-8")
+        opening = f"The protocol's rules (docs/prospero/{lma}.md) for the data each Outcome takes. "
+        assert rule is not None and rule.startswith(opening)
+        draft = (REPO / "docs" / "prospero" / f"{lma}.md").read_text(encoding="utf-8")
         field = draft.split("### Data extraction from published articles and reports", 1)[1]
+        field = field.split("\n---", 1)[0]
         quoted = " ".join(
-            line.removeprefix("> ") for line in field.splitlines() if line.startswith("> ")
-        ).split(" ---")[0]
-        assert " ".join(body.split()) in " ".join(quoted.split())
+            line.removeprefix(">").strip() for line in field.splitlines() if line.startswith(">")
+        )
+        assert " ".join(quoted.split()) == " ".join(rule.removeprefix(opening).split())
