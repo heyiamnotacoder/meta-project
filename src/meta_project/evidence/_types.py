@@ -194,6 +194,10 @@ class LivingMetaAnalysisDefinition:
     outcomes: tuple[Outcome, ...]
     eligibility_rule: str | None = None
     """What a study must be to be included. Required once there is a Search Strategy."""
+    extraction_rule: str | None = None
+    """The protocol's rules for the data each Outcome takes: time point, analysis set,
+    instruments, and how arms map to Treatments. Sent to the extraction model by the
+    Prompt Sets that read it (#100)."""
     search: SearchStrategy | None = None
     """None until the Living Meta-analysis is searched daily."""
     purpose: Purpose = "real"

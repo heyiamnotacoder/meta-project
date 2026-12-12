@@ -11,7 +11,7 @@ The whole collection of Living Meta-analyses, published together as one website.
 _Avoid_: platform, hub
 
 **Living Meta-analysis**:
-A network meta-analysis of many treatments for one condition, kept current by a daily search. It owns one Search Strategy and one eligibility rule.
+A network meta-analysis of many treatments for one condition, kept current by a daily search. It owns one Search Strategy, one eligibility rule and one Extraction Rule.
 _Avoid_: meta project (for a single topic), living review, topic
 
 **Live**:
@@ -62,6 +62,10 @@ _Avoid_: model version, prompt version (alone)
 **Prompt Set**:
 One named, complete version of what a scored pipeline stage sends its models: for screening, the triage and eligibility models, effort levels, system texts and output schemas; for extraction, the model, effort level, system text and output schema. Its id (such as `screening-2` or `extraction-9`) is the prompt-set part of the Pipeline Version. A released Prompt Set is locked and never changes: a change, even of only a model or an effort level, is a new Prompt Set. Each stage has one live Prompt Set, which the daily run, the Dummy Studies and the back-test use; a candidate is run only by naming it (ADR-0023).
 _Avoid_: prompt, prompt version, prompt template
+
+**Extraction Rule**:
+A Living Meta-analysis's protocol rules for the data each Outcome takes: the time window, analysis set, instruments in order of preference, and how arms map to Treatments. It is its PROSPERO record's data extraction field, word for word, and the extraction model reads it (ADR-0032).
+_Avoid_: extraction criteria, data rules
 
 **Included Study**:
 A trial that meets a Living Meta-analysis's eligibility rule. It contributes to every Outcome it reports data for, and to no others.

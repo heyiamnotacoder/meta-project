@@ -125,6 +125,24 @@ Paste after the common text from `common-fields.md`:
 
 ---
 
+## Data collection process
+
+### Data extraction from published articles and reports
+
+Paste after the common text from `common-fields.md`. These are the rules the extraction model reads, word for word (the Living Meta-analysis's `extraction_rule`):
+
+> Time point: short-term, 1 to 16 weeks after starting treatment: the time point closest to 12 weeks (a visit after treatment ended counts, if it is in the window); between two equally close, the later. An Outcome reported only outside the window is reported without numbers.
+>
+> Which numbers: the randomised comparison of the trial's first randomised period, in its primary analysis set (full analysis set or intention to treat), with its primary handling of missing data (for responders, non-responder imputation when that is primary). The number analysed is the number in that analysis for that Outcome and arm. A responder percentage gives events = percentage x number analysed, rounded half up; when the source gives no number analysed for an arm, the number randomised to it (from the total and the allocation ratio, if that is all it gives). Responder rates given only as a model's estimates (adjusted, imputed or posterior proportions) are used as given. Adverse events (application-site reactions, pigmentation changes, skin thinning, withdrawals due to adverse events) are counted in the safety population over the same period.
+>
+> Outcomes, each with one instrument, chosen in this order: IGA success is IGA (or vIGA-AD) clear or almost clear (0 or 1), with at least a 2-point improvement when the trial defines success that way; an IGA given only as a mean score is reported without numbers. Clinician-reported signs (binary): responders on a signs instrument other than IGA: EASI, then SCORAD, SASSAD, other; of several thresholds, EASI-75 (otherwise the trial's primary one). Patient-reported symptoms (binary): responders on POEM, then peak itch NRS (at least a 4-point improvement; a 3-point improvement when no 4-point rate is given), then PO-SCORAD, then other itch scales. Application-site reactions are participants with burning, stinging, pain, pruritus or irritation at the application site; pigmentation changes, with hypo- or hyperpigmentation; skin thinning, with skin atrophy or thinning, including striae and telangiectasia; withdrawals due to adverse events, participants who stopped the study treatment because of an adverse event. Clinician-reported signs (score): EASI, then SCORAD, SASSAD, body surface area, other. Patient-reported symptoms (score): POEM, then peak itch NRS, PO-SCORAD, other itch scales (LIS, ISS, VAS), self-administered EASI, other. Both scores are end-of-treatment (follow-up) scores; a change from baseline does not give them.
+>
+> Treatments: each arm maps to its drug and concentration; topical corticosteroids by potency class (mild, moderate, potent, very potent); vehicle is placebo. Rescue treatment that every arm may get is ignored. An arm outside the eligibility rule is left out.
+>
+> Spread: a spread a trial registry gives without saying what it is is the standard error for least-squares means and the standard deviation otherwise.
+
+---
+
 ## Planned data synthesis
 
 ### Strategy for data synthesis

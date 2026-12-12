@@ -1,0 +1,1246 @@
+{
+  "livingMetaAnalysis": {
+    "id": "topical-ad",
+    "title": "Topical anti-inflammatory treatments for atopic eczema"
+  },
+  "promptSet": {
+    "id": "extraction-11",
+    "model": "claude-opus-5-5",
+    "locked": false
+  },
+  "extractionRule": "The protocol's rules (docs/prospero/topical-ad.md) for the data each Outcome takes. Time point: short-term, 1 to 16 weeks after starting treatment: the time point closest to 12 weeks (a visit after treatment ended counts, if it is in the window); between two equally close, the later. An Outcome reported only outside the window is reported without numbers. Which numbers: the randomised comparison of the trial's first randomised period, in its primary analysis set (full analysis set or intention to treat), with its primary handling of missing data (for responders, non-responder imputation when that is primary). The number analysed is the number in that analysis for that Outcome and arm. A responder percentage gives events = percentage x number analysed, rounded half up; when the source gives no number analysed for an arm, the number randomised to it (from the total and the allocation ratio, if that is all it gives). Responder rates given only as a model's estimates (adjusted, imputed or posterior proportions) are used as given. Adverse events (application-site reactions, pigmentation changes, skin thinning, withdrawals due to adverse events) are counted in the safety population over the same period. Outcomes, each with one instrument, chosen in this order: IGA success is IGA (or vIGA-AD) clear or almost clear (0 or 1), with at least a 2-point improvement when the trial defines success that way; an IGA given only as a mean score is reported without numbers. Clinician-reported signs (binary): responders on a signs instrument other than IGA: EASI, then SCORAD, SASSAD, other; of several thresholds, EASI-75 (otherwise the trial's primary one). Patient-reported symptoms (binary): responders on POEM, then peak itch NRS (at least a 4-point improvement; a 3-point improvement when no 4-point rate is given), then PO-SCORAD, then other itch scales. Application-site reactions are participants with burning, stinging, pain, pruritus or irritation at the application site; pigmentation changes, with hypo- or hyperpigmentation; skin thinning, with skin atrophy or thinning, including striae and telangiectasia; withdrawals due to adverse events, participants who stopped the study treatment because of an adverse event. Clinician-reported signs (score): EASI, then SCORAD, SASSAD, body surface area, other. Patient-reported symptoms (score): POEM, then peak itch NRS, PO-SCORAD, other itch scales (LIS, ISS, VAS), self-administered EASI, other. Both scores are end-of-treatment (follow-up) scores; a change from baseline does not give them. Treatments: each arm maps to its drug and concentration; topical corticosteroids by potency class (mild, moderate, potent, very potent); vehicle is placebo. Rescue treatment that every arm may get is ignored. An arm outside the eligibility rule is left out. Spread: a spread a trial registry gives without saying what it is is the standard error for least-squares means and the standard deviation otherwise.",
+  "studies": "tuning",
+  "ranOn": "2026-12-12",
+  "codeVersion": "141b9d9",
+  "references": [
+    {
+      "kind": "reference_extraction",
+      "source": "benchmark/reference/topical-ad",
+      "extraction": {
+        "studies": 19,
+        "outcomes": {
+          "agreed": 29,
+          "total": 34
+        },
+        "arms": {
+          "agreed": 68,
+          "total": 79
+        },
+        "notExtracted": [],
+        "disagreements": [
+          {
+            "study": "Samuelov 2023",
+            "record": "pubmed:38047249",
+            "outcome": "iga-success",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "tcs-mild",
+                "events": 22,
+                "total": 37
+              },
+              {
+                "treatment": "tcs-potent",
+                "events": 10,
+                "total": 18
+              }
+            ],
+            "pipeline": [],
+            "note": "Held for the Maintainer: The protocol's time point is the visit closest to 12 weeks, which is the follow-up visit 5 at day 28, but the source gives IGA 0/1 only at day 14 (for visit 5 it gives only the proportion back at IGA 3)",
+            "referenceNote": null
+          },
+          {
+            "study": "PF-07038124 phase 2b 2024 (NCT05375955)",
+            "record": "clinicaltrials.gov:NCT05375955",
+            "outcome": "application-site-reactions",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "pf-07038124-0-01pct",
+                "events": 0,
+                "total": 42
+              },
+              {
+                "treatment": "pf-07038124-0-03pct",
+                "events": 0,
+                "total": 42
+              },
+              {
+                "treatment": "placebo",
+                "events": 0,
+                "total": 44
+              }
+            ],
+            "pipeline": [],
+            "note": "Held for the Maintainer: This is an investigator-graded skin tolerability score, not the participant-reported burning, stinging, pain, pruritus or irritation adverse events that the outcome defines.",
+            "referenceNote": null
+          },
+          {
+            "study": "INTEGUMENT-PED 2025 (NCT04845620)",
+            "record": "pubmed:39980188",
+            "outcome": "clinician-signs-binary",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "roflumilast-0-05pct",
+                "events": 172,
+                "total": 436
+              },
+              {
+                "treatment": "placebo",
+                "events": 44,
+                "total": 215
+              }
+            ],
+            "pipeline": [],
+            "note": "Held for the Maintainer: The registry title limits this result to the subgroup with moderate baseline disease, while its population description and denominators are the full ITT population, so it is unclear whether the result covers all participants.",
+            "referenceNote": null
+          },
+          {
+            "study": "Ivarmacitinib ointment phase III 2025 (NCT04717310)",
+            "record": "pubmed:41317338",
+            "outcome": "application-site-reactions",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "ivarmacitinib-0-5pct",
+                "events": 0,
+                "total": 122
+              },
+              {
+                "treatment": "ivarmacitinib-1pct",
+                "events": 0,
+                "total": 122
+              },
+              {
+                "treatment": "placebo",
+                "events": 0,
+                "total": 123
+              }
+            ],
+            "pipeline": [],
+            "note": "Held for the Maintainer: Only application-site irritation is stated as absent; the abstract gives no counts for burning, stinging, pain or pruritus at the application site.",
+            "referenceNote": null
+          },
+          {
+            "study": "Topical tofacitinib phase 3 2026 (CTRI/2022/07/044136)",
+            "record": "pubmed:41585823",
+            "outcome": "clinician-signs-binary",
+            "verdict": "different_numbers",
+            "reference": [
+              {
+                "treatment": "tofacitinib-2pct",
+                "events": 40,
+                "total": 90
+              },
+              {
+                "treatment": "pimecrolimus-1pct",
+                "events": 40,
+                "total": 92
+              }
+            ],
+            "pipeline": [
+              {
+                "treatment": "tofacitinib-2pct",
+                "events": 40,
+                "total": 89
+              },
+              {
+                "treatment": "pimecrolimus-1pct",
+                "events": 40,
+                "total": 92
+              }
+            ],
+            "note": null,
+            "referenceNote": null
+          }
+        ]
+      },
+      "rob": {
+        "overall": {
+          "agreed": 26,
+          "total": 30,
+          "kappa": 0.7058823529411765
+        },
+        "domains": [
+          {
+            "domain": "randomisation",
+            "agreed": 30,
+            "total": 30,
+            "kappa": 1.0
+          },
+          {
+            "domain": "deviations_from_intended_interventions",
+            "agreed": 27,
+            "total": 30,
+            "kappa": 0.0
+          },
+          {
+            "domain": "missing_outcome_data",
+            "agreed": 26,
+            "total": 30,
+            "kappa": 0.7785977859778598
+          },
+          {
+            "domain": "measurement_of_the_outcome",
+            "agreed": 26,
+            "total": 30,
+            "kappa": 0.5384615384615385
+          },
+          {
+            "domain": "selection_of_the_reported_result",
+            "agreed": 28,
+            "total": 30,
+            "kappa": 0.6341463414634146
+          }
+        ],
+        "disagreements": [
+          {
+            "study": "Benvitimod phase III 2025 (CTR20231413)",
+            "outcome": "patient-symptoms-binary",
+            "domain": "overall",
+            "reference": "some-concerns",
+            "pipeline": "high",
+            "support": "High risk from missing outcome data for the PP-NRS responder analysis."
+          },
+          {
+            "study": "Topical tofacitinib phase 3 2026 (CTRI/2022/07/044136)",
+            "outcome": "iga-success",
+            "domain": "overall",
+            "reference": "some-concerns",
+            "pipeline": "high",
+            "support": "High because the outcome was assessed by investigators who knew the allocation, with some concerns also about randomisation, deviations and missing data."
+          },
+          {
+            "study": "Topical tofacitinib phase 3 2026 (CTRI/2022/07/044136)",
+            "outcome": "clinician-signs-binary",
+            "domain": "overall",
+            "reference": "some-concerns",
+            "pipeline": "high",
+            "support": "High because of unblinded outcome assessment, with additional some concerns in the randomisation, deviations and missing-data domains."
+          },
+          {
+            "study": "Topical tofacitinib phase 3 2026 (CTRI/2022/07/044136)",
+            "outcome": "application-site-reactions",
+            "domain": "overall",
+            "reference": "high",
+            "pipeline": "some-concerns",
+            "support": "Some concerns in randomisation, measurement and selection domains; no domain at high risk."
+          },
+          {
+            "study": "NCT05200403 2025 (crisaborole scratch and sleep study in children)",
+            "outcome": "patient-symptoms-continuous",
+            "domain": "deviations_from_intended_interventions",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "The comparator was a vehicle ointment made of the crisaborole excipients, which suggests blinding, but the results do not state who was masked. The analysis left out the one participant per arm who withdrew after visit 1, which is a small fraction."
+          },
+          {
+            "study": "Topical tofacitinib phase 3 2026 (CTRI/2022/07/044136)",
+            "outcome": "iga-success",
+            "domain": "deviations_from_intended_interventions",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "The trial was open-label. The FAS left out randomised participants with protocol violations (89/92 Tof-O analysed), which is a modified analysis, though few were excluded."
+          },
+          {
+            "study": "Topical tofacitinib phase 3 2026 (CTRI/2022/07/044136)",
+            "outcome": "clinician-signs-binary",
+            "domain": "deviations_from_intended_interventions",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "Open-label. The FAS excluded randomised participants with protocol violations (89/92 Tof-O analysed)."
+          },
+          {
+            "study": "INTEGUMENT-PED 2025 (NCT04845620)",
+            "outcome": "iga-success",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "651 of 652 randomised participants were included in the analysis of a 4-week trial, and the percentages are model estimates with confidence intervals, which suggests missing data were imputed."
+          },
+          {
+            "study": "Benvitimod phase III 2025 (CTR20231413)",
+            "outcome": "patient-symptoms-binary",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "high",
+            "support": "Only 87 of ~110 and 43 of ~53 eligible patients aged ≥12 were analysed (about 20% missing), with higher dropout on vehicle and no stated imputation or sensitivity analysis for this endpoint, so missingness could depend on the true itch outcome."
+          },
+          {
+            "study": "Topical tofacitinib phase 3 2026 (CTRI/2022/07/044136)",
+            "outcome": "iga-success",
+            "domain": "missing_outcome_data",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "12 of 184 discontinued, and how missing week-4 responder data were handled is not stated. The FAS denominators (89 and 92) suggest some missing outcomes were treated in an unclear way."
+          },
+          {
+            "study": "Topical tofacitinib phase 3 2026 (CTRI/2022/07/044136)",
+            "outcome": "clinician-signs-binary",
+            "domain": "missing_outcome_data",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "12 of 184 discontinued and missing-data handling for responders is not stated. The Tof-O EASI-75 percentage (44.4%) does not match the stated n of 89, so the denominator is unclear."
+          },
+          {
+            "study": "NCT03832010 2024 (Steroid-reducing Effects of Crisaborole)",
+            "outcome": "clinician-signs-continuous",
+            "domain": "measurement_of_the_outcome",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "SCORAD is clinician-assessed and the registry does not say whether assessors were blinded, though treatments were packaged to be unidentifiable."
+          },
+          {
+            "study": "Topical tofacitinib phase 3 2026 (CTRI/2022/07/044136)",
+            "outcome": "iga-success",
+            "domain": "measurement_of_the_outcome",
+            "reference": "some-concerns",
+            "pipeline": "high",
+            "support": "vIGA-AD is a subjective rating by investigators who knew the allocation in an open-label trial, so knowing the treatment could plausibly have influenced it."
+          },
+          {
+            "study": "Topical tofacitinib phase 3 2026 (CTRI/2022/07/044136)",
+            "outcome": "clinician-signs-binary",
+            "domain": "measurement_of_the_outcome",
+            "reference": "some-concerns",
+            "pipeline": "high",
+            "support": "EASI was scored by investigators who knew the allocation in an open-label trial, and it is a subjective assessment."
+          },
+          {
+            "study": "Topical tofacitinib phase 3 2026 (CTRI/2022/07/044136)",
+            "outcome": "withdrawals-adverse-events",
+            "domain": "measurement_of_the_outcome",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "Open-label, so knowing the treatment could in principle affect decisions to stop for adverse events."
+          },
+          {
+            "study": "NCT03832010 2024 (Steroid-reducing Effects of Crisaborole)",
+            "outcome": "clinician-signs-continuous",
+            "domain": "selection_of_the_reported_result",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "There is no prespecified analysis plan available; SCORAD is reported at all registered time points."
+          },
+          {
+            "study": "NCT03832010 2024 (Steroid-reducing Effects of Crisaborole)",
+            "outcome": "patient-symptoms-continuous",
+            "domain": "selection_of_the_reported_result",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "There is no prespecified analysis plan available; the itch NRS is reported at all registered time points."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "seed",
+      "source": "Lax SJ et al. Topical anti-inflammatory treatments for eczema: network meta-analysis. Cochrane Database Syst Rev 2024; CD015064.pub2",
+      "extraction": {
+        "studies": 7,
+        "outcomes": {
+          "agreed": 2,
+          "total": 22
+        },
+        "arms": {
+          "agreed": 14,
+          "total": 52
+        },
+        "notExtracted": [],
+        "disagreements": [
+          {
+            "study": "Cai 2023",
+            "record": "pubmed:36808115",
+            "outcome": "iga-success",
+            "verdict": "different_arms",
+            "reference": [
+              {
+                "treatment": "tapinarof-1pct",
+                "events": 18,
+                "total": 29
+              },
+              {
+                "treatment": "tacrolimus-0-1pct",
+                "events": 17,
+                "total": 29
+              },
+              {
+                "treatment": "placebo",
+                "events": 11,
+                "total": 28
+              }
+            ],
+            "pipeline": [
+              {
+                "treatment": "tapinarof-1pct",
+                "events": 18,
+                "total": 29
+              },
+              {
+                "treatment": "tapinarof-0-5pct",
+                "events": 9,
+                "total": 29
+              },
+              {
+                "treatment": "tacrolimus-0-1pct",
+                "events": 17,
+                "total": 29
+              },
+              {
+                "treatment": "placebo",
+                "events": 11,
+                "total": 28
+              }
+            ],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Gooderham 2021",
+            "record": "pubmed:36745371",
+            "outcome": "iga-success",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "events": 14,
+                "total": 45
+              },
+              {
+                "treatment": "roflumilast-0-15pct",
+                "events": 23,
+                "total": 44
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Gooderham 2021",
+            "record": "pubmed:36745371",
+            "outcome": "clinician-signs-binary",
+            "verdict": "different_arms",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "events": 14,
+                "total": 45
+              },
+              {
+                "treatment": "roflumilast-0-15pct",
+                "events": 23,
+                "total": 44
+              }
+            ],
+            "pipeline": [
+              {
+                "treatment": "roflumilast-0-05pct",
+                "events": 26,
+                "total": 44
+              },
+              {
+                "treatment": "roflumilast-0-15pct",
+                "events": 23,
+                "total": 44
+              },
+              {
+                "treatment": "placebo",
+                "events": 14,
+                "total": 45
+              }
+            ],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Gooderham 2021",
+            "record": "pubmed:36745371",
+            "outcome": "patient-symptoms-binary",
+            "verdict": "different_arms",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "events": 18,
+                "total": 42
+              },
+              {
+                "treatment": "roflumilast-0-15pct",
+                "events": 17,
+                "total": 39
+              }
+            ],
+            "pipeline": [
+              {
+                "treatment": "roflumilast-0-05pct",
+                "events": 21,
+                "total": 41
+              },
+              {
+                "treatment": "roflumilast-0-15pct",
+                "events": 17,
+                "total": 39
+              },
+              {
+                "treatment": "placebo",
+                "events": 18,
+                "total": 42
+              }
+            ],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Gooderham 2021",
+            "record": "pubmed:36745371",
+            "outcome": "application-site-reactions",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "events": 1,
+                "total": 45
+              },
+              {
+                "treatment": "roflumilast-0-15pct",
+                "events": 0,
+                "total": 45
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Gooderham 2021",
+            "record": "pubmed:36745371",
+            "outcome": "clinician-signs-continuous",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "mean": 4.359999999999999,
+                "sd": 3.877,
+                "total": 44
+              },
+              {
+                "treatment": "roflumilast-0-15pct",
+                "mean": 3.0599999999999996,
+                "sd": 4.097,
+                "total": 44
+              }
+            ],
+            "pipeline": [],
+            "note": "Held for the Maintainer: Only change from baseline is given. The spread is labelled SD in the outcome description, but its size (about 0.5 with about 44 per arm, matching the explicitly labelled SEs of the BSA and WI-NRS outcomes) suggests it is actually the SE of the LS mean, so a person needs to confirm the spread type before pooling.",
+            "referenceNote": null
+          },
+          {
+            "study": "Gooderham 2021",
+            "record": "pubmed:36745371",
+            "outcome": "patient-symptoms-continuous",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "mean": 4.470000000000001,
+                "sd": 14.127477481843671,
+                "total": 44
+              },
+              {
+                "treatment": "roflumilast-0-15pct",
+                "mean": 3.3699999999999997,
+                "sd": 13.745109857691208,
+                "total": 44
+              }
+            ],
+            "pipeline": [],
+            "note": "Held for the Maintainer: The Outcome is defined as follow-up scores, and an SMD can't pool the two (Cochrane Handbook 10.5.2).",
+            "referenceNote": null
+          },
+          {
+            "study": "Landis 2022",
+            "record": "pubmed:35986699",
+            "outcome": "iga-success",
+            "verdict": "different_arms",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "events": 9,
+                "total": 73
+              },
+              {
+                "treatment": "brepocitinib-1pct",
+                "events": 25,
+                "total": 74
+              }
+            ],
+            "pipeline": [
+              {
+                "treatment": "placebo",
+                "events": 9,
+                "total": 73
+              },
+              {
+                "treatment": "brepocitinib-0-1",
+                "events": 11,
+                "total": 37
+              },
+              {
+                "treatment": "brepocitinib-0-3",
+                "events": 24,
+                "total": 72
+              },
+              {
+                "treatment": "brepocitinib-1pct",
+                "events": 25,
+                "total": 74
+              },
+              {
+                "treatment": "brepocitinib-3",
+                "events": 16,
+                "total": 36
+              }
+            ],
+            "note": "Arms on one Treatment combined.",
+            "referenceNote": null
+          },
+          {
+            "study": "Landis 2022",
+            "record": "pubmed:35986699",
+            "outcome": "clinician-signs-binary",
+            "verdict": "different_arms",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "events": 19,
+                "total": 73
+              },
+              {
+                "treatment": "brepocitinib-1pct",
+                "events": 39,
+                "total": 74
+              }
+            ],
+            "pipeline": [
+              {
+                "treatment": "placebo",
+                "events": 6,
+                "total": 36
+              },
+              {
+                "treatment": "brepocitinib-0-3",
+                "events": 13,
+                "total": 36
+              },
+              {
+                "treatment": "brepocitinib-1pct",
+                "events": 19,
+                "total": 37
+              }
+            ],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Landis 2022",
+            "record": "pubmed:35986699",
+            "outcome": "patient-symptoms-binary",
+            "verdict": "different_arms",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "events": 26,
+                "total": 73
+              },
+              {
+                "treatment": "brepocitinib-1pct",
+                "events": 42,
+                "total": 72
+              }
+            ],
+            "pipeline": [
+              {
+                "treatment": "placebo",
+                "events": 9,
+                "total": 63
+              },
+              {
+                "treatment": "brepocitinib-0-1",
+                "events": 9,
+                "total": 30
+              },
+              {
+                "treatment": "brepocitinib-0-3",
+                "events": 13,
+                "total": 62
+              },
+              {
+                "treatment": "brepocitinib-1pct",
+                "events": 6,
+                "total": 31
+              },
+              {
+                "treatment": "brepocitinib-3",
+                "events": 6,
+                "total": 28
+              }
+            ],
+            "note": "Arms on one Treatment combined.",
+            "referenceNote": null
+          },
+          {
+            "study": "Landis 2022",
+            "record": "pubmed:35986699",
+            "outcome": "withdrawals-adverse-events",
+            "verdict": "not_in_reference",
+            "reference": [],
+            "pipeline": [
+              {
+                "treatment": "placebo",
+                "events": 8,
+                "total": 73
+              },
+              {
+                "treatment": "brepocitinib-0-1",
+                "events": 2,
+                "total": 37
+              },
+              {
+                "treatment": "brepocitinib-0-3",
+                "events": 2,
+                "total": 72
+              },
+              {
+                "treatment": "brepocitinib-1pct",
+                "events": 2,
+                "total": 74
+              },
+              {
+                "treatment": "brepocitinib-3",
+                "events": 2,
+                "total": 36
+              }
+            ],
+            "note": "Arms on one Treatment combined.",
+            "referenceNote": null
+          },
+          {
+            "study": "NCT04360187 2020",
+            "record": "pubmed:37154471",
+            "outcome": "application-site-reactions",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "crisaborole-2pct",
+                "events": 34,
+                "total": 260
+              },
+              {
+                "treatment": "placebo",
+                "events": 5,
+                "total": 131
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "NCT04360187 2020",
+            "record": "pubmed:37154471",
+            "outcome": "iga-success",
+            "verdict": "not_in_reference",
+            "reference": [],
+            "pipeline": [
+              {
+                "treatment": "placebo",
+                "events": 21,
+                "total": 131
+              },
+              {
+                "treatment": "crisaborole-2pct",
+                "events": 72,
+                "total": 260
+              }
+            ],
+            "note": null,
+            "referenceNote": "Numbers could not be read: 'crisaborole 2% (row 60)' left out: a percentage without a denominator: '41.4 (%)'; 'placebo/vehicle (row 60)' left out: a percentage without a denominator: '28.5 (%)'."
+          },
+          {
+            "study": "NCT04360187 2020",
+            "record": "pubmed:37154471",
+            "outcome": "clinician-signs-binary",
+            "verdict": "not_in_reference",
+            "reference": [],
+            "pipeline": [
+              {
+                "treatment": "placebo",
+                "events": 36,
+                "total": 131
+              },
+              {
+                "treatment": "crisaborole-2pct",
+                "events": 121,
+                "total": 260
+              }
+            ],
+            "note": null,
+            "referenceNote": "Numbers could not be read: 'crisaborole 2% (row 58)' left out: a percentage without a denominator: '46.4 (%)'; 'placebo/vehicle (row 58)' left out: a percentage without a denominator: '27.6 (%)'."
+          },
+          {
+            "study": "NCT04360187 2020",
+            "record": "pubmed:37154471",
+            "outcome": "withdrawals-adverse-events",
+            "verdict": "not_in_reference",
+            "reference": [],
+            "pipeline": [
+              {
+                "treatment": "placebo",
+                "events": 1,
+                "total": 131
+              },
+              {
+                "treatment": "crisaborole-2pct",
+                "events": 0,
+                "total": 260
+              }
+            ],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Saeki 2019",
+            "record": "pubmed:34263481",
+            "outcome": "iga-success",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "events": 15,
+                "total": 66
+              },
+              {
+                "treatment": "difamilast-0-3pct",
+                "events": 22,
+                "total": 67
+              },
+              {
+                "treatment": "difamilast-1pct",
+                "events": 34,
+                "total": 67
+              }
+            ],
+            "pipeline": [],
+            "note": "Held for the Maintainer: The protocol takes week 8 (the time point closest to 12 weeks), but the text gives only the week-4 rates per arm; for week 8 it gives just the difference between the 1% arm and vehicle.",
+            "referenceNote": null
+          },
+          {
+            "study": "Saeki 2019",
+            "record": "pubmed:34263481",
+            "outcome": "clinician-signs-continuous",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "mean": 7.6,
+                "sd": 6.590542892079318,
+                "total": 46
+              },
+              {
+                "treatment": "difamilast-0-3pct",
+                "mean": 7.4,
+                "sd": 6.464191668403146,
+                "total": 47
+              },
+              {
+                "treatment": "difamilast-1pct",
+                "mean": 5.65,
+                "sd": 6.895484491429823,
+                "total": 53
+              }
+            ],
+            "pipeline": [],
+            "note": "Held for the Maintainer: The Outcome is defined as follow-up scores, and an SMD can't pool the two (Cochrane Handbook 10.5.2).",
+            "referenceNote": null
+          },
+          {
+            "study": "Saeki 2019",
+            "record": "pubmed:34263481",
+            "outcome": "patient-symptoms-continuous",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "mean": 10.97,
+                "sd": 5.004625947528804,
+                "total": 46
+              },
+              {
+                "treatment": "difamilast-0-3pct",
+                "mean": 11.98,
+                "sd": 4.76579701695479,
+                "total": 47
+              },
+              {
+                "treatment": "difamilast-1pct",
+                "mean": 10.5,
+                "sd": 5.893773089081426,
+                "total": 53
+              }
+            ],
+            "pipeline": [],
+            "note": "Held for the Maintainer: The Outcome is defined as follow-up scores, and an SMD can't pool the two (Cochrane Handbook 10.5.2).",
+            "referenceNote": null
+          },
+          {
+            "study": "Saeki 2019",
+            "record": "pubmed:34263481",
+            "outcome": "withdrawals-adverse-events",
+            "verdict": "not_in_reference",
+            "reference": [],
+            "pipeline": [
+              {
+                "treatment": "difamilast-0-3pct",
+                "events": 15,
+                "total": 67
+              },
+              {
+                "treatment": "difamilast-1pct",
+                "events": 7,
+                "total": 67
+              },
+              {
+                "treatment": "placebo",
+                "events": 15,
+                "total": 66
+              }
+            ],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Saeki 2022a",
+            "record": "pubmed:34289086",
+            "outcome": "clinician-signs-binary",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "difamilast-0-3pct",
+                "events": 36,
+                "total": 83
+              },
+              {
+                "treatment": "difamilast-1pct",
+                "events": 49,
+                "total": 85
+              },
+              {
+                "treatment": "placebo",
+                "events": 15,
+                "total": 83
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Saeki 2022a",
+            "record": "pubmed:34289086",
+            "outcome": "clinician-signs-continuous",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "difamilast-0-3pct",
+                "mean": 5.830000000000001,
+                "sd": 8.375273326692668,
+                "total": 77
+              },
+              {
+                "treatment": "difamilast-1pct",
+                "mean": 5.529999999999999,
+                "sd": 8.375273326692668,
+                "total": 77
+              },
+              {
+                "treatment": "placebo",
+                "mean": 11.65,
+                "sd": 7.606447143477524,
+                "total": 59
+              }
+            ],
+            "pipeline": [],
+            "note": "Held for the Maintainer: The Outcome is defined as follow-up scores, and an SMD can't pool the two (Cochrane Handbook 10.5.2).",
+            "referenceNote": null
+          },
+          {
+            "study": "Saeki 2022a",
+            "record": "pubmed:34289086",
+            "outcome": "patient-symptoms-continuous",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "difamilast-0-3pct",
+                "mean": 7.659999999999999,
+                "sd": 5.045036534168112,
+                "total": 77
+              },
+              {
+                "treatment": "difamilast-1pct",
+                "mean": 6.119999999999999,
+                "sd": 4.921193372941671,
+                "total": 77
+              },
+              {
+                "treatment": "placebo",
+                "mean": 9.489999999999998,
+                "sd": 5.106610237229774,
+                "total": 59
+              }
+            ],
+            "pipeline": [],
+            "note": "Held for the Maintainer: The Outcome is defined as follow-up scores, and an SMD can't pool the two (Cochrane Handbook 10.5.2).",
+            "referenceNote": null
+          },
+          {
+            "study": "Saeki 2022b",
+            "record": "pubmed:34710557",
+            "outcome": "clinician-signs-binary",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "difamilast-1pct",
+                "events": 78,
+                "total": 182
+              },
+              {
+                "treatment": "placebo",
+                "events": 24,
+                "total": 182
+              }
+            ],
+            "pipeline": [],
+            "note": "The abstract says only that EASI-50, EASI-75 and EASI-90 response rates at week 4 followed the same trend as IGA success, with no rates or counts.",
+            "referenceNote": null
+          },
+          {
+            "study": "Saeki 2022b",
+            "record": "pubmed:34710557",
+            "outcome": "clinician-signs-continuous",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "difamilast-1pct",
+                "mean": 5.09,
+                "sd": 5.411321465224553,
+                "total": 166
+              },
+              {
+                "treatment": "placebo",
+                "mean": 10.1135,
+                "sd": 5.88631306506883,
+                "total": 134
+              }
+            ],
+            "pipeline": [],
+            "note": "For EASI, the abstract says only that difamilast gave a significant mean percent improvement from baseline compared with vehicle, with no arm-level scores or spread.",
+            "referenceNote": null
+          },
+          {
+            "study": "Saeki 2022b",
+            "record": "pubmed:34710557",
+            "outcome": "patient-symptoms-continuous",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "difamilast-1pct",
+                "mean": 8.87,
+                "sd": 5.736652191855137,
+                "total": 166
+              },
+              {
+                "treatment": "placebo",
+                "mean": 12.799999999999999,
+                "sd": 5.41290478906514,
+                "total": 134
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          }
+        ]
+      },
+      "rob": {
+        "overall": {
+          "agreed": 3,
+          "total": 8,
+          "kappa": 0.0
+        },
+        "domains": [
+          {
+            "domain": "randomisation",
+            "agreed": 4,
+            "total": 8,
+            "kappa": 0.15789473684210525
+          },
+          {
+            "domain": "deviations_from_intended_interventions",
+            "agreed": 6,
+            "total": 8,
+            "kappa": 0.0
+          },
+          {
+            "domain": "missing_outcome_data",
+            "agreed": 5,
+            "total": 8,
+            "kappa": 0.2727272727272727
+          },
+          {
+            "domain": "measurement_of_the_outcome",
+            "agreed": 8,
+            "total": 8,
+            "kappa": null
+          },
+          {
+            "domain": "selection_of_the_reported_result",
+            "agreed": 6,
+            "total": 8,
+            "kappa": 0.5
+          }
+        ],
+        "disagreements": [
+          {
+            "study": "Cai 2023",
+            "outcome": "iga-success",
+            "domain": "overall",
+            "reference": "high",
+            "pipeline": "some-concerns",
+            "support": "Some concerns, because randomisation methods are not reported and the handling of missing outcome data is unclear; the other domains are low risk."
+          },
+          {
+            "study": "Landis 2022",
+            "outcome": "iga-success",
+            "domain": "overall",
+            "reference": "high",
+            "pipeline": "some-concerns",
+            "support": "Some concerns from missing outcome data (differential discontinuation handled by NRI); other domains low."
+          },
+          {
+            "study": "Landis 2022",
+            "outcome": "clinician-signs-binary",
+            "domain": "overall",
+            "reference": "high",
+            "pipeline": "some-concerns",
+            "support": "Some concerns from missing outcome data; other domains low."
+          },
+          {
+            "study": "Landis 2022",
+            "outcome": "patient-symptoms-binary",
+            "domain": "overall",
+            "reference": "high",
+            "pipeline": "some-concerns",
+            "support": "Some concerns from missing outcome data and incomplete reporting of the follow-up result."
+          },
+          {
+            "study": "Saeki 2022b",
+            "outcome": "iga-success",
+            "domain": "overall",
+            "reference": "high",
+            "pipeline": "some-concerns",
+            "support": "There are some concerns because the abstract does not describe how randomisation was done and does not mention a pre-specified analysis plan; the other domains are low risk."
+          },
+          {
+            "study": "Gooderham 2021",
+            "outcome": "clinician-signs-binary",
+            "domain": "randomisation",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "The registry states participants were randomised but gives no information on sequence generation, allocation concealment or baseline balance."
+          },
+          {
+            "study": "Gooderham 2021",
+            "outcome": "patient-symptoms-binary",
+            "domain": "randomisation",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "The registry states participants were randomised but gives no information on sequence generation, allocation concealment or baseline balance."
+          },
+          {
+            "study": "Saeki 2022a",
+            "outcome": "iga-success",
+            "domain": "randomisation",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "The registry record states the trial was randomised but gives no detail on sequence generation, allocation concealment or baseline balance."
+          },
+          {
+            "study": "Saeki 2022b",
+            "outcome": "iga-success",
+            "domain": "randomisation",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "The abstract states the trial was randomised but does not describe how the sequence was generated or concealed, and it gives no baseline characteristics."
+          },
+          {
+            "study": "Gooderham 2021",
+            "outcome": "clinician-signs-binary",
+            "domain": "deviations_from_intended_interventions",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "Double-blind trial with a matched vehicle cream; analysis included all randomised participants with at least one post-baseline assessment."
+          },
+          {
+            "study": "Gooderham 2021",
+            "outcome": "patient-symptoms-binary",
+            "domain": "deviations_from_intended_interventions",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "Double-blind trial with a matched vehicle cream; randomised participants analysed by allocated group."
+          },
+          {
+            "study": "Gooderham 2021",
+            "outcome": "patient-symptoms-binary",
+            "domain": "missing_outcome_data",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "Only 122 of 136 randomised participants were analysed ('with data': 41/46, 39/45, 42/45), and the registry does not explain whether the exclusions reflect baseline eligibility for a 4-point response or missing data, nor how missing values were handled."
+          },
+          {
+            "study": "Saeki 2022a",
+            "outcome": "iga-success",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "The responder rate is reported over 83/85/83 participants, the same numbers as everyone randomised and at risk in each arm. Participants without data appear to count as non-responders."
+          },
+          {
+            "study": "Saeki 2022b",
+            "outcome": "iga-success",
+            "domain": "missing_outcome_data",
+            "reference": "high",
+            "pipeline": "low",
+            "support": "The percentages (38.46%, 12.64%) match whole numbers of the 182 randomised per arm, which suggests every randomised participant was analysed."
+          },
+          {
+            "study": "Landis 2022",
+            "outcome": "iga-success",
+            "domain": "selection_of_the_reported_result",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "Prespecified key secondary endpoint of a registered trial (NCT03903822), reported for all arms."
+          },
+          {
+            "study": "Landis 2022",
+            "outcome": "clinician-signs-binary",
+            "domain": "selection_of_the_reported_result",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "EASI75 at week 6 was a prespecified secondary endpoint; QD arm results are in a supplementary figure, not selectively withheld."
+          }
+        ]
+      }
+    }
+  ]
+}

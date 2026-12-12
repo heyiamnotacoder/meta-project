@@ -26,6 +26,7 @@ SPECIMEN_DEFINITIONS = (
         treatments=_TREATMENTS,
         outcomes=(_BINARY,),
         eligibility_rule="Randomised controlled trials of any drug for the specimen condition.",
+        extraction_rule="Time point: the visit closest to week 12 at which the trial reports it.",
     ),
     LivingMetaAnalysisDefinition(
         id="specimen-mixed",
@@ -42,8 +43,9 @@ SPECIMEN_DEFINITIONS = (
     ),
 )
 """Fixed definitions that between them show every part of an extraction request: a
-network with binary Outcomes only, and one with binary, MD and SMD Outcomes and no
-eligibility rule."""
+network with binary Outcomes only, with an eligibility rule and an extraction rule, and one
+with binary, MD and SMD Outcomes and neither. Sets before extraction-11 read no extraction
+rule, so adding it left their fingerprints as they were."""
 SPECIMEN_RECORD = ScreenedRecord(
     id="pubmed:1",
     source="pubmed",

@@ -52,6 +52,7 @@ class ReferenceScoreJson(TypedDict):
 class ExtractionTuningRunJson(TypedDict):
     livingMetaAnalysis: LivingMetaAnalysisRefJson
     promptSet: PromptSetJson
+    extractionRule: str | None
     studies: Split
     ranOn: str
     codeVersion: str | None
@@ -101,6 +102,7 @@ def write_extraction_tuning_report(
             "model": result.version.model,
             "locked": result.locked,
         },
+        "extractionRule": definition.extraction_rule,
         "studies": result.studies,
         "ranOn": result.ran_on.isoformat(),
         "codeVersion": code_version,

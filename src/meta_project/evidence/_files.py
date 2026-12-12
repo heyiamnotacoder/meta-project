@@ -450,7 +450,7 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
     reference = str(data["reference_treatment"])
     if reference not in {t.id for t in treatments}:
         raise EvidenceError(f"reference treatment {reference!r} is not a Treatment")
-    eligibility_rule = data.get("eligibility_rule")
+    eligibility_rule = _rule(data.get("eligibility_rule"))
     search = _parse_search(data["search"]) if "search" in data else None
     seed = _parse_seed(data["seed"]) if "seed" in data else None
     if search is not None and not eligibility_rule:
@@ -473,7 +473,8 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         reference_treatment=reference,
         treatments=treatments,
         outcomes=outcomes,
-        eligibility_rule=None if eligibility_rule is None else str(eligibility_rule).strip(),
+        eligibility_rule=eligibility_rule,
+        extraction_rule=_rule(data.get("extraction_rule")),
         search=search,
         purpose=cast(Purpose, _one_of(data.get("purpose", "real"), PURPOSES, "purpose")),
         seed=seed,
@@ -481,6 +482,12 @@ def _parse_definition(data: dict[str, Any]) -> LivingMetaAnalysisDefinition:
         proof_of_concept=_sign_off(data.get("proof_of_concept"), "proof_of_concept"),
         analysed_age_group=_age_group(data.get("analysed_age_group"), "analysed_age_group"),
     )
+
+
+def _rule(value: object) -> str | None:
+    """A rule's text (eligibility, extraction), or None when the definition has none."""
+    text = "" if value is None else str(value).strip()
+    return text or None
 
 
 def _parse_outcome(data: dict[str, Any]) -> Outcome:

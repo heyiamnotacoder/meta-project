@@ -385,6 +385,10 @@ export interface ExtractionTuningRun {
     locked: boolean;
   };
   /**
+   * The Living Meta-analysis's extraction rule when the run was made, which Prompt Sets from extraction-11 send to the model (ADR-0032); null when it had none. Absent from reports written before ADR-0032.
+   */
+  extractionRule?: string | null;
+  /**
    * Which studies: the tuning ones (reference extraction and Seed studies) or the held-out ones (scored once, with a locked Prompt Set).
    */
   studies: "tuning" | "held-out";
