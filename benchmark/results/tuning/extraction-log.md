@@ -33,3 +33,25 @@ The Seed studies fail mostly because their PubMed abstracts carry no arm-level n
 For comparison, the systemic back-test with the live screening set (`screening-log.md`, run with extraction-9 on what blind screening kept) agreed on 29 of 93 Seed Outcomes, for the same reason.
 
 **Runs.** The calls were made from 18:26 to 21:07 UTC on 2026-12-11; the reports were then written again from the kept replies (ADR-0025) on the committed code, so their `codeVersion` is a clean commit. Eleven systemic studies were first asked with extraction-9, before extraction-10 went live and a container restart stopped that run; extraction-10 is a different Prompt Set, so they were asked again under it. Those extraction-9 replies score nothing here.
+
+## Candidate 1: extraction-11
+
+**What it changes.** Each pilot's definition gains an `extraction_rule`: the protocol's rules for the data each Outcome takes (time window, analysis set, instruments and their order, how arms map to Treatments, and the Maintainer's general answers from the Reference Extraction, #98). It is the PROSPERO draft's new data extraction field word for word (ADR-0032). extraction-11 sends it beside the Outcomes and takes each Outcome's time point and analysis from it instead of the trial's primary time point. Everything else is extraction-10's. No trial or drug is named.
+
+**Targets.** The baseline's time-point disagreements and the rules the model could not see (children's DLQI, weekly worst itch, percentages without arm sizes, model-estimated responder rates).
+
+| Pilot | Reference Outcomes | Arms | RoB 2 overall | Seed Outcomes | extraction-10 |
+|---|---|---|---|---|---|
+| Systemic | 147/157 = 93.6% | 471/487 | 148/155, kappa 0.74 | 31/95 | 128/157 |
+| Topical | 29/34 = 85.3% | 68/79 | 26/30, kappa 0.71 | 2/22 | 28/34 |
+
+Seed check: systemic lost one Seed Outcome the baseline agreed on (a rocatinlimab phase 2b trial's EASI change, now not extracted, with no note) and gained one (JADE DARE EASI-90); topical the same Outcomes as the baseline.
+
+**Against the threshold:** neither pilot reaches 95%. Every time-point disagreement of the baseline is gone, as are the CDLQI, percentage and model-estimate ones. What is left:
+
+- **Systemic, one trial, 9 Outcomes:** STREAM-AD gives the same doses as a Treatment the network has, but subcutaneously where the network's name says intravenous, so the model made a new Treatment for one arm (8 Outcomes, `different_arms`); its weekly average of daily itch, not called "peak" in the registry, was held (1).
+- **Systemic, 1:** a randomised-withdrawal trial gives DLQI for its adults and CDLQI for its adolescents; the model held it, the reference uses the adults'.
+- **Topical, 4 held for a person:** an IGA reported at day 14 but not at the visit closest to 12 weeks (the model read the rule as asking for that visit, which has no IGA); an investigator-graded application-site tolerability scale; a registry EASI-75 whose title says "moderate subgroup" while its denominators are the whole trial's; an abstract that says only that no application-site irritation occurred.
+- **Topical, 1:** the reference's judgement that a column header's n is a typo (40/90 against the printed 89).
+
+Most of what is left is data the model held for a person although its measure fits the Outcome, which counts as not extracted. Candidate 2 targets that and the route.
