@@ -57,3 +57,27 @@ Seed check: systemic lost one Seed Outcome the baseline agreed on (a rocatinlima
 Most of what is left is data the model held for a person although its measure fits the Outcome, which counts as not extracted. Candidate 2 targets that and the route.
 
 **Awaiting the Maintainer.** Some of the rules in `extraction_rule` generalise answers the Maintainer gave for one trial in #98 (calls 1, 2, 5 and 7) and two readings of the reference extractors (time from randomisation; model-estimated rates go to a person). They are asked whether these hold for every trial; if not, the rules change and the candidate that uses them is rerun before it is chosen.
+
+## Candidate 2: extraction-12
+
+**What it changes.** extraction-11 plus two sentences: hold data for a person only when its measure differs from the Outcome's (a fitting measure is extracted even when a label is unclear, as long as the source's own numbers or definitions, or the protocol's rules, settle it), and a source that says no participant in an arm had the outcome gives 0 events. Each pilot's extraction rule is also worded more plainly, with the PROSPERO drafts kept equal: the time point is chosen among the visits at which the trial reports the Outcome; a loading dose counts whatever its route; application-site reactions count however the trial records them. No trial or drug is named.
+
+**Targets.** Candidate 1's holds of fitting data, and STREAM-AD's route.
+
+| Pilot | Reference Outcomes | Arms | RoB 2 overall | Seed Outcomes | extraction-11 |
+|---|---|---|---|---|---|
+| Systemic | 155/157 = 98.7% | 479/487 | 147/156, kappa 0.69 | 32/95 | 147/157 |
+| Topical | 30/34 = 88.2% | 71/79 | 30/32, kappa 0.84 | 2/22 | 29/34 |
+
+Seed check: systemic regained the rocatinlimab phase 2b EASI change candidate 1 lost, and lost none; topical the same Outcomes as before.
+
+**Against the threshold:** systemic passes; topical does not (95% of 34 is 33, so one miss at most).
+
+- **Systemic, 2 left:** JADE REGIMEN's DLQI, now extracted but pooling its adults' DLQI with its adolescents' CDLQI where the reference takes the adults' alone (`different_numbers`); STREAM-AD's weekly average of daily itch, still held because the source never calls it "peak" or "worst" itch.
+- **Topical, regression, 1:** a facial ruxolitinib trial's EASI-75: extraction-12 took overall EASI-75, the reference (and extraction-11) the trial's primary head-and-neck EASI-75, whose denominators match the arms.
+- **Topical, carried over, 3:** the day-14 IGA held because the visit closest to 12 weeks has no IGA 0/1; an abstract that says only that no application-site irritation occurred, held because it names irritation alone and no period; the reference's judgement that a column header's n is a typo (40/90 against the printed 89).
+- **Gained:** the application-site tolerability scale and the "moderate subgroup" EASI-75 are now extracted.
+
+The model still holds data the rules settle (the IGA visit, irritation as an application-site reaction). Candidate 3 targets that for the topical pilot, with systemic as the regression check.
+
+Spend: about $21 for this candidate; December's Benchmark spend is about $130 of its $200 cap, room for about three more candidates and the held-out runs.

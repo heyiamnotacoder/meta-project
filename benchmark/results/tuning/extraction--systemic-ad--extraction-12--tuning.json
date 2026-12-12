@@ -1,0 +1,2390 @@
+{
+  "livingMetaAnalysis": {
+    "id": "systemic-ad",
+    "title": "Systemic immunomodulatory treatments for atopic dermatitis"
+  },
+  "promptSet": {
+    "id": "extraction-12",
+    "model": "claude-opus-5-5",
+    "locked": false
+  },
+  "extractionRule": "The protocol's rules (docs/prospero/systemic-ad.md) for the data each Outcome takes. Time point: the short-term window, 8 to 16 weeks of treatment: of the visits at which the trial reports the Outcome, the primary endpoint's if it falls in the window, otherwise the latest one in the window. Weeks of treatment count from randomisation: a trial that randomises after an open-label period takes them in its randomised period. An Outcome reported only outside the window is reported without numbers. Which numbers: the randomised comparison of the trial's first randomised period, in its primary analysis set (full analysis set or intention to treat), with its primary handling of missing data (for responders, non-responder imputation when that is primary). The number analysed is the number in that analysis for that Outcome and arm. A responder percentage gives events = percentage x number analysed, rounded half up; when the source gives no number analysed for an arm, the number randomised to it (from the total and the allocation ratio, if that is all it gives). Responder rates given only as a model's estimates (adjusted, imputed or posterior proportions) are used as given. Serious adverse events and withdrawals due to adverse events are counted in the safety population over the same period; when the trial counts them only over a longer period (all of treatment, or treatment and follow-up), that period is used. Outcomes: EASI-50, EASI-75 and EASI-90 are participants with at least that improvement in EASI. IGA success is IGA (or vIGA-AD) 0 or 1 with at least a 2-point reduction; when the trial reports only \"IGA 0 or 1\", that is used. Serious adverse events are participants with at least one; withdrawals due to adverse events are participants who stopped the study treatment because of an adverse event. EASI, POEM, DLQI and peak pruritus NRS are changes from baseline in points on each score's own scale (the children's versions of DLQI count as DLQI); an end-of-treatment score may be given when no change is; a percentage change is not a change in points. Peak pruritus NRS is the worst-itch numeric rating scale, including a weekly average of daily worst itch. Treatments: each arm maps to its drug, dose and frequency, including any loading dose, whatever its route; the same dose without its loading dose is a different Treatment, and a dose the source does not give is its own Treatment (\"dose not reported\"). A background topical treatment, or rescue treatment, that every arm may get is ignored (drug with topical corticosteroids against placebo with topical corticosteroids is drug against placebo). Two cohorts of one trial randomised separately to the same arms (for example with and without topical corticosteroids) are combined arm by arm. An arm outside the eligibility rule (an ineligible drug, phototherapy, an emollient) is left out. Spread: a spread a trial registry gives without saying what it is is the standard error for least-squares means and the standard deviation otherwise.",
+  "studies": "tuning",
+  "ranOn": "2026-12-12",
+  "codeVersion": "129accc",
+  "references": [
+    {
+      "kind": "reference_extraction",
+      "source": "benchmark/reference/systemic-ad",
+      "extraction": {
+        "studies": 45,
+        "outcomes": {
+          "agreed": 155,
+          "total": 157
+        },
+        "arms": {
+          "agreed": 479,
+          "total": 487
+        },
+        "notExtracted": [],
+        "disagreements": [
+          {
+            "study": "JADE REGIMEN 2024 (NCT03627767)",
+            "record": "pubmed:38752592",
+            "outcome": "dlqi",
+            "verdict": "different_numbers",
+            "reference": [
+              {
+                "treatment": "abrocitinib-200mg-od",
+                "mean": 0.9,
+                "sd": 4.5095,
+                "total": 217
+              },
+              {
+                "treatment": "abrocitinib-100mg-od",
+                "mean": 2.1,
+                "sd": 4.8627,
+                "total": 215
+              },
+              {
+                "treatment": "placebo",
+                "mean": 6.1,
+                "sd": 7.8916,
+                "total": 217
+              }
+            ],
+            "pipeline": [
+              {
+                "treatment": "placebo",
+                "mean": 5.252631578947367,
+                "sd": 7.765190868158448,
+                "total": 266
+              },
+              {
+                "treatment": "abrocitinib-100mg-od",
+                "mean": 2.0087452471482887,
+                "sd": 4.63451861594717,
+                "total": 263
+              },
+              {
+                "treatment": "abrocitinib-200mg-od",
+                "mean": 0.8109848484848485,
+                "sd": 4.287346024113651,
+                "total": 264
+              }
+            ],
+            "note": "SD derived from the 95% CI of the mean for PF-04965842 200 mg OL to Placebo DB (adults, DLQI), PF-04965842 200 mg OL to PF-04965842 100 mg+Placebo DB (adults, DLQI), PF-04965842 200 mg OL to PF-04965842 200 mg DB (adults, DLQI), PF-04965842 200 mg OL to Placebo DB (adolescents, CDLQI), PF-04965842 200 mg OL to PF-04965842 100 mg+Placebo DB (adolescents, CDLQI), PF-04965842 200 mg OL to PF-04965842 200 mg DB (adolescents, CDLQI) (Cochrane Handbook 6.5.2.2); arms on one Treatment combined (means and SDs by the Cochrane Handbook formula).",
+            "referenceNote": null
+          },
+          {
+            "study": "STREAM-AD Part 1 2024 (NCT05131477)",
+            "record": "pubmed:39522654",
+            "outcome": "pp-nrs",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "amlitelimab-500mg-250mg-q4w",
+                "mean": -2.06,
+                "sd": 2.539,
+                "total": 72
+              },
+              {
+                "treatment": "amlitelimab-250mg-q4w",
+                "mean": -2.09,
+                "sd": 2.497,
+                "total": 68
+              },
+              {
+                "treatment": "amlitelimab-125mg-q4w",
+                "mean": -2.22,
+                "sd": 2.275,
+                "total": 71
+              },
+              {
+                "treatment": "amlitelimab-625mg-q4w",
+                "mean": -2.31,
+                "sd": 2.301,
+                "total": 75
+              },
+              {
+                "treatment": "placebo",
+                "mean": -0.54,
+                "sd": 2.077,
+                "total": 66
+              }
+            ],
+            "pipeline": [],
+            "note": "Held for the Maintainer: The source describes the scale only as a pruritus intensity NRS and never as a peak or worst-itch NRS, so it may not be the peak pruritus NRS.",
+            "referenceNote": null
+          }
+        ]
+      },
+      "rob": {
+        "overall": {
+          "agreed": 147,
+          "total": 156,
+          "kappa": 0.6871657754010695
+        },
+        "domains": [
+          {
+            "domain": "randomisation",
+            "agreed": 156,
+            "total": 156,
+            "kappa": 1.0
+          },
+          {
+            "domain": "deviations_from_intended_interventions",
+            "agreed": 156,
+            "total": 156,
+            "kappa": 1.0
+          },
+          {
+            "domain": "missing_outcome_data",
+            "agreed": 129,
+            "total": 156,
+            "kappa": 0.6908170006606474
+          },
+          {
+            "domain": "measurement_of_the_outcome",
+            "agreed": 152,
+            "total": 156,
+            "kappa": 0.0
+          },
+          {
+            "domain": "selection_of_the_reported_result",
+            "agreed": 155,
+            "total": 156,
+            "kappa": 0.796875000000001
+          }
+        ],
+        "disagreements": [
+          {
+            "study": "ADESOS 2025 (NCT05469464)",
+            "outcome": "easi-75",
+            "domain": "overall",
+            "reference": "some-concerns",
+            "pipeline": "high",
+            "support": "High risk because of substantial, imbalanced missing outcome data, plus some concerns about randomisation."
+          },
+          {
+            "study": "ADESOS 2025 (NCT05469464)",
+            "outcome": "iga-success",
+            "domain": "overall",
+            "reference": "some-concerns",
+            "pipeline": "high",
+            "support": "High risk because of missing outcome data, plus some concerns about randomisation."
+          },
+          {
+            "study": "Zabedosertib phase II 2025 (NCT05656911)",
+            "outcome": "easi-50",
+            "domain": "overall",
+            "reference": "some-concerns",
+            "pipeline": "high",
+            "support": "Several domains have some concerns (randomisation, per-protocol analysis, missing data), which together substantially lower confidence."
+          },
+          {
+            "study": "Zabedosertib phase II 2025 (NCT05656911)",
+            "outcome": "easi-75",
+            "domain": "overall",
+            "reference": "some-concerns",
+            "pipeline": "high",
+            "support": "Some concerns in several domains (unreported randomisation details, a per-protocol rather than ITT analysis, and unexplained exclusions) together substantially lower confidence. The proportions are also Bayesian model estimates."
+          },
+          {
+            "study": "Zabedosertib phase II 2025 (NCT05656911)",
+            "outcome": "easi-90",
+            "domain": "overall",
+            "reference": "some-concerns",
+            "pipeline": "high",
+            "support": "Several domains have some concerns (randomisation, per-protocol analysis, missing data), which together substantially lower confidence."
+          },
+          {
+            "study": "Zabedosertib phase II 2025 (NCT05656911)",
+            "outcome": "iga-success",
+            "domain": "overall",
+            "reference": "some-concerns",
+            "pipeline": "high",
+            "support": "Several domains have some concerns (randomisation, per-protocol analysis, missing data), which together substantially lower confidence."
+          },
+          {
+            "study": "Zabedosertib phase II 2025 (NCT05656911)",
+            "outcome": "pp-nrs",
+            "domain": "overall",
+            "reference": "some-concerns",
+            "pipeline": "high",
+            "support": "Several domains have some concerns (randomisation, per-protocol analysis, missing data), which together substantially lower confidence."
+          },
+          {
+            "study": "GSK1070806 phase 2b dose-finding trial (NCT05999799)",
+            "outcome": "dlqi",
+            "domain": "overall",
+            "reference": "some-concerns",
+            "pipeline": "high",
+            "support": "High risk from missing outcome data; randomisation also has some concerns."
+          },
+          {
+            "study": "OpSCF phase 2a 2026 (NCT06101823)",
+            "outcome": "pp-nrs",
+            "domain": "overall",
+            "reference": "some-concerns",
+            "pipeline": "high",
+            "support": "High risk from missing outcome data; some concerns from randomisation."
+          },
+          {
+            "study": "LIBERTY AD PRESCHOOL Part B 2024 (NCT03346434)",
+            "outcome": "poem",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "All randomised participants were analysed. Missing data were handled by worst observation carried forward or multiple imputation, and data after rescue were set to WOCF."
+          },
+          {
+            "study": "LIBERTY AD PRESCHOOL Part B 2024 (NCT03346434)",
+            "outcome": "dlqi",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "CDLQI was given only to the age-eligible subset (≥4 years), which is a design restriction rather than missingness. Within that subset, missing data were handled by WOCF or multiple imputation."
+          },
+          {
+            "study": "SEASIDE CHINA 2025 (NCT05017480)",
+            "outcome": "easi-75",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "All randomised participants were analysed (219 and 111)."
+          },
+          {
+            "study": "SEASIDE CHINA 2025 (NCT05017480)",
+            "outcome": "easi-90",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "All randomised participants were analysed (219 and 111)."
+          },
+          {
+            "study": "SEASIDE CHINA 2025 (NCT05017480)",
+            "outcome": "iga-success",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "The number analysed matches the full randomised arms (219 and 111), which suggests every participant was included with imputation."
+          },
+          {
+            "study": "SEASIDE CHINA 2025 (NCT05017480)",
+            "outcome": "pp-nrs",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "The least-squares means are reported for all randomised participants (219 and 111)."
+          },
+          {
+            "study": "JADE REGIMEN 2024 (NCT03627767)",
+            "outcome": "easi-50",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "Week 28 data available for 267/267, 260/265 and 262/266 randomised participants."
+          },
+          {
+            "study": "JADE REGIMEN 2024 (NCT03627767)",
+            "outcome": "easi-75",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "Week 28 data available for 267/267, 260/265 and 262/266 randomised participants."
+          },
+          {
+            "study": "JADE REGIMEN 2024 (NCT03627767)",
+            "outcome": "easi-90",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "Week 28 data available for 267/267, 260/265 and 262/266 randomised participants."
+          },
+          {
+            "study": "JADE REGIMEN 2024 (NCT03627767)",
+            "outcome": "iga-success",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "Week 28 data available for 267/267, 260/265 and 262/266 randomised participants."
+          },
+          {
+            "study": "JADE REGIMEN 2024 (NCT03627767)",
+            "outcome": "dlqi",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "Adults (217/215/217) and adolescents (49/48/47) together cover nearly all randomised participants, who were analysed with model-based least-squares means."
+          },
+          {
+            "study": "JADE REGIMEN 2024 (NCT03627767)",
+            "outcome": "poem",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "265, 263 and 263 of 267, 265 and 266 randomised participants were analysed with a model-based least-squares mean."
+          },
+          {
+            "study": "CMK389 2024 (NCT04836858)",
+            "outcome": "iga-success",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "Denominators equal all treated participants in every arm (34, 17, 8, 8). Responders are counted over the whole safety set, so any missing week-16 data are effectively treated as non-response."
+          },
+          {
+            "study": "Baricitinib paediatric trial 2024 (NCT03952559)",
+            "outcome": "easi-50",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "All randomised participants analysed; for EASI responses the registry describes NRI, which counts discontinued participants as non-responders."
+          },
+          {
+            "study": "Baricitinib paediatric trial 2024 (NCT03952559)",
+            "outcome": "easi-75",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "All randomised participants analysed, with non-responder imputation for anyone who discontinued treatment or the study."
+          },
+          {
+            "study": "Baricitinib paediatric trial 2024 (NCT03952559)",
+            "outcome": "easi-90",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "All randomised participants analysed, with non-responder imputation for anyone who discontinued treatment or the study."
+          },
+          {
+            "study": "Baricitinib paediatric trial 2024 (NCT03952559)",
+            "outcome": "iga-success",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "All randomised participants analysed (122/121/120/120), with non-responder imputation for those who discontinued, which counts missing participants as failures."
+          },
+          {
+            "study": "ADESOS 2025 (NCT05469464)",
+            "outcome": "easi-75",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "high",
+            "support": "At week 16 about a third of the active arms had no observed data, compared with about a fifth of the placebo arm (observed n 39/58, 35/61, 38/59 vs 43/55). Treatment discontinuation due to AEs was much higher on orismilast (8–16 vs 2), and the imputation method behind the reported percentages is not described."
+          },
+          {
+            "study": "ADESOS 2025 (NCT05469464)",
+            "outcome": "iga-success",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "high",
+            "support": "Roughly 20–40% of participants per arm were missing at week 16. Missingness was imbalanced, with more AE-related discontinuations on orismilast, and the imputation method behind the reported percentages is not stated."
+          },
+          {
+            "study": "Rocatinlimab monotherapy phase 3 2026 (NCT05398445)",
+            "outcome": "easi-75",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "All randomised participants were analysed, with non-responder imputation for rescue therapy and missing data."
+          },
+          {
+            "study": "Rocatinlimab monotherapy phase 3 2026 (NCT05398445)",
+            "outcome": "iga-success",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "All randomised participants were analysed, with non-responder imputation for rescue therapy and missing data."
+          },
+          {
+            "study": "GSK1070806 phase 2b dose-finding trial (NCT05999799)",
+            "outcome": "dlqi",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "high",
+            "support": "Observed-case analysis: 9/39 placebo participants (23%) are missing, compared with at most 2 per active arm. Missingness may be related to outcome and no sensitivity analysis is reported."
+          },
+          {
+            "study": "OpSCF phase 2a 2026 (NCT06101823)",
+            "outcome": "pp-nrs",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "high",
+            "support": "Week 16 data were available for only 18 of 26 and 18 of 24 participants (about 25–30% missing), and nothing shows that the result is robust to this missingness, which could depend on the level of itch."
+          },
+          {
+            "study": "Lebrikizumab with and without TCS phase 3 2026 (NCT06280716)",
+            "outcome": "easi-75",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "All treated participants were analysed (56/112/44/89); the percentages are not whole-number fractions, so they appear to be imputed estimates for the full population."
+          },
+          {
+            "study": "Lebrikizumab with and without TCS phase 3 2026 (NCT06280716)",
+            "outcome": "easi-90",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "All treated participants were analysed, and the percentages appear to be imputed estimates for the full population."
+          },
+          {
+            "study": "Lebrikizumab with and without TCS phase 3 2026 (NCT06280716)",
+            "outcome": "iga-success",
+            "domain": "missing_outcome_data",
+            "reference": "some-concerns",
+            "pipeline": "low",
+            "support": "All treated participants were analysed, and the percentages appear to be imputed estimates for the full population."
+          },
+          {
+            "study": "SAR444656 phase 2 2026 (NCT06058156)",
+            "outcome": "pp-nrs",
+            "domain": "missing_outcome_data",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "Analysis restricted to participants with baseline and Week 16 data; the reported numbers are close to all treated, but missing-data handling is unclear."
+          },
+          {
+            "study": "Cendakimab phase 2 2024 (NCT04800315)",
+            "outcome": "easi-75",
+            "domain": "measurement_of_the_outcome",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "EASI is investigator-assessed and the source does not state whether assessors were blinded."
+          },
+          {
+            "study": "Cendakimab phase 2 2024 (NCT04800315)",
+            "outcome": "easi-90",
+            "domain": "measurement_of_the_outcome",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "EASI is investigator-assessed and the source does not state whether assessors were blinded."
+          },
+          {
+            "study": "Cendakimab phase 2 2024 (NCT04800315)",
+            "outcome": "iga-success",
+            "domain": "measurement_of_the_outcome",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "vIGA-AD is investigator-assessed and the source does not state whether assessors were blinded to treatment."
+          },
+          {
+            "study": "Cendakimab phase 2 2024 (NCT04800315)",
+            "outcome": "withdrawals-adverse-events",
+            "domain": "measurement_of_the_outcome",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "Discontinuation for an adverse event involves judgement and the source does not state blinding of participants or investigators."
+          },
+          {
+            "study": "611 phase II 2025 (NCT05544591)",
+            "outcome": "dlqi",
+            "domain": "selection_of_the_reported_result",
+            "reference": "low",
+            "pipeline": "some-concerns",
+            "support": "DLQI is listed among the evaluated endpoints, but the analysis plan for this outcome isn't detailed and only LSM change at week 16 is reported."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "seed",
+      "source": "Drucker AM et al. Systemic Immunomodulatory Treatments for Atopic Dermatitis: Living Systematic Review and Network Meta-Analysis Update. JAMA Dermatol 2024;160(9):936-944",
+      "extraction": {
+        "studies": 13,
+        "outcomes": {
+          "agreed": 32,
+          "total": 95
+        },
+        "arms": {
+          "agreed": 103,
+          "total": 271
+        },
+        "notExtracted": [
+          {
+            "study": "Silverberg 2023 NCT04146363 (ADvocate1)",
+            "record": null,
+            "reason": "Only a joint report of several trials was included, and extraction gives one study per record."
+          },
+          {
+            "study": "Silverberg 2023 NCT04178967 (ADvocate2)",
+            "record": null,
+            "reason": "Only a joint report of several trials was included, and extraction gives one study per record."
+          }
+        ],
+        "disagreements": [
+          {
+            "study": "Katoh 2022 (Rising Up)",
+            "record": "pubmed:34988493",
+            "outcome": "withdrawals-adverse-events",
+            "verdict": "different_numbers",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "events": 0,
+                "total": 90
+              },
+              {
+                "treatment": "upadacitinib-15mg-od",
+                "events": 2,
+                "total": 91
+              },
+              {
+                "treatment": "upadacitinib-30mg-od",
+                "events": 0,
+                "total": 91
+              }
+            ],
+            "pipeline": [
+              {
+                "treatment": "placebo",
+                "events": 1,
+                "total": 90
+              },
+              {
+                "treatment": "upadacitinib-15mg-od",
+                "events": 2,
+                "total": 91
+              },
+              {
+                "treatment": "upadacitinib-30mg-od",
+                "events": 1,
+                "total": 91
+              }
+            ],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+            "record": "pubmed:35484697",
+            "outcome": "easi-50",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "events": 33,
+                "total": 93
+              },
+              {
+                "treatment": "baricitinib-1mg-od",
+                "events": 42,
+                "total": 93
+              },
+              {
+                "treatment": "baricitinib-2mg-od",
+                "events": 95,
+                "total": 185
+              },
+              {
+                "treatment": "baricitinib-4mg-od",
+                "events": 48,
+                "total": 92
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+            "record": "pubmed:35484697",
+            "outcome": "easi-75",
+            "verdict": "different_arms",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "events": 16,
+                "total": 93
+              },
+              {
+                "treatment": "baricitinib-1mg-od",
+                "events": 21,
+                "total": 93
+              },
+              {
+                "treatment": "baricitinib-2mg-od",
+                "events": 51,
+                "total": 185
+              },
+              {
+                "treatment": "baricitinib-4mg-od",
+                "events": 29,
+                "total": 92
+              }
+            ],
+            "pipeline": [
+              {
+                "treatment": "baricitinib-4mg-od",
+                "events": 29,
+                "total": 92
+              },
+              {
+                "treatment": "placebo",
+                "events": 16,
+                "total": 93
+              }
+            ],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+            "record": "pubmed:35484697",
+            "outcome": "easi-90",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "events": 6,
+                "total": 93
+              },
+              {
+                "treatment": "baricitinib-1mg-od",
+                "events": 8,
+                "total": 93
+              },
+              {
+                "treatment": "baricitinib-2mg-od",
+                "events": 19,
+                "total": 185
+              },
+              {
+                "treatment": "baricitinib-4mg-od",
+                "events": 13,
+                "total": 92
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+            "record": "pubmed:35484697",
+            "outcome": "iga-success",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "events": 9,
+                "total": 93
+              },
+              {
+                "treatment": "baricitinib-1mg-od",
+                "events": 12,
+                "total": 93
+              },
+              {
+                "treatment": "baricitinib-2mg-od",
+                "events": 28,
+                "total": 185
+              },
+              {
+                "treatment": "baricitinib-4mg-od",
+                "events": 20,
+                "total": 92
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+            "record": "pubmed:35484697",
+            "outcome": "easi",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "mean": -13.191209999999998,
+                "sd": 12.321837232082112,
+                "total": 93
+              },
+              {
+                "treatment": "baricitinib-1mg-od",
+                "mean": -20.69662,
+                "sd": 13.290628743880704,
+                "total": 93
+              },
+              {
+                "treatment": "baricitinib-2mg-od",
+                "mean": -17.1513,
+                "sd": 11.46644768297924,
+                "total": 185
+              },
+              {
+                "treatment": "baricitinib-4mg-od",
+                "mean": -20.702370000000002,
+                "sd": 12.301250307318846,
+                "total": 92
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+            "record": "pubmed:35484697",
+            "outcome": "poem",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "baricitinib-1mg-od",
+                "mean": -6.24,
+                "sd": 6.8661348661382995,
+                "total": 62
+              },
+              {
+                "treatment": "baricitinib-2mg-od",
+                "mean": -7.27,
+                "sd": 7.249039936432962,
+                "total": 145
+              },
+              {
+                "treatment": "baricitinib-4mg-od",
+                "mean": -9.27,
+                "sd": 6.998476619950945,
+                "total": 67
+              },
+              {
+                "treatment": "placebo",
+                "mean": -4.18,
+                "sd": 6.726492027795767,
+                "total": 55
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+            "record": "pubmed:35484697",
+            "outcome": "dlqi",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "baricitinib-1mg-od",
+                "mean": -6.18,
+                "sd": 5.661411661414492,
+                "total": 62
+              },
+              {
+                "treatment": "baricitinib-2mg-od",
+                "mean": -6.57,
+                "sd": 5.948547721923394,
+                "total": 145
+              },
+              {
+                "treatment": "baricitinib-4mg-od",
+                "mean": -7.95,
+                "sd": 5.770673704170077,
+                "total": 67
+              },
+              {
+                "treatment": "placebo",
+                "mean": -4.95,
+                "sd": 5.576981262295939,
+                "total": 55
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Bieber Germany 2022 (NCT03428100) (BREEZE-AD4)",
+            "record": "pubmed:35484697",
+            "outcome": "pp-nrs",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "mean": -1.42,
+                "sd": 2.6423603085120697,
+                "total": 93
+              },
+              {
+                "treatment": "baricitinib-1mg-od",
+                "mean": -2.34,
+                "sd": 2.5459238009021403,
+                "total": 93
+              },
+              {
+                "treatment": "baricitinib-2mg-od",
+                "mean": -2.27,
+                "sd": 2.502670573607322,
+                "total": 185
+              },
+              {
+                "treatment": "baricitinib-4mg-od",
+                "mean": -2.84,
+                "sd": 2.5034240551692393,
+                "total": 92
+              }
+            ],
+            "pipeline": [],
+            "note": "The abstract says only that baricitinib 4 mg + TCS gave significant improvements in itch versus placebo, with no arm-level means or spreads.",
+            "referenceNote": null
+          },
+          {
+            "study": "Reich 2022 NCT04345367 (JADE DARE)",
+            "record": "pubmed:35871814",
+            "outcome": "serious-adverse-events",
+            "verdict": "not_in_reference",
+            "reference": [],
+            "pipeline": [
+              {
+                "treatment": "abrocitinib-200mg-od",
+                "events": 6,
+                "total": 362
+              },
+              {
+                "treatment": "dupilumab-600mg-300mg-q2w",
+                "events": 6,
+                "total": 365
+              }
+            ],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Reich 2022 NCT04345367 (JADE DARE)",
+            "record": "pubmed:35871814",
+            "outcome": "withdrawals-adverse-events",
+            "verdict": "not_in_reference",
+            "reference": [],
+            "pipeline": [
+              {
+                "treatment": "abrocitinib-200mg-od",
+                "events": 12,
+                "total": 362
+              },
+              {
+                "treatment": "dupilumab-600mg-300mg-q2w",
+                "events": 9,
+                "total": 365
+              }
+            ],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "NCT03747575 (astegolimab)",
+            "record": "pubmed:36041655",
+            "outcome": "easi-75",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "astegolimab-245mg-490mg-q4w",
+                "events": 9,
+                "total": 33
+              },
+              {
+                "treatment": "placebo",
+                "events": 6,
+                "total": 32
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "NCT03747575 (astegolimab)",
+            "record": "pubmed:36041655",
+            "outcome": "iga-success",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "astegolimab-245mg-490mg-q4w",
+                "events": 5,
+                "total": 33
+              },
+              {
+                "treatment": "placebo",
+                "events": 2,
+                "total": 32
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "NCT03747575 (astegolimab)",
+            "record": "pubmed:36041655",
+            "outcome": "serious-adverse-events",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "astegolimab-245mg-490mg-q4w",
+                "events": 1,
+                "total": 34
+              },
+              {
+                "treatment": "placebo",
+                "events": 0,
+                "total": 31
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "NCT03747575 (astegolimab)",
+            "record": "pubmed:36041655",
+            "outcome": "withdrawals-adverse-events",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "astegolimab-245mg-490mg-q4w",
+                "events": 1,
+                "total": 33
+              },
+              {
+                "treatment": "placebo",
+                "events": 0,
+                "total": 32
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Bissonnette 2023 (Spesolimab)",
+            "record": "pubmed:36376738",
+            "outcome": "easi-50",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "spesolimab-600mg-q4w",
+                "events": 10,
+                "total": 33
+              },
+              {
+                "treatment": "placebo",
+                "events": 1,
+                "total": 18
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Bissonnette 2023 (Spesolimab)",
+            "record": "pubmed:36376738",
+            "outcome": "easi-75",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "spesolimab-600mg-q4w",
+                "events": 5,
+                "total": 33
+              },
+              {
+                "treatment": "placebo",
+                "events": 1,
+                "total": 18
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Bissonnette 2023 (Spesolimab)",
+            "record": "pubmed:36376738",
+            "outcome": "iga-success",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "spesolimab-600mg-q4w",
+                "events": 3,
+                "total": 33
+              },
+              {
+                "treatment": "placebo",
+                "events": 0,
+                "total": 18
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Bissonnette 2023 (Spesolimab)",
+            "record": "pubmed:36376738",
+            "outcome": "serious-adverse-events",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "spesolimab-600mg-q4w",
+                "events": 3,
+                "total": 33
+              },
+              {
+                "treatment": "placebo",
+                "events": 1,
+                "total": 18
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Bissonnette 2023 (Spesolimab)",
+            "record": "pubmed:36376738",
+            "outcome": "withdrawals-adverse-events",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "spesolimab-600mg-q4w",
+                "events": 5,
+                "total": 33
+              },
+              {
+                "treatment": "placebo",
+                "events": 3,
+                "total": 18
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Bissonnette 2023 (Spesolimab)",
+            "record": "pubmed:36376738",
+            "outcome": "easi",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "spesolimab-600mg-q4w",
+                "mean": -10.0435,
+                "sd": 2.5970000000000004,
+                "total": 28
+              },
+              {
+                "treatment": "placebo",
+                "mean": -3.2472000000000003,
+                "sd": 3.7752000000000003,
+                "total": 12
+              }
+            ],
+            "pipeline": [],
+            "note": "The abstract gives only the mean percentage change in EASI at Week 16 (-37.9% spesolimab vs -12.3% placebo) and an adjusted difference with a p-value. It gives no change in points, no spread for either arm and no number analysed per arm.",
+            "referenceNote": null
+          },
+          {
+            "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+            "record": "pubmed:36509097",
+            "outcome": "dlqi",
+            "verdict": "different_numbers",
+            "reference": [
+              {
+                "treatment": "rocatinlimab-150mg-q4w",
+                "mean": -2.59,
+                "sd": 7.8918873478026486,
+                "total": 52
+              },
+              {
+                "treatment": "rocatinlimab-600mg-q4w",
+                "mean": -4.66,
+                "sd": 8.204619480466155,
+                "total": 52
+              },
+              {
+                "treatment": "rocatinlimab-300mg-q2w",
+                "mean": -6.28,
+                "sd": 7.726323277569028,
+                "total": 52
+              },
+              {
+                "treatment": "rocatinlimab-600mg-q2w",
+                "mean": -4.93,
+                "sd": 7.817265246689877,
+                "total": 54
+              },
+              {
+                "treatment": "placebo",
+                "mean": 0.19,
+                "sd": 7.9929562873386875,
+                "total": 57
+              }
+            ],
+            "pipeline": [
+              {
+                "treatment": "rocatinlimab-150mg-q4w",
+                "mean": -2.59,
+                "sd": 7.704692177954345,
+                "total": 52
+              },
+              {
+                "treatment": "rocatinlimab-600mg-q4w",
+                "mean": -4.66,
+                "sd": 8.010006320204283,
+                "total": 52
+              },
+              {
+                "treatment": "rocatinlimab-300mg-q2w",
+                "mean": -6.28,
+                "sd": 7.543055279116144,
+                "total": 52
+              },
+              {
+                "treatment": "rocatinlimab-600mg-q2w",
+                "mean": -4.93,
+                "sd": 7.638832821740539,
+                "total": 54
+              },
+              {
+                "treatment": "placebo",
+                "mean": 0.19,
+                "sd": 7.820281559670359,
+                "total": 57
+              }
+            ],
+            "note": "SD derived from the 95% CI of the mean for KHK4083 150 mg SC Q4W, KHK4083 600 mg SC Q4W, KHK4083 300 mg SC Q2W, KHK4083 600 mg SC Q2W, Placebo/KHK4083 600 mg (Cochrane Handbook 6.5.2.2).",
+            "referenceNote": null
+          },
+          {
+            "study": "Guttman 2023 NCT03703102 Rocatinlimab",
+            "record": "pubmed:36509097",
+            "outcome": "pp-nrs",
+            "verdict": "different_numbers",
+            "reference": [
+              {
+                "treatment": "rocatinlimab-150mg-q4w",
+                "mean": -2.04,
+                "sd": 3.1641133422425534,
+                "total": 52
+              },
+              {
+                "treatment": "rocatinlimab-600mg-q4w",
+                "mean": -3.02,
+                "sd": 3.2193013656537603,
+                "total": 52
+              },
+              {
+                "treatment": "rocatinlimab-300mg-q2w",
+                "mean": -3.6,
+                "sd": 3.108925318831347,
+                "total": 52
+              },
+              {
+                "treatment": "rocatinlimab-600mg-q2w",
+                "mean": -2.81,
+                "sd": 3.1306553865640527,
+                "total": 54
+              },
+              {
+                "treatment": "placebo",
+                "mean": -1.31,
+                "sd": 3.1394021080390506,
+                "total": 57
+              }
+            ],
+            "pipeline": [
+              {
+                "treatment": "rocatinlimab-150mg-q4w",
+                "mean": -2.04,
+                "sd": 3.0890607333523246,
+                "total": 52
+              },
+              {
+                "treatment": "rocatinlimab-600mg-q4w",
+                "mean": -3.02,
+                "sd": 3.142939699631726,
+                "total": 52
+              },
+              {
+                "treatment": "rocatinlimab-300mg-q2w",
+                "mean": -3.6,
+                "sd": 3.035181767072925,
+                "total": 52
+              },
+              {
+                "treatment": "rocatinlimab-600mg-q2w",
+                "mean": -2.81,
+                "sd": 3.059196837483621,
+                "total": 54
+              },
+              {
+                "treatment": "placebo",
+                "mean": -1.31,
+                "sd": 3.0715804680151053,
+                "total": 57
+              }
+            ],
+            "note": "SD derived from the 95% CI of the mean for KHK4083 150 mg SC Q4W, KHK4083 600 mg SC Q4W, KHK4083 300 mg SC Q2W, KHK4083 600 mg SC Q2W, Placebo/KHK4083 600 mg (Cochrane Handbook 6.5.2.2).",
+            "referenceNote": null
+          },
+          {
+            "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+            "record": "pubmed:36588137",
+            "outcome": "withdrawals-adverse-events",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "events": 3,
+                "total": 34
+              },
+              {
+                "treatment": "risankizumab-150mg-wk-0-4",
+                "events": 2,
+                "total": 69
+              },
+              {
+                "treatment": "risankizumab-300mg-wk-0-4",
+                "events": 1,
+                "total": 69
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Tyring 2023 NCT03706040 (Risankizumab)",
+            "record": "pubmed:36588137",
+            "outcome": "easi",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "mean": -8.804590000000001,
+                "sd": 11.928610485847587,
+                "total": 17
+              },
+              {
+                "treatment": "risankizumab-150mg-wk-0-4",
+                "mean": -12.069916,
+                "sd": 13.284366615063496,
+                "total": 51
+              },
+              {
+                "treatment": "risankizumab-300mg-wk-0-4",
+                "mean": -13.02693,
+                "sd": 11.952485823470655,
+                "total": 43
+              }
+            ],
+            "pipeline": [],
+            "note": "Held for the Maintainer: The source gives a percentage change in EASI, not a change in EASI points.",
+            "referenceNote": null
+          },
+          {
+            "study": "Simpson 2023 (ADhere)",
+            "record": "pubmed:36630140",
+            "outcome": "easi-50",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "events": 37,
+                "total": 66
+              },
+              {
+                "treatment": "lebrikizumab-500mg-250mg-q2w",
+                "events": 116,
+                "total": 145
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Simpson 2023 (ADhere)",
+            "record": "pubmed:36630140",
+            "outcome": "serious-adverse-events",
+            "verdict": "different_numbers",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "events": 1,
+                "total": 66
+              },
+              {
+                "treatment": "lebrikizumab-500mg-250mg-q2w",
+                "events": 2,
+                "total": 145
+              }
+            ],
+            "pipeline": [
+              {
+                "treatment": "placebo",
+                "events": 1,
+                "total": 75
+              },
+              {
+                "treatment": "lebrikizumab-500mg-250mg-q2w",
+                "events": 2,
+                "total": 153
+              }
+            ],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Simpson 2023 (ADhere)",
+            "record": "pubmed:36630140",
+            "outcome": "withdrawals-adverse-events",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "events": 0,
+                "total": 66
+              },
+              {
+                "treatment": "lebrikizumab-500mg-250mg-q2w",
+                "events": 3,
+                "total": 145
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Simpson 2023 (ADhere)",
+            "record": "pubmed:36630140",
+            "outcome": "easi",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "mean": -14.0184,
+                "sd": 10.938205308001857,
+                "total": 66
+              },
+              {
+                "treatment": "lebrikizumab-500mg-250mg-q2w",
+                "mean": -21.2736,
+                "sd": 13.675638963134409,
+                "total": 145
+              }
+            ],
+            "pipeline": [],
+            "note": "Held for the Maintainer: This is a percentage change, not a change in EASI points.",
+            "referenceNote": null
+          },
+          {
+            "study": "Simpson 2023 (ADhere)",
+            "record": "pubmed:36630140",
+            "outcome": "poem",
+            "verdict": "different_numbers",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "mean": -6.2,
+                "sd": 6.577537533150229,
+                "total": 40
+              },
+              {
+                "treatment": "lebrikizumab-500mg-250mg-q2w",
+                "mean": -10.2,
+                "sd": 7.034912934784622,
+                "total": 101
+              }
+            ],
+            "pipeline": [
+              {
+                "treatment": "placebo",
+                "mean": -6.24,
+                "sd": 6.564888422509556,
+                "total": 40
+              },
+              {
+                "treatment": "lebrikizumab-500mg-250mg-q2w",
+                "mean": -10.23,
+                "sd": 7.306259576554887,
+                "total": 101
+              }
+            ],
+            "note": "SD derived from the standard error for Placebo +Topical Corticosteroid, Lebrikizumab + Topical Corticosteroid (Cochrane Handbook 6.5.2.2).",
+            "referenceNote": null
+          },
+          {
+            "study": "Simpson 2023 (ADhere)",
+            "record": "pubmed:36630140",
+            "outcome": "dlqi",
+            "verdict": "different_numbers",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "mean": -6.5,
+                "sd": 13.568714014231416,
+                "total": 51
+              },
+              {
+                "treatment": "lebrikizumab-500mg-250mg-q2w",
+                "mean": -9.8,
+                "sd": 18.792551716038993,
+                "total": 109
+              }
+            ],
+            "pipeline": [
+              {
+                "treatment": "placebo",
+                "mean": -6.46,
+                "sd": 13.247349734946987,
+                "total": 51
+              },
+              {
+                "treatment": "lebrikizumab-500mg-250mg-q2w",
+                "mean": -9.79,
+                "sd": 18.94915631367265,
+                "total": 109
+              }
+            ],
+            "note": "SD derived from the standard error for Placebo +Topical Corticosteroid, Lebrikizumab + Topical Corticosteroid (Cochrane Handbook 6.5.2.2).",
+            "referenceNote": null
+          },
+          {
+            "study": "Simpson 2023 (ADhere)",
+            "record": "pubmed:36630140",
+            "outcome": "pp-nrs",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "mean": -2.414,
+                "sd": 3.45429291172593,
+                "total": 63
+              },
+              {
+                "treatment": "lebrikizumab-500mg-250mg-q2w",
+                "mean": -3.7011000000000003,
+                "sd": 3.8729578812581993,
+                "total": 139
+              }
+            ],
+            "pipeline": [],
+            "note": "Held for the Maintainer: This is a percentage change, not a change in NRS points.",
+            "referenceNote": null
+          },
+          {
+            "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+            "record": "pubmed:36695074",
+            "outcome": "easi-50",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "etrasimod-1mg-od",
+                "events": 29,
+                "total": 47
+              },
+              {
+                "treatment": "etrasimod-2mg-od",
+                "events": 31,
+                "total": 47
+              },
+              {
+                "treatment": "placebo",
+                "events": 24,
+                "total": 46
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+            "record": "pubmed:36695074",
+            "outcome": "easi-75",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "etrasimod-1mg-od",
+                "events": 13,
+                "total": 47
+              },
+              {
+                "treatment": "etrasimod-2mg-od",
+                "events": 18,
+                "total": 47
+              },
+              {
+                "treatment": "placebo",
+                "events": 12,
+                "total": 46
+              }
+            ],
+            "pipeline": [],
+            "note": "The abstract says only that the week-12 EASI-75 response was not statistically significant versus placebo, without giving proportions.",
+            "referenceNote": null
+          },
+          {
+            "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+            "record": "pubmed:36695074",
+            "outcome": "easi-90",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "etrasimod-1mg-od",
+                "events": 9,
+                "total": 47
+              },
+              {
+                "treatment": "etrasimod-2mg-od",
+                "events": 7,
+                "total": 47
+              },
+              {
+                "treatment": "placebo",
+                "events": 5,
+                "total": 46
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+            "record": "pubmed:36695074",
+            "outcome": "iga-success",
+            "verdict": "different_arms",
+            "reference": [
+              {
+                "treatment": "etrasimod-1mg-od",
+                "events": 7,
+                "total": 47
+              },
+              {
+                "treatment": "etrasimod-2mg-od",
+                "events": 14,
+                "total": 47
+              },
+              {
+                "treatment": "placebo",
+                "events": 6,
+                "total": 46
+              }
+            ],
+            "pipeline": [
+              {
+                "treatment": "etrasimod-2mg-od",
+                "events": 14,
+                "total": 47
+              },
+              {
+                "treatment": "placebo",
+                "events": 6,
+                "total": 46
+              }
+            ],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+            "record": "pubmed:36695074",
+            "outcome": "withdrawals-adverse-events",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "etrasimod-1mg-od",
+                "events": 2,
+                "total": 47
+              },
+              {
+                "treatment": "etrasimod-2mg-od",
+                "events": 5,
+                "total": 47
+              },
+              {
+                "treatment": "placebo",
+                "events": 0,
+                "total": 46
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+            "record": "pubmed:36695074",
+            "outcome": "easi",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "etrasimod-1mg-od",
+                "mean": -15.027200000000002,
+                "sd": 13.56605070905681,
+                "total": 47
+              },
+              {
+                "treatment": "etrasimod-2mg-od",
+                "mean": -14.586000000000002,
+                "sd": 13.646850980142625,
+                "total": 47
+              },
+              {
+                "treatment": "placebo",
+                "mean": -12.438799999999999,
+                "sd": 14.585045765310179,
+                "total": 46
+              }
+            ],
+            "pipeline": [],
+            "note": "Only the mean percent change in EASI is given (-57.2% for etrasimod 2 mg vs -48.4% for placebo, p = 0.18), with no spread and no change in points.",
+            "referenceNote": null
+          },
+          {
+            "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+            "record": "pubmed:36695074",
+            "outcome": "poem",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "mean": -4.0,
+                "sd": 9.86224267607811,
+                "total": 46
+              },
+              {
+                "treatment": "etrasimod-1mg-od",
+                "mean": -8.2,
+                "sd": 9.96886461448327,
+                "total": 47
+              },
+              {
+                "treatment": "etrasimod-2mg-od",
+                "mean": -8.4,
+                "sd": 9.619079891168068,
+                "total": 47
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+            "record": "pubmed:36695074",
+            "outcome": "dlqi",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "mean": -4.2,
+                "sd": 8.824111868069888,
+                "total": 46
+              },
+              {
+                "treatment": "etrasimod-1mg-od",
+                "mean": -5.9,
+                "sd": 8.919510444537663,
+                "total": 47
+              },
+              {
+                "treatment": "etrasimod-2mg-od",
+                "mean": -7.6,
+                "sd": 8.744618082880061,
+                "total": 47
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Silverberg 2023 NCT04162769 (ADVISE)",
+            "record": "pubmed:36695074",
+            "outcome": "pp-nrs",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "placebo",
+                "mean": -1.8163999999999998,
+                "sd": 4.444584032685869,
+                "total": 46
+              },
+              {
+                "treatment": "etrasimod-1mg-od",
+                "mean": -3.0239999999999996,
+                "sd": 4.589175569895457,
+                "total": 47
+              },
+              {
+                "treatment": "etrasimod-2mg-od",
+                "mean": -2.7962000000000002,
+                "sd": 4.560493222583609,
+                "total": 47
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Weidinger 2023 (Amlitelimab)",
+            "record": "pubmed:37463508",
+            "outcome": "easi-50",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "amlitelimab-200mg-100mg-q4w",
+                "events": 18,
+                "total": 27
+              },
+              {
+                "treatment": "amlitelimab-500mg-250mg-q4w",
+                "events": 19,
+                "total": 27
+              },
+              {
+                "treatment": "placebo",
+                "events": 10,
+                "total": 24
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Weidinger 2023 (Amlitelimab)",
+            "record": "pubmed:37463508",
+            "outcome": "easi-75",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "amlitelimab-200mg-100mg-q4w",
+                "events": 16,
+                "total": 27
+              },
+              {
+                "treatment": "amlitelimab-500mg-250mg-q4w",
+                "events": 14,
+                "total": 27
+              },
+              {
+                "treatment": "placebo",
+                "events": 6,
+                "total": 24
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Weidinger 2023 (Amlitelimab)",
+            "record": "pubmed:37463508",
+            "outcome": "easi-90",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "amlitelimab-200mg-100mg-q4w",
+                "events": 9,
+                "total": 27
+              },
+              {
+                "treatment": "amlitelimab-500mg-250mg-q4w",
+                "events": 8,
+                "total": 27
+              },
+              {
+                "treatment": "placebo",
+                "events": 3,
+                "total": 24
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Weidinger 2023 (Amlitelimab)",
+            "record": "pubmed:37463508",
+            "outcome": "iga-success",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "amlitelimab-200mg-100mg-q4w",
+                "events": 12,
+                "total": 27
+              },
+              {
+                "treatment": "amlitelimab-500mg-250mg-q4w",
+                "events": 10,
+                "total": 27
+              },
+              {
+                "treatment": "placebo",
+                "events": 2,
+                "total": 24
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Weidinger 2023 (Amlitelimab)",
+            "record": "pubmed:37463508",
+            "outcome": "serious-adverse-events",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "amlitelimab-200mg-100mg-q4w",
+                "events": 1,
+                "total": 29
+              },
+              {
+                "treatment": "amlitelimab-500mg-250mg-q4w",
+                "events": 0,
+                "total": 30
+              },
+              {
+                "treatment": "placebo",
+                "events": 0,
+                "total": 29
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Weidinger 2023 (Amlitelimab)",
+            "record": "pubmed:37463508",
+            "outcome": "withdrawals-adverse-events",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "amlitelimab-200mg-100mg-q4w",
+                "events": 0,
+                "total": 29
+              },
+              {
+                "treatment": "amlitelimab-500mg-250mg-q4w",
+                "events": 0,
+                "total": 30
+              },
+              {
+                "treatment": "placebo",
+                "events": 3,
+                "total": 29
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Weidinger 2023 (Amlitelimab)",
+            "record": "pubmed:37463508",
+            "outcome": "easi",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "amlitelimab-200mg-100mg-q4w",
+                "mean": -25.9,
+                "sd": 14.537468830577076,
+                "total": 20
+              },
+              {
+                "treatment": "amlitelimab-500mg-250mg-q4w",
+                "mean": -21.5,
+                "sd": 11.783462988442745,
+                "total": 22
+              },
+              {
+                "treatment": "placebo",
+                "mean": -18.499999999999996,
+                "sd": 17.306646122227146,
+                "total": 16
+              }
+            ],
+            "pipeline": [],
+            "note": "Held for the Maintainer: The source reports percentage change in EASI, not change in EASI points as the Outcome requires.",
+            "referenceNote": null
+          },
+          {
+            "study": "Weidinger 2023 (Amlitelimab)",
+            "record": "pubmed:37463508",
+            "outcome": "poem",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "amlitelimab-200mg-100mg-q4w",
+                "mean": -10.3,
+                "sd": 8.980868554878198,
+                "total": 18
+              },
+              {
+                "treatment": "amlitelimab-500mg-250mg-q4w",
+                "mean": -10.8,
+                "sd": 8.676404785393544,
+                "total": 19
+              },
+              {
+                "treatment": "placebo",
+                "mean": -7.699999999999999,
+                "sd": 7.692398845613766,
+                "total": 16
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Weidinger 2023 (Amlitelimab)",
+            "record": "pubmed:37463508",
+            "outcome": "dlqi",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "amlitelimab-200mg-100mg-q4w",
+                "mean": -8.3,
+                "sd": 7.517978451685001,
+                "total": 18
+              },
+              {
+                "treatment": "amlitelimab-500mg-250mg-q4w",
+                "mean": -10.4,
+                "sd": 8.17251491280377,
+                "total": 21
+              },
+              {
+                "treatment": "placebo",
+                "mean": -7.099999999999998,
+                "sd": 7.82099737885137,
+                "total": 16
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Weidinger 2023 (Amlitelimab)",
+            "record": "pubmed:37463508",
+            "outcome": "pp-nrs",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "amlitelimab-200mg-100mg-q4w",
+                "mean": -3.8000000000000003,
+                "sd": 2.4168160873347393,
+                "total": 13
+              },
+              {
+                "treatment": "amlitelimab-500mg-250mg-q4w",
+                "mean": -3.9000000000000004,
+                "sd": 2.508385935218104,
+                "total": 19
+              },
+              {
+                "treatment": "placebo",
+                "mean": -3.1000000000000005,
+                "sd": 2.6126614782631146,
+                "total": 13
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Zhao 2023 (CM310)",
+            "record": "pubmed:37482623",
+            "outcome": "iga-success",
+            "verdict": "different_numbers",
+            "reference": [
+              {
+                "treatment": "cm310-600mg-300mg-q2w",
+                "events": 22,
+                "total": 40
+              },
+              {
+                "treatment": "cm310-300mg-150mg-q2w",
+                "events": 30,
+                "total": 40
+              },
+              {
+                "treatment": "placebo",
+                "events": 12,
+                "total": 40
+              }
+            ],
+            "pipeline": [
+              {
+                "treatment": "cm310-600mg-300mg-q2w",
+                "events": 9,
+                "total": 40
+              },
+              {
+                "treatment": "cm310-300mg-150mg-q2w",
+                "events": 12,
+                "total": 40
+              },
+              {
+                "treatment": "placebo",
+                "events": 5,
+                "total": 40
+              }
+            ],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Zhao 2023 (CM310)",
+            "record": "pubmed:37482623",
+            "outcome": "withdrawals-adverse-events",
+            "verdict": "different_numbers",
+            "reference": [
+              {
+                "treatment": "cm310-600mg-300mg-q2w",
+                "events": 0,
+                "total": 40
+              },
+              {
+                "treatment": "cm310-300mg-150mg-q2w",
+                "events": 1,
+                "total": 40
+              },
+              {
+                "treatment": "placebo",
+                "events": 0,
+                "total": 40
+              }
+            ],
+            "pipeline": [
+              {
+                "treatment": "cm310-600mg-300mg-q2w",
+                "events": 0,
+                "total": 40
+              },
+              {
+                "treatment": "cm310-300mg-150mg-q2w",
+                "events": 1,
+                "total": 40
+              },
+              {
+                "treatment": "placebo",
+                "events": 1,
+                "total": 40
+              }
+            ],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Zhao 2023 (CM310)",
+            "record": "pubmed:37482623",
+            "outcome": "easi",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "cm310-600mg-300mg-q2w",
+                "mean": -21.49875,
+                "sd": 8.633018012259676,
+                "total": 40
+              },
+              {
+                "treatment": "cm310-300mg-150mg-q2w",
+                "mean": -21.19935,
+                "sd": 10.079507059573897,
+                "total": 40
+              },
+              {
+                "treatment": "placebo",
+                "mean": -13.45536,
+                "sd": 9.806349515288552,
+                "total": 40
+              }
+            ],
+            "pipeline": [],
+            "note": "Only the LS mean percent change in EASI is given, at end of study (week 24); this is a percentage change, not a change in points. Week-16 results are only in a supplementary table.",
+            "referenceNote": null
+          },
+          {
+            "study": "Zhao 2023 (CM310)",
+            "record": "pubmed:37482623",
+            "outcome": "dlqi",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "cm310-600mg-300mg-q2w",
+                "mean": -10.3,
+                "sd": 6.957010852370436,
+                "total": 40
+              },
+              {
+                "treatment": "cm310-300mg-150mg-q2w",
+                "mean": -6.5,
+                "sd": 6.957010852370436,
+                "total": 40
+              },
+              {
+                "treatment": "placebo",
+                "mean": -4.1,
+                "sd": 7.58946638440411,
+                "total": 40
+              }
+            ],
+            "pipeline": [],
+            "note": "The LS mean change in DLQI (±SE) is given only from baseline to end of study at week 24, outside the 8–16-week window; week-16 values are only in a supplementary figure.",
+            "referenceNote": null
+          },
+          {
+            "study": "Zhao 2023 (CM310)",
+            "record": "pubmed:37482623",
+            "outcome": "pp-nrs",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "cm310-600mg-300mg-q2w",
+                "mean": -3.51288,
+                "sd": 2.707162659316946,
+                "total": 40
+              },
+              {
+                "treatment": "cm310-300mg-150mg-q2w",
+                "mean": -2.4684,
+                "sd": 2.7438450801748995,
+                "total": 40
+              },
+              {
+                "treatment": "placebo",
+                "mean": -1.26882,
+                "sd": 3.0034048305215197,
+                "total": 40
+              }
+            ],
+            "pipeline": [],
+            "note": "Only the LS mean percent change in weekly average PP-NRS at week 24 and the ≥3- and ≥4-point responder rates are given; there is no mean change in points within the window.",
+            "referenceNote": null
+          },
+          {
+            "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+            "record": "pubmed:37562034",
+            "outcome": "easi-50",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "dupilumab-600mg-300mg-q2w",
+                "events": 97,
+                "total": 109
+              },
+              {
+                "treatment": "placebo",
+                "events": 28,
+                "total": 48
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+            "record": "pubmed:37562034",
+            "outcome": "easi-75",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "dupilumab-600mg-300mg-q2w",
+                "events": 66,
+                "total": 109
+              },
+              {
+                "treatment": "placebo",
+                "events": 14,
+                "total": 48
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+            "record": "pubmed:37562034",
+            "outcome": "easi-90",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "dupilumab-600mg-300mg-q2w",
+                "events": 44,
+                "total": 109
+              },
+              {
+                "treatment": "placebo",
+                "events": 7,
+                "total": 48
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+            "record": "pubmed:37562034",
+            "outcome": "serious-adverse-events",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "dupilumab-600mg-300mg-q2w",
+                "events": 2,
+                "total": 127
+              },
+              {
+                "treatment": "placebo",
+                "events": 1,
+                "total": 61
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+            "record": "pubmed:37562034",
+            "outcome": "withdrawals-adverse-events",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "dupilumab-600mg-300mg-q2w",
+                "events": 3,
+                "total": 127
+              },
+              {
+                "treatment": "placebo",
+                "events": 1,
+                "total": 61
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+            "record": "pubmed:37562034",
+            "outcome": "easi",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "dupilumab-600mg-300mg-q2w",
+                "mean": -20.1,
+                "sd": 11.607239120479944,
+                "total": 109
+              },
+              {
+                "treatment": "placebo",
+                "mean": -13.2,
+                "sd": 11.52046006025801,
+                "total": 48
+              }
+            ],
+            "pipeline": [],
+            "note": "EASI is listed as a secondary or exploratory endpoint, but the abstract reports no EASI results.",
+            "referenceNote": null
+          },
+          {
+            "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+            "record": "pubmed:37562034",
+            "outcome": "poem",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "dupilumab-600mg-300mg-q2w",
+                "mean": -13.63,
+                "sd": 7.496,
+                "total": 90
+              },
+              {
+                "treatment": "placebo",
+                "mean": -4.44,
+                "sd": 6.824000000000001,
+                "total": 39
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+            "record": "pubmed:37562034",
+            "outcome": "dlqi",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "dupilumab-600mg-300mg-q2w",
+                "mean": -11.82,
+                "sd": 6.503,
+                "total": 90
+              },
+              {
+                "treatment": "placebo",
+                "mean": -7.54,
+                "sd": 6.801,
+                "total": 39
+              }
+            ],
+            "pipeline": [],
+            "note": null,
+            "referenceNote": null
+          },
+          {
+            "study": "Merola USA 2023 (DUPISTAD; NCT04033367)",
+            "record": "pubmed:37562034",
+            "outcome": "pp-nrs",
+            "verdict": "not_extracted",
+            "reference": [
+              {
+                "treatment": "dupilumab-600mg-300mg-q2w",
+                "mean": -3.9375,
+                "sd": 2.295,
+                "total": 110
+              },
+              {
+                "treatment": "placebo",
+                "mean": -1.7708,
+                "sd": 2.2876,
+                "total": 48
+              }
+            ],
+            "pipeline": [],
+            "note": "The abstract gives only the between-arm least-squares mean difference in percentage change in peak pruritus NRS at week 12 (-27.9%, P < 0.001). It has no arm-level means or spreads, and a percentage change is not a change in points.",
+            "referenceNote": null
+          }
+        ]
+      },
+      "rob": {
+        "overall": {
+          "agreed": 0,
+          "total": 0,
+          "kappa": null
+        },
+        "domains": [],
+        "disagreements": []
+      }
+    }
+  ]
+}
