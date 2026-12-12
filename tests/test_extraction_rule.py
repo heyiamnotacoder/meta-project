@@ -86,8 +86,11 @@ def test_extraction_12_holds_only_a_measure_that_differs_and_reads_none_as_zero(
         new = extraction.PROMPT_SETS.get("extraction-12").system(definition)
         old = extraction.PROMPT_SETS.get("extraction-11").system(definition)
 
-        assert extraction_12.ZERO_EVENTS in new and extraction_12.ONLY_A_MEASURE in new
+        assert new.count(extraction_12.ZERO_EVENTS) == 1
+        assert new.count(extraction_12.HOLD_ONLY_A_DIFFERING_MEASURE) == 1
         assert (
-            new.replace(extraction_12.ZERO_EVENTS, "").replace(extraction_12.ONLY_A_MEASURE, "")
+            new.replace(extraction_12.ZERO_EVENTS, "").replace(
+                extraction_12.HOLD_ONLY_A_DIFFERING_MEASURE, ""
+            )
             == old
         )

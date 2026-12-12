@@ -60,7 +60,12 @@ Most of what is left is data the model held for a person although its measure fi
 
 ## Candidate 2: extraction-12
 
-**What it changes.** extraction-11 plus two sentences: hold data for a person only when its measure differs from the Outcome's (a fitting measure is extracted even when a label is unclear, as long as the source's own numbers or definitions, or the protocol's rules, settle it), and a source that says no participant in an arm had the outcome gives 0 events. Each pilot's extraction rule is also worded more plainly, with the PROSPERO drafts kept equal: the time point is chosen among the visits at which the trial reports the Outcome; a loading dose counts whatever its route; application-site reactions count however the trial records them. No trial or drug is named.
+**What it changes.** Two things, scored together:
+
+- **Prompt Set extraction-12:** extraction-11 plus two sentences: hold data for a person only when its measure differs from the Outcome's (a fitting measure is extracted even when a label is unclear, as long as the source's own numbers or definitions, or the protocol's rules, settle it), and a source that says no participant in an arm had the outcome gives 0 events.
+- **Clarified extraction rules** (ADR-0032), with the PROSPERO drafts kept equal: the time point is chosen among the visits at which the trial reports the Outcome; a Treatment is drug, dose and frequency whatever the route, loading dose included; application-site reactions count however the trial records them. Each says how the reference was built; extraction-11 would now read them too, so gains from them are the rule's, not extraction-12's. They go to the Maintainer with candidate 1's rules.
+
+No trial or drug is named.
 
 **Targets.** Candidate 1's holds of fitting data, and STREAM-AD's route.
 
@@ -76,7 +81,8 @@ Seed check: systemic regained the rocatinlimab phase 2b EASI change candidate 1 
 - **Systemic, 2 left:** JADE REGIMEN's DLQI, now extracted but pooling its adults' DLQI with its adolescents' CDLQI where the reference takes the adults' alone (`different_numbers`); STREAM-AD's weekly average of daily itch, still held because the source never calls it "peak" or "worst" itch.
 - **Topical, regression, 1:** a facial ruxolitinib trial's EASI-75: extraction-12 took overall EASI-75, the reference (and extraction-11) the trial's primary head-and-neck EASI-75, whose denominators match the arms.
 - **Topical, carried over, 3:** the day-14 IGA held because the visit closest to 12 weeks has no IGA 0/1; an abstract that says only that no application-site irritation occurred, held because it names irritation alone and no period; the reference's judgement that a column header's n is a typo (40/90 against the printed 89).
-- **Gained:** the application-site tolerability scale and the "moderate subgroup" EASI-75 are now extracted.
+- **Gained, systemic, 8:** STREAM-AD's subcutaneous arms now map to the network's Treatment of the same doses (the route clarification in the rule, not the prompt).
+- **Gained, topical, 2:** the application-site tolerability scale and the "moderate subgroup" EASI-75 are now extracted.
 
 The model still holds data the rules settle (the IGA visit, irritation as an application-site reaction). Candidate 3 targets that for the topical pilot, with systemic as the regression check.
 

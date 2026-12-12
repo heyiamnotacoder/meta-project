@@ -52,7 +52,8 @@ eligibility_rule: >
   and preprints.
 # The protocol's rules for the data each Outcome takes (#100): extraction models read
 # them, as screening reads the eligibility rule. Same text as the PROSPERO draft's data
-# extraction rules and the reference extraction's procedure (docs/reference-review.md).
+# extraction rules; drawn from the reference extraction's procedure (docs/reference-review.md),
+# the Maintainer's answers and the clarifications of ADR-0032.
 extraction_rule: >
   The protocol's rules (docs/prospero/systemic-ad.md) for the data each Outcome takes.
   Time point: the short-term window, 8 to 16 weeks of treatment: of the visits at which
@@ -82,8 +83,7 @@ extraction_rule: >
   no change is; a percentage change is not a change in points. Peak pruritus NRS is the
   worst-itch numeric rating scale, including a weekly average of daily worst itch.
   Treatments: each arm maps to its drug, dose and frequency, including any loading dose,
-  whatever its route;
-  the same dose without its loading dose is a different Treatment, and a dose the source
+  whatever its route; the same dose without its loading dose is a different Treatment, and a dose the source
   does not give is its own Treatment ("dose not reported"). A background topical
   treatment, or rescue treatment, that every arm may get is ignored (drug with topical
   corticosteroids against placebo with topical corticosteroids is drug against placebo).
