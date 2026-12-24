@@ -5,8 +5,8 @@
 ## Suggestion
 - write/design tests first then write code. Dont spam tests -- use them for important things. use typesafety (typechecks, lints).
 - write with test driven devlopment intent (in red-green-refactor manner).
-- when we start a new project/add a new feature: discuss the best suited architecture for that feature/project first. 
-- when you add a new feature/commit any change in codebase follow this workflow (create a PR -> use code review on that PR -> fix -> merge).
+- For a feature that adds a service, module or data model, discuss the best suited architecture first.
+- Ship features and non-trivial code fixes by PR (create a PR -> use code review on that PR -> fix -> merge only when the user says so). Docs that are only read, not run, can be changed without a code review. The scheduled daily update follows the merge rule in `docs/daily-run.md` instead.
 - writing test: end to end test are good but they slow down the whole process, so try to write few of them and write contained partial test which help in testing the code that is relavant.
 
 ## Agent skills
